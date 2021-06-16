@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>BO Groupe MO</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap core CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+
+    <!-- Styles -->
+    <style>
+
+        .text-center {
+            text-align: center;
+        }
+
+    </style>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-center">
+
+<main class="form-signin">
+    @if (Route::has('login'))
+        <img class="mb-6" src="./../img/GroupeMO.png" alt="Logo du Groupe MO" height="250">
+        <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe MO</h1>
+        <div class="form-floating">
+            @auth
+                <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="btn btn-primary btn-lg">Dashboard</a>
+            @else
+                <a href="{{ route('login') }}" class="btn btn-primary btn-lg">Log in</a>
+
+                @if (Route::has('register'))
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-lg">Register</a>
+                @endif
+        </div>
+    @endauth
+
+    <p class="mt-5 mb-3 text-muted">Backoffice de gestion du site SPA</p>
+    @endif
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+        integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js"
+        integrity="sha384-Atwg2Pkwv9vp0ygtn1JAojH0nYbwNJLPhwyoVbhoPwBhjQPR5VtM2+xf0Uwh9KtT"
+        crossorigin="anonymous"></script>
+</body>
+</html>
