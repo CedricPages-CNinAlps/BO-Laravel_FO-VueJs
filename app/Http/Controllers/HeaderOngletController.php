@@ -14,6 +14,12 @@ class HeaderOngletController extends Controller
         return response()->json($onglets);
     }
 
+    public function manageOnglets()
+    {
+        $onglets = HeaderOnglet::all();
+        return view('contents.header.manageHeader', ['onglets' => $onglets]);
+    }
+
     public function create()
     {
         //

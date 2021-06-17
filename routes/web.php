@@ -28,4 +28,7 @@ Route::get('/bo-groupe-mo/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth'])->name('dashboard');
 
+Route::get('/bo-groupe-mo/header/manage', [HeaderOngletController::class, 'manageOnglets'])
+    ->middleware(['auth'])->name('header-manage');
+
 require __DIR__.'/auth.php';

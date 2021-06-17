@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Controllers\HeaderOngletController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/bo-groupe-mo/register', [RegisteredUserController::class, 'create'])
@@ -68,3 +69,4 @@ Route::get('/bo-groupe-mo/changePassword', [NewPasswordController::class, 'showC
 
 Route::post('/bo-groupe-mo/changePassword', [NewPasswordController::class, 'changePassword'])
     ->name('changePassword');
+
