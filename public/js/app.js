@@ -4008,8 +4008,87 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: "Header"
+  name: "Header",
+  data: function data() {
+    return {
+      ongletsList: {}
+    };
+  },
+  created: function created() {
+    var _this = this;
+
+    axios.get('http://127.0.0.1:8000/ongletsList').then(function (response) {
+      return _this.ongletsList = response.data;
+    })["catch"](function (error) {
+      return console.log(error);
+    });
+  }
 });
 
 /***/ }),
@@ -8613,7 +8692,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 40vh;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 40vh;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  width: 120px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11A84B !important;\n  background-color: #00A12C2A;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -40950,11 +41029,145 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("v-app", { staticClass: "header" }, [
-    _c("h1", { staticClass: "text-h1 active mb-1 py-16 transition-swing" }, [
-      _vm._v("Bienvenue dans le header")
-    ])
-  ])
+  return _c(
+    "v-app",
+    { staticClass: "header" },
+    [
+      _c(
+        "v-app-bar",
+        {
+          attrs: {
+            "shrink-on-scroll": "",
+            "scroll-target": "#scrolling-techniques-3",
+            "max-height": "222"
+          },
+          scopedSlots: _vm._u([
+            {
+              key: "extension",
+              fn: function() {
+                return [
+                  _c(
+                    "v-tabs",
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _vm._l(_vm.ongletsList, function(tab) {
+                        return _c(
+                          "router-link",
+                          {
+                            key: tab.id,
+                            staticClass: "navigation",
+                            attrs: { to: tab.route }
+                          },
+                          [
+                            _c("v-tab", [
+                              _vm._v(
+                                "\n                        " +
+                                  _vm._s(tab.onglet) +
+                                  "\n                    "
+                              )
+                            ])
+                          ],
+                          1
+                        )
+                      }),
+                      _vm._v(" "),
+                      _c("v-spacer")
+                    ],
+                    2
+                  )
+                ]
+              },
+              proxy: true
+            }
+          ])
+        },
+        [
+          _c(
+            "v-container",
+            [
+              _c(
+                "v-row",
+                {
+                  staticStyle: { "flex-wrap": "wrap" },
+                  attrs: { "no-gutters": "" }
+                },
+                [
+                  _c(
+                    "v-col",
+                    {
+                      staticClass: "flex-grow-0 flex-shrink-0",
+                      staticStyle: { "min-width": "100px" },
+                      attrs: { cols: "2" }
+                    },
+                    [
+                      _c(
+                        "router-link",
+                        { attrs: { to: "/" } },
+                        [
+                          _c("v-img", {
+                            staticClass: "shrink mr-2",
+                            attrs: {
+                              alt: "Groupe MO Logo",
+                              contain: "",
+                              src: "../assets/Groupe_MO.png",
+                              transition: "scale-transition",
+                              width: "150"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("v-col", {
+                    staticClass: "flex-grow-1 flex-shrink-0",
+                    staticStyle: { "min-width": "100px", "max-width": "100%" },
+                    attrs: { cols: "1" }
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    {
+                      staticClass: "flex-grow-0 flex-shrink-1",
+                      staticStyle: { "min-width": "100px" },
+                      attrs: { cols: "2" }
+                    },
+                    [
+                      _c(
+                        "router-link",
+                        { attrs: { to: "/groupe-mo/agences" } },
+                        [
+                          _c("v-img", {
+                            staticClass: "shrink mr-2",
+                            attrs: {
+                              alt: "Localisation agences Groupe MO",
+                              contain: "",
+                              src: "../assets/meeting-point.svg",
+                              transition: "scale-transition",
+                              width: "130"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
 }
 var staticRenderFns = []
 render._withStripped = true

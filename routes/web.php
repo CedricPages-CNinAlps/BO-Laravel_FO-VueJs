@@ -1,22 +1,25 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HeaderOngletController;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes
+| Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
 */
-
 Route::get('/', function () {
     return view('Home');
 });
 
+/* Routes d'appel des Controllers et de leurs fonctions */
+Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
+
+/*
+|--------------------------------------------------------------------------
+| Routes Back Office - Groupe MO avec authentification
+|--------------------------------------------------------------------------
+*/
 Route::get('/bo-groupe-mo', function () {
     return view('welcome');
 });
