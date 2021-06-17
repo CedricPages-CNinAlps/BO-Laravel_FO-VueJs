@@ -6,15 +6,8 @@
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-10 w-auto fill-current text-gray-600" />
+                        <x-application-logo-2 class="block h-10 w-auto fill-current text-gray-600" />
                     </a>
-                </div>
-
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
                 </div>
             </div>
 
@@ -42,6 +35,13 @@
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
                                 {{ __('Log Out') }}
+                            </x-dropdown-link>
+                        </form>
+                        <form method="POST" action="{{ route('password.update') }}">
+                            @csrf
+
+                            <x-dropdown-link :href="route('changePassword')">
+                                {{ __('Reset Password') }}
                             </x-dropdown-link>
                         </form>
                     </x-slot>
@@ -84,6 +84,9 @@
                             onclick="event.preventDefault();
                                         this.closest('form').submit();">
                         {{ __('Log Out') }}
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('changePassword')">
+                        {{ __('Reset Password') }}
                     </x-responsive-nav-link>
                 </form>
             </div>

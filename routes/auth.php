@@ -62,3 +62,9 @@ Route::post('/bo-groupe-mo/confirm-password', [ConfirmablePasswordController::cl
 Route::post('/bo-groupe-mo/logout', [AuthenticatedSessionController::class, 'destroy'])
                 ->middleware('auth')
                 ->name('logout');
+
+Route::get('/bo-groupe-mo/changePassword', [NewPasswordController::class, 'showChangePasswordForm'])
+    ->middleware('auth');
+
+Route::post('/bo-groupe-mo/changePassword', [NewPasswordController::class, 'changePassword'])
+    ->name('changePassword');
