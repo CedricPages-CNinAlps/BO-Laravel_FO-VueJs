@@ -13,7 +13,7 @@ window.Vue = require('vue').default;
 Vue.use(VueRouter)
 Vue.use(Vuetify)
 
-Vue.component('example-component', require('./components/ExampleComponent.vue').default);
+Vue.component('menu-navigation', require('./components/subcomponents/Header').default);
 
 import Home from "./components/Home";
 import Groupe from "./components/Groupe";

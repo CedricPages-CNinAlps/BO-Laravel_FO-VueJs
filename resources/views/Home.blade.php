@@ -20,7 +20,7 @@
 <body>
 
 <v-app id="app">
-    <example-component></example-component>
+    <menu-navigation></menu-navigation>
     <router-view></router-view>
 </v-app>
 
