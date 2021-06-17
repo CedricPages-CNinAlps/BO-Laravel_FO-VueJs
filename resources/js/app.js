@@ -10,7 +10,20 @@ Vue.use(VueRouter)
 
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
 
+import Home from "./components/Home";
+import Groupe from "./components/Groupe";
+import Actualite from "./components/Actualite";
+import Agences from "./components/Agences";
+import Contact from "./components/Contact";
+import Article from "./components/Article";
+
 const routes = [
+    {path: '/', component: Home},
+    {path: '/groupe-mo', component: Groupe},
+    {path: '/groupe-mo/actualite', component: Actualite},
+    {path: '/groupe-mo/agences', component: Agences},
+    {path: '/groupe-mo/contact', component: Contact},
+    {path: '/groupe-mo/actualite/:title',name:"article", component:Article, props: true}
 ];
 
 const router = new VueRouter({routes});
