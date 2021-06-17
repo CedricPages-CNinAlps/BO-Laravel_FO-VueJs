@@ -1,12 +1,16 @@
 import Vue from "vue";
 import VueRouter from 'vue-router'
 
+import Vuetify from 'vuetify'
+import 'vuetify/dist/vuetify.min.css'
+
 require('./bootstrap');
 
 require('alpinejs');
 
 window.Vue = require('vue').default;
 Vue.use(VueRouter)
+Vue.use(Vuetify)
 
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
 
@@ -28,7 +32,11 @@ const routes = [
 
 const router = new VueRouter({routes});
 
+const opts = {}
+export default new Vuetify(opts)
+
 const app = new Vue({
     el: '#app',
     router : router,
+    vuetify
 });
