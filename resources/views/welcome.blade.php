@@ -28,27 +28,35 @@
         body {
             font-family: 'Nunito', sans-serif;
         }
+
+        .logo-welcome{
+            margin: 50px;
+        }
+
+        .button{
+            margin: 20px;
+        }
     </style>
 </head>
 <body class="text-center">
 
 <main class="form-signin">
     @if (Route::has('login'))
-        <img class="mb-6" src="./../img/GroupeMO.png" alt="Logo du Groupe MO" height="250">
+            <img class="mb-6 logo-welcome" src="./assets/Groupe_MO.png" alt="Logo du Groupe MO" height="250px" width="250px">
         <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe MO</h1>
         <div class="form-floating">
             @auth
-                <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="btn btn-primary btn-lg">Dashboard</a>
+                <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="button btn btn-primary btn-lg">Dashboard</a>
             @else
-                <a href="{{ route('login') }}" class="btn btn-primary btn-lg">Log in</a>
+                <a href="{{ route('login') }}" class="button btn btn-primary btn-lg">Log in</a>
 
                 @if (Route::has('register'))
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-lg">Register</a>
+                    <a href="{{ route('register') }}" class="button btn btn-primary btn-lg">Register</a>
                 @endif
         </div>
     @endauth
 
-    <p class="mt-5 mb-3 text-muted">Backoffice de gestion du site SPA</p>
+    <p class="mt-5 mb-3 text-muted">Backoffice de gestion du site SPA du Groupe MO</p>
     @endif
 </main>
 
