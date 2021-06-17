@@ -1,6 +1,7 @@
 import Vue from "vue";
 import VueRouter from 'vue-router'
 
+import vuetify from "../../src/plugins/vuetify";
 import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
 
@@ -23,11 +24,11 @@ import Article from "./components/Article";
 
 const routes = [
     {path: '/', component: Home},
-    {path: '/groupe-mo', component: Groupe},
-    {path: '/groupe-mo/actualite', component: Actualite},
-    {path: '/groupe-mo/agences', component: Agences},
-    {path: '/groupe-mo/contact', component: Contact},
-    {path: '/groupe-mo/actualite/:title',name:"article", component:Article, props: true}
+    {path: '/le-groupe', component: Groupe},
+    {path: '/actualite', component: Actualite},
+    {path: '/agences', component: Agences},
+    {path: '/contact', component: Contact},
+    {path: '/actualite/:title',name:"article", component:Article, props: true}
 ];
 
 const router = new VueRouter({routes});

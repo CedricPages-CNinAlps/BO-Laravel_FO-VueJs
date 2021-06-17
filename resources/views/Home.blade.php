@@ -19,9 +19,10 @@
 
 <body>
 
-<div id="app">
+<v-app id="app">
+    <example-component></example-component>
     <router-view></router-view>
-</div>
+</v-app>
 
 <script src="{{ asset('js/app.js') }}"></script>
 

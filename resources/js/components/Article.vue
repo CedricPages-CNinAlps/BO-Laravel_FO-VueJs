@@ -1,16 +1,17 @@
 <template>
-    <div id="app" class="row justify-content-center">
-        <div class="col-md-8">
-            <h1>Article</h1>
-            <div class="card">
-                <div class="card-header">Example Component</div>
+    <v-app id="article">
+        <v-container class="col-md-8">
+            <h1 class="text-h1 active mb-1 py-16 transition-swing"
+            >Article</h1>
+            <v-card class="card">
+                <v-card-title class="card-header">Example Component</v-card-title>
 
-                <div class="card-body">
+                <v-card-text class="card-body">
                     I'm an example component test.
-                </div>
-            </div>
-        </div>
-    </div>
+                </v-card-text>
+            </v-card>
+        </v-container>
+    </v-app>
 </template>
 
 <script>
