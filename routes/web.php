@@ -42,6 +42,18 @@ Route::put('/bo-groupe-mo/header/update/{id}', [HeaderOngletController::class, '
 Route::delete('/bo-groupe-mo/header/delete/{id}', [HeaderOngletController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-tab');
 
-
+/* Routes AGENCES */
+Route::get('/bo-groupe-mo/agence/manage', [HeaderOngletController::class, 'manageAgences'])
+    ->middleware(['auth'])->name('agence-manage');
+Route::get('/bo-groupe-mo/agence/add', [HeaderOngletController::class, 'create'])
+    ->middleware(['auth'])->name('add-agence');
+Route::post('/bo-groupe-mo/agence/add', [HeaderOngletController::class, 'show'])
+    ->middleware(['auth'])->name('added-agence');
+Route::get('/bo-groupe-mo/agence/edit/{id}', [HeaderOngletController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-agence');
+Route::put('/bo-groupe-mo/agence/update/{id}', [HeaderOngletController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/agence/delete/{id}', [HeaderOngletController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-agence');
 
 require __DIR__.'/auth.php';
