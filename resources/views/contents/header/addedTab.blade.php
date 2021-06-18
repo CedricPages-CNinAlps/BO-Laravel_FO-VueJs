@@ -1,0 +1,39 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Confirmation d\'ajout d\'un onglet au Header') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
+            Nouvel onglet : {{ $newTab['onglet'] }}
+        </h1>
+
+        <h2 class="font-semibold text-l text-gray-800 leading-tight">
+            Informations générales
+        </h2>
+
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <h3>Name</h3>
+                <p class="up rounded-md shadow-md">{{ $newTab['onglet'] }}</p>
+            </div>
+
+            <div class="col-sm-6">
+                <h3>Localisation</h3>
+                <p class="up rounded-md shadow-md">{{ $newTab['route'] }}</p>
+            </div>
+
+            <section class="container text-center">
+            <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+            </section>
+
+        </div>
+
+
+    </section>
+
+</x-app-layout>
