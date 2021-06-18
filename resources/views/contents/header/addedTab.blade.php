@@ -3,6 +3,8 @@
     .comeback {
         margin: 20px;
         color: white !important;
+        text-transform: uppercase;
+        font-weight: bold !important;
     }
 
 </style>
@@ -35,7 +37,10 @@
 
 
             <hr class="my-4">
+
+            <section class="container text-center">
             <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+            </section>
 
         </div>
 

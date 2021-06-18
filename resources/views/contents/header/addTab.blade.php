@@ -1,8 +1,10 @@
 <style>
 
-    .comeback, .add{
+    .comeback {
         margin: 20px;
         color: white !important;
+        text-transform: uppercase;
+        font-weight: bold !important;
     }
 
 </style>
@@ -17,7 +19,7 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-            <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+            <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px">Retour à la synthèse</a>
 
         <form class="newTab" method="POST" action="{{ route('added-tab') }}" >
             @csrf

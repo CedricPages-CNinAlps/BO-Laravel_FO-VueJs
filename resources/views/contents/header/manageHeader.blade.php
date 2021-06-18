@@ -3,6 +3,8 @@
     .add {
         margin: 30px;
         color: white !important;
+        text-transform: uppercase;
+        font-weight: bold !important;
     }
 
     .intro{
@@ -26,18 +28,19 @@
 
         <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
             <thead class="align-middle table-dark text-center">
+            <th>ID</th>
             <th>EDIT</th>
             <th>DELETE</th>
-            <th>id</th>
-            <th>Tab</th>
-            <th>Route</th>
+            <th>NOM DE L'ONGLET</th>
+            <th>ROUTE</th>
             </thead>
 
             @foreach ($tabs as $tab)
                 <tbody>
-                <td class="align-center">
-{{--                    <a class="btn" role="button" type="button"--}}
-{{--                       href="/bo-groupe-mo/agencies/manage/{{$onglet['id']}}/edit">--}}
+                <td class="text-center" style="width: 60px">{{$tab['id']}}</td>
+                <td style="width: 60px">
+                    <a class="btn edit-header" role="button" type="button"
+                       href="/bo-groupe-mo/header/edit/{{$tab['id']}}">
                         <svg height="30" viewBox="0 -1 401.52289 401" width="30" xmlns="http://www.w3.org/2000/svg"
                              fill="green">
                             <path
@@ -46,14 +49,14 @@
                                 d="m376.628906 13.441406c-17.574218-17.574218-46.066406-17.574218-63.640625 0l-178.40625 178.40625c-1.222656 1.222656-2.105469 2.738282-2.566406 4.402344l-23.460937 84.699219c-.964844 3.472656.015624 7.191406 2.5625 9.742187 2.550781 2.546875 6.269531 3.527344 9.742187 2.566406l84.699219-23.464843c1.664062-.460938 3.179687-1.34375 4.402344-2.566407l178.402343-178.410156c17.546875-17.585937 17.546875-46.054687 0-63.640625zm-220.257812 184.90625 146.011718-146.015625 47.089844 47.089844-146.015625 146.015625zm-9.40625 18.875 37.621094 37.625-52.039063 14.417969zm227.257812-142.546875-10.605468 10.605469-47.09375-47.09375 10.609374-10.605469c9.761719-9.761719 25.589844-9.761719 35.351563 0l11.738281 11.734375c9.746094 9.773438 9.746094 25.589844 0 35.359375zm0 0"
                                 fill="green"/>
                         </svg>
-{{--                    </a>--}}
+                    </a>
                 </td>
-                <td class="align-center">
-{{--                    <form class="manageproduct" action="/bo-groupe-mo/agencies/manage/{{$onglet['id']}}/delete"--}}
-{{--                          method="post">--}}
-{{--                        @method('DELETE')--}}
-{{--                        @csrf--}}
-{{--                        <button class="btn btn-lg" type="submit">--}}
+                <td style="width: 60px">
+                    <form class="delete-header" action="/bo-groupe-mo/header/delete/{{$tab['id']}}"
+                          method="post">
+                        @method('DELETE')
+                        @csrf
+                        <button class="btn btn-lg" type="submit">
                             <svg id="Layer_1_1_" enable-background="new 0 0 64 64" height="30" viewBox="0 0 64 64"
                                  width="30" xmlns="http://www.w3.org/2000/svg" fill="red">
                                 <path
@@ -74,12 +77,11 @@
                                 <path d="m57 12h2v2h-2z"/>
                                 <path d="m48 7h2c0-1.654 1.346-3 3-3v-2c-2.757 0-5 2.243-5 5z"/>
                             </svg>
-{{--                        </button>--}}
-{{--                    </form>--}}
+                        </button>
+                    </form>
                 </td>
-                <td class="text-center">{{$tab['id']}}</td>
-                <td>{{$tab['onglet']}}</td>
-                <td>{{$tab['route']}}</td>
+                <td style="padding-left: 20px">{{$tab['onglet']}}</td>
+                <td style="padding-left: 20px">{{$tab['route']}}</td>
                 </tbody>
             @endforeach
 

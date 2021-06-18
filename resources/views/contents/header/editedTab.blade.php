@@ -1,8 +1,16 @@
 <style>
 
-    .add {
+    .comeback {
         margin: 20px;
         color: white !important;
+        text-transform: uppercase;
+        font-weight: bold !important;
+    }
+
+    .caution {
+        color: red;
+        margin-top: 30px;
+        margin-bottom: 10px;
     }
 
 </style>
@@ -10,10 +18,48 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Confirmation de modification de l\'onglet) }}
+            {{ __('Confirmation de modification de l\'onglet') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
+    <section class="container text-center">
 
+
+        <div class="container">
+            <h1>Activity {{$updateTab['onglet']}} updated</h1>
+        </div>
+
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <div>
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Informations générales
+            </h2>            <div class="row g-3">
+                <div class="col-sm-6">
+                    <h3>Name
+                    </h3>
+                    <p>{{$updateTab['onglet']}}</p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h3>Description</h3>
+                    <p>{{$updateTab['route']}}</p>
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+        </div>
+    </section>
+    <div class="container text-center">
+        <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
+        <form class="delete-onglet" action="/bo-groupe-mo/header/delete/{{$updateTab['id']}}"
+              method="post">
+            @method('DELETE')
+            @csrf
+            <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+        </form>
+    </div>
 </x-app-layout>
