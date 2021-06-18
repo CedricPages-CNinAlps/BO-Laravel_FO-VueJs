@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Interface récapitulative des données Header') }}
+            {{ __('Interface récapitulative des données d\'Agences') }}
         </h2>
     </x-slot>
 
@@ -9,23 +9,36 @@
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add">Nouvel onglet</a>
+        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/agence/add">Nouvelle agence</a>
 
         <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
             <thead class="align-middle table-dark text-center">
             <th>ID</th>
             <th>EDIT</th>
             <th>DELETE</th>
-            <th>NOM DE L'ONGLET</th>
-            <th>ROUTE</th>
+            <th>NOM</th>
+            <th>LOCALISATION</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Phone number</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Postal Code</th>
+            <th>City</th>
+            <th>Country</th>
+            <th>Open hours Monday-Thursday</th>
+            <th>Open hours Friday</th>
+            <th>Open hours Saturday</th>
+            <th>SRC Logo</th>
+            <th>ALT Logo</th>
             </thead>
 
-            @foreach ($tabs as $tab)
+            @foreach ($agences as $agence)
                 <tbody>
-                <td class="text-center" style="width: 60px">{{$tab['id']}}</td>
+                <td class="text-center" style="width: 60px">{{$agence['id']}}</td>
                 <td style="width: 60px">
                     <a class="btn edit-header" role="button" type="button"
-                       href="/bo-groupe-mo/header/edit/{{$tab['id']}}">
+                       href="/bo-groupe-mo/header/edit/{{$agence['id']}}">
                         <svg height="30" viewBox="0 -1 401.52289 401" width="30" xmlns="http://www.w3.org/2000/svg"
                              fill="green">
                             <path
@@ -37,7 +50,7 @@
                     </a>
                 </td>
                 <td style="width: 60px">
-                    <form class="delete-header" action="/bo-groupe-mo/header/delete/{{$tab['id']}}"
+                    <form class="delete-header" action="/bo-groupe-mo/header/delete/{{$agence['id']}}"
                           method="post">
                         @method('DELETE')
                         @csrf
@@ -65,8 +78,21 @@
                         </button>
                     </form>
                 </td>
-                <td>{{$tab['onglet']}}</td>
-                <td>{{$tab['route']}}</td>
+                <td>{{$agence['name']}}</td>
+                <td>{{$agence['localisation']}}</td>
+                <td>{{$agency['latitude']}}</td>
+                <td>{{$agency['longitude']}}</td>
+                <td>{{$agency['phone']}}</td>
+                <td>{{$agency['mail']}}</td>
+                <td>{{$agency['address']}}</td>
+                <td>{{$agency['postal_code']}}</td>
+                <td>{{$agency['city']}}</td>
+                <td>{{$agency['country']}}</td>
+                <td>{{$agency['hours_week']}}</td>
+                <td>{{$agency['hours_end_week']}}</td>
+                <td>{{$agency['hours_weekend']}}</td>
+                <td>{{$agency['logo']}}</td>
+                <td>{{$agency['alt']}}</td>
                 </tbody>
             @endforeach
 

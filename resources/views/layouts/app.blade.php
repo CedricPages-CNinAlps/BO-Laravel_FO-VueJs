@@ -21,6 +21,9 @@
         <script src="{{ asset('js/app.js') }}" defer></script>
 
         <style>
+            th{
+                text-transform: uppercase;
+            }
 
             .comeback {
                 margin: 20px;
