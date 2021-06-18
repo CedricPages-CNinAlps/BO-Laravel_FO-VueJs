@@ -1,14 +1,3 @@
-<style>
-
-    .comeback {
-        margin: 20px;
-        color: white !important;
-        text-transform: uppercase;
-        font-weight: bold !important;
-    }
-
-</style>
-
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -19,7 +8,9 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-            <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px">Retour à la synthèse</a>
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvel onglet</h1>
 
         <form class="newTab" method="POST" action="{{ route('added-tab') }}" >
             @csrf
@@ -40,7 +31,7 @@
 
                 </div>
 
-                <hr class="my-4">
+                <hr class="my-5">
                 <p class="validation"><strong>Pour confirmer le nouvel onglet, cliquez sur "Ajouter".</strong></p>
                 <x-button class="ml-3 btn-success">
                     {{ __('Ajouter') }}

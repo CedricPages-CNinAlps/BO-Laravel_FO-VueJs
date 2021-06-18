@@ -1,18 +1,3 @@
-<style>
-
-    .add {
-        margin: 30px;
-        color: white !important;
-        text-transform: uppercase;
-        font-weight: bold !important;
-    }
-
-    .intro{
-        padding-top: 30px;
-    }
-
-</style>
-
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -24,7 +9,7 @@
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add"> Add new tab</a>
+        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add">Nouvel onglet</a>
 
         <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
             <thead class="align-middle table-dark text-center">
@@ -80,8 +65,8 @@
                         </button>
                     </form>
                 </td>
-                <td style="padding-left: 20px">{{$tab['onglet']}}</td>
-                <td style="padding-left: 20px">{{$tab['route']}}</td>
+                <td>{{$tab['onglet']}}</td>
+                <td>{{$tab['route']}}</td>
                 </tbody>
             @endforeach
 

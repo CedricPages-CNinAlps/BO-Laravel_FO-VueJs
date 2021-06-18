@@ -1,20 +1,3 @@
-<style>
-
-    .comeback {
-        margin: 20px;
-        color: white !important;
-        text-transform: uppercase;
-        font-weight: bold !important;
-    }
-
-    .caution {
-        color: red;
-        margin-top: 30px;
-        margin-bottom: 10px;
-    }
-
-</style>
-
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -25,31 +8,29 @@
     <!-- Espace code -->
     <section class="container text-center">
 
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <div class="container">
-            <h1>Activity {{$updateTab['onglet']}} updated</h1>
-        </div>
-
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px">Retour à la synthèse</a>
+            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Onglet {{$updateTab['onglet']}} mis à
+                jour</h1>
 
         <div>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-l text-gray-800 leading-tight">
                 Informations générales
-            </h2>            <div class="row g-3">
-                <div class="col-sm-6">
+            </h2>
+            <div class="row g-3">
+                <div class="col-sm-6 font-semibold text-l text-gray-800 leading-tight">
                     <h3>Name
                     </h3>
-                    <p>{{$updateTab['onglet']}}</p>
+                    <p class="up rounded-md shadow-md">{{$updateTab['onglet']}}</p>
                 </div>
 
-                <div class="col-sm-6">
+                <div class="col-sm-6 font-semibold text-l text-gray-800 leading-tight">
                     <h3>Description</h3>
-                    <p>{{$updateTab['route']}}</p>
+                    <p class="up rounded-md shadow-md">{{$updateTab['route']}}</p>
                 </div>
 
             </div>
-
-            <hr class="my-4">
 
         </div>
     </section>

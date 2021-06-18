@@ -1,25 +1,3 @@
-<style>
-
-    .comeback {
-        margin: 20px;
-        color: white !important;
-        text-transform: uppercase;
-        font-weight: bold !important;
-    }
-
-    .caution {
-        color: red;
-        margin-top: 30px;
-        margin-bottom: 10px;
-    }
-
-    .validation {
-        color: green;
-        margin-bottom: 10px;
-    }
-
-</style>
-
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -33,13 +11,15 @@
         <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Onglet {{$editTab['onglet']}} édition</h1>
+
         <form class="manage-activity" action="/bo-groupe-mo/header/update/{{$editTab['id']}}" method="post">
             {{ method_field('PUT') }}
             @csrf
 
             <div>
 
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                <h2 class="font-semibold text-l text-gray-800 leading-tight">
                     Informations générales
                 </h2>
 
