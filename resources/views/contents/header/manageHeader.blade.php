@@ -1,8 +1,12 @@
 <style>
 
     .add {
-        margin: 20px;
+        margin: 30px;
         color: white !important;
+    }
+
+    .intro{
+        padding-top: 30px;
     }
 
 </style>
@@ -10,25 +14,26 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Manage content header') }}
+            {{ __('Interface récapitulative des données Header') }}
         </h2>
     </x-slot>
 
     <section class="container text-center">
 
-        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/manage/add"> Ajouter un
-            nouvel onglet</a>
+        <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou supprimer des informations.</p>
+
+        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add"> Add new tab</a>
 
         <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
             <thead class="align-middle table-dark text-center">
             <th>EDIT</th>
             <th>DELETE</th>
             <th>id</th>
-            <th>Onglet</th>
+            <th>Tab</th>
             <th>Route</th>
             </thead>
 
-            @foreach ($onglets as $onglet)
+            @foreach ($tabs as $tab)
                 <tbody>
                 <td class="align-center">
 {{--                    <a class="btn" role="button" type="button"--}}
@@ -72,9 +77,9 @@
 {{--                        </button>--}}
 {{--                    </form>--}}
                 </td>
-                <td class="text-center">{{$onglet['id']}}</td>
-                <td>{{$onglet['onglet']}}</td>
-                <td>{{$onglet['route']}}</td>
+                <td class="text-center">{{$tab['id']}}</td>
+                <td>{{$tab['onglet']}}</td>
+                <td>{{$tab['route']}}</td>
                 </tbody>
             @endforeach
 
