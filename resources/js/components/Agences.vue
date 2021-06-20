@@ -16,7 +16,15 @@
 
 <script>
 export default {
-    name: "Agences"
+    name: "Agences",
+    data: () => ({
+        agencesList: {},
+    }),
+    created() {
+        axios.get('http://127.0.0.1:8000/agencesList')
+            .then(response => this.agencesList = response.data)
+            .catch(error => console.log(error))
+    },
 }
 </script>
 

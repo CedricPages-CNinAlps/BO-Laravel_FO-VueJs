@@ -15,6 +15,7 @@ Route::get('/', function () {
 
 /* Routes d'appel des Controllers et de leurs fonctions */
 Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
+Route::get('/agencesList', [AgenceController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
