@@ -15,8 +15,8 @@ class CreateActivitiesTable extends Migration
     {
         Schema::create('activities', function (Blueprint $table) {
             $table->id();
-            $table->string('activity_name',45);
-            $table->longText('activity_description');
+            $table->string('name',45);
+            $table->longText('description');
             $table->timestamps();
         });
     }

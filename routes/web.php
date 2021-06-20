@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\AgenceController;
+use App\Http\Controllers\ActivityController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -16,6 +18,7 @@ Route::get('/', function () {
 /* Routes d'appel des Controllers et de leurs fonctions */
 Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
 Route::get('/agencesList', [AgenceController::class, 'index']);
+Route::get('/activitiesList', [AgenceController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
@@ -57,5 +60,19 @@ Route::put('/bo-groupe-mo/agence/update/{id}', [AgenceController::class, 'update
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/agence/delete/{id}', [AgenceController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-agence');
+
+/* Routes ACTIVITES */
+Route::get('/bo-groupe-mo/activity/manage', [ActivityController::class, 'manageActivities'])
+    ->middleware(['auth'])->name('activity-manage');
+Route::get('/bo-groupe-mo/activity/add', [ActivityController::class, 'create'])
+    ->middleware(['auth'])->name('add-activity');
+Route::post('/bo-groupe-mo/activity/add', [ActivityController::class, 'show'])
+    ->middleware(['auth'])->name('added-activity');
+Route::get('/bo-groupe-mo/activity/edit/{id}', [ActivityController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-activity');
+Route::put('/bo-groupe-mo/activity/update/{id}', [ActivityController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/activity/delete/{id}', [ActivityController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-activity');
 
 require __DIR__.'/auth.php';
