@@ -1,5 +1,5 @@
 <template>
-    <v-app id="groupe">
+    <v-app id="groupe" class="le-groupe">
         <v-container class="col-md-8">
 
             <h1 class="text-h1 active mb-1 py-16 transition-swing">Le groupe MO</h1>
@@ -12,11 +12,13 @@
                 </v-card-text>
             </v-card>
 
-            <BlocAgence v-for="agence in agencesList"
-                        :key="agence.id"
-                        :agencyLocalisation="agence.name"
-                        :agencyImg="agence.logo"
-                        :agencyAlt="agence.alt" />
+            <v-container class="section-agency">
+                <BlocAgence v-for="agence in agencesList"
+                            :key="agence.id"
+                            :agencyLocalisation="agence.name"
+                            :agencyImg="agence.logo"
+                            :agencyAlt="agence.alt"/>
+            </v-container>
 
         </v-container>
     </v-app>
@@ -39,6 +41,28 @@ export default {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+.le-groupe {
+    .section-team {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .section-activity {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .section-agency {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+}
 
 </style>

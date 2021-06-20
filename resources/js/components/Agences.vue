@@ -10,13 +10,34 @@
                     I'm an example component test.
                 </v-card-text>
             </v-card>
+
+            <v-container class="section-agency">
+                <BlocAgenceDetail v-for="agence in agencesList"
+                                  :key="agence.id"
+                                  :agency-name="agence.name"
+                                  :agency-img="agence.logo"
+                                  :agency-alt="agence.alt"
+                                  :agency-address="agence.address"
+                                  :agency-zip="agence.postal_code"
+                                  :agency-city="agence.city"
+                                  :agency-country="agence.country"
+                                  :agency-hours-week="agence.hours_week"
+                                  :agency-hour-end-week="agence.hours_end_week"
+                                  :agency-hour-week-end="agence.hours_weekend"
+                                  :agency-tel="agence.phone"
+                                  :agency-mail="agence.mail"
+                />
+            </v-container>
         </v-container>
     </v-app>
 </template>
 
 <script>
+import BlocAgenceDetail from "./subcomponents/BlocAgenceDetail";
+
 export default {
     name: "Agences",
+    components: {BlocAgenceDetail},
     data: () => ({
         agencesList: {},
     }),
@@ -28,6 +49,11 @@ export default {
 }
 </script>
 
-<style scoped>
-
+<style lang="scss" scoped>
+.section-agency{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+}
 </style>
