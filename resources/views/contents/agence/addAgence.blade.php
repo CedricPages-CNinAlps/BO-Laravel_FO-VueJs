@@ -1,18 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Ajouter un nouvel onglet au Header') }}
+            {{ __('Ajouter une nouvelle agence') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px">Retour à la synthèse</a>
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/agence/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvel onglet</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle agence</h1>
 
-        <form class="newTab" method="POST" action="{{ route('added-tab') }}" >
+        <form class="newAgence" method="POST" action="{{ route('added-agence') }}">
             @csrf
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -20,23 +21,130 @@
                 </h2>
                 <div class="row g-3">
                     <div class="col-sm-6">
-                        <x-label for="onglet" class="form-label">Nom de l'onglet</x-label>
-                        <x-input type="text" class="form-control" name="onglet" placeholder="Nom de l'onglet" required />
+                        <x-label for="name" class="form-label">Nom de l'agence</x-label>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'agence" required/>
                     </div>
 
                     <div class="col-sm-6">
-                        <x-label for="route" class="form-label">Structure de l'url <i>(Hors nom de domaine)</i></x-label>
-                        <x-input type="text" class="form-control" name="route" placeholder="Structure de l'url" required />
+                        <x-label for="localisation" class="form-label">Localisation<i>(Nom de la zone de vente)</i>
+                        </x-label>
+                        <x-input type="text" class="form-control" name="localisation" placeholder="Localisation"
+                                 required/>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="latitude" class="form-label">Latitude</x-label>
+                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude" required/>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="longitude" class="form-label">Longitude</x-label>
+                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude" required/>
                     </div>
 
                 </div>
 
                 <hr class="my-5">
-                <p class="validation"><strong>Pour confirmer le nouvel onglet, cliquez sur "Ajouter".</strong></p>
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Coordonnées de l'agence
+                </h2>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <x-label for="phone" class="form-label">Téléphone</x-label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text">№</span>
+                            <x-input type="text" class="form-control" name="phone" placeholder="+33 (0). .. .. .. .."
+                                     required/>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="mail" class="form-label">Email</x-label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text">@</span>
+                            <x-input type="email" class="form-control" name="mail" placeholder="Email" required/>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <x-label for="address" class="form-label">Address</x-label>
+                        <x-input type="text" class="form-control" name="address" placeholder="Address" required/>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="postal_code" class="form-label">Code postal</x-label>
+                        <x-input type="number" class="form-control" name="postal_code" placeholder="Code postal"
+                                 required/>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="city" class="form-label">Ville</x-label>
+                        <x-input type="text" class="form-control" name="city" placeholder="Ville" required/>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="country" class="form-label">Pays</x-label>
+                        <x-input type="text" class="form-control" name="country" placeholder="Pays" required/>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Horaires d'ouverture de l'agence
+                </h2>
+                <div class="row g-3">
+
+                    <div class="col-sm-4">
+                        <x-label for="hours_week" class="form-label">Du lundi au jeudi</x-label>
+                        <x-input type="text" class="form-control" name="hours_week"
+                                 placeholder="08:00-12:00 / 13:30-18:30"/>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="hours_end_week" class="form-label">Du vendredi</x-label>
+                        <x-input type="text" class="form-control" name="hours_end_week"
+                                 placeholder="08:00-12:00 / 13:30-18:30"/>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="hours_weekend" class="form-label">Du samedi</x-label>
+                        <x-input type="text" class="form-control" name="hours_weekend"
+                                 placeholder="08:00-12:00 / Fermé"/>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Logo et description
+                </h2>
+                <div class="row g-3">
+
+                    <div class="col-sm-6">
+                        <x-label for="alt" class="form-label">Description</x-label>
+                        <x-input type="text" class="form-control" name="alt"
+                                 placeholder="Description balise Alt"/>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="logo" class="form-label">Lien du logo</x-label>
+                        <x-input type="text" class="form-control" name="logo"
+                                 placeholder="./../logo.png"/>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <p class="validation"><strong>Pour confirmer la nouvelle agence, cliquez sur "Ajouter".</strong></p>
                 <x-button class="ml-3 btn-success">
                     {{ __('Ajouter') }}
                 </x-button>
-{{--                <a class="add btn btn-success" type="submit">Ajouter</a>--}}
+                {{--                <a class="add btn btn-success" type="submit">Ajouter</a>--}}
             </div>
         </form>
 

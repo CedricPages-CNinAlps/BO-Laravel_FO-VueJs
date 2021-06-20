@@ -21,6 +21,10 @@
         <script src="{{ asset('js/app.js') }}" defer></script>
 
         <style>
+            .table-manage{
+                overflow-x: auto;
+            }
+
             th{
                 text-transform: uppercase;
             }

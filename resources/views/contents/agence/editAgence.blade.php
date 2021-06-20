@@ -1,19 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations de l\'onglet') }}
+            {{ __('Editer les informations d\'une agence') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage"
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/agence/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Onglet {{$editTab['onglet']}} édition</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Agence {{$editAgence['onglet']}} édition</h1>
 
-        <form class="manage-activity" action="/bo-groupe-mo/header/update/{{$editTab['id']}}" method="post">
+        <form class="manage-activity" action="/bo-groupe-mo/agence/update/{{$editAgence['id']}}" method="post">
             {{ method_field('PUT') }}
             @csrf
 
@@ -25,20 +25,126 @@
 
                 <div class="row g-3">
                     <div class="col-sm-6">
-                        <h5>Nom de l'onglet</h5>
-                        <x-input type="text" class="form-control" name="onglet" placeholder="Nom de l'onglet"
-                                 value="{{$editTab['onglet']}}" required></x-input>
+                        <h5>Nom de l'agence</h5>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'agence"
+                                 value="{{$editAgence['name']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <h5>Structure de l'url <i>(Hors nom de domaine)</i></h5>
-                        <x-input type="text" class="form-control" name="route" placeholder="Structure de l'url"
-                                 value="{{$editTab['route']}}" required></x-input>
+                        <h5>Localisation<i>(Nom de la zone de vente)</i></h5>
+                        <x-input type="text" class="form-control" name="localisation" placeholder="Localisation"
+                                 value="{{$editAgence['localisation']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Latitude</h5>
+                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude"
+                                 value="{{$editAgence['latitude']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Longitude</h5>
+                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude"
+                                 value="{{$editAgence['longitude']}}" required></x-input>
                     </div>
 
                 </div>
 
-                <hr class="my-4">
+                <hr class="my-5">
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Coordonnées de l'agence
+                </h2>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <h5>Téléphone</h5>
+                        <x-input type="text" class="form-control" name="phone" placeholder="+33 (0). .. .. .. .."
+                                 value="{{$editAgence['phone']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Email</h5>
+                        <x-input type="email" class="form-control" name="mail" placeholder="Email"
+                                 value="{{$editAgence['mail']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <h5>Address</h5>
+                        <x-input type="text" class="form-control" name="address" placeholder="Address"
+                                 value="{{$editAgence['address']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Code postal</h5>
+                        <x-input type="number" class="form-control" name="postal_code" placeholder="Code postal"
+                                 value="{{$editAgence['postal_code']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Ville</h5>
+                        <x-input type="text" class="form-control" name="city" placeholder="Ville"
+                                 value="{{$editAgence['city']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Pays</h5>
+                        <x-input type="text" class="form-control" name="country" placeholder="Pays"
+                                 value="{{$editAgence['country']}}" required></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Horaires d'ouverture de l'agence
+                </h2>
+                <div class="row g-3">
+
+                    <div class="col-sm-4">
+                        <h5>Du lundi au jeudi</h5>
+                        <x-input type="text" class="form-control" name="hours_week"
+                                 placeholder="08:00-12:00 / 13:30-18:30"
+                                 value="{{$editAgence['hours_week']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Du vendredi</h5>
+                        <x-input type="text" class="form-control" name="hours_end_week"
+                                 placeholder="08:00-12:00 / 13:30-18:30"
+                                 value="{{$editAgence['hours_end_week']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Du samedi</h5>
+                        <x-input type="text" class="form-control" name="hours_weekend"
+                                 placeholder="08:00-12:00 / Fermé" value="{{$editAgence['hours_weekend']}}"></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Logo et description
+                </h2>
+                <div class="row g-3">
+
+                    <div class="col-sm-6">
+                        <h5>Description</h5>
+                        <x-input type="text" class="form-control" name="alt"
+                                 placeholder="Description balise Alt" value="{{$editAgence['alt']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Lien du logo</h5>
+                        <x-input type="text" class="form-control" name="logo"
+                                 placeholder="./../logo.png" value="{{$editAgence['logo']}}"></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
 
                 <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,<strong>cliquez
                         sur
@@ -50,7 +156,7 @@
         </form>
         <div class="container text-center">
             <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-            <form class="delete-onglet" action="/bo-groupe-mo/header/delete/{{$editTab['id']}}"
+            <form class="delete-agence" action="/bo-groupe-mo/agence/delete/{{$editAgence['id']}}"
                   method="post">
                 @method('DELETE')
                 @csrf

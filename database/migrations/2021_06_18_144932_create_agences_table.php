@@ -6,11 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateAgencesTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+
     public function up()
     {
         Schema::create('agences', function (Blueprint $table) {
@@ -34,11 +30,6 @@ class CreateAgencesTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::dropIfExists('agences');
