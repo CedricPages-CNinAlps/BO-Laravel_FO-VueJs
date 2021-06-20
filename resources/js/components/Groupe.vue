@@ -12,6 +12,14 @@
                 </v-card-text>
             </v-card>
 
+            <v-container class="section-activity">
+                <BlocActivity
+                    v-for="activity in activitiesList"
+                    :key="activity.id"
+                    :titleActivity="activity.name"
+                    :contentActivity="activity.description"/>
+            </v-container>
+
             <v-container class="section-agency">
                 <BlocAgence v-for="agence in agencesList"
                             :key="agence.id"
@@ -26,18 +34,30 @@
 
 <script>
 import BlocAgence from "./subcomponents/BlocAgence";
+import BlocActivity from "./subcomponents/BlocActivity";
 
 export default {
     name: "Groupe",
-    components: {BlocAgence},
+    components: {BlocAgence,BlocActivity},
     data: () => ({
         agencesList: {},
+        activitiesList: {},
     }),
     created() {
-        axios.get('http://127.0.0.1:8000/agencesList')
-            .then(response => this.agencesList = response.data)
-            .catch(error => console.log(error))
+
+        axios.all([
+            axios.get('http://127.0.0.1:8000/agencesList'),
+            axios.get('http://127.0.0.1:8000/activitiesList')
+        ])
+            .then(
+                axios.spread((agencesListResponse, activitiesListResponse) => {
+                    this.agencesList = agencesListResponse.data;
+                    this.activitiesList = activitiesListResponse.data;
+                })
+            )
     },
+
+
 }
 </script>
 

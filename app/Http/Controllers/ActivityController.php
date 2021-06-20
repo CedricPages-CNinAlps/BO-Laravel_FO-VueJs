@@ -19,7 +19,7 @@ class ActivityController extends Controller
     public function manageActivities()
     {
         $activities = Activity::all();
-        return view('contents.activity.manageActivity', ['activities' => $activities]);
+        return view('contents.activity.manageActivities', ['activities' => $activities]);
     }
 
     // Méthode pour appeler la page d'ajout
