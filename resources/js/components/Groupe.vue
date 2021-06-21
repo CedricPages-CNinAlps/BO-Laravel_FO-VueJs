@@ -12,6 +12,31 @@
                 </v-card-text>
             </v-card>
 
+            <v-container class="section-team">
+                <v-card-text class="body-1 grey--text text--darken-1">
+                    Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At
+                    impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit
+                    amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit
+                    incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam
+                    forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare
+                    assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis
+                    maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum,
+                    ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id,
+                    ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent
+                    admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis
+                    cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum
+                    dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus
+                    detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.
+                </v-card-text>
+                <BlocTeam
+                    v-for="team in teamsList"
+                    :key="team.id"
+                    :team-name="team.name"
+                    :img="team.img"
+                    :alt="team.alt"
+                    :teams="team.employees"/>
+            </v-container>
+
             <v-container class="section-activity">
                 <BlocActivity
                     v-for="activity in activitiesList"
@@ -35,24 +60,28 @@
 <script>
 import BlocAgence from "./subcomponents/BlocAgence";
 import BlocActivity from "./subcomponents/BlocActivity";
+import BlocTeam from "./subcomponents/BlocTeam";
 
 export default {
     name: "Groupe",
-    components: {BlocAgence,BlocActivity},
+    components: {BlocAgence,BlocActivity, BlocTeam},
     data: () => ({
         agencesList: {},
         activitiesList: {},
+        teamsList: {},
     }),
     created() {
 
         axios.all([
             axios.get('http://127.0.0.1:8000/agencesList'),
-            axios.get('http://127.0.0.1:8000/activitiesList')
+            axios.get('http://127.0.0.1:8000/activitiesList'),
+            axios.get('http://127.0.0.1:8000/teamsList')
         ])
             .then(
-                axios.spread((agencesListResponse, activitiesListResponse) => {
+                axios.spread((agencesListResponse, activitiesListResponse, teamsListResponse) => {
                     this.agencesList = agencesListResponse.data;
                     this.activitiesList = activitiesListResponse.data;
+                    this.teamsList = teamsListResponse.data;
                 })
             )
     },
