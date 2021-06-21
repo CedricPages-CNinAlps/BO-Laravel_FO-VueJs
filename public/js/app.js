@@ -4328,6 +4328,14 @@ __webpack_require__.r(__webpack_exports__);
       "function": String,
       avatar: String,
       alt: String
+    },
+    employeeList: {}
+  },
+  computed: {
+    compareList: function compareList() {
+      if (this.id === this.employees.teams_id) {
+        return this.employeeList = this.employees;
+      }
     }
   }
 });
@@ -42391,7 +42399,7 @@ var render = function() {
             _vm._v("\n            " + _vm._s(_vm.teamName) + "\n        ")
           ]),
           _vm._v(" "),
-          _vm._l(_vm.employees, function(employee) {
+          _vm._l(_vm.compareList, function(employee) {
             return _c(
               "v-list-item",
               { key: employee.id, staticClass: "list-team" },
@@ -42399,14 +42407,12 @@ var render = function() {
                 _c(
                   "v-list-item-avatar",
                   [
-                    _vm.id === employee.teams_id
-                      ? _c("v-img", {
-                          attrs: {
-                            alt: employee.alt + " avatar",
-                            src: employee.avatar
-                          }
-                        })
-                      : _vm._e()
+                    _c("v-img", {
+                      attrs: {
+                        alt: employee.alt + " avatar",
+                        src: employee.avatar
+                      }
+                    })
                   ],
                   1
                 ),
@@ -42415,19 +42421,17 @@ var render = function() {
                   "v-list-item-content",
                   { staticClass: "name-list-team grey--text text--darken-1" },
                   [
-                    _vm.id === employee.teams_id
-                      ? _c("v-list-item-title", {
-                          domProps: {
-                            textContent: _vm._s(
-                              employee.first_name +
-                                " " +
-                                employee.last_name +
-                                " - " +
-                                employee.function
-                            )
-                          }
-                        })
-                      : _vm._e()
+                    _c("v-list-item-title", {
+                      domProps: {
+                        textContent: _vm._s(
+                          employee.first_name +
+                            " " +
+                            employee.last_name +
+                            " - " +
+                            employee.function
+                        )
+                      }
+                    })
                   ],
                   1
                 )

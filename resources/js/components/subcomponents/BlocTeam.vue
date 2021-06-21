@@ -18,24 +18,24 @@
             </v-list-item-title>
 
             <v-list-item class="list-team"
-                         v-for="employee in employees"
+                         v-for="employee in compareList"
                          :key="employee.id"
             >
-                <v-list-item-avatar>
-                    <v-img
-                        v-if="id === employee.teams_id"
-                        :alt="`${employee.alt} avatar`"
-                        :src="employee.avatar"
-                    ></v-img>
-                </v-list-item-avatar>
+                    <v-list-item-avatar>
+                        <v-img
+                            :alt="`${employee.alt} avatar`"
+                            :src="employee.avatar"
+                        ></v-img>
+                    </v-list-item-avatar>
 
-                <v-list-item-content class="name-list-team grey--text text--darken-1">
-                    <v-list-item-title v-if="id === employee.teams_id"
-                                       v-text='employee.first_name + " " + employee.last_name + " - " + employee.function'
-                    ></v-list-item-title>
-                </v-list-item-content>
+                    <v-list-item-content class="name-list-team grey--text text--darken-1">
+                        <v-list-item-title
+                            v-text='employee.first_name + " " + employee.last_name + " - " + employee.function'
+                        ></v-list-item-title>
+                    </v-list-item-content>
 
             </v-list-item>
+
         </v-list>
 
     </v-card>
@@ -57,34 +57,42 @@ export default {
             avatar: String,
             alt: String
         },
+        employeeList: {},
     },
+    computed:{
+        compareList() {
+            if(this.id === this.employees.teams_id){
+                return this.employeeList = this.employees
+            }
+        }
+    }
 }
 </script>
 
 <style lang="scss" scoped>
 
-.team-bloc{
+.team-bloc {
     margin-top: 20px;
     margin-bottom: 20px;
 }
 
-.title-team{
+.title-team {
     display: flex;
     justify-content: center;
     padding-bottom: 10px;
     padding-top: 10px;
 }
 
-.name-list-team{
+.name-list-team {
     padding-left: 20px;
 }
 
 @media only screen and (min-width: 800px) {
-    .list-team{
+    .list-team {
         padding-left: 50px;
     }
 
-    .team-bloc{
+    .team-bloc {
         max-width: 350px !important;
     }
 }
