@@ -34,7 +34,7 @@
 
             <div class="col-sm-12">
                 <h3>Visuel</h3>
-                <img src="{{ $newTeam['img'] }}">
+                <img class="up rounded-md shadow-md" src="{{ $newTeam['img'] }}">
             </div>
 
         </div>

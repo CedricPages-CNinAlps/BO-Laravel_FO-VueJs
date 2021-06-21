@@ -36,7 +36,7 @@
 
                 <div class="col-sm-12">
                     <h3>Visuel</h3>
-                    <img src="{{ $updateTeam['img'] }}">
+                    <img class="up rounded-md shadow-md" src="{{ $updateTeam['img'] }}">
                 </div>
 
             </div>

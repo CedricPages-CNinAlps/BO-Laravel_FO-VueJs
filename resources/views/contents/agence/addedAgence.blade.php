@@ -116,6 +116,11 @@
                     <p class="up rounded-md shadow-md">{{ $newAgence['logo'] }}</p>
                 </div>
 
+                <div class="col-sm-12">
+                    <h3>Visuel</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $newAgence['logo'] }}">
+                </div>
+
             </div>
 
             <hr class="my-5">
