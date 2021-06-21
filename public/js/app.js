@@ -4034,6 +4034,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 
 
@@ -4048,16 +4049,18 @@ __webpack_require__.r(__webpack_exports__);
     return {
       agencesList: {},
       activitiesList: {},
-      teamsList: {}
+      teamsList: {},
+      employeesList: {}
     };
   },
   created: function created() {
     var _this = this;
 
-    axios.all([axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/activitiesList'), axios.get('http://127.0.0.1:8000/teamsList')]).then(axios.spread(function (agencesListResponse, activitiesListResponse, teamsListResponse) {
+    axios.all([axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/activitiesList'), axios.get('http://127.0.0.1:8000/teamsList'), axios.get('http://127.0.0.1:8000/employeesList')]).then(axios.spread(function (agencesListResponse, activitiesListResponse, teamsListResponse, employeesListResponse) {
       _this.agencesList = agencesListResponse.data;
       _this.activitiesList = activitiesListResponse.data;
       _this.teamsList = teamsListResponse.data;
+      _this.employeesList = employeesListResponse.data;
     }));
   }
 });
@@ -4308,16 +4311,23 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocTeam",
   props: {
+    id: Number,
     img: String,
     alt: String,
     teamName: String,
     employees: {
+      teams_id: Number,
+      first_name: String,
+      last_name: String,
+      "function": String,
       avatar: String,
-      name: String,
-      "function": String
+      alt: String
     }
   }
 });
@@ -42022,7 +42032,7 @@ var render = function() {
                     "team-name": team.name,
                     img: team.img,
                     alt: team.alt,
-                    teams: team.employees
+                    employees: _vm.employeesList
                   }
                 })
               })
@@ -42381,17 +42391,22 @@ var render = function() {
             _vm._v("\n            " + _vm._s(_vm.teamName) + "\n        ")
           ]),
           _vm._v(" "),
-          _vm._l(_vm.teams, function(team) {
+          _vm._l(_vm.employees, function(employee) {
             return _c(
               "v-list-item",
-              { key: team.name, staticClass: "list-team" },
+              { key: employee.id, staticClass: "list-team" },
               [
                 _c(
                   "v-list-item-avatar",
                   [
-                    _c("v-img", {
-                      attrs: { alt: team.title + " avatar", src: team.avatar }
-                    })
+                    _vm.id === employee.teams_id
+                      ? _c("v-img", {
+                          attrs: {
+                            alt: employee.alt + " avatar",
+                            src: employee.avatar
+                          }
+                        })
+                      : _vm._e()
                   ],
                   1
                 ),
@@ -42400,11 +42415,19 @@ var render = function() {
                   "v-list-item-content",
                   { staticClass: "name-list-team grey--text text--darken-1" },
                   [
-                    _c("v-list-item-title", {
-                      domProps: {
-                        textContent: _vm._s(team.name + " - " + team.function)
-                      }
-                    })
+                    _vm.id === employee.teams_id
+                      ? _c("v-list-item-title", {
+                          domProps: {
+                            textContent: _vm._s(
+                              employee.first_name +
+                                " " +
+                                employee.last_name +
+                                " - " +
+                                employee.function
+                            )
+                          }
+                        })
+                      : _vm._e()
                   ],
                   1
                 )

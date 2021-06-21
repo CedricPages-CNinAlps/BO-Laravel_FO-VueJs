@@ -34,7 +34,8 @@
                     :team-name="team.name"
                     :img="team.img"
                     :alt="team.alt"
-                    :teams="team.employees"/>
+                    :employees="employeesList"
+                    />
             </v-container>
 
             <v-container class="section-activity">
@@ -69,19 +70,22 @@ export default {
         agencesList: {},
         activitiesList: {},
         teamsList: {},
+        employeesList: {},
     }),
     created() {
 
         axios.all([
             axios.get('http://127.0.0.1:8000/agencesList'),
             axios.get('http://127.0.0.1:8000/activitiesList'),
-            axios.get('http://127.0.0.1:8000/teamsList')
+            axios.get('http://127.0.0.1:8000/teamsList'),
+            axios.get('http://127.0.0.1:8000/employeesList'),
         ])
             .then(
-                axios.spread((agencesListResponse, activitiesListResponse, teamsListResponse) => {
+                axios.spread((agencesListResponse, activitiesListResponse, teamsListResponse, employeesListResponse) => {
                     this.agencesList = agencesListResponse.data;
                     this.activitiesList = activitiesListResponse.data;
                     this.teamsList = teamsListResponse.data;
+                    this.employeesList = employeesListResponse.data;
                 })
             )
     },

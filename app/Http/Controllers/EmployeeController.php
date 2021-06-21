@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Models\Team;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,8 @@ class EmployeeController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.employee.addEmployee');
+        $teams = Team::all();
+        return view('contents.employee.addEmployee', ['teams' => $teams]);
     }
 
     // Méthode montrant l'ajout
@@ -46,7 +48,8 @@ class EmployeeController extends Controller
     public function edit($id)
     {
         $editEmployee = Employee::find($id);
-        return view('contents.employee.editEmployee', ['editEmployee' => $editEmployee]);
+        $teams = Team::all();
+        return view('contents.employee.editEmployee', ['editEmployee' => $editEmployee], ['teams' => $teams]);
     }
 
     // Méthode montrant la mise à jour

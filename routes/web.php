@@ -5,6 +5,7 @@ use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\AgenceController;
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\EmployeeController;
 
 
 /*
@@ -21,6 +22,8 @@ Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
 Route::get('/agencesList', [AgenceController::class, 'index']);
 Route::get('/activitiesList', [ActivityController::class, 'index']);
 Route::get('/teamsList', [TeamController::class, 'index']);
+Route::get('/employeesList', [EmployeeController::class, 'index']);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -77,7 +80,7 @@ Route::put('/bo-groupe-mo/activity/update/{id}', [ActivityController::class, 'up
 Route::delete('/bo-groupe-mo/activity/delete/{id}', [ActivityController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-activity');
 
-/* Routes ACTIVITES */
+/* Routes TEAMS */
 Route::get('/bo-groupe-mo/team/manage', [TeamController::class, 'manageTeams'])
     ->middleware(['auth'])->name('teams-manage');
 Route::get('/bo-groupe-mo/team/add', [TeamController::class, 'create'])
@@ -90,5 +93,19 @@ Route::put('/bo-groupe-mo/team/update/{id}', [TeamController::class, 'update'])
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/team/delete/{id}', [TeamController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-team');
+
+/* Routes EMPLOYEES */
+Route::get('/bo-groupe-mo/employee/manage', [EmployeeController::class, 'manageEmployees'])
+    ->middleware(['auth'])->name('employees-manage');
+Route::get('/bo-groupe-mo/employee/add', [EmployeeController::class, 'create'])
+    ->middleware(['auth'])->name('add-employee');
+Route::post('/bo-groupe-mo/employee/add', [EmployeeController::class, 'show'])
+    ->middleware(['auth'])->name('added-employee');
+Route::get('/bo-groupe-mo/employee/edit/{id}', [EmployeeController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-employee');
+Route::put('/bo-groupe-mo/employee/update/{id}', [EmployeeController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/employee/delete/{id}', [EmployeeController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-employee');
 
 require __DIR__.'/auth.php';

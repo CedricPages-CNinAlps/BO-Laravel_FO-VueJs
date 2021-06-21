@@ -18,18 +18,21 @@
             </v-list-item-title>
 
             <v-list-item class="list-team"
-                         v-for="team in teams"
-                         :key="team.name"
+                         v-for="employee in employees"
+                         :key="employee.id"
             >
                 <v-list-item-avatar>
                     <v-img
-                        :alt="`${team.alt} avatar`"
-                        :src="team.avatar"
+                        v-if="id === employee.teams_id"
+                        :alt="`${employee.alt} avatar`"
+                        :src="employee.avatar"
                     ></v-img>
                 </v-list-item-avatar>
 
                 <v-list-item-content class="name-list-team grey--text text--darken-1">
-                    <v-list-item-title v-text='team.first_name + " " + team.last_name + " - " + team.function'></v-list-item-title>
+                    <v-list-item-title v-if="id === employee.teams_id"
+                                       v-text='employee.first_name + " " + employee.last_name + " - " + employee.function'
+                    ></v-list-item-title>
                 </v-list-item-content>
 
             </v-list-item>
@@ -42,14 +45,16 @@
 export default {
     name: "BlocTeam",
     props: {
+        id: Number,
         img: String,
         alt: String,
         teamName: String,
         employees: {
-            avatar: String,
+            teams_id: Number,
             first_name: String,
             last_name: String,
             function: String,
+            avatar: String,
             alt: String
         },
     },
