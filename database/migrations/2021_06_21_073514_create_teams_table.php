@@ -15,9 +15,9 @@ class CreateTeamsTable extends Migration
     {
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
-            $table->string('team_name',255);
-            $table->string('team_img',255)->nullable();
-            $table->string('team_alt',255)->nullable();
+            $table->string('name',255);
+            $table->string('img',255)->nullable();
+            $table->string('alt',255)->nullable();
             $table->timestamps();
         });
     }

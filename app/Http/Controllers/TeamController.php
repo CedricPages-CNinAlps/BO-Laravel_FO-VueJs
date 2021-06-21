@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Team;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+
+class TeamController extends Controller
+{
+
+    public function index()
+    {
+        $teams = Team::all();
+        return response()->json($teams);
+    }
+
+    // Méthode pour le back-office
+    public function manageTeams()
+    {
+        $teams = Team::all();
+        return view('contents.team.manageTeams', ['teams' => $teams]);
+    }
+
+    // Méthode pour appeler la page d'ajout
+    public function create()
+    {
+        return view('contents.team.addTeam');
+    }
+
+    // Méthode montrant l'ajout
+    public function show(Request $request)
+    {
+        $newTeam = new Team;
+        $newTeam->name = $request->input('name');
+        $newTeam->description = $request->input('description');
+        $newTeam->save();
+        return view('contents.team.addedTeam', ['newTeam' => $newTeam]);
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $editTeam = Team::find($id);
+        return view('contents.team.editTeam', ['editTeam' => $editTeam]);
+    }
+
+    // Méthode montrant la mise à jour
+    public function update(Request $request, $id)
+    {
+        $updateTeam = Team::find($id);
+        $updateTeam->name = $request->input('name');
+        $updateTeam->description = $request->input('description');
+        $updateTeam->save();
+        return view('contents.team.editedTeam', ['updateTeam' => $updateTeam]);
+    }
+
+    // Méthode de confirmation de suppression
+    public function destroy($id)
+    {
+        $deleteTeam = Team::find($id);
+        $deleteTeam->delete();
+        return view('contents.team.teamDelete', ['id' => $id]);
+    }
+}
