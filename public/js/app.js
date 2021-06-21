@@ -41766,12 +41766,12 @@ var render = function() {
           _c(
             "v-container",
             { staticClass: "section-activity" },
-            _vm._l(_vm.activitiesList, function(activite) {
+            _vm._l(_vm.activitiesList, function(activity) {
               return _c("BlocActivity", {
-                key: activite.id,
+                key: activity.id,
                 attrs: {
-                  titleActivity: activite.name,
-                  contentActivity: activite.description
+                  titleActivity: activity.name,
+                  contentActivity: activity.description
                 }
               })
             }),
