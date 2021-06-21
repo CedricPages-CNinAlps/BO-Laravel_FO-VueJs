@@ -33,7 +33,8 @@ class TeamController extends Controller
     {
         $newTeam = new Team;
         $newTeam->name = $request->input('name');
-        $newTeam->description = $request->input('description');
+        $newTeam->img = $request->input('img');
+        $newTeam->alt = $request->input('alt');
         $newTeam->save();
         return view('contents.team.addedTeam', ['newTeam' => $newTeam]);
     }
@@ -50,7 +51,8 @@ class TeamController extends Controller
     {
         $updateTeam = Team::find($id);
         $updateTeam->name = $request->input('name');
-        $updateTeam->description = $request->input('description');
+        $updateTeam->img = $request->input('img');
+        $updateTeam->alt = $request->input('alt');
         $updateTeam->save();
         return view('contents.team.editedTeam', ['updateTeam' => $updateTeam]);
     }
