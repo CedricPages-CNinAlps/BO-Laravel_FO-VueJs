@@ -20,6 +20,7 @@ Route::get('/', function () {
 Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
 Route::get('/agencesList', [AgenceController::class, 'index']);
 Route::get('/activitiesList', [ActivityController::class, 'index']);
+Route::get('/teamsList', [TeamController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
