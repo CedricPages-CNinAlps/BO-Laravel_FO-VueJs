@@ -23,13 +23,13 @@
             >
                 <v-list-item-avatar>
                     <v-img
-                        :alt="`${team.title} avatar`"
+                        :alt="`${team.alt} avatar`"
                         :src="team.avatar"
                     ></v-img>
                 </v-list-item-avatar>
 
                 <v-list-item-content class="name-list-team grey--text text--darken-1">
-                    <v-list-item-title v-text='team.name + " - " + team.function'></v-list-item-title>
+                    <v-list-item-title v-text='team.first_name + " " + team.last_name + " - " + team.function'></v-list-item-title>
                 </v-list-item-content>
 
             </v-list-item>
@@ -47,8 +47,10 @@ export default {
         teamName: String,
         employees: {
             avatar: String,
-            name: String,
-            function: String
+            first_name: String,
+            last_name: String,
+            function: String,
+            alt: String
         },
     },
 }
