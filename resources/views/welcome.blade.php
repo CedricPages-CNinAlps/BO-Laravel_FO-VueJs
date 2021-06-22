@@ -42,7 +42,7 @@
 
 <main class="form-signin">
     @if (Route::has('login'))
-            <img class="mb-6 logo-welcome" src="./../assets/Groupe_MO.png" alt="Logo du Groupe MO" height="250px" width="250px">
+            <img class="mb-6 logo-welcome" src="/assets/logos/Groupe_MO.png" alt="Logo du Groupe MO" height="250px" width="250px">
         <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe MO</h1>
         <div class="form-floating">
             @auth
