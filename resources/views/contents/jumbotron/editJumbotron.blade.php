@@ -24,7 +24,7 @@
                 </h2>
 
                 <div class="row g-3">
-                    <div class="col-sm-12">
+                    <div class="col-sm-6">
                         <h5>Pages de rattachement</h5>
                         <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md">
                             <option value="{{$editJumbotron['header_onglets_id']}}">{{$editJumbotron['header_onglets_id']}}</option>
@@ -35,15 +35,15 @@
 
                     </div>
 
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                         <h5>Titre</h5>
                         <x-input type="text" class="form-control" name="title" placeholder="Titre"
                                  value="{{$editJumbotron['title']}}" required></x-input>
                     </div>
 
-                    <div class="col-sm-4">
+                    <div class="col-sm-12">
                         <h5>Contenu</h5>
-                        <x-input type="text" class="form-control" name="content" placeholder="Contenu"
+                        <x-input type="textarea" class="form-control" name="content" placeholder="Contenu"
                                  value="{{$editJumbotron['content']}}" required></x-input>
                     </div>
 

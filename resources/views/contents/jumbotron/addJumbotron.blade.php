@@ -21,7 +21,7 @@
                 </h2>
                 <div class="row g-3">
 
-                    <div class="col-sm-12">
+                    <div class="col-sm-6">
                         <x-label for="header_onglets_id" class="form-label">Page de rattachement</x-label>
                         <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md">
                             <option value="">Choisir la page de rattachement .....</option>
@@ -31,14 +31,14 @@
                         </select>
                     </div>
 
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                         <x-label for="title" class="form-label">Titre</x-label>
                         <x-input type="text" class="form-control" name="title" placeholder="Titre" required></x-input>
                     </div>
 
-                    <div class="col-sm-4">
+                    <div class="col-sm-12">
                         <x-label for="content" class="form-label">Contenu</x-label>
-                        <x-input type="text" class="form-control" name="content" placeholder="Contenu" required></x-input>
+                        <x-input type="textarea" class="form-control" name="content" placeholder="Contenu" required></x-input>
                     </div>
 
                     <div class="col-sm-6">

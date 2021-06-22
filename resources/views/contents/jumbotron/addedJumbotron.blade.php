@@ -16,18 +16,18 @@
             Informations générales
         </h2>
 
-        <div class="row g-3">
+        <div class="row g-6">
             <div class="col-sm-3">
                 <h3>Page de rattachement</h3>
                 <p class="up rounded-md shadow-md">{{ $newJumbotron['header_onglets_id'] }}</p>
             </div>
 
-            <div class="col-sm-3">
+            <div class="col-sm-6">
                 <h3>Titre</h3>
                 <p class="up rounded-md shadow-md">{{ $newJumbotron['title'] }}</p>
             </div>
 
-            <div class="col-sm-3">
+            <div class="col-sm-12">
                 <h3>Contenu</h3>
                 <p class="up rounded-md shadow-md">{{ $newJumbotron['content'] }}</p>
             </div>

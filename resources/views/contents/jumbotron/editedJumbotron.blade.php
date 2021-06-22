@@ -19,17 +19,17 @@
             </h2>
 
             <div class="row g-3">
-                <div class="col-sm-3">
+                <div class="col-sm-6">
                     <h3>Page de rattachement</h3>
                     <p class="up rounded-md shadow-md">{{ $updateJumbotron['header_onglets_id'] }}</p>
                 </div>
 
-                <div class="col-sm-3">
+                <div class="col-sm-6">
                     <h3>Titre</h3>
                     <p class="up rounded-md shadow-md">{{ $updateJumbotron['title'] }}</p>
                 </div>
 
-                <div class="col-sm-3">
+                <div class="col-sm-12">
                     <h3>Contenu</h3>
                     <p class="up rounded-md shadow-md">{{ $updateJumbotron['content'] }}</p>
                 </div>
