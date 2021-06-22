@@ -14,6 +14,7 @@
             <v-container class="section-map-agency">
                 <BlocMap
                     :agencies="agencesList"
+                    :chantiers="chantiersList"
                 />
             </v-container>
 
@@ -47,11 +48,19 @@ export default {
     components: {BlocAgenceDetail, BlocMap},
     data: () => ({
         agencesList: {},
+        chantiersList: {},
     }),
     created() {
-        axios.get('http://127.0.0.1:8000/agencesList')
-            .then(response => this.agencesList = response.data)
-            .catch(error => console.log(error))
+        axios.all([
+            axios.get('http://127.0.0.1:8000/agencesList'),
+            axios.get('http://127.0.0.1:8000/chantiersList'),
+        ])
+            .then(
+                axios.spread((agencesListResponse, chantiersListResponse) => {
+                    this.agencesList = agencesListResponse.data;
+                    this.chantiersList = chantiersListResponse.data;
+                })
+            )
     },
 }
 </script>

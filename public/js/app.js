@@ -3878,6 +3878,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -3888,17 +3889,17 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      agencesList: {}
+      agencesList: {},
+      chantiersList: {}
     };
   },
   created: function created() {
     var _this = this;
 
-    axios.get('http://127.0.0.1:8000/agencesList').then(function (response) {
-      return _this.agencesList = response.data;
-    })["catch"](function (error) {
-      return console.log(error);
-    });
+    axios.all([axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/chantiersList')]).then(axios.spread(function (agencesListResponse, chantiersListResponse) {
+      _this.agencesList = agencesListResponse.data;
+      _this.chantiersList = chantiersListResponse.data;
+    }));
   }
 });
 
@@ -4360,7 +4361,8 @@ __webpack_require__.r(__webpack_exports__);
     LControlScale: vue2_leaflet__WEBPACK_IMPORTED_MODULE_6__.default
   },
   props: {
-    agencies: Object
+    agencies: Object,
+    chantiers: Object
   },
   data: function data() {
     return {
@@ -56238,7 +56240,14 @@ var render = function() {
           _c(
             "v-container",
             { staticClass: "section-map-agency" },
-            [_c("BlocMap", { attrs: { agencies: _vm.agencesList } })],
+            [
+              _c("BlocMap", {
+                attrs: {
+                  agencies: _vm.agencesList,
+                  chantiers: _vm.chantiersList
+                }
+              })
+            ],
             1
           ),
           _vm._v(" "),
@@ -56825,6 +56834,42 @@ var render = function() {
           }),
           _vm._v(" "),
           _c("LTileLayer", { attrs: { url: _vm.url } }),
+          _vm._v(" "),
+          _vm._l(_vm.chantiers, function(chantier) {
+            return _c(
+              "LCircleMarker",
+              {
+                key: chantier.id,
+                attrs: {
+                  "lat-lng": [chantier.latitude, chantier.longitude],
+                  radius: _vm.circle.radius,
+                  color:
+                    chantier.agence === "CMO"
+                      ? _vm.circle.colorCMO
+                      : chantier.agence === "DMO"
+                      ? _vm.circle.colorDMO
+                      : chantier.agence === "EMO"
+                      ? _vm.circle.colorEMO
+                      : _vm.circle.colorMO,
+                  fillColor:
+                    chantier.agence === "CMO"
+                      ? _vm.circle.colorCMO
+                      : chantier.agence === "DMO"
+                      ? _vm.circle.colorDMO
+                      : chantier.agence === "EMO"
+                      ? _vm.circle.colorEMO
+                      : _vm.circle.colorMO,
+                  fillOpacity: "1"
+                }
+              },
+              [
+                _c("LTooltip", [
+                  _vm._v("Chantiers fournis par " + _vm._s(chantier.agence))
+                ])
+              ],
+              1
+            )
+          }),
           _vm._v(" "),
           _vm._l(_vm.agencies, function(agency) {
             return _c(
