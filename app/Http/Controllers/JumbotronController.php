@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HeaderOnglet;
 use App\Models\Jumbotron;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -25,7 +26,8 @@ class JumbotronController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.jumbotron.addJumbotron');
+        $onglets = HeaderOnglet::all();
+        return view('contents.jumbotron.addJumbotron', ['onglets' => $onglets]);
     }
 
     // Méthode montrant l'ajout
@@ -45,7 +47,8 @@ class JumbotronController extends Controller
     public function edit($id)
     {
         $editJumbotron = Jumbotron::find($id);
-        return view('contents.jumbotron.editJumbotron', ['editJumbotron' => $editJumbotron]);
+        $onglets = HeaderOnglet::all();
+        return view('contents.jumbotron.editJumbotron', ['editJumbotron' => $editJumbotron], ['onglets' => $onglets]);
     }
 
     // Méthode montrant la mise à jour

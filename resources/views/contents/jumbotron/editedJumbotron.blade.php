@@ -1,17 +1,17 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Confirmation de modification d\' un collaborateur') }}
+            {{ __('Confirmation de modification d\' un jumbotron') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/employee/manage"
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/jumbotron/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Collaborateur {{$updateEmployee['name']}} mis à
+            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Jumbotron {{$updateJumbotron['name']}} mis à
                 jour</h1>
 
             <h2 class="font-semibold text-l text-gray-800 leading-tight">
@@ -20,39 +20,34 @@
 
             <div class="row g-3">
                 <div class="col-sm-3">
-                    <h3>N° d'équipe</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateEmployee['teams_id'] }}</p>
+                    <h3>Page de rattachement</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateJumbotron['header_onglets_id'] }}</p>
                 </div>
 
                 <div class="col-sm-3">
-                    <h3>Prénom</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateEmployee['first_name'] }}</p>
+                    <h3>Titre</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateJumbotron['title'] }}</p>
                 </div>
 
                 <div class="col-sm-3">
-                    <h3>Nom</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateEmployee['last_name'] }}</p>
-                </div>
-
-                <div class="col-sm-3">
-                    <h3>Fonction</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateEmployee['function'] }}</p>
+                    <h3>Contenu</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateJumbotron['content'] }}</p>
                 </div>
 
                 <div class="col-sm-6">
-                    <h3>Lien du portrait</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateEmployee['img'] }}</p>
+                    <h3>Lien de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateJumbotron['img'] }}</p>
                 </div>
 
 
                 <div class="col-sm-6">
-                    <h3>Description du portrait</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateEmployee['alt'] }}</p>
+                    <h3>Description de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateJumbotron['alt'] }}</p>
                 </div>
 
                 <div class="col-sm-6">
                     <h3>Visuel</h3>
-                    <img class="up rounded-md shadow-md" src="{{ $updateEmployee['img'] }}">
+                    <img class="up rounded-md shadow-md" src="{{ $updateJumbotron['img'] }}">
                 </div>
 
             </div>
@@ -63,7 +58,7 @@
 
     <div class="container text-center">
         <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-        <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$updateEmployee['id']}}"
+        <form class="delete-jumbotron" action="/bo-groupe-mo/jumbotron/delete/{{$updateJumbotron['id']}}"
               method="post">
             @method('DELETE')
             @csrf

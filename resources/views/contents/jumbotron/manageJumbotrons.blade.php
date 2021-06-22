@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Interface récapitulative des données des collaborateurs') }}
+            {{ __('Interface récapitulative des données des jumbotron') }}
         </h2>
     </x-slot>
 
@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/employee/add">Nouveau collaborateur</a>
+        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/jumbotron/add">Nouveau jumbotron</a>
 
         <div class="table-manage">
             <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
@@ -18,22 +18,21 @@
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
-                <th>Team ID</th>
-                <th>Prénom</th>
-                <th>Nom</th>
-                <th>Fonction</th>
-                <th>Lien portrait</th>
-                <th>Description portrait</th>
+                <th>Header ID</th>
+                <th>Titre</th>
+                <th>Contenu</th>
+                <th>Lien image</th>
+                <th>Description image</th>
                 <th>Visuel</th>
 
                 </thead>
 
-                @foreach ($employees as $employee)
+                @foreach ($jumbotrons as $jumbotron)
                     <tbody>
-                    <td class="text-center" style="width: 60px">{{$employee['id']}}</td>
+                    <td class="text-center" style="width: 60px">{{$jumbotron['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
-                           href="/bo-groupe-mo/employee/edit/{{$employee['id']}}">
+                           href="/bo-groupe-mo/jumbotron/edit/{{$jumbotron['id']}}">
                             <svg height="30" viewBox="0 -1 401.52289 401" width="30" xmlns="http://www.w3.org/2000/svg"
                                  fill="green">
                                 <path
@@ -45,7 +44,7 @@
                         </a>
                     </td>
                     <td style="width: 60px">
-                        <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$employee['id']}}"
+                        <form class="delete-jumbotron" action="/bo-groupe-mo/jumbotron/delete/{{$jumbotron['id']}}"
                               method="post">
                             @method('DELETE')
                             @csrf
@@ -73,13 +72,12 @@
                             </button>
                         </form>
                     </td>
-                    <td>{{$employee['teams_id']}}</td>
-                    <td>{{$employee['first_name']}}</td>
-                    <td>{{$employee['last_name']}}</td>
-                    <td>{{$employee['function']}}</td>
-                    <td>{{$employee['alt']}}</td>
-                    <td>{{$employee['img']}}</td>
-                    <td><img src="{{$employee['img']}}" width="100px"></td>
+                    <td>{{$jumbotron['header_onglets_id']}}</td>
+                    <td>{{$jumbotron['title']}}</td>
+                    <td>{{$jumbotron['content']}}</td>
+                    <td>{{$jumbotron['alt']}}</td>
+                    <td>{{$jumbotron['img']}}</td>
+                    <td><img src="{{$jumbotron['img']}}" width="100px"></td>
                     </tbody>
                 @endforeach
 

@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Confirmation d\'ajout d\'un collaborateur') }}
+            {{ __('Confirmation d\'ajout d\'un jumbotron') }}
         </h2>
     </x-slot>
 
@@ -9,7 +9,7 @@
     <section class="container text-center">
 
         <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
-            Nouveau : {{ $newEmployee['last_name'] }} {{ $newEmployee['first_name'] }}
+            Nouveau : {{ $newJumbotron['title'] }}
         </h1>
 
         <h2 class="font-semibold text-l text-gray-800 leading-tight">
@@ -18,39 +18,35 @@
 
         <div class="row g-3">
             <div class="col-sm-3">
-                <h3>Equipe</h3>
-                <p class="up rounded-md shadow-md">{{ $newEmployee['teams_id'] }}</p>
+                <h3>Page de rattachement</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['header_onglets_id'] }}</p>
             </div>
 
             <div class="col-sm-3">
-                <h3>Prénom</h3>
-                <p class="up rounded-md shadow-md">{{ $newEmployee['first_name'] }}</p>
+                <h3>Titre</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['title'] }}</p>
             </div>
 
             <div class="col-sm-3">
-                <h3>Nom</h3>
-                <p class="up rounded-md shadow-md">{{ $newEmployee['last_name'] }}</p>
-            </div>
-
-            <div class="col-sm-3">
-                <h3>Fonction</h3>
-                <p class="up rounded-md shadow-md">{{ $newEmployee['function'] }}</p>
-            </div>
-
-            <div class="col-sm-6">
-                <h3>Lien du portrait</h3>
-                <p class="up rounded-md shadow-md">{{ $newEmployee['img'] }}</p>
+                <h3>Contenu</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['content'] }}</p>
             </div>
 
 
             <div class="col-sm-6">
-                <h3>Description du portrait</h3>
-                <p class="up rounded-md shadow-md">{{ $newEmployee['alt'] }}</p>
+                <h3>Lien de l'image</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['img'] }}</p>
+            </div>
+
+
+            <div class="col-sm-6">
+                <h3>Description de l'image</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['alt'] }}</p>
             </div>
 
             <div class="col-sm-6">
                 <h3>Visuel</h3>
-                <img class="up rounded-md shadow-md" src="{{ $newEmployee['img'] }}">
+                <img class="up rounded-md shadow-md" src="{{ $newJumbotron['img'] }}">
             </div>
 
         </div>
@@ -59,7 +55,7 @@
 
         <section class="container text-center">
             <a class="comeback btn btn-primary" role="button" type="button"
-               href="/bo-groupe-mo/employee/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+               href="/bo-groupe-mo/jumbotron/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
         </section>
 
 

@@ -1,19 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations d\'un collaborateur') }}
+            {{ __('Editer les informations d\'un jumbotron') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/employee/manage"
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/jumbotron/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Collaborateur {{$editEmployee['first_name']}} {{$editEmployee['last_name']}} édition</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Jumbotron {{$editJumbotron['title']}} édition</h1>
 
-        <form class="manage-employee" action="/bo-groupe-mo/employee/update/{{$editEmployee['id']}}" method="post">
+        <form class="manage-jumbotron" action="/bo-groupe-mo/jumbotron/update/{{$editJumbotron['id']}}" method="post">
             {{ method_field('PUT') }}
             @csrf
 
@@ -25,45 +25,38 @@
 
                 <div class="row g-3">
                     <div class="col-sm-12">
-                        <h5>Equipe</h5>
-                        <select name="teams_id" id="teams_id" class="up rounded-md shadow-md">
-                            <option value="{{$editEmployee['teams_id']}}">{{$editEmployee['teams_id']}}</option>
-                            @foreach($teams as $team)
-                                <option value="{{$team['id']}}">{{$team['id']}} - {{$team['name']}}</option>
+                        <h5>Pages de rattachement</h5>
+                        <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md">
+                            <option value="{{$editJumbotron['header_onglets_id']}}">{{$editJumbotron['header_onglets_id']}}</option>
+                            @foreach($onglets as $onglet)
+                                <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
                             @endforeach
                         </select>
-{{--                        <x-input type="number" class="form-control" name="teams_id" placeholder="Numéro de l'équipe"--}}
-{{--                                 value="{{$editEmployee['teams_id']}}" required></x-input>--}}
+
                     </div>
 
                     <div class="col-sm-4">
-                        <h5>Prénom</h5>
-                        <x-input type="text" class="form-control" name="first_name" placeholder="Description"
-                                 value="{{$editEmployee['first_name']}}" required></x-input>
+                        <h5>Titre</h5>
+                        <x-input type="text" class="form-control" name="title" placeholder="Titre"
+                                 value="{{$editJumbotron['title']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-4">
-                        <h5>Nom</h5>
-                        <x-input type="text" class="form-control" name="last_name" placeholder="Lien"
-                                 value="{{$editEmployee['last_name']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-4">
-                        <h5>Fonction</h5>
-                        <x-input type="text" class="form-control" name="function" placeholder="Lien"
-                                 value="{{$editEmployee['function']}}" required></x-input>
+                        <h5>Contenu</h5>
+                        <x-input type="text" class="form-control" name="content" placeholder="Contenu"
+                                 value="{{$editJumbotron['content']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <h5>Lien du portrait</h5>
+                        <h5>Lien de l'image</h5>
                         <x-input type="text" class="form-control" name="img" placeholder="Lien"
-                                 value="{{$editEmployee['img']}}" required></x-input>
+                                 value="{{$editJumbotron['img']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <h5>Description du portrait</h5>
+                        <h5>Description de l'image</h5>
                         <x-input type="text" class="form-control" name="alt" placeholder="Description"
-                                 value="{{$editEmployee['alt']}}" required></x-input>
+                                 value="{{$editJumbotron['alt']}}" required></x-input>
                     </div>
 
                 </div>
@@ -80,7 +73,7 @@
         </form>
         <div class="container text-center">
             <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-            <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$editEmployee['id']}}"
+            <form class="delete-jumbotron" action="/bo-groupe-mo/jumbotron/delete/{{$editJumbotron['id']}}"
                   method="post">
                 @method('DELETE')
                 @csrf
