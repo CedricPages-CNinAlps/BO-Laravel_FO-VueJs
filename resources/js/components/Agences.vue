@@ -11,6 +11,12 @@
                 </v-card-text>
             </v-card>
 
+            <v-container class="section-map-agency">
+                <BlocMap
+                    :agencies="agencesList"
+                />
+            </v-container>
+
             <v-container class="section-agency">
                 <BlocAgenceDetail v-for="agence in agencesList"
                                   :key="agence.id"
@@ -34,10 +40,11 @@
 
 <script>
 import BlocAgenceDetail from "./subcomponents/BlocAgenceDetail";
+import BlocMap from "./subcomponents/BlocMap";
 
 export default {
     name: "Agences",
-    components: {BlocAgenceDetail},
+    components: {BlocAgenceDetail, BlocMap},
     data: () => ({
         agencesList: {},
     }),

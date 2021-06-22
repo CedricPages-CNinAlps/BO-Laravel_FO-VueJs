@@ -10,7 +10,9 @@
     "watch-poll": "mix watch -- --watch-options-poll=1000"
   },
   "dependencies": {
+    "leaflet": "^1.7.1",
     "vue-router": "^3.5.1",
+    "vue2-leaflet": "^2.7.0",
     "vuetify": "^2.5.4"
   },
   "devDependencies": {
