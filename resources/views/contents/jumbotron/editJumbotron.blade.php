@@ -1,0 +1,91 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Editer les informations d\'un collaborateur') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/employee/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Collaborateur {{$editEmployee['first_name']}} {{$editEmployee['last_name']}} édition</h1>
+
+        <form class="manage-employee" action="/bo-groupe-mo/employee/update/{{$editEmployee['id']}}" method="post">
+            {{ method_field('PUT') }}
+            @csrf
+
+            <div>
+
+                <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                    Informations générales
+                </h2>
+
+                <div class="row g-3">
+                    <div class="col-sm-12">
+                        <h5>Equipe</h5>
+                        <select name="teams_id" id="teams_id" class="up rounded-md shadow-md">
+                            <option value="{{$editEmployee['teams_id']}}">{{$editEmployee['teams_id']}}</option>
+                            @foreach($teams as $team)
+                                <option value="{{$team['id']}}">{{$team['id']}} - {{$team['name']}}</option>
+                            @endforeach
+                        </select>
+{{--                        <x-input type="number" class="form-control" name="teams_id" placeholder="Numéro de l'équipe"--}}
+{{--                                 value="{{$editEmployee['teams_id']}}" required></x-input>--}}
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Prénom</h5>
+                        <x-input type="text" class="form-control" name="first_name" placeholder="Description"
+                                 value="{{$editEmployee['first_name']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Nom</h5>
+                        <x-input type="text" class="form-control" name="last_name" placeholder="Lien"
+                                 value="{{$editEmployee['last_name']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Fonction</h5>
+                        <x-input type="text" class="form-control" name="function" placeholder="Lien"
+                                 value="{{$editEmployee['function']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Lien du portrait</h5>
+                        <x-input type="text" class="form-control" name="img" placeholder="Lien"
+                                 value="{{$editEmployee['img']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Description du portrait</h5>
+                        <x-input type="text" class="form-control" name="alt" placeholder="Description"
+                                 value="{{$editEmployee['alt']}}" required></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,<strong>cliquez
+                        sur
+                        "Mettre à jour"</strong>.</p>
+                <x-button class="ml-3 btn-success">
+                    {{ __('Mettre à jour') }}
+                </x-button>
+            </div>
+        </form>
+        <div class="container text-center">
+            <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
+            <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$editEmployee['id']}}"
+                  method="post">
+                @method('DELETE')
+                @csrf
+                <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+            </form>
+        </div>
+    </section>
+</x-app-layout>

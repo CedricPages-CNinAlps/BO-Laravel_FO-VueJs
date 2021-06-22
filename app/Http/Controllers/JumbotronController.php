@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Jumbotron;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+
+class JumbotronController extends Controller
+{
+
+    public function index()
+    {
+        $jumbotrons = Jumbotron::all();
+        return response()->json($jumbotrons);
+    }
+
+    // Méthode pour le back-office
+    public function manageJumbotrons()
+    {
+        $jumbotrons = Jumbotron::all();
+        return view('contents.jumbotron.manageJumbotrons', ['jumbotrons' => $jumbotrons]);
+    }
+
+    // Méthode pour appeler la page d'ajout
+    public function create()
+    {
+        return view('contents.jumbotron.addJumbotron');
+    }
+
+    // Méthode montrant l'ajout
+    public function show(Request $request)
+    {
+        $newJumbotron = new Jumbotron;
+        $newJumbotron->header_onglets_id = $request->input('header_onglets_id');
+        $newJumbotron->title = $request->input('title');
+        $newJumbotron->content = $request->input('content');
+        $newJumbotron->img = $request->input('img');
+        $newJumbotron->alt = $request->input('alt');
+        $newJumbotron->save();
+        return view('contents.jumbotron.addedJumbotron', ['newJumbotron' => $newJumbotron]);
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $editJumbotron = Jumbotron::find($id);
+        return view('contents.jumbotron.editJumbotron', ['editJumbotron' => $editJumbotron]);
+    }
+
+    // Méthode montrant la mise à jour
+    public function update(Request $request, $id)
+    {
+        $updateJumbotron = Jumbotron::find($id);
+        $updateJumbotron->header_onglets_id = $request->input('header_onglets_id');
+        $updateJumbotron->title = $request->input('title');
+        $updateJumbotron->content = $request->input('content');
+        $updateJumbotron->img = $request->input('img');
+        $updateJumbotron->alt = $request->input('alt');
+        $updateJumbotron->save();
+        return view('contents.jumbotron.editedJumbotron', ['updateJumbotron' => $updateJumbotron]);
+    }
+
+    // Méthode de confirmation de suppression
+    public function destroy($id)
+    {
+        $deleteJumbotron = Jumbotron::find($id);
+        $deleteJumbotron->delete();
+        return view('contents.jumbotron.JumbotronDelete', ['id' => $id]);
+    }
+}

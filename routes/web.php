@@ -7,7 +7,7 @@ use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ConstructionController;
-
+use App\Http\Controllers\JumbotronController;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,6 +25,8 @@ Route::get('/activitiesList', [ActivityController::class, 'index']);
 Route::get('/teamsList', [TeamController::class, 'index']);
 Route::get('/employeesList', [EmployeeController::class, 'index']);
 Route::get('/chantiersList', [ConstructionController::class, 'index']);
+Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -122,5 +124,19 @@ Route::put('/bo-groupe-mo/chantier/update/{id}', [ConstructionController::class,
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/chantier/delete/{id}', [ConstructionController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-chantier');
+
+/* Routes JUMBOTRON */
+Route::get('/bo-groupe-mo/jumbotron/manage', [JumbotronController::class, 'manageJumbotrons'])
+    ->middleware(['auth'])->name('jumbotrons-manage');
+Route::get('/bo-groupe-mo/jumbotron/add', [JumbotronController::class, 'create'])
+    ->middleware(['auth'])->name('add-jumbotron');
+Route::post('/bo-groupe-mo/jumbotron/add', [JumbotronController::class, 'show'])
+    ->middleware(['auth'])->name('added-jumbotron');
+Route::get('/bo-groupe-mo/jumbotron/edit/{id}', [JumbotronController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-jumbotron');
+Route::put('/bo-groupe-mo/jumbotron/update/{id}', [JumbotronController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/jumbotron/delete/{id}', [JumbotronController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-jumbotron');
 
 require __DIR__.'/auth.php';
