@@ -36,7 +36,7 @@
                                  value="{{$editAgence['localisation']}}" required></x-input>
                     </div>
 
-                    <p>Trouver les coordonnées GPS sur <a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></p>
+                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></u></p>
 
                     <div class="col-sm-6">
                         <h5>Latitude</h5>
