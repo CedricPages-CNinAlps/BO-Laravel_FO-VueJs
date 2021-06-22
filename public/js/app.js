@@ -4034,6 +4034,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -4048,16 +4052,18 @@ __webpack_require__.r(__webpack_exports__);
     return {
       agencesList: {},
       activitiesList: {},
-      teamsList: {}
+      teamsList: {},
+      employeesList: {}
     };
   },
   created: function created() {
     var _this = this;
 
-    axios.all([axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/activitiesList'), axios.get('http://127.0.0.1:8000/teamsList')]).then(axios.spread(function (agencesListResponse, activitiesListResponse, teamsListResponse) {
+    axios.all([axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/activitiesList'), axios.get('http://127.0.0.1:8000/teamsList'), axios.get('http://127.0.0.1:8000/employeesList')]).then(axios.spread(function (agencesListResponse, activitiesListResponse, teamsListResponse, employeesListResponse) {
       _this.agencesList = agencesListResponse.data;
       _this.activitiesList = activitiesListResponse.data;
       _this.teamsList = teamsListResponse.data;
+      _this.employeesList = employeesListResponse.data;
     }));
   }
 });
@@ -4308,17 +4314,18 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocTeam",
   props: {
+    id: Number,
     img: String,
     alt: String,
     teamName: String,
-    employees: {
-      avatar: String,
-      name: String,
-      "function": String
-    }
+    employees: Object
   }
 });
 
@@ -41994,7 +42001,7 @@ var render = function() {
               _vm._v(" "),
               _c("v-card-text", { staticClass: "card-body" }, [
                 _vm._v(
-                  "\n                I'm an example component test.\n            "
+                  "\n                    I'm an example component test.\n                "
                 )
               ])
             ],
@@ -42010,7 +42017,7 @@ var render = function() {
                 { staticClass: "body-1 grey--text text--darken-1" },
                 [
                   _vm._v(
-                    "\n                Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At\n                impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit\n                amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit\n                incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam\n                forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare\n                assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis\n                maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum,\n                ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id,\n                ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent\n                admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis\n                cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum\n                dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus\n                detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.\n            "
+                    "\n                    Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At\n                    impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit\n                    amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit\n                    incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam\n                    forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare\n                    assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis\n                    maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum,\n                    ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id,\n                    ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent\n                    admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis\n                    cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum\n                    dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus\n                    detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.\n                "
                   )
                 ]
               ),
@@ -42019,10 +42026,11 @@ var render = function() {
                 return _c("BlocTeam", {
                   key: team.id,
                   attrs: {
+                    id: team.id,
                     "team-name": team.name,
                     img: team.img,
                     alt: team.alt,
-                    teams: team.employees
+                    employees: _vm.employeesList
                   }
                 })
               })
@@ -42377,40 +42385,56 @@ var render = function() {
       _c(
         "v-list",
         [
-          _c("v-list-item-title", { staticClass: "title title-team" }, [
-            _vm._v("\n            " + _vm._s(_vm.teamName) + "\n        ")
-          ]),
+          _c(
+            "v-list-item-title",
+            { class: "title title-team team-" + _vm.id },
+            [_vm._v("\n            " + _vm._s(_vm.teamName) + "\n        ")]
+          ),
           _vm._v(" "),
-          _vm._l(_vm.teams, function(team) {
-            return _c(
-              "v-list-item",
-              { key: team.name, staticClass: "list-team" },
-              [
-                _c(
-                  "v-list-item-avatar",
+          _vm._l(_vm.employees, function(employee) {
+            return employee.teams_id === _vm.id
+              ? _c(
+                  "v-list-item",
+                  { key: employee.id, staticClass: "list-team" },
                   [
-                    _c("v-img", {
-                      attrs: { alt: team.title + " avatar", src: team.avatar }
-                    })
-                  ],
-                  1
-                ),
-                _vm._v(" "),
-                _c(
-                  "v-list-item-content",
-                  { staticClass: "name-list-team grey--text text--darken-1" },
-                  [
-                    _c("v-list-item-title", {
-                      domProps: {
-                        textContent: _vm._s(team.name + " - " + team.function)
-                      }
-                    })
+                    _c(
+                      "v-list-item-avatar",
+                      { attrs: { size: "40px" } },
+                      [
+                        _c("v-img", {
+                          attrs: {
+                            alt: employee.alt + " avatar",
+                            src: employee.img
+                          }
+                        })
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-list-item-content",
+                      {
+                        staticClass: "name-list-team grey--text text--darken-1"
+                      },
+                      [
+                        _c("v-list-item-title", {
+                          domProps: {
+                            textContent: _vm._s(
+                              employee.first_name +
+                                " " +
+                                employee.last_name +
+                                " - " +
+                                employee.function
+                            )
+                          }
+                        })
+                      ],
+                      1
+                    )
                   ],
                   1
                 )
-              ],
-              1
-            )
+              : _vm._e()
           })
         ],
         2
@@ -42523,7 +42547,7 @@ var render = function() {
                             attrs: {
                               alt: "Groupe MO Logo",
                               contain: "",
-                              src: "../assets/Groupe_MO.png",
+                              src: "/assets/logos/Groupe_MO.png",
                               transition: "scale-transition",
                               width: "150"
                             }
@@ -42558,7 +42582,7 @@ var render = function() {
                             attrs: {
                               alt: "Localisation agences Groupe MO",
                               contain: "",
-                              src: "../assets/meeting-point.svg",
+                              src: "/assets/icons/meeting-point.svg",
                               transition: "scale-transition",
                               width: "130"
                             }

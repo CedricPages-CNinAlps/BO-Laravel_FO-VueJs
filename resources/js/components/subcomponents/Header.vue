@@ -20,7 +20,7 @@
                                 alt="Groupe MO Logo"
                                 class="shrink mr-2"
                                 contain
-                                src="../assets/Groupe_MO.png"
+                                src="/assets/logos/Groupe_MO.png"
                                 transition="scale-transition"
                                 width="150"
                             />
@@ -42,7 +42,7 @@
                                 alt="Localisation agences Groupe MO"
                                 class="shrink mr-2"
                                 contain
-                                src="../assets/meeting-point.svg"
+                                src="/assets/icons/meeting-point.svg"
                                 transition="scale-transition"
                                 width="130"
                             />

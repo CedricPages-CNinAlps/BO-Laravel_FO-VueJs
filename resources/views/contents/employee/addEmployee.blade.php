@@ -1,0 +1,76 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Ajouter un nouveau collaborateur') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/employee/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau collaborateur</h1>
+
+        <form class="newEmployee" method="POST" action="{{ route('added-employee') }}">
+            @csrf
+            <div>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Informations générales
+                </h2>
+                <div class="row g-3">
+
+                    <div class="col-sm-12">
+                        <x-label for="teams_id" class="form-label">Equipe</x-label>
+                        <select name="teams_id" id="teams_id" class="up rounded-md shadow-md">
+                            <option value="">Choisir l'équipe de rattachement .....</option>
+                            @foreach($teams as $team)
+                            <option value="{{$team['id']}}">{{$team['id']}} - {{$team['name']}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="first_name" class="form-label">Prénom</x-label>
+                        <x-input type="text" class="form-control" name="first_name" placeholder="Nom de l'équipe" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="last_name" class="form-label">Nom</x-label>
+                        <x-input type="text" class="form-control" name="last_name" placeholder="Nom de l'équipe" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="function" class="form-label">Fonction</x-label>
+                        <x-input type="text" class="form-control" name="function" placeholder="Fonction" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="img" class="form-label">Lien du portrait
+                        </x-label>
+                        <x-input type="text" class="form-control" name="img" placeholder="Lien"
+                                 required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="alt" class="form-label">Description du portrait
+                        </x-label>
+                        <x-input type="text" class="form-control" name="alt" placeholder="Description"
+                                 required></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <p class="validation"><strong>Pour confirmer la nouvelle équipe, cliquez sur "Ajouter".</strong></p>
+                <x-button class="ml-3 btn-success">
+                    {{ __('Ajouter') }}
+                </x-button>
+            </div>
+        </form>
+
+    </section>
+
+</x-app-layout>
