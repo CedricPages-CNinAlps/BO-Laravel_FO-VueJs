@@ -309,11 +309,11 @@
                         </x-slot>
 
                         <x-slot name="content">
-                            <x-dropdown-link :href="route('constructions-manage')">
-                                {{ __('Manage constructions') }}
+                            <x-dropdown-link :href="route('chantiers-manage')">
+                                {{ __('Manage chantiers') }}
                             </x-dropdown-link>
-                            <x-dropdown-link :href="route('add-construction')">
-                                {{ __('Nouvelle ville de chantier') }}
+                            <x-dropdown-link :href="route('add-chantier')">
+                                {{ __('Nouveau chantier') }}
                             </x-dropdown-link>
                         </x-slot>
                     </x-dropdown>
@@ -481,7 +481,7 @@
             <div class="pt-4 pb-1 border-t border-gray-200">
                 <div class="mt-3 space-y-1">
                     <x-responsive-nav-link :href="route('agence-manage')">
-                        {{ __('Manage agence') }}
+                        {{ __('Manage agences') }}
                     </x-responsive-nav-link>
                 </div>
             </div>
@@ -508,8 +508,8 @@
             </div>
             <div class="pt-4 pb-1 border-t border-gray-200">
                 <div class="mt-3 space-y-1">
-                    <x-responsive-nav-link :href="route('constructions-manage')">
-                        {{ __('Manage ville de chantier') }}
+                    <x-responsive-nav-link :href="route('chantiers-manage')">
+                        {{ __('Manage chantiers') }}
                     </x-responsive-nav-link>
                 </div>
             </div>

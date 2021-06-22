@@ -32,6 +32,8 @@
                                  required/>
                     </div>
 
+                    <p>Trouver les coordonnées GPS sur <a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></p>
+
                     <div class="col-sm-6">
                         <x-label for="latitude" class="form-label">Latitude</x-label>
                         <x-input type="text" class="form-control" name="latitude" placeholder="Latitude" required/>

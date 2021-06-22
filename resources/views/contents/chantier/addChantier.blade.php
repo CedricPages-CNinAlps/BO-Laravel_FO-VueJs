@@ -1,0 +1,59 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Ajouter un nouveau chantier') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/chantier/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau chantier</h1>
+
+        <form class="newChantier" method="POST" action="{{ route('added-chantier') }}">
+            @csrf
+            <div>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Informations générales
+                </h2>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <x-label for="agence" class="form-label">Agence distributrice</x-label>
+                        <x-input type="text" class="form-control" name="agence" placeholder="Agence distributrice" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="localisation" class="form-label">Localisation</x-label>
+                        <x-input type="text" class="form-control" name="localisation" placeholder="Localisation"
+                                 required></x-input>
+                    </div>
+
+                    <p>Trouver les coordonnées GPS sur <a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></p>
+
+                    <div class="col-sm-6">
+                        <x-label for="latitude" class="form-label">Latitude</x-label>
+                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="longitude" class="form-label">Longitude</x-label>
+                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude" required></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <p class="validation"><strong>Pour confirmer le nouveau chantier, cliquez sur "Ajouter".</strong></p>
+                <x-button class="ml-3 btn-success">
+                    {{ __('Ajouter') }}
+                </x-button>
+            </div>
+        </form>
+
+    </section>
+
+</x-app-layout>

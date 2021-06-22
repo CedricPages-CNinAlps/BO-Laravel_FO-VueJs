@@ -32,8 +32,10 @@ class ConstructionController extends Controller
     public function show(Request $request)
     {
         $newChantier = new Construction;
-        $newChantier->name = $request->input('name');
-        $newChantier->description = $request->input('description');
+        $newChantier->agence = $request->input('agence');
+        $newChantier->localisation = $request->input('localisation');
+        $newChantier->latitude = $request->input('latitude');
+        $newChantier->longitude = $request->input('longitude');
         $newChantier->save();
         return view('contents.chantier.addedChantier', ['newChantier' => $newChantier]);
     }
@@ -49,8 +51,10 @@ class ConstructionController extends Controller
     public function update(Request $request, $id)
     {
         $updateChantier = Construction::find($id);
-        $updateChantier->name = $request->input('name');
-        $updateChantier->description = $request->input('description');
+        $updateChantier->agence = $request->input('agence');
+        $updateChantier->localisation = $request->input('localisation');
+        $updateChantier->latitude = $request->input('latitude');
+        $updateChantier->longitude = $request->input('longitude');
         $updateChantier->save();
         return view('contents.chantier.editedChantier', ['updateChantier' => $updateChantier]);
     }
@@ -62,5 +66,4 @@ class ConstructionController extends Controller
         $deleteChantier->delete();
         return view('contents.chantier.chantierDelete', ['id' => $id]);
     }
-}
 }
