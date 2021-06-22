@@ -3,17 +3,17 @@
         <LMap :zoom="zoom" :center="center">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url"></LTileLayer>
-<!--            <LCircleMarker-->
-<!--                v-for="(siteConstruction, i) in constructionSites"-->
-<!--                :key="i"-->
-<!--                :lat-lng="[siteConstruction.constructionSiteLatitude, siteConstruction.constructionSiteLongitude]"-->
-<!--                :radius="circle.radius"-->
-<!--                :color='siteConstruction.constructionSiteAgence === "CMO" ? circle.colorCMO : siteConstruction.constructionSiteAgence === "DMO" ? circle.colorDMO : siteConstruction.constructionSiteAgence === "EMO" ? circle.colorEMO : circle.colorMO '-->
-<!--                :fillColor='siteConstruction.constructionSiteAgence === "CMO" ? circle.colorCMO : siteConstruction.constructionSiteAgence === "DMO" ? circle.colorDMO : siteConstruction.constructionSiteAgence === "EMO" ? circle.colorEMO : circle.colorMO '-->
-<!--                fillOpacity="1"-->
-<!--            >-->
-<!--                <LTooltip>Chantiers fournis par {{ siteConstruction.constructionSiteAgence }}</LTooltip>-->
-<!--            </LCircleMarker>-->
+            <LCircleMarker
+                v-for="chantier in chantiers"
+                :key="chantier.id"
+                :lat-lng="[chantier.latitude, chantier.longitude]"
+                :radius="circle.radius"
+                :color='chantier.agence === "CMO" ? circle.colorCMO : chantier.agence === "DMO" ? circle.colorDMO : chantier.agence === "EMO" ? circle.colorEMO : circle.colorMO '
+                :fillColor='chantier.agence === "CMO" ? circle.colorCMO : chantier.agence === "DMO" ? circle.colorDMO : chantier.agence === "EMO" ? circle.colorEMO : circle.colorMO '
+                fillOpacity="1"
+            >
+                <LTooltip>Chantiers fournis par {{ chantier.agence }}</LTooltip>
+            </LCircleMarker>
             <LMarker
                 v-for="agency in agencies"
                 :key=agency.id
@@ -71,6 +71,7 @@ export default {
     },
     props: {
         agencies: Object,
+        chantiers: Object,
     },
     data() {
         return {

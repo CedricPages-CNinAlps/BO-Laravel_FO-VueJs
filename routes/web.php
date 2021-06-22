@@ -6,6 +6,7 @@ use App\Http\Controllers\AgenceController;
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ConstructionController;
 
 
 /*
@@ -23,7 +24,7 @@ Route::get('/agencesList', [AgenceController::class, 'index']);
 Route::get('/activitiesList', [ActivityController::class, 'index']);
 Route::get('/teamsList', [TeamController::class, 'index']);
 Route::get('/employeesList', [EmployeeController::class, 'index']);
-
+Route::get('/chantiersList', [ConstructionController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
@@ -107,5 +108,19 @@ Route::put('/bo-groupe-mo/employee/update/{id}', [EmployeeController::class, 'up
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/employee/delete/{id}', [EmployeeController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-employee');
+
+/* Routes CHANTIERS */
+Route::get('/bo-groupe-mo/chantier/manage', [ConstructionController::class, 'manageChantiers'])
+    ->middleware(['auth'])->name('chantiers-manage');
+Route::get('/bo-groupe-mo/chantier/add', [ConstructionController::class, 'create'])
+    ->middleware(['auth'])->name('add-chantier');
+Route::post('/bo-groupe-mo/chantier/add', [ConstructionController::class, 'show'])
+    ->middleware(['auth'])->name('added-chantier');
+Route::get('/bo-groupe-mo/chantier/edit/{id}', [ConstructionController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-chantier');
+Route::put('/bo-groupe-mo/chantier/update/{id}', [ConstructionController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/chantier/delete/{id}', [ConstructionController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-chantier');
 
 require __DIR__.'/auth.php';
