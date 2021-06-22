@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\Team;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
@@ -15,6 +16,15 @@ class EmployeeController extends Controller
         $employees = Employee::all();
         return response()->json($employees);
     }
+
+//    public function index2()
+//    {
+//        $employees = DB::table('employees')
+//            ->join('teams', 'employees.teams_id', '=', 'teams.id')
+//            ->select('employees.*', 'teams.id')
+//            ->get();
+//        return response()->json($employees);
+//    }
 
     // Méthode pour le back-officeEmployee
     public function manageEmployees()

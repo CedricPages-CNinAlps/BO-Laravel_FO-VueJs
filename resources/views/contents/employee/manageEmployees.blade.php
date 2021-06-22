@@ -79,7 +79,7 @@
                     <td>{{$employee['function']}}</td>
                     <td>{{$employee['alt']}}</td>
                     <td>{{$employee['img']}}</td>
-                    <td><img src="{{$employee['img']}}"></td>
+                    <td><img src="{{$employee['img']}}" width="100px"></td>
                     </tbody>
                 @endforeach
 

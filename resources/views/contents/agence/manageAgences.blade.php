@@ -33,7 +33,7 @@
                 <th>Open hours Saturday</th>
                 <th>SRC Logo</th>
                 <th>ALT Logo</th>
-                <th>Visuel></th>
+                <th>Visuel</th>
                 </thead>
 
                 @foreach ($agences as $agence)
@@ -96,7 +96,7 @@
                     <td>{{$agence['hours_weekend']}}</td>
                     <td>{{$agence['logo']}}</td>
                     <td>{{$agence['alt']}}</td>
-                    <td><img src="{{$agence['logo']}}"></td>
+                    <td><img src="{{$agence['logo']}}" width="100px"></td>
                     </tbody>
                 @endforeach
 

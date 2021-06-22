@@ -73,7 +73,7 @@
                     <td>{{$team['name']}}</td>
                     <td>{{$team['alt']}}</td>
                     <td>{{$team['img']}}</td>
-                    <td><img src="{{$team['img']}}"></td>
+                    <td><img src="{{$team['img']}}" width="100px"></td>
                     </tbody>
                 @endforeach
 

@@ -13,18 +13,19 @@
         </v-img>
 
         <v-list>
-            <v-list-item-title class="title title-team">
+            <v-list-item-title :class="'title title-team team-'+id">
                 {{ teamName }}
             </v-list-item-title>
 
             <v-list-item class="list-team"
-                         v-for="employee in compareList"
+                         v-for="employee in employees"
                          :key="employee.id"
+                         v-if="employee.teams_id === id"
             >
-                    <v-list-item-avatar>
+                <v-list-item-avatar size="40px">
                         <v-img
                             :alt="`${employee.alt} avatar`"
-                            :src="employee.avatar"
+                            :src="employee.img"
                         ></v-img>
                     </v-list-item-avatar>
 
@@ -49,23 +50,9 @@ export default {
         img: String,
         alt: String,
         teamName: String,
-        employees: {
-            teams_id: Number,
-            first_name: String,
-            last_name: String,
-            function: String,
-            avatar: String,
-            alt: String
-        },
-        employeeList: {},
+        employees: Object,
     },
-    computed:{
-        compareList() {
-            if(this.id === this.employees.teams_id){
-                return this.employeeList = this.employees
-            }
-        }
-    }
+
 }
 </script>
 
