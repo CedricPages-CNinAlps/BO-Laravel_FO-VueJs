@@ -1,0 +1,41 @@
+<template>
+    <v-card class="jumbotron-light">
+        <v-container fill-height>
+            <v-layout align-center>
+                <v-flex>
+                    <h2 class="text-h2">{{ subTitle }}</h2>
+                </v-flex>
+            </v-layout>
+        </v-container>
+    </v-card>
+</template>
+
+<script>
+export default {
+    name: "LightJumbotron",
+    props:{
+        subTitle: String
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+
+.jumbotron-light {
+    background-position: center;
+    background-image: url("https://picsum.photos/1920/1080?random&grayscale&blur=2");
+    background-size: cover;
+    padding: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    h2 {
+        text-align: center !important;
+        color: black;
+        background-color: rgba(255, 255, 255, 0.6);
+        border-radius: 10px;
+        padding: 10px
+    }
+}
+
+</style>
