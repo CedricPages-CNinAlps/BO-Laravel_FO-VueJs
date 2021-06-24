@@ -3867,6 +3867,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _subcomponents_BlocAgenceDetail__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/BlocAgenceDetail */ "./resources/js/components/subcomponents/BlocAgenceDetail.vue");
 /* harmony import */ var _subcomponents_BlocMap__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/BlocMap */ "./resources/js/components/subcomponents/BlocMap.vue");
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
+/* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
 //
 //
 //
@@ -3918,6 +3919,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+
 
 
 
@@ -3926,7 +3930,8 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_2__.default,
     BlocAgenceDetail: _subcomponents_BlocAgenceDetail__WEBPACK_IMPORTED_MODULE_0__.default,
-    BlocMap: _subcomponents_BlocMap__WEBPACK_IMPORTED_MODULE_1__.default
+    BlocMap: _subcomponents_BlocMap__WEBPACK_IMPORTED_MODULE_1__.default,
+    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_3__.default
   },
   data: function data() {
     return {
@@ -3977,7 +3982,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: "Article"
+  name: "Article",
+  components: {}
 });
 
 /***/ }),
@@ -4196,6 +4202,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
+/* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
+//
+//
+//
 //
 //
 //
@@ -4222,10 +4232,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 
+
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Home",
   components: {
-    Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default
+    Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default,
+    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__.default
   },
   data: function data() {
     return {
@@ -56724,7 +56736,6 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-container",
-        { staticClass: "col-md-8" },
         [
           _c(
             "h1",
@@ -56747,47 +56758,46 @@ var render = function() {
               ])
             ],
             1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-container",
-            { staticClass: "section-map-agency" },
-            [
-              _c("BlocMap", {
-                attrs: {
-                  agencies: _vm.agencesList,
-                  chantiers: _vm.chantiersList
-                }
-              })
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-container",
-            { staticClass: "section-agency" },
-            _vm._l(_vm.agencesList, function(agence) {
-              return _c("BlocAgenceDetail", {
-                key: agence.id,
-                attrs: {
-                  "agency-name": agence.name,
-                  "agency-img": agence.logo,
-                  "agency-alt": agence.alt,
-                  "agency-address": agence.address,
-                  "agency-zip": agence.postal_code,
-                  "agency-city": agence.city,
-                  "agency-country": agence.country,
-                  "agency-hours-week": agence.hours_week,
-                  "agency-hour-end-week": agence.hours_end_week,
-                  "agency-hour-week-end": agence.hours_weekend,
-                  "agency-tel": agence.phone,
-                  "agency-mail": agence.mail
-                }
-              })
-            }),
-            1
           )
         ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-container",
+        { staticClass: "section-map-agency" },
+        [
+          _c("BlocMap", {
+            attrs: { agencies: _vm.agencesList, chantiers: _vm.chantiersList }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("LightJumbotron", { attrs: { "sub-title": "Où nous trouver" } }),
+      _vm._v(" "),
+      _c(
+        "v-container",
+        { staticClass: "section-agency" },
+        _vm._l(_vm.agencesList, function(agence) {
+          return _c("BlocAgenceDetail", {
+            key: agence.id,
+            attrs: {
+              "agency-name": agence.name,
+              "agency-img": agence.logo,
+              "agency-alt": agence.alt,
+              "agency-address": agence.address,
+              "agency-zip": agence.postal_code,
+              "agency-city": agence.city,
+              "agency-country": agence.country,
+              "agency-hours-week": agence.hours_week,
+              "agency-hour-end-week": agence.hours_end_week,
+              "agency-hour-week-end": agence.hours_weekend,
+              "agency-tel": agence.phone,
+              "agency-mail": agence.mail
+            }
+          })
+        }),
         1
       )
     ],
@@ -57135,7 +57145,9 @@ var render = function() {
           )
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _c("LightJumbotron", { attrs: { "sub-title": "Nos derniers activités" } })
     ],
     2
   )

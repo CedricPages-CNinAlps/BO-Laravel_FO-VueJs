@@ -16,7 +16,8 @@
 
 <script>
 export default {
-    name: "Article"
+    name: "Article",
+    components: {}
 }
 </script>
 

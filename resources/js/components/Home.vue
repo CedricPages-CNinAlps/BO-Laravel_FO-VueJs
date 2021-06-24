@@ -20,15 +20,20 @@
                 </v-card-text>
             </v-card>
         </v-container>
+
+        <LightJumbotron sub-title="Nos derniers activités"/>
+
     </v-app>
 </template>
 
 <script>
 
 import Jumbotron from "./subcomponents/Jumbotron";
+import LightJumbotron from "./subcomponents/LightJumbotron";
+
 export default {
     name: "Home",
-    components: {Jumbotron},
+    components: {Jumbotron, LightJumbotron},
     data: () => ({
         idPage: 1,
         jumbotronsList: {},
