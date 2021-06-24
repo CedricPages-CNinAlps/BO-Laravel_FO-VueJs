@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateJumbotronsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('jumbotrons', function (Blueprint $table) {
+            $table->id();
+            $table->bigInteger('header_onglets_id')->unsigned();
+            $table->foreign('header_onglets_id')->references('id')->on('header_onglets');
+            $table->string('title',90);
+            $table->text('content');
+            $table->string('img',255);
+            $table->string('alt',255);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('jumbotrons');
+    }
+}

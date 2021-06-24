@@ -19,6 +19,7 @@ Vue.prototype.$scrollToTop = () => window.scrollTo(0,0)
 
 Vue.component('menu-navigation', require('./components/subcomponents/Header').default);
 
+
 import Home from "./components/Home";
 import Groupe from "./components/Groupe";
 import Actualite from "./components/Actualite";

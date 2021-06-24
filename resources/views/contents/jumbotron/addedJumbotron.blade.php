@@ -1,0 +1,64 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Confirmation d\'ajout d\'un jumbotron') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
+            Nouveau : {{ $newJumbotron['title'] }}
+        </h1>
+
+        <h2 class="font-semibold text-l text-gray-800 leading-tight">
+            Informations générales
+        </h2>
+
+        <div class="row g-6">
+            <div class="col-sm-3">
+                <h3>Page de rattachement</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['header_onglets_id'] }}</p>
+            </div>
+
+            <div class="col-sm-6">
+                <h3>Titre</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['title'] }}</p>
+            </div>
+
+            <div class="col-sm-12">
+                <h3>Contenu</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['content'] }}</p>
+            </div>
+
+
+            <div class="col-sm-6">
+                <h3>Lien de l'image</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['img'] }}</p>
+            </div>
+
+
+            <div class="col-sm-6">
+                <h3>Description de l'image</h3>
+                <p class="up rounded-md shadow-md">{{ $newJumbotron['alt'] }}</p>
+            </div>
+
+            <div class="col-sm-6">
+                <h3>Visuel</h3>
+                <img class="up rounded-md shadow-md" src="{{ $newJumbotron['img'] }}">
+            </div>
+
+        </div>
+
+        <hr class="my-5">
+
+        <section class="container text-center">
+            <a class="comeback btn btn-primary" role="button" type="button"
+               href="/bo-groupe-mo/jumbotron/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+        </section>
+
+
+    </section>
+
+</x-app-layout>
