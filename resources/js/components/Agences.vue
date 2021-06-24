@@ -10,7 +10,7 @@
             :title="jumbo.title"
             :content="jumbo.content" />
 
-        <v-container class="col-md-8">
+        <v-container>
             <h1 class="text-h1 active mb-1 py-16 transition-swing"
             >Nos agences</h1>
             <v-card class="card">
@@ -20,6 +20,7 @@
                     I'm an example component test.
                 </v-card-text>
             </v-card>
+        </v-container>
 
             <v-container class="section-map-agency">
                 <BlocMap
@@ -27,6 +28,8 @@
                     :chantiers="chantiersList"
                 />
             </v-container>
+
+            <LightJumbotron sub-title="Où nous trouver"/>
 
             <v-container class="section-agency">
                 <BlocAgenceDetail v-for="agence in agencesList"
@@ -45,7 +48,6 @@
                                   :agency-mail="agence.mail"
                 />
             </v-container>
-        </v-container>
     </v-app>
 </template>
 
@@ -53,10 +55,11 @@
 import BlocAgenceDetail from "./subcomponents/BlocAgenceDetail";
 import BlocMap from "./subcomponents/BlocMap";
 import Jumbotron from "./subcomponents/Jumbotron";
+import LightJumbotron from "./subcomponents/LightJumbotron";
 
 export default {
     name: "Agences",
-    components: {Jumbotron, BlocAgenceDetail, BlocMap},
+    components: {Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
         idPage: 4,
         jumbotronsList: {},

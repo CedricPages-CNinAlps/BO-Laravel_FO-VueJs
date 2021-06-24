@@ -3867,6 +3867,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _subcomponents_BlocAgenceDetail__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/BlocAgenceDetail */ "./resources/js/components/subcomponents/BlocAgenceDetail.vue");
 /* harmony import */ var _subcomponents_BlocMap__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/BlocMap */ "./resources/js/components/subcomponents/BlocMap.vue");
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
+/* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
 //
 //
 //
@@ -3918,6 +3919,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+
 
 
 
@@ -3926,7 +3930,8 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_2__.default,
     BlocAgenceDetail: _subcomponents_BlocAgenceDetail__WEBPACK_IMPORTED_MODULE_0__.default,
-    BlocMap: _subcomponents_BlocMap__WEBPACK_IMPORTED_MODULE_1__.default
+    BlocMap: _subcomponents_BlocMap__WEBPACK_IMPORTED_MODULE_1__.default,
+    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_3__.default
   },
   data: function data() {
     return {
@@ -3977,7 +3982,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: "Article"
+  name: "Article",
+  components: {}
 });
 
 /***/ }),
@@ -4058,6 +4064,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _subcomponents_BlocAgence__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/BlocAgence */ "./resources/js/components/subcomponents/BlocAgence.vue");
 /* harmony import */ var _subcomponents_BlocActivity__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./subcomponents/BlocActivity */ "./resources/js/components/subcomponents/BlocActivity.vue");
 /* harmony import */ var _subcomponents_BlocTeam__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./subcomponents/BlocTeam */ "./resources/js/components/subcomponents/BlocTeam.vue");
+/* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
 //
 //
 //
@@ -4131,6 +4138,20 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -4138,6 +4159,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Groupe",
   components: {
+    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_4__.default,
     Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default,
     BlocAgence: _subcomponents_BlocAgence__WEBPACK_IMPORTED_MODULE_1__.default,
     BlocActivity: _subcomponents_BlocActivity__WEBPACK_IMPORTED_MODULE_2__.default,
@@ -4180,6 +4202,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
+/* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
+//
+//
+//
 //
 //
 //
@@ -4206,10 +4232,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 
+
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Home",
   components: {
-    Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default
+    Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default,
+    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__.default
   },
   data: function data() {
     return {
@@ -4703,6 +4731,38 @@ __webpack_require__.r(__webpack_exports__);
     alt: String,
     title: String,
     content: String
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: "LightJumbotron",
+  props: {
+    subTitle: String
   }
 });
 
@@ -9492,6 +9552,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, ".jumbotron-style[data-v-7837a3d0] {\n  background-size: cover;\n  background-position: top;\n  margin-bottom: 40px;\n  padding-bottom: 40px;\n}\n.jumbotron-style .title[data-v-7837a3d0] {\n  padding-bottom: 20px;\n}\n.jumbotron-style .img[data-v-7837a3d0] {\n  max-height: 300px;\n}\n.jumbotron-style .contentJumbotron[data-v-7837a3d0] {\n  background-color: rgba(255, 255, 255, 0.6);\n  border-radius: 10px;\n  padding: 10px;\n  margin-bottom: 25px;\n}\n.jumbotron-style .scroller[data-v-7837a3d0] {\n  height: 100px;\n  overflow-y: auto;\n  scroll-behavior: auto;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar-track {\n  -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);\n  border-radius: 10px;\n  background-color: #F5F5F5;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar {\n  width: 3px;\n  background-color: #F5F5F5;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar-thumb {\n  border-radius: 10px;\n  background-color: white;\n}", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, ".jumbotron-light[data-v-5534097a] {\n  background-position: center;\n  background-image: url(\"https://picsum.photos/1920/1080?random&grayscale&blur=2\");\n  background-size: cover;\n  padding: 20px;\n  margin-top: 20px;\n  margin-bottom: 20px;\n}\n.jumbotron-light h2[data-v-5534097a] {\n  text-align: center !important;\n  color: black;\n  background-color: rgba(255, 255, 255, 0.6);\n  border-radius: 10px;\n  padding: 10px;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -55000,6 +55084,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_style_index_0_id_5534097a_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_style_index_0_id_5534097a_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__.default, options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_style_index_0_id_5534097a_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_1__.default.locals || {});
+
+/***/ }),
+
 /***/ "./node_modules/vuetify/src/styles/main.sass":
 /*!***************************************************!*\
   !*** ./node_modules/vuetify/src/styles/main.sass ***!
@@ -55892,6 +56006,47 @@ component.options.__file = "resources/js/components/subcomponents/Jumbotron.vue"
 
 /***/ }),
 
+/***/ "./resources/js/components/subcomponents/LightJumbotron.vue":
+/*!******************************************************************!*\
+  !*** ./resources/js/components/subcomponents/LightJumbotron.vue ***!
+  \******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _LightJumbotron_vue_vue_type_template_id_5534097a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true& */ "./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true&");
+/* harmony import */ var _LightJumbotron_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./LightJumbotron.vue?vue&type=script&lang=js& */ "./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=script&lang=js&");
+/* harmony import */ var _LightJumbotron_vue_vue_type_style_index_0_id_5534097a_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true& */ "./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__.default)(
+  _LightJumbotron_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__.default,
+  _LightJumbotron_vue_vue_type_template_id_5534097a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _LightJumbotron_vue_vue_type_template_id_5534097a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "5534097a",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/subcomponents/LightJumbotron.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/components/Actualite.vue?vue&type=script&lang=js&":
 /*!************************************************************************!*\
   !*** ./resources/js/components/Actualite.vue?vue&type=script&lang=js& ***!
@@ -56100,6 +56255,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************!*\
+  !*** ./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./LightJumbotron.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__.default); 
+
+/***/ }),
+
 /***/ "./resources/js/components/Agences.vue?vue&type=style&index=0&id=555d29f2&lang=scss&scoped=true&":
 /*!*******************************************************************************************************!*\
   !*** ./resources/js/components/Agences.vue?vue&type=style&index=0&id=555d29f2&lang=scss&scoped=true& ***!
@@ -56200,6 +56371,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_Jumbotron_vue_vue_type_style_index_0_id_7837a3d0_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Jumbotron.vue?vue&type=style&index=0&id=7837a3d0&lang=scss&scoped=true& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/Jumbotron.vue?vue&type=style&index=0&id=7837a3d0&lang=scss&scoped=true&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true&":
+/*!****************************************************************************************************************************!*\
+  !*** ./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true& ***!
+  \****************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_2_node_modules_sass_loader_dist_cjs_js_clonedRuleSet_12_0_rules_0_use_3_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_style_index_0_id_5534097a_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!../../../../node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js??clonedRuleSet-12[0].rules[0].use[3]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=style&index=0&id=5534097a&lang=scss&scoped=true&");
 
 
 /***/ }),
@@ -56425,6 +56609,23 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true&":
+/*!*************************************************************************************************************!*\
+  !*** ./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true& ***!
+  \*************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_template_id_5534097a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_template_id_5534097a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_LightJumbotron_vue_vue_type_template_id_5534097a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true&");
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Actualite.vue?vue&type=template&id=23498071&scoped=true&":
 /*!*********************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Actualite.vue?vue&type=template&id=23498071&scoped=true& ***!
@@ -56535,7 +56736,6 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-container",
-        { staticClass: "col-md-8" },
         [
           _c(
             "h1",
@@ -56558,47 +56758,46 @@ var render = function() {
               ])
             ],
             1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-container",
-            { staticClass: "section-map-agency" },
-            [
-              _c("BlocMap", {
-                attrs: {
-                  agencies: _vm.agencesList,
-                  chantiers: _vm.chantiersList
-                }
-              })
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-container",
-            { staticClass: "section-agency" },
-            _vm._l(_vm.agencesList, function(agence) {
-              return _c("BlocAgenceDetail", {
-                key: agence.id,
-                attrs: {
-                  "agency-name": agence.name,
-                  "agency-img": agence.logo,
-                  "agency-alt": agence.alt,
-                  "agency-address": agence.address,
-                  "agency-zip": agence.postal_code,
-                  "agency-city": agence.city,
-                  "agency-country": agence.country,
-                  "agency-hours-week": agence.hours_week,
-                  "agency-hour-end-week": agence.hours_end_week,
-                  "agency-hour-week-end": agence.hours_weekend,
-                  "agency-tel": agence.phone,
-                  "agency-mail": agence.mail
-                }
-              })
-            }),
-            1
           )
         ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-container",
+        { staticClass: "section-map-agency" },
+        [
+          _c("BlocMap", {
+            attrs: { agencies: _vm.agencesList, chantiers: _vm.chantiersList }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("LightJumbotron", { attrs: { "sub-title": "Où nous trouver" } }),
+      _vm._v(" "),
+      _c(
+        "v-container",
+        { staticClass: "section-agency" },
+        _vm._l(_vm.agencesList, function(agence) {
+          return _c("BlocAgenceDetail", {
+            key: agence.id,
+            attrs: {
+              "agency-name": agence.name,
+              "agency-img": agence.logo,
+              "agency-alt": agence.alt,
+              "agency-address": agence.address,
+              "agency-zip": agence.postal_code,
+              "agency-city": agence.city,
+              "agency-country": agence.country,
+              "agency-hours-week": agence.hours_week,
+              "agency-hour-end-week": agence.hours_end_week,
+              "agency-hour-week-end": agence.hours_weekend,
+              "agency-tel": agence.phone,
+              "agency-mail": agence.mail
+            }
+          })
+        }),
         1
       )
     ],
@@ -56782,7 +56981,6 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-container",
-        { staticClass: "col-md-8" },
         [
           _c(
             "h1",
@@ -56800,74 +56998,78 @@ var render = function() {
               _vm._v(" "),
               _c("v-card-text", { staticClass: "card-body" }, [
                 _vm._v(
-                  "\n                    I'm an example component test.\n                "
+                  "\n                I'm an example component test.\n            "
                 )
               ])
             ],
             1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-container",
-            { staticClass: "section-team" },
-            [
-              _c(
-                "v-card-text",
-                { staticClass: "body-1 grey--text text--darken-1" },
-                [
-                  _vm._v(
-                    "\n                    Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At\n                    impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit\n                    amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit\n                    incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam\n                    forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare\n                    assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis\n                    maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum,\n                    ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id,\n                    ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent\n                    admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis\n                    cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum\n                    dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus\n                    detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.\n                "
-                  )
-                ]
-              ),
-              _vm._v(" "),
-              _vm._l(_vm.teamsList, function(team) {
-                return _c("BlocTeam", {
-                  key: team.id,
-                  attrs: {
-                    id: team.id,
-                    "team-name": team.name,
-                    img: team.img,
-                    alt: team.alt,
-                    employees: _vm.employeesList
-                  }
-                })
-              })
-            ],
-            2
-          ),
-          _vm._v(" "),
-          _c(
-            "v-container",
-            { staticClass: "section-activity" },
-            _vm._l(_vm.activitiesList, function(activity) {
-              return _c("BlocActivity", {
-                key: activity.id,
-                attrs: {
-                  titleActivity: activity.name,
-                  contentActivity: activity.description
-                }
-              })
-            }),
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-container",
-            { staticClass: "section-agency" },
-            _vm._l(_vm.agencesList, function(agence) {
-              return _c("BlocAgence", {
-                key: agence.id,
-                attrs: {
-                  agencyLocalisation: agence.name,
-                  agencyImg: agence.logo,
-                  agencyAlt: agence.alt
-                }
-              })
-            }),
-            1
           )
         ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-container",
+        { staticClass: "section-team" },
+        [
+          _c(
+            "v-card-text",
+            { staticClass: "body-1 grey--text text--darken-1" },
+            [
+              _vm._v(
+                "\n            Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis\n            cum. At\n            impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum\n            dolor sit\n            amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit\n            incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet,\n            pri veniam\n            forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu,\n            repudiare\n            assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id.\n            Vis\n            maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit\n            ex eum,\n            ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset\n            molestiae id,\n            ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent\n            vocent\n            admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper\n            lobortis\n            cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem\n            ipsum\n            dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus\n            detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.\n        "
+              )
+            ]
+          ),
+          _vm._v(" "),
+          _vm._l(_vm.teamsList, function(team) {
+            return _c("BlocTeam", {
+              key: team.id,
+              attrs: {
+                id: team.id,
+                "team-name": team.name,
+                img: team.img,
+                alt: team.alt,
+                employees: _vm.employeesList
+              }
+            })
+          })
+        ],
+        2
+      ),
+      _vm._v(" "),
+      _c("LightJumbotron", { attrs: { "sub-title": "Nos activités" } }),
+      _vm._v(" "),
+      _c(
+        "v-container",
+        { staticClass: "section-activity" },
+        _vm._l(_vm.activitiesList, function(activity) {
+          return _c("BlocActivity", {
+            key: activity.id,
+            attrs: {
+              titleActivity: activity.name,
+              contentActivity: activity.description
+            }
+          })
+        }),
+        1
+      ),
+      _vm._v(" "),
+      _c("LightJumbotron", { attrs: { "sub-title": "Nos agences" } }),
+      _vm._v(" "),
+      _c(
+        "v-container",
+        { staticClass: "section-agency" },
+        _vm._l(_vm.agencesList, function(agence) {
+          return _c("BlocAgence", {
+            key: agence.id,
+            attrs: {
+              agencyLocalisation: agence.name,
+              agencyImg: agence.logo,
+              agencyAlt: agence.alt
+            }
+          })
+        }),
         1
       )
     ],
@@ -56943,7 +57145,9 @@ var render = function() {
           )
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _c("LightJumbotron", { attrs: { "sub-title": "Nos derniers activités" } })
     ],
     2
   )
@@ -57644,6 +57848,56 @@ var render = function() {
                 ],
                 1
               )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/subcomponents/LightJumbotron.vue?vue&type=template&id=5534097a&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-card",
+    { staticClass: "jumbotron-light" },
+    [
+      _c(
+        "v-container",
+        { attrs: { "fill-height": "" } },
+        [
+          _c(
+            "v-layout",
+            { attrs: { "align-center": "" } },
+            [
+              _c("v-flex", [
+                _c("h2", { staticClass: "text-h2" }, [
+                  _vm._v(_vm._s(_vm.subTitle))
+                ])
+              ])
             ],
             1
           )
