@@ -1,4 +1,6 @@
 import Vue from "vue";
+import Store from "./store"
+
 import VueRouter from 'vue-router'
 
 import vuetify from "../../src/plugins/vuetify";
@@ -18,7 +20,6 @@ Vue.config.productionTip = false
 Vue.prototype.$scrollToTop = () => window.scrollTo(0,0)
 
 Vue.component('menu-navigation', require('./components/subcomponents/Header').default);
-
 
 import Home from "./components/Home";
 import Groupe from "./components/Groupe";
@@ -51,6 +52,7 @@ export default new Vuetify(opts)
 
 const app = new Vue({
     el: '#app',
+    Store,
     router : router,
-    vuetify,
+    vuetify
 });

@@ -1,5 +1,8 @@
 <template>
     <v-app id="home">
+        <h1 class="text-h1 active mb-1 py-16 transition-swing"
+        >Home page {{ header }}</h1>
+
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -30,8 +33,6 @@
 
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
-import {appels} from './appels_axios.js'
-
 
 export default {
     name: "Home",
@@ -46,6 +47,7 @@ export default {
     //     this.jumbotronsList = appels()
     // },
     data: () => ({
+        header: $store.state.toto,
         idPage: 1,
         jumbotronsList: {},
     }),
