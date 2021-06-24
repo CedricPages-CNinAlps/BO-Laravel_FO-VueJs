@@ -30,10 +30,21 @@
 
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
+import {appels} from './appels_axios.js'
+
 
 export default {
     name: "Home",
     components: {Jumbotron, LightJumbotron},
+    // props:{
+    //     jumbotronsList: Object,
+    // },
+    // data: () => ({
+    //     idPage: 1,
+    // }),
+    // created() {
+    //     this.jumbotronsList = appels()
+    // },
     data: () => ({
         idPage: 1,
         jumbotronsList: {},

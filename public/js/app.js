@@ -4203,6 +4203,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
 /* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
+/* harmony import */ var _appels_axios_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./appels_axios.js */ "./resources/js/components/appels_axios.js");
 //
 //
 //
@@ -4231,6 +4232,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -4239,6 +4241,15 @@ __webpack_require__.r(__webpack_exports__);
     Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default,
     LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__.default
   },
+  // props:{
+  //     jumbotronsList: Object,
+  // },
+  // data: () => ({
+  //     idPage: 1,
+  // }),
+  // created() {
+  //     this.jumbotronsList = appels()
+  // },
   data: function data() {
     return {
       idPage: 1,
@@ -4902,6 +4913,37 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 //     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
 //     forceTLS: true
 // });
+
+/***/ }),
+
+/***/ "./resources/js/components/appels_axios.js":
+/*!*************************************************!*\
+  !*** ./resources/js/components/appels_axios.js ***!
+  \*************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "appels": () => (/* binding */ appels)
+/* harmony export */ });
+var appels = function appels() {
+  var jumbotronsList = {};
+  var agencesList = {};
+  var activitiesList = {};
+  var teamsList = {};
+  var employeesList = {};
+  var chantiersList = {};
+  axios.all([axios.get('http://127.0.0.1:8000/jumbotronsList'), axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/activitiesList'), axios.get('http://127.0.0.1:8000/teamsList'), axios.get('http://127.0.0.1:8000/employeesList'), axios.get('http://127.0.0.1:8000/chantiersList')]).then(axios.spread(function (jumbotronsListResponse, agencesListResponse, activitiesListResponse, teamsListResponse, employeesListResponse, chantiersListResponse) {
+    jumbotronsList = jumbotronsListResponse.data;
+    agencesList = agencesListResponse.data;
+    activitiesList = activitiesListResponse.data;
+    teamsList = teamsListResponse.data;
+    employeesList = employeesListResponse.data;
+    chantiersList = chantiersListResponse.data;
+  }));
+  return jumbotronsList, agencesList, activitiesList, teamsList, employeesList, chantiersList;
+};
 
 /***/ }),
 
