@@ -47,7 +47,7 @@ export default {
     //     this.jumbotronsList = appels()
     // },
     data: () => ({
-        header: $store.state.toto,
+        header: this.$store.state.toto,
         idPage: 1,
         jumbotronsList: {},
     }),

@@ -1,5 +1,5 @@
 import Vue from "vue";
-import Store from "./store"
+import Store from "./Store"
 
 import VueRouter from 'vue-router'
 
