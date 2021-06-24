@@ -37,7 +37,7 @@
                         style="min-width: 100px;"
                         class="flex-grow-0 flex-shrink-1"
                     >
-                        <router-link to="/groupe-mo/agences">
+                        <router-link to="/agences">
                             <v-img
                                 alt="Localisation agences Groupe MO"
                                 class="shrink mr-2"
@@ -58,28 +58,33 @@
                                  v-for="tab in ongletsList"
                                  :key="tab.id"
                                  :to="tab.route">
-                        <v-tab>
-                            {{ tab.onglet }}
+                        <v-tab
+                            v-text="tab.onglet">
                         </v-tab>
                     </router-link>
                     <v-spacer></v-spacer>
                 </v-tabs>
             </template>
-
         </v-app-bar>
     </v-app>
 </template>
 
 <script>
+
 export default {
     name: "Header",
     data: () => ({
-        ongletsList: {},
+        ongletsList: {}
     }),
     created() {
-        axios.get('http://127.0.0.1:8000/ongletsList')
-            .then(response => this.ongletsList = response.data)
-            .catch(error => console.log(error))
+        axios.all([
+            axios.get('http://127.0.0.1:8000/ongletsList')
+        ])
+            .then(
+                axios.spread((ongletsListResponse) => {
+                    this.ongletsList = ongletsListResponse.data;
+                })
+            )
     },
 }
 </script>
@@ -87,8 +92,9 @@ export default {
 <style lang="scss" scoped>
 
 .header {
-    max-height: 40vh;
+    max-height: 224px;
 }
+
 .navigation {
     margin-right: 30px;
     margin-left: 30px;
@@ -101,6 +107,7 @@ export default {
     font-weight: bold;
     text-decoration: none;
     background-color: transparent;
+
     :hover {
         border-radius: 30% 40% 50% 70%;
         border: solid 0.5px;
@@ -108,6 +115,7 @@ export default {
         background-color: #00A12C2A;
         padding: 10px;
     }
+
     .btn-navigation {
         background-color: transparent;
     }

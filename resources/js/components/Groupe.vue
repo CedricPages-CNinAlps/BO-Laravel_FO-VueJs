@@ -1,5 +1,15 @@
 <template>
     <v-app id="groupe" class="le-groupe">
+
+        <Jumbotron
+        v-for="jumbo in jumbotronsList"
+        :key="jumbo.id"
+        v-if="jumbo.header_onglets_id === idPage"
+        :img="jumbo.img"
+        :alt="jumbo.alt"
+        :title="jumbo.title"
+        :content="jumbo.content" />
+
         <v-container class="col-md-8">
 
             <h1 class="text-h1 active mb-1 py-16 transition-swing">Le groupe MO</h1>
@@ -62,14 +72,17 @@
 </template>
 
 <script>
+import Jumbotron from "./subcomponents/Jumbotron";
 import BlocAgence from "./subcomponents/BlocAgence";
 import BlocActivity from "./subcomponents/BlocActivity";
 import BlocTeam from "./subcomponents/BlocTeam";
 
 export default {
     name: "Groupe",
-    components: {BlocAgence,BlocActivity, BlocTeam},
+    components: {Jumbotron, BlocAgence,BlocActivity, BlocTeam},
     data: () => ({
+        idPage: 2,
+        jumbotronsList:{},
         agencesList: {},
         activitiesList: {},
         teamsList: {},
@@ -78,13 +91,21 @@ export default {
     created() {
 
         axios.all([
+            axios.get('http://127.0.0.1:8000/jumbotronsList'),
             axios.get('http://127.0.0.1:8000/agencesList'),
             axios.get('http://127.0.0.1:8000/activitiesList'),
             axios.get('http://127.0.0.1:8000/teamsList'),
             axios.get('http://127.0.0.1:8000/employeesList'),
         ])
             .then(
-                axios.spread((agencesListResponse, activitiesListResponse, teamsListResponse, employeesListResponse) => {
+                axios.spread((
+                    jumbotronsListResponse,
+                    agencesListResponse,
+                    activitiesListResponse,
+                    teamsListResponse,
+                    employeesListResponse
+                ) => {
+                    this.jumbotronsList = jumbotronsListResponse.data;
                     this.agencesList = agencesListResponse.data;
                     this.activitiesList = activitiesListResponse.data;
                     this.teamsList = teamsListResponse.data;

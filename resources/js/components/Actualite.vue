@@ -1,5 +1,15 @@
 <template>
     <v-app id="actualite">
+
+        <Jumbotron
+            v-for="jumbo in jumbotronsList"
+            :key="jumbo.id"
+            v-if="jumbo.header_onglets_id === idPage"
+            :img="jumbo.img"
+            :alt="jumbo.alt"
+            :title="jumbo.title"
+            :content="jumbo.content" />
+
         <v-container class="col-md-8">
             <h1 class="text-h1 active mb-1 py-16 transition-swing"
             >Notre actualité</h1>
@@ -15,8 +25,27 @@
 </template>
 
 <script>
+import Jumbotron from "./subcomponents/Jumbotron";
+
 export default {
-    name: "Actualite"
+    name: "Actualite",
+    components: {Jumbotron},
+    data: () => ({
+        idPage: 3,
+        jumbotronsList: {},
+    }),
+    created() {
+        axios.all([
+            axios.get('http://127.0.0.1:8000/jumbotronsList'),
+        ])
+            .then(
+                axios.spread((
+                    jumbotronsListResponse,
+                ) => {
+                    this.jumbotronsList = jumbotronsListResponse.data;
+                })
+            )
+    },
 }
 </script>
 
