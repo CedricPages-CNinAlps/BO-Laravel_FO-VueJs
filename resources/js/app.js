@@ -10,7 +10,7 @@ import 'vuetify/dist/vuetify.min.css'
 // import { Icon } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-require('./bootstrap');
+// require('./bootstrap');
 require('alpinejs');
 
 window.Vue = require('vue').default;

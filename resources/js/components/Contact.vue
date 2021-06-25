@@ -1,6 +1,5 @@
 <template>
     <v-app id="contact">
-
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -8,18 +7,142 @@
             :img="jumbo.img"
             :alt="jumbo.alt"
             :title="jumbo.title"
-            :content="jumbo.content" />
+            :content="jumbo.content"/>
 
-        <v-container class="col-md-8">
-            <h1 class="text-h1 active mb-1 py-16 transition-swing"
-            >Contactez-nous</h1>
-            <v-card class="card">
-                <v-card-title class="card-header">Example Component</v-card-title>
+        <v-container>
+            <v-form
+                class="form-contact"
+                ref="form"
+                v-model="valid"
+                lazy-validation
+            >
+                <v-text-field
+                    v-model="form.company"
+                    :counter="100"
+                    label="Société"
+                ></v-text-field>
 
-                <v-card-text class="card-body">
-                    I'm an example component test.
-                </v-card-text>
-            </v-card>
+                <v-row>
+                    <v-col
+                        cols="12"
+                        md="6"
+                    >
+                        <v-text-field
+                            v-model="form.firstname"
+                            :rules="nameRules"
+                            :counter="50"
+                            label="Prénom"
+                            required
+                        ></v-text-field>
+                    </v-col>
+
+                    <v-col
+                        cols="12"
+                        md="6"
+                    >
+                        <v-text-field
+                            v-model="form.lastname"
+                            :rules="nameRules"
+                            :counter="50"
+                            label="Nom"
+                            required
+                        ></v-text-field>
+                    </v-col>
+                </v-row>
+
+
+                <v-row>
+                    <v-col
+                        cols="12"
+                        md="6"
+                    >
+                        <v-text-field
+                            v-model="form.email"
+                            :rules="emailRules"
+                            label="E-mail"
+                            required
+                        ></v-text-field>
+                    </v-col>
+                    <v-col
+                        cols="12"
+                        md="6"
+                    >
+                        <v-text-field
+                            v-model="form.mobilePhone"
+                            :rules="phoneRules"
+                            :counter="10"
+                            label="Téléphone"
+                            required
+                        ></v-text-field>
+                    </v-col>
+
+                </v-row>
+
+                <v-select
+                    v-model="form.select"
+                    :items="form.agences"
+                    :rules="agencesRules"
+                    placeholder="Quelle agence souhaitez-vous contacter ?"
+                    label="Quelle agence souhaitez-vous contacter ?"
+                    required
+                ></v-select>
+
+                    <v-file-input
+                        v-model="form.filesInput"
+                        placeholder="Upload your documents"
+                        label="Ajouter vos fichiers"
+                        multiple
+                        counter
+                        show-size
+                        prepend-icon="mdi-paperclip"
+                    >
+                        <template v-slot:selection="{ text }">
+                            <v-chip
+                                small
+                                label
+                                color="#11a84b"
+                            >
+                                {{ text }}
+                            </v-chip>
+                        </template>
+                    </v-file-input>
+
+                <v-textarea
+                    :counter="3000"
+                    label="Votre message :"
+                    v-model="form.message"
+                    :rules="messageRules"
+                ></v-textarea>
+
+                <v-divider class="divider-contact"></v-divider>
+
+                <v-checkbox
+                    class="checkbox"
+                    v-model="checkbox"
+                    :rules="[v => !!v || 'Vous devez accepter de continuer !']"
+                    label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
+                    required
+                ></v-checkbox>
+
+                <v-btn
+                    :disabled="!checkbox"
+                    color="#11a84b"
+                    class="mr-4 button-contact"
+                    @click="validate"
+                >
+                    Validation
+                </v-btn>
+
+                <v-btn
+                    color="#F04923"
+                    class="mr-4 button-contact"
+                    @click="reset"
+                >
+                    Reset Form
+                </v-btn>
+
+            </v-form>
+
         </v-container>
     </v-app>
 </template>
@@ -33,18 +156,87 @@ export default {
     components: {Jumbotron},
     data: () => ({
         idPage: 5,
+        valid: true,
+        form: {
+            company: '',
+            firstname: '',
+            lastname: '',
+            email: '',
+            mobilePhone: '',
+            select: null,
+            agences: [
+                'Groupe MO',
+                'Agence CMO',
+                'Agence DMO',
+                'Agence EMO',
+            ],
+            message: '',
+            filesInput: [],
+        },
+        nameRules: [
+            v => !!v || 'Prénom et nom sont requis',
+            v => v.length <= 50 || 'Name must be less than 10 characters',
+        ],
+        emailRules: [
+            v => !!v || 'Un E-mail est requis',
+            v => /.+@.+\..+/.test(v) || 'L\'e-mail doit être valide',
+        ],
+        phoneRules: [
+            v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
+            v => v.length >= 10 || 'Le téléphone doit comporter 10 caractères',
+        ],
+        phoneRulesFix: [
+            v => v || '',
+            v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
+            v => v.length >= 10 || 'Le téléphone doit comporter 10 caractères',
+        ],
+        agencesRules: [
+            v => !!v || 'L\'agence est requise'
+        ],
+        messageRules: [
+            v => v.length >= 25 || 'Min 25 characters'
+        ],
+        checkbox: false
     }),
-    mounted () {
+    mounted() {
         this.$store.dispatch('loadJumbotronsList')
     },
     computed: {
         ...mapState([
             'jumbotronsList',
         ])
-    }
+    },
+    methods: {
+        validate() {
+            this.$refs.form.validate()
+        },
+        reset() {
+            this.$refs.form.reset()
+        },
+    },
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+
+#contact {
+
+    .form-contact {
+        caret-color: #11A84B !important;
+    }
+
+    .divider-contact {
+        margin-top: 40px !important;
+        padding-bottom: 20px !important;
+    }
+
+    .button-contact {
+        color: white !important;
+    }
+
+    .v-file-input {
+
+    }
+}
 
 </style>
