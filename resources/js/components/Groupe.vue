@@ -90,44 +90,30 @@ import BlocAgence from "./subcomponents/BlocAgence";
 import BlocActivity from "./subcomponents/BlocActivity";
 import BlocTeam from "./subcomponents/BlocTeam";
 import LightJumbotron from "./subcomponents/LightJumbotron";
+import {mapState} from "vuex";
 
 export default {
     name: "Groupe",
     components: {LightJumbotron, Jumbotron, BlocAgence, BlocActivity, BlocTeam},
     data: () => ({
         idPage: 2,
-        jumbotronsList: {},
-        agencesList: {},
-        activitiesList: {},
-        teamsList: {},
-        employeesList: {},
     }),
-    created() {
-
-        axios.all([
-            axios.get('http://127.0.0.1:8000/jumbotronsList'),
-            axios.get('http://127.0.0.1:8000/agencesList'),
-            axios.get('http://127.0.0.1:8000/activitiesList'),
-            axios.get('http://127.0.0.1:8000/teamsList'),
-            axios.get('http://127.0.0.1:8000/employeesList'),
-        ])
-            .then(
-                axios.spread((
-                    jumbotronsListResponse,
-                    agencesListResponse,
-                    activitiesListResponse,
-                    teamsListResponse,
-                    employeesListResponse
-                ) => {
-                    this.jumbotronsList = jumbotronsListResponse.data;
-                    this.agencesList = agencesListResponse.data;
-                    this.activitiesList = activitiesListResponse.data;
-                    this.teamsList = teamsListResponse.data;
-                    this.employeesList = employeesListResponse.data;
-                })
-            )
+    mounted() {
+        this.$store.dispatch('loadJumbotronsList'),
+            this.$store.dispatch('loadAgencesList'),
+            this.$store.dispatch('loadActivitiesList'),
+            this.$store.dispatch('loadTeamsList'),
+            this.$store.dispatch('loadEmployeesList')
     },
-
+    computed: {
+        ...mapState([
+            'jumbotronsList',
+            'agencesList',
+            'activitiesList',
+            'teamsList',
+            'employeesList'
+        ])
+    }
 }
 </script>
 

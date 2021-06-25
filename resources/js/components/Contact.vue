@@ -26,26 +26,22 @@
 
 <script>
 import Jumbotron from "./subcomponents/Jumbotron";
+import {mapState} from "vuex";
 
 export default {
     name: "Contact",
     components: {Jumbotron},
     data: () => ({
         idPage: 5,
-        jumbotronsList: {},
     }),
-    created() {
-        axios.all([
-            axios.get('http://127.0.0.1:8000/jumbotronsList'),
-        ])
-            .then(
-                axios.spread((
-                    jumbotronsListResponse,
-                ) => {
-                    this.jumbotronsList = jumbotronsListResponse.data;
-                })
-            )
+    mounted () {
+        this.$store.dispatch('loadJumbotronsList')
     },
+    computed: {
+        ...mapState([
+            'jumbotronsList',
+        ])
+    }
 }
 </script>
 

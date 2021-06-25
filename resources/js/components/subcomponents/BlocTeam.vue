@@ -50,7 +50,7 @@ export default {
         img: String,
         alt: String,
         teamName: String,
-        employees: Object,
+        employees: Array,
     },
 
 }

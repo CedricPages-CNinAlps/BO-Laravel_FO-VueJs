@@ -3804,6 +3804,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -3830,6 +3837,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Actualite",
@@ -3838,17 +3846,13 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      idPage: 3,
-      jumbotronsList: {}
+      idPage: 3
     };
   },
-  created: function created() {
-    var _this = this;
-
-    axios.all([axios.get('http://127.0.0.1:8000/jumbotronsList')]).then(axios.spread(function (jumbotronsListResponse) {
-      _this.jumbotronsList = jumbotronsListResponse.data;
-    }));
-  }
+  mounted: function mounted() {
+    this.$store.dispatch('loadJumbotronsList');
+  },
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(['jumbotronsList']))
 });
 
 /***/ }),
@@ -3868,6 +3872,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _subcomponents_BlocMap__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/BlocMap */ "./resources/js/components/subcomponents/BlocMap.vue");
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
 /* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -3921,6 +3932,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
 
 
 
@@ -3935,21 +3947,13 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      idPage: 4,
-      jumbotronsList: {},
-      agencesList: {},
-      chantiersList: {}
+      idPage: 4
     };
   },
-  created: function created() {
-    var _this = this;
-
-    axios.all([axios.get('http://127.0.0.1:8000/jumbotronsList'), axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/chantiersList')]).then(axios.spread(function (jumbotronsListResponse, agencesListResponse, chantiersListResponse) {
-      _this.jumbotronsList = jumbotronsListResponse.data;
-      _this.agencesList = agencesListResponse.data;
-      _this.chantiersList = chantiersListResponse.data;
-    }));
-  }
+  mounted: function mounted() {
+    this.$store.dispatch('loadJumbotronsList'), this.$store.dispatch('loadAgencesList'), this.$store.dispatch('loadChantiersList');
+  },
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_4__.mapState)(['jumbotronsList', 'agencesList', 'chantiersList']))
 });
 
 /***/ }),
@@ -4000,6 +4004,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -4026,6 +4037,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Contact",
@@ -4034,17 +4046,13 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      idPage: 5,
-      jumbotronsList: {}
+      idPage: 5
     };
   },
-  created: function created() {
-    var _this = this;
-
-    axios.all([axios.get('http://127.0.0.1:8000/jumbotronsList')]).then(axios.spread(function (jumbotronsListResponse) {
-      _this.jumbotronsList = jumbotronsListResponse.data;
-    }));
-  }
+  mounted: function mounted() {
+    this.$store.dispatch('loadJumbotronsList');
+  },
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(['jumbotronsList']))
 });
 
 /***/ }),
@@ -4065,6 +4073,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _subcomponents_BlocActivity__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./subcomponents/BlocActivity */ "./resources/js/components/subcomponents/BlocActivity.vue");
 /* harmony import */ var _subcomponents_BlocTeam__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./subcomponents/BlocTeam */ "./resources/js/components/subcomponents/BlocTeam.vue");
 /* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -4151,6 +4166,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
 
 
 
@@ -4167,25 +4183,13 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      idPage: 2,
-      jumbotronsList: {},
-      agencesList: {},
-      activitiesList: {},
-      teamsList: {},
-      employeesList: {}
+      idPage: 2
     };
   },
-  created: function created() {
-    var _this = this;
-
-    axios.all([axios.get('http://127.0.0.1:8000/jumbotronsList'), axios.get('http://127.0.0.1:8000/agencesList'), axios.get('http://127.0.0.1:8000/activitiesList'), axios.get('http://127.0.0.1:8000/teamsList'), axios.get('http://127.0.0.1:8000/employeesList')]).then(axios.spread(function (jumbotronsListResponse, agencesListResponse, activitiesListResponse, teamsListResponse, employeesListResponse) {
-      _this.jumbotronsList = jumbotronsListResponse.data;
-      _this.agencesList = agencesListResponse.data;
-      _this.activitiesList = activitiesListResponse.data;
-      _this.teamsList = teamsListResponse.data;
-      _this.employeesList = employeesListResponse.data;
-    }));
-  }
+  mounted: function mounted() {
+    this.$store.dispatch('loadJumbotronsList'), this.$store.dispatch('loadAgencesList'), this.$store.dispatch('loadActivitiesList'), this.$store.dispatch('loadTeamsList'), this.$store.dispatch('loadEmployeesList');
+  },
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_5__.mapState)(['jumbotronsList', 'agencesList', 'activitiesList', 'teamsList', 'employeesList']))
 });
 
 /***/ }),
@@ -4203,8 +4207,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
 /* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
-/* harmony import */ var _subcomponents_BlocAgence__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./subcomponents/BlocAgence */ "./resources/js/components/subcomponents/BlocAgence.vue");
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -4250,13 +4253,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 
 
-
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Home",
   components: {
     Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default,
-    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__.default,
-    BlocAgence: _subcomponents_BlocAgence__WEBPACK_IMPORTED_MODULE_2__.default
+    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__.default
   },
   data: function data() {
     return {
@@ -4264,25 +4265,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   mounted: function mounted() {
-    this.$store.dispatch('loadJumbotronsList'), this.$store.dispatch('loadAgencesList');
+    this.$store.dispatch('loadJumbotronsList');
   },
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(['jumbotronsList', 'agencesList'])) // data: () => ({
-  //     idPage: 1,
-  //     jumbotronsList: {},
-  // }),
-  // created() {
-  //     axios.all([
-  //         axios.get('http://127.0.0.1:8000/jumbotronsList'),
-  //     ])
-  //         .then(
-  //             axios.spread((
-  //                 jumbotronsListResponse,
-  //             ) => {
-  //                 this.jumbotronsList = jumbotronsListResponse.data;
-  //             })
-  //         )
-  // },
-
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_2__.mapState)(['jumbotronsList']))
 });
 
 /***/ }),
@@ -4535,8 +4520,8 @@ __webpack_require__.r(__webpack_exports__);
     LControlScale: vue2_leaflet__WEBPACK_IMPORTED_MODULE_6__.default
   },
   props: {
-    agencies: Object,
-    chantiers: Object
+    agencies: Array,
+    chantiers: Array
   },
   data: function data() {
     return {
@@ -4619,7 +4604,7 @@ __webpack_require__.r(__webpack_exports__);
     img: String,
     alt: String,
     teamName: String,
-    employees: Object
+    employees: Array
   }
 });
 
@@ -4816,7 +4801,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
 
 
- // import all from "axios"
 
 vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.default, (axios__WEBPACK_IMPORTED_MODULE_0___default()));
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (new vuex__WEBPACK_IMPORTED_MODULE_2__.default.Store({
@@ -4842,40 +4826,35 @@ vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.d
         var agencesList = agencesListResponse.data;
         commit('SET_AGENCES_LIST', agencesList);
       });
-    } // loadList ({commit}) {
-    //     axios.all([
-    //         axios.get('http://127.0.0.1:8000/jumbotronsList'),
-    //         axios.get('http://127.0.0.1:8000/agencesList'),
-    //         axios.get('http://127.0.0.1:8000/activitiesList'),
-    //         axios.get('http://127.0.0.1:8000/teamsList'),
-    //         axios.get('http://127.0.0.1:8000/employeesList'),
-    //         axios.get('http://127.0.0.1:8000/chantiersList'),
-    //     ])
-    //         .then(
-    //             axios.spread((
-    //                 jumbotronsListResponse,
-    //                 agencesListResponse,
-    //                 activitiesListResponse,
-    //                 teamsListResponse,
-    //                 employeesListResponse,
-    //                 chantiersListResponse
-    //             ) => {
-    //                 let jumbotronsList = jumbotronsListResponse.data;
-    //                 commit('SET_LIST', jumbotronsList)
-    //                 let agencesList = agencesListResponse.data;
-    //                 commit('SET_LIST', agencesList)
-    //                 let activitiesList = activitiesListResponse.data;
-    //                 commit('SET_LIST', activitiesList)
-    //                 let teamsList = teamsListResponse.data;
-    //                 commit('SET_LIST', teamsList)
-    //                 let employeesList = employeesListResponse.data;
-    //                 commit('SET_LIST', employeesList)
-    //                 let chantiersList = chantiersListResponse.data;
-    //                 commit('SET_LIST', chantiersList)
-    //             })
-    //         )
-    // }
-
+    },
+    loadActivitiesList: function loadActivitiesList(_ref3) {
+      var commit = _ref3.commit;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('http://127.0.0.1:8000/activitiesList').then(function (activitiesListResponse) {
+        var activitiesList = activitiesListResponse.data;
+        commit('SET_ACTIVITIES_LIST', activitiesList);
+      });
+    },
+    loadTeamsList: function loadTeamsList(_ref4) {
+      var commit = _ref4.commit;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('http://127.0.0.1:8000/teamsList').then(function (teamsListResponse) {
+        var teamsList = teamsListResponse.data;
+        commit('SET_TEAMS_LIST', teamsList);
+      });
+    },
+    loadEmployeesList: function loadEmployeesList(_ref5) {
+      var commit = _ref5.commit;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('http://127.0.0.1:8000/employeesList').then(function (employeesListResponse) {
+        var employeesList = employeesListResponse.data;
+        commit('SET_EMPLOYEES_LIST', employeesList);
+      });
+    },
+    loadChantiersList: function loadChantiersList(_ref6) {
+      var commit = _ref6.commit;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('http://127.0.0.1:8000/chantiersList').then(function (chantiersListResponse) {
+        var chantiersList = chantiersListResponse.data;
+        commit('SET_CHANTIERS_LIST', chantiersList);
+      });
+    }
   },
   mutations: {
     SET_JUMBOTRONS_LIST: function SET_JUMBOTRONS_LIST(state, jumbotronsList) {
@@ -4883,15 +4862,19 @@ vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.d
     },
     SET_AGENCES_LIST: function SET_AGENCES_LIST(state, agencesList) {
       this.state.agencesList = agencesList;
-    } // SET_LIST (state, jumbotronsList, agencesList, activitiesList, teamsList, employeesList, chantiersList) {
-    //     this.state.jumbotronsList = jumbotronsList,
-    //     this.state.agencesList = agencesList,
-    //     this.state.activitiesList = activitiesList,
-    //     this.state.teamsList = teamsList,
-    //     this.state.employeesList = employeesList,
-    //     this.state.chantiersList = chantiersList
-    // },
-
+    },
+    SET_ACTIVITIES_LIST: function SET_ACTIVITIES_LIST(state, activitiesList) {
+      this.state.activitiesList = activitiesList;
+    },
+    SET_TEAMS_LIST: function SET_TEAMS_LIST(state, teamsList) {
+      this.state.teamsList = teamsList;
+    },
+    SET_EMPLOYEES_LIST: function SET_EMPLOYEES_LIST(state, employeesList) {
+      this.state.employeesList = employeesList;
+    },
+    SET_CHANTIERS_LIST: function SET_CHANTIERS_LIST(state, chantiersList) {
+      this.state.chantiersList = chantiersList;
+    }
   }
 }));
 
@@ -56850,7 +56833,7 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "v-app",
-    { attrs: { id: "agences" } },
+    { attrs: { id: "agency" } },
     [
       _vm._l(_vm.jumbotronsList, function(jumbo) {
         return jumbo.header_onglets_id === _vm.idPage

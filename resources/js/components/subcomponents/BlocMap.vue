@@ -70,8 +70,8 @@ export default {
         LControlScale,
     },
     props: {
-        agencies: Object,
-        chantiers: Object,
+        agencies: Array,
+        chantiers: Array,
     },
     data() {
         return {
