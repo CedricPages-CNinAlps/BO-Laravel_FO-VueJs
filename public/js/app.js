@@ -4244,12 +4244,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
 
 
 
@@ -4621,7 +4615,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-//
 //
 //
 //
@@ -57259,20 +57252,9 @@ var render = function() {
               ])
             ],
             1
-          ),
-          _vm._v(" "),
-          _vm._l(_vm.agencesList, function(agence) {
-            return _c("BlocAgence", {
-              key: agence.id,
-              attrs: {
-                agencyLocalisation: agence.name,
-                agencyImg: agence.logo,
-                agencyAlt: agence.alt
-              }
-            })
-          })
+          )
         ],
-        2
+        1
       ),
       _vm._v(" "),
       _c("LightJumbotron", { attrs: { "sub-title": "Nos derniers activités" } })
@@ -57579,7 +57561,7 @@ var render = function() {
                 _c("LTooltip", [_vm._v(_vm._s(agency.name))]),
                 _vm._v(" "),
                 _c("LPopup", [
-                  _c("div", { on: { click: _vm.innerClick } }, [
+                  _c("div", [
                     _c("h3", [_vm._v(_vm._s(agency.name))]),
                     _vm._v(" "),
                     _c("address", [
@@ -57787,11 +57769,7 @@ var render = function() {
       _c(
         "v-app-bar",
         {
-          attrs: {
-            "shrink-on-scroll": "",
-            "scroll-target": "#scrolling-techniques-3",
-            "max-height": "222"
-          },
+          attrs: { "shrink-on-scroll": "", "max-height": "222" },
           scopedSlots: _vm._u([
             {
               key: "extension",

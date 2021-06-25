@@ -2,7 +2,6 @@
     <v-app class="header">
         <v-app-bar
             shrink-on-scroll
-            scroll-target="#scrolling-techniques-3"
             max-height="222">
 
             <v-container>

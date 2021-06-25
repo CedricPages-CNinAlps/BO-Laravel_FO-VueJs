@@ -21,12 +21,6 @@
                 </v-card-text>
             </v-card>
 
-            <BlocAgence v-for="agence in agencesList"
-                        :key="agence.id"
-                        :agencyLocalisation="agence.name"
-                        :agencyImg="agence.logo"
-                        :agencyAlt="agence.alt"/>
-
         </v-container>
 
         <LightJumbotron sub-title="Nos derniers activités"/>
