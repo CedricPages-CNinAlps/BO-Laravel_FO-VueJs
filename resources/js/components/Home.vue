@@ -1,7 +1,5 @@
 <template>
     <v-app id="home">
-        <h1 class="text-h1 active mb-1 py-16 transition-swing"
-        >Home page {{ header }}</h1>
 
         <Jumbotron
             v-for="jumbo in jumbotronsList"
@@ -14,7 +12,7 @@
 
         <v-container class="col-md-8">
             <h1 class="text-h1 active mb-1 py-16 transition-swing"
-            >Home page</h1>
+            >{{ this.$store.state.toto }}</h1>
             <v-card class="card">
                 <v-card-title class="card-header">Example Component</v-card-title>
 
@@ -47,7 +45,6 @@ export default {
     //     this.jumbotronsList = appels()
     // },
     data: () => ({
-        header: this.$store.state.toto,
         idPage: 1,
         jumbotronsList: {},
     }),

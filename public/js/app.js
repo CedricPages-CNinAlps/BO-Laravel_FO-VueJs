@@ -4203,10 +4203,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
 /* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
-var _this = undefined;
-
-//
-//
 //
 //
 //
@@ -4255,16 +4251,15 @@ var _this = undefined;
   // },
   data: function data() {
     return {
-      header: _this.$store.state.toto,
       idPage: 1,
       jumbotronsList: {}
     };
   },
   created: function created() {
-    var _this2 = this;
+    var _this = this;
 
     axios.all([axios.get('http://127.0.0.1:8000/jumbotronsList')]).then(axios.spread(function (jumbotronsListResponse) {
-      _this2.jumbotronsList = jumbotronsListResponse.data;
+      _this.jumbotronsList = jumbotronsListResponse.data;
     }));
   }
 });
@@ -4902,7 +4897,7 @@ var opts = {};
 
 var app = new vue__WEBPACK_IMPORTED_MODULE_4__.default({
   el: '#app',
-  Store: _Store__WEBPACK_IMPORTED_MODULE_0__.default,
+  store: _Store__WEBPACK_IMPORTED_MODULE_0__.default,
   router: router,
   vuetify: _src_plugins_vuetify__WEBPACK_IMPORTED_MODULE_1__.default
 });
@@ -57153,10 +57148,6 @@ var render = function() {
     "v-app",
     { attrs: { id: "home" } },
     [
-      _c("h1", { staticClass: "text-h1 active mb-1 py-16 transition-swing" }, [
-        _vm._v("Home page " + _vm._s(_vm.header))
-      ]),
-      _vm._v(" "),
       _vm._l(_vm.jumbotronsList, function(jumbo) {
         return jumbo.header_onglets_id === _vm.idPage
           ? _c("Jumbotron", {
@@ -57178,7 +57169,7 @@ var render = function() {
           _c(
             "h1",
             { staticClass: "text-h1 active mb-1 py-16 transition-swing" },
-            [_vm._v("Home page")]
+            [_vm._v(_vm._s(this.$store.state.toto))]
           ),
           _vm._v(" "),
           _c(

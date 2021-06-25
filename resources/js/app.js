@@ -52,7 +52,7 @@ export default new Vuetify(opts)
 
 const app = new Vue({
     el: '#app',
-    Store,
+    store : Store,
     router : router,
     vuetify
 });
