@@ -20,7 +20,7 @@
                 :lat-lng="[agency.latitude, agency.longitude]">
                 <LTooltip>{{ agency.name }}</LTooltip>
                 <LPopup>
-                    <div @click="innerClick">
+                    <div>
                         <h3>{{ agency.name }}</h3>
                         <address>
                             <span itemprop="streetAddress">{{ agency.address }}, </span>
@@ -70,8 +70,8 @@ export default {
         LControlScale,
     },
     props: {
-        agencies: Object,
-        chantiers: Object,
+        agencies: Array,
+        chantiers: Array,
     },
     data() {
         return {

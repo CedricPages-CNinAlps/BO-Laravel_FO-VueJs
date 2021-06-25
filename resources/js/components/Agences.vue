@@ -1,5 +1,5 @@
 <template>
-    <v-app id="agences">
+    <v-app id="agency">
 
         <Jumbotron
             v-for="jumbo in jumbotronsList"
@@ -56,34 +56,27 @@ import BlocAgenceDetail from "./subcomponents/BlocAgenceDetail";
 import BlocMap from "./subcomponents/BlocMap";
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
+import {mapState} from "vuex";
 
 export default {
     name: "Agences",
     components: {Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
         idPage: 4,
-        jumbotronsList: {},
-        agencesList: {},
-        chantiersList: {},
     }),
-    created() {
-        axios.all([
-            axios.get('http://127.0.0.1:8000/jumbotronsList'),
-            axios.get('http://127.0.0.1:8000/agencesList'),
-            axios.get('http://127.0.0.1:8000/chantiersList'),
-        ])
-            .then(
-                axios.spread((
-                    jumbotronsListResponse,
-                    agencesListResponse,
-                    chantiersListResponse
-                ) => {
-                    this.jumbotronsList = jumbotronsListResponse.data;
-                    this.agencesList = agencesListResponse.data;
-                    this.chantiersList = chantiersListResponse.data;
-                })
-            )
+    mounted() {
+        this.$store.dispatch('loadJumbotronsList'),
+            this.$store.dispatch('loadAgencesList'),
+            this.$store.dispatch('loadChantiersList')
+
     },
+    computed: {
+        ...mapState([
+            'jumbotronsList',
+            'agencesList',
+            'chantiersList'
+        ])
+    }
 }
 </script>
 

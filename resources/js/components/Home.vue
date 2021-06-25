@@ -1,5 +1,6 @@
 <template>
     <v-app id="home">
+
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -19,6 +20,7 @@
                     I'm an example component test.
                 </v-card-text>
             </v-card>
+
         </v-container>
 
         <LightJumbotron sub-title="Nos derniers activités"/>
@@ -30,37 +32,22 @@
 
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
-import {appels} from './appels_axios.js'
-
+import {mapState} from 'vuex'
 
 export default {
     name: "Home",
     components: {Jumbotron, LightJumbotron},
-    // props:{
-    //     jumbotronsList: Object,
-    // },
-    // data: () => ({
-    //     idPage: 1,
-    // }),
-    // created() {
-    //     this.jumbotronsList = appels()
-    // },
     data: () => ({
         idPage: 1,
-        jumbotronsList: {},
     }),
-    created() {
-        axios.all([
-            axios.get('http://127.0.0.1:8000/jumbotronsList'),
-        ])
-            .then(
-                axios.spread((
-                    jumbotronsListResponse,
-                ) => {
-                    this.jumbotronsList = jumbotronsListResponse.data;
-                })
-            )
+    mounted () {
+        this.$store.dispatch('loadJumbotronsList')
     },
+    computed: {
+        ...mapState([
+            'jumbotronsList',
+        ])
+    }
 }
 </script>
 
