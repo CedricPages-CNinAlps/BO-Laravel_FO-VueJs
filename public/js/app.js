@@ -4203,6 +4203,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
 /* harmony import */ var _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subcomponents/LightJumbotron */ "./resources/js/components/subcomponents/LightJumbotron.vue");
+/* harmony import */ var _subcomponents_BlocAgence__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./subcomponents/BlocAgence */ "./resources/js/components/subcomponents/BlocAgence.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -4232,36 +4240,49 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+
+
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Home",
   components: {
     Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__.default,
-    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__.default
+    LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_1__.default,
+    BlocAgence: _subcomponents_BlocAgence__WEBPACK_IMPORTED_MODULE_2__.default
   },
-  // props:{
-  //     jumbotronsList: Object,
-  // },
-  // data: () => ({
-  //     idPage: 1,
-  // }),
-  // created() {
-  //     this.jumbotronsList = appels()
-  // },
   data: function data() {
     return {
-      idPage: 1,
-      jumbotronsList: {}
+      idPage: 1
     };
   },
-  created: function created() {
-    var _this = this;
+  mounted: function mounted() {
+    this.$store.dispatch('loadJumbotronsList'), this.$store.dispatch('loadAgencesList');
+  },
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(['jumbotronsList', 'agencesList'])) // data: () => ({
+  //     idPage: 1,
+  //     jumbotronsList: {},
+  // }),
+  // created() {
+  //     axios.all([
+  //         axios.get('http://127.0.0.1:8000/jumbotronsList'),
+  //     ])
+  //         .then(
+  //             axios.spread((
+  //                 jumbotronsListResponse,
+  //             ) => {
+  //                 this.jumbotronsList = jumbotronsListResponse.data;
+  //             })
+  //         )
+  // },
 
-    axios.all([axios.get('http://127.0.0.1:8000/jumbotronsList')]).then(axios.spread(function (jumbotronsListResponse) {
-      _this.jumbotronsList = jumbotronsListResponse.data;
-    }));
-  }
 });
 
 /***/ }),
@@ -4800,10 +4821,78 @@ __webpack_require__.r(__webpack_exports__);
 vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.default, (axios__WEBPACK_IMPORTED_MODULE_0___default()));
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (new vuex__WEBPACK_IMPORTED_MODULE_2__.default.Store({
   state: {
-    toto: 'Test 123...'
+    jumbotronsList: [],
+    agencesList: [],
+    activitiesList: [],
+    teamsList: [],
+    employeesList: [],
+    chantiersList: []
   },
-  actions: {},
-  mutations: {}
+  actions: {
+    loadJumbotronsList: function loadJumbotronsList(_ref) {
+      var commit = _ref.commit;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('http://127.0.0.1:8000/jumbotronsList').then(function (jumbotronsListResponse) {
+        var jumbotronsList = jumbotronsListResponse.data;
+        commit('SET_JUMBOTRONS_LIST', jumbotronsList);
+      });
+    },
+    loadAgencesList: function loadAgencesList(_ref2) {
+      var commit = _ref2.commit;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('http://127.0.0.1:8000/agencesList').then(function (agencesListResponse) {
+        var agencesList = agencesListResponse.data;
+        commit('SET_AGENCES_LIST', agencesList);
+      });
+    } // loadList ({commit}) {
+    //     axios.all([
+    //         axios.get('http://127.0.0.1:8000/jumbotronsList'),
+    //         axios.get('http://127.0.0.1:8000/agencesList'),
+    //         axios.get('http://127.0.0.1:8000/activitiesList'),
+    //         axios.get('http://127.0.0.1:8000/teamsList'),
+    //         axios.get('http://127.0.0.1:8000/employeesList'),
+    //         axios.get('http://127.0.0.1:8000/chantiersList'),
+    //     ])
+    //         .then(
+    //             axios.spread((
+    //                 jumbotronsListResponse,
+    //                 agencesListResponse,
+    //                 activitiesListResponse,
+    //                 teamsListResponse,
+    //                 employeesListResponse,
+    //                 chantiersListResponse
+    //             ) => {
+    //                 let jumbotronsList = jumbotronsListResponse.data;
+    //                 commit('SET_LIST', jumbotronsList)
+    //                 let agencesList = agencesListResponse.data;
+    //                 commit('SET_LIST', agencesList)
+    //                 let activitiesList = activitiesListResponse.data;
+    //                 commit('SET_LIST', activitiesList)
+    //                 let teamsList = teamsListResponse.data;
+    //                 commit('SET_LIST', teamsList)
+    //                 let employeesList = employeesListResponse.data;
+    //                 commit('SET_LIST', employeesList)
+    //                 let chantiersList = chantiersListResponse.data;
+    //                 commit('SET_LIST', chantiersList)
+    //             })
+    //         )
+    // }
+
+  },
+  mutations: {
+    SET_JUMBOTRONS_LIST: function SET_JUMBOTRONS_LIST(state, jumbotronsList) {
+      this.state.jumbotronsList = jumbotronsList;
+    },
+    SET_AGENCES_LIST: function SET_AGENCES_LIST(state, agencesList) {
+      this.state.agencesList = agencesList;
+    } // SET_LIST (state, jumbotronsList, agencesList, activitiesList, teamsList, employeesList, chantiersList) {
+    //     this.state.jumbotronsList = jumbotronsList,
+    //     this.state.agencesList = agencesList,
+    //     this.state.activitiesList = activitiesList,
+    //     this.state.teamsList = teamsList,
+    //     this.state.employeesList = employeesList,
+    //     this.state.chantiersList = chantiersList
+    // },
+
+  }
 }));
 
 /***/ }),
@@ -57169,7 +57258,7 @@ var render = function() {
           _c(
             "h1",
             { staticClass: "text-h1 active mb-1 py-16 transition-swing" },
-            [_vm._v(_vm._s(this.$store.state.toto))]
+            [_vm._v("Home page")]
           ),
           _vm._v(" "),
           _c(
@@ -57187,9 +57276,20 @@ var render = function() {
               ])
             ],
             1
-          )
+          ),
+          _vm._v(" "),
+          _vm._l(_vm.agencesList, function(agence) {
+            return _c("BlocAgence", {
+              key: agence.id,
+              attrs: {
+                agencyLocalisation: agence.name,
+                agencyImg: agence.logo,
+                agencyAlt: agence.alt
+              }
+            })
+          })
         ],
-        1
+        2
       ),
       _vm._v(" "),
       _c("LightJumbotron", { attrs: { "sub-title": "Nos derniers activités" } })

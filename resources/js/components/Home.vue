@@ -12,7 +12,7 @@
 
         <v-container class="col-md-8">
             <h1 class="text-h1 active mb-1 py-16 transition-swing"
-            >{{ this.$store.state.toto }}</h1>
+            >Home page</h1>
             <v-card class="card">
                 <v-card-title class="card-header">Example Component</v-card-title>
 
@@ -20,6 +20,13 @@
                     I'm an example component test.
                 </v-card-text>
             </v-card>
+
+            <BlocAgence v-for="agence in agencesList"
+                        :key="agence.id"
+                        :agencyLocalisation="agence.name"
+                        :agencyImg="agence.logo"
+                        :agencyAlt="agence.alt"/>
+
         </v-container>
 
         <LightJumbotron sub-title="Nos derniers activités"/>
@@ -31,35 +38,22 @@
 
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
+import {mapState} from 'vuex'
 
 export default {
     name: "Home",
     components: {Jumbotron, LightJumbotron},
-    // props:{
-    //     jumbotronsList: Object,
-    // },
-    // data: () => ({
-    //     idPage: 1,
-    // }),
-    // created() {
-    //     this.jumbotronsList = appels()
-    // },
     data: () => ({
         idPage: 1,
-        jumbotronsList: {},
     }),
-    created() {
-        axios.all([
-            axios.get('http://127.0.0.1:8000/jumbotronsList'),
-        ])
-            .then(
-                axios.spread((
-                    jumbotronsListResponse,
-                ) => {
-                    this.jumbotronsList = jumbotronsListResponse.data;
-                })
-            )
+    mounted () {
+        this.$store.dispatch('loadJumbotronsList')
     },
+    computed: {
+        ...mapState([
+            'jumbotronsList',
+        ])
+    }
 }
 </script>
 
