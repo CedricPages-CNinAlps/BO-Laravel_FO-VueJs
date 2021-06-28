@@ -4164,6 +4164,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -57438,7 +57440,7 @@ var render = function() {
             {
               ref: "form",
               staticClass: "form-contact",
-              attrs: { "lazy-validation": "" },
+              attrs: { method: "post", action: "#", "lazy-validation": "" },
               model: {
                 value: _vm.valid,
                 callback: function($$v) {

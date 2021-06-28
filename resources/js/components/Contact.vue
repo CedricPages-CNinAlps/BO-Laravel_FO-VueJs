@@ -11,6 +11,8 @@
 
         <v-container>
             <v-form
+                method="post"
+                action="#"
                 class="form-contact"
                 ref="form"
                 v-model="valid"
@@ -207,8 +209,16 @@ export default {
     },
     computed: {
         ...mapState([
-            'jumbotronsList',
-        ])
+            'jumbotronsList'
+        ]),
+        // form: {
+        //     get () {
+        //         return this.$store.state.obj.form
+        //     },
+        //     set (value) {
+        //         this.$store.commit('updateForm', value)
+        //     }
+        // }
     },
     methods: {
         validate() {

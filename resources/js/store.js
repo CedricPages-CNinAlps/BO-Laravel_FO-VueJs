@@ -13,6 +13,7 @@ export default new Vuex.Store({
         teamsList: [],
         employeesList: [],
         chantiersList: [],
+        // form:{}
     },
     actions:{
         loadOngletsList ({commit}) {
@@ -87,5 +88,8 @@ export default new Vuex.Store({
         SET_CHANTIERS_LIST (state, chantiersList) {
             this.state.chantiersList = chantiersList
         },
+        // updateForm (state, form) {
+        //     this.state.form = form
+        // }
     }
 })
