@@ -70,21 +70,31 @@
 
 <script>
 
+import {mapState} from "vuex";
+
 export default {
     name: "Header",
-    data: () => ({
-        ongletsList: {}
-    }),
-    created() {
-        axios.all([
-            axios.get('http://127.0.0.1:8000/ongletsList')
-        ])
-            .then(
-                axios.spread((ongletsListResponse) => {
-                    this.ongletsList = ongletsListResponse.data;
-                })
-            )
+    // data: () => ({
+    //     ongletsList: {}
+    // }),
+    mounted() {
+        this.$store.dispatch('loadOngletsList')
     },
+    computed: {
+        ...mapState([
+            'ongletsList'
+        ])
+    }
+    // created() {
+    //     axios.all([
+    //         axios.get('http://127.0.0.1:8000/ongletsList')
+    //     ])
+    //         .then(
+    //             axios.spread((ongletsListResponse) => {
+    //                 this.ongletsList = ongletsListResponse.data;
+    //             })
+    //         )
+    // },
 }
 </script>
 

@@ -6,14 +6,23 @@ Vue.use(Vuex, axios)
 
 export default new Vuex.Store({
     state:{
+        ongletsList: [],
         jumbotronsList: [],
         agencesList: [],
         activitiesList: [],
         teamsList: [],
         employeesList: [],
         chantiersList: [],
+        // form:{}
     },
     actions:{
+        loadOngletsList ({commit}) {
+            axios.get('http://127.0.0.1:8000/ongletsList')
+                .then(ongletsListResponse => {
+                    let ongletsList = ongletsListResponse.data
+                    commit('SET_ONGLETS_LIST', ongletsList)
+                })
+        },
         loadJumbotronsList ({commit}) {
             axios.get('http://127.0.0.1:8000/jumbotronsList')
                 .then(jumbotronsListResponse => {
@@ -58,6 +67,9 @@ export default new Vuex.Store({
         },
     },
     mutations: {
+        SET_ONGLETS_LIST (state, ongletsList) {
+            this.state.ongletsList = ongletsList
+        },
         SET_JUMBOTRONS_LIST (state, jumbotronsList) {
             this.state.jumbotronsList = jumbotronsList
         },
@@ -76,5 +88,8 @@ export default new Vuex.Store({
         SET_CHANTIERS_LIST (state, chantiersList) {
             this.state.chantiersList = chantiersList
         },
+        // updateForm (state, form) {
+        //     this.state.form = form
+        // }
     }
 })

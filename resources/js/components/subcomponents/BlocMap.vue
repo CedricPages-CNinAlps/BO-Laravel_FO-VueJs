@@ -2,7 +2,7 @@
     <div class="map" style="height: 60vh">
         <LMap :zoom="zoom" :center="center">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
-            <LTileLayer :url="url"></LTileLayer>
+            <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
             <LCircleMarker
                 v-for="chantier in chantiers"
                 :key="chantier.id"
@@ -76,6 +76,7 @@ export default {
     data() {
         return {
             url: "https://{s}.tile.osm.org/{z}/{x}/{y}.png",
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             zoom: 7,
             center: [45.38648711959771, 5.737524783481884],
             bounds: null,
