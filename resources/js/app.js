@@ -6,11 +6,15 @@ import VueRouter from 'vue-router'
 import vuetify from "../../src/plugins/vuetify";
 import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
+import '@mdi/font/css/materialdesignicons.css'
 
 // import { Icon } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-// require('./bootstrap');
+// const opts = {}
+// export default new Vuetify(opts)
+
+require('./bootstrap');
 require('alpinejs');
 
 window.Vue = require('vue').default;
@@ -39,8 +43,7 @@ const routes = [
 
 const router = new VueRouter({routes});
 
-const opts = {}
-export default new Vuetify(opts)
+
 
 // delete Icon.Default.prototype._getIconUrl;
 //

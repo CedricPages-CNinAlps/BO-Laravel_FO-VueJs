@@ -1,5 +1,5 @@
 <template>
-    <v-app id="contact">
+    <v-app id="contact" scoped>
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -16,6 +16,7 @@
                 v-model="valid"
                 lazy-validation
             >
+                <p class="display-1 sous-titre">Informations générales</p>
                 <v-text-field
                     v-model="form.company"
                     :counter="100"
@@ -51,11 +52,13 @@
                 </v-row>
 
 
+                <p class="display-1 sous-titre">Coordonnées</p>
                 <v-row>
                     <v-col
                         cols="12"
                         md="6"
                     >
+
                         <v-text-field
                             v-model="form.email"
                             :rules="emailRules"
@@ -78,18 +81,17 @@
 
                 </v-row>
 
+                <p class="display-1 sous-titre">Votre message</p>
+                <p>Quelle agence souhaitez-vous contacter ?</p>
                 <v-select
                     v-model="form.select"
                     :items="form.agences"
                     :rules="agencesRules"
-                    placeholder="Quelle agence souhaitez-vous contacter ?"
-                    label="Quelle agence souhaitez-vous contacter ?"
                     required
                 ></v-select>
 
                     <v-file-input
                         v-model="form.filesInput"
-                        placeholder="Upload your documents"
                         label="Ajouter vos fichiers"
                         multiple
                         counter
@@ -116,13 +118,15 @@
 
                 <v-divider class="divider-contact"></v-divider>
 
+                <div class="form-check">
                 <v-checkbox
-                    class="checkbox"
+                    class="checkbox form-check-input"
                     v-model="checkbox"
                     :rules="[v => !!v || 'Vous devez accepter de continuer !']"
                     label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
                     required
                 ></v-checkbox>
+                </div>
 
                 <v-btn
                     :disabled="!checkbox"
@@ -234,9 +238,11 @@ export default {
         color: white !important;
     }
 
-    .v-file-input {
-
+    .sous-titre{
+        padding-bottom: 20px;
+        padding-top: 30px;
     }
+
 }
 
 </style>

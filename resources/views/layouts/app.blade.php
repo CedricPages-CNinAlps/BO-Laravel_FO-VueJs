@@ -18,7 +18,7 @@
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
         <!-- Scripts -->
-        <script src="{{ asset('js/app.js') }}" defer></script>
+        <script src="{{ asset('js/app.js') }}"></script>
 
         <style>
             .table-manage{
@@ -81,11 +81,11 @@
             <main>
                 <div class="py-12">
                     <section class="text-center container">
-                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                            <div class="container">
+{{--                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">--}}
+{{--                            <div class="container">--}}
                 {{ $slot }}
-                            </div>
-                        </div>
+{{--                            </div>--}}
+{{--                        </div>--}}
                     </section>
                 </div>
             </main>
