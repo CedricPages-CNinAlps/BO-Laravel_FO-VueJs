@@ -69,11 +69,9 @@
 
             </div>
         </form>
-
         <script src="//cloud.tinymce.com/stable/tinymce.min.js"></script>
         <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
         <script src="/js/editor.js"></script>
-
     </section>
 
 </x-app-layout>
