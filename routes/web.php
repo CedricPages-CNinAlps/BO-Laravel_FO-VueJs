@@ -139,4 +139,8 @@ Route::put('/bo-groupe-mo/jumbotron/update/{id}', [JumbotronController::class, '
 Route::delete('/bo-groupe-mo/jumbotron/delete/{id}', [JumbotronController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-jumbotron');
 
+/* Routes ARTICLE + ATTACHMENTS */
+Route::post('/bo-groupe-mo/article/attachments', 'AttachmentController@store')->name('attachments.store');
+
+
 require __DIR__.'/auth.php';
