@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations d\'une agence') }}
+            {{ __('Editer les informations d\'un article') }}
         </h2>
     </x-slot>
 
@@ -11,7 +11,7 @@
         <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Editer l'article {{ $post->name }}</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Editer l'article {{ $postEdit->name }}</h1>
 
         @if(session('success'))
             <div class="alert alert-success">
@@ -19,16 +19,25 @@
             </div>
         @endif
 
-        <form action="{{ route('posts.update', ['id' => $post->id]) }}" method="post">
+        <form action="{{ route('posts.update', ['id' => $postEdit->id]) }}" method="post">
             <input type="hidden" name="_method" value="put">
             {{ csrf_field() }}
             <div class="form-group">
-                <input type="text" class="form-control" name="name" value="{{ $post->name }}">
+                <input type="text" class="form-control" name="name" value="{{ $postEdit->name }}">
             </div>
             <div class="form-group">
-                <textarea data-id="{{ $post->id }}" data-type="{{ get_class($post) }}"
+                <input type="text" class="form-control" name="abstract" value="{{ $postEdit->abstract }}">
+            </div>
+            <div class="form-group">
+                <textarea data-id="{{ $postEdit->id }}" data-type="{{ get_class($postEdit) }}"
                           data-url="{{ route('attachments.store') }}" name="content" id="editor"
-                          class="form-control">{{ $post->content }}</textarea>
+                          class="form-control">{{ $postEdit->content }}</textarea>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" name="img" value="{{ $postEdit->img }}">
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" name="alt" value="{{ $postEdit->alt }}">
             </div>
             <button class="btn btn-primary">Envoyer</button>
         </form>
@@ -63,5 +72,6 @@
         @endif
 
     </section>
+
 </x-app-layout>
 

@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/post/add">Nouvel article</a>
+        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/posts/add">Nouvel article</a>
 
         <div class="table-manage">
             <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
@@ -31,7 +31,7 @@
                     <td class="text-center" style="width: 60px">{{$post['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
-                           href="/bo-groupe-mo/post/edit/{{$post['id']}}">
+                           href="/bo-groupe-mo/posts/edit/{{$post['id']}}">
                             <svg height="30" viewBox="0 -1 401.52289 401" width="30" xmlns="http://www.w3.org/2000/svg"
                                  fill="green">
                                 <path
@@ -43,7 +43,7 @@
                         </a>
                     </td>
                     <td style="width: 60px">
-                        <form class="delete-post" action="/bo-groupe-mo/post/delete/{{$post['id']}}"
+                        <form class="delete-post" action="/bo-groupe-mo/posts/delete/{{$post['id']}}"
                               method="post">
                             @method('DELETE')
                             @csrf

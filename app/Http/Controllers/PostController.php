@@ -7,6 +7,11 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
+    public function indexPost()
+    {
+        $posts = Post::all();
+        return response()->json($posts);
+    }
 
     // Méthode pour le back-office
     public function managePosts()
@@ -15,9 +20,58 @@ class PostController extends Controller
         return view('contents.posts.managePosts', ['posts' => $posts]);
     }
 
+    // Méthode pour appeler la page d'ajout
+    public function createPost()
+    {
+        return view('contents.posts.addPost');
+    }
+
+    // Méthode montrant l'ajout
+    public function showPost(Request $request)
+    {
+        $newPost = new Post;
+        $newPost->name = $request->input('name');
+        $newPost->abstract = $request->input('abstract');
+        $newPost->content = $request->input('content');
+        $newPost->img = $request->input('img');
+        $newPost->alt = $request->input('alt');
+        $newPost->save();
+        return view('contents.posts.addedPost', ['newPost' => $newPost, 'editor' => 'tinymce']);
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function editPost($id)
+    {
+        $editPost = Post::find($id);
+        return view('contents.posts.editPost', ['editPost' => $editPost]);
+    }
+
+    // Méthode montrant la mise à jour
+    public function updatePost(Request $request, $id)
+    {
+        $updatePost = Post::find($id);
+        $updatePost->name = $request->input('name');
+        $updatePost->abstract = $request->input('abstract');
+        $updatePost->content = $request->input('content');
+        $updatePost->img = $request->input('img');
+        $updatePost->alt = $request->input('alt');
+        $updatePost->save();
+        return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
+    }
+
+    // Méthode de confirmation de suppression
+    public function destroyPost($id)
+    {
+        $deletePost = Post::find($id);
+        $deletePost->delete();
+        return view('contents.posts.postDelete', ['id' => $id]);
+    }
+
+//----------------------------------------------------------------------------------------------------//
+
     public function create() {
-        $post = Post::draft();
-        return $this->edit($post);
+        $postAdd = Post::draft();
+        return $this->edit($postAdd);
     }
 
     public function index () {
@@ -25,7 +79,7 @@ class PostController extends Controller
     }
 
     public function edit(Post $post) {
-        return view('contents.posts.edit', ['post' => $post, 'editor' => 'alloy']);
+        return view('contents.posts.edit', ['postEdit' => $post, 'editor' => 'tinymce']);
     }
 
     public function update(Request $request, Post $post) {

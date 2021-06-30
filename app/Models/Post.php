@@ -11,10 +11,10 @@ class Post extends Model
     use HasFactory;
     use AttachableConcern;
 
-    public $fillable = ['name', 'content'];
+    public $fillable = ['name', 'content', 'abstract', 'img', 'alt'];
 
     public static function draft() {
-        return self::firstOrCreate(['name' => null], ['content' => '']);
+        return self::firstOrCreate(['name' => null], ['content' => ''], ['abstract' => ''], ['img' => ''], ['alt' => '']);
     }
 
     public function scopeNotDraft($query) {

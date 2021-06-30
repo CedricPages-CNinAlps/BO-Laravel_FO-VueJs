@@ -144,7 +144,17 @@ Route::delete('/bo-groupe-mo/jumbotron/delete/{id}', [JumbotronController::class
 /* Routes ARTICLE + ATTACHMENTS */
 Route::get('/bo-groupe-mo/posts/manage', [PostController::class, 'managePosts'])
     ->middleware(['auth'])->name('posts-manage');
-
+Route::get('/bo-groupe-mo/posts/add', [PostController::class, 'createPost'])
+    ->middleware(['auth'])->name('add-post');
+Route::post('/bo-groupe-mo/posts/add', [PostController::class, 'showPost'])
+    ->middleware(['auth'])->name('added-post');
+Route::get('/bo-groupe-mo/posts/edit/{id}', [PostController::class, 'editPost'])
+    ->middleware(['auth'])->name('edit-post');
+Route::put('/bo-groupe-mo/posts/update/{id}', [PostController::class, 'updatePost'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/posts/delete/{id}', [PostController::class, 'destroyPost'])
+    ->middleware(['auth'])->name('delete-post');
+//------------------------//
 Route::post('/bo-groupe-mo/posts/attachments', [AttachmentController::class,'store'])
     ->middleware(['auth'])->name('attachments.store');
 Route::resource('/bo-groupe-mo/posts', PostController::class);

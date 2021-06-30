@@ -1,6 +1,12 @@
-@extends('application')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Interface récapitulative des données d\'Actualité') }}
+        </h2>
+    </x-slot>
 
-@section('content')
+    <section class="container text-center">
+
     @if(session('success'))
         <div class="alert alert-success">
             {{ session('success') }}
@@ -12,10 +18,10 @@
     <form action="{{ route('posts.store') }}" method="post">
         {{ csrf_field() }}
         <div class="form-group">
-            <input type="text" class="form-control" name="name" value="{{ $post->name }}">
+            <input type="text" class="form-control" name="name" value="{{ $postAdd->name }}">
         </div>
         <div class="form-group">
-            <textarea data-id="{{ $post->id }}" data-type="{{ get_class($post) }}" data-url="{{ route('attachments.store') }}" name="content" id="editor"class="form-control">{{ $post->content }}</textarea>
+            <textarea data-id="{{ $postAdd->id }}" data-type="{{ get_class($postAdd) }}" data-url="{{ route('attachments.store') }}" name="content" id="editor"class="form-control">{{ $postAdd->content }}</textarea>
         </div>
         <button class="btn btn-primary">Envoyer</button>
     </form>
@@ -49,3 +55,7 @@
     <link rel="stylesheet" href="/js/alloy/assets/alloy-editor-atlas-min.css">
 @endsection
 @endif
+
+    </section>
+
+</x-app-layout>
