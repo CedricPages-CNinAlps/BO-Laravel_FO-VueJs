@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Attachments extends Model
 {
     use HasFactory;
+
+    public $guarded = [];
+
+    public function attachable () {
+        return $this->morphTo();
+    }
 }
