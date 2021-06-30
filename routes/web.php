@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\AgenceController;
@@ -140,7 +142,11 @@ Route::delete('/bo-groupe-mo/jumbotron/delete/{id}', [JumbotronController::class
     ->middleware(['auth'])->name('delete-jumbotron');
 
 /* Routes ARTICLE + ATTACHMENTS */
-Route::post('/bo-groupe-mo/article/attachments', 'AttachmentController@store')->name('attachments.store');
-Route::resource('/posts', 'PostController');
+Route::get('/bo-groupe-mo/posts/manage', [PostController::class, 'managePosts'])
+    ->middleware(['auth'])->name('posts-manage');
+
+Route::post('/bo-groupe-mo/posts/attachments', [AttachmentController::class,'store'])
+    ->middleware(['auth'])->name('attachments.store');
+Route::resource('/bo-groupe-mo/posts', PostController::class);
 
 require __DIR__.'/auth.php';

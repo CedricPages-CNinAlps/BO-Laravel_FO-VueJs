@@ -8,6 +8,13 @@ use Illuminate\Http\Request;
 class PostController extends Controller
 {
 
+    // Méthode pour le back-office
+    public function managePosts()
+    {
+        $posts = Post::all();
+        return view('contents.posts.managePosts', ['posts' => $posts]);
+    }
+
     public function create() {
         $post = Post::draft();
         return $this->edit($post);
@@ -18,7 +25,7 @@ class PostController extends Controller
     }
 
     public function edit(Post $post) {
-        return view('posts.edit', ['post' => $post, 'editor' => 'alloy']);
+        return view('contents.posts.edit', ['post' => $post, 'editor' => 'alloy']);
     }
 
     public function update(Request $request, Post $post) {

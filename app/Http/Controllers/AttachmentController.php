@@ -17,6 +17,8 @@ class AttachmentController extends Controller
 
         if (class_exists($type) && method_exists($type, 'attachments')) {
             $subject = call_user_func($type . '::find', $id);
+
+            //Vérifier si attachable_id est bon
             if ($subject) {
                 $attachment = new Attachment(
                     $request->only('attachable_type', 'attachable_id')
