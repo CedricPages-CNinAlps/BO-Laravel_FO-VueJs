@@ -141,6 +141,6 @@ Route::delete('/bo-groupe-mo/jumbotron/delete/{id}', [JumbotronController::class
 
 /* Routes ARTICLE + ATTACHMENTS */
 Route::post('/bo-groupe-mo/article/attachments', 'AttachmentController@store')->name('attachments.store');
-
+Route::resource('/posts', 'PostController');
 
 require __DIR__.'/auth.php';

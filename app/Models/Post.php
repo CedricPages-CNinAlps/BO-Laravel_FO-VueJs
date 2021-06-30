@@ -5,13 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Posts extends Model
+class Post extends Model
 {
     use HasFactory;
 
     public $fillable = ['name', 'content'];
 
     public function attachments () {
-        return $this->morphMany(Attachments::class, 'attachable');
+        return $this->morphMany(Attachment::class, 'attachable');
     }
 }
