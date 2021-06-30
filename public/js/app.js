@@ -4471,7 +4471,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocActivity",
   props: {
@@ -4996,7 +4995,8 @@ vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.d
     activitiesList: [],
     teamsList: [],
     employeesList: [],
-    chantiersList: []
+    chantiersList: [] // form:{}
+
   },
   actions: {
     loadOngletsList: function loadOngletsList(_ref) {
@@ -5070,7 +5070,10 @@ vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.d
     },
     SET_CHANTIERS_LIST: function SET_CHANTIERS_LIST(state, chantiersList) {
       this.state.chantiersList = chantiersList;
-    }
+    } // updateForm (state, form) {
+    //     this.state.form = form
+    // }
+
   }
 }));
 
@@ -57952,15 +57955,10 @@ var render = function() {
         [
           _c("v-card-title", [_vm._v(_vm._s(_vm.titleActivity))]),
           _vm._v(" "),
-          _c(
-            "v-card-text",
-            { staticClass: "body-1 grey--text text--darken-1" },
-            [
-              _vm._v(
-                "\n            " + _vm._s(_vm.contentActivity) + "\n        "
-              )
-            ]
-          )
+          _c("v-card-text", {
+            staticClass: "body-1 grey--text text--darken-1",
+            domProps: { innerHTML: _vm._s(_vm.contentActivity) }
+          })
         ],
         1
       )
@@ -58607,7 +58605,7 @@ var render = function() {
                     _c("p", {
                       staticClass: "content scroller",
                       attrs: { id: "style" },
-                      domProps: { textContent: _vm._s(_vm.content) }
+                      domProps: { innerHTML: _vm._s(_vm.content) }
                     })
                   ])
                 ],

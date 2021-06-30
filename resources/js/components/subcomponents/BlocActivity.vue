@@ -7,8 +7,7 @@
 
             <v-card-title>{{ titleActivity }}</v-card-title>
 
-            <v-card-text class="body-1 grey--text text--darken-1">
-                {{ contentActivity }}
+            <v-card-text class="body-1 grey--text text--darken-1" v-html="contentActivity">
             </v-card-text>
 
         </v-card>
