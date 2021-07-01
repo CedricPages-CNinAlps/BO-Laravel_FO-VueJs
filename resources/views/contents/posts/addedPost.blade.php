@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Confirmation d\'ajout d\'une agence') }}
+            {{ __('Confirmation d\'ajout d\'un article') }}
         </h2>
     </x-slot>
 
@@ -9,129 +9,58 @@
     <section class="container text-center">
 
         <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
-            Nouvel agence : {{ $newAgence['name'] }}
+            Nouvel article : {{ $newPost['name'] }}
         </h1>
 
-        <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Informations générales
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Image et description pour la carte de l'article
         </h2>
 
         <div class="row g-3">
+
             <div class="col-sm-6">
-                <h3>Nom de l'agence</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['name'] }}</p>
+                <h3>Description</h3>
+                <p class="up rounded-md shadow-md">{{ $newPost['alt'] }}</p>
             </div>
 
             <div class="col-sm-6">
-                <h3>Localisation de l'agence</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['localisation'] }}</p>
-            </div>
-
-            <div class="col-sm-6">
-                <h3>Latitude</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['latitude'] }}</p>
-            </div>
-
-            <div class="col-sm-6">
-                <h3>Longitude</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['longitude'] }}</p>
-            </div>
-        </div>
-
-        <hr class="my-5">
-
-        <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Coordonnées de l'agence
-        </h2>
-
-        <div class="row g-3">
-            <div class="col-sm-6">
-                <h3>Téléphone</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['phone'] }}</p>
-            </div>
-
-            <div class="col-sm-6">
-                <h3>Email</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['mail'] }}</p>
+                <h3>Lien du logo</h3>
+                <p class="up rounded-md shadow-md">{{ $newPost['img'] }}</p>
             </div>
 
             <div class="col-sm-12">
-                <h3>Address</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['address'] }}</p>
+                <h3>Visuel</h3>
+                <img class="up rounded-md shadow-md" src="{{ $newPost['img'] }}">
             </div>
 
-            <div class="col-sm-4">
-                <h3>Code postal</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['postal_code'] }}</p>
-            </div>
-
-            <div class="col-sm-4">
-                <h3>Ville</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['city'] }}</p>
-            </div>
-
-
-            <div class="col-sm-4">
-                <h3>Pays</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['country'] }}</p>
-            </div>
         </div>
 
         <hr class="my-5">
 
         <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Horaires d'ouverture de l'agence
+            Informations générales de l'article
         </h2>
 
         <div class="row g-3">
-            <div class="col-sm-4">
-                <h3>Du lundi au jeudi</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['hours_week'] }}</p>
+
+            <div class="col-sm-12">
+                <h3>Résumé de l'article</h3>
+                <p class="up rounded-md shadow-md">{{ $newPost['abstract'] }}</p>
             </div>
 
-            <div class="col-sm-4">
-                <h3>Du vendredi</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['hours_end_week'] }}</p>
+            <div class="col-sm-12">
+                <h3>Contenu de l'article</h3>
+                <p class="up rounded-md shadow-md">{{ $newPost['content'] }}</p>
             </div>
-
-            <div class="col-sm-4">
-                <h3>Du samedi</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['hours_weekend'] }}</p>
-            </div>
-
-            <hr class="my-5">
-
-            <h2 class="font-semibold text-l text-gray-800 leading-tight">
-                Horaires d'ouverture de l'agence
-            </h2>
-
-            <div class="row g-3">
-                <div class="col-sm-6">
-                    <h3>Description</h3>
-                    <p class="up rounded-md shadow-md">{{ $newAgence['alt'] }}</p>
-                </div>
-
-                <div class="col-sm-6">
-                    <h3>Lien du logo</h3>
-                    <p class="up rounded-md shadow-md">{{ $newAgence['logo'] }}</p>
-                </div>
-
-                <div class="col-sm-12">
-                    <h3>Visuel</h3>
-                    <img class="up rounded-md shadow-md" src="{{ $newAgence['logo'] }}">
-                </div>
-
-            </div>
-
-            <hr class="my-5">
-
-            <section class="container text-center">
-                <a class="comeback btn btn-primary" role="button" type="button"
-                   href="/bo-groupe-mo/agence/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
-            </section>
 
         </div>
 
+        <hr class="my-5">
+
+        <section class="container text-center">
+            <a class="comeback btn btn-primary" role="button" type="button"
+               href="/bo-groupe-mo/posts/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+        </section>
 
     </section>
 

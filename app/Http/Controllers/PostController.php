@@ -23,7 +23,8 @@ class PostController extends Controller
     // Méthode pour appeler la page d'ajout
     public function createPost()
     {
-        return view('contents.posts.addPost');
+        $postAdd = Post::draft();
+        return view('contents.posts.addPost', ['postAdd' => $postAdd, 'editor' => 'trumbowyg']);
     }
 
     // Méthode montrant l'ajout
@@ -36,7 +37,7 @@ class PostController extends Controller
         $newPost->img = $request->input('img');
         $newPost->alt = $request->input('alt');
         $newPost->save();
-        return view('contents.posts.addedPost', ['newPost' => $newPost, 'editor' => 'tinymce']);
+        return view('contents.posts.addedPost', ['newPost' => $newPost, 'editor' => 'trumbowyg']);
     }
 
     // Méthode pour appeler la page d'édition
@@ -56,7 +57,7 @@ class PostController extends Controller
         $updatePost->img = $request->input('img');
         $updatePost->alt = $request->input('alt');
         $updatePost->save();
-        return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
+        return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'trumbowyg']);
     }
 
     // Méthode de confirmation de suppression
@@ -69,20 +70,20 @@ class PostController extends Controller
 
 //----------------------------------------------------------------------------------------------------//
 
-    public function create() {
-        $postAdd = Post::draft();
-        return $this->edit($postAdd);
+    public function createTest() {
+        $post = Post::draft();
+        return $this->edit($post);
     }
 
-    public function index () {
+    public function indexTest () {
         return Post::notDraft()->get();
     }
 
-    public function edit(Post $post) {
+    public function editTest(Post $post) {
         return view('contents.posts.edit', ['postEdit' => $post, 'editor' => 'tinymce']);
     }
 
-    public function update(Request $request, Post $post) {
+    public function updateTest(Request $request, Post $post) {
         $post->update($request->all());
         return redirect()->route('posts.edit', ['id' => $post->id])->with('success', 'Article modifié');
     }

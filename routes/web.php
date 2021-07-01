@@ -147,16 +147,17 @@ Route::get('/bo-groupe-mo/posts/manage', [PostController::class, 'managePosts'])
 Route::get('/bo-groupe-mo/posts/add', [PostController::class, 'createPost'])
     ->middleware(['auth'])->name('add-post');
 Route::post('/bo-groupe-mo/posts/add', [PostController::class, 'showPost'])
-    ->middleware(['auth'])->name('added-post');
+    ->middleware(['auth'])->name('added-article');
 Route::get('/bo-groupe-mo/posts/edit/{id}', [PostController::class, 'editPost'])
     ->middleware(['auth'])->name('edit-post');
 Route::put('/bo-groupe-mo/posts/update/{id}', [PostController::class, 'updatePost'])
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/posts/delete/{id}', [PostController::class, 'destroyPost'])
     ->middleware(['auth'])->name('delete-post');
+
 //------------------------//
 Route::post('/bo-groupe-mo/posts/attachments', [AttachmentController::class,'store'])
     ->middleware(['auth'])->name('attachments.store');
-Route::resource('/bo-groupe-mo/posts', PostController::class);
+//Route::resource('/bo-groupe-mo/posts', PostController::class);
 
 require __DIR__.'/auth.php';

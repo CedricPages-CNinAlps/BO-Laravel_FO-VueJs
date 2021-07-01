@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Ajouter une nouveau posts') }}
+            {{ __('Ajouter une nouveau article') }}
         </h2>
     </x-slot>
 
@@ -12,10 +12,9 @@
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau posts</h1>
-
-        <form class="newPost" method="POST" action="{{ route('added-post') }}">
-            @csrf
-            <div>
+        <div>
+            <form class="newArticle" method="post" action="{{ route('added-article') }}">
+                @csrf
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                     Image et description pour la carte de l'article
                 </h2>
@@ -43,7 +42,8 @@
                 <div class="row g-3">
                     <div class="col-sm-12">
                         <x-label for="name" class="form-label">Titre de l'article</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'article" required></x-input>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'article"
+                                 required></x-input>
                     </div>
 
                     <div class="col-sm-12">
@@ -54,8 +54,15 @@
 
                     <div class="col-sm-12">
                         <x-label for="content" class="form-label">Contenu</x-label>
-                        <x-input type="textarea" data-url="{{ route('attachments.store') }}" class="form-control" id="editor" name="content"
-                                 placeholder="Localisation" required></x-input>
+                        {{--                        <x-input type="textarea" class="form-control" name="content" placeholder="Contenu de l'article"--}}
+                        {{--                                 required></x-input>--}}
+                        <textarea data-id="{{ $postAdd->id }}"
+                                  data-type="{{ get_class($postAdd) }}"
+                                  data-url="{{ route('attachments.store') }}"
+                                  class="form-control"
+                                  id="editor"
+                                  name="content"
+                                  required>{{ $postAdd->content }}</textarea>
                     </div>
 
                 </div>
@@ -67,10 +74,12 @@
                     {{ __('Ajouter') }}
                 </x-button>
 
-            </div>
-        </form>
-        <script src="//cloud.tinymce.com/stable/tinymce.min.js"></script>
-        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+            </form>
+        </div>
+        <link rel="stylesheet" href="/js/trumbowyg/ui/trumbowyg.min.css">
+        <script src="/js/trumbowyg/trumbowyg.min.js"></script>
+        <script src="/js/trumbowyg/plugins/upload/trumbowyg.upload.min.js"></script>
         <script src="/js/editor.js"></script>
     </section>
 
