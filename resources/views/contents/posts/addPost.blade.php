@@ -54,8 +54,6 @@
 
                     <div class="col-sm-12">
                         <x-label for="content" class="form-label">Contenu</x-label>
-                        {{--                        <x-input type="textarea" class="form-control" name="content" placeholder="Contenu de l'article"--}}
-                        {{--                                 required></x-input>--}}
                         <textarea data-id="{{ $postAdd->id }}"
                                   data-type="{{ get_class($postAdd) }}"
                                   data-url="{{ route('attachments.store') }}"
