@@ -14,12 +14,25 @@
         </v-card-title>
 
         <v-card-actions>
+            <router-link
+                @click.native="$scrollToTop"
+                class="detail"
+                :to="{
+                    name:'article',
+                    params:{
+                        id:id,
+                        title:title,
+                        content:content,
+                        img:img,
+                        alt:alt
+                    }}">
                 <v-btn class="btn-lire"
                        color="#11a84b"
                        text
                 >
                     Lire
                 </v-btn>
+            </router-link>
 
             <v-spacer></v-spacer>
 
@@ -35,9 +48,8 @@
             <div v-show="show">
                 <v-divider></v-divider>
 
-                <v-card-text>
-                    {{ abstract }}
-                </v-card-text>
+                <v-card-text v-html="abstract" />
+
             </div>
         </v-expand-transition>
     </v-card>
@@ -47,8 +59,10 @@
 export default {
     name: "BlocArticleSynthese",
     props: {
+        id: Number,
         title: String,
         abstract : String,
+        content : [String, Number, Symbol],
         img: String,
         alt: String,
     },
@@ -69,6 +83,10 @@ export default {
         border: solid 0.5px;
         color: #11A84B;
         background-color: #00A12C2A;
+    }
+
+    .detail{
+        text-decoration:none;
     }
 
     @media only screen and (min-width: 800px) {

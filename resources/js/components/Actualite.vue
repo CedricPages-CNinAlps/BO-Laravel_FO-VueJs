@@ -10,18 +10,6 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-<!--        <v-container class="col-md-8">-->
-<!--            <h1 class="text-h1 active mb-1 py-16 transition-swing"-->
-<!--            >Notre actualité</h1>-->
-<!--            <v-card class="card">-->
-<!--                <v-card-title class="card-header">Example Component</v-card-title>-->
-
-<!--                <v-card-text class="card-body">-->
-<!--                    I'm an example component test.-->
-<!--                </v-card-text>-->
-<!--            </v-card>-->
-<!--        </v-container>-->
-
         <v-container class="section-articles">
 
             <BlocArticleSynthese
@@ -29,8 +17,10 @@
                 :key="article.id"
                 :title="article.name"
                 :abstract="article.abstract"
+                :content="article.content"
                 :img="article.img"
                 :alt="article.alt"
+                :id="article.id"
             />
         </v-container>
 
