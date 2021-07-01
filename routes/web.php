@@ -28,6 +28,8 @@ Route::get('/teamsList', [TeamController::class, 'index']);
 Route::get('/employeesList', [EmployeeController::class, 'index']);
 Route::get('/chantiersList', [ConstructionController::class, 'index']);
 Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
+Route::get('/articlesList', [PostController::class, 'indexPost']);
+
 
 
 /*
