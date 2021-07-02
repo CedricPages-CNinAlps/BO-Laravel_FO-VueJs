@@ -40,6 +40,25 @@ class PostController extends Controller
         return view('contents.posts.addedPost', ['newPost' => $newPost]);
     }
 
+    function Url_Rewriting($url)
+    {
+        // On supprime tous les caractères spéciaux en ne gardant que les alphanumériques :
+        $url = preg_replace('#[^0-9a-z]+#i', '-', $url);
+
+        // On supprime les accents
+        str_replace(
+            "ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ" . "ìíîïÙÚÛÜùúûüÿÑñ",
+            "AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn",
+            $url);
+
+        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
+        $url = strtolower(preg_replace('#[[:space:]]+#', "-", $url));
+
+        // On remplace les tirets multiples qui se suivent par un seul tiret
+        $url = preg_replace('#-{2,3}#','-',$url);
+        return $url;
+    }
+
     // Méthode pour appeler la page d'édition
     public function editPost($id)
     {
@@ -70,20 +89,24 @@ class PostController extends Controller
 
 //----------------------------------------------------------------------------------------------------//
 
-    public function createTest() {
+    public function createTest()
+    {
         $post = Post::draft();
         return $this->edit($post);
     }
 
-    public function indexTest () {
+    public function indexTest()
+    {
         return Post::notDraft()->get();
     }
 
-    public function editTest(Post $post) {
+    public function editTest(Post $post)
+    {
         return view('contents.posts.edit', ['postEdit' => $post, 'editor' => 'tinymce']);
     }
 
-    public function updateTest(Request $request, Post $post) {
+    public function updateTest(Request $request, Post $post)
+    {
         $post->update($request->all());
         return redirect()->route('posts.edit', ['id' => $post->id])->with('success', 'Article modifié');
     }
