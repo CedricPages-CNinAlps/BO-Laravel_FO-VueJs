@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\AgenceController;
@@ -26,6 +28,8 @@ Route::get('/teamsList', [TeamController::class, 'index']);
 Route::get('/employeesList', [EmployeeController::class, 'index']);
 Route::get('/chantiersList', [ConstructionController::class, 'index']);
 Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
+Route::get('/articlesList', [PostController::class, 'indexPost']);
+
 
 
 /*
@@ -138,5 +142,24 @@ Route::put('/bo-groupe-mo/jumbotron/update/{id}', [JumbotronController::class, '
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/jumbotron/delete/{id}', [JumbotronController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-jumbotron');
+
+/* Routes ARTICLE + ATTACHMENTS */
+Route::get('/bo-groupe-mo/posts/manage', [PostController::class, 'managePosts'])
+    ->middleware(['auth'])->name('posts-manage');
+Route::get('/bo-groupe-mo/posts/add', [PostController::class, 'createPost'])
+    ->middleware(['auth'])->name('add-post');
+Route::post('/bo-groupe-mo/posts/add', [PostController::class, 'showPost'])
+    ->middleware(['auth'])->name('added-article');
+Route::get('/bo-groupe-mo/posts/edit/{id}', [PostController::class, 'editPost'])
+    ->middleware(['auth'])->name('edit-post');
+Route::put('/bo-groupe-mo/posts/update/{id}', [PostController::class, 'updatePost'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/posts/delete/{id}', [PostController::class, 'destroyPost'])
+    ->middleware(['auth'])->name('delete-post');
+
+//------------------------//
+Route::post('/bo-groupe-mo/posts/attachments', [AttachmentController::class,'store'])
+    ->middleware(['auth'])->name('attachments.store');
+//Route::resource('/bo-groupe-mo/posts', PostController::class);
 
 require __DIR__.'/auth.php';

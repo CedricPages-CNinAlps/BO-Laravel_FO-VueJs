@@ -1,26 +1,87 @@
 <template>
-    <v-app id="article">
-        <v-container className="col-md-8">
-            <h1 className="text-h1 active mb-1 py-16 transition-swing"
-            >Article</h1>
-            <v-card className="card">
-                <v-card-title className="card-header">Example Component</v-card-title>
+    <v-app class="article">
+        <JumbotronArticle :article-title="title" :img="img" :alt="alt"/>
 
-                <v-card-text className="card-body">
-                    I'm an example component test.
-                </v-card-text>
-            </v-card>
+        <v-container class="article">
+
+            <router-link
+                @click.native="$scrollToTop"
+                class="detail"
+                to="/actualite">
+                <v-btn class="btn-article"
+                       type="button"
+                       color="#11a84b"
+                       text
+                >
+                    Retour à notre actualité
+                </v-btn>
+            </router-link>
+
+            <section class="content-article" v-html="content"></section>
+
+            <router-link
+                @click.native="$scrollToTop"
+                class="detail"
+                to="/actualite">
+                <v-btn class="btn-article"
+                       type="button"
+                       color="#11a84b"
+                       text
+                >
+                    Retour à notre actualité
+                </v-btn>
+            </router-link>
+
         </v-container>
+
     </v-app>
 </template>
 
 <script>
+import JumbotronArticle from "./subcomponents/JumbotronArticle";
+
 export default {
     name: "Article",
-    components: {}
+    components: {JumbotronArticle},
+    created() {
+        this.id = this.$route.params.id;
+        this.title = this.$route.params.title;
+        this.content = this.$route.params.content;
+        this.img = this.$route.params.img;
+        this.alt = this.$route.params.alt;
+        this.urlSEO = this.$route.params.urlSEO;
+    }
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+
+.article{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    H2 {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .btn-article {
+        margin-top: 60px;
+        margin-bottom: 60px;
+    }
+
+    .btn-article:hover {
+        border-radius: 30% 40% 50% 70%;
+        border: solid 0.5px;
+        color: #11A84B;
+        background-color: #00A12C2A;
+    }
+
+    .detail{
+        text-decoration:none;
+    }
+
+}
 
 </style>

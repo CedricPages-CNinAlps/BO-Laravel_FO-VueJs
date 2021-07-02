@@ -38,12 +38,10 @@ const routes = [
     {path: '/actualite', component: Actualite},
     {path: '/agences', component: Agences},
     {path: '/contact', component: Contact},
-    {path: '/actualite/:title',name:"article", component:Article, props: true}
+    {path: '/actualite/:id/:urlSEO',name:"article", component:Article, props: true}
 ];
 
 const router = new VueRouter({routes});
-
-
 
 // delete Icon.Default.prototype._getIconUrl;
 //

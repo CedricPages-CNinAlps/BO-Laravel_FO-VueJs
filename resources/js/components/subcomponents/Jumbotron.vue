@@ -9,7 +9,7 @@
                         gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
                         <v-container class="contentJumbotron">
                             <h1 class="text-h1 title" v-text="title"></h1>
-                            <p class="content scroller" id="style" v-text="content"></p>
+                            <p class="content scroller" id="style" v-html="content"></p>
                         </v-container>
                     </v-img>
             </v-col>

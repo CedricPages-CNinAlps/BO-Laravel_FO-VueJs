@@ -14,12 +14,16 @@
         <v-card-title class="localisation-agency">{{ agencyLocalisation }}</v-card-title>
 
         <v-card-actions class="button-agency">
+            <router-link
+                class="detail"
+                to="/agences">
             <v-btn class="btn-agency"
                    color="#11a84b"
                    text
             >
                 Voir plus
             </v-btn>
+            </router-link>
 
         </v-card-actions>
     </v-card>
@@ -54,6 +58,10 @@ export default {
         border: solid 0.5px;
         color: #11A84B;
         background-color: #00A12C2A;
+    }
+
+    .detail{
+        text-decoration:none;
     }
 
     @media only screen and (min-width: 800px) {

@@ -81,15 +81,12 @@
             <main>
                 <div class="py-12">
                     <section class="text-center container">
-{{--                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">--}}
-{{--                            <div class="container">--}}
                 {{ $slot }}
-{{--                            </div>--}}
-{{--                        </div>--}}
                     </section>
                 </div>
             </main>
         </div>
+
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"
                 integrity="sha384-q2kxQ16AaE6UbzuKqyBE9/u/KzioAlnx2maXQHiDX9d4/zp8Ok3f+M7DPm+Ib6IU"
                 crossorigin="anonymous"></script>
@@ -99,7 +96,7 @@
     </body>
 </html>
 <script>
-    import Selectable from "../../../public/js/app";
+    import Selectable from "/public/js/app";
     export default {
         components: {Selectable}
     }

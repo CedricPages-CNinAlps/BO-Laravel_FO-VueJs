@@ -13,7 +13,7 @@ export default new Vuex.Store({
         teamsList: [],
         employeesList: [],
         chantiersList: [],
-        // form:{}
+        articlesList: [],
     },
     actions:{
         loadOngletsList ({commit}) {
@@ -65,6 +65,13 @@ export default new Vuex.Store({
                     commit('SET_CHANTIERS_LIST', chantiersList)
                 })
         },
+        loadArticlesList ({commit}) {
+            axios.get('http://127.0.0.1:8000/articlesList')
+                .then(articlesListResponse => {
+                    let articlesList = articlesListResponse.data
+                    commit('SET_ARTICLES_LIST', articlesList)
+                })
+        },
     },
     mutations: {
         SET_ONGLETS_LIST (state, ongletsList) {
@@ -88,8 +95,8 @@ export default new Vuex.Store({
         SET_CHANTIERS_LIST (state, chantiersList) {
             this.state.chantiersList = chantiersList
         },
-        // updateForm (state, form) {
-        //     this.state.form = form
-        // }
+        SET_ARTICLES_LIST (state, articlesList) {
+            this.state.articlesList = articlesList
+        },
     }
 })
