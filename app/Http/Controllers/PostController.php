@@ -24,7 +24,7 @@ class PostController extends Controller
     public function createPost()
     {
         $postAdd = Post::draft();
-        return view('contents.posts.addPost', ['postAdd' => $postAdd, 'editor' => 'trumbowyg']);
+        return view('contents.posts.addPost', ['postAdd' => $postAdd]);
     }
 
     // Méthode montrant l'ajout
@@ -37,7 +37,7 @@ class PostController extends Controller
         $newPost->img = $request->input('img');
         $newPost->alt = $request->input('alt');
         $newPost->save();
-        return view('contents.posts.addedPost', ['newPost' => $newPost, 'editor' => 'trumbowyg']);
+        return view('contents.posts.addedPost', ['newPost' => $newPost]);
     }
 
     // Méthode pour appeler la page d'édition
@@ -57,7 +57,7 @@ class PostController extends Controller
         $updatePost->img = $request->input('img');
         $updatePost->alt = $request->input('alt');
         $updatePost->save();
-        return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'trumbowyg']);
+        return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
     }
 
     // Méthode de confirmation de suppression

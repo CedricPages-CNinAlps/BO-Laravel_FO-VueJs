@@ -14,6 +14,7 @@ class Post extends Model
     public $fillable = ['name', 'content'];
 
     public static function draft() {
+
         return self::firstOrNew(['name' => null], ['content' => '']);
     }
 

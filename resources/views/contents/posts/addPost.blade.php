@@ -16,9 +16,22 @@
             <form class="newArticle" method="post" action="{{ route('added-article') }}">
                 @csrf
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    <strong>Etape 1</strong><br>
                     Image et description pour la carte de l'article
                 </h2>
                 <div class="row g-3">
+
+                    <div class="col-sm-12">
+                        <x-label for="name" class="form-label">Titre de l'article</x-label>
+                        <input type="text" class="form-control" name="name" placeholder="Nom de l'article"
+                                 required>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <x-label for="abstract" class="form-label">Résumé de l'article</x-label>
+                        <textarea type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
+                                 required style="height: 250px; max-width: 1300px"></textarea>
+                    </div>
 
                     <div class="col-sm-6">
                         <x-label for="alt" class="form-label">Description de l'image</x-label>
@@ -33,38 +46,39 @@
 
                 </div>
 
-                <hr class="my-5">
+                {{--                <hr class="my-5">--}}
 
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Informations générales de l'article
-                </h2>
+                {{--                <h2 class="font-semibold text-xl text-gray-800 leading-tight">--}}
+                {{--                    Informations générales de l'article--}}
+                {{--                </h2>--}}
 
-                <div class="row g-3">
-                    <div class="col-sm-12">
-                        <x-label for="name" class="form-label">Titre de l'article</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'article"
-                                 required></x-input>
-                    </div>
+                {{--                <div class="row g-3">--}}
+                {{--                    <div class="col-sm-12">--}}
+                {{--                        <x-label for="name" class="form-label">Titre de l'article</x-label>--}}
+                {{--                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'article"--}}
+                {{--                                 required></x-input>--}}
+                {{--                    </div>--}}
 
-                    <div class="col-sm-12">
-                        <x-label for="abstract" class="form-label">Résumé de l'article</x-label>
-                        <x-input type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
-                                 required></x-input>
-                    </div>
+                {{--                    <div class="col-sm-12">--}}
+                {{--                        <x-label for="abstract" class="form-label">Résumé de l'article</x-label>--}}
+                {{--                        <x-input type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"--}}
+                {{--                                 required></x-input>--}}
+                {{--                    </div>--}}
 
-                    <div class="col-sm-12">
-                        <x-label for="content" class="form-label">Contenu</x-label>
-                        <textarea data-id="{{ $postAdd->id }}"
-                                  data-type="{{ get_class($postAdd) }}"
-                                  data-url="{{ route('attachments.store') }}"
-                                  class="form-control"
-                                  id="editor"
-                                  name="content"
-                                  style="height: 1500px"
-                                  required>{{ $postAdd->content }}</textarea>
-                    </div>
+                {{--                    <div class="col-sm-12">--}}
+                {{--                        <x-label for="content" class="form-label">Contenu de l'article</x-label>--}}
+                {{--                        <textarea style="height: 1500px"--}}
+                {{--                                  data-id="{{ $postAdd->id }}"--}}
+                {{--                                  data-type="{{ get_class($postAdd) }}"--}}
+                {{--                                  data-url="{{ route('attachments.store') }}"--}}
+                {{--                                  class="form-control"--}}
+                {{--                                  id="editor"--}}
+                {{--                                  name="content"--}}
+                {{--                                  required>{{ $postAdd->content }}--}}
+                {{--                        </textarea>--}}
+                {{--                    </div>--}}
 
-                </div>
+                {{--                </div>--}}
 
                 <hr class="my-5">
 
@@ -76,14 +90,7 @@
 
             </form>
         </div>
-{{--        <link rel="stylesheet" href="/js/trumbowyg/ui/trumbowyg.min.css">--}}
-{{--        <link rel="stylesheet" href="/js/trumbowyg/dist/plugins/colors/ui/trumbowyg.colors.min.css">--}}
 
-{{--        <script src="/js/trumbowyg/trumbowyg.min.js"></script>--}}
-{{--        <script src="/js/trumbowyg/plugins/upload/trumbowyg.upload.min.js"></script>--}}
-{{--        <script src="/js/trumbowyg/dist/plugins/colors/trumbowyg.colors.min.js"></script>--}}
-
-{{--        <script src="/js/editor.js"></script>--}}
 
     </section>
 

@@ -16,7 +16,6 @@ trait AttachableConcern {
 
         self::updating(function ($subject) {
             if($subject->content != $subject->getOriginal('content')) {
-//                if(preg_match_all('/src="127.0.0.1:8000"/', $subject->content, $matches) > 0) {
                     if(preg_match_all('/src="([^"]+)"/', $subject->content, $matches) > 0) {
                     $images = array_map(function($match) {
                         return basename($match);

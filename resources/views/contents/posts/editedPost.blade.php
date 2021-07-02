@@ -11,8 +11,32 @@
         <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Article {{$updatePost['name']}} mis à
-            jour</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Article :<br>{{$updatePost['name']}}</h1>
+
+        <hr class="my-5">
+
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Informations générales de l'article
+        </h2>
+
+        <div class="row g-3">
+
+            <div class="col-sm-12">
+                <h3>Résumé de l'article</h3>
+                <p class="up rounded-md shadow-md">{{ $updatePost['abstract'] }}</p>
+            </div>
+
+            <div class="col-sm-12">
+                <h3>Contenu de l'article</h3>
+                <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications
+                        faites ici ne seront pas sauvegardées.</i></p>
+                <textarea class="up rounded-md shadow-md" id="editor"
+                          style="height: 1500px">{{ $updatePost['content'] }}</textarea>
+            </div>
+
+        </div>
+
+        <hr class="my-5">
 
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             Image et description pour la carte de l'article
@@ -39,36 +63,32 @@
 
         <hr class="my-5">
 
-        <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Informations générales de l'article
-        </h2>
-
-        <div class="row g-3">
-
-            <div class="col-sm-12">
-                <h3>Résumé de l'article</h3>
-                <p class="up rounded-md shadow-md">{{ $updatePost['abstract'] }}</p>
-            </div>
-
-            <div class="col-sm-12">
-                <h3>Contenu de l'article</h3>
-                <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications faites ici ne seront pas sauvegardées.</i></p>
-                <textarea class="up rounded-md shadow-md" id="editor" style="height: 1500px">{{ $updatePost['content'] }}</textarea>
-            </div>
-
-        </div>
-
-        <hr class="my-5">
-
     </section>
 
     <div class="container text-center">
-        <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-        <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$updatePost['id']}}"
-              method="post">
-            @method('DELETE')
-            @csrf
-            <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
-        </form>
+        <div class="row g-3">
+
+            <div class="col-sm-6">
+                <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
+                <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$updatePost['id']}}"
+                      method="post">
+                    @method('DELETE')
+                    @csrf
+                    <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+                </form>
+            </div>
+
+            <div class="col-sm-6">
+                <p class="caution">Bon retour à vos articles</p>
+                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
+                   style="margin-bottom: 40px">Retour à la synthèse</a>
+            </div>
+
+        </div>
     </div>
+
+    <script src="//cloud.tinymce.com/stable/tinymce.min.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="/js/editor.js"></script>
+
 </x-app-layout>
