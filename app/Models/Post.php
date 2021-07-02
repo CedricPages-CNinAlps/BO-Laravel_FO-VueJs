@@ -14,7 +14,7 @@ class Post extends Model
     public $fillable = ['name', 'content'];
 
     public static function draft() {
-        return self::firstOrCreate(['name' => null], ['content' => '']);
+        return self::firstOrNew(['name' => null], ['content' => '']);
     }
 
     public function scopeNotDraft($query) {
