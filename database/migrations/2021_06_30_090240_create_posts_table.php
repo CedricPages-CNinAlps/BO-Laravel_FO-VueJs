@@ -15,11 +15,12 @@ class CreatePostsTable extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->nullable();
-            $table->mediumText('abstract')->nullable();
+            $table->string('name');
+            $table->string('urlSEO');
+            $table->mediumText('abstract');
             $table->longText('content')->nullable();
-            $table->string('img')->nullable();
-            $table->string('alt')->nullable();
+            $table->string('img');
+            $table->string('alt');
             $table->timestamps();
         });
     }

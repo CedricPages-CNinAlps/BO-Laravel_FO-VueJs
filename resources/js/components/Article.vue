@@ -49,6 +49,7 @@ export default {
         this.content = this.$route.params.content;
         this.img = this.$route.params.img;
         this.alt = this.$route.params.alt;
+        this.urlSEO = this.$route.params.urlSEO;
     }
 }
 </script>

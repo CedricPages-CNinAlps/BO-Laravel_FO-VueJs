@@ -21,6 +21,7 @@
                 :img="article.img"
                 :alt="article.alt"
                 :id="article.id"
+                :url-s-e-o="article.urlSEO"
             />
         </v-container>
 

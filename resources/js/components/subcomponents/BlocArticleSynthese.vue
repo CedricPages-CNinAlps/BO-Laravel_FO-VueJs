@@ -24,7 +24,8 @@
                         title:title,
                         content:content,
                         img:img,
-                        alt:alt
+                        alt:alt,
+                        urlSEO:urlSEO
                     }}">
                 <v-btn class="btn-lire"
                        color="#11a84b"
@@ -65,6 +66,7 @@ export default {
         content : [String, Number, Symbol],
         img: String,
         alt: String,
+        urlSEO: String
     },
     data: () => ({
         show: false,

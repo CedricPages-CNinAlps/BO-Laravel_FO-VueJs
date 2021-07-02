@@ -3841,6 +3841,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -4027,6 +4028,7 @@ __webpack_require__.r(__webpack_exports__);
     this.content = this.$route.params.content;
     this.img = this.$route.params.img;
     this.alt = this.$route.params.alt;
+    this.urlSEO = this.$route.params.urlSEO;
   }
 });
 
@@ -4715,6 +4717,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocArticleSynthese",
   props: {
@@ -4723,7 +4726,8 @@ __webpack_require__.r(__webpack_exports__);
     "abstract": String,
     content: [String, Number, Symbol],
     img: String,
-    alt: String
+    alt: String,
+    urlSEO: String
   },
   data: function data() {
     return {
@@ -5331,7 +5335,7 @@ var routes = [{
   path: '/contact',
   component: _components_Contact__WEBPACK_IMPORTED_MODULE_12__.default
 }, {
-  path: '/actualite/:id',
+  path: '/actualite/:id/:urlSEO',
   name: "article",
   component: _components_Article__WEBPACK_IMPORTED_MODULE_13__.default,
   props: true
@@ -57802,7 +57806,8 @@ var render = function() {
               content: article.content,
               img: article.img,
               alt: article.alt,
-              id: article.id
+              id: article.id,
+              "url-s-e-o": article.urlSEO
             }
           })
         }),
@@ -58816,7 +58821,8 @@ var render = function() {
                     title: _vm.title,
                     content: _vm.content,
                     img: _vm.img,
-                    alt: _vm.alt
+                    alt: _vm.alt,
+                    urlSEO: _vm.urlSEO
                   }
                 }
               },

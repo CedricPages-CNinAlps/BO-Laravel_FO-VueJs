@@ -27,36 +27,37 @@ class PostController extends Controller
         return view('contents.posts.addPost', ['postAdd' => $postAdd]);
     }
 
+    public function Url_Rewriting($name)
+    {
+        // On supprime tous les caractères spéciaux en ne gardant que les alphanumériques :
+        $name = preg_replace('#[^0-9a-z]+#i', '-', $name);
+
+        // On supprime les accents
+        str_replace(
+            "ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ" . "ìíîïÙÚÛÜùúûüÿÑñ",
+            "AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn",
+            $name);
+
+        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
+        $name = strtolower(preg_replace('#[[:space:]]+#', "-", $name));
+
+        // On remplace les tirets multiples qui se suivent par un seul tiret
+        $name = preg_replace('#-{2,3}#','-',$name);
+        return $name;
+    }
+
     // Méthode montrant l'ajout
     public function showPost(Request $request)
     {
         $newPost = new Post;
         $newPost->name = $request->input('name');
+        $newPost->urlSEO = $this->Url_Rewriting($newPost->name);
         $newPost->abstract = $request->input('abstract');
         $newPost->content = $request->input('content');
         $newPost->img = $request->input('img');
         $newPost->alt = $request->input('alt');
         $newPost->save();
         return view('contents.posts.addedPost', ['newPost' => $newPost]);
-    }
-
-    function Url_Rewriting($url)
-    {
-        // On supprime tous les caractères spéciaux en ne gardant que les alphanumériques :
-        $url = preg_replace('#[^0-9a-z]+#i', '-', $url);
-
-        // On supprime les accents
-        str_replace(
-            "ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ" . "ìíîïÙÚÛÜùúûüÿÑñ",
-            "AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn",
-            $url);
-
-        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
-        $url = strtolower(preg_replace('#[[:space:]]+#', "-", $url));
-
-        // On remplace les tirets multiples qui se suivent par un seul tiret
-        $url = preg_replace('#-{2,3}#','-',$url);
-        return $url;
     }
 
     // Méthode pour appeler la page d'édition
