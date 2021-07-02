@@ -64,9 +64,9 @@
                             <x-dropdown-link :href="route('posts-manage')">
                                 {{ __('Manage articles') }}
                             </x-dropdown-link>
-{{--                            <x-dropdown-link :href="route('add-post')">--}}
-{{--                                {{ __('Nouvel article') }}--}}
-{{--                            </x-dropdown-link>--}}
+                            <x-dropdown-link :href="route('add-post')">
+                                {{ __('Nouvel article') }}
+                            </x-dropdown-link>
                         </x-slot>
                     </x-dropdown>
                 </div>
