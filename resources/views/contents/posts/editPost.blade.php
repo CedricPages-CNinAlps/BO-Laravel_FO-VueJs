@@ -11,81 +11,60 @@
         <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Agence {{$editPost['onglet']}} édition</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Editer l'article {{ $editPost->name }}</h1>
 
-        <form class="manage-activity" action="/bo-groupe-mo/agence/update/{{$editPost['id']}}" method="post">
+        <form action="/bo-groupe-mo/posts/update/{{$editPost['id']}}" method="post">
             {{ method_field('PUT') }}
             @csrf
 
-            <div>
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Image et description pour la carte de l'article
+            </h2>
 
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Image et description pour la carte de l'article
-                </h2>
-                <div class="row g-3">
+            <div class="row g-3">
 
-                    <div class="col-sm-6">
-                        <x-label for="alt" class="form-label">Description de l'image</x-label>
-                        <x-input type="text" class="form-control" name="alt"
-                                 placeholder="Description balise Alt"></x-input>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <x-label for="img" class="form-label">Lien de l'image</x-label>
-                        <x-input type="text" class="form-control" name="img"></x-input>
-                    </div>
+                <div class="col-sm-6">
+                    <h5>Description de l'image</h5>
+                    <x-input type="text" class="form-control" name="alt" value="{{ $editPost->alt }}"></x-input>
 
                 </div>
 
-                <hr class="my-5">
-
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Informations générales de l'article
-                </h2>
-
-                <div class="row g-3">
-                    <div class="col-sm-12">
-                        <x-label for="name" class="form-label">Titre de l'article</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'article"
-                                 required></x-input>
-                    </div>
-
-                    <div class="col-sm-12">
-                        <x-label for="abstract" class="form-label">Résumé de l'article</x-label>
-                        <x-input type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
-                                 required></x-input>
-                    </div>
-
-                    <div class="col-sm-12">
-                        <x-label for="content" class="form-label">Contenu</x-label>
-{{--                        <textarea data-id="{{ $postAdd->id }}"--}}
-{{--                                  data-type="{{ get_class($postAdd) }}"--}}
-{{--                                  data-url="{{ route('attachments.store') }}"--}}
-{{--                                  class="form-control"--}}
-{{--                                  id="editor"--}}
-{{--                                  name="content"--}}
-{{--                                  required>{{ $postAdd->content }}</textarea>--}}
-                    </div>
-
+                <div class="col-sm-6">
+                    <h5>Lien de l'image</h5>
+                    <x-input type="text" class="form-control" name="img" value="{{ $editPost->img }}"></x-input>
                 </div>
 
-                <hr class="my-5">
-
-                <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,
-                    <strong>cliquez sur "Mettre à jour"</strong>.</p>
-                <x-button class="ml-3 btn-success">
-                    {{ __('Mettre à jour') }}
-                </x-button>
             </div>
+
+            <hr class="my-5">
+
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Informations générales de l'article
+            </h2>
+
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <h5>Titre de l'article</h5>
+                    <x-input type="text" class="form-control" name="name" placeholder="Nom de l'article"
+                             value="{{ $editPost->name }}" required></x-input>
+                </div>
+
+                <div class="col-sm-12">
+                    <h5>Résumé de l'article</h5>
+                    <x-input type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
+                             required value="{{ $editPost->abstract }}"></x-input>
+                </div>
+
+                <div class="form-group">
+                    <h5>Contenu de l'article</h5>
+                    <textarea data-id="{{ $editPost->id }}" data-type="{{ get_class($editPost) }}"
+                              data-url="{{ route('attachments.store') }}" name="content" id="editor"
+                              class="form-control">{{ $editPost->content }}</textarea>
+                </div>
+            </div>
+            <button class="btn btn-primary">Envoyer</button>
         </form>
-        <div class="container text-center">
-            <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-            <form class="delete-agence" action="/bo-groupe-mo/agence/delete/{{$editPost['id']}}"
-                  method="post">
-                @method('DELETE')
-                @csrf
-                <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
-            </form>
-        </div>
+
     </section>
+
 </x-app-layout>

@@ -75,10 +75,15 @@
 
             </form>
         </div>
-        <link rel="stylesheet" href="/js/trumbowyg/ui/trumbowyg.min.css">
-        <script src="/js/trumbowyg/trumbowyg.min.js"></script>
-        <script src="/js/trumbowyg/plugins/upload/trumbowyg.upload.min.js"></script>
-        <script src="/js/editor.js"></script>
+{{--        <link rel="stylesheet" href="/js/trumbowyg/ui/trumbowyg.min.css">--}}
+{{--        <link rel="stylesheet" href="/js/trumbowyg/dist/plugins/colors/ui/trumbowyg.colors.min.css">--}}
+
+{{--        <script src="/js/trumbowyg/trumbowyg.min.js"></script>--}}
+{{--        <script src="/js/trumbowyg/plugins/upload/trumbowyg.upload.min.js"></script>--}}
+{{--        <script src="/js/trumbowyg/dist/plugins/colors/trumbowyg.colors.min.js"></script>--}}
+
+{{--        <script src="/js/editor.js"></script>--}}
+
     </section>
 
 </x-app-layout>

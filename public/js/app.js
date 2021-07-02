@@ -9925,7 +9925,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".article[data-v-08428b5b] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n.article H2[data-v-08428b5b] {\n  padding-top: 20px;\n  padding-bottom: 20px;\n}\n.article .btn-article[data-v-08428b5b]:hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11A84B;\n  background-color: #00A12C2A;\n}\n.article .detail[data-v-08428b5b] {\n  text-decoration: none;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".article[data-v-08428b5b] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n.article H2[data-v-08428b5b] {\n  padding-top: 20px;\n  padding-bottom: 20px;\n}\n.article .btn-article[data-v-08428b5b] {\n  margin-top: 60px;\n  margin-bottom: 60px;\n}\n.article .btn-article[data-v-08428b5b]:hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11A84B;\n  background-color: #00A12C2A;\n}\n.article .detail[data-v-08428b5b] {\n  text-decoration: none;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -10165,7 +10165,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".jumbotron-article[data-v-fe535e24] {\n  background-position: center;\n  background-size: cover;\n  margin-bottom: 40px;\n  padding-bottom: 40px;\n}\n.jumbotron-article .title[data-v-fe535e24] {\n  justify-content: center !important;\n}\n.jumbotron-article h1[data-v-fe535e24] {\n  color: black;\n  background-color: rgba(255, 255, 255, 0.6);\n  border-radius: 10px;\n}\n.jumbotron-article .img[data-v-fe535e24] {\n  max-height: 150px;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".jumbotron-article[data-v-fe535e24] {\n  background-position: center;\n  background-size: cover;\n}\n.jumbotron-article .title[data-v-fe535e24] {\n  justify-content: center !important;\n}\n.jumbotron-article h1[data-v-fe535e24] {\n  color: black;\n  background-color: rgba(255, 255, 255, 0.6);\n  border-radius: 10px;\n}\n.jumbotron-article .img[data-v-fe535e24] {\n  max-height: 250px;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -57986,7 +57986,10 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("v-card-text", { domProps: { innerHTML: _vm._s(_vm.content) } }),
+          _c("section", {
+            staticClass: "content-article",
+            domProps: { innerHTML: _vm._s(_vm.content) }
+          }),
           _vm._v(" "),
           _c(
             "router-link",
@@ -59412,7 +59415,7 @@ var render = function() {
                 "v-img",
                 {
                   staticClass: "img white--text align-end",
-                  attrs: { src: _vm.img, alt: _vm.alt }
+                  attrs: { flex: "", src: _vm.img, alt: _vm.alt }
                 },
                 [
                   _c(

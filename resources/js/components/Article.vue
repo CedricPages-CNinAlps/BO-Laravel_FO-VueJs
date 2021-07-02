@@ -17,7 +17,7 @@
                 </v-btn>
             </router-link>
 
-            <v-card-text v-html="content"></v-card-text>
+            <section class="content-article" v-html="content"></section>
 
             <router-link
                 @click.native="$scrollToTop"
@@ -63,6 +63,11 @@ export default {
     H2 {
         padding-top: 20px;
         padding-bottom: 20px;
+    }
+
+    .btn-article {
+        margin-top: 60px;
+        margin-bottom: 60px;
     }
 
     .btn-article:hover {

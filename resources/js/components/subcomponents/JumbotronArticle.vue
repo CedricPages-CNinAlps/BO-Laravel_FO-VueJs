@@ -2,7 +2,7 @@
     <div class="jumbotron-article">
         <v-row dense>
             <v-col>
-                <v-img
+                <v-img flex
                     class="img white--text align-end"
                     :src="img"
                     :alt="alt"
@@ -36,8 +36,6 @@ export default {
 .jumbotron-article {
     background-position: center;
     background-size: cover;
-    margin-bottom: 40px;
-    padding-bottom: 40px;
 
     .title{
         justify-content: center !important;
@@ -50,7 +48,7 @@ export default {
     }
 
     .img {
-        max-height: 150px;
+        max-height: 250px
     }
 }
 

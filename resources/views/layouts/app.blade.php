@@ -16,6 +16,8 @@
 
         <!-- Styles -->
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+        <link rel="stylesheet" href="/js/trumbowyg/ui/trumbowyg.min.css">
+        <link rel="stylesheet" href="/js/trumbowyg/plugins/colors/ui/trumbowyg.colors.min.css">
 
         <!-- Scripts -->
         <script src="{{ asset('js/app.js') }}"></script>
@@ -97,6 +99,12 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.min.js"
                 integrity="sha384-pQQkAEnwaBkjpqZ8RU1fF1AKtTcHJwFl3pblpTlHXybJjHpMYo79HY3hIi4NKxyj"
                 crossorigin="anonymous"></script>
+
+        <script src="/js/trumbowyg/trumbowyg.min.js"></script>
+        <script src="/js/trumbowyg/plugins/upload/trumbowyg.upload.min.js"></script>
+        <script src="/js/trumbowyg/plugins/colors/trumbowyg.colors.min.js"></script>
+
+        <script src="/js/editor.js"></script>
     </body>
 </html>
 <script>
