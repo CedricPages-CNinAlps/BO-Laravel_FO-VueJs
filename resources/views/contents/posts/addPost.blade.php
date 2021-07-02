@@ -11,7 +11,7 @@
         <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/posts/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau posts</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvel article</h1>
         <div>
             <form class="newArticle" method="post" action="{{ route('added-article') }}">
                 @csrf
@@ -60,6 +60,7 @@
                                   class="form-control"
                                   id="editor"
                                   name="content"
+                                  style="height: 1500px"
                                   required>{{ $postAdd->content }}</textarea>
                     </div>
 

@@ -59,7 +59,7 @@
                     <h5>Contenu de l'article</h5>
                     <textarea data-id="{{ $editPost->id }}" data-type="{{ get_class($editPost) }}"
                               data-url="{{ route('attachments.store') }}" name="content" id="editor"
-                              class="form-control">{{ $editPost->content }}</textarea>
+                              class="form-control" style="height: 1500px">{{ $editPost->content }}</textarea>
                 </div>
             </div>
             <button class="btn btn-primary">Envoyer</button>

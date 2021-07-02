@@ -52,7 +52,8 @@
 
             <div class="col-sm-12">
                 <h3>Contenu de l'article</h3>
-                <p class="up rounded-md shadow-md">{{ $updatePost['content'] }}</p>
+                <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications faites ici ne seront pas sauvegardées.</i></p>
+                <textarea class="up rounded-md shadow-md" id="editor" style="height: 1500px">{{ $updatePost['content'] }}</textarea>
             </div>
 
         </div>
