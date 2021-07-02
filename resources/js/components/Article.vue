@@ -17,8 +17,6 @@
                 </v-btn>
             </router-link>
 
-            <h2>{{ id }}</h2>
-
             <v-card-text v-html="content"></v-card-text>
 
             <router-link

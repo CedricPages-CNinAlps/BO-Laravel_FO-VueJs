@@ -4015,8 +4015,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Article",
@@ -57987,8 +57985,6 @@ var render = function() {
             ],
             1
           ),
-          _vm._v(" "),
-          _c("h2", [_vm._v(_vm._s(_vm.id))]),
           _vm._v(" "),
           _c("v-card-text", { domProps: { innerHTML: _vm._s(_vm.content) } }),
           _vm._v(" "),
