@@ -19,6 +19,7 @@
                 <th>EDIT</th>
                 <th>DELETE</th>
                 <th>Titre</th>
+                <th>Url article</th>
                 <th>Résumé</th>
                 <th>Contenu</th>
                 <th>Lien image</th>
@@ -72,6 +73,7 @@
                         </form>
                     </td>
                     <td>{{$post['name']}}</td>
+                    <td>/{{$post['urlSEO']}}</td>
                     <td>{{$post['abstract']}}</td>
                     <td>{{$post['content']}}</td>
                     <td>{{$post['img']}}</td>

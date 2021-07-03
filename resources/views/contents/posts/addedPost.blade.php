@@ -21,7 +21,7 @@
 
             <div class="col-sm-12">
                 <h3>URL de l'article</h3>
-                <p class="up rounded-md shadow-md">{{ $newPost['urlSEO'] }}</p>
+                <p class="up rounded-md shadow-md">/{{ $newPost['urlSEO'] }}</p>
             </div>
 
         </div>

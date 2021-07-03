@@ -72,6 +72,7 @@ class PostController extends Controller
     {
         $updatePost = Post::find($id);
         $updatePost->name = $request->input('name');
+        $updatePost->urlSEO = $this->Url_Rewriting($updatePost->name);
         $updatePost->abstract = $request->input('abstract');
         $updatePost->content = $request->input('content');
         $updatePost->img = $request->input('img');

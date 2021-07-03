@@ -22,6 +22,11 @@
         <div class="row g-3">
 
             <div class="col-sm-12">
+                <h3>URL de l'article</h3>
+                <p class="up rounded-md shadow-md">/{{ $updatePost['urlSEO'] }}</p>
+            </div>
+
+            <div class="col-sm-12">
                 <h3>Résumé de l'article</h3>
                 <p class="up rounded-md shadow-md">{{ $updatePost['abstract'] }}</p>
             </div>
