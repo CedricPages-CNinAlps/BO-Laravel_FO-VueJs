@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\FooterController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeaderOngletController;
@@ -29,6 +30,7 @@ Route::get('/employeesList', [EmployeeController::class, 'index']);
 Route::get('/chantiersList', [ConstructionController::class, 'index']);
 Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
 Route::get('/articlesList', [PostController::class, 'indexPost']);
+Route::get('/footerItemsList', [FooterController::class, 'index']);
 
 
 
