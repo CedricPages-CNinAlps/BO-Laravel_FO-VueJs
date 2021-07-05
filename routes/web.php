@@ -32,8 +32,6 @@ Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
 Route::get('/articlesList', [PostController::class, 'indexPost']);
 Route::get('/footerItemsList', [FooterController::class, 'index']);
 
-
-
 /*
 |--------------------------------------------------------------------------
 | Routes Back Office - Groupe MO avec authentification
@@ -60,6 +58,20 @@ Route::put('/bo-groupe-mo/header/update/{id}', [HeaderOngletController::class, '
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/header/delete/{id}', [HeaderOngletController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-tab');
+
+/* Routes FOOTER */
+Route::get('/bo-groupe-mo/footer/manage', [FooterController::class, 'manageItems'])
+    ->middleware(['auth'])->name('footer-manage');
+Route::get('/bo-groupe-mo/footer/add', [FooterController::class, 'create'])
+    ->middleware(['auth'])->name('add-item');
+Route::post('/bo-groupe-mo/footer/add', [FooterController::class, 'show'])
+    ->middleware(['auth'])->name('added-item');
+Route::get('/bo-groupe-mo/footer/edit/{id}', [FooterController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-item');
+Route::put('/bo-groupe-mo/footer/update/{id}', [FooterController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/footer/delete/{id}', [FooterController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-item');
 
 /* Routes AGENCES */
 Route::get('/bo-groupe-mo/agence/manage', [AgenceController::class, 'manageAgences'])
