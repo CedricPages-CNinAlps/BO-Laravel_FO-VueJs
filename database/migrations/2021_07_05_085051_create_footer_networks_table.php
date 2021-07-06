@@ -16,7 +16,7 @@ class CreateFooterNetworksTable extends Migration
         Schema::create('footer_networks', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('footers_id')->unsigned();
-            $table->foreign('footers_id')->references('id')->on('footers');
+            $table->foreign('footers_id')->references('id')->on('footers')->onDelete('cascade');
             $table->string('name-network')->nullable();
             $table->string('src-network')->nullable();
             $table->string('alt-network')->nullable();

@@ -13,19 +13,30 @@ class FooterController extends Controller
     public function index()
     {
         $itemsFooter = DB::table('footers')
-            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
             ->join('footer_logos', 'footers.id', '=', 'footer_logos.footers_id')
-            ->select('footers.*', 'footer_networks.*', 'footer_logos.*')
+            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
+            ->select('footers.*', 'footer_logos.*', 'footer_networks.*')
             ->get();
-        return response()->json($itemsFooter);
+
+        $itemsFooterLogo = DB::table('footers')
+            ->join('footer_logos', 'footers.id', '=', 'footer_logos.footers_id')
+            ->select('footers.*', 'footer_logos.*')
+            ->get();
+
+        $itemsFooterNetwork = DB::table('footers')
+            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
+            ->select('footers.*', 'footer_networks.*')
+            ->get();
+
+        return response()->json([$itemsFooter, $itemsFooterLogo, $itemsFooterNetwork]);
     }
 
     public function manageItems()
     {
         $footerItems = Footer::all();
-        $footerLogos = FooterLogo::all();
+        $footerLogosList = FooterLogo::all();
         $footerNetworks = FooterNetwork::all();
-        return view('contents.footer.manageFooter', ['footerItems' => $footerItems, 'footerLogos' => $footerLogos, 'footerNetworks' => $footerNetworks]);
+        return view('contents.footer.manageFooter', ['footerItems' => $footerItems, 'footerLogosList' => $footerLogosList, 'footerNetworks' => $footerNetworks]);
     }
 
     public function create()
@@ -57,29 +68,32 @@ class FooterController extends Controller
     {
 
         $deleteItemFooter = Footer::find($id);
-
-        $deleteFooterLogos = FooterLogo::all()
-            ->where('footers_id', '=', $id);
-
-        $deleteFooterNetworks = FooterNetwork::all()
-            ->where('footers_id', '=', $id);
-
-//        dd($deleteItemFooter, $deleteFooterLogos, $deleteFooterNetworks);
-
-        $fusionItemFooterDelete = DB::table('footers')
-            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
-            ->join('footer_logos', 'footers.id', '=', 'footer_logos.footers_id')
-            ->select('footers.*', 'footer_networks.*', 'footer_logos.*');
-
-        dd($fusionItemFooterDelete);
-
-//        $deleteFooterLogos->delete();
-//        $deleteFooterNetworks->delete();
-
-//        $deleteItemFooter = Footer::find($id);
-//        $deleteItemFooter->delete();
-
+        $deleteItemFooter->delete();
 
         return view('contents.footer.itemFooterDelete', ['id' => $id]);
+    }
+
+    public function destroyLogo($id)
+    {
+        $deleteFooterLogo = FooterLogo::find($id);
+        $deleteFooterLogo->delete();
+
+        $footerItems = Footer::all();
+        $footerLogosList = FooterLogo::all();
+        $footerNetworks = FooterNetwork::all();
+
+        return view('contents.footer.manageFooter', ['id' => $id, 'footerItems' => $footerItems, 'footerLogosList' => $footerLogosList, 'footerNetworks' => $footerNetworks]);
+    }
+
+    public function destroyNetwork($id)
+    {
+        $deleteFooterNetwork = FooterNetwork::find($id);
+        $deleteFooterNetwork->delete();
+
+        $footerItems = Footer::all();
+        $footerLogosList = FooterLogo::all();
+        $footerNetworks = FooterNetwork::all();
+
+        return view('contents.footer.manageFooter', ['id' => $id, 'footerItems' => $footerItems, 'footerLogosList' => $footerLogosList, 'footerNetworks' => $footerNetworks]);
     }
 }
