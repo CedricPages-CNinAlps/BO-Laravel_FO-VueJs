@@ -78,7 +78,8 @@ Route::put('/bo-groupe-mo/footer/update/{id}', [FooterController::class, 'update
 Route::delete('/bo-groupe-mo/footer/delete/{id}', [FooterController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-item');
 
-Route::delete('/bo-groupe-mo/footer-logo/delete/{id}', [FooterController::class, 'destroyLogo'])
+Route::delete('/footer-logo/delete/{id}', function () {
+    return redirect('/footer/manage');}, [FooterController::class, 'destroyLogo'])
     ->middleware(['auth'])->name('delete-logo');
 
 Route::delete('/bo-groupe-mo/footer-network/delete/{id}', [FooterController::class, 'destroyNetwork'])
