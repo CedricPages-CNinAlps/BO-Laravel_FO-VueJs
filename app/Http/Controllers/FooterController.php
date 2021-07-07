@@ -13,23 +13,19 @@ class FooterController extends Controller
 
     public function index()
     {
-        $itemsFooter = DB::table('footers')
-            ->join('footer_logos', 'footers.id', '=', 'footer_logos.footers_id')
-            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
-            ->select('footers.*', 'footer_logos.*', 'footer_networks.*')
-            ->get();
+        $footerItems = Footer::all();
 
-        $itemsFooterLogo = DB::table('footers')
-            ->join('footer_logos', 'footers.id', '=', 'footer_logos.footers_id')
-            ->select('footers.*', 'footer_logos.*')
-            ->get();
+//        $itemsFooterLogo = DB::table('footers')
+//            ->join('footer_logos', 'footers.id', '=', 'footer_logos.footers_id')
+//            ->select('footers.*', 'footer_logos.*')
+//            ->get();
+//
+//        $itemsFooterNetwork = DB::table('footers')
+//            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
+//            ->select('footers.*', 'footer_networks.*')
+//            ->get();
 
-        $itemsFooterNetwork = DB::table('footers')
-            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
-            ->select('footers.*', 'footer_networks.*')
-            ->get();
-
-        return response()->json([$itemsFooter, $itemsFooterLogo, $itemsFooterNetwork]);
+        return response()->json($footerItems);
     }
 
     public function manageItems()
