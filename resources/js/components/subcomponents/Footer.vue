@@ -1,32 +1,33 @@
 <template>
-        <v-row justify="center" class="footer">
-            <v-expansion-panels focusable>
-                <v-expansion-panel class="footer-items"
-                                   v-for="item in footerItemsList"
-                                   :key="item.id"
-                >
-                    <v-expansion-panel-header>
-                        <h3 v-html="item.item"></h3>
-                    </v-expansion-panel-header>
-                    <v-expansion-panel-content>
-                        <div class="text-center footer-items-paragraphe" v-html="item.content"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.street"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.city"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.country"></div>
-                        <v-img class="img-footer"
-                               :src="item.image" :alt="item.alt"/>
-                        <v-img class="img-footer"
-                               v-for="(image, i) in item.images"
-                               :key="i"
-                               :src="image.src" max-height="50px" :alt="image.alt"/>
-                        <v-img class="icon-footer"
-                               v-for="(reseau, i) in item.reseaux"
-                               :key="i"
-                               :src="reseau.src" :alt="reseau.alt" />
-                    </v-expansion-panel-content>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </v-row>
+    <v-row justify="center" class="footer">
+        <v-expansion-panels focusable>
+            <v-expansion-panel class="footer-items"
+                               v-for="item in footerItemsList"
+                               :key="item.id"
+            >
+                <v-expansion-panel-header>
+                    <h3 v-html="item.item"></h3>
+                </v-expansion-panel-header>
+                <v-expansion-panel-content>
+                    <div class="text-center footer-items-paragraphe" v-html="item.content"></div>
+                    <div class="text-center footer-items-paragraphe" v-html="item.street"></div>
+                    <div class="text-center footer-items-paragraphe" v-html="item.city"></div>
+                    <div class="text-center footer-items-paragraphe" v-html="item.country"></div>
+                    <v-img class="img-footer"
+                           v-for="logo in footerLogosList"
+                           :key="logo.id"
+                           v-if="logo.footers_id === item.id"
+                           :src="logo.srcLogo"
+                           max-height="'logo.heightLogo' px" max-width="'logo.widthLogo' px" :alt="logo.altLogo"/>
+                    <v-img class="icon-footer"
+                           v-for="reseau in footerNetworksList"
+                           :key="reseau.id"
+                           v-if="reseau.footers_id === item.id"
+                           :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
+                </v-expansion-panel-content>
+            </v-expansion-panel>
+        </v-expansion-panels>
+    </v-row>
 </template>
 
 <script>
@@ -49,6 +50,39 @@ export default {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 
+.footer {
+    margin-top: 20px;
+
+
+    .footer-items {
+        background-color: #00A12C2A !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    .footer-items-paragraphe {
+        color: #000000DB;
+    }
+
+    .img-footer {
+        max-height: 150px;
+        max-width: 150px;
+        margin: 10px;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    .icon-footer {
+        max-height: 50px;
+        max-width: 50px;
+        margin: 10px;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+}
 </style>
