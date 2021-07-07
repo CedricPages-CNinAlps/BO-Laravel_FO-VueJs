@@ -45,23 +45,13 @@
                 </h2>
 
                 <div class="row g-3">
-                    <div class="col-sm-4">
-                        <h3>N° et rue <i style="font-size: xx-small">(Facultatif)</i></h3>
-                        <x-input type="text" class="form-control" name="street" placeholder="N° et rue"
-                                 value="{{$editFooterItem['street']}}"></x-input>
-                    </div>
 
-                    <div class="col-sm-4">
-                        <h3>Ville <i style="font-size: xx-small">(Facultatif)</i></h3>
-                        <x-input type="text" class="form-control" name="city" placeholder="Ville"
-                                 value="{{$editFooterItem['city']}}"></x-input>
+                    @for($i = 1; $i <= 12; $i++)
+                    <div class="col-sm-3">
+                        <h3>Champs {{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h3>
+                        <x-input type="text" class="form-control" name="champs_{{ $i }}" placeholder="Champs n° {{ $i }}" value="{{$editFooterItem['champs_'.$i]}}"></x-input>
                     </div>
-
-                    <div class="col-sm-4">
-                        <h3>Pays <i style="font-size: xx-small">(Facultatif)</i></h3>
-                        <x-input type="text" class="form-control" name="country" placeholder="Pays"
-                                 value="{{$editFooterItem['country']}}"></x-input>
-                    </div>
+                    @endfor
 
                 </div>
 

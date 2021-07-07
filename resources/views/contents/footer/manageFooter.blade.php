@@ -21,7 +21,7 @@
                 <th>DELETE</th>
                 <th>NOM DE L'item</th>
                 <th>Contenu</th>
-                <th>Adresse</th>
+                <th>Autre contenu</th>
                 <th>Logo(s) <a class="btn btn-primary add" role="button" type="button"
                                href="/bo-groupe-mo/footer-logo/add">+</a></th>
                 <th>Réseau(x) <a class="btn btn-primary add" role="button" type="button"
@@ -77,9 +77,16 @@
                     <td>{{$item['content']}}</td>
                     <td>
                         <ul>
-                            <li>{{$item['street']}}</li>
-                            <li>{{$item['city']}}</li>
-                            <li>{{$item['country']}}</li>
+                            <li>{{$item['champs_1']}}</li>
+                            <li>{{$item['champs_2']}}</li>
+                            <li>{{$item['champs_3']}}</li>
+                            <li>{{$item['champs_4']}}</li>
+                            <li>{{$item['champs_5']}}</li>
+                            <li>{{$item['champs_6']}}</li>
+                            <li>{{$item['champs_7']}}</li>
+                            <li>{{$item['champs_8']}}</li>
+                            <li>{{$item['champs_9']}}</li>
+                            <li>{{$item['champs_10']}}</li>
                         </ul>
                     </td>
                     <td>

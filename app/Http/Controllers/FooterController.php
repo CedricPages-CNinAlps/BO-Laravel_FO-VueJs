@@ -14,17 +14,6 @@ class FooterController extends Controller
     public function index()
     {
         $footerItems = Footer::all();
-
-//        $itemsFooterLogo = DB::table('footers')
-//            ->join('footer_logos', 'footers.id', '=', 'footer_logos.footers_id')
-//            ->select('footers.*', 'footer_logos.*')
-//            ->get();
-//
-//        $itemsFooterNetwork = DB::table('footers')
-//            ->join('footer_networks', 'footers.id', '=', 'footer_networks.footers_id')
-//            ->select('footers.*', 'footer_networks.*')
-//            ->get();
-
         return response()->json($footerItems);
     }
 
@@ -46,9 +35,18 @@ class FooterController extends Controller
         $newFooterItem = new Footer;
         $newFooterItem->item = $request->input('item');
         $newFooterItem->content = $request->input('content');
-        $newFooterItem->street = $request->input('street');
-        $newFooterItem->city = $request->input('city');
-        $newFooterItem->country = $request->input('country');
+        $newFooterItem->champs_1 = $request->input('champs_1');
+        $newFooterItem->champs_2 = $request->input('champs_2');
+        $newFooterItem->champs_3 = $request->input('champs_3');
+        $newFooterItem->champs_4 = $request->input('champs_4');
+        $newFooterItem->champs_5 = $request->input('champs_5');
+        $newFooterItem->champs_6 = $request->input('champs_6');
+        $newFooterItem->champs_7 = $request->input('champs_7');
+        $newFooterItem->champs_8 = $request->input('champs_8');
+        $newFooterItem->champs_9 = $request->input('champs_9');
+        $newFooterItem->champs_10 = $request->input('champs_10');
+        $newFooterItem->champs_11 = $request->input('champs_11');
+        $newFooterItem->champs_12 = $request->input('champs_12');
         $newFooterItem->save();
         return view('contents.footer.addedFooterItem', ['newFooterItem' => $newFooterItem]);
     }
@@ -64,9 +62,18 @@ class FooterController extends Controller
         $updateFooterItem = Footer::find($id);
         $updateFooterItem->item = $request->input('item');
         $updateFooterItem->content = $request->input('content');
-        $updateFooterItem->street = $request->input('street');
-        $updateFooterItem->city = $request->input('city');
-        $updateFooterItem->country = $request->input('country');
+        $updateFooterItem->champs_1 = $request->input('champs_1');
+        $updateFooterItem->champs_2 = $request->input('champs_2');
+        $updateFooterItem->champs_3 = $request->input('champs_3');
+        $updateFooterItem->champs_4 = $request->input('champs_4');
+        $updateFooterItem->champs_5 = $request->input('champs_5');
+        $updateFooterItem->champs_6 = $request->input('champs_6');
+        $updateFooterItem->champs_7 = $request->input('champs_7');
+        $updateFooterItem->champs_8 = $request->input('champs_8');
+        $updateFooterItem->champs_9 = $request->input('champs_9');
+        $updateFooterItem->champs_10 = $request->input('champs_10');
+        $updateFooterItem->champs_11 = $request->input('champs_11');
+        $updateFooterItem->champs_12 = $request->input('champs_12');
         $updateFooterItem->save();
         return view('contents.footer.editedFooterItem', ['updateFooterItem' => $updateFooterItem]);
     }

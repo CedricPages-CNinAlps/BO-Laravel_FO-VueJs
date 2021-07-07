@@ -30,23 +30,15 @@
             <hr class="my-5">
 
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Pour l'adresse
+                Autres champs
             </h2>
 
-            <div class="col-sm-4">
-                <h3>N° et rue</h3>
-                <p class="up rounded-md shadow-md">{{ $newFooterItem['street'] }}</p>
+            @for($i = 1; $i <= 12; $i++)
+            <div class="col-sm-3">
+                <h3>Champs n°{{ $i }}</h3>
+                <p class="up rounded-md shadow-md">{{ $newFooterItem['champs_'.$i] }}</p>
             </div>
-
-            <div class="col-sm-4">
-                <h3>Ville</h3>
-                <p class="up rounded-md shadow-md">{{ $newFooterItem['city'] }}</p>
-            </div>
-
-            <div class="col-sm-4">
-                <h3>Pays</h3>
-                <p class="up rounded-md shadow-md">{{ $newFooterItem['country'] }}</p>
-            </div>
+            @endfor
 
             <hr class="my-5">
 

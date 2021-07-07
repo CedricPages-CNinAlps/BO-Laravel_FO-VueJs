@@ -26,30 +26,23 @@
 
                     <div class="col-sm-12">
                         <x-label for="content" class="form-label">Contenu de l'item <i style="font-size: xx-small">(Facultatif)</i></x-label>
-                        <x-input type="text" class="form-control" name="content" placeholder="Contenu de l'item " />
+                        <x-input type="text" class="form-control" name="content" placeholder="Contenu texte de l'item" />
                     </div>
 
                 </div>
 
                 <hr class="my-5">
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Pour l'adresse
+                    Autres champs
                 </h2>
                 <div class="row g-3">
-                    <div class="col-sm-4">
-                        <x-label for="street" class="form-label">N° et rue <i style="font-size: xx-small">(Facultatif)</i></x-label>
-                        <x-input type="text" class="form-control" name="street" placeholder="N° et rue" />
-                    </div>
 
-                    <div class="col-sm-4">
-                        <x-label for="city" class="form-label">Ville <i style="font-size: xx-small">(Facultatif)</i></x-label>
-                        <x-input type="text" class="form-control" name="city" placeholder="Ville" />
+                    @for($i = 1; $i <= 12; $i++)
+                    <div class="col-sm-3">
+                        <x-label for="champs_{{ $i }}" class="form-label">Champs n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                        <x-input type="text" class="form-control" name="champs_{{ $i }}" placeholder="Champs n° {{ $i }}" />
                     </div>
-
-                    <div class="col-sm-4">
-                        <x-label for="country" class="form-label">Pays <i style="font-size: xx-small">(Facultatif)</i></x-label>
-                        <x-input type="text" class="form-control" name="country" placeholder="Pays" />
-                    </div>
+                    @endfor
 
                 </div>
 

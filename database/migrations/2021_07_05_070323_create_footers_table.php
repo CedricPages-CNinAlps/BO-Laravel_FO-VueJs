@@ -17,9 +17,18 @@ class CreateFootersTable extends Migration
             $table->id();
             $table->string('item');
             $table->string('content')->nullable();
-            $table->string('street')->nullable();
-            $table->string('city')->nullable();
-            $table->string('country')->nullable();
+            $table->string('champs_1')->nullable();
+            $table->string('champs_2')->nullable();
+            $table->string('champs_3')->nullable();
+            $table->string('champs_4')->nullable();
+            $table->string('champs_5')->nullable();
+            $table->string('champs_6')->nullable();
+            $table->string('champs_7')->nullable();
+            $table->string('champs_8')->nullable();
+            $table->string('champs_9')->nullable();
+            $table->string('champs_10')->nullable();
+            $table->string('champs_11')->nullable();
+            $table->string('champs_12')->nullable();
             $table->timestamps();
         });
     }

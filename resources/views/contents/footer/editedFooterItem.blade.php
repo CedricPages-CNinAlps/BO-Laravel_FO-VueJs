@@ -28,30 +28,25 @@
                     <h3>Contenu</h3>
                     <p class="up rounded-md shadow-md">{{$updateFooterItem['content']}}</p>
                 </div>
+            </div>
 
+            <hr class="my-5">
 
-                <hr class="my-5">
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Autres champs
+            </h2>
 
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Pour l'adresse
-                </h2>
+            <div class="row g-3">
 
-                <div class="col-sm-4">
-                    <h3>N° et rue</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateFooterItem['street'] }}</p>
-                </div>
-
-                <div class="col-sm-4">
-                    <h3>Ville</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateFooterItem['city'] }}</p>
-                </div>
-
-                <div class="col-sm-4">
-                    <h3>Pays</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateFooterItem['country'] }}</p>
-                </div>
+                @for($i = 1; $i <= 12; $i++)
+                    <div class="col-sm-3">
+                        <h3>Champs n°{{ $i }}</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateFooterItem['champs_'.$i] }}</p>
+                    </div>
+                @endfor
 
             </div>
+
             <hr class="my-5">
 
         </div>
