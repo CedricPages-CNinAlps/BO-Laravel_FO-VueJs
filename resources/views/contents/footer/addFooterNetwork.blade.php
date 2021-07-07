@@ -23,7 +23,7 @@
 
                     <div class="col-sm-12">
                         <x-label for="footers_id" class="form-label">Item de rattachement dans le footer</x-label>
-                        <select name="footers_id" id="footers_id" class="up rounded-md shadow-md">
+                        <select name="footers_id" id="footers_id" class="up rounded-md shadow-md" required>
                             <option value="">Choisir l'item de rattachement .....</option>
                             @foreach($footers as $footer)
                             <option value="{{$footer['id']}}">{{$footer['id']}} - {{$footer['item']}}</option>

@@ -68,7 +68,7 @@ Route::delete('/bo-groupe-mo/header/delete/{id}', [HeaderOngletController::class
 Route::get('/bo-groupe-mo/footer/manage', [FooterController::class, 'manageItems'])
     ->middleware(['auth'])->name('footer-manage');
 
-/* Ajout */
+/*---- Ajout ----*/
 Route::get('/bo-groupe-mo/footer/add', [FooterController::class, 'create'])
     ->middleware(['auth'])->name('add-item');
 Route::post('/bo-groupe-mo/footer/add', [FooterController::class, 'show'])
@@ -82,7 +82,7 @@ Route::get('/bo-groupe-mo/footer-network/add', [FooterNetworkController::class, 
 Route::post('/bo-groupe-mo/footer-network/add', [FooterNetworkController::class, 'show'])
     ->middleware(['auth'])->name('added-network');
 
-/* Edition */
+/*---- Edition ----*/
 Route::get('/bo-groupe-mo/footer/edit/{id}', [FooterController::class, 'edit'])
     ->middleware(['auth'])->name('edit-item');
 Route::put('/bo-groupe-mo/footer/update/{id}', [FooterController::class, 'update'])
@@ -96,31 +96,13 @@ Route::get('/bo-groupe-mo/footer-network/edit/{id}', [FooterNetworkController::c
 Route::put('/bo-groupe-mo/footer-network/update/{id}', [FooterNetworkController::class, 'update'])
     ->middleware(['auth']);
 
-/* Suppression */
+/*---- Suppression ----*/
 Route::delete('/bo-groupe-mo/footer/delete/{id}', [FooterController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-item');
 Route::delete('/bo-groupe-mo/footer-logo/delete/{id}', [FooterController::class, 'destroyLogo'])
     ->middleware(['auth'])->name('delete-logo');
 Route::delete('/bo-groupe-mo/footer-network/delete/{id}', [FooterController::class, 'destroyNetwork'])
     ->middleware(['auth'])->name('delete-logo');
-
-
-
-
-/* Routes FOOTER LOGO */
-Route::get('/bo-groupe-mo/footer-logo/manage', [FooterLogoController::class, 'manageItems'])
-    ->middleware(['auth'])->name('footer-logo-manage');
-Route::get('/bo-groupe-mo/footer-logo/add', [FooterLogoController::class, 'create'])
-    ->middleware(['auth'])->name('add-logo');
-Route::post('/bo-groupe-mo/footer-logo/add', [FooterLogoController::class, 'show'])
-    ->middleware(['auth'])->name('added-logo');
-Route::get('/bo-groupe-mo/footer-logo/edit/{id}', [FooterLogoController::class, 'edit'])
-    ->middleware(['auth'])->name('edit-logo');
-Route::put('/bo-groupe-mo/footer-logo/update/{id}', [FooterLogoController::class, 'update'])
-    ->middleware(['auth']);
-
-
-
 
 
 /* Routes AGENCES */

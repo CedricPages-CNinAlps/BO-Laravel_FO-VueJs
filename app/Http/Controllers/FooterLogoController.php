@@ -15,13 +15,6 @@ class FooterLogoController extends Controller
         return response()->json($footerLogosList);
     }
 
-    // Méthode pour le back-office
-    public function managefooterLogosList()
-    {
-        $footerLogosList = FooterLogo::all();
-        return view('contents.footer.manageFooterLogosList', ['footerLogosList' => $footerLogosList]);
-    }
-
     // Méthode pour appeler la page d'ajout
     public function create()
     {

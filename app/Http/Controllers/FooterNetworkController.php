@@ -15,13 +15,6 @@ class FooterNetworkController extends Controller
         return response()->json($footerNetworksList);
     }
 
-    // Méthode pour le back-office
-    public function manageFooterNetworksList()
-    {
-        $footerNetworksList = FooterNetwork::all();
-        return view('contents.footer.manageFooterNetworksList', ['footerNetworksList' => $footerNetworksList]);
-    }
-
     // Méthode pour appeler la page d'ajout
     public function create()
     {
