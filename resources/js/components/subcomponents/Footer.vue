@@ -10,9 +10,26 @@
                 </v-expansion-panel-header>
                 <v-expansion-panel-content>
                     <div class="text-center footer-items-paragraphe" v-html="item.content"></div>
-                    <div class="text-center footer-items-paragraphe" v-html="item.street"></div>
-                    <div class="text-center footer-items-paragraphe" v-html="item.city"></div>
-                    <div class="text-center footer-items-paragraphe" v-html="item.country"></div>
+
+                    <v-row
+                        align="center"
+                        class="mx-0"
+                    >
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_1"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_2"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_3"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_4"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_5"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_6"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_7"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_8"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_9"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_10"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_11"></div>
+                        <div class="text-center footer-items-paragraphe" v-html="item.champs_12"></div>
+
+                    </v-row>
+
                     <v-img
                         contain
                         class="img-footer"
