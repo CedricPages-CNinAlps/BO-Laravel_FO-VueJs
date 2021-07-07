@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Footer;
 use App\Models\FooterNetwork;
 use Illuminate\Http\Request;
 
@@ -24,34 +25,42 @@ class FooterNetworkController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.footer.addFooterNetwork');
+        $footers = Footer::all();
+        return view('contents.footer.addFooterNetwork', ['footers' => $footers]);
     }
 
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
         $newFooterNetwork = new FooterNetwork;
-        $newFooterNetwork->name = $request->input('name');
-        $newFooterNetwork->description = $request->input('description');
+        $newFooterNetwork->footers_id = $request->input('footers_id');
+        $newFooterNetwork->nameNetwork = $request->input('nameNetwork');
+        $newFooterNetwork->altNetwork = $request->input('altNetwork');
+        $newFooterNetwork->srcNetwork = $request->input('srcNetwork');
         $newFooterNetwork->save();
-        return view('contents.footer.addedFooterNetwork', ['newFooterNetwork' => $newFooterNetwork]);
+        return redirect()->route('footer-manage');
     }
 
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
         $editFooterNetwork = FooterNetwork::find($id);
-        return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork]);
+        $footers = Footer::all();
+
+        return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork, 'footers' => $footers]);
     }
 
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
         $updateFooterNetwork = FooterNetwork::find($id);
-        $updateFooterNetwork->name = $request->input('name');
-        $updateFooterNetwork->description = $request->input('description');
+        $updateFooterNetwork->footers_id = $request->input('footers_id');
+        $updateFooterNetwork->nameNetwork = $request->input('nameNetwork');
+        $updateFooterNetwork->altNetwork = $request->input('altNetwork');
+        $updateFooterNetwork->srcNetwork = $request->input('srcNetwork');
         $updateFooterNetwork->save();
-        return view('contents.footer.editedFooterNetwork', ['updateFooterNetwork' => $updateFooterNetwork]);
+
+        return redirect()->route('footer-manage');
     }
 
     // Méthode de confirmation de suppression

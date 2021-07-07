@@ -17,11 +17,11 @@ class CreateFooterLogosTable extends Migration
             $table->id();
             $table->bigInteger('footers_id')->unsigned();
             $table->foreign('footers_id')->references('id')->on('footers')->onDelete('cascade');;
-            $table->string('name-logo')->nullable();
-            $table->string('src-logo')->nullable();
-            $table->string('alt-logo')->nullable();
-            $table->integer('width-logo')->nullable();
-            $table->integer('height-logo')->nullable();
+            $table->string('nameLogo')->nullable();
+            $table->string('srcLogo')->nullable();
+            $table->string('altLogo')->nullable();
+            $table->integer('widthLogo')->nullable();
+            $table->integer('heightLogo')->nullable();
             $table->timestamps();
         });
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Footer;
 use App\Models\FooterLogo;
 use Illuminate\Http\Request;
 
@@ -24,34 +25,46 @@ class FooterLogoController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.footer.addFooterLogo');
+        $footers = Footer::all();
+        return view('contents.footer.addFooterLogo', ['footers' => $footers]);
     }
 
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
         $newFooterLogo = new FooterLogo;
-        $newFooterLogo->name = $request->input('name');
-        $newFooterLogo->description = $request->input('description');
+        $newFooterLogo->footers_id = $request->input('footers_id');
+        $newFooterLogo->nameLogo = $request->input('nameLogo');
+        $newFooterLogo->altLogo = $request->input('altLogo');
+        $newFooterLogo->srcLogo = $request->input('srcLogo');
+        $newFooterLogo->widthLogo = $request->input('widthLogo');
+        $newFooterLogo->heightLogo = $request->input('heightLogo');
         $newFooterLogo->save();
-        return view('contents.footer.addedFooterLogo', ['newFooterLogo' => $newFooterLogo]);
+        return redirect()->route('footer-manage');
     }
 
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
         $editFooterLogo = FooterLogo::find($id);
-        return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo]);
+        $footers = Footer::all();
+
+        return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo, 'footers' => $footers]);
     }
 
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
         $updateFooterLogo = FooterLogo::find($id);
-        $updateFooterLogo->name = $request->input('name');
-        $updateFooterLogo->description = $request->input('description');
+        $updateFooterLogo->footers_id = $request->input('footers_id');
+        $updateFooterLogo->nameLogo = $request->input('nameLogo');
+        $updateFooterLogo->altLogo = $request->input('altLogo');
+        $updateFooterLogo->srcLogo = $request->input('srcLogo');
+        $updateFooterLogo->widthLogo = $request->input('widthLogo');
+        $updateFooterLogo->heightLogo = $request->input('heightLogo');
         $updateFooterLogo->save();
-        return view('contents.footer.editedFooterLogo', ['updateFooterLogo' => $updateFooterLogo]);
+
+        return redirect()->route('footer-manage');
     }
 
     // Méthode de confirmation de suppression

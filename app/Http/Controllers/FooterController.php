@@ -78,11 +78,7 @@ class FooterController extends Controller
         $deleteFooterLogo = FooterLogo::find($id);
         $deleteFooterLogo->delete();
 
-        $footerItems = Footer::all();
-        $footerLogosList = FooterLogo::all();
-        $footerNetworks = FooterNetwork::all();
-
-        return view('contents.footer.manageFooter', ['id' => $id, 'footerItems' => $footerItems, 'footerLogosList' => $footerLogosList, 'footerNetworks' => $footerNetworks]);
+        return redirect()->route('footer-manage');
     }
 
     public function destroyNetwork($id)
@@ -90,10 +86,6 @@ class FooterController extends Controller
         $deleteFooterNetwork = FooterNetwork::find($id);
         $deleteFooterNetwork->delete();
 
-        $footerItems = Footer::all();
-        $footerLogosList = FooterLogo::all();
-        $footerNetworks = FooterNetwork::all();
-
-        return view('contents.footer.manageFooter', ['id' => $id, 'footerItems' => $footerItems, 'footerLogosList' => $footerLogosList, 'footerNetworks' => $footerNetworks]);
+        return redirect()->route('footer-manage');
     }
 }

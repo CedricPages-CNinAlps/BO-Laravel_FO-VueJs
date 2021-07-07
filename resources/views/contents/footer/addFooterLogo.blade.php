@@ -1,0 +1,78 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Ajouter un nouveau logo') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/footer/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau logo</h1>
+
+        <form class="newEmployee" method="POST" action="{{ route('added-logo') }}">
+            @csrf
+            <div>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Informations générales
+                </h2>
+                <div class="row g-3">
+
+                    <div class="col-sm-12">
+                        <x-label for="footers_id" class="form-label">Item de rattachement dans le footer</x-label>
+                        <select name="footers_id" id="footers_id" class="up rounded-md shadow-md">
+                            <option value="">Choisir l'item de rattachement .....</option>
+                            @foreach($footers as $footer)
+                            <option value="{{$footer['id']}}">{{$footer['id']}} - {{$footer['item']}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="col-sm-4">
+                        <x-label for="nameLogo" class="form-label">Nom logo</x-label>
+                        <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom de logo" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="widthLogo" class="form-label">Longueur (px)</x-label>
+                        <x-input type="number" class="form-control" name="widthLogo" placeholder="Longueur (px)"></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <x-label for="heightLogo" class="form-label">Hauteur (px)</x-label>
+                        <x-input type="number" class="form-control" name="heightLogo" placeholder="Hauteur (px)"></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="srcLogo" class="form-label">Lien du logo
+                        </x-label>
+                        <x-input type="text" class="form-control" name="srcLogo" placeholder="Lien"
+                                 required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="altLogo" class="form-label">Description du logo
+                        </x-label>
+                        <x-input type="text" class="form-control" name="altLogo" placeholder="Description"
+                                 required></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <p class="validation"><strong>Pour confirmer la nouvelle équipe, cliquez sur "Ajouter".</strong></p>
+                <x-button class="ml-3 btn-success">
+                    {{ __('Ajouter') }}
+                </x-button>
+            </div>
+        </form>
+
+    </section>
+
+</x-app-layout>

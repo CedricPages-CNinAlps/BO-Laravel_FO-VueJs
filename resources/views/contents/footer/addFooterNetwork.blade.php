@@ -1,0 +1,68 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Ajouter un nouveau Network') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/footer/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau Network</h1>
+
+        <form class="newEmployee" method="POST" action="{{ route('added-network') }}">
+            @csrf
+            <div>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Informations générales
+                </h2>
+                <div class="row g-3">
+
+                    <div class="col-sm-12">
+                        <x-label for="footers_id" class="form-label">Item de rattachement dans le footer</x-label>
+                        <select name="footers_id" id="footers_id" class="up rounded-md shadow-md">
+                            <option value="">Choisir l'item de rattachement .....</option>
+                            @foreach($footers as $footer)
+                            <option value="{{$footer['id']}}">{{$footer['id']}} - {{$footer['item']}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="col-sm-12">
+                        <x-label for="nameNetwork" class="form-label">Nom du Network</x-label>
+                        <x-input type="text" class="form-control" name="nameNetwork" placeholder="Nom du Network" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="srcNetwork" class="form-label">Lien du Network
+                        </x-label>
+                        <x-input type="text" class="form-control" name="srcNetwork" placeholder="Lien"
+                                 required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="altNetwork" class="form-label">Description du Network
+                        </x-label>
+                        <x-input type="text" class="form-control" name="altNetwork" placeholder="Description"
+                                 required></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
+                <p class="validation"><strong>Pour confirmer la nouvelle équipe, cliquez sur "Ajouter".</strong></p>
+                <x-button class="ml-3 btn-success">
+                    {{ __('Ajouter') }}
+                </x-button>
+            </div>
+        </form>
+
+    </section>
+
+</x-app-layout>

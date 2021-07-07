@@ -23,9 +23,9 @@
                 <th>Contenu</th>
                 <th>Adresse</th>
                 <th>Logo(s) <a class="btn btn-primary add" role="button" type="button"
-                               href="/bo-groupe-mo/footer/add">+</a></th>
+                               href="/bo-groupe-mo/footer-logo/add">+</a></th>
                 <th>Réseau(x) <a class="btn btn-primary add" role="button" type="button"
-                                 href="/bo-groupe-mo/footer/add">+</a></th>
+                                 href="/bo-groupe-mo/footer-network/add">+</a></th>
                 </thead>
 
                 @foreach ($footerItems as $item)
@@ -89,7 +89,7 @@
                                     <tbody>
                                     <td style="width: 60px">
                                         <a class="btn edit-logo" role="button" type="button"
-                                           href="/bo-groupe-mo/footer/edit/{{$logo['id']}}">
+                                           href="/bo-groupe-mo/footer-logo/edit/{{$logo['id']}}">
                                             <svg height="30" viewBox="0 -1 401.52289 401" width="30"
                                                  xmlns="http://www.w3.org/2000/svg"
                                                  fill="green">
@@ -136,12 +136,12 @@
                                     <td>
                                         <ul>
                                             <ol>
-                                                <li><img src="{{$logo['src-logo']}}" width="50px"
+                                                <li><img src="{{$logo['srcLogo']}}" width="50px"
                                                          class="mx-auto d-block"></li>
-                                                <li>{{ $logo['name-logo'] }}</li>
+                                                <li>{{ $logo['nameLogo'] }}</li>
                                                 <hr class="my-1">
-                                                <li>Description : {{ $logo['alt-logo'] }}</li>
-                                                <li>Taille : {{ $logo['width-logo'] }}px * {{ $logo['height-logo'] }}
+                                                <li>Description : {{ $logo['altLogo'] }}</li>
+                                                <li>Taille : {{ $logo['widthLogo'] }}px * {{ $logo['heightLogo'] }}
                                                     px
                                                 </li>
                                             </ol>
@@ -206,11 +206,11 @@
                                     <td>
                                         <ul>
                                             <ol>
-                                                <li><img src="{{$network['src-network']}}" width="30px"
+                                                <li><img src="{{$network['srcNetwork']}}" width="30px"
                                                          class="mx-auto d-block"></li>
-                                                <li>{{ $network['name-network']  }}</li>
+                                                <li>{{ $network['nameNetwork']  }}</li>
                                                 <hr class="my-1">
-                                                <li>Description : {{ $network['alt-network'] }}</li>
+                                                <li>Description : {{ $network['altNetwork'] }}</li>
                                             </ol>
                                         </ul>
                                     </td>
