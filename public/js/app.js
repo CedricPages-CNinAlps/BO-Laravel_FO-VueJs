@@ -4956,6 +4956,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Footer",
@@ -10205,7 +10213,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".footer[data-v-f4123142] {\n  margin-top: 20px;\n}\n.footer .footer-items[data-v-f4123142] {\n  background-color: #00A12C2A !important;\n  display: flex !important;\n  flex-wrap: wrap !important;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .footer-items-paragraphe[data-v-f4123142] {\n  color: #000000DB;\n}\n.footer .img-footer[data-v-f4123142] {\n  max-height: 150px;\n  max-width: 150px;\n  margin: 10px;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .icon-footer[data-v-f4123142] {\n  max-height: 50px;\n  max-width: 50px;\n  margin: 10px;\n  justify-content: center !important;\n  align-items: center !important;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".footer[data-v-f4123142] {\n  margin-top: 20px;\n}\n.footer .footer-items[data-v-f4123142] {\n  background-color: #00A12C2A !important;\n  display: flex !important;\n  flex-wrap: wrap !important;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .footer-items-paragraphe[data-v-f4123142] {\n  color: #000000DB;\n}\n.footer .img-footer[data-v-f4123142] {\n  /*max-height: 250px;\n  max-width: 250px;*/\n  margin: 10px;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .icon-footer[data-v-f4123142] {\n  max-height: 50px;\n  max-width: 50px;\n  margin: 10px;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer[data-v-f4123142]  .v-expansion-panel-content__wrap {\n  display: flex;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -59477,9 +59485,12 @@ var render = function() {
                           key: logo.id,
                           staticClass: "img-footer",
                           attrs: {
+                            contain: "",
                             src: logo.srcLogo,
-                            "max-height": "'logo.heightLogo' px",
-                            "max-width": "'logo.widthLogo' px",
+                            height:
+                              logo.heightLogo == null ? "150" : logo.heightLogo,
+                            width:
+                              logo.widthLogo == null ? "200" : logo.widthLogo,
                             alt: logo.altLogo
                           }
                         })
@@ -59492,6 +59503,7 @@ var render = function() {
                           key: reseau.id,
                           staticClass: "icon-footer",
                           attrs: {
+                            contain: "",
                             src: reseau.srcNetwork,
                             alt: reseau.altNetwork
                           }

@@ -13,17 +13,25 @@
                     <div class="text-center footer-items-paragraphe" v-html="item.street"></div>
                     <div class="text-center footer-items-paragraphe" v-html="item.city"></div>
                     <div class="text-center footer-items-paragraphe" v-html="item.country"></div>
-                    <v-img class="img-footer"
-                           v-for="logo in footerLogosList"
-                           :key="logo.id"
-                           v-if="logo.footers_id === item.id"
-                           :src="logo.srcLogo"
-                           max-height="'logo.heightLogo' px" max-width="'logo.widthLogo' px" :alt="logo.altLogo"/>
-                    <v-img class="icon-footer"
-                           v-for="reseau in footerNetworksList"
-                           :key="reseau.id"
-                           v-if="reseau.footers_id === item.id"
-                           :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
+                    <v-img
+                        contain
+                        class="img-footer"
+                        v-for="logo in footerLogosList"
+                        :key="logo.id"
+                        v-if="logo.footers_id === item.id"
+                        :src="logo.srcLogo"
+                        :height="logo.heightLogo == null ? '150' : logo.heightLogo"
+                        :width="logo.widthLogo == null ? '200' : logo.widthLogo"
+                        :alt="logo.altLogo"
+                    />
+                    <v-img
+                        contain
+                        class="icon-footer"
+                        v-for="reseau in footerNetworksList"
+                        :key="reseau.id"
+                        v-if="reseau.footers_id === item.id"
+                        :src="reseau.srcNetwork"
+                        :alt="reseau.altNetwork"/>
                 </v-expansion-panel-content>
             </v-expansion-panel>
         </v-expansion-panels>
@@ -69,8 +77,8 @@ export default {
     }
 
     .img-footer {
-        max-height: 150px;
-        max-width: 150px;
+        /*max-height: 250px;
+        max-width: 250px;*/
         margin: 10px;
         justify-content: center !important;
         align-items: center !important;
@@ -82,6 +90,10 @@ export default {
         margin: 10px;
         justify-content: center !important;
         align-items: center !important;
+    }
+
+    ::v-deep .v-expansion-panel-content__wrap {
+        display: flex;
     }
 
 }
