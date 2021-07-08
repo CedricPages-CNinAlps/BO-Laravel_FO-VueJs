@@ -10,46 +10,9 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <v-container>
-
-            <h1 class="text-h1 active mb-1 py-16 transition-swing">Le groupe MO</h1>
-
-            <v-card class="card">
-                <v-card-title class="card-header">Example Component</v-card-title>
-
-                <v-card-text class="card-body">
-                    I'm an example component test.
-                </v-card-text>
-            </v-card>
-
-        </v-container>
+        <BlocText/>
 
         <v-container class="section-team">
-            <v-card-text class="body-1 grey--text text--darken-1">
-                Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis
-                cum. At
-                impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum
-                dolor sit
-                amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit
-                incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet,
-                pri veniam
-                forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu,
-                repudiare
-                assueverit ex eum, ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id.
-                Vis
-                maluisset molestiae id, ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit
-                ex eum,
-                ne nam essent vocent admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset
-                molestiae id,
-                ad semper lobortis cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent
-                vocent
-                admodum.Lorem ipsum dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper
-                lobortis
-                cum. At impetus detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.Lorem
-                ipsum
-                dolor sit amet, pri veniam forensibus id. Vis maluisset molestiae id, ad semper lobortis cum. At impetus
-                detraxit incorrupte usu, repudiare assueverit ex eum, ne nam essent vocent admodum.
-            </v-card-text>
             <BlocTeam
                 v-for="team in teamsList"
                 :key="team.id"
@@ -91,10 +54,11 @@ import BlocActivity from "./subcomponents/BlocActivity";
 import BlocTeam from "./subcomponents/BlocTeam";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from "vuex";
+import BlocText from "./subcomponents/BlocText";
 
 export default {
     name: "Groupe",
-    components: {LightJumbotron, Jumbotron, BlocAgence, BlocActivity, BlocTeam},
+    components: {BlocText, LightJumbotron, Jumbotron, BlocAgence, BlocActivity, BlocTeam},
     data: () => ({
         idPage: 2,
     }),

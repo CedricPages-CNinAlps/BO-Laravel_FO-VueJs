@@ -8,22 +8,11 @@
             :img="jumbo.img"
             :alt="jumbo.alt"
             :title="jumbo.title"
-            :content="jumbo.content" />
+            :content="jumbo.content"/>
 
-        <v-container class="col-md-8">
-            <h1 class="text-h1 active mb-1 py-16 transition-swing"
-            >Home page</h1>
-            <v-card class="card">
-                <v-card-title class="card-header">Example Component</v-card-title>
+        <BlocText/>
 
-                <v-card-text class="card-body">
-                    I'm an example component test.
-                </v-card-text>
-            </v-card>
-
-        </v-container>
-
-        <LightJumbotron sub-title="Nos derniers activités"/>
+        <!--        <LightJumbotron sub-title="Nos derniers activités"/>-->
 
     </v-app>
 </template>
@@ -33,14 +22,15 @@
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from 'vuex'
+import BlocText from "./subcomponents/BlocText";
 
 export default {
     name: "Home",
-    components: {Jumbotron, LightJumbotron},
+    components: {BlocText, Jumbotron, LightJumbotron},
     data: () => ({
         idPage: 1,
     }),
-    mounted () {
+    mounted() {
         this.$store.dispatch('loadJumbotronsList')
     },
     computed: {

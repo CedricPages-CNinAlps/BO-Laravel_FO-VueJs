@@ -14,6 +14,9 @@ export default new Vuex.Store({
         employeesList: [],
         chantiersList: [],
         articlesList: [],
+        footerItemsList: [],
+        footerLogosList: [],
+        footerNetworksList: []
     },
     actions:{
         loadOngletsList ({commit}) {
@@ -72,6 +75,27 @@ export default new Vuex.Store({
                     commit('SET_ARTICLES_LIST', articlesList)
                 })
         },
+        loadFooterItemsList ({commit}) {
+            axios.get('http://127.0.0.1:8000/footerItemsList')
+                .then(footerItemsListResponse => {
+                    let footerItemsList = footerItemsListResponse.data
+                    commit('SET_FOOTER_ITEMS_LIST', footerItemsList)
+                })
+        },
+        loadFooterLogosList ({commit}) {
+            axios.get('http://127.0.0.1:8000/footerLogosList')
+                .then(footerLogosListResponse => {
+                    let footerLogosList = footerLogosListResponse.data
+                    commit('SET_FOOTER_LOGOS_LIST', footerLogosList)
+                })
+        },
+        loadFooterNetworksList ({commit}) {
+            axios.get('http://127.0.0.1:8000/footerNetworksList')
+                .then(footerNetworksListResponse => {
+                    let footerNetworksList = footerNetworksListResponse.data
+                    commit('SET_FOOTER_NETWORKS_LIST', footerNetworksList)
+                })
+        },
     },
     mutations: {
         SET_ONGLETS_LIST (state, ongletsList) {
@@ -97,6 +121,15 @@ export default new Vuex.Store({
         },
         SET_ARTICLES_LIST (state, articlesList) {
             this.state.articlesList = articlesList
+        },
+        SET_FOOTER_ITEMS_LIST(state, footerItemsList) {
+            this.state.footerItemsList = footerItemsList
+        },
+        SET_FOOTER_LOGOS_LIST(state, footerLogosList) {
+            this.state.footerLogosList = footerLogosList
+        },
+        SET_FOOTER_NETWORKS_LIST(state, footerNetworksList) {
+            this.state.footerNetworksList = footerNetworksList
         },
     }
 })

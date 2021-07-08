@@ -10,6 +10,8 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
+        <BlocText />
+
         <v-container class="section-articles">
 
             <BlocArticleSynthese
@@ -32,10 +34,11 @@
 import Jumbotron from "./subcomponents/Jumbotron";
 import {mapState} from "vuex";
 import BlocArticleSynthese from "./subcomponents/BlocArticleSynthese";
+import BlocText from "./subcomponents/BlocText";
 
 export default {
     name: "Actualite",
-    components: {BlocArticleSynthese, Jumbotron},
+    components: {BlocText, BlocArticleSynthese, Jumbotron},
     data: () => ({
         idPage: 3,
     }),

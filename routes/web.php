@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\FooterController;
+use App\Http\Controllers\FooterLogoController;
+use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeaderOngletController;
@@ -29,7 +32,9 @@ Route::get('/employeesList', [EmployeeController::class, 'index']);
 Route::get('/chantiersList', [ConstructionController::class, 'index']);
 Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
 Route::get('/articlesList', [PostController::class, 'indexPost']);
-
+Route::get('/footerItemsList', [FooterController::class, 'index']);
+Route::get('/footerLogosList', [FooterLogoController::class, 'index']);
+Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
 
 
 /*
@@ -58,6 +63,47 @@ Route::put('/bo-groupe-mo/header/update/{id}', [HeaderOngletController::class, '
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/header/delete/{id}', [HeaderOngletController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-tab');
+
+/* Routes FOOTER */
+Route::get('/bo-groupe-mo/footer/manage', [FooterController::class, 'manageItems'])
+    ->middleware(['auth'])->name('footer-manage');
+
+/*---- Ajout ----*/
+Route::get('/bo-groupe-mo/footer/add', [FooterController::class, 'create'])
+    ->middleware(['auth'])->name('add-item');
+Route::post('/bo-groupe-mo/footer/add', [FooterController::class, 'show'])
+    ->middleware(['auth'])->name('added-item');
+Route::get('/bo-groupe-mo/footer-logo/add', [FooterLogoController::class, 'create'])
+    ->middleware(['auth'])->name('add-logo');
+Route::post('/bo-groupe-mo/footer-logo/add', [FooterLogoController::class, 'show'])
+    ->middleware(['auth'])->name('added-logo');
+Route::get('/bo-groupe-mo/footer-network/add', [FooterNetworkController::class, 'create'])
+    ->middleware(['auth'])->name('add-network');
+Route::post('/bo-groupe-mo/footer-network/add', [FooterNetworkController::class, 'show'])
+    ->middleware(['auth'])->name('added-network');
+
+/*---- Edition ----*/
+Route::get('/bo-groupe-mo/footer/edit/{id}', [FooterController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-item');
+Route::put('/bo-groupe-mo/footer/update/{id}', [FooterController::class, 'update'])
+    ->middleware(['auth']);
+Route::get('/bo-groupe-mo/footer-logo/edit/{id}', [FooterLogoController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-logo');
+Route::put('/bo-groupe-mo/footer-logo/update/{id}', [FooterLogoController::class, 'update'])
+    ->middleware(['auth']);
+Route::get('/bo-groupe-mo/footer-network/edit/{id}', [FooterNetworkController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-network');
+Route::put('/bo-groupe-mo/footer-network/update/{id}', [FooterNetworkController::class, 'update'])
+    ->middleware(['auth']);
+
+/*---- Suppression ----*/
+Route::delete('/bo-groupe-mo/footer/delete/{id}', [FooterController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-item');
+Route::delete('/bo-groupe-mo/footer-logo/delete/{id}', [FooterController::class, 'destroyLogo'])
+    ->middleware(['auth'])->name('delete-logo');
+Route::delete('/bo-groupe-mo/footer-network/delete/{id}', [FooterController::class, 'destroyNetwork'])
+    ->middleware(['auth'])->name('delete-logo');
+
 
 /* Routes AGENCES */
 Route::get('/bo-groupe-mo/agence/manage', [AgenceController::class, 'manageAgences'])

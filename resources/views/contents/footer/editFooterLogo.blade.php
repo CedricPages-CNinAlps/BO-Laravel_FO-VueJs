@@ -1,0 +1,91 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Editer les informations d\'un logo') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/footer/manage"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
+
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Logo {{$editFooterLogo['nameLogo']}} édition</h1>
+
+        <form class="manage-logo" action="/bo-groupe-mo/footer-logo/update/{{$editFooterLogo['id']}}" method="post">
+            {{ method_field('PUT') }}
+            @csrf
+
+            <div>
+
+                <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                    Informations générales
+                </h2>
+
+                <div class="row g-3">
+
+                    <div class="col-sm-12">
+                        <h5>Item foter de rattachement</h5><br>
+                        <select name="footers_id" id="footers_id" class="up rounded-md shadow-md">
+                            <option value="{{$editFooterLogo['footers_id']}}">{{$editFooterLogo['footers_id']}}</option>
+                            @foreach($footers as $footer)
+                                <option value="{{$footer['id']}}">{{$footer['id']}} - {{$footer['item']}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="col-sm-6">
+                        <h5>Nom du logo</h5>
+                        <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom du logo"
+                                 value="{{$editFooterLogo['nameLogo']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Lien du logo</h5>
+                        <x-input type="text" class="form-control" name="srcLogo" placeholder="Structure de l'url"
+                                 value="{{$editFooterLogo['srcLogo']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <h5>Description du logo</h5>
+                        <x-input type="text" class="form-control" name="altLogo" placeholder="Description du logo"
+                                 value="{{$editFooterLogo['altLogo']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Longueur du logo</h5>
+                        <x-input type="text" class="form-control" name="widthLogo" placeholder="Longueur du logo"
+                                 value="{{$editFooterLogo['widthLogo']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h5>Hauteur du logo</h5>
+                        <x-input type="text" class="form-control" name="heightLogo" placeholder="Hauteur du logo"
+                                 value="{{$editFooterLogo['heightLogo']}}"></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,<strong>
+                        cliquez sur "Mettre à jour"</strong>.</p>
+                <x-button class="ml-3 btn-success">
+                    {{ __('Mettre à jour') }}
+                </x-button>
+            </div>
+        </form>
+        <div class="container text-center">
+            <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
+            <form class="delete-logo" action="/bo-groupe-mo/footer/delete/{{$editFooterLogo['id']}}"
+                  method="post">
+                @method('DELETE')
+                @csrf
+                <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+            </form>
+        </div>
+    </section>
+</x-app-layout>

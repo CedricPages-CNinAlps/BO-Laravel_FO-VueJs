@@ -20,8 +20,9 @@
 <body>
 
 <v-app id="app">
-    <menu-navigation></menu-navigation>
+    <menu-header></menu-header>
     <router-view></router-view>
+    <menu-footer></menu-footer>
 </v-app>
 
 <script src="{{ asset('js/app.js') }}"></script>

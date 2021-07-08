@@ -23,7 +23,8 @@ Vue.use(Vuetify)
 Vue.config.productionTip = false
 Vue.prototype.$scrollToTop = () => window.scrollTo(0,0)
 
-Vue.component('menu-navigation', require('./components/subcomponents/Header').default);
+Vue.component('menu-header', require('./components/subcomponents/Header').default);
+Vue.component('menu-footer', require('./components/subcomponents/Footer').default);
 
 import Home from "./components/Home";
 import Groupe from "./components/Groupe";

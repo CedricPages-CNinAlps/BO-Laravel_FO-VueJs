@@ -21,6 +21,13 @@
         <script src="{{ asset('js/app.js') }}"></script>
 
         <style>
+            .vr{
+                margin-left: 10px;
+                border-left: 1px solid lightgrey;
+                /*border-left: thick double lightgrey;*/
+                height: 64px;
+            }
+
             .table-manage{
                 overflow-x: auto;
             }

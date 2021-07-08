@@ -10,17 +10,7 @@
             :title="jumbo.title"
             :content="jumbo.content" />
 
-        <v-container>
-            <h1 class="text-h1 active mb-1 py-16 transition-swing"
-            >Nos agences</h1>
-            <v-card class="card">
-                <v-card-title class="card-header">Example Component</v-card-title>
-
-                <v-card-text class="card-body">
-                    I'm an example component test.
-                </v-card-text>
-            </v-card>
-        </v-container>
+            <BlocText />
 
             <v-container class="section-map-agency">
                 <BlocMap
@@ -57,10 +47,11 @@ import BlocMap from "./subcomponents/BlocMap";
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from "vuex";
+import BlocText from "./subcomponents/BlocText";
 
 export default {
     name: "Agences",
-    components: {Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
+    components: {BlocText, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
         idPage: 4,
     }),
