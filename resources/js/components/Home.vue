@@ -17,6 +17,8 @@
             :content="content.content"
             :title="content.titre_h2"/>
 
+        <LightJumbotron sub-title="Nos derniers actualité"/>
+
         <BlocContent
             v-for="content in contentsList"
             :key="content.id"

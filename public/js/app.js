@@ -4502,6 +4502,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -59014,6 +59016,10 @@ var render = function() {
           key: content.id,
           attrs: { content: content.content, title: content.titre_h2 }
         })
+      }),
+      _vm._v(" "),
+      _c("LightJumbotron", {
+        attrs: { "sub-title": "Nos derniers actualité" }
       }),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
