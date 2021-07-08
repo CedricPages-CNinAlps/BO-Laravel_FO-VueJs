@@ -38,7 +38,10 @@ class ContentController extends Controller
         $newContent->content = $request->input('content');
         $newContent->position = $request->input('position');
         $newContent->save();
-        return view('contents.content.addedContent', ['newContent' => $newContent]);
+
+        $onglets = HeaderOnglet::all();
+
+        return view('contents.content.addedContent', ['newContent' => $newContent, 'onglets' => $onglets]);
     }
 
     // Méthode pour appeler la page d'édition
@@ -46,7 +49,7 @@ class ContentController extends Controller
     {
         $editContent = Content::find($id);
         $onglets = HeaderOnglet::all();
-        return view('contents.content.editContent', ['editContent' => $editContent], ['onglets' => $onglets]);
+        return view('contents.content.editContent', ['editContent' => $editContent, 'onglets' => $onglets]);
     }
 
     // Méthode montrant la mise à jour
@@ -58,7 +61,10 @@ class ContentController extends Controller
         $updateContent->content = $request->input('content');
         $updateContent->position = $request->input('position');
         $updateContent->save();
-        return view('contents.content.editedContent', ['updateContent' => $updateContent]);
+
+        $onglets = HeaderOnglet::all();
+
+        return view('contents.content.editedContent', ['updateContent' => $updateContent, 'onglets' => $onglets]);
     }
 
     // Méthode de confirmation de suppression

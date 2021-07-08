@@ -1,79 +1,87 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations d\'un jumbotron') }}
+            {{ __('Editer les informations d\'un contenu') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/jumbotron/manage"
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/content/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Jumbotron {{$editJumbotron['title']}} édition</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Contenu édition</h1>
 
-        <form class="manage-jumbotron" action="/bo-groupe-mo/jumbotron/update/{{$editJumbotron['id']}}" method="post">
+        <form class="manage-content" action="/bo-groupe-mo/content/update/{{$editContent['id']}}" method="post">
             {{ method_field('PUT') }}
             @csrf
+            <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                Informations générales
+            </h2>
 
-            <div>
-
-                <h2 class="font-semibold text-l text-gray-800 leading-tight">
-                    Informations générales
-                </h2>
-
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <h5>Pages de rattachement</h5>
-                        <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md">
-                            <option value="{{$editJumbotron['header_onglets_id']}}">{{$editJumbotron['header_onglets_id']}}</option>
-                            @foreach($onglets as $onglet)
-                                <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
-                            @endforeach
-                        </select>
-
-                    </div>
-
-                    <div class="col-sm-6">
-                        <h5>Titre</h5>
-                        <x-input type="text" class="form-control" name="title" placeholder="Titre"
-                                 value="{{$editJumbotron['title']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-12">
-                        <h5>Contenu</h5>
-                        <x-input type="textarea" class="form-control" name="content" placeholder="Contenu"
-                                 value="{{$editJumbotron['content']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <h5>Lien de l'image</h5>
-                        <x-input type="text" class="form-control" name="img" placeholder="Lien"
-                                 value="{{$editJumbotron['img']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <h5>Description de l'image</h5>
-                        <x-input type="text" class="form-control" name="alt" placeholder="Description"
-                                 value="{{$editJumbotron['alt']}}" required></x-input>
-                    </div>
-
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <h5>Pages de rattachement</h5>
+                    <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md col-sm-6" required>
+                            <option
+                            value="{{$editContent['header_onglets_id']}}">
+                                @foreach($onglets as $onglet)
+                                    Page actuelle : {{$editContent['header_onglets_id']}} - {{$onglet['onglet']}}
+                            </option>
+                            <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
+                        @endforeach
+                    </select>
                 </div>
 
-                <hr class="my-5">
+                <div class="col-sm-6">
+                    <h5>Zone de rattachement dans la page</h5>
+                    <select name="position" id="position" class="up rounded-md shadow-md" required>
+                        <option value="{{$editContent['position']}}">Position actuelle :
+                            @if( $editContent['position'] == 'top')
+                                Haut de page
+                            @endif
+                            @if( $editContent['position'] == 'center')
+                                Centre de page (après grand titre)
+                            @endif
+                            @if($editContent['position'] == 'bottom')
+                                Bas de page (après grand titre ou avant footer)
+                            @endif</option>
+                        <option value="top">Haut de page</option>
+                        <option value="center">Centre de page (après grand titre)</option>
+                        <option value="bottom">Bas de page (après grand titre ou avant footer)</option>
+                    </select>
+                </div>
 
-                <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,<strong>cliquez
-                        sur
-                        "Mettre à jour"</strong>.</p>
-                <x-button class="ml-3 btn-success">
-                    {{ __('Mettre à jour') }}
-                </x-button>
+
+                <div class="col-sm-12">
+                    <h5>Titre</h5>
+                    <x-input type="text" class="form-control" name="titre_h2" placeholder="Titre"
+                             value="{{$editContent['titre_h2']}}"></x-input>
+                </div>
+
+                <div class="col-sm-12">
+                    <h5>Contenu</h5>
+                    <textarea type="textarea" class="form-control" name="content" placeholder="Contenu"
+                              value="{{$editContent['content']}}" style="height: 200px; max-width: 1300px">
+                        {{$editContent['content']}}</textarea>
+                </div>
+
             </div>
+
+            <hr class="my-5">
+
+            <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,<strong>cliquez
+                    sur
+                    "Mettre à jour"</strong>.</p>
+            <x-button class="ml-3 btn-success">
+                {{ __('Mettre à jour') }}
+            </x-button>
         </form>
+
         <div class="container text-center">
             <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-            <form class="delete-jumbotron" action="/bo-groupe-mo/jumbotron/delete/{{$editJumbotron['id']}}"
+            <form class="delete-content" action="/bo-groupe-mo/content/delete/{{$editContent['id']}}"
                   method="post">
                 @method('DELETE')
                 @csrf

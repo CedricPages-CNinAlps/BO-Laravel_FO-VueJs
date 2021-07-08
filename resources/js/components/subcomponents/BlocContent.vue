@@ -1,11 +1,7 @@
 <template>
     <v-container>
-        <h2 class="text-h2 active mb-1 py-2 transition-swing">{{ title }}</h2>
-
-        <p class="paragraphe text-justify py-4">
-            {{ content }}
-        </p>
-
+        <h3 class="text-h3 active mb-1 py-2 transition-swing" v-html="title"></h3>
+        <p class="paragraphe text-justify py-4" v-html="content"></p>
     </v-container>
 </template>
 

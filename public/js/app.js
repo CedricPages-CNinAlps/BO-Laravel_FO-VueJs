@@ -4797,10 +4797,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocContent",
   props: {
@@ -59419,13 +59415,15 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("v-container", [
-    _c("h2", { staticClass: "text-h2 active mb-1 py-2 transition-swing" }, [
-      _vm._v(_vm._s(_vm.title))
-    ]),
+    _c("h3", {
+      staticClass: "text-h3 active mb-1 py-2 transition-swing",
+      domProps: { innerHTML: _vm._s(_vm.title) }
+    }),
     _vm._v(" "),
-    _c("p", { staticClass: "paragraphe text-justify py-4" }, [
-      _vm._v("\n        " + _vm._s(_vm.content) + "\n    ")
-    ])
+    _c("p", {
+      staticClass: "paragraphe text-justify py-4",
+      domProps: { innerHTML: _vm._s(_vm.content) }
+    })
   ])
 }
 var staticRenderFns = []
@@ -60156,7 +60154,7 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-card",
+    "div",
     { staticClass: "jumbotron-light" },
     [
       _c(
@@ -60165,9 +60163,8 @@ var render = function() {
         [
           _c(
             "v-layout",
-            { attrs: { "align-center": "" } },
             [
-              _c("v-flex", [
+              _c("v-flex", { staticClass: "justify-center" }, [
                 _c("h2", { staticClass: "text-h2" }, [
                   _vm._v(_vm._s(_vm.subTitle))
                 ])
