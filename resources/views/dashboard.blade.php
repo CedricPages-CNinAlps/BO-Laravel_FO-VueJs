@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Bienvenue') }}
+            {{ __('Bienvenue le Backoffice Groupe MO') }}
         </h2>
     </x-slot>
 

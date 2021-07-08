@@ -20,7 +20,8 @@ class JumbotronController extends Controller
     public function manageJumbotrons()
     {
         $jumbotrons = Jumbotron::all();
-        return view('contents.jumbotron.manageJumbotrons', ['jumbotrons' => $jumbotrons]);
+        $onglets = HeaderOnglet::all();
+        return view('contents.jumbotron.manageJumbotrons', ['jumbotrons' => $jumbotrons, 'onglets' => $onglets]);
     }
 
     // Méthode pour appeler la page d'ajout

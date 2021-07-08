@@ -13,12 +13,12 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/jumbotron/add">Nouveau jumbotron</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-dark text-center">
+            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
+                <thead class="align-middle table-light text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
-                <th>Header ID</th>
+                <th>Page</th>
                 <th>Titre</th>
                 <th>Contenu</th>
                 <th>Lien image</th>
@@ -72,7 +72,11 @@
                             </button>
                         </form>
                     </td>
-                    <td>{{$jumbotron['header_onglets_id']}}</td>
+                    @foreach($onglets as $onglet)
+                        @if($jumbotron['header_onglets_id'] == $onglet['id'])
+                    <td>{{$jumbotron['header_onglets_id']}} - {{$onglet['onglet']}}</td>
+                        @endif
+                    @endforeach
                     <td>{{$jumbotron['title']}}</td>
                     <td>{{$jumbotron['content']}}</td>
                     <td>{{$jumbotron['alt']}}</td>

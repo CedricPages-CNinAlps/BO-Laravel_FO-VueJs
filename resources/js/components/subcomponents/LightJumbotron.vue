@@ -1,13 +1,13 @@
 <template>
-    <v-card class="jumbotron-light">
+    <div class="jumbotron-light">
         <v-container fill-height>
-            <v-layout align-center>
-                <v-flex>
+            <v-layout>
+                <v-flex class="justify-center">
                     <h2 class="text-h2">{{ subTitle }}</h2>
                 </v-flex>
             </v-layout>
         </v-container>
-    </v-card>
+    </div>
 </template>
 
 <script>

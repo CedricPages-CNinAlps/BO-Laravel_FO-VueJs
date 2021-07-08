@@ -16,6 +16,41 @@
                 </div>
 
                 <!-- Navigation Links -->
+                <!-- Nav Bloc contenu -->
+                <div class="hidden sm:flex sm:items-center sm:ml-6">
+                    <x-dropdown align="center" width="48">
+                        <x-slot name="trigger">
+                            <button
+                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
+                                <div>
+                                    <svg id="Capa_1" fill="grey" enable-background="new 0 0 512 512" height="48" viewBox="0 0 512 512" width="48" xmlns="http://www.w3.org/2000/svg"><g><g><path d="m397.621 62.61c0-5.523-4.477-10-10-10h-.057c-5.523 0-9.972 4.477-9.972 10s4.505 10 10.028 10 10.001-4.477 10.001-10z"/><path d="m451.562 62.61c0-5.523-4.477-10-10-10h-.057c-5.523 0-9.972 4.477-9.972 10s4.505 10 10.028 10 10.001-4.477 10.001-10z"/><path d="m343.708 62.61c0-5.523-4.477-10-10-10h-.057c-5.523 0-9.972 4.477-9.972 10s4.505 10 10.028 10 10.001-4.477 10.001-10z"/><path d="m60.438 62.61c0 5.523 4.477 10 10 10h150.116c5.523 0 10-4.477 10-10s-4.477-10-10-10h-150.116c-5.522 0-10 4.477-10 10z"/><path d="m479.714 0h-312.647c-5.523 0-10 4.477-10 10s4.477 10 10 10h312.647c6.662 0 12.081 5.407 12.081 12.053v73.167h-471.59v-73.167c0-6.646 5.407-12.053 12.053-12.053h45.012c5.523 0 10-4.477 10-10s-4.477-10-10-10h-45.012c-17.674 0-32.053 14.379-32.053 32.053v447.865c0 17.69 14.379 32.082 32.053 32.082h447.456c17.689 0 32.081-14.392 32.081-32.082v-447.865c0-17.674-14.392-32.053-32.081-32.053zm0 492h-447.456c-6.646 0-12.053-5.42-12.053-12.082v-354.698h471.59v354.698c0 6.662-5.42 12.082-12.081 12.082z"/><path d="m93.653 382.613c-22.972 0-41.662 18.689-41.662 41.662 0 22.957 18.689 41.634 41.662 41.634 22.957 0 41.633-18.677 41.633-41.634 0-22.972-18.676-41.662-41.633-41.662zm0 63.297c-11.944 0-21.662-9.705-21.662-21.634 0-11.944 9.717-21.662 21.662-21.662 11.928 0 21.633 9.718 21.633 21.662 0 11.929-9.704 21.634-21.633 21.634z"/><path d="m201.875 382.613c-22.957 0-41.633 18.689-41.633 41.662 0 22.957 18.677 41.634 41.633 41.634s41.633-18.677 41.633-41.634c0-22.972-18.676-41.662-41.633-41.662zm0 63.297c-11.929 0-21.633-9.705-21.633-21.634 0-11.944 9.705-21.662 21.633-21.662s21.633 9.718 21.633 21.662c0 11.929-9.704 21.634-21.633 21.634z"/><path d="m310.097 382.613c-22.957 0-41.633 18.689-41.633 41.662 0 22.957 18.677 41.634 41.633 41.634 22.972 0 41.662-18.677 41.662-41.634-.001-22.972-18.69-41.662-41.662-41.662zm0 63.297c-11.929 0-21.633-9.705-21.633-21.634 0-11.944 9.705-21.662 21.633-21.662 11.944 0 21.662 9.718 21.662 21.662-.001 11.929-9.718 21.634-21.662 21.634z"/><path d="m418.347 382.613c-22.972 0-41.662 18.689-41.662 41.662 0 22.957 18.689 41.634 41.662 41.634 22.957 0 41.633-18.677 41.633-41.634 0-22.972-18.677-41.662-41.633-41.662zm0 63.297c-11.944 0-21.662-9.705-21.662-21.634 0-11.944 9.717-21.662 21.662-21.662 11.929 0 21.633 9.718 21.633 21.662 0 11.929-9.705 21.634-21.633 21.634z"/><path d="m52.027 333.874c.36 5.17 4.778 9.298 9.979 9.298h223.813c5.457 0 10.014-4.553 10.014-10v-169.254c0-5.523-4.477-10-10-10h-223.841c-5.523 0-10 4.477-10 10v169.253c.012.235.023.469.035.703zm165.777-10.702-18.631-29.364 24.923-39.259 43.548 68.623zm-23.686 0h-113.935l56.978-89.767zm81.715-149.254v124.833l-43.292-68.22c-1.834-2.891-5.02-4.642-8.442-4.642-3.423 0-6.608 1.751-8.443 4.641l-28.324 44.616-41.725-65.76c-1.834-2.891-5.02-4.642-8.443-4.643 0 0 0 0-.001 0-3.423 0-6.608 1.751-8.443 4.641l-56.729 89.373v-124.839z"/><path d="m338.045 173.918h111.538c5.523 0 10-4.477 10-10s-4.477-10-10-10h-111.538c-5.523 0-10 4.477-10 10s4.477 10 10 10z"/><path d="m338.045 229.334h111.538c5.523 0 10-4.477 10-10s-4.477-10-10-10h-111.538c-5.523 0-10 4.477-10 10s4.477 10 10 10z"/><path d="m338.045 284.723h111.538c5.523 0 10-4.477 10-10s-4.477-10-10-10h-111.538c-5.523 0-10 4.477-10 10s4.477 10 10 10z"/><path d="m338.045 340.11h111.538c5.523 0 10-4.477 10-10s-4.477-10-10-10h-111.538c-5.523 0-10 4.477-10 10s4.477 10 10 10z"/><path d="m122.168 20h.057c5.523 0 9.972-4.477 9.972-10s-4.505-10-10.028-10-10 4.477-10 10 4.477 10 9.999 10z"/></g></g></svg>
+                                    {{ __('Contenus')  }}
+                                </div>
+
+                                <div class="ml-1">
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 20 20">
+                                        <path fill="grey"
+                                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        />
+                                    </svg>
+                                </div>
+                            </button>
+                        </x-slot>
+
+                        <x-slot name="content">
+                            <x-dropdown-link :href="route('contents-manage')">
+                                {{ __('Manage contenus') }}
+                            </x-dropdown-link>
+                            <x-dropdown-link :href="route('add-content')">
+                                {{ __('Nouveau contenu') }}
+                            </x-dropdown-link>
+                        </x-slot>
+                    </x-dropdown>
+                </div>
+
+                <div class="vr"></div>
+
                 <!-- Nav Article -->
                 <div class="hidden sm:flex sm:items-center sm:ml-6">
                     <x-dropdown align="center" width="48">
@@ -75,55 +110,54 @@
 
                 <!-- Nav Agence -->
                 <div class="hidden sm:flex sm:items-center sm:ml-6">
-                    <x-dropdown align="center" width="48">
-                        <x-slot name="trigger">
-                            <button
-                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
-                                <div>
-                                    <svg fill="grey" height="48" viewBox="0 0 128 128" width="48"
-                                         xmlns="http://www.w3.org/2000/svg">
-                                        <g>
-                                            <path
-                                                d="m78.777 37.021a14.777 14.777 0 1 0 -14.777 14.779 14.795 14.795 0 0 0 14.777-14.779zm-26.054 0a11.277 11.277 0 1 1 11.277 11.279 11.29 11.29 0 0 1 -11.277-11.279z"/>
-                                            <path
-                                                d="m123.328 121.069-14.266-37.4a1.751 1.751 0 0 0 -1.635-1.126h-27c.165-.269.329-.53.494-.8 10.389-17.2 15.617-32.246 15.542-44.714a32.464 32.464 0 0 0 -64.928-.011c-.075 12.479 5.153 27.527 15.542 44.725.165.273.329.534.494.8h-27a1.751 1.751 0 0 0 -1.635 1.126l-14.264 37.4a1.748 1.748 0 0 0 1.635 2.374h115.386a1.748 1.748 0 0 0 1.635-2.374zm-88.292-84.048a28.964 28.964 0 1 1 57.928.01c.15 24.858-23.09 55.517-28.964 62.869-5.874-7.349-29.115-38-28.964-62.879zm27.631 66.779a1.75 1.75 0 0 0 2.666 0 185.716 185.716 0 0 0 12.9-17.759h27.987l2.24 5.875-54.691 19.451-19.494-25.329h15.49a185.716 185.716 0 0 0 12.902 17.762zm-8.959 11.3h.01l32.627-11.6 12.655 16.443h-58.9zm-31.93-29.062h8.08l20.442 26.562-20.643 7.342h-20.81zm81.643 33.905-13.609-17.682 19.9-7.077 9.443 24.759z"/>
-                                        </g>
-                                    </svg>
-                                    {{  __('Agences')  }}
-                                </div>
+                        <x-dropdown align="center" width="48">
+                            <x-slot name="trigger">
+                                <button
+                                    class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
+                                    <div>
+                                        <svg fill="grey" height="48" viewBox="0 0 128 128" width="48"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <g>
+                                                <path
+                                                    d="m78.777 37.021a14.777 14.777 0 1 0 -14.777 14.779 14.795 14.795 0 0 0 14.777-14.779zm-26.054 0a11.277 11.277 0 1 1 11.277 11.279 11.29 11.29 0 0 1 -11.277-11.279z"/>
+                                                <path
+                                                    d="m123.328 121.069-14.266-37.4a1.751 1.751 0 0 0 -1.635-1.126h-27c.165-.269.329-.53.494-.8 10.389-17.2 15.617-32.246 15.542-44.714a32.464 32.464 0 0 0 -64.928-.011c-.075 12.479 5.153 27.527 15.542 44.725.165.273.329.534.494.8h-27a1.751 1.751 0 0 0 -1.635 1.126l-14.264 37.4a1.748 1.748 0 0 0 1.635 2.374h115.386a1.748 1.748 0 0 0 1.635-2.374zm-88.292-84.048a28.964 28.964 0 1 1 57.928.01c.15 24.858-23.09 55.517-28.964 62.869-5.874-7.349-29.115-38-28.964-62.879zm27.631 66.779a1.75 1.75 0 0 0 2.666 0 185.716 185.716 0 0 0 12.9-17.759h27.987l2.24 5.875-54.691 19.451-19.494-25.329h15.49a185.716 185.716 0 0 0 12.902 17.762zm-8.959 11.3h.01l32.627-11.6 12.655 16.443h-58.9zm-31.93-29.062h8.08l20.442 26.562-20.643 7.342h-20.81zm81.643 33.905-13.609-17.682 19.9-7.077 9.443 24.759z"/>
+                                            </g>
+                                        </svg>
+                                        {{  __('Agences')  }}
+                                    </div>
 
-                                <div class="ml-1">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 20 20">
-                                        <path fill="grey"
-                                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                        />
-                                    </svg>
-                                </div>
-                            </button>
-                        </x-slot>
+                                    <div class="ml-1">
+                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 20 20">
+                                            <path fill="grey"
+                                                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            />
+                                        </svg>
+                                    </div>
+                                </button>
+                            </x-slot>
 
-                        <x-slot name="content">
-                            <x-dropdown-link :href="route('agence-manage')">
-                                {{ __('Manage agences') }}
-                            </x-dropdown-link>
-                            <x-dropdown-link :href="route('add-agence')">
-                                {{ __('Nouvelle agence') }}
-                            </x-dropdown-link>
-                        </x-slot>
-                    </x-dropdown>
-                </div>
+                            <x-slot name="content">
+                                <x-dropdown-link :href="route('agence-manage')">
+                                    {{ __('Manage agences') }}
+                                </x-dropdown-link>
+                                <x-dropdown-link :href="route('add-agence')">
+                                    {{ __('Nouvelle agence') }}
+                                </x-dropdown-link>
+                            </x-slot>
+                        </x-dropdown>
 
-                <!-- Nav Construction Site -->
-                <div class="hidden sm:flex sm:items-center sm:ml-6">
-                    <x-dropdown align="center" width="48">
-                        <x-slot name="trigger">
-                            <button
-                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
-                                <div>
-                                    <svg fill="grey" xmlns="http://www.w3.org/2000/svg" version="1.1" width="48"
-                                         height="48" x="0" y="0" viewBox="0 0 512 512"
-                                         style="enable-background:new 0 0 512 512" xml:space="preserve" class="">
+                    <!-- Nav Construction Site -->
+                    <div class="hidden sm:flex sm:items-center sm:ml-6">
+                        <x-dropdown align="center" width="48">
+                            <x-slot name="trigger">
+                                <button
+                                    class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
+                                    <div>
+                                        <svg fill="grey" xmlns="http://www.w3.org/2000/svg" version="1.1" width="48"
+                                             height="48" x="0" y="0" viewBox="0 0 512 512"
+                                             style="enable-background:new 0 0 512 512" xml:space="preserve" class="">
                 <g xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="m174.817 275.114c4.143 0 7.5-3.357 7.5-7.5s-3.357-7.5-7.5-7.5h-33.856v-22.492c0-4.143-3.357-7.5-7.5-7.5s-7.5 3.357-7.5 7.5v22.492h-26.357v-86.614c0-5.519-4.287-9.841-9.76-9.841h-76.906c-6.194 0-11.047 5.363-11.047 12.209v323.923c0 6.846 4.853 12.209 11.047 12.209h158.332c6.091 0 11.047-5.477 11.047-12.209v-77.763c0-4.143-3.357-7.5-7.5-7.5s-7.5 3.357-7.5 7.5v74.972h-150.425v-318.341h67.713v18.874h-25.334c-4.143 0-7.5 3.357-7.5 7.5s3.357 7.5 7.5 7.5h25.333v27.234h-22.73c-4.143 0-7.5 3.357-7.5 7.5s3.357 7.5 7.5 7.5h22.73v66.269c0 4.143 3.357 7.5 7.5 7.5h75.213v58.62c0 4.143 3.357 7.5 7.5 7.5s7.5-3.357 7.5-7.5v-63.78c0-6.078-5.229-9.84-10.074-9.84h-31.282v-38.422zm-48.856 38.422h-26.357v-38.422h26.356v38.422z"
@@ -138,29 +172,30 @@
                         d="m138.151 426.371h-92.093c-6.186 0-11.218 5.028-11.218 11.21v30.592c0 6.181 5.032 11.209 11.218 11.209h92.094c6.17 0 11.189-5.028 11.189-11.209v-30.592c0-6.182-5.02-11.21-11.19-11.21zm-53.547 38.011h-34.764v-23.011h34.765v23.011zm49.737 0h-34.737v-23.011h34.736v23.011z"
                         data-original="#000000" style="" class=""/>
                 </g></svg>
-                                    {{ __('Chantiers')  }}
-                                </div>
+                                        {{ __('Chantiers')  }}
+                                    </div>
 
-                                <div class="ml-1">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 20 20">
-                                        <path fill="grey"
-                                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                        />
-                                    </svg>
-                                </div>
-                            </button>
-                        </x-slot>
+                                    <div class="ml-1">
+                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 20 20">
+                                            <path fill="grey"
+                                                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            />
+                                        </svg>
+                                    </div>
+                                </button>
+                            </x-slot>
 
-                        <x-slot name="content">
-                            <x-dropdown-link :href="route('chantiers-manage')">
-                                {{ __('Manage chantiers') }}
-                            </x-dropdown-link>
-                            <x-dropdown-link :href="route('add-chantier')">
-                                {{ __('Nouveau chantier') }}
-                            </x-dropdown-link>
-                        </x-slot>
-                    </x-dropdown>
+                            <x-slot name="content">
+                                <x-dropdown-link :href="route('chantiers-manage')">
+                                    {{ __('Manage chantiers') }}
+                                </x-dropdown-link>
+                                <x-dropdown-link :href="route('add-chantier')">
+                                    {{ __('Nouveau chantier') }}
+                                </x-dropdown-link>
+                            </x-slot>
+                        </x-dropdown>
+                    </div>
                 </div>
 
                 <div class="vr"></div>
@@ -601,6 +636,13 @@
             </div>
 
             <!-- Responsive Settings Options -->
+            <div class="pt-4 pb-1 border-t border-gray-200">
+                <div class="mt-3 space-y-1">
+                    <x-responsive-nav-link :href="route('contents-manage')">
+                        {{ __('Manage contenus') }}
+                    </x-responsive-nav-link>
+                </div>
+            </div>
             <div class="pt-4 pb-1 border-t border-gray-200">
                 <div class="mt-3 space-y-1">
                     <x-responsive-nav-link :href="route('posts-manage')">

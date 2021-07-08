@@ -10,9 +10,26 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <BlocText/>
+        <BlocContent
+            v-for="content in contentsList"
+            :key="content.id"
+            v-show="content.header_onglets_id === idPage && content.position === 'top'"
+            :content="content.content"
+            :title="content.titre_h2"/>
 
-        <!--        <LightJumbotron sub-title="Nos derniers activités"/>-->
+        <BlocContent
+            v-for="content in contentsList"
+            :key="content.id"
+            v-show="content.header_onglets_id === idPage && content.position === 'center'"
+            :content="content.content"
+            :title="content.titre_h2"/>
+
+        <BlocContent
+            v-for="content in contentsList"
+            :key="content.id"
+            v-show="content.header_onglets_id === idPage && content.position === 'bottom'"
+            :content="content.content"
+            :title="content.titre_h2"/>
 
     </v-app>
 </template>
@@ -22,20 +39,22 @@
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from 'vuex'
-import BlocText from "./subcomponents/BlocText";
+import BlocContent from "./subcomponents/BlocContent";
 
 export default {
     name: "Home",
-    components: {BlocText, Jumbotron, LightJumbotron},
+    components: {BlocContent, Jumbotron, LightJumbotron},
     data: () => ({
         idPage: 1,
     }),
-    mounted() {
-        this.$store.dispatch('loadJumbotronsList')
+    beforeCreate() {
+        this.$store.dispatch('loadJumbotronsList');
+        this.$store.dispatch('loadContentsList');
     },
     computed: {
         ...mapState([
             'jumbotronsList',
+            'contentsList',
         ])
     }
 }

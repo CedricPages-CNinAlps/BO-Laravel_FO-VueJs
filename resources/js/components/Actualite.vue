@@ -10,9 +10,13 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <BlocText />
-
         <v-container class="section-articles">
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.id"
+                v-show="content.header_onglets_id === idPage && content.position === 'top'"
+                :content="content.content"
+                :title="content.titre_h2"/>
 
             <BlocArticleSynthese
                 v-for="article in articlesList"
@@ -34,22 +38,25 @@
 import Jumbotron from "./subcomponents/Jumbotron";
 import {mapState} from "vuex";
 import BlocArticleSynthese from "./subcomponents/BlocArticleSynthese";
-import BlocText from "./subcomponents/BlocText";
+import BlocContent from "./subcomponents/BlocContent";
 
 export default {
     name: "Actualite",
-    components: {BlocText, BlocArticleSynthese, Jumbotron},
+    components: {BlocContent, BlocArticleSynthese, Jumbotron},
     data: () => ({
         idPage: 3,
     }),
-    mounted() {
-        this.$store.dispatch('loadJumbotronsList'),
-            this.$store.dispatch('loadArticlesList')
+    beforeCreate() {
+        this.$store.dispatch('loadJumbotronsList');
+            this.$store.dispatch('loadArticlesList');
+        this.$store.dispatch('loadContentsList');
+
     },
     computed: {
         ...mapState([
             'jumbotronsList',
-            'articlesList'
+            'articlesList',
+            'contentsList',
         ])
     }
 }

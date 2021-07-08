@@ -10,9 +10,14 @@
             :title="jumbo.title"
             :content="jumbo.content" />
 
-            <BlocText />
-
             <v-container class="section-map-agency">
+                <BlocContent
+                    v-for="content in contentsList"
+                    :key="content.id"
+                    v-show="content.header_onglets_id === idPage && content.position === 'top'"
+                    :content="content.content"
+                    :title="content.titre_h2"/>
+
                 <BlocMap
                     :agencies="agencesList"
                     :chantiers="chantiersList"
@@ -22,6 +27,14 @@
             <LightJumbotron sub-title="Où nous trouver"/>
 
             <v-container class="section-agency">
+
+                <BlocContent
+                    v-for="content in contentsList"
+                    :key="content.id"
+                    v-show="content.header_onglets_id === idPage && content.position === 'center'"
+                    :content="content.content"
+                    :title="content.titre_h2"/>
+
                 <BlocAgenceDetail v-for="agence in agencesList"
                                   :key="agence.id"
                                   :agency-name="agence.name"
@@ -38,6 +51,14 @@
                                   :agency-mail="agence.mail"
                 />
             </v-container>
+
+        <BlocContent
+            v-for="content in contentsList"
+            :key="content.id"
+            v-show="content.header_onglets_id === idPage && content.position === 'bottom'"
+            :content="content.content"
+            :title="content.titre_h2"/>
+
     </v-app>
 </template>
 
@@ -47,25 +68,26 @@ import BlocMap from "./subcomponents/BlocMap";
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from "vuex";
-import BlocText from "./subcomponents/BlocText";
+import BlocContent from "./subcomponents/BlocContent";
 
 export default {
     name: "Agences",
-    components: {BlocText, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
+    components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
         idPage: 4,
     }),
-    mounted() {
-        this.$store.dispatch('loadJumbotronsList'),
-            this.$store.dispatch('loadAgencesList'),
-            this.$store.dispatch('loadChantiersList')
-
+    beforeCreate() {
+        this.$store.dispatch('loadJumbotronsList');
+            this.$store.dispatch('loadAgencesList');
+            this.$store.dispatch('loadChantiersList');
+        this.$store.dispatch('loadContentsList');
     },
     computed: {
         ...mapState([
             'jumbotronsList',
             'agencesList',
-            'chantiersList'
+            'chantiersList',
+            'contentsList',
         ])
     }
 }

@@ -13,8 +13,8 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add">Nouvel onglet</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-dark text-center">
+            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
+                <thead class="align-middle table-light text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>

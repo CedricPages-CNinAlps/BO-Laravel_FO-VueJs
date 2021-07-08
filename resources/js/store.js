@@ -16,7 +16,8 @@ export default new Vuex.Store({
         articlesList: [],
         footerItemsList: [],
         footerLogosList: [],
-        footerNetworksList: []
+        footerNetworksList: [],
+        contentsList: []
     },
     actions:{
         loadOngletsList ({commit}) {
@@ -96,6 +97,13 @@ export default new Vuex.Store({
                     commit('SET_FOOTER_NETWORKS_LIST', footerNetworksList)
                 })
         },
+        loadContentsList ({commit}) {
+            axios.get('http://127.0.0.1:8000/contentsList')
+                .then(contentsListResponse => {
+                    let contentsList = contentsListResponse.data
+                    commit('SET_CONTENTS_LIST', contentsList)
+                })
+        },
     },
     mutations: {
         SET_ONGLETS_LIST (state, ongletsList) {
@@ -130,6 +138,9 @@ export default new Vuex.Store({
         },
         SET_FOOTER_NETWORKS_LIST(state, footerNetworksList) {
             this.state.footerNetworksList = footerNetworksList
+        },
+        SET_CONTENTS_LIST(state, contentsList) {
+            this.state.contentsList = contentsList
         },
     }
 })
