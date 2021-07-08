@@ -13,6 +13,7 @@
                         align="center"
                         class="mx-0 footer-items-paragraphe"
                     >
+                        <div v-html="item.content"></div>
                         <div v-html="item.champs_1"></div>
                         <div v-html="item.champs_2"></div>
                         <div v-html="item.champs_3"></div>

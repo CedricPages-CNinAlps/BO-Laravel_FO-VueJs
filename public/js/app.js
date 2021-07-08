@@ -5059,6 +5059,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Footer",
@@ -59745,6 +59746,10 @@ var render = function() {
                       attrs: { align: "center" }
                     },
                     [
+                      _c("div", {
+                        domProps: { innerHTML: _vm._s(item.content) }
+                      }),
+                      _vm._v(" "),
                       _c("div", {
                         domProps: { innerHTML: _vm._s(item.champs_1) }
                       }),
