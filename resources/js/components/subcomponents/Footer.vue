@@ -9,27 +9,23 @@
                     <h3 v-html="item.item"></h3>
                 </v-expansion-panel-header>
                 <v-expansion-panel-content>
-                    <div class="text-center footer-items-paragraphe" v-html="item.content"></div>
-
-                    <v-row
+                    <v-col
                         align="center"
-                        class="mx-0"
+                        class="mx-0 footer-items-paragraphe"
                     >
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_1"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_2"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_3"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_4"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_5"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_6"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_7"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_8"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_9"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_10"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_11"></div>
-                        <div class="text-center footer-items-paragraphe" v-html="item.champs_12"></div>
-
-                    </v-row>
-
+                        <div v-html="item.champs_1"></div>
+                        <div v-html="item.champs_2"></div>
+                        <div v-html="item.champs_3"></div>
+                        <div v-html="item.champs_4"></div>
+                        <div v-html="item.champs_5"></div>
+                        <div v-html="item.champs_6"></div>
+                        <div v-html="item.champs_7"></div>
+                        <div v-html="item.champs_8"></div>
+                        <div v-html="item.champs_9"></div>
+                        <div v-html="item.champs_10"></div>
+                        <div v-html="item.champs_11"></div>
+                        <div v-html="item.champs_12"></div>
+                    </v-col>
                     <v-img
                         contain
                         class="img-footer"
