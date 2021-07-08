@@ -10,9 +10,14 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <BlocContent/>
-
         <v-container class="section-team">
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.id"
+                v-show="content.header_onglets_id === idPage && content.position === 'top'"
+                :content="content.content"
+                :title="content.titre_h2"/>
+
             <BlocTeam
                 v-for="team in teamsList"
                 :key="team.id"
@@ -27,6 +32,14 @@
         <LightJumbotron sub-title="Nos activités"/>
 
         <v-container class="section-activity">
+
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.id"
+                v-show="content.header_onglets_id === idPage && content.position === 'center'"
+                :content="content.content"
+                :title="content.titre_h2"/>
+
             <BlocActivity
                 v-for="activity in activitiesList"
                 :key="activity.id"
@@ -37,6 +50,13 @@
         <LightJumbotron sub-title="Nos agences"/>
 
         <v-container class="section-agency">
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.id"
+                v-show="content.header_onglets_id === idPage && content.position === 'bottom'"
+                :content="content.content"
+                :title="content.titre_h2"/>
+
             <BlocAgence v-for="agence in agencesList"
                         :key="agence.id"
                         :agencyLocalisation="agence.name"
@@ -54,7 +74,7 @@ import BlocActivity from "./subcomponents/BlocActivity";
 import BlocTeam from "./subcomponents/BlocTeam";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from "vuex";
-import BlocText from "./subcomponents/BlocContent";
+import BlocContent from "./subcomponents/BlocContent";
 
 export default {
     name: "Groupe",
@@ -62,12 +82,13 @@ export default {
     data: () => ({
         idPage: 2,
     }),
-    mounted() {
+    beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');
         this.$store.dispatch('loadAgencesList');
         this.$store.dispatch('loadActivitiesList');
         this.$store.dispatch('loadTeamsList');
-        this.$store.dispatch('loadEmployeesList')
+        this.$store.dispatch('loadEmployeesList');
+        this.$store.dispatch('loadContentsList');
     },
     computed: {
         ...mapState([
@@ -75,7 +96,8 @@ export default {
             'agencesList',
             'activitiesList',
             'teamsList',
-            'employeesList'
+            'employeesList',
+            'contentsList'
         ])
     }
 }

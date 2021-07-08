@@ -18,7 +18,8 @@ class ContentController extends Controller
     public function manageContents()
     {
         $contents = Content::all();
-        return view('contents.content.manageContents', ['Contents' => $contents]);
+        $onglets = HeaderOnglet::all();
+        return view('contents.content.manageContents', ['contents' => $contents, 'onglets' => $onglets]);
     }
 
     // Méthode pour appeler la page d'ajout

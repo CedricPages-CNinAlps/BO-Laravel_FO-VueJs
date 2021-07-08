@@ -18,8 +18,8 @@ class CreateContentsTable extends Migration
             $table->bigInteger('header_onglets_id')->unsigned();
             $table->foreign('header_onglets_id')->references('id')->on('header_onglets');
             $table->string('position');
-            $table->string('titre_h2');
-            $table->longText('content');
+            $table->string('titre_h2')->nullable();
+            $table->longText('content')->nullable();
             $table->timestamps();
         });
     }
