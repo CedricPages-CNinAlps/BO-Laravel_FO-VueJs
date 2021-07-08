@@ -10,7 +10,7 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <BlocText />
+        <BlocContent />
 
         <v-container class="section-articles">
 
@@ -34,16 +34,16 @@
 import Jumbotron from "./subcomponents/Jumbotron";
 import {mapState} from "vuex";
 import BlocArticleSynthese from "./subcomponents/BlocArticleSynthese";
-import BlocText from "./subcomponents/BlocText";
+import BlocText from "./subcomponents/BlocContent";
 
 export default {
     name: "Actualite",
-    components: {BlocText, BlocArticleSynthese, Jumbotron},
+    components: {BlocContent, BlocArticleSynthese, Jumbotron},
     data: () => ({
         idPage: 3,
     }),
     mounted() {
-        this.$store.dispatch('loadJumbotronsList'),
+        this.$store.dispatch('loadJumbotronsList');
             this.$store.dispatch('loadArticlesList')
     },
     computed: {

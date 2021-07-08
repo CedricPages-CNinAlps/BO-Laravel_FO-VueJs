@@ -39,6 +39,7 @@
 
 <script>
 import JumbotronArticle from "./subcomponents/JumbotronArticle";
+import {mapState} from "vuex";
 
 export default {
     name: "Article",
@@ -50,6 +51,14 @@ export default {
         this.img = this.$route.params.img;
         this.alt = this.$route.params.alt;
         this.urlSEO = this.$route.params.urlSEO;
+    },
+    mounted() {
+        this.$store.dispatch('loadArticlesList')
+    },
+    computed: {
+        ...mapState([
+            'articlesList'
+        ])
     }
 }
 </script>

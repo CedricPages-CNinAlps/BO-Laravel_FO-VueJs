@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\ContentController;
 use App\Http\Controllers\FooterController;
 use App\Http\Controllers\FooterLogoController;
 use App\Http\Controllers\FooterNetworkController;
@@ -35,7 +36,7 @@ Route::get('/articlesList', [PostController::class, 'indexPost']);
 Route::get('/footerItemsList', [FooterController::class, 'index']);
 Route::get('/footerLogosList', [FooterLogoController::class, 'index']);
 Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
-
+Route::get('/contentsList', [ContentController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
@@ -207,5 +208,19 @@ Route::delete('/bo-groupe-mo/posts/delete/{id}', [PostController::class, 'destro
 Route::post('/bo-groupe-mo/posts/attachments', [AttachmentController::class,'store'])
     ->middleware(['auth'])->name('attachments.store');
 //Route::resource('/bo-groupe-mo/posts', PostController::class);
+
+/* Routes CONTENT */
+Route::get('/bo-groupe-mo/content/manage', [ContentController::class, 'manageContents'])
+    ->middleware(['auth'])->name('contents-manage');
+Route::get('/bo-groupe-mo/content/add', [ContentController::class, 'create'])
+    ->middleware(['auth'])->name('add-content');
+Route::post('/bo-groupe-mo/content/add', [ContentController::class, 'show'])
+    ->middleware(['auth'])->name('added-content');
+Route::get('/bo-groupe-mo/content/edit/{id}', [ContentController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-content');
+Route::put('/bo-groupe-mo/content/update/{id}', [ContentController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/content/delete/{id}', [ContentController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-content');
 
 require __DIR__.'/auth.php';

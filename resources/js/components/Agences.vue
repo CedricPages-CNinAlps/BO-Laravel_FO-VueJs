@@ -10,7 +10,7 @@
             :title="jumbo.title"
             :content="jumbo.content" />
 
-            <BlocText />
+            <BlocContent />
 
             <v-container class="section-map-agency">
                 <BlocMap
@@ -47,17 +47,17 @@ import BlocMap from "./subcomponents/BlocMap";
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from "vuex";
-import BlocText from "./subcomponents/BlocText";
+import BlocText from "./subcomponents/BlocContent";
 
 export default {
     name: "Agences",
-    components: {BlocText, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
+    components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
         idPage: 4,
     }),
     mounted() {
-        this.$store.dispatch('loadJumbotronsList'),
-            this.$store.dispatch('loadAgencesList'),
+        this.$store.dispatch('loadJumbotronsList');
+            this.$store.dispatch('loadAgencesList');
             this.$store.dispatch('loadChantiersList')
 
     },

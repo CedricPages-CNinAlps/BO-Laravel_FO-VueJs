@@ -10,7 +10,7 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <BlocText/>
+        <BlocContent/>
 
         <v-container class="section-team">
             <BlocTeam
@@ -54,20 +54,20 @@ import BlocActivity from "./subcomponents/BlocActivity";
 import BlocTeam from "./subcomponents/BlocTeam";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from "vuex";
-import BlocText from "./subcomponents/BlocText";
+import BlocText from "./subcomponents/BlocContent";
 
 export default {
     name: "Groupe",
-    components: {BlocText, LightJumbotron, Jumbotron, BlocAgence, BlocActivity, BlocTeam},
+    components: {BlocContent, LightJumbotron, Jumbotron, BlocAgence, BlocActivity, BlocTeam},
     data: () => ({
         idPage: 2,
     }),
     mounted() {
-        this.$store.dispatch('loadJumbotronsList'),
-            this.$store.dispatch('loadAgencesList'),
-            this.$store.dispatch('loadActivitiesList'),
-            this.$store.dispatch('loadTeamsList'),
-            this.$store.dispatch('loadEmployeesList')
+        this.$store.dispatch('loadJumbotronsList');
+        this.$store.dispatch('loadAgencesList');
+        this.$store.dispatch('loadActivitiesList');
+        this.$store.dispatch('loadTeamsList');
+        this.$store.dispatch('loadEmployeesList')
     },
     computed: {
         ...mapState([

@@ -10,7 +10,10 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <BlocText/>
+        <BlocContent
+            v-for="jumbo in jumbotronsList"
+            :key="jumbo.id"
+            v-if="jumbo.header_onglets_id === idPage"/>
 
         <!--        <LightJumbotron sub-title="Nos derniers activités"/>-->
 
@@ -22,11 +25,11 @@
 import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from 'vuex'
-import BlocText from "./subcomponents/BlocText";
+import BlocText from "./subcomponents/BlocContent";
 
 export default {
     name: "Home",
-    components: {BlocText, Jumbotron, LightJumbotron},
+    components: {BlocContent, Jumbotron, LightJumbotron},
     data: () => ({
         idPage: 1,
     }),
