@@ -10,10 +10,10 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-        <Slider
-            v-for="slider in sliders"
-            :key="slider.id"
-        />
+<!--        <Slider-->
+<!--            v-for="slider in sliders"-->
+<!--            :key="slider.id"-->
+<!--        />-->
 
         <BlocContent
             v-for="content in contentsList"

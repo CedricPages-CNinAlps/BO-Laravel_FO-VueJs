@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Product;
+use Illuminate\Http\Request;
+
+class ProductController extends Controller
+{
+    public function index()
+    {
+        $products = Product::all();
+        return response()->json($products);
+    }
+
+// Méthode pour le back-office
+    public function manageProducts()
+    {
+        $products = Product::all();
+        return view('contents.product.manageProducts', ['products' => $products]);
+    }
+
+    public function Url_Rewriting($name)
+    {
+        // On supprime tous les caractères spéciaux en ne gardant que les alphanumériques :
+        $name = preg_replace('#[^0-9a-z]+#i', '-', $name);
+
+        // On supprime les accents
+        str_replace(
+            "ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ" . "ìíîïÙÚÛÜùúûüÿÑñ",
+            "AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn",
+            $name);
+
+        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
+        $name = strtolower(preg_replace('#[[:space:]]+#', "-", $name));
+
+        // On remplace les tirets multiples qui se suivent par un seul tiret
+        $name = preg_replace('#-{2,3}#','-',$name);
+        return $name;
+    }
+
+// Méthode pour appeler la page d'ajout
+    public function create()
+    {
+        return view('contents.product.addProduct');
+    }
+
+// Méthode montrant l'ajout
+    public function show(Request $request)
+    {
+        $newProduct = new Product;
+        $newProduct->name = $request->input('name');
+        $newProduct->brand = $request->input('brand');
+        $newProduct->urlProduct = $this->Url_Rewriting($newProduct->name);
+        $newProduct->description = $request->input('description');
+        $newProduct->src = $request->input('src');
+        $newProduct->alt = $request->input('alt');
+        $newProduct->pdf = $request->input('pdf');
+        $newProduct->rating = $request->input('rating');
+        $newProduct->price = $request->input('price');
+        $newProduct->certification = $request->input('certification');
+        $newProduct->detail = $request->input('detail');
+        $newProduct->src1 = $request->input('src1');
+        $newProduct->alt1 = $request->input('alt1');
+        $newProduct->src2 = $request->input('src2');
+        $newProduct->alt2 = $request->input('alt2');
+        $newProduct->src3 = $request->input('src3');
+        $newProduct->alt3 = $request->input('alt3');
+        $newProduct->src4 = $request->input('src4');
+        $newProduct->alt4 = $request->input('alt4');
+        $newProduct->save();
+        return view('contents.product.addedProduct', ['newProduct' => $newProduct]);
+    }
+
+// Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $editProduct = Product::find($id);
+        return view('contents.product.editProduct', ['editProduct' => $editProduct]);
+    }
+
+// Méthode montrant la mise à jour
+    public function update(Request $request, $id)
+    {
+        $updateProduct = Product::find($id);
+        $updateProduct->name = $request->input('name');
+        $updateProduct->brand = $request->input('brand');
+        $updateProduct->urlProduct = $this->Url_Rewriting($updateProduct->name);
+        $updateProduct->description = $request->input('description');
+        $updateProduct->src = $request->input('src');
+        $updateProduct->alt = $request->input('alt');
+        $updateProduct->pdf = $request->input('pdf');
+        $updateProduct->rating = $request->input('rating');
+        $updateProduct->price = $request->input('price');
+        $updateProduct->certification = $request->input('certification');
+        $updateProduct->detail = $request->input('detail');
+        $updateProduct->src1 = $request->input('src1');
+        $updateProduct->alt1 = $request->input('alt1');
+        $updateProduct->src2 = $request->input('src2');
+        $updateProduct->alt2 = $request->input('alt2');
+        $updateProduct->src3 = $request->input('src3');
+        $updateProduct->alt3 = $request->input('alt3');
+        $updateProduct->src4 = $request->input('src4');
+        $updateProduct->alt4 = $request->input('alt4');
+        $updateProduct->save();
+        return view('contents.product.editedProduct', ['updateProduct' => $updateProduct]);
+    }
+
+// Méthode de confirmation de suppression
+    public function destroy($id)
+    {
+        $deleteProduct = Product::find($id);
+        $deleteProduct->delete();
+        return view('contents.product.productDelete', ['id' => $id]);
+    }
+}

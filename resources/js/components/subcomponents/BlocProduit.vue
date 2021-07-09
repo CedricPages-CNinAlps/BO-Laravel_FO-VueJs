@@ -3,20 +3,13 @@
         class="mx-auto my-12"
         max-width="374"
     >
-        <template slot="progress">
-            <v-progress-linear
-                color="deep-purple"
-                height="10"
-                indeterminate
-            ></v-progress-linear>
-        </template>
-
         <v-img
             height="250"
-            src="https://cdn.vuetifyjs.com/images/cards/cooking.png"
+            :src="product.src"
+            :alt="product.alt"
         ></v-img>
 
-        <v-card-title>Cafe Badilico</v-card-title>
+        <v-card-title v-html="product.name"/>
 
         <v-card-text>
             <v-row
@@ -24,24 +17,24 @@
                 class="mx-0"
             >
                 <v-rating
-                    :value="4.5"
-                    color="amber"
+                    :value="product.rating"
+                    color="#FED332"
+                    background-color="#F04923"
                     dense
                     half-increments
                     readonly
-                    size="14"
+                    size="30"
                 ></v-rating>
 
                 <div class="grey--text ms-4">
-                    4.5 / 5
+                    {{ product.rating }} / 5
                 </div>
             </v-row>
 
-            <div class="my-4 text-subtitle-1">
-                $ • Italian, Cafe
+            <div class="my-4 text-subtitle-1" v-html="product.brand">
             </div>
 
-            <div>Small plates, salads & sandwiches - an intimate setting with 12 indoor seats plus patio seating.</div>
+            <div v-html="product.description"></div>
         </v-card-text>
 
         <v-card-actions>
@@ -51,8 +44,8 @@
                 :to="{
                     name:'produit',
                     params:{
-                        id:id,
-                        url_title:url_title,
+                        id:product.id,
+                        url_title:product.url_title,
                         product:product
                     }}">
             <v-btn

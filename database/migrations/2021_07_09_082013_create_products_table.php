@@ -21,7 +21,7 @@ class CreateProductsTable extends Migration
             $table->mediumText('description');
             $table->string('src');
             $table->string('alt');
-            $table->string('pdf');
+            $table->string('pdf')->nullable();
             $table->float('rating',2,1)->nullable();
             $table->float('price', 8, 2)->nullable();
             $table->string('certification')->nullable();
