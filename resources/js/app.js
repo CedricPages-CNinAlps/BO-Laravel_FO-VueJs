@@ -42,8 +42,8 @@ const routes = [
     {path: '/agences', component: Agences},
     {path: '/contact', component: Contact},
     {path: '/catalogue-produit', component: Catalogue},
-    {path: '/actualite/:id/:urlSEO',name:"article", component:Article, props: true},
-    {path: '/produit/:id/:url_title',name:"produit", component:Produit, props: true}
+    {path: '/actualite/:urlSEO',name:"article", component:Article, props: true},
+    {path: '/produit/:url_title',name:"produit", component:Produit, props: true}
 ];
 
 const router = new VueRouter({routes});

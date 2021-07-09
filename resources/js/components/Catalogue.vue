@@ -16,6 +16,10 @@
             :content="content.content"
             :title="content.titre_h2"/>
 
+        <BlocProduit
+            v-for="product in productsList"
+            :key="product.id"/>
+
         <BlocContent
             v-for="content in contentsList"
             :key="content.id"
@@ -37,21 +41,24 @@
 import {mapState} from "vuex";
 import BlocContent from "./subcomponents/BlocContent";
 import Jumbotron from "./subcomponents/Jumbotron";
+import BlocProduit from "./subcomponents/BlocProduit";
 
 export default {
     name: "Catalogue",
-    components: {BlocContent, Jumbotron},
+    components: {BlocProduit, BlocContent, Jumbotron},
     data: () => ({
         idPage: 3,
     }),
     beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');
         this.$store.dispatch('loadContentsList');
+        this.$store.dispatch('loadProductsList');
     },
     computed: {
         ...mapState([
             'jumbotronsList',
             'contentsList',
+            'productsList'
         ])
     }
 }

@@ -23,7 +23,7 @@
                     <div class="display-1">
                         <div v-html="product.description"></div>
                         <div v-html="product.other_information"></div>
-                        <div v-html="product.price €"></div>
+                        <div v-html="product.price"></div>
                         <v-rating
                             :value="product.rating"
                             color="#FED332"
