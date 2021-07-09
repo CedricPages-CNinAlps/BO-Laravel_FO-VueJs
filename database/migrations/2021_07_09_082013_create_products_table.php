@@ -15,6 +15,25 @@ class CreateProductsTable extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('brand');
+            $table->string('urlProduct');
+            $table->mediumText('description');
+            $table->string('src');
+            $table->string('alt');
+            $table->string('pdf');
+            $table->float('rating',2,1)->nullable();
+            $table->float('price', 8, 2)->nullable();
+            $table->string('certification')->nullable();
+            $table->longText('detail')->nullable();
+            $table->string('src1')->nullable();
+            $table->string('alt1')->nullable();
+            $table->string('src2')->nullable();
+            $table->string('alt2')->nullable();
+            $table->string('src3')->nullable();
+            $table->string('alt3')->nullable();
+            $table->string('src4')->nullable();
+            $table->string('alt4')->nullable();
             $table->timestamps();
         });
     }

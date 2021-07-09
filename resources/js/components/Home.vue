@@ -10,6 +10,11 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
+        <Slider
+            v-for="slider in sliders"
+            :key="slider.id"
+        />
+
         <BlocContent
             v-for="content in contentsList"
             :key="content.id"
@@ -18,6 +23,20 @@
             :title="content.titre_h2"/>
 
         <LightJumbotron sub-title="Nos derniers actualité"/>
+
+        <v-container class="section-articles">
+            <BlocArticleSynthese
+                v-for="article in articlesList"
+                :key="article.id"
+                :title="article.name"
+                :abstract="article.abstract"
+                :content="article.content"
+                :img="article.img"
+                :alt="article.alt"
+                :id="article.id"
+                :url-s-e-o="article.urlSEO"
+            />
+        </v-container>
 
         <BlocContent
             v-for="content in contentsList"
@@ -42,26 +61,37 @@ import Jumbotron from "./subcomponents/Jumbotron";
 import LightJumbotron from "./subcomponents/LightJumbotron";
 import {mapState} from 'vuex'
 import BlocContent from "./subcomponents/BlocContent";
+import Slider from "./subcomponents/Slider";
+import BlocArticleSynthese from "./subcomponents/BlocArticleSynthese";
 
 export default {
     name: "Home",
-    components: {BlocContent, Jumbotron, LightJumbotron},
+    components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese},
     data: () => ({
         idPage: 1,
     }),
     beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');
         this.$store.dispatch('loadContentsList');
+        this.$store.dispatch('loadArticlesList');
     },
     computed: {
         ...mapState([
             'jumbotronsList',
             'contentsList',
+            'articlesList',
         ])
     }
 }
 </script>
 
 <style lang="scss" scoped>
+
+.section-articles {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+}
 
 </style>
