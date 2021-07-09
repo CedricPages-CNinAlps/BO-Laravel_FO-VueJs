@@ -34,8 +34,6 @@
                     <th>Image {{ $i }}</th>
                     <th>Description image {{ $i }}</th>
                 @endfor
-
-                <th>Visuel</th>
                 </thead>
 
                 @foreach ($products as $product)
@@ -87,25 +85,22 @@
                     <td>{{$product['brand']}}</td>
                     <td>{{$product['urlProduct']}}</td>
                     <td>{{$product['description']}}</td>
-                    <td>{{$product['src']}}</td>
+                    <td>{{$product['src']}}
+                        <img src="{{$product['src']}}" width="100px">
+                    </td>
                     <td>{{$product['alt']}}</td>
                     <td>{{$product['pdf']}}</td>
-                    <td>{{$product['rating']}}</td>
-                    <td>{{$product['price']}}</td>
+                    <td>{{$product['rating']}} / 5</td>
+                    <td>{{$product['price']}} €HT</td>
                     <td>{{$product['certification']}}</td>
                     <td>{{$product['detail']}}</td>
 
                     @for($i = 1; $i <= 4; $i++)
-                    <td>{{$product['src'.$i]}}</td>
+                    <td>{{$product['src'.$i]}}
+                        <img src="{{$product['src'.$i]}}" width="100px">
+                    </td>
                     <td>{{$product['alt'.$i]}}</td>
                     @endfor
-
-                    <td>
-                        <img src="{{$product['src']}}" width="100px">
-                        @for($n = 1; $n <= 4; $n++)
-                        <img src="{{$product['src'.$n]}}" width="100px">
-                        @endfor
-                    </td>
                     </tbody>
                 @endforeach
 

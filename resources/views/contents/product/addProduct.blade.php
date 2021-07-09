@@ -1,19 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Ajouter une nouvelle agence') }}
+            {{ __('Ajouter un nouveau produit') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/agence/manage"
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/product/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle agence</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau produit</h1>
 
-        <form class="newAgence" method="POST" action="{{ route('added-agence') }}">
+        <form class="newProduct" method="POST" action="{{ route('added-product') }}">
             @csrf
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -21,73 +21,31 @@
                 </h2>
                 <div class="row g-3">
                     <div class="col-sm-6">
-                        <x-label for="name" class="form-label">Nom de l'agence</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'agence" required/>
+                        <x-label for="name" class="form-label">Nom du produit</x-label>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom du produit" required/>
                     </div>
 
                     <div class="col-sm-6">
-                        <x-label for="localisation" class="form-label">Localisation<i>(Nom de la zone de vente)</i>
-                        </x-label>
-                        <x-input type="text" class="form-control" name="localisation" placeholder="Localisation"
+                        <x-label for="brand" class="form-label">Marque</x-label>
+                        <x-input type="text" class="form-control" name="brand" placeholder="Marque"
                                  required/>
                     </div>
 
-                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></u></p>
-
                     <div class="col-sm-6">
-                        <x-label for="latitude" class="form-label">Latitude</x-label>
-                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude" required/>
+                        <x-label for="src" class="form-label">Lien image principale</x-label>
+                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale" required/>
                     </div>
 
                     <div class="col-sm-6">
-                        <x-label for="longitude" class="form-label">Longitude</x-label>
-                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude" required/>
-                    </div>
-
-                </div>
-
-                <hr class="my-5">
-
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Coordonnées de l'agence
-                </h2>
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <x-label for="phone" class="form-label">Téléphone</x-label>
-                        <div class="input-group has-validation">
-                            <span class="input-group-text">№</span>
-                            <x-input type="text" class="form-control" name="phone" placeholder="+33 (0). .. .. .. .."
-                                     required/>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <x-label for="mail" class="form-label">Email</x-label>
-                        <div class="input-group has-validation">
-                            <span class="input-group-text">@</span>
-                            <x-input type="email" class="form-control" name="mail" placeholder="Email" required/>
-                        </div>
+                        <x-label for="alt" class="form-label">Description de l'image principale</x-label>
+                        <x-input type="text" class="form-control" name="alt" placeholder="Description de l'image principale" required/>
                     </div>
 
                     <div class="col-sm-12">
-                        <x-label for="address" class="form-label">Address</x-label>
-                        <x-input type="text" class="form-control" name="address" placeholder="Address" required/>
-                    </div>
-
-                    <div class="col-sm-4">
-                        <x-label for="postal_code" class="form-label">Code postal</x-label>
-                        <x-input type="number" class="form-control" name="postal_code" placeholder="Code postal"
-                                 required/>
-                    </div>
-
-                    <div class="col-sm-4">
-                        <x-label for="city" class="form-label">Ville</x-label>
-                        <x-input type="text" class="form-control" name="city" placeholder="Ville" required/>
-                    </div>
-
-                    <div class="col-sm-4">
-                        <x-label for="country" class="form-label">Pays</x-label>
-                        <x-input type="text" class="form-control" name="country" placeholder="Pays" required/>
+                        <x-label for="description" class="form-label">Description du produit</x-label>
+                        <textarea type="text" class="form-control" name="description" placeholder="Description du produit" required
+                                  style="height: 100px; max-width: 1300px">
+                        </textarea>
                     </div>
 
                 </div>
@@ -95,26 +53,42 @@
                 <hr class="my-5">
 
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Horaires d'ouverture de l'agence
+                    Données facultative du produit
                 </h2>
+
+                <hr class="my-5">
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Informations divers
+                </h2>
+
                 <div class="row g-3">
 
-                    <div class="col-sm-4">
-                        <x-label for="hours_week" class="form-label">Du lundi au jeudi</x-label>
-                        <x-input type="text" class="form-control" name="hours_week"
-                                 placeholder="08:00-12:00 / 13:30-18:30"/>
+                    <div class="col-sm-6">
+                        <x-label for="price" class="form-label">Tarif en €HT</x-label>
+                        <x-input type="number" step=".01" min="0" class="form-control" name="price" placeholder="Tarif en €HT" />
                     </div>
 
-                    <div class="col-sm-4">
-                        <x-label for="hours_end_week" class="form-label">Du vendredi</x-label>
-                        <x-input type="text" class="form-control" name="hours_end_week"
-                                 placeholder="08:00-12:00 / 13:30-18:30"/>
+                    <div class="col-sm-6">
+                        <x-label for="rating" class="form-label">Evaluation client /5</x-label>
+                        <x-input type="number" step=".01" min="0" max="5" value="2.5" class="form-control" name="rating" placeholder="Note /5" />
                     </div>
 
-                    <div class="col-sm-4">
-                        <x-label for="hours_weekend" class="form-label">Du samedi</x-label>
-                        <x-input type="text" class="form-control" name="hours_weekend"
-                                 placeholder="08:00-12:00 / Fermé"/>
+                    <div class="col-sm-12">
+                        <x-label for="pdf" class="form-label">Lien vers PDF fornisseur</x-label>
+                        <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......" />
+                    </div>
+
+                    <div class="col-sm-12">
+                        <x-label for="certification" class="form-label">Certifications / Normes / Agréments</x-label>
+                        <x-input type="text" class="form-control" name="certification" placeholder="Certification / Normes / Agréments" />
+                    </div>
+
+                    <div class="col-sm-12">
+                        <x-label for="detail" class="form-label">Informations complémentaires</x-label>
+                        <textarea type="text" class="form-control" name="detail" placeholder="Informations complémentaires" required
+                                  style="height: 400px; max-width: 1300px">
+                        </textarea>
                     </div>
 
                 </div>
@@ -122,31 +96,30 @@
                 <hr class="my-5">
 
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Logo et description
+                    Images complémentaires pour la fiche produit
                 </h2>
                 <div class="row g-3">
 
-                    <div class="col-sm-6">
-                        <x-label for="alt" class="form-label">Description</x-label>
-                        <x-input type="text" class="form-control" name="alt"
-                                 placeholder="Description balise Alt"/>
-                    </div>
+                    @for($i = 1; $i <= 4; $i++)
+                        <div class="col-sm-6">
+                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }}</x-label>
+                            <x-input type="text" class="form-control" name="src{{ $i }}" placeholder="Image n° {{ $i }}" />
+                        </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="logo" class="form-label">Lien du logo</x-label>
-                        <x-input type="text" class="form-control" name="logo"
-                                 placeholder="./../logo.png"/>
-                    </div>
+                        <div class="col-sm-6">
+                            <x-label for="alt{{ $i }}" class="form-label">Description image n°{{ $i }}</x-label>
+                            <x-input type="text" class="form-control" name="alt{{ $i }}" placeholder="Description image n° {{ $i }}" />
+                        </div>
+                    @endfor
 
                 </div>
 
                 <hr class="my-5">
 
-                <p class="validation"><strong>Pour confirmer la nouvelle agence, cliquez sur "Ajouter".</strong></p>
+                <p class="validation"><strong>Pour confirmer la nouvelle product, cliquez sur "Ajouter".</strong></p>
                 <x-button class="ml-3 btn-success">
                     {{ __('Ajouter') }}
                 </x-button>
-                {{--                <a class="add btn btn-success" type="submit">Ajouter</a>--}}
             </div>
         </form>
 

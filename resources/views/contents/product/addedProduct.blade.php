@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Confirmation d\'ajout d\'une agence') }}
+            {{ __('Confirmation d\'ajout d\'un produit') }}
         </h2>
     </x-slot>
 
@@ -9,117 +9,110 @@
     <section class="container text-center">
 
         <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
-            Nouvel agence : {{ $newAgence['name'] }}
+            Nouveau produit : {{ $newProduct['name'] }}
         </h1>
 
-        <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Informations générales
-        </h2>
+        <div>
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Informations générales
+            </h2>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <h3>Nom du produit</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['name'] }}</p>
+                </div>
 
-        <div class="row g-3">
-            <div class="col-sm-6">
-                <h3>Nom de l'agence</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['name'] }}</p>
-            </div>
+                <div class="col-sm-6">
+                    <h3>Marque</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['brand'] }}</p>
+                </div>
 
-            <div class="col-sm-6">
-                <h3>Localisation de l'agence</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['localisation'] }}</p>
-            </div>
+                <div class="col-sm-6">
+                    <h3>Lien image principale</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['src'] }}</p>
+                </div>
 
-            <div class="col-sm-6">
-                <h3>Latitude</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['latitude'] }}</p>
-            </div>
+                <div class="col-sm-6">
+                    <h3>Description de l'image principale</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['alt'] }}</p>
+                </div>
 
-            <div class="col-sm-6">
-                <h3>Longitude</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['longitude'] }}</p>
-            </div>
-        </div>
+                <div class="col-sm-12">
+                    <h3>Visuel image principale</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $newProduct['src'] }}">
+                </div>
 
-        <hr class="my-5">
+                <div class="col-sm-12">
+                    <h3>Description du produit</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['description'] }}</p>
+                </div>
 
-        <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Coordonnées de l'agence
-        </h2>
-
-        <div class="row g-3">
-            <div class="col-sm-6">
-                <h3>Téléphone</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['phone'] }}</p>
-            </div>
-
-            <div class="col-sm-6">
-                <h3>Email</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['mail'] }}</p>
-            </div>
-
-            <div class="col-sm-12">
-                <h3>Address</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['address'] }}</p>
-            </div>
-
-            <div class="col-sm-4">
-                <h3>Code postal</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['postal_code'] }}</p>
-            </div>
-
-            <div class="col-sm-4">
-                <h3>Ville</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['city'] }}</p>
-            </div>
-
-
-            <div class="col-sm-4">
-                <h3>Pays</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['country'] }}</p>
-            </div>
-        </div>
-
-        <hr class="my-5">
-
-        <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Horaires d'ouverture de l'agence
-        </h2>
-
-        <div class="row g-3">
-            <div class="col-sm-4">
-                <h3>Du lundi au jeudi</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['hours_week'] }}</p>
-            </div>
-
-            <div class="col-sm-4">
-                <h3>Du vendredi</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['hours_end_week'] }}</p>
-            </div>
-
-            <div class="col-sm-4">
-                <h3>Du samedi</h3>
-                <p class="up rounded-md shadow-md">{{ $newAgence['hours_weekend'] }}</p>
             </div>
 
             <hr class="my-5">
 
-            <h2 class="font-semibold text-l text-gray-800 leading-tight">
-                Horaires d'ouverture de l'agence
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Données facultative du produit
+            </h2>
+
+            <hr class="my-5">
+
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Informations divers
             </h2>
 
             <div class="row g-3">
+
                 <div class="col-sm-6">
-                    <h3>Description</h3>
-                    <p class="up rounded-md shadow-md">{{ $newAgence['alt'] }}</p>
+                    <h3>Tarif en €HT</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['price'] }}</p>
                 </div>
 
                 <div class="col-sm-6">
-                    <h3>Lien du logo</h3>
-                    <p class="up rounded-md shadow-md">{{ $newAgence['logo'] }}</p>
+                    <h3>Evaluation client /5</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['rating'] }} / 5</p>
                 </div>
 
                 <div class="col-sm-12">
-                    <h3>Visuel</h3>
-                    <img class="up rounded-md shadow-md" src="{{ $newAgence['logo'] }}">
+                    <h3>Lien vers PDF fornisseur</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['pdf'] }}</p>
                 </div>
+
+                <div class="col-sm-12">
+                    <h3>Certifications / Normes / Agréments</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['certification'] }}</p>
+                </div>
+
+                <div class="col-sm-12">
+                    <h3>Informations complémentaires</h3>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['detail'] }}</p>
+                </div>
+
+            </div>
+
+            <hr class="my-5">
+
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Images complémentaires pour la fiche produit
+            </h2>
+            <div class="row g-3">
+
+                @for($i = 1; $i <= 4; $i++)
+                    <div class="col-sm-6">
+                        <h3>Lien image n°{{ $i }}</h3>
+                        <p class="up rounded-md shadow-md">{{ $newProduct['src'.$i] }}</p>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h3>Description de image n°{{ $i }}</h3>
+                        <p class="up rounded-md shadow-md">{{ $newProduct['alt'.$i] }}</p>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <h3>Visuel image n°{{ $i }}</h3>
+                        <img class="up rounded-md shadow-md" src="{{ $newProduct['src'.$i] }}">
+                    </div>
+                @endfor
 
             </div>
 
@@ -127,11 +120,10 @@
 
             <section class="container text-center">
                 <a class="comeback btn btn-primary" role="button" type="button"
-                   href="/bo-groupe-mo/agence/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+                   href="/bo-groupe-mo/product/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
             </section>
 
         </div>
-
 
     </section>
 
