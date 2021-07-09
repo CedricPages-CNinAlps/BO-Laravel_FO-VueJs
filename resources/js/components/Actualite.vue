@@ -44,7 +44,7 @@ export default {
     name: "Actualite",
     components: {BlocContent, BlocArticleSynthese, Jumbotron},
     data: () => ({
-        idPage: 3,
+        idPage: 4,
     }),
     beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');

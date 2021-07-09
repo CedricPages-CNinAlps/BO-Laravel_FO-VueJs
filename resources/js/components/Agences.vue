@@ -74,7 +74,7 @@ export default {
     name: "Agences",
     components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
-        idPage: 4,
+        idPage: 5,
     }),
     beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');
