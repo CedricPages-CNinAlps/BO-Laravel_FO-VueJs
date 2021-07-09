@@ -19,7 +19,7 @@ class CreateSlidersTable extends Migration
             $table->string('title');
             $table->string('url_title');
             $table->string('description');
-            $table->float('ratting',2,1)->nullable();
+            $table->float('rating',2,1)->nullable();
             $table->float('price', 8, 2)->nullable();
             $table->string('other_information')->nullable();
             $table->string('src');
