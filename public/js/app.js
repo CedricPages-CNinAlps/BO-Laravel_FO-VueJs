@@ -5752,6 +5752,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Slider",
   props: {
@@ -11019,7 +11021,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".carousel[data-v-733997a5] {\n  margin-top: 20px;\n  margin-bottom: 40px;\n}\n.carousel .button-slider[data-v-733997a5] {\n  color: white;\n}\n.carousel .detail[data-v-733997a5] {\n  text-decoration: none;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".carousel[data-v-733997a5] {\n  margin-top: 20px;\n  margin-bottom: 40px;\n}\n.carousel .button-slider[data-v-733997a5] {\n  color: white;\n}\n.carousel .detail[data-v-733997a5] {\n  text-decoration: none;\n}\n.carousel .title-slider[data-v-733997a5] {\n  padding-top: 80px;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -61852,7 +61854,12 @@ var render = function() {
         "v-carousel",
         {
           staticClass: "carousel",
-          attrs: { cycle: "", height: "350", "hide-delimiter-background": "" }
+          attrs: {
+            cycle: "",
+            height: "350",
+            "max-width": "1000",
+            "hide-delimiter-background": ""
+          }
         },
         _vm._l(_vm.products, function(product) {
           return _c(
@@ -61876,6 +61883,7 @@ var render = function() {
                           contain: "",
                           src: product.src,
                           alt: product.alt,
+                          "max-height": "300",
                           align: "center"
                         }
                       })
@@ -61885,13 +61893,14 @@ var render = function() {
                   _vm._v(" "),
                   _c(
                     "v-col",
-                    { staticClass: "information", attrs: { align: "left" } },
+                    { attrs: { align: "left" } },
                     [
                       _c(
                         "div",
                         { staticClass: "display-1" },
                         [
                           _c("div", {
+                            staticClass: "title-slider",
                             domProps: { innerHTML: _vm._s(product.brand) }
                           }),
                           _vm._v(" "),

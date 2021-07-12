@@ -4,6 +4,7 @@
             class="carousel"
             cycle
             height="350"
+            max-width="1000"
             hide-delimiter-background
         >
 
@@ -16,20 +17,20 @@
                      v-html="product.name"></div>
 
                 <v-row >
-                    <v-col >
+                    <v-col>
                         <v-img
                             contain
                             :src="product.src"
                             :alt="product.alt"
+                            max-height="300"
                             align="center"/>
                     </v-col>
 
                     <v-col
-                        class="information"
                         align="left"
                     >
                         <div class="display-1">
-                            <div v-html="product.brand"></div>
+                            <div class="title-slider" v-html="product.brand"></div>
                             <div>
                                 {{ product.price }} €
                             </div>
@@ -65,6 +66,7 @@
                         </router-link>
 
                     </v-col>
+
                 </v-row>
 
             </v-carousel-item>
@@ -95,8 +97,8 @@ export default {
         text-decoration: none;
     }
 
-    .information{
-
+    .title-slider{
+        padding-top: 80px;
     }
 }
 
