@@ -5277,6 +5277,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocProduit",
   props: {
@@ -5678,6 +5689,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -60481,9 +60503,13 @@ var render = function() {
                       ),
                       _vm._v(" "),
                       _c("v-chip", { staticClass: "white--text" }, [
-                        _c("a", { attrs: { href: _vm.product.pdf } }, [
-                          _vm._v("Fiche fournisseur")
-                        ])
+                        _c(
+                          "a",
+                          {
+                            attrs: { href: _vm.product.pdf, target: "_blank" }
+                          },
+                          [_vm._v("Fiche fournisseur")]
+                        )
                       ]),
                       _vm._v(" "),
                       _c("p", {
@@ -61137,14 +61163,38 @@ var render = function() {
       attrs: { "max-width": "374" }
     },
     [
-      _c("v-img", {
-        attrs: {
-          contain: "",
-          height: "250",
-          src: _vm.product.src,
-          alt: _vm.product.alt
-        }
-      }),
+      _c(
+        "router-link",
+        {
+          staticClass: "detail",
+          attrs: {
+            to: {
+              name: "produit",
+              params: {
+                id: _vm.product.id,
+                urlProduct: _vm.product.urlProduct,
+                product: _vm.product
+              }
+            }
+          },
+          nativeOn: {
+            click: function($event) {
+              return _vm.$scrollToTop.apply(null, arguments)
+            }
+          }
+        },
+        [
+          _c("v-img", {
+            attrs: {
+              contain: "",
+              height: "250",
+              src: _vm.product.src,
+              alt: _vm.product.alt
+            }
+          })
+        ],
+        1
+      ),
       _vm._v(" "),
       _c("v-card-title", {
         staticClass: "title-product",
@@ -61878,15 +61928,39 @@ var render = function() {
                   _c(
                     "v-col",
                     [
-                      _c("v-img", {
-                        attrs: {
-                          contain: "",
-                          src: product.src,
-                          alt: product.alt,
-                          "max-height": "300",
-                          align: "center"
-                        }
-                      })
+                      _c(
+                        "router-link",
+                        {
+                          staticClass: "detail",
+                          attrs: {
+                            to: {
+                              name: "produit",
+                              params: {
+                                id: _vm.id,
+                                url_title: _vm.url_title,
+                                product: product
+                              }
+                            }
+                          },
+                          nativeOn: {
+                            click: function($event) {
+                              return _vm.$scrollToTop.apply(null, arguments)
+                            }
+                          }
+                        },
+                        [
+                          _c("v-img", {
+                            attrs: {
+                              contain: "",
+                              src: product.src,
+                              alt: product.alt,
+                              "max-height": "300",
+                              align: "center"
+                            }
+                          })
+                        ],
+                        1
+                      )
                     ],
                     1
                   ),

@@ -16,14 +16,25 @@
                      align="center"
                      v-html="product.name"></div>
 
-                <v-row >
+                <v-row>
                     <v-col>
-                        <v-img
-                            contain
-                            :src="product.src"
-                            :alt="product.alt"
-                            max-height="300"
-                            align="center"/>
+                        <router-link
+                            @click.native="$scrollToTop"
+                            class="detail"
+                            :to="{
+                    name:'produit',
+                    params:{
+                        id:id,
+                        url_title:url_title,
+                        product:product
+                    }}">
+                            <v-img
+                                contain
+                                :src="product.src"
+                                :alt="product.alt"
+                                max-height="300"
+                                align="center"/>
+                        </router-link>
                     </v-col>
 
                     <v-col
@@ -97,7 +108,7 @@ export default {
         text-decoration: none;
     }
 
-    .title-slider{
+    .title-slider {
         padding-top: 80px;
     }
 }

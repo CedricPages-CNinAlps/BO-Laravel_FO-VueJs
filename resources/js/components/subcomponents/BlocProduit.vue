@@ -3,12 +3,23 @@
         class="mx-auto my-12 product-bloc"
         max-width="374"
     >
+        <router-link
+            @click.native="$scrollToTop"
+            class="detail"
+            :to="{
+                    name:'produit',
+                    params:{
+                        id:product.id,
+                        urlProduct:product.urlProduct,
+                        product:product
+                    }}">
         <v-img
             contain
             height="250"
             :src="product.src"
             :alt="product.alt"
         ></v-img>
+        </router-link>
 
         <v-card-title
             center

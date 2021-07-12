@@ -95,7 +95,7 @@
 
                         <v-chip
                             class="white--text">
-                            <a :href="product.pdf">Fiche fournisseur</a>
+                            <a :href="product.pdf" target="_blank">Fiche fournisseur</a>
                         </v-chip>
 
                         <p class="my-4" v-html="product.description"></p>
