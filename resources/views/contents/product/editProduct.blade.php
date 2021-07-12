@@ -87,7 +87,7 @@
 
                     <div class="col-sm-6">
                         <h5>Evaluation client /5</h5>
-                        <x-input type="number" step=".01" min="0" max="5" class="form-control" name="rating"
+                        <x-input type="number" step=".5" min="0" max="5" class="form-control" name="rating"
                                  placeholder=" /5"
                                  value="{{$editProduct['rating']}}"></x-input>
                     </div>

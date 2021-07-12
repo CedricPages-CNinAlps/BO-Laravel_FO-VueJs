@@ -71,7 +71,7 @@
 
                     <div class="col-sm-6">
                         <x-label for="rating" class="form-label">Evaluation client /5</x-label>
-                        <x-input type="number" step=".01" min="0" max="5" value="2.5" class="form-control" name="rating" placeholder="Note /5" />
+                        <x-input type="number" step=".5" min="0" max="5" value="2.5" class="form-control" name="rating" placeholder="Note /5" />
                     </div>
 
                     <div class="col-sm-12">

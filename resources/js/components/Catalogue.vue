@@ -16,9 +16,13 @@
             :content="content.content"
             :title="content.titre_h2"/>
 
-        <BlocProduit
-            v-for="product in productsList"
-            :key="product.id"/>
+        <v-container class="section-produits">
+            <BlocProduit
+                v-for="product in productsList"
+                :key="product.id"
+                :product="product"
+            />
+        </v-container>
 
         <BlocContent
             v-for="content in contentsList"
@@ -64,6 +68,13 @@ export default {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+
+.section-produits{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+}
 
 </style>
