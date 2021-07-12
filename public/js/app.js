@@ -5724,7 +5724,8 @@ vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.d
     footerItemsList: [],
     footerLogosList: [],
     footerNetworksList: [],
-    contentsList: []
+    contentsList: [],
+    productsList: []
   },
   actions: {
     loadOngletsList: function loadOngletsList(_ref) {
@@ -5810,6 +5811,13 @@ vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.d
         var contentsList = contentsListResponse.data;
         commit('SET_CONTENTS_LIST', contentsList);
       });
+    },
+    loadProductsList: function loadProductsList(_ref13) {
+      var commit = _ref13.commit;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('http://127.0.0.1:8000/productsList').then(function (productsListResponse) {
+        var productsList = productsListResponse.data;
+        commit('SET_PRODUCTS_LIST', productsList);
+      });
     }
   },
   mutations: {
@@ -5848,6 +5856,9 @@ vue__WEBPACK_IMPORTED_MODULE_1__.default.use(vuex__WEBPACK_IMPORTED_MODULE_2__.d
     },
     SET_CONTENTS_LIST: function SET_CONTENTS_LIST(state, contentsList) {
       this.state.contentsList = contentsList;
+    },
+    SET_PRODUCTS_LIST: function SET_PRODUCTS_LIST(state, productsList) {
+      this.state.productsList = productsList;
     }
   }
 }));

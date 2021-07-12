@@ -27,12 +27,22 @@
                     <p  class="up rounded-md shadow-md">{{ $newProduct['brand'] }}</p>
                 </div>
 
-                <div class="col-sm-6">
+                <div class="col-sm-12">
+                    <h3>URL de la page produit</h3>
+                    <p  class="up rounded-md shadow-md">/catalogue-produit/{{ $newProduct['urlProduct'] }}</p>
+                </div>
+
+                <div class="col-sm-2">
+                    <h3>Visuel image principale</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $newProduct['src'] }}">
+                </div>
+
+                <div class="col-sm-5">
                     <h3>Lien image principale</h3>
                     <p  class="up rounded-md shadow-md">{{ $newProduct['src'] }}</p>
                 </div>
 
-                <div class="col-sm-6">
+                <div class="col-sm-5">
                     <h3>Description de l'image principale</h3>
                     <p  class="up rounded-md shadow-md">{{ $newProduct['alt'] }}</p>
                 </div>
@@ -98,19 +108,19 @@
             <div class="row g-3">
 
                 @for($i = 1; $i <= 4; $i++)
-                    <div class="col-sm-6">
+                    <div class="col-sm-2">
+                        <h3>Visuel image n°{{ $i }}</h3>
+                        <img class="up rounded-md shadow-md" src="{{ $newProduct['src'.$i] }}">
+                    </div>
+
+                    <div class="col-sm-5">
                         <h3>Lien image n°{{ $i }}</h3>
                         <p class="up rounded-md shadow-md">{{ $newProduct['src'.$i] }}</p>
                     </div>
 
-                    <div class="col-sm-6">
+                    <div class="col-sm-5">
                         <h3>Description de image n°{{ $i }}</h3>
                         <p class="up rounded-md shadow-md">{{ $newProduct['alt'.$i] }}</p>
-                    </div>
-
-                    <div class="col-sm-12">
-                        <h3>Visuel image n°{{ $i }}</h3>
-                        <img class="up rounded-md shadow-md" src="{{ $newProduct['src'.$i] }}">
                     </div>
                 @endfor
 

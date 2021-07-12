@@ -1,19 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations d\'une agence') }}
+            {{ __('Editer les informations d\'un produit') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/agence/manage"
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/product/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Agence {{$editAgence['onglet']}} édition</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Produit {{$editProduct['onglet']}} édition</h1>
 
-        <form class="manage-activity" action="/bo-groupe-mo/agence/update/{{$editAgence['id']}}" method="post">
+        <form class="manage-activity" action="/bo-groupe-mo/product/update/{{$editProduct['id']}}" method="post">
             {{ method_field('PUT') }}
             @csrf
 
@@ -25,73 +25,41 @@
 
                 <div class="row g-3">
                     <div class="col-sm-6">
-                        <h5>Nom de l'agence</h5>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'agence"
-                                 value="{{$editAgence['name']}}" required></x-input>
+                        <h5>Nom du produit</h5>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom du produit"
+                                 value="{{$editProduct['name']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <h5>Localisation<i>(Nom de la zone de vente)</i></h5>
-                        <x-input type="text" class="form-control" name="localisation" placeholder="Localisation"
-                                 value="{{$editAgence['localisation']}}" required></x-input>
+                        <h5>Marque</h5>
+                        <x-input type="text" class="form-control" name="brand" placeholder="Marque"
+                                 value="{{$editProduct['brand']}}" required></x-input>
                     </div>
 
-                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></u></p>
-
-                    <div class="col-sm-6">
-                        <h5>Latitude</h5>
-                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude"
-                                 value="{{$editAgence['latitude']}}" required></x-input>
+                    <div class="col-sm-2">
+                        <h5>Visuel image principale</h5>
+                        <img class="up rounded-md shadow-md" src="{{$editProduct['src']}}" width="100px">
                     </div>
 
-                    <div class="col-sm-6">
-                        <h5>Longitude</h5>
-                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude"
-                                 value="{{$editAgence['longitude']}}" required></x-input>
+                    <div class="col-sm-5">
+                        <h5>Lien image principale</h5>
+                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"
+                                 value="{{$editProduct['src']}}" required></x-input>
                     </div>
 
-                </div>
-
-                <hr class="my-5">
-
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Coordonnées de l'agence
-                </h2>
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <h5>Téléphone</h5>
-                        <x-input type="text" class="form-control" name="phone" placeholder="+33 (0). .. .. .. .."
-                                 value="{{$editAgence['phone']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <h5>Email</h5>
-                        <x-input type="email" class="form-control" name="mail" placeholder="Email"
-                                 value="{{$editAgence['mail']}}" required></x-input>
+                    <div class="col-sm-5">
+                        <h5>Description de l'image principale</h5>
+                        <x-input type="text" class="form-control" name="alt"
+                                 placeholder="Description de l'image principale"
+                                 value="{{$editProduct['alt']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-12">
-                        <h5>Address</h5>
-                        <x-input type="text" class="form-control" name="address" placeholder="Address"
-                                 value="{{$editAgence['address']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-4">
-                        <h5>Code postal</h5>
-                        <x-input type="number" class="form-control" name="postal_code" placeholder="Code postal"
-                                 value="{{$editAgence['postal_code']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-4">
-                        <h5>Ville</h5>
-                        <x-input type="text" class="form-control" name="city" placeholder="Ville"
-                                 value="{{$editAgence['city']}}" required></x-input>
-                    </div>
-
-                    <div class="col-sm-4">
-                        <h5>Pays</h5>
-                        <x-input type="text" class="form-control" name="country" placeholder="Pays"
-                                 value="{{$editAgence['country']}}" required></x-input>
+                        <h5>Description du produit</h5>
+                        <textarea type="textarea" class="form-control" name="description"
+                                  placeholder="Description du produit"
+                                  required
+                                  style="height: 100px; max-width: 1300px">{{$editProduct['description']}}</textarea>
                     </div>
 
                 </div>
@@ -99,28 +67,50 @@
                 <hr class="my-5">
 
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Horaires d'ouverture de l'agence
+                    Données facultative du produit
                 </h2>
+
+                <hr class="my-5">
+
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Informations divers
+                </h2>
+
                 <div class="row g-3">
 
-                    <div class="col-sm-4">
-                        <h5>Du lundi au jeudi</h5>
-                        <x-input type="text" class="form-control" name="hours_week"
-                                 placeholder="08:00-12:00 / 13:30-18:30"
-                                 value="{{$editAgence['hours_week']}}"></x-input>
+                    <div class="col-sm-6">
+                        <h5>Tarif en €HT</h5>
+                        <x-input type="number" step=".01" min="0" class="form-control" name="price"
+                                 placeholder="Tarif en €HT"
+                                 value="{{$editProduct['price']}}"></x-input>
                     </div>
 
-                    <div class="col-sm-4">
-                        <h5>Du vendredi</h5>
-                        <x-input type="text" class="form-control" name="hours_end_week"
-                                 placeholder="08:00-12:00 / 13:30-18:30"
-                                 value="{{$editAgence['hours_end_week']}}"></x-input>
+                    <div class="col-sm-6">
+                        <h5>Evaluation client /5</h5>
+                        <x-input type="number" step=".01" min="0" max="5" class="form-control" name="rating"
+                                 placeholder=" /5"
+                                 value="{{$editProduct['rating']}}"></x-input>
                     </div>
 
-                    <div class="col-sm-4">
-                        <h5>Du samedi</h5>
-                        <x-input type="text" class="form-control" name="hours_weekend"
-                                 placeholder="08:00-12:00 / Fermé" value="{{$editAgence['hours_weekend']}}"></x-input>
+
+                    <div class="col-sm-12">
+                        <h5>Lien vers PDF fornisseur</h5>
+                        <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......"
+                                 value="{{$editProduct['pdf']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <h5>Certifications / Normes / Agréments</h5>
+                        <x-input type="text" class="form-control" name="certification"
+                                 placeholder="Certifications / Normes / Agréments"
+                                 value="{{$editProduct['certification']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <h5>Informations complémentaires</h5>
+                        <textarea type="textarea" class="form-control" name="detail"
+                                  placeholder="Informations complémentaires"
+                                  style="height: 400px; max-width: 1300px">{{$editProduct['detail']}}</textarea>
                     </div>
 
                 </div>
@@ -128,21 +118,32 @@
                 <hr class="my-5">
 
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Logo et description
+                    Images complémentaires pour la fiche produit
                 </h2>
+
                 <div class="row g-3">
 
-                    <div class="col-sm-6">
-                        <h5>Description</h5>
-                        <x-input type="text" class="form-control" name="alt"
-                                 placeholder="Description balise Alt" value="{{$editAgence['alt']}}"></x-input>
-                    </div>
+                    @for($i = 1; $i <= 4; $i++)
+                        <div class="col-sm-2">
+                            <h5>Visuel image n°{{ $i }}</h5>
+                            <img class="up rounded-md shadow-md" src="{{$editProduct['src'.$i]}}" width="100px">
+                        </div>
 
-                    <div class="col-sm-6">
-                        <h5>Lien du logo</h5>
-                        <x-input type="text" class="form-control" name="logo"
-                                 placeholder="./../logo.png" value="{{$editAgence['logo']}}"></x-input>
-                    </div>
+                        <div class="col-sm-5">
+                            <h5>Image n°{{ $i }}</h5>
+                            <x-input type="text" class="form-control" name="src{{ $i }}"
+                                     placeholder="Image n°{{ $i }}"
+                                     value="{{$editProduct['src'.$i]}}"></x-input>
+                        </div>
+
+                        <div class="col-sm-5">
+                            <h5>Description image n°{{ $i }}</h5>
+                            <x-input type="text" class="form-control" name="alt{{ $i }}"
+                                     placeholder="Description image n°{{ $i }}"
+                                     value="{{$editProduct['alt'.$i]}}"></x-input>
+                        </div>
+
+                    @endfor
 
                 </div>
 
@@ -158,7 +159,7 @@
         </form>
         <div class="container text-center">
             <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-            <form class="delete-agence" action="/bo-groupe-mo/agence/delete/{{$editAgence['id']}}"
+            <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$editProduct['id']}}"
                   method="post">
                 @method('DELETE')
                 @csrf

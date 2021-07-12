@@ -43,7 +43,7 @@
 
                     <div class="col-sm-12">
                         <x-label for="description" class="form-label">Description du produit</x-label>
-                        <textarea type="text" class="form-control" name="description" placeholder="Description du produit" required
+                        <textarea type="textarea" class="form-control" name="description" placeholder="Description du produit" required
                                   style="height: 100px; max-width: 1300px">
                         </textarea>
                     </div>
@@ -86,7 +86,7 @@
 
                     <div class="col-sm-12">
                         <x-label for="detail" class="form-label">Informations complémentaires</x-label>
-                        <textarea type="text" class="form-control" name="detail" placeholder="Informations complémentaires" required
+                        <textarea type="textarea" class="form-control" name="detail" placeholder="Informations complémentaires" required
                                   style="height: 400px; max-width: 1300px">
                         </textarea>
                     </div>
@@ -98,6 +98,7 @@
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                     Images complémentaires pour la fiche produit
                 </h2>
+
                 <div class="row g-3">
 
                     @for($i = 1; $i <= 4; $i++)
