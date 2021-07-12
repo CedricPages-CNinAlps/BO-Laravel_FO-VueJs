@@ -4754,7 +4754,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: "Produit"
+  name: "Produit",
+  props: {
+    product: Object
+  }
 });
 
 /***/ }),
@@ -5161,6 +5164,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
+//
 //
 //
 //
@@ -5957,7 +5961,7 @@ var routes = [{
   component: _components_Article__WEBPACK_IMPORTED_MODULE_13__.default,
   props: true
 }, {
-  path: '/catalogue/produit/:url_title',
+  path: '/catalogue/produit/:urlProduct',
   name: "produit",
   component: _components_Produit__WEBPACK_IMPORTED_MODULE_14__.default,
   props: true
@@ -11085,7 +11089,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*********************************************\n        \t\tTheme Elements\n*********************************************/\n.gold[data-v-ee5c0ae4]{\n    color: #FFBF00;\n}\n\n/*********************************************\n\t\t\t\t\tPRODUCTS\n*********************************************/\n.product[data-v-ee5c0ae4]{\n    border: 1px solid #dddddd;\n    height: 321px;\n}\n.product>img[data-v-ee5c0ae4]{\n    max-width: 230px;\n}\n.product-rating[data-v-ee5c0ae4]{\n    font-size: 20px;\n    margin-bottom: 25px;\n}\n.product-title[data-v-ee5c0ae4]{\n    font-size: 20px;\n}\n.product-desc[data-v-ee5c0ae4]{\n    font-size: 14px;\n}\n.product-price[data-v-ee5c0ae4]{\n    font-size: 22px;\n}\n.product-stock[data-v-ee5c0ae4]{\n    color: #74DF00;\n    font-size: 20px;\n    margin-top: 10px;\n}\n.product-info[data-v-ee5c0ae4]{\n    margin-top: 50px;\n}\n\n/*********************************************\n\t\t\t\t\tVIEW\n*********************************************/\n.content-wrapper[data-v-ee5c0ae4] {\n    max-width: 1140px;\n    background: #fff;\n    margin: 0 auto;\n    margin-top: 25px;\n    margin-bottom: 10px;\n    border: 0px;\n    border-radius: 0px;\n}\n.container-fluid[data-v-ee5c0ae4]{\n    max-width: 1140px;\n    margin: 0 auto;\n}\n.view-wrapper[data-v-ee5c0ae4] {\n    float: right;\n    max-width: 70%;\n    margin-top: 25px;\n}\n.container[data-v-ee5c0ae4] {\n    padding-left: 0px;\n    padding-right: 0px;\n    max-width: 100%;\n}\n\n/*********************************************\n\t\t\t\tITEM\n*********************************************/\n.service1-items[data-v-ee5c0ae4] {\n    padding: 0px 0 0px 0;\n    float: left;\n    position: relative;\n    overflow: hidden;\n    max-width: 100%;\n    height: 321px;\n    width: 130px;\n}\n.service1-item[data-v-ee5c0ae4] {\n    height: 107px;\n    width: 120px;\n    display: block;\n    float: left;\n    position: relative;\n    padding-right: 20px;\n    border-right: 1px solid #DDD;\n    border-top: 1px solid #DDD;\n    border-bottom: 1px solid #DDD;\n}\n.service1-item > img[data-v-ee5c0ae4] {\n    max-height: 110px;\n    max-width: 110px;\n    opacity: 0.6;\n    transition: all .2s ease-in;\n    -o-transition: all .2s ease-in;\n    -moz-transition: all .2s ease-in;\n    -webkit-transition: all .2s ease-in;\n}\n.service1-item > img[data-v-ee5c0ae4]:hover {\n    cursor: pointer;\n    opacity: 1;\n}\n.service-image-left[data-v-ee5c0ae4] {\n    padding-right: 50px;\n}\n.service-image-right[data-v-ee5c0ae4] {\n    padding-left: 50px;\n}\n.service-image-left > center > img[data-v-ee5c0ae4],.service-image-right > center > img[data-v-ee5c0ae4]{\n    max-height: 155px;\n}\n\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/*********************************************\n        \t\tTheme Elements\n*********************************************/\n.gold[data-v-ee5c0ae4]{\n    color: #FFBF00;\n}\n\n/*********************************************\n\t\t\t\t\tPRODUCTS\n*********************************************/\n.product[data-v-ee5c0ae4]{\n    border: 1px solid #dddddd;\n    height: 321px;\n}\n.product>img[data-v-ee5c0ae4]{\n    max-width: 230px;\n}\n.product-rating[data-v-ee5c0ae4]{\n    font-size: 20px;\n    margin-bottom: 25px;\n}\n.product-title[data-v-ee5c0ae4]{\n    font-size: 20px;\n}\n.product-desc[data-v-ee5c0ae4]{\n    font-size: 14px;\n}\n.product-price[data-v-ee5c0ae4]{\n    font-size: 22px;\n}\n.product-stock[data-v-ee5c0ae4]{\n    color: #74DF00;\n    font-size: 20px;\n    margin-top: 10px;\n}\n.product-info[data-v-ee5c0ae4]{\n    margin-top: 50px;\n}\n\n/*********************************************\n\t\t\t\t\tVIEW\n*********************************************/\n.content-wrapper[data-v-ee5c0ae4] {\n    max-width: 1140px;\n    background: #fff;\n    margin: 0 auto;\n    margin-top: 25px;\n    margin-bottom: 10px;\n    border: 0px;\n    border-radius: 0px;\n}\n.container-fluid[data-v-ee5c0ae4]{\n    max-width: 1140px;\n    margin: 0 auto;\n}\n.view-wrapper[data-v-ee5c0ae4] {\n    float: right;\n    max-width: 70%;\n    margin-top: 25px;\n}\n.container[data-v-ee5c0ae4] {\n    padding-left: 0px;\n    padding-right: 0px;\n    max-width: 100%;\n}\n\n/*********************************************\n\t\t\t\tITEM\n*********************************************/\n.service1-items[data-v-ee5c0ae4] {\n    padding: 0px 0 0px 0;\n    float: left;\n    position: relative;\n    overflow: hidden;\n    max-width: 100%;\n    height: 321px;\n    width: 130px;\n}\n.service1-item[data-v-ee5c0ae4] {\n    height: 107px;\n    width: 120px;\n    display: block;\n    float: left;\n    position: relative;\n    padding-right: 20px;\n    border-right: 1px solid #DDD;\n    border-top: 1px solid #DDD;\n    border-bottom: 1px solid #DDD;\n}\n.service1-item > img[data-v-ee5c0ae4] {\n    max-height: 110px;\n    max-width: 110px;\n    opacity: 0.6;\n    transition: all .2s ease-in;\n    -o-transition: all .2s ease-in;\n    -moz-transition: all .2s ease-in;\n    -webkit-transition: all .2s ease-in;\n}\n.service1-item > img[data-v-ee5c0ae4]:hover {\n    cursor: pointer;\n    opacity: 1;\n}\n.service-image-left[data-v-ee5c0ae4] {\n    padding-right: 50px;\n}\n.service-image-right[data-v-ee5c0ae4] {\n    padding-left: 50px;\n}\n.service-image-left > center > img[data-v-ee5c0ae4],.service-image-right > center > img[data-v-ee5c0ae4]{\n    max-height: 155px;\n}\n\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -61193,7 +61197,8 @@ var render = function() {
                 to: {
                   name: "produit",
                   params: {
-                    url_title: _vm.product.url_title,
+                    id: _vm.product.id,
+                    urlProduct: _vm.product.urlProduct,
                     product: _vm.product
                   }
                 }

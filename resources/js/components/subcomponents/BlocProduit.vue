@@ -49,7 +49,8 @@
                 :to="{
                     name:'produit',
                     params:{
-                        url_title:product.url_title,
+                        id:product.id,
+                        urlProduct:product.urlProduct,
                         product:product
                     }}">
             <v-btn

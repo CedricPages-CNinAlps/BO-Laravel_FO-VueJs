@@ -97,7 +97,10 @@
 
 <script>
 export default {
-    name: "Produit"
+    name: "Produit",
+    props: {
+        product: Object
+    }
 }
 </script>
 
