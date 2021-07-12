@@ -1,241 +1,171 @@
 <template>
-    <div class="container-fluid">
-        <div class="content-wrapper">
-            <div class="item-container">
-                <div class="container">
-                    <div class="col-md-12">
-                        <div class="product col-md-3 service-image-left">
+    <div class="product-pages">
+        <v-container
+            class="mx-auto my-12"
+            max-width="1200"
+        >
+            <h1 class="text-h1 text-center">{{ product.name }}</h1>
 
-                            <center>
-                                <img id="item-display" src="http://www.corsair.com/Media/catalog/product/g/s/gs600_psu_sideview_blue_2.png" alt=""></img>
-                            </center>
-                        </div>
+            <h3 class="my-4 text-h3 text-center">{{ product.brand }}</h3>
 
-                        <div class="container service1-items col-sm-2 col-md-2 pull-left">
-                            <center>
-                                <a id="item-1" class="service1-item">
-                                    <img src="http://www.corsair.com/Media/catalog/product/g/s/gs600_psu_sideview_blue_2.png" alt=""></img>
-                                </a>
-                                <a id="item-2" class="service1-item">
-                                    <img src="http://www.corsair.com/Media/catalog/product/g/s/gs600_psu_sideview_blue_2.png" alt=""></img>
-                                </a>
-                                <a id="item-3" class="service1-item">
-                                    <img src="http://www.corsair.com/Media/catalog/product/g/s/gs600_psu_sideview_blue_2.png" alt=""></img>
-                                </a>
-                            </center>
-                        </div>
-                    </div>
+            <v-rating
+                align="center"
+                :value="product.rating"
+                color="#FED332"
+                background-color="#F04923"
+                dense
+                half-increments
+                readonly
+                size="30"
+            ></v-rating>
 
-                    <div class="col-md-7">
-                        <div class="product-title">Corsair GS600 600 Watt PSU</div>
-                        <div class="product-desc">The Corsair Gaming Series GS600 is the ideal price/performance choice for mid-spec gaming PC</div>
-                        <div class="product-rating"><i class="fa fa-star gold"></i> <i class="fa fa-star gold"></i> <i class="fa fa-star gold"></i> <i class="fa fa-star gold"></i> <i class="fa fa-star-o"></i> </div>
-                        <hr>
-                        <div class="product-price">$ 1234.00</div>
-                        <div class="product-stock">In Stock</div>
-                        <hr>
-                        <div class="btn-group cart">
-                            <button type="button" class="btn btn-success">
-                                Add to cart
-                            </button>
-                        </div>
-                        <div class="btn-group wishlist">
-                            <button type="button" class="btn btn-danger">
-                                Add to wishlist
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="container-fluid">
-                <div class="col-md-12 product-info">
-                    <ul id="myTab" class="nav nav-tabs nav_tabs">
+            <router-link
+                @click.native="$scrollToTop"
+                class="detail"
+                to="/catalogue">
+                <v-btn class="btn-product"
+                       type="button"
+                       color="#11a84b"
+                       text
+                >
+                    Retour au catalogue
+                </v-btn>
+            </router-link>
 
-                        <li class="active"><a href="#service-one" data-toggle="tab">DESCRIPTION</a></li>
-                        <li><a href="#service-two" data-toggle="tab">PRODUCT INFO</a></li>
-                        <li><a href="#service-three" data-toggle="tab">REVIEWS</a></li>
+            <v-row>
+                <v-col
+                    class="my-4"
+                >
+                    <v-img
+                        contain
+                        height="450"
+                        max-width="600"
+                        :src="product.src"
+                        :alt="product.alt"
+                    ></v-img>
+                    <v-row
+                        align="center"
+                        class="mx-0"
+                    >
+                        <v-img
+                            contain
+                            height="125"
+                            max-width="125"
+                            :src="product.src1"
+                            :alt="product.alt1"
+                        ></v-img>
+                        <v-img
+                            contain
+                            height="125"
+                            max-width="125"
+                            :src="product.src2"
+                            :alt="product.alt2"
+                        ></v-img>
+                        <v-img
+                            contain
+                            height="125"
+                            max-width="125"
+                            :src="product.src3"
+                            :alt="product.alt3"
+                        ></v-img>
+                        <v-img
+                            contain
+                            height="125"
+                            max-width="125"
+                            :src="product.src4"
+                            :alt="product.alt4"
+                        ></v-img>
+                    </v-row>
+                </v-col>
 
-                    </ul>
-                    <div id="myTabContent" class="tab-content">
-                        <div class="tab-pane fade in active" id="service-one">
+                <v-col>
 
-                            <section class="container product-info">
-                                The Corsair Gaming Series GS600 power supply is the ideal price-performance solution for building or upgrading a Gaming PC. A single +12V rail provides up to 48A of reliable, continuous power for multi-core gaming PCs with multiple graphics cards. The ultra-quiet, dual ball-bearing fan automatically adjusts its speed according to temperature, so it will never intrude on your music and games. Blue LEDs bathe the transparent fan blades in a cool glow. Not feeling blue? You can turn off the lighting with the press of a button.
+                    <v-card-text>
 
-                                <h3>Corsair Gaming Series GS600 Features:</h3>
-                                <li>It supports the latest ATX12V v2.3 standard and is backward compatible with ATX12V 2.2 and ATX12V 2.01 systems</li>
-                                <li>An ultra-quiet 140mm double ball-bearing fan delivers great airflow at an very low noise level by varying fan speed in response to temperature</li>
-                                <li>80Plus certified to deliver 80% efficiency or higher at normal load conditions (20% to 100% load)</li>
-                                <li>0.99 Active Power Factor Correction provides clean and reliable power</li>
-                                <li>Universal AC input from 90~264V — no more hassle of flipping that tiny red switch to select the voltage input!</li>
-                                <li>Extra long fully-sleeved cables support full tower chassis</li>
-                                <li>A three year warranty and lifetime access to Corsair’s legendary technical support and customer service</li>
-                                <li>Over Current/Voltage/Power Protection, Under Voltage Protection and Short Circuit Protection provide complete component safety</li>
-                                <li>Dimensions: 150mm(W) x 86mm(H) x 160mm(L)</li>
-                                <li>MTBF: 100,000 hours</li>
-                                <li>Safety Approvals: UL, CUL, CE, CB, FCC Class B, TÜV, CCC, C-tick</li>
-                            </section>
+                        <v-card-title>Informations générales</v-card-title>
 
-                        </div>
-                        <div class="tab-pane fade" id="service-two">
+                        <v-row
+                            align="center"
+                            class="my-4"
+                        >
+                            <p class="grey--text mx-4">
+                                Note de notre clientèle : {{ product.rating }} / 5
+                            </p>
+                        </v-row>
 
-                            <section class="container">
+                        <v-chip
+                            class="white--text">
+                            <a :href="product.pdf">Fiche fournisseur</a>
+                        </v-chip>
 
-                            </section>
+                        <p class="my-4" v-html="product.description"></p>
 
-                        </div>
-                        <div class="tab-pane fade" id="service-three">
+                        <v-card-title>
+                            Certifications, normes et agréments
+                        </v-card-title>
+                        <p v-html="product.certification"></p>
 
-                        </div>
-                    </div>
-                    <hr>
-                </div>
-            </div>
-        </div>
+                        <h4 class="text-h4 my-3">A part de {{ product.price }} €ht</h4>
+
+                    </v-card-text>
+
+                    <v-divider class="mx-4"></v-divider>
+
+                    <v-card-text>
+                        <v-card-title>Informations complémentaires</v-card-title>
+                        <p class="my-4" v-html="product.detail"></p>
+                    </v-card-text>
+                </v-col>
+            </v-row>
+
+            <router-link
+                @click.native="$scrollToTop"
+                class="detail"
+                to="/catalogue">
+                <v-btn class="btn-product"
+                       type="button"
+                       color="#11a84b"
+                       text
+                >
+                    Retour au catalogue
+                </v-btn>
+            </router-link>
+
+        </v-container>
     </div>
 </template>
 
 <script>
+import LightJumbotron from "./subcomponents/LightJumbotron";
+
 export default {
     name: "Produit",
+    components: {LightJumbotron},
     props: {
         product: Object
     }
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 
-/*********************************************
-        		Theme Elements
-*********************************************/
+.product-pages {
 
-.gold{
-    color: #FFBF00;
+    .btn-product {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .btn-product:hover {
+        border-radius: 30% 40% 50% 70%;
+        border: solid 0.5px;
+        color: #11A84B;
+        background-color: #00A12C2A;
+    }
+
+    .detail {
+        text-decoration: none;
+    }
+
 }
-
-/*********************************************
-					PRODUCTS
-*********************************************/
-
-.product{
-    border: 1px solid #dddddd;
-    height: 321px;
-}
-
-.product>img{
-    max-width: 230px;
-}
-
-.product-rating{
-    font-size: 20px;
-    margin-bottom: 25px;
-}
-
-.product-title{
-    font-size: 20px;
-}
-
-.product-desc{
-    font-size: 14px;
-}
-
-.product-price{
-    font-size: 22px;
-}
-
-.product-stock{
-    color: #74DF00;
-    font-size: 20px;
-    margin-top: 10px;
-}
-
-.product-info{
-    margin-top: 50px;
-}
-
-/*********************************************
-					VIEW
-*********************************************/
-
-.content-wrapper {
-    max-width: 1140px;
-    background: #fff;
-    margin: 0 auto;
-    margin-top: 25px;
-    margin-bottom: 10px;
-    border: 0px;
-    border-radius: 0px;
-}
-
-.container-fluid{
-    max-width: 1140px;
-    margin: 0 auto;
-}
-
-.view-wrapper {
-    float: right;
-    max-width: 70%;
-    margin-top: 25px;
-}
-
-.container {
-    padding-left: 0px;
-    padding-right: 0px;
-    max-width: 100%;
-}
-
-/*********************************************
-				ITEM
-*********************************************/
-
-.service1-items {
-    padding: 0px 0 0px 0;
-    float: left;
-    position: relative;
-    overflow: hidden;
-    max-width: 100%;
-    height: 321px;
-    width: 130px;
-}
-
-.service1-item {
-    height: 107px;
-    width: 120px;
-    display: block;
-    float: left;
-    position: relative;
-    padding-right: 20px;
-    border-right: 1px solid #DDD;
-    border-top: 1px solid #DDD;
-    border-bottom: 1px solid #DDD;
-}
-
-.service1-item > img {
-    max-height: 110px;
-    max-width: 110px;
-    opacity: 0.6;
-    transition: all .2s ease-in;
-    -o-transition: all .2s ease-in;
-    -moz-transition: all .2s ease-in;
-    -webkit-transition: all .2s ease-in;
-}
-
-.service1-item > img:hover {
-    cursor: pointer;
-    opacity: 1;
-}
-
-.service-image-left {
-    padding-right: 50px;
-}
-
-.service-image-right {
-    padding-left: 50px;
-}
-
-.service-image-left > center > img,.service-image-right > center > img{
-    max-height: 155px;
-}
-
 </style>

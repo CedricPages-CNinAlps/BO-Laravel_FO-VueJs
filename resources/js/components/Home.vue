@@ -10,10 +10,10 @@
             :title="jumbo.title"
             :content="jumbo.content"/>
 
-<!--        <Slider-->
-<!--            v-for="slider in sliders"-->
-<!--            :key="slider.id"-->
-<!--        />-->
+        <Slider
+            class="slider"
+            :products="productsList"
+        />
 
         <BlocContent
             v-for="content in contentsList"
@@ -74,12 +74,14 @@ export default {
         this.$store.dispatch('loadJumbotronsList');
         this.$store.dispatch('loadContentsList');
         this.$store.dispatch('loadArticlesList');
+        this.$store.dispatch('loadProductsList');
     },
     computed: {
         ...mapState([
             'jumbotronsList',
             'contentsList',
             'articlesList',
+            'productsList'
         ])
     }
 }
@@ -92,6 +94,10 @@ export default {
     flex-wrap: wrap;
     flex-direction: row;
     justify-content: space-between;
+}
+
+.slider{
+    padding-bottom: 40px;
 }
 
 </style>
