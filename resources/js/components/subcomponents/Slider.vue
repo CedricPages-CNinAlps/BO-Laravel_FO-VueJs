@@ -19,7 +19,7 @@
                      v-html="product.name"></div>
 
                 <v-row>
-                    <v-col>
+                    <v-col class="slider-image">
                         <router-link
                             @click.native="$scrollToTop"
                             class="detail"
@@ -34,13 +34,13 @@
                                 contain
                                 :src="product.src"
                                 :alt="product.alt"
-                                max-width="500"
                                 max-height="300"
                                 align="center"/>
                         </router-link>
                     </v-col>
 
                     <v-col
+                        class="slider-content"
                         align="center"
                     >
                         <div class="display-1">
@@ -103,6 +103,10 @@ export default {
     margin-top: 20px;
     margin-bottom: 40px;
 
+    .slider-content, .slider-image{
+        width: 50%;
+    }
+
     .button-slider {
         color: white;
     }
@@ -112,7 +116,7 @@ export default {
     }
 
     .title-slider {
-        padding-top: 80px;
+        padding-top: 60px;
     }
 }
 
