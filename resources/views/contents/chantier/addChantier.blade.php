@@ -22,7 +22,13 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <x-label for="agence" class="form-label">Agence distributrice</x-label>
-                        <x-input type="text" class="form-control" name="agence" placeholder="Agence distributrice" required></x-input>
+                        <select name="agence" id="agence" class="up rounded-md shadow-md" required>
+                            <option value="">Choisir le distributeur .....</option>
+                            <option value="CMO">Agence CMO</option>
+                            <option value="DMO">Agence DMO</option>
+                            <option value="EMO">Agence EMO</option>
+                            <option value="le Groupe MO">Groupe MO</option>
+                        </select>
                     </div>
 
                     <div class="col-sm-6">
@@ -31,16 +37,19 @@
                                  required></x-input>
                     </div>
 
-                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></u></p>
+                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/"  target="_blank">Coordonnées GPS
+                                France</a></u></p>
 
                     <div class="col-sm-6">
                         <x-label for="latitude" class="form-label">Latitude</x-label>
-                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude" required></x-input>
+                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude"
+                                 required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="longitude" class="form-label">Longitude</x-label>
-                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude" required></x-input>
+                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude"
+                                 required></x-input>
                     </div>
 
                 </div>

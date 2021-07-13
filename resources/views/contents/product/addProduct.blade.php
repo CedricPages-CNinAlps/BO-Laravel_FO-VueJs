@@ -33,19 +33,43 @@
 
                     <div class="col-sm-6">
                         <x-label for="src" class="form-label">Lien image principale</x-label>
-                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale" required/>
+                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"
+                                 required/>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="alt" class="form-label">Description de l'image principale</x-label>
-                        <x-input type="text" class="form-control" name="alt" placeholder="Description de l'image principale" required/>
+                        <x-input type="text" class="form-control" name="alt"
+                                 placeholder="Description de l'image principale" required/>
                     </div>
 
-                    <div class="col-sm-12">
+                    <div class="col-sm-9">
                         <x-label for="description" class="form-label">Description du produit</x-label>
-                        <textarea type="textarea" class="form-control" name="description" placeholder="Description du produit" required
-                                  style="height: 100px; max-width: 1300px">
+                        <textarea type="textarea" class="form-control" name="description"
+                                  placeholder="Description du produit" required
+                                  style="height: 350px; max-width: 1300px">
                         </textarea>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <x-label class="form-label">Utilisation du bloc</x-label>
+                        <div style="text-align: left; font-size: 14px">Vous pouvez utiliser dans cette partie des
+                            balises de mise en forme HTML, en y entourant le texte voulu. <br><br>
+                            <ul>
+                                <li><u>Texte en gras :</u> &lt;strong&gt; <strong>Gras</strong> &lt;/strong&gt;</li>
+                                <li><u>Texte en italique :</u> &lt;i&gt; <i>Italique</i> &lt;/i&gt;</li>
+                                <li><u>Texte en souligné :</u> &lt;u&gt; <u>Souligné</u> &lt;/u&gt;</li>
+                                <li><u>Faire une liste :</u>
+                                    <blockquote>&lt;ul&gt;
+                                        <ul>
+                                            <li>&lt;li&gt; Point 1 &lt;/li&gt;</li>
+                                            <li>&lt;li&gt; Point ... &lt;/li&gt;</li>
+                                        </ul> &lt;/ul&gt;
+                                    </blockquote>
+                                </li>
+                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>
+                            </ul>
+                        </div>
                     </div>
 
                 </div>
@@ -66,31 +90,55 @@
 
                     <div class="col-sm-6">
                         <x-label for="price" class="form-label">Tarif en €HT</x-label>
-                        <x-input type="number" step=".01" min="0" class="form-control" name="price" placeholder="Tarif en €HT" />
+                        <x-input type="number" step=".01" min="0" class="form-control" name="price"
+                                 placeholder="Tarif en €HT"/>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="rating" class="form-label">Evaluation client /5</x-label>
-                        <x-input type="number" step=".5" min="0" max="5" value="2.5" class="form-control" name="rating" placeholder="Note /5" />
+                        <x-input type="number" step=".5" min="0" max="5" value="2.5" class="form-control" name="rating"
+                                 placeholder="Note /5"/>
                     </div>
 
                     <div class="col-sm-12">
                         <x-label for="pdf" class="form-label">Lien vers PDF fornisseur</x-label>
-                        <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......" />
+                        <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......"/>
                     </div>
 
                     <div class="col-sm-12">
                         <x-label for="certification" class="form-label">Certifications / Normes / Agréments</x-label>
-                        <x-input type="text" class="form-control" name="certification" placeholder="Certification / Normes / Agréments" />
+                        <x-input type="text" class="form-control" name="certification"
+                                 placeholder="Certification / Normes / Agréments"/>
                     </div>
 
-                    <div class="col-sm-12">
+                    <div class="col-sm-9">
                         <x-label for="detail" class="form-label">Informations complémentaires</x-label>
-                        <textarea type="textarea" class="form-control" name="detail" placeholder="Informations complémentaires" required
+                        <textarea type="textarea" class="form-control" name="detail"
+                                  placeholder="Informations complémentaires" required
                                   style="height: 400px; max-width: 1300px">
                         </textarea>
                     </div>
 
+                    <div class="col-sm-3">
+                        <x-label class="form-label">Utilisation du bloc</x-label>
+                        <div style="text-align: left; font-size: 14px">Vous pouvez utiliser dans cette partie des
+                            balises de mise en forme HTML, en y entourant le texte voulu. <br><br>
+                            <ul>
+                                <li><u>Texte en gras :</u> &lt;strong&gt; <strong>Gras</strong> &lt;/strong&gt;</li>
+                                <li><u>Texte en italique :</u> &lt;i&gt; <i>Italique</i> &lt;/i&gt;</li>
+                                <li><u>Texte en souligné :</u> &lt;u&gt; <u>Souligné</u> &lt;/u&gt;</li>
+                                <li><u>Faire une liste :</u>
+                                    <blockquote>&lt;ul&gt;
+                                        <ul>
+                                            <li>&lt;li&gt; Point 1 &lt;/li&gt;</li>
+                                            <li>&lt;li&gt; Point ... &lt;/li&gt;</li>
+                                        </ul> &lt;/ul&gt;
+                                    </blockquote>
+                                </li>
+                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
 
                 <hr class="my-5">
@@ -104,12 +152,14 @@
                     @for($i = 1; $i <= 4; $i++)
                         <div class="col-sm-6">
                             <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }}</x-label>
-                            <x-input type="text" class="form-control" name="src{{ $i }}" placeholder="Image n° {{ $i }}" />
+                            <x-input type="text" class="form-control" name="src{{ $i }}"
+                                     placeholder="Image n° {{ $i }}"/>
                         </div>
 
                         <div class="col-sm-6">
                             <x-label for="alt{{ $i }}" class="form-label">Description image n°{{ $i }}</x-label>
-                            <x-input type="text" class="form-control" name="alt{{ $i }}" placeholder="Description image n° {{ $i }}" />
+                            <x-input type="text" class="form-control" name="alt{{ $i }}"
+                                     placeholder="Description image n° {{ $i }}"/>
                         </div>
                     @endfor
 

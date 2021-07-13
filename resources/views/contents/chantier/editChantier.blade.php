@@ -26,8 +26,13 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <h5>Agence distributrice</h5>
-                        <x-input type="text" class="form-control" name="agence" placeholder="Agence distributrice"
-                                 value="{{$editChantier['agence']}}" required></x-input>
+                        <select name="agence" id="agence" class="up rounded-md shadow-md">
+                            <option value="{{$editChantier['agence']}}">{{$editChantier['agence']}}</option>
+                            <option value="CMO">Agence CMO</option>
+                            <option value="DMO">Agence DMO</option>
+                            <option value="EMO">Agence EMO</option>
+                            <option value="le Groupe MO">Groupe MO</option>
+                        </select>
                     </div>
 
                     <div class="col-sm-6">

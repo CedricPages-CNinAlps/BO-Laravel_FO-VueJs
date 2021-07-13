@@ -22,9 +22,6 @@
             text-align: center;
         }
 
-    </style>
-
-    <style>
         body {
             font-family: 'Nunito', sans-serif;
         }
@@ -50,9 +47,9 @@
             @else
                 <a href="{{ route('login') }}" class="button btn btn-primary btn-lg">Log in</a>
 
-                @if (Route::has('register'))
-                    <a href="{{ route('register') }}" class="button btn btn-primary btn-lg">Register</a>
-                @endif
+{{--                @if (Route::has('register'))--}}
+{{--                    <a href="{{ route('register') }}" class="button btn btn-primary btn-lg">Register</a>--}}
+{{--                @endif--}}
         </div>
     @endauth
 

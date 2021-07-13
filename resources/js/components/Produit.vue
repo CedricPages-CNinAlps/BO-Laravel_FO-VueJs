@@ -6,7 +6,7 @@
         >
             <h1 class="text-h1 text-center">{{ product.name }}</h1>
 
-            <h3 class="my-4 text-h3 text-center">{{ product.brand }}</h3>
+            <h3 class="my-4 text-h3 text-center"> Marque : {{ product.brand }}</h3>
 
             <v-rating
                 align="center"

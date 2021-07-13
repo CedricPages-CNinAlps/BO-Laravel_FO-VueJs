@@ -20,16 +20,37 @@
                     Informations générales
                 </h2>
                 <div class="row g-3">
-                    <div class="col-sm-6">
+                    <div class="col-sm-12">
                         <x-label for="name" class="form-label">Nom de l'activité</x-label>
                         <x-input type="text" class="form-control" name="name" placeholder="Nom de l'activité" required></x-input>
                     </div>
 
-                    <div class="col-sm-6">
+                    <div class="col-sm-9">
                         <x-label for="description" class="form-label">Description
                         </x-label>
-                        <x-input type="text" class="form-control" name="description" placeholder="Description"
-                                 required></x-input>
+                        <textarea type="text" class="form-control" name="description" placeholder="Description"
+                                 required style="height: 350px"></textarea>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <x-label class="form-label">Utilisation du bloc</x-label>
+                        <div style="text-align: left; font-size: 14px">Vous pouvez utiliser dans cette partie des
+                            balises de mise en forme HTML, en y entourant le texte voulu. <br><br>
+                            <ul>
+                                <li><u>Texte en gras :</u> &lt;strong&gt; <strong>Gras</strong> &lt;/strong&gt;</li>
+                                <li><u>Texte en italique :</u> &lt;i&gt; <i>Italique</i> &lt;/i&gt;</li>
+                                <li><u>Texte en souligné :</u> &lt;u&gt; <u>Souligné</u> &lt;/u&gt;</li>
+                                <li><u>Faire une liste :</u>
+                                    <blockquote>&lt;ul&gt;
+                                        <ul>
+                                            <li>&lt;li&gt; Point 1 &lt;/li&gt;</li>
+                                            <li>&lt;li&gt; Point ... &lt;/li&gt;</li>
+                                        </ul> &lt;/ul&gt;
+                                    </blockquote>
+                                </li>
+                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>
+                            </ul>
+                        </div>
                     </div>
 
                 </div>

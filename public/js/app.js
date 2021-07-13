@@ -10892,7 +10892,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".product-bloc[data-v-339ff417] {\n  margin-top: 20px;\n  margin-bottom: 20px;\n}\n.product-bloc .title-product[data-v-339ff417] {\n  height: 150px;\n  justify-content: center;\n  text-align: center;\n}\n.product-bloc .rating[data-v-339ff417] {\n  justify-content: center;\n}\n.product-bloc .brand[data-v-339ff417] {\n  justify-content: center;\n  text-align: center;\n}\n.product-bloc .description[data-v-339ff417] {\n  justify-content: center;\n  text-align: justify;\n}\n.product-bloc .button-product[data-v-339ff417] {\n  display: flex;\n  justify-content: center;\n  padding-bottom: 10px;\n  padding-top: 10px;\n}\n.product-bloc .btn-product[data-v-339ff417]:hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11A84B;\n  background-color: #00A12C2A;\n}\n.product-bloc .detail[data-v-339ff417] {\n  text-decoration: none;\n}\n@media only screen and (min-width: 800px) {\n.product-bloc .product-bloc[data-v-339ff417] {\n    max-width: 350px !important;\n}\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".product-bloc[data-v-339ff417] {\n  margin-top: 20px;\n  margin-bottom: 20px;\n}\n.product-bloc .title-product[data-v-339ff417] {\n  height: 150px;\n  justify-content: center;\n  text-align: center;\n}\n.product-bloc .rating[data-v-339ff417] {\n  justify-content: center;\n}\n.product-bloc .brand[data-v-339ff417] {\n  justify-content: center;\n  text-align: center;\n}\n.product-bloc .description[data-v-339ff417] {\n  justify-content: center;\n  text-align: justify;\n  height: 155px;\n}\n.product-bloc .button-product[data-v-339ff417] {\n  display: flex;\n  justify-content: center;\n  padding-bottom: 10px;\n  padding-top: 10px;\n}\n.product-bloc .btn-product[data-v-339ff417]:hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11A84B;\n  background-color: #00A12C2A;\n}\n.product-bloc .detail[data-v-339ff417] {\n  text-decoration: none;\n}\n@media only screen and (min-width: 800px) {\n.product-bloc .product-bloc[data-v-339ff417] {\n    max-width: 350px !important;\n}\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -60286,7 +60286,7 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("h3", { staticClass: "my-4 text-h3 text-center" }, [
-            _vm._v(_vm._s(_vm.product.brand))
+            _vm._v(" Marque : " + _vm._s(_vm.product.brand))
           ]),
           _vm._v(" "),
           _c("v-rating", {

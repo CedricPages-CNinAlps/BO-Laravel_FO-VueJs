@@ -72,6 +72,15 @@
                 padding-top: 30px;
             }
 
+            ul{
+                list-style-type: circle;
+                margin-left: 20px;
+            }
+
+            blockquote{
+                margin-left: 20px;
+            }
+
         </style>
     </head>
     <body class="font-sans antialiased">

@@ -109,6 +109,7 @@ export default {
     .description{
         justify-content: center;
         text-align: justify;
+        height: 155px;
     }
 
     .button-product {

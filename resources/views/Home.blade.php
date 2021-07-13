@@ -15,6 +15,16 @@
     <!-- Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
+    <style>
+        ul{
+            list-style-type: circle;
+            margin-left: 100px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+
 </head>
 
 <body>
