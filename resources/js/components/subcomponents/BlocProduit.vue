@@ -28,8 +28,8 @@
 
         <v-card-text>
             <v-row
-                align="center rating"
-                class="mx-0"
+                align="center"
+                class="mx-0 rating"
             >
                 <v-rating
                     class="rating"

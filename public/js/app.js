@@ -4632,7 +4632,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   },
   data: function data() {
     return {
-      idPage: 1
+      idPage: 1,
+      limitSlider: 4,
+      limitArticle: 3
     };
   },
   beforeCreate: function beforeCreate() {
@@ -4641,7 +4643,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.$store.dispatch('loadArticlesList');
     this.$store.dispatch('loadProductsList');
   },
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_5__.mapState)(['jumbotronsList', 'contentsList', 'articlesList', 'productsList']))
+  computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_5__.mapState)(['jumbotronsList', 'contentsList', 'articlesList', 'productsList'])), {}, {
+    sliderProductsLimit: function sliderProductsLimit() {
+      return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList;
+    },
+    sliderArticlesLimit: function sliderArticlesLimit() {
+      return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList;
+    }
+  })
 });
 
 /***/ }),
@@ -5187,7 +5196,7 @@ __webpack_require__.r(__webpack_exports__);
       center: [45.38648711959771, 5.737524783481884],
       bounds: null,
       circle: {
-        radius: 2.5,
+        radius: 4,
         colorEMO: '#F04923',
         colorCMO: '#FED332',
         colorDMO: '#DAC029',
@@ -5776,10 +5785,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Slider",
   props: {
-    products: Object
+    products: Array
   }
 });
 
@@ -59351,21 +59363,13 @@ var render = function() {
         { staticClass: "section-articles" },
         [
           _vm._l(_vm.contentsList, function(content) {
-            return _c("BlocContent", {
-              directives: [
-                {
-                  name: "show",
-                  rawName: "v-show",
-                  value:
-                    content.header_onglets_id === _vm.idPage &&
-                    content.position === "top",
-                  expression:
-                    "content.header_onglets_id === idPage && content.position === 'top'"
-                }
-              ],
-              key: content.id,
-              attrs: { content: content.content, title: content.titre_h2 }
-            })
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "top"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 }
+                })
+              : _vm._e()
           }),
           _vm._v(" "),
           _vm._l(_vm.articlesList, function(article) {
@@ -59435,21 +59439,13 @@ var render = function() {
         { staticClass: "section-map-agency" },
         [
           _vm._l(_vm.contentsList, function(content) {
-            return _c("BlocContent", {
-              directives: [
-                {
-                  name: "show",
-                  rawName: "v-show",
-                  value:
-                    content.header_onglets_id === _vm.idPage &&
-                    content.position === "top",
-                  expression:
-                    "content.header_onglets_id === idPage && content.position === 'top'"
-                }
-              ],
-              key: content.id,
-              attrs: { content: content.content, title: content.titre_h2 }
-            })
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "top"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 }
+                })
+              : _vm._e()
           }),
           _vm._v(" "),
           _c("BlocMap", {
@@ -59466,21 +59462,13 @@ var render = function() {
         { staticClass: "section-agency" },
         [
           _vm._l(_vm.contentsList, function(content) {
-            return _c("BlocContent", {
-              directives: [
-                {
-                  name: "show",
-                  rawName: "v-show",
-                  value:
-                    content.header_onglets_id === _vm.idPage &&
-                    content.position === "center",
-                  expression:
-                    "content.header_onglets_id === idPage && content.position === 'center'"
-                }
-              ],
-              key: content.id,
-              attrs: { content: content.content, title: content.titre_h2 }
-            })
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "center"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 }
+                })
+              : _vm._e()
           }),
           _vm._v(" "),
           _vm._l(_vm.agencesList, function(agence) {
@@ -59507,21 +59495,13 @@ var render = function() {
       ),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
-        return _c("BlocContent", {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value:
-                content.header_onglets_id === _vm.idPage &&
-                content.position === "bottom",
-              expression:
-                "content.header_onglets_id === idPage && content.position === 'bottom'"
-            }
-          ],
-          key: content.id,
-          attrs: { content: content.content, title: content.titre_h2 }
-        })
+        return content.header_onglets_id === _vm.idPage &&
+          content.position === "bottom"
+          ? _c("BlocContent", {
+              key: content.titre_h2,
+              attrs: { content: content.content, title: content.titre_h2 }
+            })
+          : _vm._e()
       })
     ],
     2
@@ -59671,21 +59651,13 @@ var render = function() {
       }),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
-        return _c("BlocContent", {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value:
-                content.header_onglets_id === _vm.idPage &&
-                content.position === "top",
-              expression:
-                "content.header_onglets_id === idPage && content.position === 'top'"
-            }
-          ],
-          key: content.id,
-          attrs: { content: content.content, title: content.titre_h2 }
-        })
+        return content.header_onglets_id === _vm.idPage &&
+          content.position === "top"
+          ? _c("BlocContent", {
+              key: content.titre_h2,
+              attrs: { content: content.content, title: content.titre_h2 }
+            })
+          : _vm._e()
       }),
       _vm._v(" "),
       _c(
@@ -59701,39 +59673,23 @@ var render = function() {
       ),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
-        return _c("BlocContent", {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value:
-                content.header_onglets_id === _vm.idPage &&
-                content.position === "center",
-              expression:
-                "content.header_onglets_id === idPage && content.position === 'center'"
-            }
-          ],
-          key: content.id,
-          attrs: { content: content.content, title: content.titre_h2 }
-        })
+        return content.header_onglets_id === _vm.idPage &&
+          content.position === "center"
+          ? _c("BlocContent", {
+              key: content.titre_h2,
+              attrs: { content: content.content, title: content.titre_h2 }
+            })
+          : _vm._e()
       }),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
-        return _c("BlocContent", {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value:
-                content.header_onglets_id === _vm.idPage &&
-                content.position === "bottom",
-              expression:
-                "content.header_onglets_id === idPage && content.position === 'bottom'"
-            }
-          ],
-          key: content.id,
-          attrs: { content: content.content, title: content.titre_h2 }
-        })
+        return content.header_onglets_id === _vm.idPage &&
+          content.position === "bottom"
+          ? _c("BlocContent", {
+              key: content.titre_h2,
+              attrs: { content: content.content, title: content.titre_h2 }
+            })
+          : _vm._e()
       })
     ],
     2
@@ -60099,21 +60055,13 @@ var render = function() {
         { staticClass: "section-team" },
         [
           _vm._l(_vm.contentsList, function(content) {
-            return _c("BlocContent", {
-              directives: [
-                {
-                  name: "show",
-                  rawName: "v-show",
-                  value:
-                    content.header_onglets_id === _vm.idPage &&
-                    content.position === "top",
-                  expression:
-                    "content.header_onglets_id === idPage && content.position === 'top'"
-                }
-              ],
-              key: content.id,
-              attrs: { content: content.content, title: content.titre_h2 }
-            })
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "top"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 }
+                })
+              : _vm._e()
           }),
           _vm._v(" "),
           _vm._l(_vm.teamsList, function(team) {
@@ -60139,21 +60087,13 @@ var render = function() {
         { staticClass: "section-activity" },
         [
           _vm._l(_vm.contentsList, function(content) {
-            return _c("BlocContent", {
-              directives: [
-                {
-                  name: "show",
-                  rawName: "v-show",
-                  value:
-                    content.header_onglets_id === _vm.idPage &&
-                    content.position === "center",
-                  expression:
-                    "content.header_onglets_id === idPage && content.position === 'center'"
-                }
-              ],
-              key: content.id,
-              attrs: { content: content.content, title: content.titre_h2 }
-            })
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "center"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 }
+                })
+              : _vm._e()
           }),
           _vm._v(" "),
           _vm._l(_vm.activitiesList, function(activity) {
@@ -60176,21 +60116,13 @@ var render = function() {
         { staticClass: "section-agency" },
         [
           _vm._l(_vm.contentsList, function(content) {
-            return _c("BlocContent", {
-              directives: [
-                {
-                  name: "show",
-                  rawName: "v-show",
-                  value:
-                    content.header_onglets_id === _vm.idPage &&
-                    content.position === "bottom",
-                  expression:
-                    "content.header_onglets_id === idPage && content.position === 'bottom'"
-                }
-              ],
-              key: content.id,
-              attrs: { content: content.content, title: content.titre_h2 }
-            })
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "bottom"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 }
+                })
+              : _vm._e()
           }),
           _vm._v(" "),
           _vm._l(_vm.agencesList, function(agence) {
@@ -60253,25 +60185,17 @@ var render = function() {
       _vm._v(" "),
       _c("Slider", {
         staticClass: "slider",
-        attrs: { products: _vm.productsList }
+        attrs: { products: _vm.sliderProductsLimit }
       }),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
-        return _c("BlocContent", {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value:
-                content.header_onglets_id === _vm.idPage &&
-                content.position === "top",
-              expression:
-                "content.header_onglets_id === idPage && content.position === 'top'"
-            }
-          ],
-          key: content.id,
-          attrs: { content: content.content, title: content.titre_h2 }
-        })
+        return content.header_onglets_id === _vm.idPage &&
+          content.position === "top"
+          ? _c("BlocContent", {
+              key: content.titre_h2,
+              attrs: { content: content.content, title: content.titre_h2 }
+            })
+          : _vm._e()
       }),
       _vm._v(" "),
       _c("LightJumbotron", {
@@ -60281,7 +60205,7 @@ var render = function() {
       _c(
         "v-container",
         { staticClass: "section-articles" },
-        _vm._l(_vm.articlesList, function(article) {
+        _vm._l(_vm.sliderArticlesLimit, function(article) {
           return _c("BlocArticleSynthese", {
             key: article.id,
             attrs: {
@@ -60299,39 +60223,23 @@ var render = function() {
       ),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
-        return _c("BlocContent", {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value:
-                content.header_onglets_id === _vm.idPage &&
-                content.position === "center",
-              expression:
-                "content.header_onglets_id === idPage && content.position === 'center'"
-            }
-          ],
-          key: content.id,
-          attrs: { content: content.content, title: content.titre_h2 }
-        })
+        return content.header_onglets_id === _vm.idPage &&
+          content.position === "center"
+          ? _c("BlocContent", {
+              key: content.titre_h2,
+              attrs: { content: content.content, title: content.titre_h2 }
+            })
+          : _vm._e()
       }),
       _vm._v(" "),
       _vm._l(_vm.contentsList, function(content) {
-        return _c("BlocContent", {
-          directives: [
-            {
-              name: "show",
-              rawName: "v-show",
-              value:
-                content.header_onglets_id === _vm.idPage &&
-                content.position === "bottom",
-              expression:
-                "content.header_onglets_id === idPage && content.position === 'bottom'"
-            }
-          ],
-          key: content.id,
-          attrs: { content: content.content, title: content.titre_h2 }
-        })
+        return content.header_onglets_id === _vm.idPage &&
+          content.position === "bottom"
+          ? _c("BlocContent", {
+              key: content.titre_h2,
+              attrs: { content: content.content, title: content.titre_h2 }
+            })
+          : _vm._e()
       })
     ],
     2
@@ -61025,7 +60933,7 @@ var render = function() {
                       : chantier.agence === "EMO"
                       ? _vm.circle.colorEMO
                       : _vm.circle.colorMO,
-                  fillOpacity: "1"
+                  fillOpacity: 1
                 }
               },
               [
@@ -61041,7 +60949,7 @@ var render = function() {
             return _c(
               "LMarker",
               {
-                key: agency.id,
+                key: agency.name,
                 attrs: { "lat-lng": [agency.latitude, agency.longitude] }
               },
               [
@@ -61207,7 +61115,7 @@ var render = function() {
         [
           _c(
             "v-row",
-            { staticClass: "mx-0", attrs: { align: "center rating" } },
+            { staticClass: "mx-0 rating", attrs: { align: "center" } },
             [
               _c("v-rating", {
                 staticClass: "rating",
@@ -61899,12 +61807,14 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "v-container",
+    { attrs: { id: "slider" } },
     [
       _c(
         "v-carousel",
         {
           staticClass: "carousel",
           attrs: {
+            align: "center",
             cycle: "",
             height: "350",
             "max-width": "1000",
@@ -61936,8 +61846,8 @@ var render = function() {
                             to: {
                               name: "produit",
                               params: {
-                                id: _vm.id,
-                                url_title: _vm.url_title,
+                                id: product.id,
+                                urlProduct: product.urlProduct,
                                 product: product
                               }
                             }
@@ -61954,6 +61864,7 @@ var render = function() {
                               contain: "",
                               src: product.src,
                               alt: product.alt,
+                              "max-width": "500",
                               "max-height": "300",
                               align: "center"
                             }
@@ -61967,7 +61878,7 @@ var render = function() {
                   _vm._v(" "),
                   _c(
                     "v-col",
-                    { attrs: { align: "left" } },
+                    { attrs: { align: "center" } },
                     [
                       _c(
                         "div",
@@ -62009,8 +61920,8 @@ var render = function() {
                             to: {
                               name: "produit",
                               params: {
-                                id: _vm.id,
-                                url_title: _vm.url_title,
+                                id: product.id,
+                                urlProduct: product.urlProduct,
                                 product: product
                               }
                             }

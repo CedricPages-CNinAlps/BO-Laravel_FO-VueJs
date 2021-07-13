@@ -1,7 +1,9 @@
 <template>
-    <v-container>
+    <v-container id="slider">
         <v-carousel
             class="carousel"
+            align="center"
+
             cycle
             height="350"
             max-width="1000"
@@ -24,21 +26,22 @@
                             :to="{
                     name:'produit',
                     params:{
-                        id:id,
-                        url_title:url_title,
+                        id:product.id,
+                        urlProduct:product.urlProduct,
                         product:product
                     }}">
                             <v-img
                                 contain
                                 :src="product.src"
                                 :alt="product.alt"
+                                max-width="500"
                                 max-height="300"
                                 align="center"/>
                         </router-link>
                     </v-col>
 
                     <v-col
-                        align="left"
+                        align="center"
                     >
                         <div class="display-1">
                             <div class="title-slider" v-html="product.brand"></div>
@@ -62,8 +65,8 @@
                             :to="{
                     name:'produit',
                     params:{
-                        id:id,
-                        url_title:url_title,
+                        id:product.id,
+                        urlProduct:product.urlProduct,
                         product:product
                     }}">
                             <v-btn
@@ -89,7 +92,7 @@
 export default {
     name: "Slider",
     props: {
-        products: Object
+        products: Array
     }
 }
 </script>

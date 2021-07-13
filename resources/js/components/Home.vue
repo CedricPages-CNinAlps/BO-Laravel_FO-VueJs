@@ -12,13 +12,13 @@
 
         <Slider
             class="slider"
-            :products="productsList"
+            :products="sliderProductsLimit"
         />
 
         <BlocContent
             v-for="content in contentsList"
-            :key="content.id"
-            v-show="content.header_onglets_id === idPage && content.position === 'top'"
+            :key="content.titre_h2"
+            v-if="content.header_onglets_id === idPage && content.position === 'top'"
             :content="content.content"
             :title="content.titre_h2"/>
 
@@ -26,7 +26,7 @@
 
         <v-container class="section-articles">
             <BlocArticleSynthese
-                v-for="article in articlesList"
+                v-for="article in sliderArticlesLimit"
                 :key="article.id"
                 :title="article.name"
                 :abstract="article.abstract"
@@ -40,15 +40,15 @@
 
         <BlocContent
             v-for="content in contentsList"
-            :key="content.id"
-            v-show="content.header_onglets_id === idPage && content.position === 'center'"
+            :key="content.titre_h2"
+            v-if="content.header_onglets_id === idPage && content.position === 'center'"
             :content="content.content"
             :title="content.titre_h2"/>
 
         <BlocContent
             v-for="content in contentsList"
-            :key="content.id"
-            v-show="content.header_onglets_id === idPage && content.position === 'bottom'"
+            :key="content.titre_h2"
+            v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
             :content="content.content"
             :title="content.titre_h2"/>
 
@@ -69,6 +69,8 @@ export default {
     components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese},
     data: () => ({
         idPage: 1,
+        limitSlider: 4,
+        limitArticle: 3,
     }),
     beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');
@@ -82,7 +84,13 @@ export default {
             'contentsList',
             'articlesList',
             'productsList'
-        ])
+        ]),
+        sliderProductsLimit(){
+            return this.limitSlider ? this.productsList.slice(0,this.limitSlider) : this.productsList
+        },
+        sliderArticlesLimit(){
+            return this.limitArticle ? this.articlesList.slice(0,this.limitArticle) : this.articlesList
+        },
     }
 }
 </script>

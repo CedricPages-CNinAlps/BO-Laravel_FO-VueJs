@@ -10,13 +10,13 @@
                 :radius="circle.radius"
                 :color='chantier.agence === "CMO" ? circle.colorCMO : chantier.agence === "DMO" ? circle.colorDMO : chantier.agence === "EMO" ? circle.colorEMO : circle.colorMO '
                 :fillColor='chantier.agence === "CMO" ? circle.colorCMO : chantier.agence === "DMO" ? circle.colorDMO : chantier.agence === "EMO" ? circle.colorEMO : circle.colorMO '
-                fillOpacity="1"
+                :fillOpacity=1
             >
                 <LTooltip>Chantiers fournis par {{ chantier.agence }}</LTooltip>
             </LCircleMarker>
             <LMarker
                 v-for="agency in agencies"
-                :key=agency.id
+                :key=agency.name
                 :lat-lng="[agency.latitude, agency.longitude]">
                 <LTooltip>{{ agency.name }}</LTooltip>
                 <LPopup>
@@ -81,7 +81,7 @@ export default {
             center: [45.38648711959771, 5.737524783481884],
             bounds: null,
             circle: {
-                radius: 2.5,
+                radius: 4,
                 colorEMO: '#F04923',
                 colorCMO: '#FED332',
                 colorDMO: '#DAC029',
