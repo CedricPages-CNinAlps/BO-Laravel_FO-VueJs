@@ -3,10 +3,8 @@
         <v-carousel
             class="carousel"
             align="center"
-
             cycle
-            height="350"
-            max-width="1000"
+            max-height="300"
             hide-delimiter-background
         >
 
@@ -101,7 +99,7 @@ export default {
 
 .carousel {
     margin-top: 20px;
-    margin-bottom: 40px;
+    max-height: 400px;
 
     .slider-content, .slider-image{
         width: 50%;
