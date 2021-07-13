@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/employee/manage"
+        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/team/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Collaborateur {{$editEmployee['first_name']}} {{$editEmployee['last_name']}} édition</h1>

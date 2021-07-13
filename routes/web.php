@@ -153,8 +153,7 @@ Route::delete('/bo-groupe-mo/team/delete/{id}', [TeamController::class, 'destroy
     ->middleware(['auth'])->name('delete-team');
 
 /* Routes EMPLOYEES */
-Route::get('/bo-groupe-mo/employee/manage', [EmployeeController::class, 'manageEmployees'])
-    ->middleware(['auth'])->name('employees-manage');
+
 Route::get('/bo-groupe-mo/employee/add', [EmployeeController::class, 'create'])
     ->middleware(['auth'])->name('add-employee');
 Route::post('/bo-groupe-mo/employee/add', [EmployeeController::class, 'show'])
@@ -163,7 +162,7 @@ Route::get('/bo-groupe-mo/employee/edit/{id}', [EmployeeController::class, 'edit
     ->middleware(['auth'])->name('edit-employee');
 Route::put('/bo-groupe-mo/employee/update/{id}', [EmployeeController::class, 'update'])
     ->middleware(['auth']);
-Route::delete('/bo-groupe-mo/employee/delete/{id}', [EmployeeController::class, 'destroy'])
+Route::delete('/bo-groupe-mo/employee/delete/{id}', [TeamController::class, 'destroyEmployee'])
     ->middleware(['auth'])->name('delete-employee');
 
 /* Routes CHANTIERS */

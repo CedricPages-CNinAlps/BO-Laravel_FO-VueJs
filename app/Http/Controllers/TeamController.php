@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Employee;
 use App\Models\Team;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -19,7 +20,8 @@ class TeamController extends Controller
     public function manageTeams()
     {
         $teams = Team::all();
-        return view('contents.team.manageTeams', ['teams' => $teams]);
+        $employees = Employee::all();
+        return view('contents.team.manageTeams', ['teams' => $teams, 'employees' => $employees]);
     }
 
     // Méthode pour appeler la page d'ajout
@@ -63,5 +65,12 @@ class TeamController extends Controller
         $deleteTeam = Team::find($id);
         $deleteTeam->delete();
         return view('contents.team.teamDelete', ['id' => $id]);
+    }
+
+    public function destroyEmployee($id)
+    {
+        $deleteEmployee = Employee::find($id);
+        $deleteEmployee->delete();
+        return redirect()->route('teams-manage');
     }
 }
