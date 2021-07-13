@@ -17,21 +17,12 @@ class EmployeeController extends Controller
         return response()->json($employees);
     }
 
-//    public function index2()
-//    {
-//        $employees = DB::table('employees')
-//            ->join('teams', 'employees.teams_id', '=', 'teams.id')
-//            ->select('employees.*', 'teams.id')
-//            ->get();
-//        return response()->json($employees);
-//    }
-
     // Méthode pour le back-officeEmployee
-    public function manageEmployees()
-    {
-        $employees = Employee::all();
-        return view('contents.employee.manageEmployees', ['employees' => $employees]);
-    }
+//    public function manageEmployees()
+//    {
+//        $employees = Employee::all();
+//        return view('contents.employee.manageEmployees', ['employees' => $employees]);
+//    }
 
     // Méthode pour appeler la page d'ajout
     public function create()
@@ -51,7 +42,7 @@ class EmployeeController extends Controller
         $newEmployee->img = $request->input('img');
         $newEmployee->alt = $request->input('alt');
         $newEmployee->save();
-        return view('contents.employee.addedEmployee', ['newEmployee' => $newEmployee]);
+        return redirect()->route('teams-manage');
     }
 
     // Méthode pour appeler la page d'édition
@@ -73,14 +64,14 @@ class EmployeeController extends Controller
         $updateEmployee->img = $request->input('img');
         $updateEmployee->alt = $request->input('alt');
         $updateEmployee->save();
-        return view('contents.employee.editedEmployee', ['updateEmployee' => $updateEmployee]);
+        return redirect()->route('teams-manage');
     }
 
     // Méthode de confirmation de suppression
-    public function destroy($id)
-    {
-        $deleteEmployee = Employee::find($id);
-        $deleteEmployee->delete();
-        return view('contents.employee.employeeDelete', ['id' => $id]);
-    }
+//    public function destroy($id)
+//    {
+//        $deleteEmployee = Employee::find($id);
+//        $deleteEmployee->delete();
+//        return redirect()->route('teams-manage');
+//    }
 }
