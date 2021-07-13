@@ -13,8 +13,8 @@
         <v-container class="section-articles">
             <BlocContent
                 v-for="content in contentsList"
-                :key="content.id"
-                v-show="content.header_onglets_id === idPage && content.position === 'top'"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'top'"
                 :content="content.content"
                 :title="content.titre_h2"/>
 
@@ -44,7 +44,7 @@ export default {
     name: "Actualite",
     components: {BlocContent, BlocArticleSynthese, Jumbotron},
     data: () => ({
-        idPage: 3,
+        idPage: 4,
     }),
     beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');

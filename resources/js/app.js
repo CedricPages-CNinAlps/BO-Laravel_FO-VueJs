@@ -32,6 +32,8 @@ import Actualite from "./components/Actualite";
 import Agences from "./components/Agences";
 import Contact from "./components/Contact";
 import Article from "./components/Article";
+import Produit from "./components/Produit";
+import Catalogue from "./components/Catalogue";
 
 const routes = [
     {path: '/', component: Home},
@@ -39,7 +41,9 @@ const routes = [
     {path: '/actualite', component: Actualite},
     {path: '/agences', component: Agences},
     {path: '/contact', component: Contact},
-    {path: '/actualite/:id/:urlSEO',name:"article", component:Article, props: true}
+    {path: '/catalogue', component: Catalogue},
+    {path: '/actualite/:urlSEO',name:"article", component:Article, props: true},
+    {path: '/catalogue/produit/:urlProduct',name:"produit", component:Produit, props: true}
 ];
 
 const router = new VueRouter({routes});

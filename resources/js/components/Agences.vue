@@ -13,8 +13,8 @@
             <v-container class="section-map-agency">
                 <BlocContent
                     v-for="content in contentsList"
-                    :key="content.id"
-                    v-show="content.header_onglets_id === idPage && content.position === 'top'"
+                    :key="content.titre_h2"
+                    v-if="content.header_onglets_id === idPage && content.position === 'top'"
                     :content="content.content"
                     :title="content.titre_h2"/>
 
@@ -30,8 +30,8 @@
 
                 <BlocContent
                     v-for="content in contentsList"
-                    :key="content.id"
-                    v-show="content.header_onglets_id === idPage && content.position === 'center'"
+                    :key="content.titre_h2"
+                    v-if="content.header_onglets_id === idPage && content.position === 'center'"
                     :content="content.content"
                     :title="content.titre_h2"/>
 
@@ -54,8 +54,8 @@
 
         <BlocContent
             v-for="content in contentsList"
-            :key="content.id"
-            v-show="content.header_onglets_id === idPage && content.position === 'bottom'"
+            :key="content.titre_h2"
+            v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
             :content="content.content"
             :title="content.titre_h2"/>
 
@@ -74,7 +74,7 @@ export default {
     name: "Agences",
     components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
-        idPage: 4,
+        idPage: 5,
     }),
     beforeCreate() {
         this.$store.dispatch('loadJumbotronsList');

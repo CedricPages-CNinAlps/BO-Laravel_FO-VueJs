@@ -57,6 +57,10 @@ return [
             'transport' => 'postmark',
         ],
 
+        'mailtrap' => [
+            'transport' => 'mailtrap',
+        ],
+
         'sendmail' => [
             'transport' => 'sendmail',
             'path' => '/usr/sbin/sendmail -bs',

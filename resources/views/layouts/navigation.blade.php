@@ -108,6 +108,41 @@
 
                 <div class="vr"></div>
 
+                <!-- Nav Bloc contenu -->
+                <div class="hidden sm:flex sm:items-center sm:ml-6">
+                    <x-dropdown align="center" width="48">
+                        <x-slot name="trigger">
+                            <button
+                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
+                                <div>
+                                    <svg fill="grey" xmlns="http://www.w3.org/2000/svg" id="outline" viewBox="0 0 512 512" width="48" height="48"><path d="M480,436.30615V392a7.98184,7.98184,0,0,0-2.87988-6.14453l.001-.001-.02539-.02124-.01318-.011L384,308.25366V24a8.00039,8.00039,0,0,0-8-8H136a8.00039,8.00039,0,0,0-8,8V308.25366L34.91748,385.82227l-.01318.011-.02539.02124.001.001A7.98184,7.98184,0,0,0,32,392v44.30615A31.99306,31.99306,0,1,0,80,464V432h48v4.30615A31.99306,31.99306,0,1,0,176,464V363.31445L219.31445,320h73.3711L336,363.31445V464a32,32,0,1,0,48-27.69385V432h48v32a32,32,0,1,0,48-27.69385ZM352,432h16v5.57812L355.71875,456H352ZM196.68555,64,176,84.68555V64ZM176,272V235.31445L219.31445,192h73.3711L336,235.31445V272Zm-32-80h16v80H144Zm0-32H368v16H144Zm192,52.68555L315.31445,192H336ZM176,192h20.68555L176,212.68555Zm176,0h16v80H352Zm16-48H352V64h16ZM336,84.68555,315.31445,64H336ZM292.68555,64,336,107.31445V144H176V107.31445L219.31445,64ZM160,144H144V64h16ZM128,384H62.0957L128,329.07983ZM48,400h80v16H48Zm96,32h16v24h-3.71875L144,437.57812Zm0-112h16v96H144Zm0-16V288H368v16Zm208,16h16v96H352Zm32,9.07983L449.9043,384H384ZM144,32H368V48H144ZM48,480a15.99436,15.99436,0,0,1-9.958-28.51514L49.34375,468.4375A7.99943,7.99943,0,0,0,56,472h5.835A15.99656,15.99656,0,0,1,48,480Zm16-24H60.28125L48,437.57812V432H64Zm80,24a15.99436,15.99436,0,0,1-9.958-28.51514l11.30176,16.95264A7.99943,7.99943,0,0,0,152,472h5.835A15.99656,15.99656,0,0,1,144,480Zm32-139.31445V320h20.68555ZM315.31445,320H336v20.68555ZM368,480a15.99656,15.99656,0,0,1-13.835-8H360a7.99943,7.99943,0,0,0,6.65625-3.5625L377.958,451.48486A15.99436,15.99436,0,0,1,368,480Zm16-80h80v16H384Zm80,32v5.57812L451.71875,456H448V432Zm0,48a15.99656,15.99656,0,0,1-13.835-8H456a7.99943,7.99943,0,0,0,6.65625-3.5625L473.958,451.48486A15.99436,15.99436,0,0,1,464,480Z"/></svg>
+                                    {{ __('Produits')  }}
+                                </div>
+
+                                <div class="ml-1">
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 20 20">
+                                        <path fill="grey"
+                                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        />
+                                    </svg>
+                                </div>
+                            </button>
+                        </x-slot>
+
+                        <x-slot name="content">
+                            <x-dropdown-link :href="route('products-manage')">
+                                {{ __('Manage produits') }}
+                            </x-dropdown-link>
+                            <x-dropdown-link :href="route('add-product')">
+                                {{ __('Nouveau produit') }}
+                            </x-dropdown-link>
+                        </x-slot>
+                    </x-dropdown>
+                </div>
+
+                <div class="vr"></div>
+
                 <!-- Nav Agence -->
                 <div class="hidden sm:flex sm:items-center sm:ml-6">
                         <x-dropdown align="center" width="48">
@@ -652,8 +687,22 @@
             </div>
             <div class="pt-4 pb-1 border-t border-gray-200">
                 <div class="mt-3 space-y-1">
+                    <x-responsive-nav-link :href="route('products-manage')">
+                        {{ __('Manage produits') }}
+                    </x-responsive-nav-link>
+                </div>
+            </div>
+            <div class="pt-4 pb-1 border-t border-gray-200">
+                <div class="mt-3 space-y-1">
                     <x-responsive-nav-link :href="route('agence-manage')">
                         {{ __('Manage agences') }}
+                    </x-responsive-nav-link>
+                </div>
+            </div>
+            <div class="pt-4 pb-1 border-t border-gray-200">
+                <div class="mt-3 space-y-1">
+                    <x-responsive-nav-link :href="route('chantiers-manage')">
+                        {{ __('Manage chantiers') }}
                     </x-responsive-nav-link>
                 </div>
             </div>
@@ -675,13 +724,6 @@
                 <div class="mt-3 space-y-1">
                     <x-responsive-nav-link :href="route('employees-manage')">
                         {{ __('Manage collaborateurs') }}
-                    </x-responsive-nav-link>
-                </div>
-            </div>
-            <div class="pt-4 pb-1 border-t border-gray-200">
-                <div class="mt-3 space-y-1">
-                    <x-responsive-nav-link :href="route('chantiers-manage')">
-                        {{ __('Manage chantiers') }}
                     </x-responsive-nav-link>
                 </div>
             </div>

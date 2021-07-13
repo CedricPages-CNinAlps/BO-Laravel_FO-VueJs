@@ -14,6 +14,8 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\JumbotronController;
+use App\Http\Controllers\ProductController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -37,6 +39,8 @@ Route::get('/footerItemsList', [FooterController::class, 'index']);
 Route::get('/footerLogosList', [FooterLogoController::class, 'index']);
 Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
 Route::get('/contentsList', [ContentController::class, 'index']);
+Route::get('/productsList', [ProductController::class, 'index']);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -222,5 +226,19 @@ Route::put('/bo-groupe-mo/content/update/{id}', [ContentController::class, 'upda
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/content/delete/{id}', [ContentController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-content');
+
+/* Routes PRODUCT */
+Route::get('/bo-groupe-mo/product/manage', [ProductController::class, 'manageProducts'])
+    ->middleware(['auth'])->name('products-manage');
+Route::get('/bo-groupe-mo/product/add', [ProductController::class, 'create'])
+    ->middleware(['auth'])->name('add-product');
+Route::post('/bo-groupe-mo/product/add', [ProductController::class, 'show'])
+    ->middleware(['auth'])->name('added-product');
+Route::get('/bo-groupe-mo/product/edit/{id}', [ProductController::class, 'edit'])
+    ->middleware(['auth'])->name('edit-product');
+Route::put('/bo-groupe-mo/product/update/{id}', [ProductController::class, 'update'])
+    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/product/delete/{id}', [ProductController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-product');
 
 require __DIR__.'/auth.php';

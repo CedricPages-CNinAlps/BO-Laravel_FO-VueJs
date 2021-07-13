@@ -161,7 +161,7 @@ export default {
     name: "Contact",
     components: {Jumbotron},
     data: () => ({
-        idPage: 5,
+        idPage: 6,
         valid: true,
         form: {
             company: '',
