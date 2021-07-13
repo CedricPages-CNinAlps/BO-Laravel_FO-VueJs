@@ -27,17 +27,24 @@
                         <div v-html="item.champs_11"></div>
                         <div v-html="item.champs_12"></div>
                     </v-col>
-                    <v-img
-                        contain
-                        class="img-footer"
+                    <div
+                        align="center"
                         v-for="logo in footerLogosList"
-                        :key="logo.id"
-                        v-if="logo.footers_id === item.id"
-                        :src="logo.srcLogo"
-                        :height="logo.heightLogo == null ? '150' : logo.heightLogo"
-                        :width="logo.widthLogo == null ? '200' : logo.widthLogo"
-                        :alt="logo.altLogo"
-                    />
+                        :key="logo.id">
+                        <v-img
+                            contain
+                            class="img-footer"
+
+                            v-if="logo.footers_id === item.id"
+                            :src="logo.srcLogo"
+                            :height="logo.heightLogo == null ? '150' : logo.heightLogo"
+                            :width="logo.widthLogo == null ? '200' : logo.widthLogo"
+                            :alt="logo.altLogo"
+                        />
+                        <p
+                            v-if="logo.footers_id === item.id"
+                            v-html="logo.nameLogo"></p>
+                    </div>
                     <v-img
                         contain
                         class="icon-footer"
@@ -93,7 +100,9 @@ export default {
     .img-footer {
         /*max-height: 250px;
         max-width: 250px;*/
-        margin: 10px;
+        margin-top: 10px;
+        margin-right: 40px !important;
+        margin-left: 40px !important;
         justify-content: center !important;
         align-items: center !important;
     }

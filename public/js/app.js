@@ -5446,6 +5446,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Footer",
@@ -10837,7 +10844,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".agency-bloc-detail[data-v-71ee0ea4] {\n  margin-top: 20px;\n  margin-bottom: 20px;\n}\n.agency-bloc-detail .name-agency-detail[data-v-71ee0ea4] {\n  display: flex;\n  justify-content: center;\n  padding-bottom: 10px;\n  padding-top: 10px;\n}\n.agency-bloc-detail .agency-detail[data-v-71ee0ea4] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n.agency-bloc-detail .agency-hours[data-v-71ee0ea4] {\n  padding-bottom: 10px;\n}\n@media only screen and (min-width: 800px) {\n.agency-bloc-detail .agency-bloc-detail[data-v-71ee0ea4] {\n    max-width: 350px !important;\n}\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".agency-bloc-detail[data-v-71ee0ea4] {\n  margin-top: 20px;\n  margin-bottom: 20px;\n}\n.agency-bloc-detail .name-agency-detail[data-v-71ee0ea4] {\n  display: flex;\n  justify-content: center;\n  padding-bottom: 10px;\n  padding-top: 10px;\n}\n.agency-bloc-detail .agency-detail[data-v-71ee0ea4] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n.agency-bloc-detail .agency-hours[data-v-71ee0ea4] {\n  padding-bottom: 10px;\n}\n@media only screen and (min-width: 800px) {\n.agency-bloc-detail .agency-bloc-detail[data-v-71ee0ea4] {\n    max-width: 450px !important;\n}\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -10933,7 +10940,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".footer[data-v-f4123142] {\n  margin-top: 20px;\n}\n.footer .footer-items[data-v-f4123142] {\n  background-color: #00A12C2A !important;\n  display: flex !important;\n  flex-wrap: wrap !important;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .footer-items-paragraphe[data-v-f4123142] {\n  color: #000000DB;\n}\n.footer .img-footer[data-v-f4123142] {\n  /*max-height: 250px;\n  max-width: 250px;*/\n  margin: 10px;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .icon-footer[data-v-f4123142] {\n  max-height: 50px;\n  max-width: 50px;\n  margin: 10px;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer[data-v-f4123142]  .v-expansion-panel-content__wrap {\n  display: flex;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".footer[data-v-f4123142] {\n  margin-top: 20px;\n}\n.footer .footer-items[data-v-f4123142] {\n  background-color: #00A12C2A !important;\n  display: flex !important;\n  flex-wrap: wrap !important;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .footer-items-paragraphe[data-v-f4123142] {\n  color: #000000DB;\n}\n.footer .img-footer[data-v-f4123142] {\n  /*max-height: 250px;\n  max-width: 250px;*/\n  margin-top: 10px;\n  margin-right: 40px !important;\n  margin-left: 40px !important;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer .icon-footer[data-v-f4123142] {\n  max-height: 50px;\n  max-width: 50px;\n  margin: 10px;\n  justify-content: center !important;\n  align-items: center !important;\n}\n.footer[data-v-f4123142]  .v-expansion-panel-content__wrap {\n  display: flex;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -60640,7 +60647,7 @@ var render = function() {
       _c("v-img", {
         staticClass: "white--text align-end",
         attrs: {
-          "max-height": "200px",
+          "max-height": "250px",
           src: _vm.agencyImg,
           alt: _vm.agencyAlt,
           itemprop: "logo"
@@ -61391,21 +61398,37 @@ var render = function() {
                   ),
                   _vm._v(" "),
                   _vm._l(_vm.footerLogosList, function(logo) {
-                    return logo.footers_id === item.id
-                      ? _c("v-img", {
-                          key: logo.id,
-                          staticClass: "img-footer",
-                          attrs: {
-                            contain: "",
-                            src: logo.srcLogo,
-                            height:
-                              logo.heightLogo == null ? "150" : logo.heightLogo,
-                            width:
-                              logo.widthLogo == null ? "200" : logo.widthLogo,
-                            alt: logo.altLogo
-                          }
-                        })
-                      : _vm._e()
+                    return _c(
+                      "div",
+                      { key: logo.id, attrs: { align: "center" } },
+                      [
+                        logo.footers_id === item.id
+                          ? _c("v-img", {
+                              staticClass: "img-footer",
+                              attrs: {
+                                contain: "",
+                                src: logo.srcLogo,
+                                height:
+                                  logo.heightLogo == null
+                                    ? "150"
+                                    : logo.heightLogo,
+                                width:
+                                  logo.widthLogo == null
+                                    ? "200"
+                                    : logo.widthLogo,
+                                alt: logo.altLogo
+                              }
+                            })
+                          : _vm._e(),
+                        _vm._v(" "),
+                        logo.footers_id === item.id
+                          ? _c("p", {
+                              domProps: { innerHTML: _vm._s(logo.nameLogo) }
+                            })
+                          : _vm._e()
+                      ],
+                      1
+                    )
                   }),
                   _vm._v(" "),
                   _vm._l(_vm.footerNetworksList, function(reseau) {

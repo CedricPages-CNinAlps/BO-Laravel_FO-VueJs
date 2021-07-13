@@ -6,7 +6,7 @@
     >
         <v-img
             class="white--text align-end"
-            max-height="200px"
+            max-height="250px"
             :src=agencyImg
             :alt="agencyAlt"
             itemprop="logo"
@@ -84,7 +84,7 @@ export default {
 
     @media only screen and (min-width: 800px) {
         .agency-bloc-detail{
-            max-width: 350px !important;
+            max-width: 450px !important;
         }
     }
 }
