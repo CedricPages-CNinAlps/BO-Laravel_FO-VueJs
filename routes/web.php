@@ -6,6 +6,7 @@ use App\Http\Controllers\FooterController;
 use App\Http\Controllers\FooterLogoController;
 use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\AgenceController;
@@ -239,5 +240,12 @@ Route::put('/bo-groupe-mo/product/update/{id}', [ProductController::class, 'upda
     ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/product/delete/{id}', [ProductController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-product');
+
+/* Routes USERS */
+Route::get('/bo-groupe-mo/user/manage', [UserController::class, 'manageUsers'])
+    ->middleware(['auth'])->name('users-manage');
+
+Route::delete('/bo-groupe-mo/user/delete/{id}', [UserController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-user');
 
 require __DIR__.'/auth.php';
