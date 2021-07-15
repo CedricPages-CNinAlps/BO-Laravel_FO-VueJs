@@ -107,20 +107,20 @@
                         <h5>Du lundi au jeudi</h5>
                         <x-input type="text" class="form-control" name="hours_week"
                                  placeholder="08:00-12:00 / 13:30-18:30"
-                                 value="{{$editAgence['hours_week']}}"></x-input>
+                                 value="{{$editAgence['hours_week']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-4">
                         <h5>Du vendredi</h5>
                         <x-input type="text" class="form-control" name="hours_end_week"
                                  placeholder="08:00-12:00 / 13:30-18:30"
-                                 value="{{$editAgence['hours_end_week']}}"></x-input>
+                                 value="{{$editAgence['hours_end_week']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-4">
                         <h5>Du samedi</h5>
                         <x-input type="text" class="form-control" name="hours_weekend"
-                                 placeholder="08:00-12:00 / Fermé" value="{{$editAgence['hours_weekend']}}"></x-input>
+                                 placeholder="08:00-12:00 / Fermé" value="{{$editAgence['hours_weekend']}}" required></x-input>
                     </div>
 
                 </div>
@@ -135,13 +135,13 @@
                     <div class="col-sm-6">
                         <h5>Description</h5>
                         <x-input type="text" class="form-control" name="alt"
-                                 placeholder="Description balise Alt" value="{{$editAgence['alt']}}"></x-input>
+                                 placeholder="Description balise Alt" value="{{$editAgence['alt']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <h5>Lien du logo</h5>
                         <x-input type="text" class="form-control" name="logo"
-                                 placeholder="./../logo.png" value="{{$editAgence['logo']}}"></x-input>
+                                 placeholder="./../logo.png" value="{{$editAgence['logo']}}" required></x-input>
                     </div>
 
                 </div>

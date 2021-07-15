@@ -22,26 +22,26 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <x-label for="name" class="form-label">Nom de l'agence</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'agence" required/>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'agence" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="localisation" class="form-label">Localisation<i>(Nom de la zone de vente)</i>
                         </x-label>
                         <x-input type="text" class="form-control" name="localisation" placeholder="Localisation"
-                                 required/>
+                                 required></x-input>
                     </div>
 
                     <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></u></p>
 
                     <div class="col-sm-6">
                         <x-label for="latitude" class="form-label">Latitude</x-label>
-                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude" required/>
+                        <x-input type="text" class="form-control" name="latitude" placeholder="Latitude" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="longitude" class="form-label">Longitude</x-label>
-                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude" required/>
+                        <x-input type="text" class="form-control" name="longitude" placeholder="Longitude" required></x-input>
                     </div>
 
                 </div>
@@ -57,7 +57,7 @@
                         <div class="input-group has-validation">
                             <span class="input-group-text">№</span>
                             <x-input type="text" class="form-control" name="phone" placeholder="+33 (0). .. .. .. .."
-                                     required/>
+                                     required></x-input>
                         </div>
                     </div>
 
@@ -65,29 +65,29 @@
                         <x-label for="mail" class="form-label">Email</x-label>
                         <div class="input-group has-validation">
                             <span class="input-group-text">@</span>
-                            <x-input type="email" class="form-control" name="mail" placeholder="Email" required/>
+                            <x-input type="email" class="form-control" name="mail" placeholder="Email" required></x-input>
                         </div>
                     </div>
 
                     <div class="col-sm-12">
                         <x-label for="address" class="form-label">Address</x-label>
-                        <x-input type="text" class="form-control" name="address" placeholder="Address" required/>
+                        <x-input type="text" class="form-control" name="address" placeholder="Address" required></x-input>
                     </div>
 
                     <div class="col-sm-4">
                         <x-label for="postal_code" class="form-label">Code postal</x-label>
                         <x-input type="number" class="form-control" name="postal_code" placeholder="Code postal"
-                                 required/>
+                                 required></x-input>
                     </div>
 
                     <div class="col-sm-4">
                         <x-label for="city" class="form-label">Ville</x-label>
-                        <x-input type="text" class="form-control" name="city" placeholder="Ville" required/>
+                        <x-input type="text" class="form-control" name="city" placeholder="Ville" required></x-input>
                     </div>
 
                     <div class="col-sm-4">
                         <x-label for="country" class="form-label">Pays</x-label>
-                        <x-input type="text" class="form-control" name="country" placeholder="Pays" required/>
+                        <x-input type="text" class="form-control" name="country" placeholder="Pays" required></x-input>
                     </div>
 
                 </div>
@@ -102,19 +102,19 @@
                     <div class="col-sm-4">
                         <x-label for="hours_week" class="form-label">Du lundi au jeudi</x-label>
                         <x-input type="text" class="form-control" name="hours_week"
-                                 placeholder="08:00-12:00 / 13:30-18:30"/>
+                                 placeholder="08:00-12:00 / 13:30-18:30" required></x-input>
                     </div>
 
                     <div class="col-sm-4">
                         <x-label for="hours_end_week" class="form-label">Du vendredi</x-label>
                         <x-input type="text" class="form-control" name="hours_end_week"
-                                 placeholder="08:00-12:00 / 13:30-18:30"/>
+                                 placeholder="08:00-12:00 / 13:30-18:30" required></x-input>
                     </div>
 
                     <div class="col-sm-4">
                         <x-label for="hours_weekend" class="form-label">Du samedi</x-label>
                         <x-input type="text" class="form-control" name="hours_weekend"
-                                 placeholder="08:00-12:00 / Fermé"/>
+                                 placeholder="08:00-12:00 / Fermé" required></x-input>
                     </div>
 
                 </div>
@@ -129,13 +129,13 @@
                     <div class="col-sm-6">
                         <x-label for="alt" class="form-label">Description</x-label>
                         <x-input type="text" class="form-control" name="alt"
-                                 placeholder="Description balise Alt"/>
+                                 placeholder="Description balise Alt" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="logo" class="form-label">Lien du logo</x-label>
                         <x-input type="text" class="form-control" name="logo"
-                                 placeholder="./../logo.png"/>
+                                 placeholder="./../logo.png" required></x-input>
                     </div>
 
                 </div>

@@ -24,10 +24,10 @@
                         <x-label for="agence" class="form-label">Agence distributrice</x-label>
                         <select name="agence" id="agence" class="up rounded-md shadow-md" required>
                             <option value="">Choisir le distributeur .....</option>
-                            <option value="CMO">Agence CMO</option>
-                            <option value="DMO">Agence DMO</option>
-                            <option value="EMO">Agence EMO</option>
-                            <option value="le Groupe MO">Groupe MO</option>
+                            <option value="Groupe MO">Groupe MO</option>
+                            @foreach($agences as $agence)
+                            <option value="{{ $agence['name'] }}">{{ $agence['name'] }}</option>
+                            @endforeach
                         </select>
                     </div>
 

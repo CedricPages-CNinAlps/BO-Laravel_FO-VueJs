@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Agence;
 use App\Models\Construction;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -25,7 +26,8 @@ class ConstructionController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.chantier.addChantier');
+        $agences = Agence::all();
+        return view('contents.chantier.addChantier', ['agences' => $agences]);
     }
 
     // Méthode montrant l'ajout
@@ -44,7 +46,8 @@ class ConstructionController extends Controller
     public function edit($id)
     {
         $editChantier = Construction::find($id);
-        return view('contents.chantier.editChantier', ['editChantier' => $editChantier]);
+        $agences = Agence::all();
+        return view('contents.chantier.editChantier', ['editChantier' => $editChantier, 'agences' => $agences]);
     }
 
     // Méthode montrant la mise à jour

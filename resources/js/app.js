@@ -47,7 +47,7 @@ const routes = [
 ];
 
 const router = new VueRouter({routes});
-
+//
 // delete Icon.Default.prototype._getIconUrl;
 //
 // Icon.Default.mergeOptions({

@@ -32,10 +32,11 @@
                         </address>
                         <br>
                         <div class="logos">
+                            <v-row>
                             <v-img
                                 class="white--text align-end"
                                 max-width="90px"
-                                src="../assets/Groupe_MO.png"
+                                src="/assets/logos/Groupe_MO.png"
                                 alt="Groupe MO Logo"
                             >
                             </v-img>
@@ -46,11 +47,11 @@
                                 :alt="agency.alt"
                             >
                             </v-img>
+                            </v-row>
                         </div>
                     </div>
                 </LPopup>
             </LMarker>
-
         </LMap>
     </div>
 </template>
@@ -81,10 +82,11 @@ export default {
             center: [45.38648711959771, 5.737524783481884],
             bounds: null,
             circle: {
-                radius: 4,
+                radius: 5,
                 colorEMO: '#F04923',
                 colorCMO: '#FED332',
-                colorDMO: '#DAC029',
+                colorDMO: '#F8B226',
+                // colorDMO: '#DAC029',
                 colorMO: '#11A84B'
             },
         }
