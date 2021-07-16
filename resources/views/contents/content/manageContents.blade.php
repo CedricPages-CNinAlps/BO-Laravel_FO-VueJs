@@ -25,7 +25,7 @@
                 </thead>
 
                 @foreach ($contents as $content)
-                    <tbody>
+                    <tbody class="align-top">
                     <td class="text-center" style="width: 60px">{{$content['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"

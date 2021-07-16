@@ -24,7 +24,7 @@
                 </thead>
 
                 @foreach ($activities as $activity)
-                    <tbody>
+                    <tbody class="align-top">
                     <td class="text-center" style="width: 60px">{{$activity['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
