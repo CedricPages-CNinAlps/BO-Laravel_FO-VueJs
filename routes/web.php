@@ -250,6 +250,9 @@ Route::delete('/bo-groupe-mo/user/delete/{id}', [UserController::class, 'destroy
     ->middleware(['auth'])->name('delete-user');
 
 /* Routes IMPORT IMAGE */
+Route::get('/bo-groupe-mo/image/manage', [ImageController::class, 'manageImages'])
+    ->middleware(['auth'])->name('products-manage');
+
 Route::middleware ('auth')->group (function () {
     Route::resource ('/bo-groupe-mo/image', ImageController::class, [
         'only' => ['create', 'store', 'destroy', 'update']
