@@ -51,6 +51,52 @@
 
                 <div class="vr"></div>
 
+                <!-- Nav Images -->
+                <div class="hidden sm:flex sm:items-center sm:ml-6">
+                    <x-dropdown align="center" width="48">
+                        <x-slot name="trigger">
+                            <button
+                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
+                                <div>
+                                    <svg fill="grey" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="48px" height="48px" viewBox="0 0 58 58" style="enable-background:new 0 0 58 58;" xml:space="preserve">
+	<path d="M52.5,7h-47C2.467,7,0,9.467,0,12.5v33C0,48.532,2.467,51,5.5,51h47c3.032,0,5.5-2.468,5.5-5.5v-33
+		C58,9.467,55.532,7,52.5,7z M55,31.504l-3.549-3.549c-1.038-1.039-2.42-1.61-3.889-1.61c-1.47,0-2.852,0.572-3.89,1.61L34.5,37.128
+		l-3.611-3.61c-1.038-1.039-2.419-1.611-3.889-1.611s-2.851,0.572-3.889,1.611l-3.781,3.78c-0.975,0.974-2.561,0.976-3.535,0.001
+		l-0.469-0.47c-2.144-2.146-5.633-2.146-7.778,0L3,41.379V12.5C3,11.122,4.122,10,5.5,10h47c1.379,0,2.5,1.122,2.5,2.5V31.504z
+		 M55,45.5c0,1.379-1.121,2.5-2.5,2.5h-7.127l-8.751-8.751l9.173-9.173c0.975-0.975,2.561-0.975,3.535,0l5.67,5.67V45.5z M27.871,48
+		l6.63-6.63l6.63,6.63H27.871z M3.011,45.609l6.658-6.658c0.976-0.975,2.562-0.975,3.535-0.001l0.469,0.47
+		c2.144,2.145,5.633,2.145,7.778,0l3.781-3.781c0.943-0.945,2.591-0.945,3.536,0l3.611,3.611L23.629,48H5.5
+		C4.159,48,3.07,46.938,3.011,45.609z M13.438,12.124c-3.688,0-6.688,3-6.688,6.688s3,6.688,6.688,6.688s6.688-3,6.688-6.688
+		S17.126,12.124,13.438,12.124z M13.438,22.5c-2.034,0-3.688-1.654-3.688-3.688s1.654-3.688,3.688-3.688s3.688,1.654,3.688,3.688
+		S15.472,22.5,13.438,22.5z"/></svg>
+                                    {{ __('Images') }}
+                                </div>
+
+                                <div class="ml-1">
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 20 20">
+                                        <path fill="grey"
+                                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        />
+                                    </svg>
+                                </div>
+
+                            </button>
+                        </x-slot>
+
+                        <x-slot name="content">
+
+                            <x-dropdown-link :href="route('image.create')">
+                                {{ __('Ajouter une image') }}
+                            </x-dropdown-link>
+
+                        </x-slot>
+                    </x-dropdown>
+                </div>
+
+                <div class="vr"></div>
+
                 <!-- Nav Bloc contenu -->
                 <div class="hidden sm:flex sm:items-center sm:ml-6">
                     <x-dropdown align="center" width="48">
