@@ -61418,8 +61418,8 @@ var render = function() {
                       { key: logo.id, attrs: { align: "center" } },
                       [
                         _c(
-                          "router-link",
-                          { attrs: { to: "logo.urlLogo" } },
+                          "a",
+                          { attrs: { href: logo.urlLogo, target: "_blank" } },
                           [
                             logo.footers_id === item.id
                               ? _c("v-img", {
@@ -61448,36 +61448,32 @@ var render = function() {
                               domProps: { innerHTML: _vm._s(logo.nameLogo) }
                             })
                           : _vm._e()
-                      ],
-                      1
+                      ]
                     )
                   }),
                   _vm._v(" "),
                   _vm._l(_vm.footerNetworksList, function(reseau) {
-                    return _c(
-                      "div",
-                      { key: reseau.id },
-                      [
-                        _c(
-                          "router-link",
-                          { attrs: { to: "reseau.urlNetwork" } },
-                          [
-                            reseau.footers_id === item.id
-                              ? _c("v-img", {
-                                  staticClass: "icon-footer",
-                                  attrs: {
-                                    contain: "",
-                                    src: reseau.srcNetwork,
-                                    alt: reseau.altNetwork
-                                  }
-                                })
-                              : _vm._e()
-                          ],
-                          1
-                        )
-                      ],
-                      1
-                    )
+                    return _c("div", { key: reseau.id }, [
+                      _c(
+                        "a",
+                        {
+                          attrs: { href: reseau.urlNetwork, target: "_blank" }
+                        },
+                        [
+                          reseau.footers_id === item.id
+                            ? _c("v-img", {
+                                staticClass: "icon-footer",
+                                attrs: {
+                                  contain: "",
+                                  src: reseau.srcNetwork,
+                                  alt: reseau.altNetwork
+                                }
+                              })
+                            : _vm._e()
+                        ],
+                        1
+                      )
+                    ])
                   })
                 ],
                 2

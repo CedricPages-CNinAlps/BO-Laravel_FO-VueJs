@@ -31,7 +31,7 @@
                         align="center"
                         v-for="logo in footerLogosList"
                         :key="logo.id">
-                        <router-link :to="logo.urlLogo">
+                        <a :href="logo.urlLogo" target="_blank">
                         <v-img
                             contain
                             class="img-footer"
@@ -42,7 +42,7 @@
                             :width="logo.widthLogo == null ? '200' : logo.widthLogo"
                             :alt="logo.altLogo"
                         />
-                        </router-link>
+                        </a>
                         <p
                             v-if="logo.footers_id === item.id"
                             v-html="logo.nameLogo"></p>
@@ -50,14 +50,14 @@
                     <div
                         v-for="reseau in footerNetworksList"
                         :key="reseau.id">
-                    <router-link :to="reseau.urlNetwork">
+                    <a :href="reseau.urlNetwork" target="_blank">
                     <v-img
                         contain
                         class="icon-footer"
                         v-if="reseau.footers_id === item.id"
                         :src="reseau.srcNetwork"
                         :alt="reseau.altNetwork"/>
-                    </router-link>
+                    </a>
                     </div>
                 </v-expansion-panel-content>
             </v-expansion-panel>

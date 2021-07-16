@@ -38,11 +38,6 @@
                         <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom de logo" required></x-input>
                     </div>
 
-                    <div class="col-sm-12">
-                        <x-label for="urlLogo" class="form-label">Lien vers la page ...</x-label>
-                        <x-input type="text" class="form-control" name="urlLogo" placeholder="Lien vers la page "></x-input>
-                    </div>
-
                     <div class="col-sm-4">
                         <x-label for="widthLogo" class="form-label">Longueur (px) <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="number" class="form-control" name="widthLogo" placeholder="Longueur (px)"></x-input>
@@ -51,6 +46,11 @@
                     <div class="col-sm-4">
                         <x-label for="heightLogo" class="form-label">Hauteur (px) <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="number" class="form-control" name="heightLogo" placeholder="Hauteur (px)"></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <x-label for="urlLogo" class="form-label">Lien vers la page ...</x-label>
+                        <x-input type="text" class="form-control" name="urlLogo" placeholder="Lien vers la page "></x-input>
                     </div>
 
                     <div class="col-sm-6">
