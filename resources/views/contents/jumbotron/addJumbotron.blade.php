@@ -23,7 +23,7 @@
 
                     <div class="col-sm-6">
                         <x-label for="header_onglets_id" class="form-label">Page de rattachement</x-label>
-                        <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md">
+                        <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md" required>
                             <option value="">Choisir la page de rattachement .....</option>
                             @foreach($onglets as $onglet)
                             <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>

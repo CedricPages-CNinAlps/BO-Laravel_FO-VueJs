@@ -59,13 +59,7 @@
             <hr class="my-5">
 
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Données facultative du produit
-            </h2>
-
-            <hr class="my-5">
-
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Informations divers
+                Données produit complémentaire
             </h2>
 
             <div class="row g-3">

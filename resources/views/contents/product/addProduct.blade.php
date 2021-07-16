@@ -22,25 +22,25 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <x-label for="name" class="form-label">Nom du produit</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom du produit" required/>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom du produit" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="brand" class="form-label">Marque</x-label>
                         <x-input type="text" class="form-control" name="brand" placeholder="Marque"
-                                 required/>
+                                 required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="src" class="form-label">Lien image principale</x-label>
                         <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"
-                                 required/>
+                                 required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="alt" class="form-label">Description de l'image principale</x-label>
                         <x-input type="text" class="form-control" name="alt"
-                                 placeholder="Description de l'image principale" required/>
+                                 placeholder="Description de l'image principale" required></x-input>
                     </div>
 
                     <div class="col-sm-9">
@@ -77,42 +77,36 @@
                 <hr class="my-5">
 
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Données facultative du produit
-                </h2>
-
-                <hr class="my-5">
-
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Informations divers
+                    Données produit complémentaire
                 </h2>
 
                 <div class="row g-3">
 
                     <div class="col-sm-6">
-                        <x-label for="price" class="form-label">Tarif en €HT</x-label>
+                        <x-label for="price" class="form-label">Tarif en €HT <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="number" step=".01" min="0" class="form-control" name="price"
-                                 placeholder="Tarif en €HT"/>
+                                 placeholder="Tarif en €HT"></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <x-label for="rating" class="form-label">Evaluation client /5</x-label>
+                        <x-label for="rating" class="form-label">Evaluation client /5 <i style="font-size: xx-small">(Facultatif, valeur de base 2,5 / 5)</i></x-label>
                         <x-input type="number" step=".5" min="0" max="5" value="2.5" class="form-control" name="rating"
-                                 placeholder="Note /5"/>
+                                 placeholder="Note /5"></x-input>
                     </div>
 
                     <div class="col-sm-12">
-                        <x-label for="pdf" class="form-label">Lien vers PDF fornisseur</x-label>
-                        <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......"/>
+                        <x-label for="pdf" class="form-label">Lien vers PDF fornisseur <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                        <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......"></x-input>
                     </div>
 
                     <div class="col-sm-12">
-                        <x-label for="certification" class="form-label">Certifications / Normes / Agréments</x-label>
+                        <x-label for="certification" class="form-label">Certifications / Normes / Agréments <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="text" class="form-control" name="certification"
-                                 placeholder="Certification / Normes / Agréments"/>
+                                 placeholder="Certification / Normes / Agréments"></x-input>
                     </div>
 
                     <div class="col-sm-9">
-                        <x-label for="detail" class="form-label">Informations complémentaires</x-label>
+                        <x-label for="detail" class="form-label">Informations complémentaires <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <textarea type="textarea" class="form-control" name="detail"
                                   placeholder="Informations complémentaires" required
                                   style="height: 400px; max-width: 1300px">
@@ -151,15 +145,15 @@
 
                     @for($i = 1; $i <= 4; $i++)
                         <div class="col-sm-6">
-                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }}</x-label>
+                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></x-label>
                             <x-input type="text" class="form-control" name="src{{ $i }}"
-                                     placeholder="Image n° {{ $i }}"/>
+                                     placeholder="Image n° {{ $i }}"></x-input>
                         </div>
 
                         <div class="col-sm-6">
-                            <x-label for="alt{{ $i }}" class="form-label">Description image n°{{ $i }}</x-label>
+                            <x-label for="alt{{ $i }}" class="form-label">Description image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></x-label>
                             <x-input type="text" class="form-control" name="alt{{ $i }}"
-                                     placeholder="Description image n° {{ $i }}"/>
+                                     placeholder="Description image n° {{ $i }}"></x-input>
                         </div>
                     @endfor
 

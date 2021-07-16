@@ -57,12 +57,12 @@
                     <div class="col-sm-6">
                         <x-label for="alt" class="form-label">Description de l'image</x-label>
                         <x-input type="text" class="form-control" name="alt"
-                                 placeholder="Description balise Alt"></x-input>
+                                 placeholder="Description balise Alt" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
                         <x-label for="img" class="form-label">Lien de l'image</x-label>
-                        <x-input type="text" class="form-control" name="img"></x-input>
+                        <x-input type="text" class="form-control" name="img" required></x-input>
                     </div>
 
                 </div>
