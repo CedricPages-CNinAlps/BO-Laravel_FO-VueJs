@@ -16,6 +16,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ImageController;
 
 
 /*
@@ -247,5 +248,12 @@ Route::get('/bo-groupe-mo/user/manage', [UserController::class, 'manageUsers'])
 
 Route::delete('/bo-groupe-mo/user/delete/{id}', [UserController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-user');
+
+/* Routes IMPORT IMAGE */
+Route::middleware ('auth')->group (function () {
+    Route::resource ('/bo-groupe-mo/image', ImageController::class, [
+        'only' => ['create', 'store', 'destroy', 'update']
+    ]);
+});
 
 require __DIR__.'/auth.php';
