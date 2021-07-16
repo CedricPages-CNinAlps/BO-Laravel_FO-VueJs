@@ -27,7 +27,7 @@
                 </thead>
 
                 @foreach ($teams as $team)
-                    <tbody>
+                    <tbody class="align-top">
                     <td class="text-center" style="width: 60px">{{$team['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"

@@ -29,7 +29,7 @@
                 </thead>
 
                 @foreach ($footerItems as $item)
-                    <tbody>
+                    <tbody class="align-top">
                     <td class="text-center" style="width: 60px">{{$item['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-footer" role="button" type="button"
@@ -76,7 +76,7 @@
                     <td>{{$item['item']}}</td>
                     <td>{{$item['content']}}</td>
                     <td>
-                        <ul>
+                        <ol>
                             <li>{{$item['champs_1']}}</li>
                             <li>{{$item['champs_2']}}</li>
                             <li>{{$item['champs_3']}}</li>
@@ -87,7 +87,7 @@
                             <li>{{$item['champs_8']}}</li>
                             <li>{{$item['champs_9']}}</li>
                             <li>{{$item['champs_10']}}</li>
-                        </ul>
+                        </ol>
                     </td>
                     <td>
                         <table class="table table-secondary table-hover table-sm align-middle">

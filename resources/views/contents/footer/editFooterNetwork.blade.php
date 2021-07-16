@@ -50,6 +50,12 @@
                     </div>
 
                     <div class="col-sm-12">
+                        <h5>Lien vers la page ...</h5>
+                        <x-input type="text" class="form-control" name="urlLogo" placeholder="Lien vers la page "
+                                 value="{{$editFooterNetwork['urlNetwork']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
                         <h5>Description du Network</h5>
                         <x-input type="text" class="form-control" name="altNetwork" placeholder="Description du Network"
                                  value="{{$editFooterNetwork['altNetwork']}}" required></x-input>

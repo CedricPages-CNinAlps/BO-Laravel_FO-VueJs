@@ -45,8 +45,8 @@
 
                 <div class="col-sm-12">
                     <h5>Editer/corriger le résumé de l'article</h5>
-                    <x-input type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
-                             required value="{{ $editPost->abstract }}"></x-input>
+                    <textarea type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
+                             required value="{{ $editPost->abstract }}" required style="height: 200px; max-width: 1300px">{{ $editPost->abstract }}</textarea>
                 </div>
 
             </div>
@@ -60,13 +60,13 @@
 
                 <div class="col-sm-6">
                     <h5>Editer/corriger la description de l'image</h5>
-                    <x-input type="text" class="form-control" name="alt" value="{{ $editPost->alt }}"></x-input>
+                    <x-input type="text" class="form-control" name="alt" value="{{ $editPost->alt }}" required></x-input>
 
                 </div>
 
                 <div class="col-sm-6">
                     <h5>Editer/corriger le lien de l'image</h5>
-                    <x-input type="text" class="form-control" name="img" value="{{ $editPost->img }}"></x-input>
+                    <x-input type="text" class="form-control" name="img" value="{{ $editPost->img }}" required></x-input>
                 </div>
 
             </div>

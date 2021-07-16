@@ -26,7 +26,7 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <h5>Pages de rattachement</h5>
-                        <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md">
+                        <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md" required>
                             <option value="{{$editJumbotron['header_onglets_id']}}">{{$editJumbotron['header_onglets_id']}}</option>
                             @foreach($onglets as $onglet)
                                 <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>

@@ -28,7 +28,7 @@
                 </thead>
 
                 @foreach ($jumbotrons as $jumbotron)
-                    <tbody>
+                    <tbody class="align-top">
                     <td class="text-center" style="width: 60px">{{$jumbotron['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"

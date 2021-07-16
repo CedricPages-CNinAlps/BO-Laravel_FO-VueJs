@@ -30,6 +30,7 @@ class FooterNetworkController extends Controller
         $newFooterNetwork->nameNetwork = $request->input('nameNetwork');
         $newFooterNetwork->altNetwork = $request->input('altNetwork');
         $newFooterNetwork->srcNetwork = $request->input('srcNetwork');
+        $newFooterNetwork->urlNetwork = $request->input('urlNetwork');
         $newFooterNetwork->save();
         return redirect()->route('footer-manage');
     }
@@ -51,6 +52,7 @@ class FooterNetworkController extends Controller
         $updateFooterNetwork->nameNetwork = $request->input('nameNetwork');
         $updateFooterNetwork->altNetwork = $request->input('altNetwork');
         $updateFooterNetwork->srcNetwork = $request->input('srcNetwork');
+        $updateFooterNetwork->urlNetwork = $request->input('urlNetwork');
         $updateFooterNetwork->save();
 
         return redirect()->route('footer-manage');

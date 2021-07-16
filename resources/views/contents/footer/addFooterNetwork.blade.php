@@ -38,8 +38,13 @@
                         <x-input type="text" class="form-control" name="nameNetwork" placeholder="Nom du Network" required></x-input>
                     </div>
 
+                    <div class="col-sm-12">
+                        <x-label for="urlNetwork" class="form-label">Lien vers la page ...</x-label>
+                        <x-input type="text" class="form-control" name="urlNetwork" placeholder="Lien vers la page "></x-input>
+                    </div>
+
                     <div class="col-sm-6">
-                        <x-label for="srcNetwork" class="form-label">Lien du Network
+                        <x-label for="srcNetwork" class="form-label">Lien de l'image Network
                         </x-label>
                         <x-input type="text" class="form-control" name="srcNetwork" placeholder="Lien"
                                  required></x-input>
@@ -56,7 +61,7 @@
 
                 <hr class="my-5">
 
-                <p class="validation"><strong>Pour confirmer la nouvelle équipe, cliquez sur "Ajouter".</strong></p>
+                <p class="validation"><strong>Pour confirmer le nouveau réseau, cliquez sur "Ajouter".</strong></p>
                 <x-button class="ml-3 btn-success">
                     {{ __('Ajouter') }}
                 </x-button>

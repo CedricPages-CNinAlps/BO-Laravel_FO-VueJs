@@ -37,7 +37,7 @@
                 </thead>
 
                 @foreach ($products as $product)
-                    <tbody>
+                    <tbody class="align-top">
                     <td class="text-center" style="width: 60px">{{$product['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"

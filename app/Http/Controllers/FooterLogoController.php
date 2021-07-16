@@ -32,6 +32,7 @@ class FooterLogoController extends Controller
         $newFooterLogo->srcLogo = $request->input('srcLogo');
         $newFooterLogo->widthLogo = $request->input('widthLogo');
         $newFooterLogo->heightLogo = $request->input('heightLogo');
+        $newFooterLogo->urlLogo = $request->input('urlLogo');
         $newFooterLogo->save();
         return redirect()->route('footer-manage');
     }
@@ -55,6 +56,7 @@ class FooterLogoController extends Controller
         $updateFooterLogo->srcLogo = $request->input('srcLogo');
         $updateFooterLogo->widthLogo = $request->input('widthLogo');
         $updateFooterLogo->heightLogo = $request->input('heightLogo');
+        $updateFooterLogo->urlLogo = $request->input('urlLogo');
         $updateFooterLogo->save();
 
         return redirect()->route('footer-manage');

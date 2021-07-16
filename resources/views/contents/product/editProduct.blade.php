@@ -88,26 +88,20 @@
                 <hr class="my-5">
 
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Données facultative du produit
-                </h2>
-
-                <hr class="my-5">
-
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Informations divers
+                    Données produit complémentaire
                 </h2>
 
                 <div class="row g-3">
 
                     <div class="col-sm-6">
-                        <h5>Tarif en €HT</h5>
+                        <h5>Tarif en €HT <i style="font-size: xx-small">(Facultatif)</i></h5>
                         <x-input type="number" step=".01" min="0" class="form-control" name="price"
                                  placeholder="Tarif en €HT"
                                  value="{{$editProduct['price']}}"></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <h5>Evaluation client /5</h5>
+                        <h5>Evaluation client /5 <i style="font-size: xx-small">(Facultatif, valeur de base 2,5 / 5)</i></h5>
                         <x-input type="number" step=".5" min="0" max="5" class="form-control" name="rating"
                                  placeholder=" /5"
                                  value="{{$editProduct['rating']}}"></x-input>
@@ -115,20 +109,20 @@
 
 
                     <div class="col-sm-12">
-                        <h5>Lien vers PDF fornisseur</h5>
+                        <h5>Lien vers PDF fornisseur <i style="font-size: xx-small">(Facultatif)</i></h5>
                         <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......"
                                  value="{{$editProduct['pdf']}}"></x-input>
                     </div>
 
                     <div class="col-sm-12">
-                        <h5>Certifications / Normes / Agréments</h5>
+                        <h5>Certifications / Normes / Agréments <i style="font-size: xx-small">(Facultatif)</i></h5>
                         <x-input type="text" class="form-control" name="certification"
                                  placeholder="Certifications / Normes / Agréments"
                                  value="{{$editProduct['certification']}}"></x-input>
                     </div>
 
                     <div class="col-sm-9">
-                        <h5>Informations complémentaires</h5>
+                        <h5>Informations complémentaires <i style="font-size: xx-small">(Facultatif)</i></h5>
                         <textarea type="textarea" class="form-control" name="detail"
                                   placeholder="Informations complémentaires"
                                   style="height: 400px; max-width: 1300px">{{$editProduct['detail']}}</textarea>
@@ -172,14 +166,14 @@
                         </div>
 
                         <div class="col-sm-5">
-                            <h5>Image n°{{ $i }}</h5>
+                            <h5>Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
                             <x-input type="text" class="form-control" name="src{{ $i }}"
                                      placeholder="Image n°{{ $i }}"
                                      value="{{$editProduct['src'.$i]}}"></x-input>
                         </div>
 
                         <div class="col-sm-5">
-                            <h5>Description image n°{{ $i }}</h5>
+                            <h5>Description image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
                             <x-input type="text" class="form-control" name="alt{{ $i }}"
                                      placeholder="Description image n°{{ $i }}"
                                      value="{{$editProduct['alt'.$i]}}"></x-input>
