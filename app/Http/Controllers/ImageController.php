@@ -45,6 +45,8 @@ class ImageController extends Controller
 
     public function destroy($id)
     {
-        //
+        $deleteImage = Image::find($id);
+        $deleteImage->delete();
+        return redirect()->route('images-manage');
     }
 }

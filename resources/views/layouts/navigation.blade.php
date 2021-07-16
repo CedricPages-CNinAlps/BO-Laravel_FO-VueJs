@@ -86,7 +86,9 @@
                         </x-slot>
 
                         <x-slot name="content">
-
+                            <x-dropdown-link :href="route('images-manage')">
+                                {{ __('Gestion des images') }}
+                            </x-dropdown-link>
                             <x-dropdown-link :href="route('image.create')">
                                 {{ __('Ajouter une image') }}
                             </x-dropdown-link>
