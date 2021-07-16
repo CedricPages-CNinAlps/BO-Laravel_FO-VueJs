@@ -5455,6 +5455,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Footer",
@@ -61411,24 +61417,31 @@ var render = function() {
                       "div",
                       { key: logo.id, attrs: { align: "center" } },
                       [
-                        logo.footers_id === item.id
-                          ? _c("v-img", {
-                              staticClass: "img-footer",
-                              attrs: {
-                                contain: "",
-                                src: logo.srcLogo,
-                                height:
-                                  logo.heightLogo == null
-                                    ? "150"
-                                    : logo.heightLogo,
-                                width:
-                                  logo.widthLogo == null
-                                    ? "200"
-                                    : logo.widthLogo,
-                                alt: logo.altLogo
-                              }
-                            })
-                          : _vm._e(),
+                        _c(
+                          "router-link",
+                          { attrs: { to: "logo.urlLogo" } },
+                          [
+                            logo.footers_id === item.id
+                              ? _c("v-img", {
+                                  staticClass: "img-footer",
+                                  attrs: {
+                                    contain: "",
+                                    src: logo.srcLogo,
+                                    height:
+                                      logo.heightLogo == null
+                                        ? "150"
+                                        : logo.heightLogo,
+                                    width:
+                                      logo.widthLogo == null
+                                        ? "200"
+                                        : logo.widthLogo,
+                                    alt: logo.altLogo
+                                  }
+                                })
+                              : _vm._e()
+                          ],
+                          1
+                        ),
                         _vm._v(" "),
                         logo.footers_id === item.id
                           ? _c("p", {
@@ -61441,17 +61454,30 @@ var render = function() {
                   }),
                   _vm._v(" "),
                   _vm._l(_vm.footerNetworksList, function(reseau) {
-                    return reseau.footers_id === item.id
-                      ? _c("v-img", {
-                          key: reseau.id,
-                          staticClass: "icon-footer",
-                          attrs: {
-                            contain: "",
-                            src: reseau.srcNetwork,
-                            alt: reseau.altNetwork
-                          }
-                        })
-                      : _vm._e()
+                    return _c(
+                      "div",
+                      { key: reseau.id },
+                      [
+                        _c(
+                          "router-link",
+                          { attrs: { to: "reseau.urlNetwork" } },
+                          [
+                            reseau.footers_id === item.id
+                              ? _c("v-img", {
+                                  staticClass: "icon-footer",
+                                  attrs: {
+                                    contain: "",
+                                    src: reseau.srcNetwork,
+                                    alt: reseau.altNetwork
+                                  }
+                                })
+                              : _vm._e()
+                          ],
+                          1
+                        )
+                      ],
+                      1
+                    )
                   })
                 ],
                 2

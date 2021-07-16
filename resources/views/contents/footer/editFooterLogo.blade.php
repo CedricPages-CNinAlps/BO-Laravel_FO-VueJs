@@ -50,19 +50,25 @@
                     </div>
 
                     <div class="col-sm-12">
+                        <h5>Lien vers la page ...</h5>
+                        <x-input type="text" class="form-control" name="urlLogo" placeholder="Lien vers la page "
+                                 value="{{$editFooterLogo['urlLogo']}}"></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
                         <h5>Description du logo</h5>
                         <x-input type="text" class="form-control" name="altLogo" placeholder="Description du logo"
                                  value="{{$editFooterLogo['altLogo']}}" required></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <h5>Longueur du logo</h5>
+                        <h5>Longueur (px) <i style="font-size: xx-small">(Facultatif)</i></h5>
                         <x-input type="text" class="form-control" name="widthLogo" placeholder="Longueur du logo"
                                  value="{{$editFooterLogo['widthLogo']}}"></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <h5>Hauteur du logo</h5>
+                        <h5>Hauteur (px) <i style="font-size: xx-small">(Facultatif)</i></h5>
                         <x-input type="text" class="form-control" name="heightLogo" placeholder="Hauteur du logo"
                                  value="{{$editFooterLogo['heightLogo']}}"></x-input>
                     </div>

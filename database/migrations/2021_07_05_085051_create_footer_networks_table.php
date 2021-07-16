@@ -20,6 +20,7 @@ class CreateFooterNetworksTable extends Migration
             $table->string('nameNetwork')->nullable();
             $table->string('srcNetwork')->nullable();
             $table->string('altNetwork')->nullable();
+            $table->string('urlNetwork')->nullable();
             $table->timestamps();
         });
     }

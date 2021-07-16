@@ -38,13 +38,18 @@
                         <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom de logo" required></x-input>
                     </div>
 
+                    <div class="col-sm-12">
+                        <x-label for="urlLogo" class="form-label">Lien vers la page ...</x-label>
+                        <x-input type="text" class="form-control" name="urlLogo" placeholder="Lien vers la page "></x-input>
+                    </div>
+
                     <div class="col-sm-4">
-                        <x-label for="widthLogo" class="form-label">Longueur (px)</x-label>
+                        <x-label for="widthLogo" class="form-label">Longueur (px) <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="number" class="form-control" name="widthLogo" placeholder="Longueur (px)"></x-input>
                     </div>
 
                     <div class="col-sm-4">
-                        <x-label for="heightLogo" class="form-label">Hauteur (px)</x-label>
+                        <x-label for="heightLogo" class="form-label">Hauteur (px) <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="number" class="form-control" name="heightLogo" placeholder="Hauteur (px)"></x-input>
                     </div>
 
@@ -66,7 +71,7 @@
 
                 <hr class="my-5">
 
-                <p class="validation"><strong>Pour confirmer la nouvelle équipe, cliquez sur "Ajouter".</strong></p>
+                <p class="validation"><strong>Pour confirmer la nouveau logo, cliquez sur "Ajouter".</strong></p>
                 <x-button class="ml-3 btn-success">
                     {{ __('Ajouter') }}
                 </x-button>

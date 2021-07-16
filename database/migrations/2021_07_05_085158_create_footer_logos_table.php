@@ -22,6 +22,7 @@ class CreateFooterLogosTable extends Migration
             $table->string('altLogo')->nullable();
             $table->integer('widthLogo')->nullable();
             $table->integer('heightLogo')->nullable();
+            $table->string('urlLogo')->nullable();
             $table->timestamps();
         });
     }
