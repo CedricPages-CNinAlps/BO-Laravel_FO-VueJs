@@ -55,7 +55,7 @@
 
 
                 <div class="col-sm-12">
-                    <h5>Titre</h5>
+                    <h5>Titre H3 <i style="font-size: xx-small">(Facultatif)</i></h5>
                     <x-input type="text" class="form-control" name="titre_h2" placeholder="Titre"
                              value="{{$editContent['titre_h2']}}"></x-input>
                 </div>

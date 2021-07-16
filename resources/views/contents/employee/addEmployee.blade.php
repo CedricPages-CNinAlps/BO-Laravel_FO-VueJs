@@ -42,7 +42,7 @@
                     </div>
 
                     <div class="col-sm-4">
-                        <x-label for="function" class="form-label">Fonction</x-label>
+                        <x-label for="function" class="form-label">Fonction <i style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="text" class="form-control" name="function" placeholder="Fonction" required></x-input>
                     </div>
 
@@ -51,6 +51,12 @@
                         </x-label>
                         <x-input type="text" class="form-control" name="img" placeholder="Lien"
                                  required></x-input>
+                        <i style="font-size: xx-small" class="text-left">Si pas de photo, utiliser :
+                            <ul>
+                                <li>pour un homme : https://cdn.vuetifyjs.com/images/lists/1.jpg</li>
+                                <li>pour une femme : https://cdn.vuetifyjs.com/images/lists/4.jpg</li>
+                            </ul>
+                        </i>
                     </div>
 
                     <div class="col-sm-6">

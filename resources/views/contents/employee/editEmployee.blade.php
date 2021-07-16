@@ -32,8 +32,6 @@
                                 <option value="{{$team['id']}}">{{$team['id']}} - {{$team['name']}}</option>
                             @endforeach
                         </select>
-{{--                        <x-input type="number" class="form-control" name="teams_id" placeholder="Numéro de l'équipe"--}}
-{{--                                 value="{{$editEmployee['teams_id']}}" required></x-input>--}}
                     </div>
 
                     <div class="col-sm-4">
@@ -49,7 +47,7 @@
                     </div>
 
                     <div class="col-sm-4">
-                        <h5>Fonction</h5>
+                        <h5>Fonction <i style="font-size: xx-small">(Facultatif)</i></h5>
                         <x-input type="text" class="form-control" name="function" placeholder="Lien"
                                  value="{{$editEmployee['function']}}" required></x-input>
                     </div>
@@ -58,6 +56,12 @@
                         <h5>Lien du portrait</h5>
                         <x-input type="text" class="form-control" name="img" placeholder="Lien"
                                  value="{{$editEmployee['img']}}" required></x-input>
+                        <i style="font-size: xx-small" class="text-left">Si pas de photo, utiliser :
+                        <ul>
+                            <li>pour un homme : https://cdn.vuetifyjs.com/images/lists/1.jpg</li>
+                            <li>pour une femme : https://cdn.vuetifyjs.com/images/lists/4.jpg</li>
+                        </ul>
+                        </i>
                     </div>
 
                     <div class="col-sm-6">
