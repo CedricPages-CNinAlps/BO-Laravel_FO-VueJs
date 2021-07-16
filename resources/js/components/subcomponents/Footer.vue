@@ -31,7 +31,7 @@
                         align="center"
                         v-for="logo in footerLogosList"
                         :key="logo.id">
-                        <router-link to="logo.urlLogo">
+                        <router-link :to="logo.urlLogo">
                         <v-img
                             contain
                             class="img-footer"
@@ -50,7 +50,7 @@
                     <div
                         v-for="reseau in footerNetworksList"
                         :key="reseau.id">
-                    <router-link to="reseau.urlNetwork">
+                    <router-link :to="reseau.urlNetwork">
                     <v-img
                         contain
                         class="icon-footer"
