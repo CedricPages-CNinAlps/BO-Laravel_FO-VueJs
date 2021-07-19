@@ -257,10 +257,6 @@ Route::middleware ('auth')->group (function () {
         'only' => ['create', 'store']
     ]);
 });
-Route::get('/bo-groupe-mo/image/edit/{id}', [ImageController::class, 'edit'])
-    ->middleware(['auth'])->name('edit-image');
-Route::put('/bo-groupe-mo/image/update/{id}', [ImageController::class, 'update'])
-    ->middleware(['auth']);
 Route::delete('/bo-groupe-mo/image/delete/{id}', [ImageController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-image');
 
