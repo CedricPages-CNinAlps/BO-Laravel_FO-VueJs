@@ -15,21 +15,38 @@
 
         <form method="POST" action="{{ route('image.store') }}" enctype="multipart/form-data">
             @csrf
-            <div class="form-group{{ $errors->has('image') ? ' is-invalid' : '' }}">
-                <div class="custom-file">
-                    <input type="file" id="image" name="image"
-                           class="{{ $errors->has('image') ? ' is-invalid ' : '' }}custom-file-input" required>
-                    <label class="custom-file-label" for="image"></label>
-                    @if ($errors->has('image'))
-                        <div class="invalid-feedback">
-                            {{ $errors->first('image') }}
+
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <x-label for="folder" class="form-label">Téléchargement du fichier</x-label>
+                    <div class="form-group{{ $errors->has('image') ? ' is-invalid' : '' }}">
+                        <div class="custom-file">
+                            <input type="file" id="image" name="image"
+                                   class="{{ $errors->has('image') ? ' is-invalid ' : '' }}custom-file-input" required>
+                            <x-label class="custom-file-label" for="image"></x-label>
+                            @if ($errors->has('image'))
+                                <div class="invalid-feedback">
+                                    {{ $errors->first('image') }}
+                                </div>
+                            @endif
                         </div>
-                    @endif
+                        <br>
+                    </div>
                 </div>
-                <br>
-            </div>
-            <div class="form-group flex justify-content-center">
-                <img id="preview" class="img-fluid" src="#" alt="">
+
+                <div class="col-sm-6">
+                    <x-label for="folder" class="form-label">Dossier de ratachement de l'image</x-label>
+                    <select name="folder" id="folder" class="up rounded-md shadow-md">
+                        <option value="">Choisir le dossier de rattachement .....</option>
+                        @foreach($directories as $directory)
+                            <option value="{{$directory}}">{{ str_replace("public/assets/","",$directory) }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="form-group flex justify-content-center">
+                    <img id="preview" class="img-fluid" src="#" alt="">
+                </div>
             </div>
 
             <hr class="my-5">

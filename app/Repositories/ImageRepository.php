@@ -14,8 +14,9 @@ class ImageRepository
         // Save image
         // $path = basename ($request->image->getClientOriginalName('public/assets')->store());
         $file = $request->image;
+        $folder = $request->folder;
         $originalName = $file->getClientOriginalName();
-        $path = $file->storeAs('public/assets/other', $originalName);
+        $path = $file->storeAs($folder, $originalName);
 
         // Save in base
         $image = new Image;

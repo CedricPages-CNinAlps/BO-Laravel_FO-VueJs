@@ -6,6 +6,7 @@ use App\Models\Image;
 use Illuminate\Http\Request;
 use App\Repositories\ImageRepository;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 
 class ImageController extends Controller
@@ -19,12 +20,16 @@ class ImageController extends Controller
     public function manageImages()
     {
         $images = Image::all();
-        return view('contents.images.manageImages', ['images' => $images]);
+        $directories = Storage::directories('public/assets');
+//        dd($directories);
+        return view('contents.images.manageImages', ['images' => $images, 'directories'=>$directories]);
     }
+
 
     public function create()
     {
-        return view('contents.images.addImage');
+        $directories = Storage::directories('public/assets');
+        return view('contents.images.addImage', ['directories'=>$directories]);
     }
 
 
@@ -40,14 +45,18 @@ class ImageController extends Controller
     public function destroy($id)
     {
         $deleteImage = Image::findOrFail($id);
+        $directories = Storage::directories('public/assets');
 
-        $image_path = public_path("storage/assets/other/{$deleteImage->name}");
+        foreach ($directories as $directory) {
+            $directory_folder = str_replace("public","storage",$directory);
+            $image_path = public_path("{$directory_folder}/{$deleteImage->name}");
 
-        if (File::exists($image_path)) {
-            File::delete($image_path);
+            if (File::exists($image_path) ) {
+                File::delete($image_path);
+            }
+
+            $deleteImage->delete();
         }
-
-        $deleteImage->delete();
         return redirect()->route('images-manage');
     }
 }
