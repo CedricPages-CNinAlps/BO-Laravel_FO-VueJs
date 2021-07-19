@@ -66,7 +66,6 @@
                             <div>Lien : {{ str_replace("public","storage",$directory) }}/{{$image['name']}}</div>
                             <div><img src="/{{ str_replace("public","storage",$directory) }}/{{$image['name']}}" width="100px"></div>
                         </td>
-                        {{--                    @foreach($directories as $directory)--}}
                         @endif
                         </tbody>
                     @endforeach
