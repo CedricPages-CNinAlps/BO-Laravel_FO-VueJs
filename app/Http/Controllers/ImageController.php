@@ -21,7 +21,6 @@ class ImageController extends Controller
     {
         $images = Image::all();
         $directories = Storage::directories('public/assets');
-//        dd($directories);
         return view('contents.images.manageImages', ['images' => $images, 'directories'=>$directories]);
     }
 

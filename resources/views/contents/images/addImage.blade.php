@@ -36,7 +36,7 @@
 
                 <div class="col-sm-6">
                     <x-label for="folder" class="form-label">Dossier de ratachement de l'image</x-label>
-                    <select name="folder" id="folder" class="up rounded-md shadow-md">
+                    <select name="folder" id="folder" class="up rounded-md shadow-md" required>
                         <option value="">Choisir le dossier de rattachement .....</option>
                         @foreach($directories as $directory)
                             <option value="{{$directory}}">{{ str_replace("public/assets/","",$directory) }}</option>
@@ -45,7 +45,7 @@
                 </div>
 
                 <div class="form-group flex justify-content-center">
-                    <img id="preview" class="img-fluid" src="#" alt="">
+                    <img id="preview" class="img-fluid" src="#" alt="" width="400 px">
                 </div>
             </div>
 

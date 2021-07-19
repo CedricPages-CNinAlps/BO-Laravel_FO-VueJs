@@ -27,7 +27,7 @@
                     @foreach ($images as $image)
                         <tbody>
 
-                    @if (str_contains($image['path'], $directory))
+                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
 
                         <td class="text-center" style="width: 60px">{{$image['id']}}</td>
                         <td style="width: 60px">
@@ -63,8 +63,8 @@
                         <td>{{$directory}}</td>
                         <td>{{$image['name']}}</td>
                         <td align="center">
-                            <div>Lien : {{ str_replace("public","storage",$directory) }}/{{$image['name']}}</div>
-                            <div><img src="/{{ str_replace("public","storage",$directory) }}/{{$image['name']}}" width="100px"></div>
+                            <div>Lien : {{$image['path']}}</div>
+                            <div><img src="{{$image['path']}}" width="100px"></div>
                         </td>
                         @endif
                         </tbody>

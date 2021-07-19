@@ -16,12 +16,13 @@ class ImageRepository
         $file = $request->image;
         $folder = $request->folder;
         $originalName = $file->getClientOriginalName();
+        $pathImage = "/".str_replace("public","storage",$request->folder)."/".$originalName;
         $path = $file->storeAs($folder, $originalName);
 
         // Save in base
         $image = new Image;
         $image->name = $originalName;
-        $image->path = $path;
+        $image->path = $pathImage;
         $image->save();
     }
 

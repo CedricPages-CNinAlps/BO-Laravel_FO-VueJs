@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -42,7 +43,8 @@ class ProductController extends Controller
 // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.product.addProduct');
+        $directories = Storage::directories('public/assets');
+        return view('contents.product.addProduct', ['directories'=>$directories]);
     }
 
 // Méthode montrant l'ajout
