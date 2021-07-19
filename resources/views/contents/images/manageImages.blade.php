@@ -39,7 +39,7 @@
 {{--                        </a>--}}
                     </td>
                     <td style="width: 60px">
-                        <form class="delete-post" action="/bo-groupe-mo/image/destroy/{{$image['id']}}"
+                        <form class="delete-post" action="/bo-groupe-mo/image/delete/{{$image['id']}}"
                               method="post">
                             @method('DELETE')
                             @csrf

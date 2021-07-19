@@ -252,11 +252,22 @@ Route::delete('/bo-groupe-mo/user/delete/{id}', [UserController::class, 'destroy
 /* Routes IMPORT IMAGE */
 Route::get('/bo-groupe-mo/image/manage', [ImageController::class, 'manageImages'])
     ->middleware(['auth'])->name('images-manage');
-
 Route::middleware ('auth')->group (function () {
     Route::resource ('/bo-groupe-mo/image', ImageController::class, [
-        'only' => ['create', 'store', 'destroy/{id}', 'update/{id}']
+        'only' => ['create', 'store', 'update/{id}']
     ]);
 });
+//Route::get('/bo-groupe-mo/image/add', [ImageController::class, 'create'])
+//    ->middleware(['auth'])->name('add-product');
+//Route::post('/bo-groupe-mo/image/add', [ImageController::class, 'show'])
+//    ->middleware(['auth'])->name('added-product');
+//Route::get('/bo-groupe-mo/image/edit/{id}', [ProductController::class, 'edit'])
+//    ->middleware(['auth'])->name('edit-product');
+//Route::put('/bo-groupe-mo/image/update/{id}', [ProductController::class, 'update'])
+//    ->middleware(['auth']);
+Route::delete('/bo-groupe-mo/image/delete/{id}', [ImageController::class, 'destroy'])
+    ->middleware(['auth'])->name('delete-image');
+
+
 
 require __DIR__.'/auth.php';

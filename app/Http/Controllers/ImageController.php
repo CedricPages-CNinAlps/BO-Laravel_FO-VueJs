@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Image;
 use Illuminate\Http\Request;
 use App\Repositories\ImageRepository;
+use Illuminate\Support\Facades\File;
 
 
 class ImageController extends Controller
@@ -33,7 +34,7 @@ class ImageController extends Controller
             'image' => 'required|image|max:2000',
         ]);
         $this->repository->store($request);
-        return back()->with('ok', __("L'image a bien été enregistrée"));
+        return redirect()->route('images-manage');
     }
 
 
@@ -45,7 +46,14 @@ class ImageController extends Controller
 
     public function destroy($id)
     {
-        $deleteImage = Image::find($id);
+        $deleteImage = Image::findOrFail($id);
+
+        $image_path = public_path("storage/assets/{$deleteImage->name}");
+
+        if (File::exists($image_path)) {
+            File::delete($image_path);
+        }
+
         $deleteImage->delete();
         return redirect()->route('images-manage');
     }

@@ -8,7 +8,6 @@ use Intervention\Image\Facades\{Image as InterventionImage};
 
 class ImageRepository
 {
-
     public function store($request)
     {
         // Save image
@@ -19,4 +18,5 @@ class ImageRepository
         $image->name = $path;
         $image->save();
     }
+
 }
