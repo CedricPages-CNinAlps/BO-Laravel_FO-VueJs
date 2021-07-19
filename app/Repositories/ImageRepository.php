@@ -8,14 +8,19 @@ use Intervention\Image\Facades\{Image as InterventionImage};
 
 class ImageRepository
 {
+
     public function store($request)
     {
         // Save image
-        $path = basename ($request->image->store('public/assets'));
+        // $path = basename ($request->image->getClientOriginalName('public/assets')->store());
+        $file = $request->image;
+        $originalName = $file->getClientOriginalName();
+        $path = $file->storeAs('public/assets', $originalName);
 
         // Save in base
         $image = new Image;
-        $image->name = $path;
+        $image->name = $originalName;
+        $image->path = $path;
         $image->save();
     }
 

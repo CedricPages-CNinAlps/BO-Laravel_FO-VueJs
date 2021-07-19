@@ -68,8 +68,8 @@
                         </form>
                     </td>
                     <td>{{$image['name']}}</td>
-                    <td><div>Lien : /storage/assets/{{$image['name']}}</div>
-                        <div class="justify-content-center"><img src="/storage/assets/{{$image['name']}}" width="100px"></div>
+                    <td align="center"><div>Lien : /storage/assets/{{$image['name']}}</div>
+                        <div><img src="/storage/assets/{{$image['name']}}" width="100px"></div>
                     </td>
                     </tbody>
                 @endforeach
