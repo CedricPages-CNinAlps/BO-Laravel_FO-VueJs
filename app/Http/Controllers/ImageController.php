@@ -37,10 +37,20 @@ class ImageController extends Controller
         return redirect()->route('images-manage');
     }
 
+    public function edit($id)
+    {
+        $editImage = Image::findOrFail($id);
+        return view('contents.images.editImage', ['editImage' => $editImage]);
+    }
 
     public function update(Request $request, $id)
     {
-        //
+        $imageUpdate = Image::all();
+        $image_path = public_path("storage/assets/{$imageUpdate->name}");
+
+        if (File::exists($image_path)) {
+            File::move('hodor/oldfile-name.jpg', 'hodor/newfile-name.jpg'); // keep the same folder to just rename
+        }
     }
 
 
