@@ -167,9 +167,23 @@
 
                         <div class="col-sm-5">
                             <h5>Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <x-input type="text" class="form-control" name="src{{ $i }}"
-                                     placeholder="Image n°{{ $i }}"
-                                     value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
+{{--                            <x-input type="text" class="form-control" name="src{{ $i }}"--}}
+{{--                                     placeholder="Image n°{{ $i }}"--}}
+{{--                                     value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>--}}
+                            <x-input type="text" class="form-control" name="src{{ $i }}" placeholder="URL image extérieure au site"
+                                     list="imageList{{ $i }}" value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
+                            <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                            <option
+                                                value="{{$image['path']}}">
+{{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
                         </div>
 
                         <div class="col-sm-12">

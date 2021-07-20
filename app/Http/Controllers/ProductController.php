@@ -79,8 +79,10 @@ class ProductController extends Controller
 // Méthode pour appeler la page d'édition
     public function edit($id)
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $editProduct = Product::find($id);
-        return view('contents.product.editProduct', ['editProduct' => $editProduct]);
+        return view('contents.product.editProduct', ['editProduct' => $editProduct, 'directories'=>$directories, 'images'=>$images]);
     }
 
 // Méthode montrant la mise à jour

@@ -39,17 +39,12 @@
 
                 <div class="col-sm-5">
                     <h3>Lien image principale</h3>
-                    <p  class="up rounded-md shadow-md">{{ $newProduct['src'] }}</p>
+                    <p class="up rounded-md shadow-md">{{ $newProduct['src'] }}</p>
                 </div>
 
                 <div class="col-sm-5">
                     <h3>Description de l'image principale</h3>
                     <p  class="up rounded-md shadow-md">{{ $newProduct['alt'] }}</p>
-                </div>
-
-                <div class="col-sm-12">
-                    <h3>Visuel image principale</h3>
-                    <img class="up rounded-md shadow-md" src="{{ $newProduct['src'] }}">
                 </div>
 
                 <div class="col-sm-12">
