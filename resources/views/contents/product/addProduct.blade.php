@@ -32,38 +32,28 @@
                                  required></x-input>
                     </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="src" class="form-label">Lien image principale</x-label>
-{{--                        <select name="src" id="folder" class="up rounded-md shadow-md">--}}
-{{--                            <option value="">Choisir l'image .....</option>--}}
-{{--                            @foreach($directories as $directory)--}}
-{{--                                        <option class="dropbtn"--}}
-{{--                                                value="{{$directory}}">{{ str_replace("public/assets/","",$directory) }}--}}
-{{--                                        </option>--}}
-{{--                            @endforeach--}}
-{{--                        </select>--}}
-
-
-{{--                        <div class="accordion accordion-flush" id="accordionFlushExample">--}}
-{{--                            <div class="accordion-item">--}}
-{{--                                <h2 class="accordion-header" id="flush-headingOne">--}}
-{{--                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">--}}
-{{--                                        Sélection de l'image--}}
-{{--                                    </button>--}}
-{{--                                </h2>--}}
-{{--                                @foreach($directories as $directory)--}}
-{{--                                <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">--}}
-{{--                                    <div class="accordion-body">{{ str_replace("public/assets/","",$directory) }}</div>--}}
-{{--                                </div>--}}
-{{--                                @endforeach--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-
-                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"
-                                 required></x-input>
+                    <div class="col-sm-3">
+                        <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>
+                        <select name="src" id="choice" class="up rounded-md shadow-md">
+                            <option value="">Choisir l'image .....</option>
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option value="{{$image['path']}}" id="img_path">{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </select>
                     </div>
 
-                    <div class="col-sm-6">
+                    <div class="col-sm-9">
+                        <x-label class="form-label">Choix image principale via lien</x-label>
+                        <x-input type="text" class="form-control" name="src"
+                                 placeholder="URL image extérieure au site"></x-input>
+                    </div>
+
+                    <div class="col-sm-12">
                         <x-label for="alt" class="form-label">Description de l'image principale</x-label>
                         <x-input type="text" class="form-control" name="alt"
                                  placeholder="Description de l'image principale" required></x-input>
@@ -179,14 +169,30 @@
                 <div class="row g-3">
 
                     @for($i = 1; $i <= 4; $i++)
-                        <div class="col-sm-6">
-                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} <i
+                        <div class="col-sm-3">
+                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} téléchargée<i
+                                    style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <select name="src{{ $i }}" id="choice" class="up rounded-md shadow-md">
+                                <option value="">Choisir l'image {{ $i }} .....</option>
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                            <option value="{{$image['path']}}">{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-sm-9">
+                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} via lien<i
                                     style="font-size: xx-small">(Facultatif)</i></x-label>
                             <x-input type="text" class="form-control" name="src{{ $i }}"
                                      placeholder="Image n° {{ $i }}"></x-input>
                         </div>
 
-                        <div class="col-sm-6">
+                        <div class="col-sm-12">
                             <x-label for="alt{{ $i }}" class="form-label">Description image n°{{ $i }} <i
                                     style="font-size: xx-small">(Facultatif)</i></x-label>
                             <x-input type="text" class="form-control" name="alt{{ $i }}"

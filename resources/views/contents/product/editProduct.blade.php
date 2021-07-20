@@ -169,16 +169,15 @@
                             <h5>Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
                             <x-input type="text" class="form-control" name="src{{ $i }}"
                                      placeholder="Image n°{{ $i }}"
-                                     value="{{$editProduct['src'.$i]}}"></x-input>
+                                     value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
                         </div>
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-12">
                             <h5>Description image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
                             <x-input type="text" class="form-control" name="alt{{ $i }}"
                                      placeholder="Description image n°{{ $i }}"
                                      value="{{$editProduct['alt'.$i]}}"></x-input>
                         </div>
-
                     @endfor
 
                 </div>

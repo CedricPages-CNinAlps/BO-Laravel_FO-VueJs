@@ -39,7 +39,7 @@
                     <select name="folder" id="folder" class="up rounded-md shadow-md" required>
                         <option value="">Choisir le dossier de rattachement .....</option>
                         @foreach($directories as $directory)
-                            <option value="{{$directory}}">{{ str_replace("public/assets/","",$directory) }}</option>
+                            <option value="{{$directory}}">{{ ucfirst(str_replace("public/assets/","",$directory)) }}</option>
                         @endforeach
                     </select>
                 </div>
