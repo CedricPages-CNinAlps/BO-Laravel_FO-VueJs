@@ -43,8 +43,22 @@
 
                     <div class="col-sm-5">
                         <h5>Lien image principale</h5>
-                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"
-                                 value="{{$editProduct['src']}}" required></x-input>
+{{--                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"--}}
+{{--                                 value="{{$editProduct['src']}}" required></x-input>--}}
+                        <x-input type="text" class="form-control" name="src" placeholder="URL image extérieure au site"
+                                 list="imageList" value="{{$editProduct['src']}}" required>{{$editProduct['src']}}</x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                     </div>
 
                     <div class="col-sm-5">
@@ -167,18 +181,31 @@
 
                         <div class="col-sm-5">
                             <h5>Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <x-input type="text" class="form-control" name="src{{ $i }}"
-                                     placeholder="Image n°{{ $i }}"
-                                     value="{{$editProduct['src'.$i]}}"></x-input>
+{{--                            <x-input type="text" class="form-control" name="src{{ $i }}"--}}
+{{--                                     placeholder="Image n°{{ $i }}"--}}
+{{--                                     value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>--}}
+                            <x-input type="text" class="form-control" name="src{{ $i }}" placeholder="URL image extérieure au site"
+                                     list="imageList{{ $i }}" value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
+                            <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                            <option
+                                                value="{{$image['path']}}">
+{{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
                         </div>
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-12">
                             <h5>Description image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
                             <x-input type="text" class="form-control" name="alt{{ $i }}"
                                      placeholder="Description image n°{{ $i }}"
                                      value="{{$editProduct['alt'.$i]}}"></x-input>
                         </div>
-
                     @endfor
 
                 </div>

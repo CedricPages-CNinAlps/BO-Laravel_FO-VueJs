@@ -54,8 +54,22 @@
 
                     <div class="col-sm-6">
                         <h5>Lien du portrait</h5>
-                        <x-input type="text" class="form-control" name="img" placeholder="Lien"
-                                 value="{{$editEmployee['img']}}" required></x-input>
+{{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
+{{--                                 value="{{$editEmployee['img']}}" required></x-input>--}}
+                        <x-input type="text" class="form-control" name="img" placeholder="URL image extérieure au site"
+                                 list="imageList" value="{{$editEmployee['img']}}" required>{{$editEmployee['img']}}</x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                         <i style="font-size: xx-small" class="text-left">Si pas de photo, utiliser :
                         <ul>
                             <li>pour un homme : https://cdn.vuetifyjs.com/images/lists/1.jpg</li>

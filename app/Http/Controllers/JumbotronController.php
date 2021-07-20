@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\HeaderOnglet;
+use App\Models\Image;
 use App\Models\Jumbotron;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class JumbotronController extends Controller
 {
@@ -27,8 +29,10 @@ class JumbotronController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $onglets = HeaderOnglet::all();
-        return view('contents.jumbotron.addJumbotron', ['onglets' => $onglets]);
+        return view('contents.jumbotron.addJumbotron', ['onglets' => $onglets, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant l'ajout
@@ -47,9 +51,11 @@ class JumbotronController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $editJumbotron = Jumbotron::find($id);
         $onglets = HeaderOnglet::all();
-        return view('contents.jumbotron.editJumbotron', ['editJumbotron' => $editJumbotron], ['onglets' => $onglets]);
+        return view('contents.jumbotron.editJumbotron', ['editJumbotron' => $editJumbotron, 'onglets' => $onglets, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant la mise à jour

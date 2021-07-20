@@ -31,7 +31,7 @@
                 <th>Open hours Monday-Thursday</th>
                 <th>Open hours Friday</th>
                 <th>Open hours Saturday</th>
-                <th>SRC Logo</th>
+{{--                <th>SRC Logo</th>--}}
                 <th>ALT Logo</th>
                 <th>Visuel</th>
                 </thead>
@@ -94,7 +94,7 @@
                     <td>{{$agence['hours_week']}}</td>
                     <td>{{$agence['hours_end_week']}}</td>
                     <td>{{$agence['hours_weekend']}}</td>
-                    <td>{{$agence['logo']}}</td>
+{{--                    <td>{{$agence['logo']}}</td>--}}
                     <td>{{$agence['alt']}}</td>
                     <td><img src="{{$agence['logo']}}" width="100px"></td>
                     </tbody>

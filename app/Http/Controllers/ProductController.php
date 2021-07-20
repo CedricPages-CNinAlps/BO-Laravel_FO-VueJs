@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Image;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -42,7 +44,9 @@ class ProductController extends Controller
 // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.product.addProduct');
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
+        return view('contents.product.addProduct', ['directories'=>$directories, 'images'=>$images]);
     }
 
 // Méthode montrant l'ajout
@@ -75,8 +79,10 @@ class ProductController extends Controller
 // Méthode pour appeler la page d'édition
     public function edit($id)
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $editProduct = Product::find($id);
-        return view('contents.product.editProduct', ['editProduct' => $editProduct]);
+        return view('contents.product.editProduct', ['editProduct' => $editProduct, 'directories'=>$directories, 'images'=>$images]);
     }
 
 // Méthode montrant la mise à jour

@@ -32,7 +32,7 @@
                                  required></x-input>
                     </div>
 
-                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></u></p>
+                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/" target="_blank">Coordonnées GPS France</a></u></p>
 
                     <div class="col-sm-6">
                         <x-label for="latitude" class="form-label">Latitude</x-label>
@@ -134,8 +134,22 @@
 
                     <div class="col-sm-6">
                         <x-label for="logo" class="form-label">Lien du logo</x-label>
-                        <x-input type="text" class="form-control" name="logo"
-                                 placeholder="./../logo.png" required></x-input>
+{{--                        <x-input type="text" class="form-control" name="logo"--}}
+{{--                                 placeholder="./../logo.png" required></x-input>--}}
+                        <x-input type="text" class="form-control" name="logo" placeholder="URL image extérieure au site"
+                                 list="imageList" required></x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                     </div>
 
                 </div>

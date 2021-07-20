@@ -21,8 +21,8 @@
                 <th>Page</th>
                 <th>Titre</th>
                 <th>Contenu</th>
-                <th>Lien image</th>
                 <th>Description image</th>
+{{--                <th>Lien image</th>--}}
                 <th>Visuel</th>
 
                 </thead>
@@ -80,7 +80,7 @@
                     <td>{{$jumbotron['title']}}</td>
                     <td>{{$jumbotron['content']}}</td>
                     <td>{{$jumbotron['alt']}}</td>
-                    <td>{{$jumbotron['img']}}</td>
+{{--                    <td>{{$jumbotron['img']}}</td>--}}
                     <td><img src="{{$jumbotron['img']}}" width="100px"></td>
                     </tbody>
                 @endforeach

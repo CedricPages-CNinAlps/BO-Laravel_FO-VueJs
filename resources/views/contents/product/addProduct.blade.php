@@ -22,7 +22,8 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <x-label for="name" class="form-label">Nom du produit</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom du produit" required></x-input>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom du produit"
+                                 required></x-input>
                     </div>
 
                     <div class="col-sm-6">
@@ -31,13 +32,32 @@
                                  required></x-input>
                     </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="src" class="form-label">Lien image principale</x-label>
-                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"
-                                 required></x-input>
+                    <div class="col-sm-3">
+                        <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>
+                        <x-input type="text" class="form-control" name="src" placeholder="URL image extérieure au site"
+                                 list="imageList" required></x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                     </div>
 
-                    <div class="col-sm-6">
+                    {{--                    SYSTEME INPUT CLASSIQUE--}}
+                    {{--                    <div class="col-sm-9">--}}
+                    {{--                        <x-label for="src" class="form-label">Choix image principale via lien</x-label>--}}
+                    {{--                        <x-input type="text" class="form-control" name="src"--}}
+                    {{--                                 placeholder="URL image extérieure au site" value=""></x-input>--}}
+                    {{--                    </div>--}}
+
+                    <div class="col-sm-9">
                         <x-label for="alt" class="form-label">Description de l'image principale</x-label>
                         <x-input type="text" class="form-control" name="alt"
                                  placeholder="Description de l'image principale" required></x-input>
@@ -67,7 +87,9 @@
                                         </ul> &lt;/ul&gt;
                                     </blockquote>
                                 </li>
-                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>
+                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a
+                                        href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -83,30 +105,35 @@
                 <div class="row g-3">
 
                     <div class="col-sm-6">
-                        <x-label for="price" class="form-label">Tarif en €HT <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                        <x-label for="price" class="form-label">Tarif en €HT <i
+                                style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="number" step=".01" min="0" class="form-control" name="price"
                                  placeholder="Tarif en €HT"></x-input>
                     </div>
 
                     <div class="col-sm-6">
-                        <x-label for="rating" class="form-label">Evaluation client /5 <i style="font-size: xx-small">(Facultatif, valeur de base 2,5 / 5)</i></x-label>
+                        <x-label for="rating" class="form-label">Evaluation client /5 <i style="font-size: xx-small">(Facultatif,
+                                valeur de base 2,5 / 5)</i></x-label>
                         <x-input type="number" step=".5" min="0" max="5" value="2.5" class="form-control" name="rating"
                                  placeholder="Note /5"></x-input>
                     </div>
 
                     <div class="col-sm-12">
-                        <x-label for="pdf" class="form-label">Lien vers PDF fornisseur <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                        <x-label for="pdf" class="form-label">Lien vers PDF fornisseur <i style="font-size: xx-small">(Facultatif)</i>
+                        </x-label>
                         <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......"></x-input>
                     </div>
 
                     <div class="col-sm-12">
-                        <x-label for="certification" class="form-label">Certifications / Normes / Agréments <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                        <x-label for="certification" class="form-label">Certifications / Normes / Agréments <i
+                                style="font-size: xx-small">(Facultatif)</i></x-label>
                         <x-input type="text" class="form-control" name="certification"
                                  placeholder="Certification / Normes / Agréments"></x-input>
                     </div>
 
                     <div class="col-sm-9">
-                        <x-label for="detail" class="form-label">Informations complémentaires <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                        <x-label for="detail" class="form-label">Informations complémentaires <i
+                                style="font-size: xx-small">(Facultatif)</i></x-label>
                         <textarea type="textarea" class="form-control" name="detail"
                                   placeholder="Informations complémentaires" required
                                   style="height: 400px; max-width: 1300px">
@@ -129,7 +156,9 @@
                                         </ul> &lt;/ul&gt;
                                     </blockquote>
                                 </li>
-                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>
+                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a
+                                        href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -144,14 +173,35 @@
                 <div class="row g-3">
 
                     @for($i = 1; $i <= 4; $i++)
-                        <div class="col-sm-6">
-                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></x-label>
-                            <x-input type="text" class="form-control" name="src{{ $i }}"
-                                     placeholder="Image n° {{ $i }}"></x-input>
+                        <div class="col-sm-3">
+                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} téléchargée<i
+                                    style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-input type="text" class="form-control" name="src{{ $i }}" placeholder="URL image extérieure au site"
+                                     list="imageList{{ $i }}"></x-input>
+                            <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                            <option
+                                                value="{{$image['path']}}">
+                                                {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
                         </div>
 
-                        <div class="col-sm-6">
-                            <x-label for="alt{{ $i }}" class="form-label">Description image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></x-label>
+{{--                        <div class="col-sm-9">--}}
+{{--                            <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} via lien<i--}}
+{{--                                    style="font-size: xx-small">(Facultatif)</i></x-label>--}}
+{{--                            <x-input type="text" class="form-control" name="src{{ $i }}"--}}
+{{--                                     placeholder="Image n° {{ $i }}"></x-input>--}}
+{{--                        </div>--}}
+
+                        <div class="col-sm-9">
+                            <x-label for="alt{{ $i }}" class="form-label">Description image n°{{ $i }} <i
+                                    style="font-size: xx-small">(Facultatif)</i></x-label>
                             <x-input type="text" class="form-control" name="alt{{ $i }}"
                                      placeholder="Description image n° {{ $i }}"></x-input>
                         </div>

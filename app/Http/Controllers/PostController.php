@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Image;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -23,8 +25,10 @@ class PostController extends Controller
     // Méthode pour appeler la page d'ajout
     public function createPost()
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $postAdd = Post::draft();
-        return view('contents.posts.addPost', ['postAdd' => $postAdd]);
+        return view('contents.posts.addPost', ['postAdd' => $postAdd, 'directories'=>$directories, 'images'=>$images]);
     }
 
     public function Url_Rewriting($name)
@@ -63,8 +67,10 @@ class PostController extends Controller
     // Méthode pour appeler la page d'édition
     public function editPost($id)
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $editPost = Post::find($id);
-        return view('contents.posts.editPost', ['editPost' => $editPost]);
+        return view('contents.posts.editPost', ['editPost' => $editPost, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant la mise à jour
