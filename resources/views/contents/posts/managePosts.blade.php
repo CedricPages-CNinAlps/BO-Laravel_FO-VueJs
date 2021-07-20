@@ -22,7 +22,7 @@
                 <th>Url article</th>
                 <th>Résumé</th>
                 <th>Contenu</th>
-                <th>Lien image</th>
+{{--                <th>Lien image</th>--}}
                 <th>ALT image</th>
                 <th>Visuel</th>
                 </thead>
@@ -76,7 +76,7 @@
                     <td>/{{$post['urlSEO']}}</td>
                     <td>{{$post['abstract']}}</td>
                     <td>{{$post['content']}}</td>
-                    <td>{{$post['img']}}</td>
+{{--                    <td>{{$post['img']}}</td>--}}
                     <td>{{$post['alt']}}</td>
                     <td><img src="{{$post['img']}}" width="100px"></td>
                     </tbody>

@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Footer;
 use App\Models\FooterLogo;
+use App\Models\Image;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FooterLogoController extends Controller
 {
@@ -18,8 +20,10 @@ class FooterLogoController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $footers = Footer::all();
-        return view('contents.footer.addFooterLogo', ['footers' => $footers]);
+        return view('contents.footer.addFooterLogo', ['footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant l'ajout
@@ -40,10 +44,12 @@ class FooterLogoController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $editFooterLogo = FooterLogo::find($id);
         $footers = Footer::all();
 
-        return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo, 'footers' => $footers]);
+        return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo, 'footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant la mise à jour

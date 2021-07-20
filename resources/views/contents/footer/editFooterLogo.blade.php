@@ -45,8 +45,22 @@
 
                     <div class="col-sm-6">
                         <h5>Lien du logo</h5>
-                        <x-input type="text" class="form-control" name="srcLogo" placeholder="Structure de l'url"
-                                 value="{{$editFooterLogo['srcLogo']}}" required></x-input>
+{{--                        <x-input type="text" class="form-control" name="srcLogo" placeholder="Structure de l'url"--}}
+{{--                                 value="{{$editFooterLogo['srcLogo']}}" required></x-input>--}}
+                        <x-input type="text" class="form-control" name="srcLogo" placeholder="URL image extérieure au site"
+                                 list="imageList" value="{{$editFooterLogo['srcLogo']}}" required>{{$editFooterLogo['srcLogo']}}</x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                     </div>
 
                     <div class="col-sm-12">

@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Footer;
 use App\Models\FooterNetwork;
+use App\Models\Image;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FooterNetworkController extends Controller
 {
@@ -18,8 +20,10 @@ class FooterNetworkController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $footers = Footer::all();
-        return view('contents.footer.addFooterNetwork', ['footers' => $footers]);
+        return view('contents.footer.addFooterNetwork', ['footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant l'ajout
@@ -38,10 +42,12 @@ class FooterNetworkController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $editFooterNetwork = FooterNetwork::find($id);
         $footers = Footer::all();
 
-        return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork, 'footers' => $footers]);
+        return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork, 'footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant la mise à jour

@@ -46,8 +46,22 @@
                     <div class="col-sm-6">
                         <x-label for="srcNetwork" class="form-label">Lien de l'image Network
                         </x-label>
-                        <x-input type="text" class="form-control" name="srcNetwork" placeholder="Lien"
-                                 required></x-input>
+{{--                        <x-input type="text" class="form-control" name="srcNetwork" placeholder="Lien"--}}
+{{--                                 required></x-input>--}}
+                        <x-input type="text" class="form-control" name="srcNetwork" placeholder="URL image extérieure au site"
+                                 list="imageList" required></x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                     </div>
 
                     <div class="col-sm-6">
