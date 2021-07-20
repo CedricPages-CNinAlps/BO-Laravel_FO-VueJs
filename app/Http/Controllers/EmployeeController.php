@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Models\Image;
 use App\Models\Team;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class EmployeeController extends Controller
 {
@@ -27,8 +29,10 @@ class EmployeeController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $teams = Team::all();
-        return view('contents.employee.addEmployee', ['teams' => $teams]);
+        return view('contents.employee.addEmployee', ['teams' => $teams, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant l'ajout
@@ -48,9 +52,11 @@ class EmployeeController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
+        $images = Image::all();
+        $directories = Storage::directories('public/assets');
         $editEmployee = Employee::find($id);
         $teams = Team::all();
-        return view('contents.employee.editEmployee', ['editEmployee' => $editEmployee], ['teams' => $teams]);
+        return view('contents.employee.editEmployee', ['editEmployee' => $editEmployee, 'teams' => $teams, 'directories'=>$directories, 'images'=>$images]);
     }
 
     // Méthode montrant la mise à jour

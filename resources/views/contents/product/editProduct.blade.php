@@ -43,8 +43,22 @@
 
                     <div class="col-sm-5">
                         <h5>Lien image principale</h5>
-                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"
-                                 value="{{$editProduct['src']}}" required></x-input>
+{{--                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"--}}
+{{--                                 value="{{$editProduct['src']}}" required></x-input>--}}
+                        <x-input type="text" class="form-control" name="src" placeholder="URL image extérieure au site"
+                                 list="imageList" value="{{$editProduct['src']}}" required>{{$editProduct['src']}}</x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                     </div>
 
                     <div class="col-sm-5">

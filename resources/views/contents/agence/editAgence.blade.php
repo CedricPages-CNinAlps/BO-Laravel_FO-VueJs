@@ -36,7 +36,7 @@
                                  value="{{$editAgence['localisation']}}" required></x-input>
                     </div>
 
-                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/">Coordonnées GPS France</a></u></p>
+                    <p>Trouver les coordonnées GPS sur <u><a href="https://www.coordonnees-gps.fr/" target="_blank">Coordonnées GPS France</a></u></p>
 
                     <div class="col-sm-6">
                         <h5>Latitude</h5>
@@ -140,8 +140,22 @@
 
                     <div class="col-sm-6">
                         <h5>Lien du logo</h5>
+{{--                        <x-input type="text" class="form-control" name="logo"--}}
+{{--                                 placeholder="./../logo.png" value="{{$editAgence['logo']}}" required></x-input>--}}
                         <x-input type="text" class="form-control" name="logo"
-                                 placeholder="./../logo.png" value="{{$editAgence['logo']}}" required></x-input>
+                                 list="imageList" value="{{$editAgence['logo']}}" required></x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
                     </div>
 
                 </div>

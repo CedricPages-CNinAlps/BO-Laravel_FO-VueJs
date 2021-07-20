@@ -20,7 +20,7 @@
                 <th>DELETE</th>
                 <th>NOM</th>
                 <th>Description image</th>
-                <th>Lien image</th>
+{{--                <th>Lien image</th>--}}
                 <th>Visuel</th>
                 <th>Collaborateur(s) <a class="btn btn-primary add" role="button" type="button"
                                href="/bo-groupe-mo/employee/add">+</a></th>
@@ -73,7 +73,7 @@
                     </td>
                     <td>{{$team['name']}}</td>
                     <td>{{$team['alt']}}</td>
-                    <td>{{$team['img']}}</td>
+{{--                    <td>{{$team['img']}}</td>--}}
                     <td><img src="{{$team['img']}}" width="100px"></td>
                     <td>
                         <table class="table table-secondary table-hover table-sm align-middle">
