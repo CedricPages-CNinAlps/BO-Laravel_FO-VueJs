@@ -11,7 +11,8 @@
         >
         </v-img>
 
-        <v-card-title class="localisation-agency">{{ agencyLocalisation }}</v-card-title>
+        <v-card-title class="localisation-agency">{{ agencyName }}</v-card-title>
+        <v-card-text class="body-1 grey--text text--darken-1 text-center">{{ agencyLocalisation }}</v-card-text>
 
         <v-card-actions class="button-agency">
             <router-link
@@ -34,6 +35,7 @@ export default {
     name: "BlocAgence",
     props: {
         agencyImg: String,
+        agencyName: String,
         agencyLocalisation: String,
         agencyAlt: String
     }
