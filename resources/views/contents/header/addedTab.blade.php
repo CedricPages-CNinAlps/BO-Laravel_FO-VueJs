@@ -27,9 +27,16 @@
                 <p class="up rounded-md shadow-md">{{ $newTab['route'] }}</p>
             </div>
 
-            <section class="container text-center">
-            <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
-            </section>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/header/manage"
+                       style="margin-bottom: 40px">Retour à la synthèse</a>
+                </div>
+                <div class="col-sm-6">
+                    <a class="btn comeback btn-success" role="button" type="button"
+                       href="/bo-groupe-mo/header/edit/{{$newTab['id']}}">Modifier le nouvel ajout</a>
+                </div>
+            </div>
 
         </div>
 
