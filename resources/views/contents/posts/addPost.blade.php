@@ -54,6 +54,7 @@
                         </div>
                     </div>
 
+
                     <div class="col-sm-6">
                         <x-label for="alt" class="form-label">Description de l'image</x-label>
                         <x-input type="text" class="form-control" name="alt"

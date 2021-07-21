@@ -59,7 +59,8 @@
 
             <BlocAgence v-for="agence in agencesList"
                         :key="agence.id"
-                        :agencyLocalisation="agence.name"
+                        :agencyName="agence.name"
+                        :agencyLocalisation="agence.localisation"
                         :agencyImg="agence.logo"
                         :agencyAlt="agence.alt"/>
         </v-container>

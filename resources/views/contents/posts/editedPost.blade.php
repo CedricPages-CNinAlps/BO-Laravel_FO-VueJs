@@ -8,8 +8,16 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
-           style="margin-bottom: 40px">Retour à la synthèse</a>
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
+                   style="margin-bottom: 40px">Retour à la synthèse</a>
+            </div>
+            <div class="col-sm-6">
+                <a class="btn comeback btn-success" role="button" type="button"
+                   href="/bo-groupe-mo/posts/edit/{{$updatePost['id']}}">Modifier l'édition</a>
+            </div>
+        </div>
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Article :<br>{{$updatePost['name']}}</h1>
 
@@ -73,7 +81,7 @@
     <div class="container text-center">
         <div class="row g-3">
 
-            <div class="col-sm-6">
+            <div class="col-sm-12">
                 <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
                 <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$updatePost['id']}}"
                       method="post">
@@ -81,14 +89,9 @@
                     @csrf
                     <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
                 </form>
-            </div>
-
-            <div class="col-sm-6">
-                <p class="caution">Bon retour à vos articles</p>
                 <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
                    style="margin-bottom: 40px">Retour à la synthèse</a>
             </div>
-
         </div>
     </div>
 

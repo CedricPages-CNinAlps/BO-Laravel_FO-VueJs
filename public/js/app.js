@@ -4500,6 +4500,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -4896,10 +4897,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocAgence",
   props: {
     agencyImg: String,
+    agencyName: String,
     agencyLocalisation: String,
     agencyAlt: String
   }
@@ -60143,7 +60146,8 @@ var render = function() {
             return _c("BlocAgence", {
               key: agence.id,
               attrs: {
-                agencyLocalisation: agence.name,
+                agencyName: agence.name,
+                agencyLocalisation: agence.localisation,
                 agencyImg: agence.logo,
                 agencyAlt: agence.alt
               }
@@ -60590,8 +60594,14 @@ var render = function() {
       }),
       _vm._v(" "),
       _c("v-card-title", { staticClass: "localisation-agency" }, [
-        _vm._v(_vm._s(_vm.agencyLocalisation))
+        _vm._v(_vm._s(_vm.agencyName))
       ]),
+      _vm._v(" "),
+      _c(
+        "v-card-text",
+        { staticClass: "body-1 grey--text text--darken-1 text-center" },
+        [_vm._v(_vm._s(_vm.agencyLocalisation))]
+      ),
       _vm._v(" "),
       _c(
         "v-card-actions",
@@ -60879,7 +60889,7 @@ var render = function() {
     }),
     _vm._v(" "),
     _c("p", {
-      staticClass: "paragraphe text-justify py-4",
+      staticClass: "text-justify py-4",
       domProps: { innerHTML: _vm._s(_vm.content) }
     })
   ])

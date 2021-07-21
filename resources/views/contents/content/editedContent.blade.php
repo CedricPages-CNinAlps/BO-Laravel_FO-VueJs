@@ -8,8 +8,16 @@
     <!-- Espace code -->
     <section class="container text-center">
 
+        <div class="row g-3">
+            <div class="col-sm-6">
         <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/content/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
+            </div>
+                <div class="col-sm-6">
+                <a class="btn comeback btn-success" role="button" type="button"
+           href="/bo-groupe-mo/content/edit/{{$updateContent['id']}}">Modifier l'édition</a>
+                </div>
+        </div>
 
             <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Contenu mis à jour</h1>
 

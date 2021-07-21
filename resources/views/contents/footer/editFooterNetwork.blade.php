@@ -65,7 +65,7 @@
 
                     <div class="col-sm-12">
                         <h5>Lien vers la page ...</h5>
-                        <x-input type="text" class="form-control" name="urlLogo" placeholder="Lien vers la page "
+                        <x-input type="text" class="form-control" name="urlNetwork" placeholder="Lien vers la page "
                                  value="{{$editFooterNetwork['urlNetwork']}}"></x-input>
                     </div>
 
