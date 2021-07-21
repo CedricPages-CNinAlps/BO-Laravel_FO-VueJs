@@ -60879,7 +60879,7 @@ var render = function() {
     }),
     _vm._v(" "),
     _c("p", {
-      staticClass: "paragraphe text-justify py-4",
+      staticClass: "text-justify py-4",
       domProps: { innerHTML: _vm._s(_vm.content) }
     })
   ])

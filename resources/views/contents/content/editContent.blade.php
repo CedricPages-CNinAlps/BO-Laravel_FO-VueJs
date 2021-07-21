@@ -23,13 +23,14 @@
             <div class="row g-3">
                 <div class="col-sm-6">
                     <h5>Pages de rattachement</h5>
-                    <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md col-sm-6" required>
-                            <option
+                    <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md col-sm-6"
+                            required>
+                        <option
                             value="{{$editContent['header_onglets_id']}}">
-                                @foreach($onglets as $onglet)
-                                    Page actuelle : {{$editContent['header_onglets_id']}} - {{$onglet['onglet']}}
-                            </option>
-                            <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
+                            @foreach($onglets as $onglet)
+                                Page actuelle : {{$editContent['header_onglets_id']}} - {{$onglet['onglet']}}
+                        </option>
+                        <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
                         @endforeach
                     </select>
                 </div>
@@ -83,9 +84,29 @@
                                     </ul> &lt;/ul&gt;
                                 </blockquote>
                             </li>
-                            <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>
+                            <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a
+                                    href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;
+                            </li>
                         </ul>
                     </div>
+                </div>
+                <div class="col-sm-12">
+                    <ul style="text-align: left; font-size: 14px">
+                        <li><u>Afficher une image :</u><br>
+                            &lt;div class="image"&gt;
+                            &lt;img width="500" height="500" src="<i><u><strong>...LIEN DE L'IMAGE...</strong></u></i>"
+                            alt="<i><u><strong>...DESCRIPTION DE L'IMAGE...</strong></u></i>" &gt;
+                            &lt;/div&gt;
+                        </li>
+                        <li><u>Afficher une vidéo Youtube :</u><br>
+                            <img height="10" src="/assets/other/id-video-youtube.png">
+                            &lt;div class="video"&gt;
+                            &lt;iframe width="560" height="315" src="https://www.youtube.com/embed/<i><u><strong>...ID DANS LIEN DE LA VIDEO...</strong></u></i>"
+                            title="YouTube video player" frameborder="0" allow="accelerometer; autoplay;
+                            clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen&gt;&lt;/iframe&gt;
+                            &lt;/div&gt;
+                    </li>
+                    </ul>
                 </div>
 
             </div>

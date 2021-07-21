@@ -56,6 +56,24 @@
                             </ul>
                         </div>
                     </div>
+                    <div class="col-sm-12">
+                        <ul style="text-align: left; font-size: 14px">
+                            <li><u>Afficher une image :</u><br>
+                                &lt;div class="image"&gt;
+                                &lt;img width="500" height="500" src="<i><u><strong>...LIEN DE L'IMAGE...</strong></u></i>"
+                                alt="<i><u><strong>...DESCRIPTION DE L'IMAGE...</strong></u></i>" &gt;
+                                &lt;/div&gt;
+                            </li>
+                            <li><u>Afficher une vidéo Youtube :</u><br>
+                                <img height="10" src="/assets/other/id-video-youtube.png">
+                                &lt;div class="video"&gt;
+                                &lt;iframe width="560" height="315" src="https://www.youtube.com/embed/<i><u><strong>...ID DANS LIEN DE LA VIDEO...</strong></u></i>"
+                                title="YouTube video player" frameborder="0" allow="accelerometer; autoplay;
+                                clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen&gt;&lt;/iframe&gt;
+                                &lt;/div&gt;
+                            </li>
+                        </ul>
+                    </div>
 
                 </div>
 

@@ -25,17 +25,13 @@
 
         .video{
             display: flex;
-            align-content: center;
             justify-content: center;
-            align-items: center;
             padding: 20px;
         }
 
         .image{
             display: flex;
-            align-content: center;
             justify-content: center;
-            align-items: center;
             padding: 20px;
         }
 
