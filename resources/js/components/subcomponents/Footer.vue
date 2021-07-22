@@ -3,7 +3,7 @@
         <v-expansion-panels focusable>
             <v-expansion-panel class="footer-items"
                                v-for="item in footerItemsList"
-                               :key="item.id"
+                               :key="item.item"
             >
                 <v-expansion-panel-header>
                     <h3 v-html="item.item"></h3>

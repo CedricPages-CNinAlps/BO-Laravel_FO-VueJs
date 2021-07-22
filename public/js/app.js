@@ -61352,7 +61352,7 @@ var render = function() {
         _vm._l(_vm.footerItemsList, function(item) {
           return _c(
             "v-expansion-panel",
-            { key: item.id, staticClass: "footer-items" },
+            { key: item.item, staticClass: "footer-items" },
             [
               _c("v-expansion-panel-header", [
                 _c("h3", { domProps: { innerHTML: _vm._s(item.item) } })
