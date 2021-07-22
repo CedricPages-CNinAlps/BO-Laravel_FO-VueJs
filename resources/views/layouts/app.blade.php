@@ -82,6 +82,10 @@
                 margin-left: 20px;
             }
 
+            .attention:hover{
+                border-color: red
+            }
+
         </style>
     </head>
     <body class="font-sans antialiased">

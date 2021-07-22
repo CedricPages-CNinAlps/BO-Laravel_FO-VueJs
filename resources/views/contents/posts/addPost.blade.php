@@ -23,8 +23,9 @@
 
                     <div class="col-sm-12">
                         <x-label for="name" class="form-label">Titre de l'article</x-label>
-                        <input type="text" class="form-control" name="name" placeholder="Nom de l'article"
-                                 required>
+                        <x-input type="text" class="form-control attention" name="name" placeholder="Nom de l'article"
+                                 required></x-input>
+                        <p><i style="color: red"><strong>	&uarr;	&uarr;	&uarr; Attention : le titre défini l'URL d'accès à l'article, celle-ci est définitive une fois l'enregistrement effectué 	&uarr;	&uarr;	&uarr;</strong></i></p>
                     </div>
 
                     <div class="col-sm-9">

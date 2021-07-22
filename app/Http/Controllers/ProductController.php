@@ -91,7 +91,7 @@ class ProductController extends Controller
         $updateProduct = Product::find($id);
         $updateProduct->name = $request->input('name');
         $updateProduct->brand = $request->input('brand');
-        $updateProduct->urlProduct = $this->Url_Rewriting($updateProduct->name);
+//        $updateProduct->urlProduct = $this->Url_Rewriting($updateProduct->name);
         $updateProduct->description = $request->input('description');
         $updateProduct->src = $request->input('src');
         $updateProduct->alt = $request->input('alt');

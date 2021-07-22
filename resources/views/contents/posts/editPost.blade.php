@@ -26,8 +26,9 @@
             <div class="row g-3">
                 <div class="col-sm-12">
                     <h5>Editer/corriger le titre de l'article</h5>
-                    <x-input type="text" class="form-control" name="name" placeholder="Nom de l'article"
+                    <x-input type="text" class="form-control attention" name="name" placeholder="Nom de l'article"
                              value="{{ $editPost->name }}" required></x-input>
+                    <p><i style="color: red"><strong>	&uarr;	&uarr;	&uarr; Attention : le titre de l'article défini l'URL d'accès à celui-ci, celle-ci est <u>définitive lors de l'ajout et ne peut-être modifié après</u> &uarr;	&uarr;	&uarr; </strong></i></p>
                 </div>
 
                 <div class="form-group">
