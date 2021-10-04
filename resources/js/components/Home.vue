@@ -72,12 +72,12 @@ export default {
         limitSlider: 4,
         limitArticle: 3,
     }),
-    beforeCreate() {
-        this.$store.dispatch('loadJumbotronsList');
-        this.$store.dispatch('loadContentsList');
-        this.$store.dispatch('loadArticlesList');
-        this.$store.dispatch('loadProductsList');
-    },
+    // beforeCreate() {
+    //     this.$store.dispatch('loadJumbotronsList');
+    //     this.$store.dispatch('loadContentsList');
+    //     this.$store.dispatch('loadArticlesList');
+    //     this.$store.dispatch('loadProductsList');
+    // },
     computed: {
         ...mapState([
             'jumbotronsList',
@@ -92,6 +92,7 @@ export default {
             return this.limitArticle ? this.articlesList.slice(0,this.limitArticle) : this.articlesList
         },
     }
+
 }
 </script>
 

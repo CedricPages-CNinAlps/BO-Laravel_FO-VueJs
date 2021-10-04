@@ -53,11 +53,11 @@ export default {
     data: () => ({
         idPage: 3,
     }),
-    beforeCreate() {
-        this.$store.dispatch('loadJumbotronsList');
-        this.$store.dispatch('loadContentsList');
-        this.$store.dispatch('loadProductsList');
-    },
+    // beforeCreate() {
+    //     this.$store.dispatch('loadJumbotronsList');
+    //     this.$store.dispatch('loadContentsList');
+    //     this.$store.dispatch('loadProductsList');
+    // },
     computed: {
         ...mapState([
             'jumbotronsList',
