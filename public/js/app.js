@@ -4375,11 +4375,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       idPage: 3
     };
   },
-  // beforeCreate() {
-  //     this.$store.dispatch('loadJumbotronsList');
-  //     this.$store.dispatch('loadContentsList');
-  //     this.$store.dispatch('loadProductsList');
-  // },
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_3__.mapState)(['jumbotronsList', 'contentsList', 'productsList']))
 });
 
@@ -5032,8 +5027,8 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     LightJumbotron: _subcomponents_LightJumbotron__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
-  props: {
-    product: Object
+  created: function created() {
+    this.product = this.$route.params.product;
   }
 });
 
@@ -6307,8 +6302,15 @@ var app = new vue__WEBPACK_IMPORTED_MODULE_4__["default"]({
     this.$store.dispatch('loadActivitiesList');
     this.$store.dispatch('loadTeamsList');
     this.$store.dispatch('loadEmployeesList');
-    this.$store.dispatch('loadChantiersList');
+    this.$store.dispatch('loadChantiersList'); // if(localStorage.getItem('products')){
+    //     this.productsList = JSON.parse(localStorage.getItem('products'))
+    // }
   },
+  // watch: {
+  //     productsList : function () {
+  //         localStorage.setItem('products', JSON.stringify(this.productsList))
+  //     }
+  // },
   computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_16__.mapState)(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList'])), {}, {
     sliderProductsLimit: function sliderProductsLimit() {
       return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList;
@@ -59910,6 +59912,7 @@ var render = function() {
         _vm._l(_vm.productsList, function(product) {
           return _c("BlocProduit", {
             key: product.id,
+            staticClass: "products",
             attrs: { product: product }
           })
         }),
@@ -60519,7 +60522,10 @@ var render = function() {
     [
       _c(
         "v-container",
-        { staticClass: "mx-auto my-12", attrs: { "max-width": "1200" } },
+        {
+          staticClass: "mx-auto my-12 productID",
+          attrs: { "max-width": "1200" }
+        },
         [
           _c("h1", { staticClass: "text-h1 text-center" }, [
             _vm._v(_vm._s(_vm.product.name))
@@ -61690,7 +61696,7 @@ var render = function() {
                   }),
                   _vm._v(" "),
                   _vm._l(_vm.footerNetworksList, function(reseau) {
-                    return _c("div", { key: reseau.id }, [
+                    return _c("div", { key: reseau.nameNetwork }, [
                       _c(
                         "a",
                         {

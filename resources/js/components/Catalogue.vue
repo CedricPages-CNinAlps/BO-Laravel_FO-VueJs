@@ -17,7 +17,7 @@
             :title="content.titre_h2"/>
 
         <v-container class="section-produits">
-            <BlocProduit
+            <BlocProduit class="products"
                 v-for="product in productsList"
                 :key="product.id"
                 :product="product"
@@ -53,18 +53,13 @@ export default {
     data: () => ({
         idPage: 3,
     }),
-    // beforeCreate() {
-    //     this.$store.dispatch('loadJumbotronsList');
-    //     this.$store.dispatch('loadContentsList');
-    //     this.$store.dispatch('loadProductsList');
-    // },
     computed: {
         ...mapState([
             'jumbotronsList',
             'contentsList',
             'productsList'
         ])
-    }
+    },
 }
 </script>
 

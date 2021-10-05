@@ -224,7 +224,15 @@ const app = new Vue({
         this.$store.dispatch('loadTeamsList');
         this.$store.dispatch('loadEmployeesList');
         this.$store.dispatch('loadChantiersList');
+        // if(localStorage.getItem('products')){
+        //     this.productsList = JSON.parse(localStorage.getItem('products'))
+        // }
     },
+    // watch: {
+    //     productsList : function () {
+    //         localStorage.setItem('products', JSON.stringify(this.productsList))
+    //     }
+    // },
     computed: {
         ...mapState([
             'jumbotronsList',
