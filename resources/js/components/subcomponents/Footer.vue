@@ -49,7 +49,7 @@
                     </div>
                     <div
                         v-for="reseau in footerNetworksList"
-                        :key="reseau.id">
+                        :key="reseau.nameNetwork">
                     <a :href="reseau.urlNetwork" target="_blank">
                     <v-img
                         contain

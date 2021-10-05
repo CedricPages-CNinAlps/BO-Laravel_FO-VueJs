@@ -4,7 +4,11 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
+<<<<<<< HEAD
+    "content-hash": "146cdf427d5409fe12c9a40243c2824b",
+=======
     "content-hash": "bf83487c5a1ce45843b5546645d86cbe",
+>>>>>>> main
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -937,6 +941,18 @@
         },
         {
             "name": "intervention/image",
+<<<<<<< HEAD
+            "version": "2.7.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Intervention/image.git",
+                "reference": "9a8cc99d30415ec0b3f7649e1647d03a55698545"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Intervention/image/zipball/9a8cc99d30415ec0b3f7649e1647d03a55698545",
+                "reference": "9a8cc99d30415ec0b3f7649e1647d03a55698545",
+=======
             "version": "2.6.1",
             "source": {
                 "type": "git",
@@ -947,6 +963,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/Intervention/image/zipball/0925f10b259679b5d8ca58f3a2add9255ffcda45",
                 "reference": "0925f10b259679b5d8ca58f3a2add9255ffcda45",
+>>>>>>> main
                 "shasum": ""
             },
             "require": {
@@ -1005,7 +1022,11 @@
             ],
             "support": {
                 "issues": "https://github.com/Intervention/image/issues",
+<<<<<<< HEAD
+                "source": "https://github.com/Intervention/image/tree/2.7.0"
+=======
                 "source": "https://github.com/Intervention/image/tree/2.6.1"
+>>>>>>> main
             },
             "funding": [
                 {
@@ -1017,7 +1038,11 @@
                     "type": "github"
                 }
             ],
+<<<<<<< HEAD
+            "time": "2021-10-03T14:17:12+00:00"
+=======
             "time": "2021-07-22T14:31:53+00:00"
+>>>>>>> main
         },
         {
             "name": "laravel/framework",
@@ -6149,6 +6174,8 @@
                 "source": "https://github.com/laravel/sail"
             },
             "time": "2021-10-01T13:32:17+00:00"
+<<<<<<< HEAD
+=======
         },
         {
             "name": "maximebf/debugbar",
@@ -6214,6 +6241,7 @@
                 "source": "https://github.com/maximebf/php-debugbar/tree/v1.17.1"
             },
             "time": "2021-08-01T09:19:02+00:00"
+>>>>>>> main
         },
         {
             "name": "mockery/mockery",
@@ -8279,7 +8307,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^7.3|^8.0"
+        "php": "^7.3|^8.0",
+        "ext-json": "*"
     },
     "platform-dev": [],
     "plugin-api-version": "2.1.0"

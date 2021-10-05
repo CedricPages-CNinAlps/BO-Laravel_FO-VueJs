@@ -23,7 +23,7 @@ export default {
 
 .jumbotron-light {
     background-position: center;
-    background-image: url("https://picsum.photos/1920/1080?random&grayscale&blur=2");
+    background-image: url("https://picsum.photos/id/870/200/300?grayscale&blur=2");
     background-size: cover;
     padding: 20px;
     margin-top: 20px;

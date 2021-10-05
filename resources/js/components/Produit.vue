@@ -1,7 +1,7 @@
 <template>
     <div class="product-pages">
         <v-container
-            class="mx-auto my-12"
+            class="mx-auto my-12 productID"
             max-width="1200"
         >
             <h1 class="text-h1 text-center">{{ product.name }}</h1>
@@ -141,9 +141,10 @@ import LightJumbotron from "./subcomponents/LightJumbotron";
 export default {
     name: "Produit",
     components: {LightJumbotron},
-    props: {
-        product: Object
-    }
+    created () {
+        this.product = this.$route.params.product ;
+
+    },
 }
 </script>
 
