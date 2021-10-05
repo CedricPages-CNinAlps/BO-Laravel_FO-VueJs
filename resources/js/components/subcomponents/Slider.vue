@@ -1,5 +1,5 @@
 <template>
-    <v-container id="slider">
+    <v-container class="slider">
         <v-carousel
             class="carousel"
             align="center"
@@ -97,9 +97,17 @@ export default {
 
 <style lang="scss" scoped>
 
+.slider {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+}
+
 .carousel {
     margin-top: 20px;
     max-height: 400px;
+    max-width: 800px;
 
     .slider-content, .slider-image{
         width: 50%;

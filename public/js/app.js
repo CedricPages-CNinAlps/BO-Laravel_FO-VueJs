@@ -22313,7 +22313,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".carousel[data-v-733997a5] {\n  margin-top: 20px;\n  max-height: 400px;\n}\n.carousel .slider-content[data-v-733997a5], .carousel .slider-image[data-v-733997a5] {\n  width: 50%;\n}\n.carousel .button-slider[data-v-733997a5] {\n  color: white;\n}\n.carousel .detail[data-v-733997a5] {\n  text-decoration: none;\n}\n.carousel .title-slider[data-v-733997a5] {\n  padding-top: 60px;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".slider[data-v-733997a5] {\n  display: flex;\n  flex-direction: column;\n  flex-wrap: wrap;\n  align-content: center;\n}\n.carousel[data-v-733997a5] {\n  margin-top: 20px;\n  max-height: 400px;\n  max-width: 800px;\n}\n.carousel .slider-content[data-v-733997a5], .carousel .slider-image[data-v-733997a5] {\n  width: 50%;\n}\n.carousel .button-slider[data-v-733997a5] {\n  color: white;\n}\n.carousel .detail[data-v-733997a5] {\n  text-decoration: none;\n}\n.carousel .title-slider[data-v-733997a5] {\n  padding-top: 60px;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -62102,7 +62102,7 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "v-container",
-    { attrs: { id: "slider" } },
+    { staticClass: "slider" },
     [
       _c(
         "v-carousel",
