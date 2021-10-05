@@ -23,6 +23,8 @@ Vue.prototype.$scrollToTop = () => window.scrollTo(0,0)
 
 Vue.component('menu-header', require('./components/subcomponents/Header').default);
 Vue.component('menu-footer', require('./components/subcomponents/Footer').default);
+Vue.component('menu-bis', require('./components/subcomponents/FooterNew').default);
+
 
 import Home from "./components/Home";
 import Groupe from "./components/Groupe";
