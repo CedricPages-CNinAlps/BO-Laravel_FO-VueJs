@@ -119,6 +119,7 @@ export default {
         margin: 10px;
         justify-content: center !important;
         align-items: center !important;
+        fill: white;
     }
 
     ::v-deep .v-expansion-panel-content__wrap {

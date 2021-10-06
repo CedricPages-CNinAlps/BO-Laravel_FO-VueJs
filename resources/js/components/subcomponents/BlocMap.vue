@@ -96,4 +96,7 @@ export default {
 
 <style scoped>
 
+.vue2leaflet-map {
+    cursor: zoom-in;
+}
 </style>
