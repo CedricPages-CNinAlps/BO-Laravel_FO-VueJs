@@ -127,7 +127,7 @@ export default {
     }
 
     .showBlock{
-        background-color: green;
+        background-color: #11A84B;
         height: 300px;
     }
 
