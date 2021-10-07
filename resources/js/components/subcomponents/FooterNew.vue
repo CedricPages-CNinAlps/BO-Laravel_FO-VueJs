@@ -28,7 +28,7 @@
                 >
                     <v-expand-transition>
 
-                        <div v-show="show" class="green showBlock">
+                        <div v-show="show" class="showBlock">
                             <v-col>
                                 <div v-html="item.content"></div>
                                 <div v-html="item.champs_1"></div>
@@ -128,7 +128,7 @@ export default {
 
     .showBlock{
         background-color: #11A84B;
-        height: 300px;
+        /* height: 300px;*/
     }
 
     .img-footer {
