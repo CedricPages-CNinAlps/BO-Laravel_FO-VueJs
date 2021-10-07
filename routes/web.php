@@ -260,6 +260,13 @@ Route::middleware ('auth')->group (function () {
 Route::delete('/bo-groupe-mo/image/delete/{id}', [ImageController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-image');
 
-
+/* Routes Test de l’email */
+Route::get('/test-contact', function () {
+    return new App\Mail\Contact([
+        'nom' => 'Durand',
+        'email' => 'durand@chezlui.com',
+        'message' => 'Je voulais vous dire que votre site est magnifique !'
+    ]);
+});
 
 require __DIR__.'/auth.php';
