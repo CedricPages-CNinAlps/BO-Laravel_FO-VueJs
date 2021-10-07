@@ -54,7 +54,8 @@
 {{--        :teamsList="teamsList"--}}
 {{--        :employeesList="employeesList"--}}
     ></router-view>
-    <menu-footer></menu-footer>
+    <menu-bis></menu-bis>
+{{--    <menu-footer></menu-footer>--}}
 </v-app>
 
 <script src="{{ asset('js/app.js') }}"></script>
