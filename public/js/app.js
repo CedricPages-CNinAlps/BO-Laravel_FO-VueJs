@@ -5803,6 +5803,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "FooterNew",
@@ -22346,7 +22352,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".v-footer[data-v-1740e5f1] {\n  display: flex;\n  align-items: flex-start;\n}\n.v-footer .details[data-v-1740e5f1] {\n  display: flex;\n  flex-direction: column;\n}\n.v-footer .showBlock[data-v-1740e5f1] {\n  background-color: #11A84B;\n  /* height: 300px;*/\n}\n.v-footer .img-footer[data-v-1740e5f1] {\n  /*max-height: 250px;\n  max-width: 250px;*/\n  margin-top: 10px;\n  margin-right: 40px !important;\n  margin-left: 40px !important;\n  justify-content: center !important;\n  align-items: flex-start !important;\n}\n.v-footer .icon-footer[data-v-1740e5f1] {\n  max-height: 50px;\n  max-width: 50px;\n  margin: 10px;\n  justify-content: center !important;\n  align-items: flex-start !important;\n  color: white;\n}\n.v-footer[data-v-1740e5f1]  .v-expansion-panel-content__wrap {\n  display: flex;\n}\n.basFooter[data-v-1740e5f1] {\n  background-color: #11A84B;\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, ".v-footer[data-v-1740e5f1] {\n  display: flex;\n  align-items: flex-start;\n}\n.v-footer .details[data-v-1740e5f1] {\n  display: flex;\n  flex-direction: column;\n}\n.v-footer .showBlock[data-v-1740e5f1] {\n  background-color: #11A84B;\n  /* height: 300px;*/\n}\n.v-footer .img-footer[data-v-1740e5f1] {\n  /*max-height: 250px;\n  max-width: 250px;*/\n  margin-top: 10px;\n  margin-right: 40px !important;\n  margin-left: 40px !important;\n  justify-content: center !important;\n  align-items: flex-start !important;\n}\n.v-footer .icon-footer[data-v-1740e5f1] {\n  max-height: 50px;\n  max-width: 50px;\n  margin: 10px;\n  justify-content: center !important;\n  align-items: flex-start !important;\n  color: white;\n}\n.v-footer[data-v-1740e5f1]  .v-expansion-panel-content__wrap {\n  display: flex;\n}\n.basFooter[data-v-1740e5f1] {\n  background-color: #11A84B;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -22616,7 +22622,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.vue2leaflet-map[data-v-136c554a] {\n    cursor: zoom-in;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.vue2leaflet-map[data-v-136c554a] {\r\n    cursor: zoom-in;\n}\r\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -62102,11 +62108,7 @@ var render = function() {
         _vm._l(_vm.footerItemsList, function(item) {
           return _c(
             "v-row",
-            {
-              key: item.item,
-              staticClass: "pb-8",
-              attrs: { justify: "center", "no-gutters": "" }
-            },
+            { key: item.item, attrs: { justify: "center", "no-gutters": "" } },
             [
               _c(
                 "v-btn",
@@ -62305,12 +62307,22 @@ var render = function() {
             "v-col",
             { staticClass: "py-4 text-center white--text basFooter" },
             [
+              _c("v-img", {
+                staticClass: "pb-4",
+                attrs: {
+                  alt: "Groupe MO Logo",
+                  contain: "",
+                  src: "/assets/logos/Groupe_MO.png",
+                  width: "100"
+                }
+              }),
               _vm._v(
                 "\n            " +
                   _vm._s(new Date().getFullYear()) +
-                  " — Le Groupe MO et ses Agences CMO - DMO - EMO\n        "
+                  "\n        "
               )
-            ]
+            ],
+            1
           )
         ],
         1
