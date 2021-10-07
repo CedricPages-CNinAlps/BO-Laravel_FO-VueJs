@@ -44,49 +44,13 @@
 
 <v-app id="app">
     <menu-header></menu-header>
-    <router-view
-{{--        :jumbotronsList="jumbotronsList"--}}
-{{--        :contentsList="contentsList"--}}
-{{--        :articlesList="articlesList"--}}
-{{--        :productsList="articlesList"--}}
-{{--        :agencesList="agencesList"--}}
-{{--        :activitiesList="activitiesList"--}}
-{{--        :teamsList="teamsList"--}}
-{{--        :employeesList="employeesList"--}}
-    ></router-view>
+    <router-view></router-view>
     <menu-bis></menu-bis>
 {{--    <menu-footer></menu-footer>--}}
 </v-app>
 
 <script src="{{ asset('js/app.js') }}"></script>
-{{--<script>--}}
-{{--    import {mapState} from 'vuex'--}}
 
-{{--    export default {--}}
-{{--        beforeCreate() {--}}
-{{--            this.$store.dispatch('loadJumbotronsList');--}}
-{{--            this.$store.dispatch('loadContentsList');--}}
-{{--            this.$store.dispatch('loadArticlesList');--}}
-{{--            this.$store.dispatch('loadProductsList');--}}
-{{--            this.$store.dispatch('loadAgencesList');--}}
-{{--            this.$store.dispatch('loadActivitiesList');--}}
-{{--            this.$store.dispatch('loadTeamsList');--}}
-{{--            this.$store.dispatch('loadEmployeesList');--}}
-{{--        },--}}
-{{--        computed: {--}}
-{{--            ...mapState([--}}
-{{--                'jumbotronsList',--}}
-{{--                'contentsList',--}}
-{{--                'articlesList',--}}
-{{--                'productsList',--}}
-{{--                'agencesList',--}}
-{{--                'activitiesList',--}}
-{{--                'teamsList',--}}
-{{--                'employeesList',--}}
-{{--            ]),--}}
-{{--        }--}}
-{{--    }--}}
-{{--</script>--}}
 </body>
 
 </html>

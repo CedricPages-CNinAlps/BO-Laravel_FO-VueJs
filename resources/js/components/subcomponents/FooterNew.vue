@@ -6,7 +6,6 @@
             padless
         >
             <v-row
-                class="pb-8"
                 justify="center"
                 no-gutters
                 v-for="item in footerItemsList"
@@ -82,11 +81,18 @@
                     </v-expand-transition>
                 </v-col>
             </v-row>
-
         </v-footer>
+
         <div>
             <v-col class="py-4 text-center white--text basFooter">
-                {{ new Date().getFullYear() }} — Le Groupe MO et ses Agences CMO - DMO - EMO
+                <v-img
+                    class="pb-4"
+                    alt="Groupe MO Logo"
+                    contain
+                    src="/assets/logos/Groupe_MO.png"
+                    width="100"
+                />
+                {{ new Date().getFullYear() }}
             </v-col>
         </div>
     </div>
@@ -126,9 +132,13 @@ export default {
         flex-direction: column;
     }
 
-    .showBlock{
+    .showBlock {
         background-color: #11A84B;
         /* height: 300px;*/
+    }
+
+    #vuetify-theme-stylesheet>.showBlock>a {
+        color: white !important;
     }
 
     .img-footer {
@@ -150,14 +160,17 @@ export default {
         color: white;
     }
 
-
     ::v-deep .v-expansion-panel-content__wrap {
         display: flex;
     }
+
 }
 
 .basFooter {
     background-color: #11A84B;
+    display: flex;
+    flex-direction: column;
+    align-items: center
 }
 
 </style>
