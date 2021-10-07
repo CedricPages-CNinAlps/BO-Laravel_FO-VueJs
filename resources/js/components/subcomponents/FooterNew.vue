@@ -137,6 +137,10 @@ export default {
         /* height: 300px;*/
     }
 
+    #vuetify-theme-stylesheet>.showBlock>a {
+        color: white !important;
+    }
+
     .img-footer {
         /*max-height: 250px;
         max-width: 250px;*/
