@@ -4554,6 +4554,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -4565,17 +4570,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     return {
       idPage: 6,
       valid: true,
-      form: {
-        company: '',
-        firstname: '',
-        lastname: '',
-        email: '',
-        mobilePhone: '',
-        select: null,
-        agences: ['Groupe MO', 'Agence CMO', 'Agence DMO', 'Agence EMO'],
-        message: '',
-        filesInput: []
-      },
+      company: '',
+      firstname: '',
+      lastname: '',
+      email: '',
+      mobilePhone: '',
+      select: null,
+      agences: ['Agence CMO', 'Agence DMO', 'Agence EMO'],
+      subject: '',
+      message: '',
+      filesInput: [],
       nameRules: [function (v) {
         return !!v || 'Prénom et nom sont requis';
       }, function (v) {
@@ -60353,11 +60357,11 @@ var render = function() {
               _c("v-text-field", {
                 attrs: { counter: 100, label: "Société" },
                 model: {
-                  value: _vm.form.company,
+                  value: _vm.company,
                   callback: function($$v) {
-                    _vm.$set(_vm.form, "company", $$v)
+                    _vm.company = $$v
                   },
-                  expression: "form.company"
+                  expression: "company"
                 }
               }),
               _vm._v(" "),
@@ -60376,11 +60380,11 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.form.firstname,
+                          value: _vm.firstname,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "firstname", $$v)
+                            _vm.firstname = $$v
                           },
-                          expression: "form.firstname"
+                          expression: "firstname"
                         }
                       })
                     ],
@@ -60399,11 +60403,11 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.form.lastname,
+                          value: _vm.lastname,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "lastname", $$v)
+                            _vm.lastname = $$v
                           },
-                          expression: "form.lastname"
+                          expression: "lastname"
                         }
                       })
                     ],
@@ -60431,11 +60435,11 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.form.email,
+                          value: _vm.email,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "email", $$v)
+                            _vm.email = $$v
                           },
-                          expression: "form.email"
+                          expression: "email"
                         }
                       })
                     ],
@@ -60454,11 +60458,11 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.form.mobilePhone,
+                          value: _vm.mobilePhone,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "mobilePhone", $$v)
+                            _vm.mobilePhone = $$v
                           },
-                          expression: "form.mobilePhone"
+                          expression: "mobilePhone"
                         }
                       })
                     ],
@@ -60476,54 +60480,27 @@ var render = function() {
               _vm._v(" "),
               _c("v-select", {
                 attrs: {
-                  items: _vm.form.agences,
+                  items: _vm.agences,
                   rules: _vm.agencesRules,
                   required: ""
                 },
                 model: {
-                  value: _vm.form.select,
+                  value: _vm.select,
                   callback: function($$v) {
-                    _vm.$set(_vm.form, "select", $$v)
+                    _vm.select = $$v
                   },
-                  expression: "form.select"
+                  expression: "select"
                 }
               }),
               _vm._v(" "),
-              _c("v-file-input", {
-                attrs: {
-                  label: "Ajouter vos fichiers",
-                  multiple: "",
-                  counter: "",
-                  "show-size": "",
-                  "prepend-icon": "mdi-paperclip"
-                },
-                scopedSlots: _vm._u([
-                  {
-                    key: "selection",
-                    fn: function(ref) {
-                      var text = ref.text
-                      return [
-                        _c(
-                          "v-chip",
-                          { attrs: { small: "", label: "", color: "#11a84b" } },
-                          [
-                            _vm._v(
-                              "\n                            " +
-                                _vm._s(text) +
-                                "\n                        "
-                            )
-                          ]
-                        )
-                      ]
-                    }
-                  }
-                ]),
+              _c("v-text-field", {
+                attrs: { label: "Objet de la demande" },
                 model: {
-                  value: _vm.form.filesInput,
+                  value: _vm.subject,
                   callback: function($$v) {
-                    _vm.$set(_vm.form, "filesInput", $$v)
+                    _vm.subject = $$v
                   },
-                  expression: "form.filesInput"
+                  expression: "subject"
                 }
               }),
               _vm._v(" "),
@@ -60534,11 +60511,11 @@ var render = function() {
                   rules: _vm.messageRules
                 },
                 model: {
-                  value: _vm.form.message,
+                  value: _vm.message,
                   callback: function($$v) {
-                    _vm.$set(_vm.form, "message", $$v)
+                    _vm.message = $$v
                   },
-                  expression: "form.message"
+                  expression: "message"
                 }
               }),
               _vm._v(" "),
@@ -60579,7 +60556,7 @@ var render = function() {
                   attrs: { disabled: !_vm.checkbox, color: "#11a84b" },
                   on: { click: _vm.validate }
                 },
-                [_vm._v("\n                Validation\n            ")]
+                [_vm._v("\n                    Validation\n                ")]
               ),
               _vm._v(" "),
               _c(
@@ -60589,7 +60566,7 @@ var render = function() {
                   attrs: { color: "#F04923" },
                   on: { click: _vm.reset }
                 },
-                [_vm._v("\n                Reset Form\n            ")]
+                [_vm._v("\n                    Reset Form\n                ")]
               )
             ],
             1

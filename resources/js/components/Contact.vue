@@ -20,7 +20,7 @@
             >
                 <p class="display-1 sous-titre">Informations générales</p>
                 <v-text-field
-                    v-model="form.company"
+                    v-model="company"
                     :counter="100"
                     label="Société"
                 ></v-text-field>
@@ -31,7 +31,7 @@
                         md="6"
                     >
                         <v-text-field
-                            v-model="form.firstname"
+                            v-model="firstname"
                             :rules="nameRules"
                             :counter="50"
                             label="Prénom"
@@ -44,7 +44,7 @@
                         md="6"
                     >
                         <v-text-field
-                            v-model="form.lastname"
+                            v-model="lastname"
                             :rules="nameRules"
                             :counter="50"
                             label="Nom"
@@ -62,7 +62,7 @@
                     >
 
                         <v-text-field
-                            v-model="form.email"
+                            v-model="email"
                             :rules="emailRules"
                             label="E-mail"
                             required
@@ -73,7 +73,7 @@
                         md="6"
                     >
                         <v-text-field
-                            v-model="form.mobilePhone"
+                            v-model="mobilePhone"
                             :rules="phoneRules"
                             :counter="10"
                             label="Téléphone"
@@ -86,48 +86,53 @@
                 <p class="display-1 sous-titre">Votre message</p>
                 <p>Quelle agence souhaitez-vous contacter ?</p>
                 <v-select
-                    v-model="form.select"
-                    :items="form.agences"
+                    v-model="select"
+                    :items="agences"
                     :rules="agencesRules"
                     required
                 ></v-select>
 
-                    <v-file-input
-                        v-model="form.filesInput"
-                        label="Ajouter vos fichiers"
-                        multiple
-                        counter
-                        show-size
-                        prepend-icon="mdi-paperclip"
-                    >
-                        <template v-slot:selection="{ text }">
-                            <v-chip
-                                small
-                                label
-                                color="#11a84b"
-                            >
-                                {{ text }}
-                            </v-chip>
-                        </template>
-                    </v-file-input>
+<!--                <v-file-input-->
+<!--                    v-model="filesInput"-->
+<!--                    label="Ajouter vos fichiers"-->
+<!--                    multiple-->
+<!--                    counter-->
+<!--                    show-size-->
+<!--                    prepend-icon="mdi-paperclip"-->
+<!--                >-->
+<!--                    <template v-slot:selection="{ text }">-->
+<!--                        <v-chip-->
+<!--                            small-->
+<!--                            label-->
+<!--                            color="#11a84b"-->
+<!--                        >-->
+<!--                            {{ text }}-->
+<!--                        </v-chip>-->
+<!--                    </template>-->
+<!--                </v-file-input>-->
+
+                <v-text-field
+                    v-model="subject"
+                    label="Objet de la demande"
+                ></v-text-field>
 
                 <v-textarea
                     :counter="3000"
                     label="Votre message :"
-                    v-model="form.message"
+                    v-model="message"
                     :rules="messageRules"
                 ></v-textarea>
 
                 <v-divider class="divider-contact"></v-divider>
 
                 <div class="form-check">
-                <v-checkbox
-                    class="checkbox form-check-input"
-                    v-model="checkbox"
-                    :rules="[v => !!v || 'Vous devez accepter de continuer !']"
-                    label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
-                    required
-                ></v-checkbox>
+                    <v-checkbox
+                        class="checkbox form-check-input"
+                        v-model="checkbox"
+                        :rules="[v => !!v || 'Vous devez accepter de continuer !']"
+                        label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
+                        required
+                    ></v-checkbox>
                 </div>
 
                 <v-btn
@@ -163,22 +168,20 @@ export default {
     data: () => ({
         idPage: 6,
         valid: true,
-        form: {
-            company: '',
-            firstname: '',
-            lastname: '',
-            email: '',
-            mobilePhone: '',
-            select: null,
-            agences: [
-                'Groupe MO',
-                'Agence CMO',
-                'Agence DMO',
-                'Agence EMO',
-            ],
-            message: '',
-            filesInput: [],
-        },
+        company: '',
+        firstname: '',
+        lastname: '',
+        email: '',
+        mobilePhone: '',
+        select: null,
+        agences: [
+            'Agence CMO',
+            'Agence DMO',
+            'Agence EMO',
+        ],
+        subject: '',
+        message: '',
+        filesInput: [],
         nameRules: [
             v => !!v || 'Prénom et nom sont requis',
             v => v.length <= 50 || 'Name must be less than 10 characters',
@@ -248,7 +251,7 @@ export default {
         color: white !important;
     }
 
-    .sous-titre{
+    .sous-titre {
         padding-bottom: 20px;
         padding-top: 30px;
     }

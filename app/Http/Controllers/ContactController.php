@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+
+class ContactController extends Controller
+{
+    public function submit(Request $request): \Illuminate\Http\JsonResponse
+    {
+
+        $request->validate([
+            'company' => 'required|string',
+            'firstname' => 'required|string',
+            'lastname' => 'required|string',
+            'gender' => 'required|string',
+            'email' => 'required|email',
+            'mobilePhone' => 'required|number',
+            'agences' => 'required|string',
+            'subject' => 'required|string',
+            'message' => 'required',
+        ]);
+
+        Mail::send('templatesMails.CMO', array(
+            'company' => $request['company'],
+            'firstname' => $request['firstname'],
+            'lastname' => $request['lastname'],
+            'gender' => $request['gender'],
+            'email' => $request['email'],
+            'mobilePhone' => $request['mobilePhone'],
+            'agences' => $request['agences'],
+            'subject' => $request['subject'],
+            'form_message' => $request['message'],
+        ), function($message) use ($request){
+            $message->from($request->email);
+
+            if ($request->agences == "Agence CMO"){
+                $message->to('magasin@cmo38.fr', 'Admin')->subject($request->subject);
+            }
+
+            elseif ($request->agences == "Agence DMO") {
+                $message->to('magasin@dmo73.fr', 'Admin')->subject($request->subject);
+            }
+
+            elseif ($request->agences == "Agence EMO"){
+                $message->to('magasin@emo38.fr', 'Admin')->subject($request->subject);
+            }
+
+            else {
+                $message->to('web.groupe.mo@gmail.com', 'Admin')->subject($request->subject);
+            }
+        });
+
+        return response()->json(null, '200');
+    }
+}

@@ -17,6 +17,7 @@ use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\ContactController;
 
 
 /*
@@ -43,6 +44,12 @@ Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
 Route::get('/contentsList', [ContentController::class, 'index']);
 Route::get('/productsList', [ProductController::class, 'index']);
 
+/* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
+Route::post('/submit', [ContactController::class, 'submit']);
+
+Route::get('/mailCMO', function () {
+    return view('templatesMails.CMO');
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -260,7 +267,4 @@ Route::middleware ('auth')->group (function () {
 Route::delete('/bo-groupe-mo/image/delete/{id}', [ImageController::class, 'destroy'])
     ->middleware(['auth'])->name('delete-image');
 
-Route::get('/mailCMO', function () {
-    return view('templatesMails.CMO');
-});
 require __DIR__.'/auth.php';
