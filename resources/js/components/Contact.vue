@@ -20,10 +20,11 @@
             >
                 <p class="display-1 sous-titre">Informations générales</p>
                 <v-text-field
-                    v-model="company"
+                    v-model="fields.company"
                     :counter="100"
                     label="Société"
                 ></v-text-field>
+                <div v-if="errors && errors.company" class="text-danger">{{ errors.company[0] }}</div>
 
                 <v-row>
                     <v-col
@@ -31,12 +32,14 @@
                         md="6"
                     >
                         <v-text-field
-                            v-model="firstname"
+                            v-model="fields.firstname"
                             :rules="nameRules"
                             :counter="50"
                             label="Prénom"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.firstname" class="text-danger">{{ errors.firstname[0] }}</div>
+
                     </v-col>
 
                     <v-col
@@ -44,12 +47,14 @@
                         md="6"
                     >
                         <v-text-field
-                            v-model="lastname"
+                            v-model="fields.lastname"
                             :rules="nameRules"
                             :counter="50"
                             label="Nom"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.lastname" class="text-danger">{{ errors.lastname[0] }}</div>
+
                     </v-col>
                 </v-row>
 
@@ -62,23 +67,27 @@
                     >
 
                         <v-text-field
-                            v-model="email"
+                            v-model="fields.email"
                             :rules="emailRules"
                             label="E-mail"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.email" class="text-danger">{{ errors.email[0] }}</div>
+
                     </v-col>
                     <v-col
                         cols="12"
                         md="6"
                     >
                         <v-text-field
-                            v-model="mobilePhone"
+                            v-model="fields.mobilePhone"
                             :rules="phoneRules"
                             :counter="10"
                             label="Téléphone"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.mobilePhone" class="text-danger">{{ errors.mobilePhone[0] }}</div>
+
                     </v-col>
 
                 </v-row>
@@ -87,7 +96,7 @@
                 <p>Quelle agence souhaitez-vous contacter ?</p>
                 <v-select
                     v-model="select"
-                    :items="agences"
+                    :items="fields.agences"
                     :rules="agencesRules"
                     required
                 ></v-select>
@@ -112,16 +121,19 @@
 <!--                </v-file-input>-->
 
                 <v-text-field
-                    v-model="subject"
+                    v-model="fields.subject"
                     label="Objet de la demande"
                 ></v-text-field>
+                <div v-if="errors && errors.subject" class="text-danger">{{ errors.subject[0] }}</div>
+
 
                 <v-textarea
                     :counter="3000"
                     label="Votre message :"
-                    v-model="message"
+                    v-model="fields.message"
                     :rules="messageRules"
                 ></v-textarea>
+                <div v-if="errors && errors.message" class="text-danger">{{ errors.message[0] }}</div>
 
                 <v-divider class="divider-contact"></v-divider>
 
@@ -152,6 +164,10 @@
                     Reset Form
                 </v-btn>
 
+                <div v-if="success" class="alert alert-success mt-3">
+                    Votre message a été envoyé.
+                </div>
+
             </v-form>
 
         </v-container>
@@ -161,12 +177,15 @@
 <script>
 import Jumbotron from "./subcomponents/Jumbotron";
 import {mapState} from "vuex";
+import FormMixin from '../FormMixin';
 
 export default {
+    mixins: [ FormMixin ],
     name: "Contact",
     components: {Jumbotron},
     data: () => ({
         idPage: 6,
+        action: '/submit',
         valid: true,
         company: '',
         firstname: '',
