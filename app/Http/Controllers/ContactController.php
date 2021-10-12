@@ -36,19 +36,19 @@ class ContactController extends Controller
             $message->from($request->email);
 
             if ($request->agences == "Agence CMO"){
-                $message->to('magasin@cmo38.fr', 'Admin')->subject($request->subject);
+                $message->to($request->email)->bcc('magasin@cmo38.fr', 'CMO')->subject($request->subject);
             }
 
             elseif ($request->agences == "Agence DMO") {
-                $message->to('magasin@dmo73.fr', 'Admin')->subject($request->subject);
+                $message->to($request->email)->bcc('magasin@dmo73.fr', 'DMO')->subject($request->subject);
             }
 
             elseif ($request->agences == "Agence EMO"){
-                $message->to('magasin@emo38.fr', 'Admin')->subject($request->subject);
+                $message->to($request->email)->bcc('magasin@emo38.fr', 'EMO')->subject($request->subject);
             }
 
             else {
-                $message->to('web.groupe.mo@gmail.com', 'Admin')->subject($request->subject);
+                $message->to($request->email)->bcc('web.groupe.mo@gmail.com', 'Service Web')->subject($request->subject);
             }
         });
 
