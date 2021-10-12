@@ -11,7 +11,6 @@
     <tbody>
     <tr>
         <td style="padding:40px 0;">
-            <!-- begin main block -->
             <table cellpadding="0" cellspacing="0" width="608" border="0" align="center">
                 <tbody>
                 <tr>
@@ -36,19 +35,16 @@
                             @endif
                         </a>
 
-                        <!-- begin wrapper -->
                         <table cellpadding="0" cellspacing="0" border="0" width="100%">
                             <tbody>
 
                             <tr>
 
                                 <td colspan="3" rowspan="3" bgcolor="#FFFFFF" style="padding:0 0 30px;">
-                                    <!-- begin content -->
 
                                     <p style="margin:30px; text-align:center; text-transform:uppercase; font-size:24px; line-height:30px; font-weight:bold; color:#484a42;">
                                         {{ $subject }}
                                     </p>
-                                    <!-- begin articles -->
                                     <table cellpadding="0" cellspacing="0" border="0" width="100%">
                                         <tbody>
 
@@ -69,7 +65,6 @@
                                         </tr>
                                         </tbody>
                                     </table>
-                                    <!-- /end articles -->
                                     <p style="margin:0; border-top:2px solid #e5e5e5; font-size:5px; line-height:5px; margin:0 30px 29px;">
                                         &nbsp;</p>
                                     <table cellpadding="0" cellspacing="0" border="0" width="100%">
@@ -91,13 +86,11 @@
                                         </tr>
                                         </tbody>
                                     </table>
-                                    <!-- end content -->
                                 </td>
 
                             </tr>
                             </tbody>
                         </table>
-                        <!-- end wrapper-->
 
                     </td>
                 </tr>
@@ -120,7 +113,6 @@
                 </tr>
                 </tbody>
             </table>
-            <!-- end main block -->
         </td>
     </tr>
     </tbody>
