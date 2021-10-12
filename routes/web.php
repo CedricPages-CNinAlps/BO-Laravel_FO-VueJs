@@ -48,7 +48,7 @@ Route::get('/productsList', [ProductController::class, 'index']);
 Route::post('/submit', [ContactController::class, 'submit']);
 
 Route::get('/mailCMO', function () {
-    return view('templatesMails.CMO');
+    return view('templatesMails.contact');
 });
 
 /*
