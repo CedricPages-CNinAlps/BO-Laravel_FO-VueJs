@@ -197,6 +197,7 @@ export default {
             'Agence CMO',
             'Agence DMO',
             'Agence EMO',
+            'Service Web'
         ],
         subject: '',
         message: '',
