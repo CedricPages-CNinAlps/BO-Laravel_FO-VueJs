@@ -17,6 +17,7 @@
                 ref="form"
                 v-model="valid"
                 lazy-validation
+                @submit.prevent="submit"
             >
                 <p class="display-1 sous-titre">Informations générales</p>
                 <v-text-field
@@ -96,7 +97,7 @@
                 <p>Quelle agence souhaitez-vous contacter ?</p>
                 <v-select
                     v-model="select"
-                    :items="fields.agences"
+                    :items="agences"
                     :rules="agencesRules"
                     required
                 ></v-select>

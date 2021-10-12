@@ -4392,7 +4392,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./subcomponents/Jumbotron */ "./resources/js/components/subcomponents/Jumbotron.vue");
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _FormMixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../FormMixin */ "./resources/js/FormMixin.js");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -4559,9 +4560,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  mixins: [_FormMixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   name: "Contact",
   components: {
     Jumbotron: _subcomponents_Jumbotron__WEBPACK_IMPORTED_MODULE_0__["default"]
@@ -4569,6 +4589,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   data: function data() {
     return {
       idPage: 6,
+      action: '/submit',
       valid: true,
       company: '',
       firstname: '',
@@ -4576,7 +4597,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       email: '',
       mobilePhone: '',
       select: null,
-      agences: ['Agence CMO', 'Agence DMO', 'Agence EMO'],
+      agences: ['Agence CMO', 'Agence DMO', 'Agence EMO', 'Service Web'],
       subject: '',
       message: '',
       filesInput: [],
@@ -4614,7 +4635,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     this.$store.dispatch('loadJumbotronsList');
   },
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(['jumbotronsList'])),
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_2__.mapState)(['jumbotronsList'])),
   methods: {
     validate: function validate() {
       this.$refs.form.validate();
@@ -6162,6 +6183,54 @@ __webpack_require__.r(__webpack_exports__);
   name: "Slider",
   props: {
     products: Array
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/FormMixin.js":
+/*!***********************************!*\
+  !*** ./resources/js/FormMixin.js ***!
+  \***********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  data: function data() {
+    return {
+      fields: {},
+      errors: {},
+      success: false,
+      loaded: true,
+      action: ''
+    };
+  },
+  methods: {
+    submit: function submit() {
+      var _this = this;
+
+      if (this.loaded) {
+        this.loaded = false;
+        this.success = false;
+        this.errors = {};
+        axios.post(this.action, this.fields).then(function (response) {
+          _this.fields = {}; //Clear input fields.
+
+          _this.loaded = true;
+          _this.success = true;
+        })["catch"](function (error) {
+          _this.loaded = true;
+
+          if (error.response.status === 422) {
+            _this.errors = error.response.data.errors || {};
+          }
+        });
+      }
+    }
   }
 });
 
@@ -60341,6 +60410,12 @@ var render = function() {
               ref: "form",
               staticClass: "form-contact",
               attrs: { method: "post", action: "#", "lazy-validation": "" },
+              on: {
+                submit: function($event) {
+                  $event.preventDefault()
+                  return _vm.submit.apply(null, arguments)
+                }
+              },
               model: {
                 value: _vm.valid,
                 callback: function($$v) {
@@ -60357,13 +60432,19 @@ var render = function() {
               _c("v-text-field", {
                 attrs: { counter: 100, label: "Société" },
                 model: {
-                  value: _vm.company,
+                  value: _vm.fields.company,
                   callback: function($$v) {
-                    _vm.company = $$v
+                    _vm.$set(_vm.fields, "company", $$v)
                   },
-                  expression: "company"
+                  expression: "fields.company"
                 }
               }),
+              _vm._v(" "),
+              _vm.errors && _vm.errors.company
+                ? _c("div", { staticClass: "text-danger" }, [
+                    _vm._v(_vm._s(_vm.errors.company[0]))
+                  ])
+                : _vm._e(),
               _vm._v(" "),
               _c(
                 "v-row",
@@ -60380,13 +60461,19 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.firstname,
+                          value: _vm.fields.firstname,
                           callback: function($$v) {
-                            _vm.firstname = $$v
+                            _vm.$set(_vm.fields, "firstname", $$v)
                           },
-                          expression: "firstname"
+                          expression: "fields.firstname"
                         }
-                      })
+                      }),
+                      _vm._v(" "),
+                      _vm.errors && _vm.errors.firstname
+                        ? _c("div", { staticClass: "text-danger" }, [
+                            _vm._v(_vm._s(_vm.errors.firstname[0]))
+                          ])
+                        : _vm._e()
                     ],
                     1
                   ),
@@ -60403,13 +60490,19 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.lastname,
+                          value: _vm.fields.lastname,
                           callback: function($$v) {
-                            _vm.lastname = $$v
+                            _vm.$set(_vm.fields, "lastname", $$v)
                           },
-                          expression: "lastname"
+                          expression: "fields.lastname"
                         }
-                      })
+                      }),
+                      _vm._v(" "),
+                      _vm.errors && _vm.errors.lastname
+                        ? _c("div", { staticClass: "text-danger" }, [
+                            _vm._v(_vm._s(_vm.errors.lastname[0]))
+                          ])
+                        : _vm._e()
                     ],
                     1
                   )
@@ -60435,13 +60528,19 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.email,
+                          value: _vm.fields.email,
                           callback: function($$v) {
-                            _vm.email = $$v
+                            _vm.$set(_vm.fields, "email", $$v)
                           },
-                          expression: "email"
+                          expression: "fields.email"
                         }
-                      })
+                      }),
+                      _vm._v(" "),
+                      _vm.errors && _vm.errors.email
+                        ? _c("div", { staticClass: "text-danger" }, [
+                            _vm._v(_vm._s(_vm.errors.email[0]))
+                          ])
+                        : _vm._e()
                     ],
                     1
                   ),
@@ -60458,13 +60557,19 @@ var render = function() {
                           required: ""
                         },
                         model: {
-                          value: _vm.mobilePhone,
+                          value: _vm.fields.mobilePhone,
                           callback: function($$v) {
-                            _vm.mobilePhone = $$v
+                            _vm.$set(_vm.fields, "mobilePhone", $$v)
                           },
-                          expression: "mobilePhone"
+                          expression: "fields.mobilePhone"
                         }
-                      })
+                      }),
+                      _vm._v(" "),
+                      _vm.errors && _vm.errors.mobilePhone
+                        ? _c("div", { staticClass: "text-danger" }, [
+                            _vm._v(_vm._s(_vm.errors.mobilePhone[0]))
+                          ])
+                        : _vm._e()
                     ],
                     1
                   )
@@ -60496,13 +60601,19 @@ var render = function() {
               _c("v-text-field", {
                 attrs: { label: "Objet de la demande" },
                 model: {
-                  value: _vm.subject,
+                  value: _vm.fields.subject,
                   callback: function($$v) {
-                    _vm.subject = $$v
+                    _vm.$set(_vm.fields, "subject", $$v)
                   },
-                  expression: "subject"
+                  expression: "fields.subject"
                 }
               }),
+              _vm._v(" "),
+              _vm.errors && _vm.errors.subject
+                ? _c("div", { staticClass: "text-danger" }, [
+                    _vm._v(_vm._s(_vm.errors.subject[0]))
+                  ])
+                : _vm._e(),
               _vm._v(" "),
               _c("v-textarea", {
                 attrs: {
@@ -60511,13 +60622,19 @@ var render = function() {
                   rules: _vm.messageRules
                 },
                 model: {
-                  value: _vm.message,
+                  value: _vm.fields.message,
                   callback: function($$v) {
-                    _vm.message = $$v
+                    _vm.$set(_vm.fields, "message", $$v)
                   },
-                  expression: "message"
+                  expression: "fields.message"
                 }
               }),
+              _vm._v(" "),
+              _vm.errors && _vm.errors.message
+                ? _c("div", { staticClass: "text-danger" }, [
+                    _vm._v(_vm._s(_vm.errors.message[0]))
+                  ])
+                : _vm._e(),
               _vm._v(" "),
               _c("v-divider", { staticClass: "divider-contact" }),
               _vm._v(" "),
@@ -60567,7 +60684,15 @@ var render = function() {
                   on: { click: _vm.reset }
                 },
                 [_vm._v("\n                    Reset Form\n                ")]
-              )
+              ),
+              _vm._v(" "),
+              _vm.success
+                ? _c("div", { staticClass: "alert alert-success mt-3" }, [
+                    _vm._v(
+                      "\n                    Votre message a été envoyé.\n                "
+                    )
+                  ])
+                : _vm._e()
             ],
             1
           )

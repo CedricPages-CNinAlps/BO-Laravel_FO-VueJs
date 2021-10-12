@@ -16,22 +16,22 @@
                 <tr>
                     <td>
                         <a href="http://groupe-mo.fr/" style="display:block; height:100px; margin:0 auto 30px;">
-                            @if($agences == 'Agence CMO') {
+                            @if( isset($agences) == 'Agence CMO')
                             <img src="/storage/assets/logos/Logo-CMO-jaune-web.jpg" height="100" alt="Agence CMO"
                                  style="display:block; border:0; margin:0;">
-                            }
-                            @elseif ($agences == 'Agence DMO'){
+
+                            @elseif (isset($agences) == 'Agence DMO')
                             <img src="/storage/assets/logos/Logo-DMO-orange-web.jpg" height="100" alt="Agence DMO"
                                  style="display:block; border:0; margin:0;">
-                            }
-                            @elseif ($agences == 'Agence EMO'){
+
+                            @elseif (isset($agences) == 'Agence EMO')
                             <img src="/storage/assets/logos/EMO-web-orange.jpg" height="100" alt="Agence EMO"
                                  style="display:block; border:0; margin:0;">
-                            }
-                            @else {
+
+                            @else
                             <img src="/storage/assets/logos/Groupe-MO.png" height="120" alt="Groupe MO"
                                  style="display:block; border:0; margin:0;">
-                            }
+
                             @endif
                         </a>
 
@@ -43,7 +43,7 @@
                                 <td colspan="3" rowspan="3" bgcolor="#FFFFFF" style="padding:0 0 30px;">
 
                                     <p style="margin:30px; text-align:center; text-transform:uppercase; font-size:24px; line-height:30px; font-weight:bold; color:#484a42;">
-                                        {{ $subject }}
+                                        {{ isset($subject) }}
                                     </p>
                                     <table cellpadding="0" cellspacing="0" border="0" width="100%">
                                         <tbody>
@@ -56,9 +56,9 @@
                                             <td colspan="3">
                                                 <p style="font-size:16px; line-height:22px; font-weight:bold; color:#079e39; margin:0 0 5px;">
                                                     Merci pour votre message, ci-dessous, nous avons transmis celui-ci à
-                                                    notre {{ $agences }}</p>
+                                                    notre {{ isset($agences) }}</p>
                                                 <p style="margin:20 0 35px; font-size:12px; line-height:18px; color:#333333;">
-                                                    {!! $form_message !!}</p>
+                                                    {!! isset($form_message) !!}</p>
                                             </td>
                                             <td width="30"><p style="margin:0; font-size:1px; line-height:1px;">
                                                     &nbsp;</p></td>
@@ -74,13 +74,13 @@
                                                     &nbsp;</p></td>
                                             <td>
                                                 <p style="margin:0 0 4px; font-weight:bold; color:#333333; font-size:14px; line-height:22px;">
-                                                    {{ $company }}</p>
+                                                    {{ isset($company) }}</p>
                                                 <p style="margin:0 0 4px; font-weight:bold; color:#333333; font-size:14px; line-height:22px;">
-                                                    {{ $firstname }} {{ $lastname }}</p>
+                                                    {{ isset($firstname) }} {{ isset($lastname) }}</p>
                                                 <p style="margin:0; color:#333333; font-size:11px; line-height:18px;">
-                                                    Tel : {{ $mobilePhone }}<br>
-                                                    Mail : <a href="mailto:{{ $email }}" target="_blank"
-                                                              style="margin-bottom:20; color:#333333; text-decoration:none;">{{ $email }}</a>
+                                                    Tel : {{ isset($mobilePhone) }}<br>
+                                                    Mail : <a href="mailto:{{ isset($email) }}" target="_blank"
+                                                              style="margin-bottom:20; color:#333333; text-decoration:none;">{{ isset($email) }}</a>
                                                 </p>
                                             </td>
                                         </tr>
@@ -96,18 +96,18 @@
                 </tr>
                 <tr>
                     <td>
-                        @if($agences == 'Agence CMO') {
+                        @if(isset($agences) == 'Agence CMO')
                         <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence CMO - 94 rue des Moutonnées - 38120 Saint-Egrève - France</p>
-                        }
-                        @elseif ($agences == 'Agence DMO'){
+
+                        @elseif (isset($agences) == 'Agence DMO')
                         <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence DMO - 130 Rue François Pollet - 73000 Chambéry - France</p>
-                        }
-                        @elseif ($agences == 'Agence EMO'){
+
+                        @elseif (isset($agences) == 'Agence EMO')
                         <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence EMO - ZA Bel-air - 38110 Sainte-Blandine - France</p>
-                        }
-                        @else {
+
+                        @else
                         <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Groupe MO - 94 rue des Moutonnées - 381120 Saint-Egrève - France</p>
-                        }
+
                         @endif
                     </td>
                 </tr>
