@@ -4450,6 +4450,61 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -60174,33 +60229,160 @@ var render = function() {
                 },
                 [
                   _c("div", { staticClass: "form-group" }, [
-                    _c("label", { attrs: { for: "name" } }, [_vm._v("Name")]),
+                    _c("label", { attrs: { for: "company" } }, [
+                      _vm._v("Société")
+                    ]),
                     _vm._v(" "),
                     _c("input", {
                       directives: [
                         {
                           name: "model",
                           rawName: "v-model",
-                          value: _vm.fields.name,
-                          expression: "fields.name"
+                          value: _vm.fields.company,
+                          expression: "fields.company"
                         }
                       ],
                       staticClass: "form-control",
-                      attrs: { type: "text", name: "name", id: "name" },
-                      domProps: { value: _vm.fields.name },
+                      attrs: { type: "text", name: "company", id: "company" },
+                      domProps: { value: _vm.fields.company },
                       on: {
                         input: function($event) {
                           if ($event.target.composing) {
                             return
                           }
-                          _vm.$set(_vm.fields, "name", $event.target.value)
+                          _vm.$set(_vm.fields, "company", $event.target.value)
                         }
                       }
                     }),
                     _vm._v(" "),
-                    _vm.errors && _vm.errors.name
+                    _vm.errors && _vm.errors.company
                       ? _c("div", { staticClass: "text-danger" }, [
-                          _vm._v(_vm._s(_vm.errors.name[0]))
+                          _vm._v(_vm._s(_vm.errors.company[0]))
+                        ])
+                      : _vm._e()
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("label", { attrs: { for: "gender" } }, [
+                      _vm._v("Mme./M.")
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "select",
+                      {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.fields.gender,
+                            expression: "fields.gender"
+                          }
+                        ],
+                        attrs: { name: "gender", id: "gender" },
+                        on: {
+                          change: function($event) {
+                            var $$selectedVal = Array.prototype.filter
+                              .call($event.target.options, function(o) {
+                                return o.selected
+                              })
+                              .map(function(o) {
+                                var val = "_value" in o ? o._value : o.value
+                                return val
+                              })
+                            _vm.$set(
+                              _vm.fields,
+                              "gender",
+                              $event.target.multiple
+                                ? $$selectedVal
+                                : $$selectedVal[0]
+                            )
+                          }
+                        }
+                      },
+                      [
+                        _c("option", { attrs: { value: "Mme." } }, [
+                          _vm._v("Mme.")
+                        ]),
+                        _vm._v(" "),
+                        _c("option", { attrs: { value: "M." } }, [_vm._v("M.")])
+                      ]
+                    ),
+                    _vm._v(" "),
+                    _vm.errors && _vm.errors.gender
+                      ? _c("div", { staticClass: "text-danger" }, [
+                          _vm._v(_vm._s(_vm.errors.gender[0]))
+                        ])
+                      : _vm._e()
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("label", { attrs: { for: "firstname" } }, [
+                      _vm._v("Prénom")
+                    ]),
+                    _vm._v(" "),
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.fields.firstname,
+                          expression: "fields.firstname"
+                        }
+                      ],
+                      staticClass: "form-control",
+                      attrs: {
+                        type: "text",
+                        name: "firstname",
+                        id: "firstname"
+                      },
+                      domProps: { value: _vm.fields.firstname },
+                      on: {
+                        input: function($event) {
+                          if ($event.target.composing) {
+                            return
+                          }
+                          _vm.$set(_vm.fields, "firstname", $event.target.value)
+                        }
+                      }
+                    }),
+                    _vm._v(" "),
+                    _vm.errors && _vm.errors.firstname
+                      ? _c("div", { staticClass: "text-danger" }, [
+                          _vm._v(_vm._s(_vm.errors.firstname[0]))
+                        ])
+                      : _vm._e()
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("label", { attrs: { for: "lastname" } }, [
+                      _vm._v("Nom")
+                    ]),
+                    _vm._v(" "),
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.fields.lastname,
+                          expression: "fields.lastname"
+                        }
+                      ],
+                      staticClass: "form-control",
+                      attrs: { type: "text", name: "lastname", id: "lastname" },
+                      domProps: { value: _vm.fields.lastname },
+                      on: {
+                        input: function($event) {
+                          if ($event.target.composing) {
+                            return
+                          }
+                          _vm.$set(_vm.fields, "lastname", $event.target.value)
+                        }
+                      }
+                    }),
+                    _vm._v(" "),
+                    _vm.errors && _vm.errors.lastname
+                      ? _c("div", { staticClass: "text-danger" }, [
+                          _vm._v(_vm._s(_vm.errors.lastname[0]))
                         ])
                       : _vm._e()
                   ]),
@@ -60235,6 +60417,149 @@ var render = function() {
                     _vm.errors && _vm.errors.email
                       ? _c("div", { staticClass: "text-danger" }, [
                           _vm._v(_vm._s(_vm.errors.email[0]))
+                        ])
+                      : _vm._e()
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("label", { attrs: { for: "mobilePhone" } }, [
+                      _vm._v("Téléphone")
+                    ]),
+                    _vm._v(" "),
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.fields.mobilePhone,
+                          expression: "fields.mobilePhone"
+                        }
+                      ],
+                      staticClass: "form-control",
+                      attrs: {
+                        type: "text",
+                        name: "mobilePhone",
+                        id: "mobilePhone"
+                      },
+                      domProps: { value: _vm.fields.mobilePhone },
+                      on: {
+                        input: function($event) {
+                          if ($event.target.composing) {
+                            return
+                          }
+                          _vm.$set(
+                            _vm.fields,
+                            "mobilePhone",
+                            $event.target.value
+                          )
+                        }
+                      }
+                    }),
+                    _vm._v(" "),
+                    _vm.errors && _vm.errors.mobilePhone
+                      ? _c("div", { staticClass: "text-danger" }, [
+                          _vm._v(_vm._s(_vm.errors.mobilePhone[0]))
+                        ])
+                      : _vm._e()
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("label", { attrs: { for: "agences" } }, [
+                      _vm._v("Qui voulez-vous contacter ?")
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "select",
+                      {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.fields.agences,
+                            expression: "fields.agences"
+                          }
+                        ],
+                        attrs: { name: "agences", id: "agences" },
+                        on: {
+                          change: function($event) {
+                            var $$selectedVal = Array.prototype.filter
+                              .call($event.target.options, function(o) {
+                                return o.selected
+                              })
+                              .map(function(o) {
+                                var val = "_value" in o ? o._value : o.value
+                                return val
+                              })
+                            _vm.$set(
+                              _vm.fields,
+                              "agences",
+                              $event.target.multiple
+                                ? $$selectedVal
+                                : $$selectedVal[0]
+                            )
+                          }
+                        }
+                      },
+                      [
+                        _c("option", { attrs: { value: "Agence CMO" } }, [
+                          _vm._v("Agence CMO")
+                        ]),
+                        _vm._v(" "),
+                        _c("option", { attrs: { value: "Agence DMO" } }, [
+                          _vm._v("Agence DMO")
+                        ]),
+                        _vm._v(" "),
+                        _c("option", { attrs: { value: "Agence EMO" } }, [
+                          _vm._v("Agence EMO")
+                        ]),
+                        _vm._v(" "),
+                        _c("option", { attrs: { value: "Service Web" } }, [
+                          _vm._v("Service Web")
+                        ])
+                      ]
+                    ),
+                    _vm._v(" "),
+                    _vm.errors && _vm.errors.agences
+                      ? _c("div", { staticClass: "text-danger" }, [
+                          _vm._v(_vm._s(_vm.errors.agences[0]))
+                        ])
+                      : _vm._e()
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("label", { attrs: { for: "subject" } }, [
+                      _vm._v("Objet :")
+                    ]),
+                    _vm._v(" "),
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.fields.subject,
+                          expression: "fields.subject"
+                        }
+                      ],
+                      staticClass: "form-control",
+                      attrs: {
+                        type: "subject",
+                        name: "subject",
+                        id: "subject"
+                      },
+                      domProps: { value: _vm.fields.subject },
+                      on: {
+                        input: function($event) {
+                          if ($event.target.composing) {
+                            return
+                          }
+                          _vm.$set(_vm.fields, "subject", $event.target.value)
+                        }
+                      }
+                    }),
+                    _vm._v(" "),
+                    _vm.errors && _vm.errors.subject
+                      ? _c("div", { staticClass: "text-danger" }, [
+                          _vm._v(_vm._s(_vm.errors.subject[0]))
                         ])
                       : _vm._e()
                   ]),
@@ -60285,7 +60610,7 @@ var render = function() {
                   _vm.success
                     ? _c("div", { staticClass: "alert alert-success mt-3" }, [
                         _vm._v(
-                          "\n                            Message sent!\n                        "
+                          "\n                                Message sent!\n                            "
                         )
                       ])
                     : _vm._e()
