@@ -1,13 +1,11 @@
 export default {
-    data() {
-        return {
+    data: () => ({
             fields: {},
             errors: {},
             success: false,
             loaded: true,
             action: '',
-        }
-    },
+    }),
 
     methods: {
 

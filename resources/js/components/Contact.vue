@@ -12,7 +12,6 @@
         <v-container>
             <v-form
                 method="post"
-                action="#"
                 class="form-contact"
                 ref="form"
                 v-model="valid"
@@ -172,21 +171,24 @@
             </v-form>
 
         </v-container>
+
     </v-app>
 </template>
 
 <script>
 import Jumbotron from "./subcomponents/Jumbotron";
 import {mapState} from "vuex";
-import FormMixin from '../FormMixin';
 
 export default {
-    mixins: [ FormMixin ],
     name: "Contact",
     components: {Jumbotron},
     data: () => ({
         idPage: 6,
-        action: '/submit',
+        action: 'submit',
+        fields: {},
+        errors: {},
+        success: false,
+        loaded: true,
         valid: true,
         company: '',
         firstname: '',

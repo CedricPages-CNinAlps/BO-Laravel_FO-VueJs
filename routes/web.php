@@ -47,7 +47,7 @@ Route::get('/productsList', [ProductController::class, 'index']);
 /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
 Route::post('/submit', [ContactController::class, 'submit']);
 
-Route::get('/mailCMO', function () {
+Route::get('/mail', function () {
     return view('templatesMails.contact');
 });
 
