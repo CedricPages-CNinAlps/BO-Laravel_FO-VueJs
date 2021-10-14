@@ -4577,6 +4577,44 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4594,10 +4632,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       checkbox: false,
       gender: ['Mme', 'M.'],
       agences: ['Agence CMO', 'Agence DMO', 'Agence EMO', 'Service Web'],
+      companyRules: [function (v) {
+        return !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ';
+      }, function (v) {
+        return v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ';
+      }],
       nameRules: [function (v) {
         return !!v || 'Prénom et nom sont requis';
       }, function (v) {
-        return v.length <= 50 || 'Name must be less than 10 characters';
+        return v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères';
       }],
       emailRules: [function (v) {
         return !!v || 'Un E-mail est requis';
@@ -4609,24 +4652,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }, function (v) {
         return v.length >= 10 || 'Le téléphone doit comporter 10 caractères';
       }],
-      phoneRulesFix: [function (v) {
-        return v || '';
-      }, function (v) {
-        return /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques';
-      }, function (v) {
-        return v.length >= 10 || 'Le téléphone doit comporter 10 caractères';
-      }],
-      agencesRules: [function (v) {
-        return !!v || 'L\'agence est requise';
-      }],
       messageRules: [function (v) {
         return v.length >= 25 || 'Min 25 characters';
       }]
     };
   },
-  mounted: function mounted() {
-    this.$store.dispatch('loadJumbotronsList');
-  },
+  // mounted() {
+  //     this.$store.dispatch('loadJumbotronsList')
+  // },
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_2__.mapState)(['jumbotronsList'])),
   methods: {
     validate: function validate() {
@@ -60436,7 +60469,8 @@ var render = function() {
                       type: "text",
                       name: "company",
                       id: "company",
-                      counter: 100
+                      counter: 100,
+                      rules: _vm.companyRules
                     },
                     model: {
                       value: _vm.fields.company,
@@ -60450,8 +60484,7 @@ var render = function() {
                   _vm.errors && _vm.errors.company
                     ? _c("div", { staticClass: "text-danger" }, [
                         _vm._v(
-                          _vm._s(_vm.errors.company[0]) +
-                            "\n                                    "
+                          _vm._s(_vm.errors.company[0]) + "\n                "
                         )
                       ])
                     : _vm._e()
@@ -60460,101 +60493,121 @@ var render = function() {
               ),
               _vm._v(" "),
               _c(
-                "div",
-                { staticClass: "form-group" },
+                "v-row",
                 [
-                  _c("label", { attrs: { for: "gender" } }, [
-                    _vm._v("Mme./M.")
+                  _c("v-col", { attrs: { cols: "12", md: "2" } }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", { attrs: { for: "gender" } }, [
+                          _vm._v("Mme./M.")
+                        ]),
+                        _vm._v(" "),
+                        _c("v-select", {
+                          attrs: {
+                            name: "gender",
+                            id: "gender",
+                            items: _vm.gender
+                          },
+                          model: {
+                            value: _vm.fields.gender,
+                            callback: function($$v) {
+                              _vm.$set(_vm.fields, "gender", $$v)
+                            },
+                            expression: "fields.gender"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.gender
+                          ? _c("div", { staticClass: "text-danger" }, [
+                              _vm._v(_vm._s(_vm.errors.gender[0]))
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
                   ]),
                   _vm._v(" "),
-                  _c("v-select", {
-                    attrs: { name: "gender", id: "gender", items: _vm.gender },
-                    model: {
-                      value: _vm.fields.gender,
-                      callback: function($$v) {
-                        _vm.$set(_vm.fields, "gender", $$v)
-                      },
-                      expression: "fields.gender"
-                    }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.gender
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(_vm._s(_vm.errors.gender[0]))
-                      ])
-                    : _vm._e()
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "div",
-                { staticClass: "form-group" },
-                [
-                  _c("label", { attrs: { for: "firstname" } }, [
-                    _vm._v("Prénom")
+                  _c("v-col", { attrs: { cols: "12", md: "5" } }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", { attrs: { for: "firstname" } }, [
+                          _vm._v("Prénom")
+                        ]),
+                        _vm._v(" "),
+                        _c("v-text-field", {
+                          staticClass: "form-control",
+                          attrs: {
+                            type: "text",
+                            name: "firstname",
+                            id: "firstname",
+                            counter: 50,
+                            rules: _vm.nameRules
+                          },
+                          model: {
+                            value: _vm.fields.firstname,
+                            callback: function($$v) {
+                              _vm.$set(_vm.fields, "firstname", $$v)
+                            },
+                            expression: "fields.firstname"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.firstname
+                          ? _c("div", { staticClass: "text-danger" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.firstname[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
                   ]),
                   _vm._v(" "),
-                  _c("v-text-field", {
-                    staticClass: "form-control",
-                    attrs: {
-                      type: "text",
-                      name: "firstname",
-                      id: "firstname",
-                      counter: 50
-                    },
-                    model: {
-                      value: _vm.fields.firstname,
-                      callback: function($$v) {
-                        _vm.$set(_vm.fields, "firstname", $$v)
-                      },
-                      expression: "fields.firstname"
-                    }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.firstname
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          _vm._s(_vm.errors.firstname[0]) +
-                            "\n                                    "
-                        )
-                      ])
-                    : _vm._e()
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "div",
-                { staticClass: "form-group" },
-                [
-                  _c("label", { attrs: { for: "lastname" } }, [_vm._v("Nom")]),
-                  _vm._v(" "),
-                  _c("v-text-field", {
-                    staticClass: "form-control",
-                    attrs: {
-                      type: "text",
-                      name: "lastname",
-                      id: "lastname",
-                      counter: 50
-                    },
-                    model: {
-                      value: _vm.fields.lastname,
-                      callback: function($$v) {
-                        _vm.$set(_vm.fields, "lastname", $$v)
-                      },
-                      expression: "fields.lastname"
-                    }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.lastname
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          _vm._s(_vm.errors.lastname[0]) +
-                            "\n                                    "
-                        )
-                      ])
-                    : _vm._e()
+                  _c("v-col", { attrs: { cols: "12", md: "5" } }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", { attrs: { for: "lastname" } }, [
+                          _vm._v("Nom")
+                        ]),
+                        _vm._v(" "),
+                        _c("v-text-field", {
+                          staticClass: "form-control",
+                          attrs: {
+                            type: "text",
+                            name: "lastname",
+                            id: "lastname",
+                            counter: 50,
+                            rules: _vm.nameRules
+                          },
+                          model: {
+                            value: _vm.fields.lastname,
+                            callback: function($$v) {
+                              _vm.$set(_vm.fields, "lastname", $$v)
+                            },
+                            expression: "fields.lastname"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.lastname
+                          ? _c("div", { staticClass: "text-danger" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.lastname[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
+                  ])
                 ],
                 1
               ),
@@ -60564,64 +60617,83 @@ var render = function() {
               ]),
               _vm._v(" "),
               _c(
-                "div",
-                { staticClass: "form-group" },
+                "v-row",
                 [
-                  _c("label", { attrs: { for: "email" } }, [_vm._v("E-mail")]),
-                  _vm._v(" "),
-                  _c("v-text-field", {
-                    staticClass: "form-control",
-                    attrs: { type: "email", name: "email", id: "email" },
-                    model: {
-                      value: _vm.fields.email,
-                      callback: function($$v) {
-                        _vm.$set(_vm.fields, "email", $$v)
-                      },
-                      expression: "fields.email"
-                    }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.email
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(_vm._s(_vm.errors.email[0]))
-                      ])
-                    : _vm._e()
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "div",
-                { staticClass: "form-group" },
-                [
-                  _c("label", { attrs: { for: "mobilePhone" } }, [
-                    _vm._v("Téléphone")
+                  _c("v-col", { attrs: { cols: "12", md: "8" } }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", { attrs: { for: "email" } }, [
+                          _vm._v("E-mail")
+                        ]),
+                        _vm._v(" "),
+                        _c("v-text-field", {
+                          staticClass: "form-control",
+                          attrs: {
+                            type: "email",
+                            name: "email",
+                            id: "email",
+                            rules: _vm.emailRules
+                          },
+                          model: {
+                            value: _vm.fields.email,
+                            callback: function($$v) {
+                              _vm.$set(_vm.fields, "email", $$v)
+                            },
+                            expression: "fields.email"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.email
+                          ? _c("div", { staticClass: "text-danger" }, [
+                              _vm._v(_vm._s(_vm.errors.email[0]))
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
                   ]),
                   _vm._v(" "),
-                  _c("v-text-field", {
-                    staticClass: "form-control",
-                    attrs: {
-                      type: "text",
-                      name: "mobilePhone",
-                      id: "mobilePhone"
-                    },
-                    model: {
-                      value: _vm.fields.mobilePhone,
-                      callback: function($$v) {
-                        _vm.$set(_vm.fields, "mobilePhone", $$v)
-                      },
-                      expression: "fields.mobilePhone"
-                    }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.mobilePhone
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          _vm._s(_vm.errors.mobilePhone[0]) +
-                            "\n                                    "
-                        )
-                      ])
-                    : _vm._e()
+                  _c("v-col", { attrs: { cols: "12", md: "4" } }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", { attrs: { for: "mobilePhone" } }, [
+                          _vm._v("Téléphone")
+                        ]),
+                        _vm._v(" "),
+                        _c("v-text-field", {
+                          staticClass: "form-control",
+                          attrs: {
+                            type: "text",
+                            name: "mobilePhone",
+                            id: "mobilePhone",
+                            rules: _vm.phoneRules,
+                            counter: 10
+                          },
+                          model: {
+                            value: _vm.fields.mobilePhone,
+                            callback: function($$v) {
+                              _vm.$set(_vm.fields, "mobilePhone", $$v)
+                            },
+                            expression: "fields.mobilePhone"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.mobilePhone
+                          ? _c("div", { staticClass: "text-danger" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.mobilePhone[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
+                  ])
                 ],
                 1
               ),
@@ -60631,73 +60703,83 @@ var render = function() {
               ]),
               _vm._v(" "),
               _c(
-                "div",
-                { staticClass: "form-group" },
+                "v-row",
                 [
-                  _c("label", { attrs: { for: "agences" } }, [
-                    _vm._v("Qui voulez-vous contacter ?")
+                  _c("v-col", { attrs: { cols: "12", md: "4" } }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", { attrs: { for: "agences" } }, [
+                          _vm._v("Qui voulez-vous contacter ?")
+                        ]),
+                        _vm._v(" "),
+                        _c("v-select", {
+                          attrs: {
+                            name: "agences",
+                            id: "agences",
+                            items: _vm.agences
+                          },
+                          model: {
+                            value: _vm.fields.agences,
+                            callback: function($$v) {
+                              _vm.$set(_vm.fields, "agences", $$v)
+                            },
+                            expression: "fields.agences"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.agences
+                          ? _c("div", { staticClass: "text-danger" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.agences[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
                   ]),
                   _vm._v(" "),
-                  _c("v-select", {
-                    attrs: {
-                      name: "agences",
-                      id: "agences",
-                      items: _vm.agences
-                    },
-                    model: {
-                      value: _vm.fields.agences,
-                      callback: function($$v) {
-                        _vm.$set(_vm.fields, "agences", $$v)
-                      },
-                      expression: "fields.agences"
-                    }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.agences
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          _vm._s(_vm.errors.agences[0]) +
-                            "\n                                    "
-                        )
-                      ])
-                    : _vm._e()
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "div",
-                { staticClass: "form-group" },
-                [
-                  _c("label", { attrs: { for: "subject" } }, [
-                    _vm._v("Objet :")
-                  ]),
-                  _vm._v(" "),
-                  _c("v-text-field", {
-                    staticClass: "form-control",
-                    attrs: {
-                      type: "subject",
-                      name: "subject",
-                      id: "subject",
-                      counter: 100
-                    },
-                    model: {
-                      value: _vm.fields.subject,
-                      callback: function($$v) {
-                        _vm.$set(_vm.fields, "subject", $$v)
-                      },
-                      expression: "fields.subject"
-                    }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.subject
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          _vm._s(_vm.errors.subject[0]) +
-                            "\n                                    "
-                        )
-                      ])
-                    : _vm._e()
+                  _c("v-col", { attrs: { cols: "12", md: "8" } }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", { attrs: { for: "subject" } }, [
+                          _vm._v("Objet :")
+                        ]),
+                        _vm._v(" "),
+                        _c("v-text-field", {
+                          staticClass: "form-control",
+                          attrs: {
+                            type: "subject",
+                            name: "subject",
+                            id: "subject",
+                            counter: 100
+                          },
+                          model: {
+                            value: _vm.fields.subject,
+                            callback: function($$v) {
+                              _vm.$set(_vm.fields, "subject", $$v)
+                            },
+                            expression: "fields.subject"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.subject
+                          ? _c("div", { staticClass: "text-danger" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.subject[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
+                  ])
                 ],
                 1
               ),
@@ -60716,7 +60798,8 @@ var render = function() {
                       id: "message",
                       name: "message",
                       rows: "5",
-                      counter: 4000
+                      counter: 4000,
+                      rules: _vm.messageRules
                     },
                     model: {
                       value: _vm.fields.message,
@@ -60730,8 +60813,7 @@ var render = function() {
                   _vm.errors && _vm.errors.message
                     ? _c("div", { staticClass: "text-danger" }, [
                         _vm._v(
-                          _vm._s(_vm.errors.message[0]) +
-                            "\n                                    "
+                          _vm._s(_vm.errors.message[0]) + "\n                "
                         )
                       ])
                     : _vm._e()
@@ -60776,11 +60858,7 @@ var render = function() {
                   attrs: { disabled: !_vm.checkbox, color: "#11a84b" },
                   on: { click: _vm.validate }
                 },
-                [
-                  _vm._v(
-                    "\n                                    Validation\n                                "
-                  )
-                ]
+                [_vm._v("\n                Validation\n            ")]
               ),
               _vm._v(" "),
               _c(
@@ -60790,11 +60868,7 @@ var render = function() {
                   attrs: { color: "#F04923" },
                   on: { click: _vm.reset }
                 },
-                [
-                  _vm._v(
-                    "\n                                    Reset Form\n                                "
-                  )
-                ]
+                [_vm._v("\n                Reset Form\n            ")]
               ),
               _vm._v(" "),
               _c(
@@ -60805,9 +60879,7 @@ var render = function() {
               _vm._v(" "),
               _vm.success
                 ? _c("div", { staticClass: "alert alert-success mt-3" }, [
-                    _vm._v(
-                      "\n                                    Message sent!\n                                "
-                    )
+                    _vm._v("\n                Message sent!\n            ")
                   ])
                 : _vm._e()
             ],
