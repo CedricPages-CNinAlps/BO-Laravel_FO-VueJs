@@ -30,12 +30,14 @@
                     <v-text-field type="text" class="form-control" name="company" id="company"
                                   v-model="fields.company"
                                   :counter="100"
+                                  maxlength="100"
                                   :rules="companyRules"
+                                  clearable
                     />
-                    <div v-if="errors && errors.company" class="text-danger">{{
-                            errors.company[0]
-                        }}
-                    </div>
+                    <!--                    <div v-if="errors && errors.company" class="text-danger">{{-->
+                    <!--                            errors.company[0]-->
+                    <!--                        }}-->
+                    <!--                    </div>-->
                 </div>
 
                 <v-row>
@@ -48,11 +50,11 @@
                             <v-select name="gender" id="gender"
                                       v-model="fields.gender"
                                       :items="gender"
+                                      :rules="selectRules"
+                                      clearable
                             >
-                                <!--                                        <option value="Mme.">Mme.</option>-->
-                                <!--                                        <option value="M.">M.</option>-->
                             </v-select>
-                            <div v-if="errors && errors.gender" class="text-danger">{{ errors.gender[0] }}</div>
+                            <!--                            <div v-if="errors && errors.gender" class="text-danger">{{ errors.gender[0] }}</div>-->
                         </div>
                     </v-col>
 
@@ -65,10 +67,13 @@
                             <v-text-field type="text" class="form-control" name="firstname" id="firstname"
                                           v-model="fields.firstname"
                                           :counter="50"
+                                          maxlength="50"
                                           :rules="nameRules"
+                                          clearable
+                                          label="Prénom"
                             />
-                            <div v-if="errors && errors.firstname" class="text-danger">{{ errors.firstname[0] }}
-                            </div>
+                            <!--                            <div v-if="errors && errors.firstname" class="text-danger">{{ errors.firstname[0] }}-->
+                            <!--                            </div>-->
                         </div>
                     </v-col>
                     <v-col
@@ -80,12 +85,14 @@
                             <v-text-field type="text" class="form-control" name="lastname" id="lastname"
                                           v-model="fields.lastname"
                                           :counter="50"
+                                          maxlength="50"
                                           :rules="nameRules"
+                                          clearable
                             />
-                            <div v-if="errors && errors.lastname" class="text-danger">{{
-                                    errors.lastname[0]
-                                }}
-                            </div>
+                            <!--                            <div v-if="errors && errors.lastname" class="text-danger">{{-->
+                            <!--                                    errors.lastname[0]-->
+                            <!--                                }}-->
+                            <!--                            </div>-->
                         </div>
                     </v-col>
                 </v-row>
@@ -102,8 +109,9 @@
                             <v-text-field type="email" class="form-control" name="email" id="email"
                                           v-model="fields.email"
                                           :rules="emailRules"
+                                          clearable
                             />
-                            <div v-if="errors && errors.email" class="text-danger">{{ errors.email[0] }}</div>
+                            <!--                            <div v-if="errors && errors.email" class="text-danger">{{ errors.email[0] }}</div>-->
                         </div>
                     </v-col>
                     <v-col
@@ -115,9 +123,12 @@
                             <v-text-field type="text" class="form-control" name="mobilePhone" id="mobilePhone"
                                           v-model="fields.mobilePhone"
                                           :rules="phoneRules"
-                                          :counter="10"/>
-                            <div v-if="errors && errors.mobilePhone" class="text-danger">{{ errors.mobilePhone[0] }}
-                            </div>
+                                          :counter="10"
+                                          maxlength="10"
+                                          clearable
+                            />
+                            <!--                            <div v-if="errors && errors.mobilePhone" class="text-danger">{{ errors.mobilePhone[0] }}-->
+                        </div>
                         </div>
                     </v-col>
                 </v-row>
@@ -134,14 +145,12 @@
                             <v-select name="agences" id="agences"
                                       v-model="fields.agences"
                                       :items="agences"
+                                      :rules="selectRules"
+                                      clearable
                             >
-                                <!--                                        <option value="Agence CMO">Agence CMO</option>-->
-                                <!--                                        <option value="Agence DMO">Agence DMO</option>-->
-                                <!--                                        <option value="Agence EMO">Agence EMO</option>-->
-                                <!--                                        <option value="Service Web">Service Web</option>-->
                             </v-select>
-                            <div v-if="errors && errors.agences" class="text-danger">{{ errors.agences[0] }}
-                            </div>
+                            <!--                            <div v-if="errors && errors.agences" class="text-danger">{{ errors.agences[0] }}-->
+                        </div>
                         </div>
                     </v-col>
                     <v-col
@@ -152,10 +161,13 @@
                             <label for="subject">Objet :</label>
                             <v-text-field type="subject" class="form-control" name="subject" id="subject"
                                           v-model="fields.subject"
+                                          :rules="subjectRules"
                                           :counter="100"
+                                          maxlength="100"
+                                          clearable
                             />
-                            <div v-if="errors && errors.subject" class="text-danger">{{ errors.subject[0] }}
-                            </div>
+                            <!--                            <div v-if="errors && errors.subject" class="text-danger">{{ errors.subject[0] }}-->
+                        </div>
                         </div>
                     </v-col>
                 </v-row>
@@ -166,10 +178,12 @@
                     <v-textarea class="form-control" id="message" name="message" rows="5"
                                 v-model="fields.message"
                                 :counter="4000"
+                                maxlength="4000"
                                 :rules="messageRules"
+                                clearable
                     ></v-textarea>
-                    <div v-if="errors && errors.message" class="text-danger">{{ errors.message[0] }}
-                    </div>
+                    <!--                    <div v-if="errors && errors.message" class="text-danger">{{ errors.message[0] }}-->
+                </div>
                 </div>
 
                 <v-divider class="divider-contact"></v-divider>
@@ -247,11 +261,19 @@ export default {
             v => /.+@.+\..+/.test(v) || 'L\'e-mail doit être valide',
         ],
         phoneRules: [
+            v => !!v || 'Un téléphone est requis',
             v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
-            v => v.length >= 10 || 'Le téléphone doit comporter 10 caractères',
+            v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
+        ],
+        subjectRules: [
+            v => !!v || 'Un téléphone est requis',
+            v => v.length >= 10 || 'L\'Objet doit comporter 10 caractères minimum',
         ],
         messageRules: [
-            v => v.length >= 25 || 'Min 25 characters'
+            v => v.length >= 25 || 'Min 25 caractères',
+        ],
+        selectRules: [
+            v => !!v || 'Merci de selectionner une valeur',
         ],
     }),
     computed: {

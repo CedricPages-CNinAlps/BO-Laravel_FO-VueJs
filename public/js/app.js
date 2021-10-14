@@ -4612,6 +4612,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4645,12 +4659,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return /.+@.+\..+/.test(v) || 'L\'e-mail doit être valide';
       }],
       phoneRules: [function (v) {
+        return !!v || 'Un téléphone est requis';
+      }, function (v) {
         return /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques';
       }, function (v) {
-        return v.length >= 10 || 'Le téléphone doit comporter 10 caractères';
+        return v.length <= 10 || 'Le téléphone doit comporter 10 caractères';
+      }],
+      subjectRules: [function (v) {
+        return !!v || 'Un téléphone est requis';
+      }, function (v) {
+        return v.length >= 10 || 'L\'Objet doit comporter 10 caractères minimum';
       }],
       messageRules: [function (v) {
-        return v.length >= 25 || 'Min 25 characters';
+        return v.length >= 25 || 'Min 25 caractères';
+      }],
+      selectRules: [function (v) {
+        return !!v || 'Merci de selectionner une valeur';
       }]
     };
   },
@@ -60461,7 +60485,9 @@ var render = function() {
                       name: "company",
                       id: "company",
                       counter: 100,
-                      rules: _vm.companyRules
+                      maxlength: "100",
+                      rules: _vm.companyRules,
+                      clearable: ""
                     },
                     model: {
                       value: _vm.fields.company,
@@ -60470,15 +60496,7 @@ var render = function() {
                       },
                       expression: "fields.company"
                     }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.company
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          _vm._s(_vm.errors.company[0]) + "\n                "
-                        )
-                      ])
-                    : _vm._e()
+                  })
                 ],
                 1
               ),
@@ -60499,7 +60517,9 @@ var render = function() {
                           attrs: {
                             name: "gender",
                             id: "gender",
-                            items: _vm.gender
+                            items: _vm.gender,
+                            rules: _vm.selectRules,
+                            clearable: ""
                           },
                           model: {
                             value: _vm.fields.gender,
@@ -60508,13 +60528,7 @@ var render = function() {
                             },
                             expression: "fields.gender"
                           }
-                        }),
-                        _vm._v(" "),
-                        _vm.errors && _vm.errors.gender
-                          ? _c("div", { staticClass: "text-danger" }, [
-                              _vm._v(_vm._s(_vm.errors.gender[0]))
-                            ])
-                          : _vm._e()
+                        })
                       ],
                       1
                     )
@@ -60536,7 +60550,10 @@ var render = function() {
                             name: "firstname",
                             id: "firstname",
                             counter: 50,
-                            rules: _vm.nameRules
+                            maxlength: "50",
+                            rules: _vm.nameRules,
+                            clearable: "",
+                            label: "Prénom"
                           },
                           model: {
                             value: _vm.fields.firstname,
@@ -60545,16 +60562,7 @@ var render = function() {
                             },
                             expression: "fields.firstname"
                           }
-                        }),
-                        _vm._v(" "),
-                        _vm.errors && _vm.errors.firstname
-                          ? _c("div", { staticClass: "text-danger" }, [
-                              _vm._v(
-                                _vm._s(_vm.errors.firstname[0]) +
-                                  "\n                        "
-                              )
-                            ])
-                          : _vm._e()
+                        })
                       ],
                       1
                     )
@@ -60576,7 +60584,9 @@ var render = function() {
                             name: "lastname",
                             id: "lastname",
                             counter: 50,
-                            rules: _vm.nameRules
+                            maxlength: "50",
+                            rules: _vm.nameRules,
+                            clearable: ""
                           },
                           model: {
                             value: _vm.fields.lastname,
@@ -60585,16 +60595,7 @@ var render = function() {
                             },
                             expression: "fields.lastname"
                           }
-                        }),
-                        _vm._v(" "),
-                        _vm.errors && _vm.errors.lastname
-                          ? _c("div", { staticClass: "text-danger" }, [
-                              _vm._v(
-                                _vm._s(_vm.errors.lastname[0]) +
-                                  "\n                        "
-                              )
-                            ])
-                          : _vm._e()
+                        })
                       ],
                       1
                     )
@@ -60625,7 +60626,8 @@ var render = function() {
                             type: "email",
                             name: "email",
                             id: "email",
-                            rules: _vm.emailRules
+                            rules: _vm.emailRules,
+                            clearable: ""
                           },
                           model: {
                             value: _vm.fields.email,
@@ -60634,13 +60636,7 @@ var render = function() {
                             },
                             expression: "fields.email"
                           }
-                        }),
-                        _vm._v(" "),
-                        _vm.errors && _vm.errors.email
-                          ? _c("div", { staticClass: "text-danger" }, [
-                              _vm._v(_vm._s(_vm.errors.email[0]))
-                            ])
-                          : _vm._e()
+                        })
                       ],
                       1
                     )
@@ -60662,7 +60658,9 @@ var render = function() {
                             name: "mobilePhone",
                             id: "mobilePhone",
                             rules: _vm.phoneRules,
-                            counter: 10
+                            counter: 10,
+                            maxlength: "10",
+                            clearable: ""
                           },
                           model: {
                             value: _vm.fields.mobilePhone,
@@ -60671,16 +60669,7 @@ var render = function() {
                             },
                             expression: "fields.mobilePhone"
                           }
-                        }),
-                        _vm._v(" "),
-                        _vm.errors && _vm.errors.mobilePhone
-                          ? _c("div", { staticClass: "text-danger" }, [
-                              _vm._v(
-                                _vm._s(_vm.errors.mobilePhone[0]) +
-                                  "\n                        "
-                              )
-                            ])
-                          : _vm._e()
+                        })
                       ],
                       1
                     )
@@ -60709,7 +60698,9 @@ var render = function() {
                           attrs: {
                             name: "agences",
                             id: "agences",
-                            items: _vm.agences
+                            items: _vm.agences,
+                            rules: _vm.selectRules,
+                            clearable: ""
                           },
                           model: {
                             value: _vm.fields.agences,
@@ -60718,16 +60709,7 @@ var render = function() {
                             },
                             expression: "fields.agences"
                           }
-                        }),
-                        _vm._v(" "),
-                        _vm.errors && _vm.errors.agences
-                          ? _c("div", { staticClass: "text-danger" }, [
-                              _vm._v(
-                                _vm._s(_vm.errors.agences[0]) +
-                                  "\n                        "
-                              )
-                            ])
-                          : _vm._e()
+                        })
                       ],
                       1
                     )
@@ -60748,7 +60730,10 @@ var render = function() {
                             type: "subject",
                             name: "subject",
                             id: "subject",
-                            counter: 100
+                            rules: _vm.subjectRules,
+                            counter: 100,
+                            maxlength: "100",
+                            clearable: ""
                           },
                           model: {
                             value: _vm.fields.subject,
@@ -60757,16 +60742,7 @@ var render = function() {
                             },
                             expression: "fields.subject"
                           }
-                        }),
-                        _vm._v(" "),
-                        _vm.errors && _vm.errors.subject
-                          ? _c("div", { staticClass: "text-danger" }, [
-                              _vm._v(
-                                _vm._s(_vm.errors.subject[0]) +
-                                  "\n                        "
-                              )
-                            ])
-                          : _vm._e()
+                        })
                       ],
                       1
                     )
@@ -60790,7 +60766,9 @@ var render = function() {
                       name: "message",
                       rows: "5",
                       counter: 4000,
-                      rules: _vm.messageRules
+                      maxlength: "4000",
+                      rules: _vm.messageRules,
+                      clearable: ""
                     },
                     model: {
                       value: _vm.fields.message,
@@ -60799,15 +60777,7 @@ var render = function() {
                       },
                       expression: "fields.message"
                     }
-                  }),
-                  _vm._v(" "),
-                  _vm.errors && _vm.errors.message
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          _vm._s(_vm.errors.message[0]) + "\n                "
-                        )
-                      ])
-                    : _vm._e()
+                  })
                 ],
                 1
               ),
@@ -60849,7 +60819,7 @@ var render = function() {
                   attrs: { color: "#F04923" },
                   on: { click: _vm.reset }
                 },
-                [_vm._v("\n                Effacer\n            ")]
+                [_vm._v("\n                    Effacer\n                ")]
               ),
               _vm._v(" "),
               _c(
@@ -60862,12 +60832,14 @@ var render = function() {
                     color: "#11a84b"
                   }
                 },
-                [_vm._v("\n                Envoyer\n            ")]
+                [_vm._v("\n                    Envoyer\n                ")]
               ),
               _vm._v(" "),
               _vm.success
                 ? _c("div", { staticClass: "alert alert-success mt-3" }, [
-                    _vm._v("\n                Message sent!\n            ")
+                    _vm._v(
+                      "\n                    Message sent!\n                "
+                    )
                   ])
                 : _vm._e()
             ],
