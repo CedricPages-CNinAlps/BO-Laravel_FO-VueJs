@@ -4627,7 +4627,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -60902,7 +60901,7 @@ var render = function() {
                     },
                     [
                       _vm._v(
-                        "\n                Le message a été envoyé au destinataire\n            "
+                        "\n                    Le message a été envoyé au destinataire\n                "
                       )
                     ]
                   )
@@ -60915,7 +60914,7 @@ var render = function() {
                   attrs: { color: "#F04923" },
                   on: { click: _vm.reset }
                 },
-                [_vm._v("\n                Effacer\n            ")]
+                [_vm._v("\n                    Effacer\n                ")]
               ),
               _vm._v(" "),
               _c(
@@ -60928,7 +60927,7 @@ var render = function() {
                     color: "#11a84b"
                   }
                 },
-                [_vm._v("\n                Envoyer\n            ")]
+                [_vm._v("\n                    Envoyer\n                ")]
               )
             ],
             1
