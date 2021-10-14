@@ -4626,6 +4626,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
 
 
 
@@ -60487,7 +60489,8 @@ var render = function() {
                       counter: 100,
                       maxlength: "100",
                       rules: _vm.companyRules,
-                      clearable: ""
+                      clearable: "",
+                      required: ""
                     },
                     model: {
                       value: _vm.fields.company,
@@ -60496,7 +60499,13 @@ var render = function() {
                       },
                       expression: "fields.company"
                     }
-                  })
+                  }),
+                  _vm._v(" "),
+                  _vm.errors && _vm.errors.company
+                    ? _c("div", { staticClass: "red--text" }, [
+                        _vm._v(_vm._s(_vm.errors.company[0]))
+                      ])
+                    : _vm._e()
                 ],
                 1
               ),
@@ -60519,7 +60528,8 @@ var render = function() {
                             id: "gender",
                             items: _vm.gender,
                             rules: _vm.selectRules,
-                            clearable: ""
+                            clearable: "",
+                            required: ""
                           },
                           model: {
                             value: _vm.fields.gender,
@@ -60528,7 +60538,13 @@ var render = function() {
                             },
                             expression: "fields.gender"
                           }
-                        })
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.gender
+                          ? _c("div", { staticClass: "red--text" }, [
+                              _vm._v(_vm._s(_vm.errors.gender[0]))
+                            ])
+                          : _vm._e()
                       ],
                       1
                     )
@@ -60553,7 +60569,7 @@ var render = function() {
                             maxlength: "50",
                             rules: _vm.nameRules,
                             clearable: "",
-                            label: "Prénom"
+                            required: ""
                           },
                           model: {
                             value: _vm.fields.firstname,
@@ -60562,7 +60578,16 @@ var render = function() {
                             },
                             expression: "fields.firstname"
                           }
-                        })
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.firstname
+                          ? _c("div", { staticClass: "red--text" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.firstname[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
                       ],
                       1
                     )
@@ -60586,7 +60611,8 @@ var render = function() {
                             counter: 50,
                             maxlength: "50",
                             rules: _vm.nameRules,
-                            clearable: ""
+                            clearable: "",
+                            required: ""
                           },
                           model: {
                             value: _vm.fields.lastname,
@@ -60595,7 +60621,13 @@ var render = function() {
                             },
                             expression: "fields.lastname"
                           }
-                        })
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.lastname
+                          ? _c("div", { staticClass: "red--text" }, [
+                              _vm._v(_vm._s(_vm.errors.lastname[0]))
+                            ])
+                          : _vm._e()
                       ],
                       1
                     )
@@ -60627,7 +60659,8 @@ var render = function() {
                             name: "email",
                             id: "email",
                             rules: _vm.emailRules,
-                            clearable: ""
+                            clearable: "",
+                            required: ""
                           },
                           model: {
                             value: _vm.fields.email,
@@ -60636,7 +60669,13 @@ var render = function() {
                             },
                             expression: "fields.email"
                           }
-                        })
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.email
+                          ? _c("div", { staticClass: "red--text" }, [
+                              _vm._v(_vm._s(_vm.errors.email[0]))
+                            ])
+                          : _vm._e()
                       ],
                       1
                     )
@@ -60660,7 +60699,8 @@ var render = function() {
                             rules: _vm.phoneRules,
                             counter: 10,
                             maxlength: "10",
-                            clearable: ""
+                            clearable: "",
+                            required: ""
                           },
                           model: {
                             value: _vm.fields.mobilePhone,
@@ -60669,7 +60709,16 @@ var render = function() {
                             },
                             expression: "fields.mobilePhone"
                           }
-                        })
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.mobilePhone
+                          ? _c("div", { staticClass: "red--text" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.mobilePhone[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
                       ],
                       1
                     )
@@ -60700,7 +60749,8 @@ var render = function() {
                             id: "agences",
                             items: _vm.agences,
                             rules: _vm.selectRules,
-                            clearable: ""
+                            clearable: "",
+                            required: ""
                           },
                           model: {
                             value: _vm.fields.agences,
@@ -60709,7 +60759,16 @@ var render = function() {
                             },
                             expression: "fields.agences"
                           }
-                        })
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.agences
+                          ? _c("div", { staticClass: "red--text" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.agences[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
                       ],
                       1
                     )
@@ -60721,7 +60780,7 @@ var render = function() {
                       { staticClass: "form-group" },
                       [
                         _c("label", { attrs: { for: "subject" } }, [
-                          _vm._v("Objet :")
+                          _vm._v("Objet de la demande")
                         ]),
                         _vm._v(" "),
                         _c("v-text-field", {
@@ -60733,7 +60792,8 @@ var render = function() {
                             rules: _vm.subjectRules,
                             counter: 100,
                             maxlength: "100",
-                            clearable: ""
+                            clearable: "",
+                            required: ""
                           },
                           model: {
                             value: _vm.fields.subject,
@@ -60742,7 +60802,16 @@ var render = function() {
                             },
                             expression: "fields.subject"
                           }
-                        })
+                        }),
+                        _vm._v(" "),
+                        _vm.errors && _vm.errors.subject
+                          ? _c("div", { staticClass: "red--text" }, [
+                              _vm._v(
+                                _vm._s(_vm.errors.subject[0]) +
+                                  "\n                        "
+                              )
+                            ])
+                          : _vm._e()
                       ],
                       1
                     )
@@ -60768,7 +60837,8 @@ var render = function() {
                       counter: 4000,
                       maxlength: "4000",
                       rules: _vm.messageRules,
-                      clearable: ""
+                      clearable: "",
+                      required: ""
                     },
                     model: {
                       value: _vm.fields.message,
@@ -60777,7 +60847,13 @@ var render = function() {
                       },
                       expression: "fields.message"
                     }
-                  })
+                  }),
+                  _vm._v(" "),
+                  _vm.errors && _vm.errors.message
+                    ? _c("div", { staticClass: "red--text" }, [
+                        _vm._v(_vm._s(_vm.errors.message[0]))
+                      ])
+                    : _vm._e()
                 ],
                 1
               ),
@@ -60812,36 +60888,48 @@ var render = function() {
                 1
               ),
               _vm._v(" "),
+              _vm.success
+                ? _c(
+                    "v-alert",
+                    {
+                      staticClass: "ma-10",
+                      attrs: {
+                        color: "green",
+                        dismissible: "",
+                        prominent: "",
+                        type: "info"
+                      }
+                    },
+                    [
+                      _vm._v(
+                        "\n                Le message a été envoyé au destinataire\n            "
+                      )
+                    ]
+                  )
+                : _vm._e(),
+              _vm._v(" "),
               _c(
                 "v-btn",
                 {
-                  staticClass: "mr-4 button-contact",
+                  staticClass: "ma-6 button-contact",
                   attrs: { color: "#F04923" },
                   on: { click: _vm.reset }
                 },
-                [_vm._v("\n                    Effacer\n                ")]
+                [_vm._v("\n                Effacer\n            ")]
               ),
               _vm._v(" "),
               _c(
                 "v-btn",
                 {
-                  staticClass: "mr-4 button-contact",
+                  staticClass: "ma-6 button-contact",
                   attrs: {
                     type: "submit",
                     disabled: !_vm.checkbox,
                     color: "#11a84b"
                   }
                 },
-                [_vm._v("\n                    Envoyer\n                ")]
-              ),
-              _vm._v(" "),
-              _vm.success
-                ? _c("div", { staticClass: "alert alert-success mt-3" }, [
-                    _vm._v(
-                      "\n                    Message sent!\n                "
-                    )
-                  ])
-                : _vm._e()
+                [_vm._v("\n                Envoyer\n            ")]
+              )
             ],
             1
           )
