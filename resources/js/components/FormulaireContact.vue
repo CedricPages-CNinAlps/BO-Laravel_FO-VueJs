@@ -185,23 +185,20 @@
                 </div>
 
                 <v-btn
-                    :disabled="!checkbox"
-                    color="#11a84b"
-                    class="mr-4 button-contact"
-                    @click="validate"
-                >
-                    Validation
-                </v-btn>
-
-                <v-btn
                     color="#F04923"
                     class="mr-4 button-contact"
                     @click="reset"
                 >
-                    Reset Form
+                    Effacer
                 </v-btn>
 
-                <button type="submit" class="btn btn-primary">Send message</button>
+                <v-btn type="submit"
+                       class="mr-4 button-contact"
+                       :disabled="!checkbox"
+                       color="#11a84b"
+                >
+                    Envoyer
+                </v-btn>
 
                 <div v-if="success" class="alert alert-success mt-3">
                     Message sent!
@@ -257,18 +254,12 @@ export default {
             v => v.length >= 25 || 'Min 25 characters'
         ],
     }),
-    // mounted() {
-    //     this.$store.dispatch('loadJumbotronsList')
-    // },
     computed: {
         ...mapState([
             'jumbotronsList'
         ]),
     },
     methods: {
-        validate() {
-            this.$refs.form.validate()
-        },
         reset() {
             this.$refs.form.reset()
         },

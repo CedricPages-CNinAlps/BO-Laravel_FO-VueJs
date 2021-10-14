@@ -4612,9 +4612,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
 
 
 
@@ -4657,14 +4654,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }]
     };
   },
-  // mounted() {
-  //     this.$store.dispatch('loadJumbotronsList')
-  // },
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_2__.mapState)(['jumbotronsList'])),
   methods: {
-    validate: function validate() {
-      this.$refs.form.validate();
-    },
     reset: function reset() {
       this.$refs.form.reset();
     }
@@ -60855,26 +60846,23 @@ var render = function() {
                 "v-btn",
                 {
                   staticClass: "mr-4 button-contact",
-                  attrs: { disabled: !_vm.checkbox, color: "#11a84b" },
-                  on: { click: _vm.validate }
+                  attrs: { color: "#F04923" },
+                  on: { click: _vm.reset }
                 },
-                [_vm._v("\n                Validation\n            ")]
+                [_vm._v("\n                Effacer\n            ")]
               ),
               _vm._v(" "),
               _c(
                 "v-btn",
                 {
                   staticClass: "mr-4 button-contact",
-                  attrs: { color: "#F04923" },
-                  on: { click: _vm.reset }
+                  attrs: {
+                    type: "submit",
+                    disabled: !_vm.checkbox,
+                    color: "#11a84b"
+                  }
                 },
-                [_vm._v("\n                Reset Form\n            ")]
-              ),
-              _vm._v(" "),
-              _c(
-                "button",
-                { staticClass: "btn btn-primary", attrs: { type: "submit" } },
-                [_vm._v("Send message")]
+                [_vm._v("\n                Envoyer\n            ")]
               ),
               _vm._v(" "),
               _vm.success
