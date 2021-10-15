@@ -12,18 +12,19 @@
         <v-container>
             <v-form
                 method="post"
-                action="#"
                 class="form-contact"
                 ref="form"
                 v-model="valid"
                 lazy-validation
+                @submit.prevent="submit"
             >
                 <p class="display-1 sous-titre">Informations générales</p>
                 <v-text-field
-                    v-model="form.company"
+                    v-model="fields.company"
                     :counter="100"
                     label="Société"
                 ></v-text-field>
+                <div v-if="errors && errors.company" class="text-danger">{{ errors.company[0] }}</div>
 
                 <v-row>
                     <v-col
@@ -31,12 +32,14 @@
                         md="6"
                     >
                         <v-text-field
-                            v-model="form.firstname"
+                            v-model="fields.firstname"
                             :rules="nameRules"
                             :counter="50"
                             label="Prénom"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.firstname" class="text-danger">{{ errors.firstname[0] }}</div>
+
                     </v-col>
 
                     <v-col
@@ -44,12 +47,14 @@
                         md="6"
                     >
                         <v-text-field
-                            v-model="form.lastname"
+                            v-model="fields.lastname"
                             :rules="nameRules"
                             :counter="50"
                             label="Nom"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.lastname" class="text-danger">{{ errors.lastname[0] }}</div>
+
                     </v-col>
                 </v-row>
 
@@ -62,23 +67,27 @@
                     >
 
                         <v-text-field
-                            v-model="form.email"
+                            v-model="fields.email"
                             :rules="emailRules"
                             label="E-mail"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.email" class="text-danger">{{ errors.email[0] }}</div>
+
                     </v-col>
                     <v-col
                         cols="12"
                         md="6"
                     >
                         <v-text-field
-                            v-model="form.mobilePhone"
+                            v-model="fields.mobilePhone"
                             :rules="phoneRules"
                             :counter="10"
                             label="Téléphone"
                             required
                         ></v-text-field>
+                        <div v-if="errors && errors.mobilePhone" class="text-danger">{{ errors.mobilePhone[0] }}</div>
+
                     </v-col>
 
                 </v-row>
@@ -86,48 +95,56 @@
                 <p class="display-1 sous-titre">Votre message</p>
                 <p>Quelle agence souhaitez-vous contacter ?</p>
                 <v-select
-                    v-model="form.select"
-                    :items="form.agences"
+                    v-model="select"
+                    :items="agences"
                     :rules="agencesRules"
                     required
                 ></v-select>
 
-                    <v-file-input
-                        v-model="form.filesInput"
-                        label="Ajouter vos fichiers"
-                        multiple
-                        counter
-                        show-size
-                        prepend-icon="mdi-paperclip"
-                    >
-                        <template v-slot:selection="{ text }">
-                            <v-chip
-                                small
-                                label
-                                color="#11a84b"
-                            >
-                                {{ text }}
-                            </v-chip>
-                        </template>
-                    </v-file-input>
+<!--                <v-file-input-->
+<!--                    v-model="filesInput"-->
+<!--                    label="Ajouter vos fichiers"-->
+<!--                    multiple-->
+<!--                    counter-->
+<!--                    show-size-->
+<!--                    prepend-icon="mdi-paperclip"-->
+<!--                >-->
+<!--                    <template v-slot:selection="{ text }">-->
+<!--                        <v-chip-->
+<!--                            small-->
+<!--                            label-->
+<!--                            color="#11a84b"-->
+<!--                        >-->
+<!--                            {{ text }}-->
+<!--                        </v-chip>-->
+<!--                    </template>-->
+<!--                </v-file-input>-->
+
+                <v-text-field
+                    v-model="fields.subject"
+                    label="Objet de la demande"
+                ></v-text-field>
+                <div v-if="errors && errors.subject" class="text-danger">{{ errors.subject[0] }}</div>
+
 
                 <v-textarea
                     :counter="3000"
                     label="Votre message :"
-                    v-model="form.message"
+                    v-model="fields.message"
                     :rules="messageRules"
                 ></v-textarea>
+                <div v-if="errors && errors.message" class="text-danger">{{ errors.message[0] }}</div>
 
                 <v-divider class="divider-contact"></v-divider>
 
                 <div class="form-check">
-                <v-checkbox
-                    class="checkbox form-check-input"
-                    v-model="checkbox"
-                    :rules="[v => !!v || 'Vous devez accepter de continuer !']"
-                    label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
-                    required
-                ></v-checkbox>
+                    <v-checkbox
+                        class="checkbox form-check-input"
+                        v-model="checkbox"
+                        :rules="[v => !!v || 'Vous devez accepter de continuer !']"
+                        label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
+                        required
+                    ></v-checkbox>
                 </div>
 
                 <v-btn
@@ -147,9 +164,14 @@
                     Reset Form
                 </v-btn>
 
+                <div v-if="success" class="alert alert-success mt-3">
+                    Votre message a été envoyé.
+                </div>
+
             </v-form>
 
         </v-container>
+
     </v-app>
 </template>
 
@@ -162,23 +184,27 @@ export default {
     components: {Jumbotron},
     data: () => ({
         idPage: 6,
+        action: 'submit',
+        fields: {},
+        errors: {},
+        success: false,
+        loaded: true,
         valid: true,
-        form: {
-            company: '',
-            firstname: '',
-            lastname: '',
-            email: '',
-            mobilePhone: '',
-            select: null,
-            agences: [
-                'Groupe MO',
-                'Agence CMO',
-                'Agence DMO',
-                'Agence EMO',
-            ],
-            message: '',
-            filesInput: [],
-        },
+        company: '',
+        firstname: '',
+        lastname: '',
+        email: '',
+        mobilePhone: '',
+        select: null,
+        agences: [
+            'Agence CMO',
+            'Agence DMO',
+            'Agence EMO',
+            'Service Web'
+        ],
+        subject: '',
+        message: '',
+        filesInput: [],
         nameRules: [
             v => !!v || 'Prénom et nom sont requis',
             v => v.length <= 50 || 'Name must be less than 10 characters',
@@ -248,7 +274,7 @@ export default {
         color: white !important;
     }
 
-    .sous-titre{
+    .sous-titre {
         padding-bottom: 20px;
         padding-top: 30px;
     }

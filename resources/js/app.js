@@ -30,7 +30,8 @@ import Home from "./components/Home";
 import Groupe from "./components/Groupe";
 import Actualite from "./components/Actualite";
 import Agences from "./components/Agences";
-import Contact from "./components/Contact";
+// import Contact from "./components/Contact";
+import FormulaireContact from "./components/FormulaireContact";
 import Article from "./components/Article";
 import Produit from "./components/Produit";
 import Catalogue from "./components/Catalogue";
@@ -43,7 +44,7 @@ const routes = [
     {path: '/le-groupe', component: Groupe},
     {path: '/actualite', component: Actualite},
     {path: '/agences', component: Agences},
-    {path: '/contact', component: Contact},
+    {path: '/contact', component: FormulaireContact},
     {path: '/catalogue', component: Catalogue},
     {path: '/actualite/:urlSEO',name:"article", component:Article, props: true},
     {path: '/catalogue/produit/:urlProduct',name:"produit", component:Produit, props: true}
