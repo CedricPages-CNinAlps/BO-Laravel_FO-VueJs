@@ -34,32 +34,29 @@ class ContactController extends Controller
             'agences' => $request['agences'],
             'subject' => $request['subject'],
             'form_message' => $request['message'],
-        ), function($message) use ($request){
-            $message->from($request->email);
-//            $message->to($request->email)->cc('magasin@cmo38.fr', 'CMO')->subject("request->subject");
+        ), function ($message) use ($request) {
+            $message->from('noreply@groupe-mo.fr');
+            $message->AddReplyTo($request->email);
 
-            if ($request->agences == "Agence CMO"){
-                $message->to($request->email)
-                    ->bcc('magasin@cmo38.fr', 'CMO')
-                    ->subject($request->subject);
-            }
+            if ($request->agences == "Agence CMO") {
+                $message->to($request->email);
+                $message->bcc('magasin@cmo38.fr', 'CMO');
+                $message->subject($request->subject);
 
-            elseif ($request->agences == "Agence DMO") {
-                $message->to($request->email)
-                    ->bcc('magasin@dmo73.fr', 'DMO')
-                    ->subject($request->subject);
-            }
+            } elseif ($request->agences == "Agence DMO") {
+                $message->to($request->email);
+                $message->bcc('magasin@dmo73.fr', 'DMO');
+                $message->subject($request->subject);
 
-            elseif ($request->agences == "Agence EMO"){
-                $message->to($request->email)
-                    ->bcc('magasin@emo38.fr', 'EMO')
-                    ->subject($request->subject);
-            }
+            } elseif ($request->agences == "Agence EMO") {
+                $message->to($request->email);
+                $message->bcc('magasin@emo38.fr', 'EMO');
+                $message->subject($request->subject);
 
-            else {
-                $message->to($request->email)
-                    ->bcc('web.groupe.mo@gmail.com', 'Service Web')
-                    ->subject($request->subject);
+            } else {
+                $message->to($request->email);
+                $message->bcc('web.groupe.mo@gmail.com', 'Service Web');
+                $message->subject($request->subject);
             }
         });
 
