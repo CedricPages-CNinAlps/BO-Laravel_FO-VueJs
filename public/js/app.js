@@ -6386,6 +6386,95 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_5__["default"]({
 //     iconUrl: require("leaflet/dist/images/marker-icon.png"),
 //     shadowUrl: require("leaflet/dist/images/marker-shadow.png")
 // });
+// var orejimeConfig = {
+//     elementID: "orejime",
+//     appElement: "#app",
+//     cookieName: "orejime",
+//     cookieExpiresAfterDays: 365,
+//     cookieDomain: 'mydomain.com',
+//     stringifyCookie: (contents) => JSON.stringify(contents),
+//     parseCookie: (cookie) => JSON.parse(cookie),
+//     privacyPolicy: "",
+//     default: true,
+//     mustConsent: false,
+//     mustNotice: false,
+//     lang: "en",
+//     logo: false,
+//     debug: false,
+//     translations: {
+//         en: {
+//             consentModal: {
+//                 description: "This is an example of how to override an existing translation already used by Orejime",
+//             },
+//             inlineTracker: {
+//                 description: "Example of an inline tracking script",
+//             },
+//             externalTracker: {
+//                 description: "Example of an external tracking script",
+//             },
+//             purposes: {
+//                 analytics: "Analytics",
+//                 security: "Security"
+//             },
+//             categories: {
+//                 analytics: {
+//                     description: "A long form description of the category."
+//                 }
+//             }
+//         },
+//     },
+//     apps: [
+//         {
+//             name: "google-tag-manager",
+//             title: "Google Tag Manager",
+//             cookies: [
+//                 "_ga",
+//                 "_gat",
+//                 "_gid",
+//                 "__utma",
+//                 "__utmb",
+//                 "__utmc",
+//                 "__utmt",
+//                 "__utmz",
+//                 "_gat_gtag_" + GTM_UA,
+//                 "_gat_" + GTM_UA
+//             ],
+//             purposes: ["analytics"],
+//             callback: function (consent, app) {
+//                 console.log("User consent for app " + app.name + ": consent=" + consent)
+//             },
+//             required: false,
+//             optOut: false,
+//             default: true,
+//             onlyOnce: true,
+//         },
+//         {
+//             name: "inline-tracker",
+//             title: "Inline Tracker",
+//             purposes: ["analytics"],
+//             cookies: [
+//                 "inline-tracker"
+//                     ["cookieName", "/blog", "." + location.hostname],
+//                 ["cookieName", "/", "test.mydomain.com"],
+//             ]
+//         },
+//         {
+//             name: "external-tracker",
+//             title: "External Tracker",
+//             purposes: ["analytics", "security"],
+//             cookies: ["external-tracker"],
+//             required: true
+//         }
+//     ],
+//     categories: {
+//         apps: [
+//             "google-tag-manager",
+//             "external-tracker"
+//         ]
+//     }
+// }
+//
+// Orejime . init ( orejimeConfig ) ;
 
 var store = new vuex__WEBPACK_IMPORTED_MODULE_16__["default"].Store({
   state: {

@@ -14,6 +14,8 @@
         rel="stylesheet">
 
     <!-- Styles -->
+    <link rel="stylesheet" href="https://unpkg.com/orejime@latest/dist/orejime.css" />
+    <script src="http://127.0.0.1:8000/#//orejime@latest/dist/orejime.js"></script>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
     <style>

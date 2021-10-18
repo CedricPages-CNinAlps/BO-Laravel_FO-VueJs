@@ -35,7 +35,6 @@ class ContactController extends Controller
             'subject' => $request['subject'],
             'form_message' => $request['message'],
         ), function ($message) use ($request) {
-            $message->from('noreply@groupe-mo.fr');
             $message->AddReplyTo($request->email);
 
             if ($request->agences == "Agence CMO") {
