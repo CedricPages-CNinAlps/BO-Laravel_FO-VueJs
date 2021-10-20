@@ -82,6 +82,13 @@ export default {
     name: "BlocProduit",
     props: {
         product: Object
+    },
+    methods: {
+        // handleProducts() {
+        //     this.$matomo.addListener()
+        //     this.$matomo.trackLink( url, '/catalogue/produit/' + this.product.urlProduct )
+        //     console.log( "click produit" + this.product.urlProduct )
+        // }
     }
 }
 </script>

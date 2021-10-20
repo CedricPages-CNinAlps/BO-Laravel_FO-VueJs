@@ -85,7 +85,7 @@ export default {
         ])
     },
     mounted() {
-        this.$matomo && this.$matomo.trackPageView(this.name);
+        // this.$matomo && this.$matomo.trackPageView(this.name);
         // let matomoScript = document.createElement('script')
         // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
         // document.head.appendChild(matomoScript)

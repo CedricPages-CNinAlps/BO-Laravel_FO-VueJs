@@ -9,28 +9,6 @@ import '@mdi/font/css/materialdesignicons.css'
 // import { Icon } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-import VueMatomo from 'vue-matomo'
-Vue.use(VueMatomo, {
-    host: 'http://127.0.0.1:8000/#',
-    siteId: 1,
-    trackerFileName: 'matomo',
-    router: router,
-    enableLinkTracking: true,
-    requireConsent: true,
-    trackInitialView: true,
-    disableCookies: true,
-    requireCookieConsent: false,
-    enableHeartBeatTimer: false,
-    heartBeatTimerInterval: 15,
-    debug: true,
-    userId: undefined,
-    cookieDomain: undefined,
-    domains: undefined,
-    preInitActions: [],
-    trackSiteSearch: false,
-    trackPageView: true
-})
-
 // const opts = {}
 // export default new Vuetify(opts)
 

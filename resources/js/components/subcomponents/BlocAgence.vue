@@ -31,6 +31,8 @@
 </template>
 
 <script>
+import methods from "methods";
+
 export default {
     name: "BlocAgence",
     props: {
@@ -38,6 +40,13 @@ export default {
         agencyName: String,
         agencyLocalisation: String,
         agencyAlt: String
+    },
+    methods: {
+        // handleAgences() {
+        //     this.$matomo.addListener()
+        //     this.$matomo.trackLink( url, "/agences" )
+        //     console.log( "click agences")
+        // }
     }
 }
 </script>

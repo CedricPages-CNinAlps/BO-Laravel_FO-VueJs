@@ -167,57 +167,57 @@
                     </v-col>
                 </v-row>
 
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <v-textarea class="form-control" id="message" name="message" rows="5"
-                                    v-model="fields.message"
-                                    :counter="4000"
-                                    maxlength="4000"
-                                    :rules="messageRules"
-                                    clearable
-                                    required
-                        ></v-textarea>
-                        <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
-                    </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <v-textarea class="form-control" id="message" name="message" rows="5"
+                                v-model="fields.message"
+                                :counter="4000"
+                                maxlength="4000"
+                                :rules="messageRules"
+                                clearable
+                                required
+                    ></v-textarea>
+                    <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
+                </div>
 
-                    <v-divider class="divider-contact"></v-divider>
+                <v-divider class="divider-contact"></v-divider>
 
-                    <div class="form-check">
-                        <v-checkbox
-                            class="checkbox form-check-input"
-                            v-model="checkbox"
-                            :rules="[v => !!v || 'Vous devez accepter pour nous contacter avant de continuer !']"
-                            label="Le Groupe MO traite les données recueillies pour [finalités du traitement].
+                <div class="form-check">
+                    <v-checkbox
+                        class="checkbox form-check-input"
+                        v-model="checkbox"
+                        :rules="[v => !!v || 'Vous devez accepter pour nous contacter avant de continuer !']"
+                        label="Le Groupe MO traite les données recueillies pour [finalités du traitement].
                             Pour en savoir plus sur la gestion de vos données personnelles et pour exercer vos droits, merci de nous contacter sur [Mail gestion RGPD]."
-                            required
-                        ></v-checkbox>
-                    </div>
+                        required
+                    ></v-checkbox>
+                </div>
 
-                    <v-alert v-if="success"
-                             class="ma-10"
-                             color="green"
-                             dismissible
-                             prominent
-                             type="info"
-                    >
-                        Le message a été envoyé au destinataire
-                    </v-alert>
+                <v-alert v-if="success"
+                         class="ma-10"
+                         color="green"
+                         dismissible
+                         prominent
+                         type="info"
+                >
+                    Le message a été envoyé au destinataire
+                </v-alert>
 
-                    <v-btn
-                        color="#F04923"
-                        class="ma-6 button-contact"
-                        @click="reset"
-                    >
-                        Effacer
-                    </v-btn>
+                <v-btn
+                    color="#F04923"
+                    class="ma-6 button-contact"
+                    @click="reset"
+                >
+                    Effacer
+                </v-btn>
 
-                    <v-btn type="submit"
-                           class="ma-6 button-contact"
-                           :disabled="!checkbox"
-                           color="#11a84b"
-                    >
-                        Envoyer
-                    </v-btn>
+                <v-btn type="submit"
+                       class="ma-6 button-contact"
+                       :disabled="!checkbox"
+                       color="#11a84b"
+                >
+                    Envoyer
+                </v-btn>
 
             </v-form>
         </v-container>
@@ -289,7 +289,7 @@ export default {
         },
     },
     mounted() {
-        this.$matomo && this.$matomo.trackPageView(this.name);
+        // this.$matomo && this.$matomo.trackPageView(this.name);
         // let matomoScript = document.createElement('script')
         // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
         // document.head.appendChild(matomoScript)

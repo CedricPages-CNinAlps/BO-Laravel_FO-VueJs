@@ -4203,8 +4203,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_5__.mapState)(['jumbotronsList', 'agencesList', 'chantiersList', 'contentsList'])),
-  mounted: function mounted() {
-    this.$matomo && this.$matomo.trackPageView(this.name); // let matomoScript = document.createElement('script')
+  mounted: function mounted() {// this.$matomo && this.$matomo.trackPageView(this.name);
+    // let matomoScript = document.createElement('script')
     // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
     // document.head.appendChild(matomoScript)
   }
@@ -4691,8 +4691,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.$refs.form.reset();
     }
   },
-  mounted: function mounted() {
-    this.$matomo && this.$matomo.trackPageView(this.name); // let matomoScript = document.createElement('script')
+  mounted: function mounted() {// this.$matomo && this.$matomo.trackPageView(this.name);
+    // let matomoScript = document.createElement('script')
     // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
     // document.head.appendChild(matomoScript)
   }
@@ -4794,6 +4794,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -4817,8 +4818,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     };
   },
   computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_6__.mapState)(['jumbotronsList', 'agencesList', 'activitiesList', 'teamsList', 'employeesList', 'contentsList'])),
-  mounted: function mounted() {
-    this.$matomo && this.$matomo.trackPageView(this.name); // let matomoScript = document.createElement('script')
+  mounted: function mounted() {// this.$matomo && this.$matomo.trackPageView(this.name);
+    // let matomoScript = document.createElement('script')
     // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
     // document.head.appendChild(matomoScript)
   }
@@ -4942,8 +4943,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList;
     }
   }),
-  mounted: function mounted() {
-    this.$matomo && this.$matomo.trackPageView(this.name); // let matomoScript = document.createElement('script')
+  mounted: function mounted() {// this.$matomo && this.$matomo.trackPageView(this.name);
+    // let matomoScript = document.createElement('script')
     // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
     // document.head.appendChild(matomoScript)
   }
@@ -5138,7 +5139,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BannerCookies"
 });
@@ -5193,6 +5193,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
+/* harmony import */ var methods__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! methods */ "./node_modules/methods/index.js");
+/* harmony import */ var methods__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(methods__WEBPACK_IMPORTED_MODULE_0__);
 //
 //
 //
@@ -5225,6 +5227,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "BlocAgence",
   props: {
@@ -5232,6 +5235,12 @@ __webpack_require__.r(__webpack_exports__);
     agencyName: String,
     agencyLocalisation: String,
     agencyAlt: String
+  },
+  methods: {// handleAgences() {
+    //     this.$matomo.addListener()
+    //     this.$matomo.trackLink( url, "/agences" )
+    //     console.log( "click agences")
+    // }
   }
 });
 
@@ -5394,6 +5403,12 @@ __webpack_require__.r(__webpack_exports__);
     return {
       show: false
     };
+  },
+  methods: {// handleArticles() {
+    //     this.$matomo.addListener()
+    //     this.$matomo.trackLink( url, '/actualite/' + this.urlSEO )
+    //     console.log( "click article" + this.urlSEO )
+    // }
   }
 });
 
@@ -5633,6 +5648,12 @@ __webpack_require__.r(__webpack_exports__);
   name: "BlocProduit",
   props: {
     product: Object
+  },
+  methods: {// handleProducts() {
+    //     this.$matomo.addListener()
+    //     this.$matomo.trackLink( url, '/catalogue/produit/' + this.product.urlProduct )
+    //     console.log( "click produit" + this.product.urlProduct )
+    // }
   }
 });
 
@@ -6197,10 +6218,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Slider",
   props: {
     products: Array
+  },
+  methods: {// handleProductsSlider() {
+    //     this.$matomo.addListener()
+    //     this.$matomo.trackLink( url, '/catalogue/produit/' + this.products )
+    //     console.log( "click slider produit" + this.products.id )
+    // }
   }
 });
 
@@ -6262,27 +6290,25 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.esm.js");
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.esm.js");
 /* harmony import */ var _src_plugins_vuetify__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../src/plugins/vuetify */ "./src/plugins/vuetify.js");
-/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! vuetify */ "./node_modules/vuetify/dist/vuetify.js");
-/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(vuetify__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vuetify */ "./node_modules/vuetify/dist/vuetify.js");
+/* harmony import */ var vuetify__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(vuetify__WEBPACK_IMPORTED_MODULE_6__);
 /* harmony import */ var vuetify_dist_vuetify_min_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuetify/dist/vuetify.min.css */ "./node_modules/vuetify/dist/vuetify.min.css");
 /* harmony import */ var _mdi_font_css_materialdesignicons_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @mdi/font/css/materialdesignicons.css */ "./node_modules/@mdi/font/css/materialdesignicons.css");
 /* harmony import */ var leaflet_dist_leaflet_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! leaflet/dist/leaflet.css */ "./node_modules/leaflet/dist/leaflet.css");
-/* harmony import */ var vue_matomo__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! vue-matomo */ "./node_modules/vue-matomo/dist/vue-matomo.js");
-/* harmony import */ var vue_matomo__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(vue_matomo__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _components_Home__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/Home */ "./resources/js/components/Home.vue");
-/* harmony import */ var _components_Groupe__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/Groupe */ "./resources/js/components/Groupe.vue");
-/* harmony import */ var _components_Actualite__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./components/Actualite */ "./resources/js/components/Actualite.vue");
-/* harmony import */ var _components_Agences__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./components/Agences */ "./resources/js/components/Agences.vue");
-/* harmony import */ var _components_FormulaireContact__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./components/FormulaireContact */ "./resources/js/components/FormulaireContact.vue");
-/* harmony import */ var _components_Article__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components/Article */ "./resources/js/components/Article.vue");
-/* harmony import */ var _components_Produit__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./components/Produit */ "./resources/js/components/Produit.vue");
-/* harmony import */ var _components_Catalogue__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./components/Catalogue */ "./resources/js/components/Catalogue.vue");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_16___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_16__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_Home__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/Home */ "./resources/js/components/Home.vue");
+/* harmony import */ var _components_Groupe__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/Groupe */ "./resources/js/components/Groupe.vue");
+/* harmony import */ var _components_Actualite__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/Actualite */ "./resources/js/components/Actualite.vue");
+/* harmony import */ var _components_Agences__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./components/Agences */ "./resources/js/components/Agences.vue");
+/* harmony import */ var _components_FormulaireContact__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./components/FormulaireContact */ "./resources/js/components/FormulaireContact.vue");
+/* harmony import */ var _components_Article__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./components/Article */ "./resources/js/components/Article.vue");
+/* harmony import */ var _components_Produit__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components/Produit */ "./resources/js/components/Produit.vue");
+/* harmony import */ var _components_Catalogue__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./components/Catalogue */ "./resources/js/components/Catalogue.vue");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_15__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -6296,28 +6322,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
  // import { Icon } from "leaflet";
 
-
-
-vue__WEBPACK_IMPORTED_MODULE_5__["default"].use((vue_matomo__WEBPACK_IMPORTED_MODULE_4___default()), {
-  host: 'http://127.0.0.1:8000/#',
-  siteId: 1,
-  trackerFileName: 'matomo',
-  router: router,
-  enableLinkTracking: true,
-  requireConsent: true,
-  trackInitialView: true,
-  disableCookies: true,
-  requireCookieConsent: false,
-  enableHeartBeatTimer: false,
-  heartBeatTimerInterval: 15,
-  debug: true,
-  userId: undefined,
-  cookieDomain: undefined,
-  domains: undefined,
-  preInitActions: [],
-  trackSiteSearch: false,
-  trackPageView: true
-}); // const opts = {}
+ // const opts = {}
 // export default new Vuetify(opts)
 
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
@@ -6325,17 +6330,17 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 __webpack_require__(/*! alpinejs */ "./node_modules/alpinejs/dist/alpine.js");
 
 window.Vue = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js")["default"];
-vue__WEBPACK_IMPORTED_MODULE_5__["default"].use(vue_router__WEBPACK_IMPORTED_MODULE_6__["default"]);
-vue__WEBPACK_IMPORTED_MODULE_5__["default"].use((vuetify__WEBPACK_IMPORTED_MODULE_7___default()));
-vue__WEBPACK_IMPORTED_MODULE_5__["default"].config.productionTip = false;
+vue__WEBPACK_IMPORTED_MODULE_4__["default"].use(vue_router__WEBPACK_IMPORTED_MODULE_5__["default"]);
+vue__WEBPACK_IMPORTED_MODULE_4__["default"].use((vuetify__WEBPACK_IMPORTED_MODULE_6___default()));
+vue__WEBPACK_IMPORTED_MODULE_4__["default"].config.productionTip = false;
 
-vue__WEBPACK_IMPORTED_MODULE_5__["default"].prototype.$scrollToTop = function () {
+vue__WEBPACK_IMPORTED_MODULE_4__["default"].prototype.$scrollToTop = function () {
   return window.scrollTo(0, 0);
 };
 
-vue__WEBPACK_IMPORTED_MODULE_5__["default"].component('menu-header', __webpack_require__(/*! ./components/subcomponents/Header */ "./resources/js/components/subcomponents/Header.vue")["default"]); // Vue.component('menu-footer', require('./components/subcomponents/Footer').default);
+vue__WEBPACK_IMPORTED_MODULE_4__["default"].component('menu-header', __webpack_require__(/*! ./components/subcomponents/Header */ "./resources/js/components/subcomponents/Header.vue")["default"]); // Vue.component('menu-footer', require('./components/subcomponents/Footer').default);
 
-vue__WEBPACK_IMPORTED_MODULE_5__["default"].component('menu-footer', __webpack_require__(/*! ./components/subcomponents/FooterNew */ "./resources/js/components/subcomponents/FooterNew.vue")["default"]);
+vue__WEBPACK_IMPORTED_MODULE_4__["default"].component('menu-footer', __webpack_require__(/*! ./components/subcomponents/FooterNew */ "./resources/js/components/subcomponents/FooterNew.vue")["default"]);
 
 
 
@@ -6349,34 +6354,34 @@ vue__WEBPACK_IMPORTED_MODULE_5__["default"].component('menu-footer', __webpack_r
 
 var routes = [{
   path: '/',
-  component: _components_Home__WEBPACK_IMPORTED_MODULE_8__["default"]
+  component: _components_Home__WEBPACK_IMPORTED_MODULE_7__["default"]
 }, {
   path: '/le-groupe',
-  component: _components_Groupe__WEBPACK_IMPORTED_MODULE_9__["default"]
+  component: _components_Groupe__WEBPACK_IMPORTED_MODULE_8__["default"]
 }, {
   path: '/actualite',
-  component: _components_Actualite__WEBPACK_IMPORTED_MODULE_10__["default"]
+  component: _components_Actualite__WEBPACK_IMPORTED_MODULE_9__["default"]
 }, {
   path: '/agences',
-  component: _components_Agences__WEBPACK_IMPORTED_MODULE_11__["default"]
+  component: _components_Agences__WEBPACK_IMPORTED_MODULE_10__["default"]
 }, {
   path: '/contact',
-  component: _components_FormulaireContact__WEBPACK_IMPORTED_MODULE_12__["default"]
+  component: _components_FormulaireContact__WEBPACK_IMPORTED_MODULE_11__["default"]
 }, {
   path: '/catalogue',
-  component: _components_Catalogue__WEBPACK_IMPORTED_MODULE_15__["default"]
+  component: _components_Catalogue__WEBPACK_IMPORTED_MODULE_14__["default"]
 }, {
   path: '/actualite/:urlSEO',
   name: "article",
-  component: _components_Article__WEBPACK_IMPORTED_MODULE_13__["default"],
+  component: _components_Article__WEBPACK_IMPORTED_MODULE_12__["default"],
   props: true
 }, {
   path: '/catalogue/produit/:urlProduct',
   name: "produit",
-  component: _components_Produit__WEBPACK_IMPORTED_MODULE_14__["default"],
+  component: _components_Produit__WEBPACK_IMPORTED_MODULE_13__["default"],
   props: true
 }];
-var router = new vue_router__WEBPACK_IMPORTED_MODULE_6__["default"]({
+var router = new vue_router__WEBPACK_IMPORTED_MODULE_5__["default"]({
   routes: routes
 }); //
 // delete Icon.Default.prototype._getIconUrl;
@@ -6387,7 +6392,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_6__["default"]({
 //     shadowUrl: require("leaflet/dist/images/marker-shadow.png")
 // });
 
-var store = new vuex__WEBPACK_IMPORTED_MODULE_17__["default"].Store({
+var store = new vuex__WEBPACK_IMPORTED_MODULE_16__["default"].Store({
   state: {
     ongletsList: [],
     jumbotronsList: [],
@@ -6447,98 +6452,98 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_17__["default"].Store({
   actions: {
     loadOngletsList: function loadOngletsList(_ref) {
       var commit = _ref.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/ongletsList').then(function (ongletsListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/ongletsList').then(function (ongletsListResponse) {
         var ongletsList = ongletsListResponse.data;
         commit('SET_ONGLETS_LIST', ongletsList);
       });
     },
     loadJumbotronsList: function loadJumbotronsList(_ref2) {
       var commit = _ref2.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/jumbotronsList').then(function (jumbotronsListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/jumbotronsList').then(function (jumbotronsListResponse) {
         var jumbotronsList = jumbotronsListResponse.data;
         commit('SET_JUMBOTRONS_LIST', jumbotronsList);
       });
     },
     loadAgencesList: function loadAgencesList(_ref3) {
       var commit = _ref3.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/agencesList').then(function (agencesListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/agencesList').then(function (agencesListResponse) {
         var agencesList = agencesListResponse.data;
         commit('SET_AGENCES_LIST', agencesList);
       });
     },
     loadActivitiesList: function loadActivitiesList(_ref4) {
       var commit = _ref4.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/activitiesList').then(function (activitiesListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/activitiesList').then(function (activitiesListResponse) {
         var activitiesList = activitiesListResponse.data;
         commit('SET_ACTIVITIES_LIST', activitiesList);
       });
     },
     loadTeamsList: function loadTeamsList(_ref5) {
       var commit = _ref5.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/teamsList').then(function (teamsListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/teamsList').then(function (teamsListResponse) {
         var teamsList = teamsListResponse.data;
         commit('SET_TEAMS_LIST', teamsList);
       });
     },
     loadEmployeesList: function loadEmployeesList(_ref6) {
       var commit = _ref6.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/employeesList').then(function (employeesListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/employeesList').then(function (employeesListResponse) {
         var employeesList = employeesListResponse.data;
         commit('SET_EMPLOYEES_LIST', employeesList);
       });
     },
     loadChantiersList: function loadChantiersList(_ref7) {
       var commit = _ref7.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/chantiersList').then(function (chantiersListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/chantiersList').then(function (chantiersListResponse) {
         var chantiersList = chantiersListResponse.data;
         commit('SET_CHANTIERS_LIST', chantiersList);
       });
     },
     loadArticlesList: function loadArticlesList(_ref8) {
       var commit = _ref8.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/articlesList').then(function (articlesListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/articlesList').then(function (articlesListResponse) {
         var articlesList = articlesListResponse.data;
         commit('SET_ARTICLES_LIST', articlesList);
       });
     },
     loadFooterItemsList: function loadFooterItemsList(_ref9) {
       var commit = _ref9.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/footerItemsList').then(function (footerItemsListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/footerItemsList').then(function (footerItemsListResponse) {
         var footerItemsList = footerItemsListResponse.data;
         commit('SET_FOOTER_ITEMS_LIST', footerItemsList);
       });
     },
     loadFooterLogosList: function loadFooterLogosList(_ref10) {
       var commit = _ref10.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/footerLogosList').then(function (footerLogosListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/footerLogosList').then(function (footerLogosListResponse) {
         var footerLogosList = footerLogosListResponse.data;
         commit('SET_FOOTER_LOGOS_LIST', footerLogosList);
       });
     },
     loadFooterNetworksList: function loadFooterNetworksList(_ref11) {
       var commit = _ref11.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/footerNetworksList').then(function (footerNetworksListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/footerNetworksList').then(function (footerNetworksListResponse) {
         var footerNetworksList = footerNetworksListResponse.data;
         commit('SET_FOOTER_NETWORKS_LIST', footerNetworksList);
       });
     },
     loadContentsList: function loadContentsList(_ref12) {
       var commit = _ref12.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/contentsList').then(function (contentsListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/contentsList').then(function (contentsListResponse) {
         var contentsList = contentsListResponse.data;
         commit('SET_CONTENTS_LIST', contentsList);
       });
     },
     loadProductsList: function loadProductsList(_ref13) {
       var commit = _ref13.commit;
-      axios__WEBPACK_IMPORTED_MODULE_16___default().get('http://127.0.0.1:8000/productsList').then(function (productsListResponse) {
+      axios__WEBPACK_IMPORTED_MODULE_15___default().get('http://127.0.0.1:8000/productsList').then(function (productsListResponse) {
         var productsList = productsListResponse.data;
         commit('SET_PRODUCTS_LIST', productsList);
       });
     }
   }
 });
-var app = new vue__WEBPACK_IMPORTED_MODULE_5__["default"]({
+var app = new vue__WEBPACK_IMPORTED_MODULE_4__["default"]({
   el: '#app',
   store: store,
   router: router,
@@ -6564,7 +6569,7 @@ var app = new vue__WEBPACK_IMPORTED_MODULE_5__["default"]({
   //         localStorage.setItem('products', JSON.stringify(this.productsList))
   //     }
   // },
-  computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_17__.mapState)(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList'])), {}, {
+  computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_16__.mapState)(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList'])), {}, {
     sliderProductsLimit: function sliderProductsLimit() {
       return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList;
     },
@@ -54126,6 +54131,86 @@ var __WEBPACK_AMD_DEFINE_RESULT__;/**
 
 /***/ }),
 
+/***/ "./node_modules/methods/index.js":
+/*!***************************************!*\
+  !*** ./node_modules/methods/index.js ***!
+  \***************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+"use strict";
+/*!
+ * methods
+ * Copyright(c) 2013-2014 TJ Holowaychuk
+ * Copyright(c) 2015-2016 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+
+
+/**
+ * Module dependencies.
+ * @private
+ */
+
+var http = __webpack_require__(/*! http */ "?e38f");
+
+/**
+ * Module exports.
+ * @public
+ */
+
+module.exports = getCurrentNodeMethods() || getBasicNodeMethods();
+
+/**
+ * Get the current Node.js methods.
+ * @private
+ */
+
+function getCurrentNodeMethods() {
+  return http.METHODS && http.METHODS.map(function lowerCaseMethod(method) {
+    return method.toLowerCase();
+  });
+}
+
+/**
+ * Get the "basic" Node.js methods, a snapshot from Node.js 0.10.
+ * @private
+ */
+
+function getBasicNodeMethods() {
+  return [
+    'get',
+    'post',
+    'put',
+    'head',
+    'delete',
+    'options',
+    'trace',
+    'copy',
+    'lock',
+    'mkcol',
+    'move',
+    'purge',
+    'propfind',
+    'proppatch',
+    'unlock',
+    'report',
+    'mkactivity',
+    'checkout',
+    'merge',
+    'm-search',
+    'notify',
+    'subscribe',
+    'unsubscribe',
+    'patch',
+    'search',
+    'connect'
+  ];
+}
+
+
+/***/ }),
+
 /***/ "./resources/css/app.css":
 /*!*******************************!*\
   !*** ./resources/css/app.css ***!
@@ -60838,7 +60923,7 @@ var render = function() {
                     },
                     [
                       _vm._v(
-                        "\n                    Le message a été envoyé au destinataire\n                "
+                        "\n                Le message a été envoyé au destinataire\n            "
                       )
                     ]
                   )
@@ -60851,7 +60936,7 @@ var render = function() {
                   attrs: { color: "#F04923" },
                   on: { click: _vm.reset }
                 },
-                [_vm._v("\n                    Effacer\n                ")]
+                [_vm._v("\n                Effacer\n            ")]
               ),
               _vm._v(" "),
               _c(
@@ -60864,7 +60949,7 @@ var render = function() {
                     color: "#11a84b"
                   }
                 },
-                [_vm._v("\n                    Envoyer\n                ")]
+                [_vm._v("\n                Envoyer\n            ")]
               )
             ],
             1
@@ -61393,19 +61478,7 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("iframe", {
-    staticClass: "text-overline",
-    staticStyle: {
-      border: "0",
-      height: "auto",
-      width: "auto",
-      "font-weight": "bold"
-    },
-    attrs: {
-      src:
-        "http://localhost/matomo/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=079e39&fontColor=ffffff&fontSize=&fontFamily="
-    }
-  })
+  return _c("div")
 }
 var staticRenderFns = []
 render._withStripped = true
@@ -63172,16 +63245,6 @@ function normalizeComponent (
   }
 }
 
-
-/***/ }),
-
-/***/ "./node_modules/vue-matomo/dist/vue-matomo.js":
-/*!****************************************************!*\
-  !*** ./node_modules/vue-matomo/dist/vue-matomo.js ***!
-  \****************************************************/
-/***/ ((module) => {
-
-!function(e,r){if(true)module.exports=r();else { var o, t; }}(window,(function(){return function(e){var r={};function t(o){if(r[o])return r[o].exports;var n=r[o]={i:o,l:!1,exports:{}};return e[o].call(n.exports,n,n.exports,t),n.l=!0,n.exports}return t.m=e,t.c=r,t.d=function(e,r,o){t.o(e,r)||Object.defineProperty(e,r,{enumerable:!0,get:o})},t.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},t.t=function(e,r){if(1&r&&(e=t(e)),8&r)return e;if(4&r&&"object"==typeof e&&e&&e.__esModule)return e;var o=Object.create(null);if(t.r(o),Object.defineProperty(o,"default",{enumerable:!0,value:e}),2&r&&"string"!=typeof e)for(var n in e)t.d(o,n,function(r){return e[r]}.bind(null,n));return o},t.n=function(e){var r=e&&e.__esModule?function(){return e.default}:function(){return e};return t.d(r,"a",r),r},t.o=function(e,r){return Object.prototype.hasOwnProperty.call(e,r)},t.p="",t(t.s=0)}([function(e,r,t){"use strict";function o(){return window.Piwik.getAsyncTracker()}function n(e){return new Promise((function(r,t){var o=document.createElement("script");o.async=!0,o.defer=!0,o.src=e,(document.head||document.getElementsByTagName("head")[0]).appendChild(o),o.onload=r,o.onerror=t}))}function i(e,r){return e.resolve(r).href}t.r(r),t.d(r,"matomoKey",(function(){return u})),t.d(r,"default",(function(){return d}));var a={debug:!1,disableCookies:!1,requireCookieConsent:!1,enableHeartBeatTimer:!1,enableLinkTracking:!0,heartBeatTimerInterval:15,requireConsent:!1,trackInitialView:!0,trackSiteSearch:!1,trackerFileName:"matomo",trackerUrl:void 0,trackerScriptUrl:void 0,userId:void 0,cookieDomain:void 0,domains:void 0,preInitActions:[]},u="Matomo";function c(e,r,t){if("function"==typeof e.trackSiteSearch){var n=e.trackSiteSearch(r);if(n)return void function(e,r){var t=r.keyword,n=r.category,i=r.resultsCount,a=o();e.debug&&console.debug("[vue-matomo] Site Search "+t),a.trackSiteSearch(t,n,i)}(e,n)}!function(e,r,t){var n,a,u,c=o();if(e.router){if(a=i(e.router,r.fullPath),u=t&&t.fullPath?i(e.router,t.fullPath):void 0,r.meta.analyticsIgnore)return void(e.debug&&console.debug("[vue-matomo] Ignoring "+a));e.debug&&console.debug("[vue-matomo] Tracking "+a),n=r.meta.title||a}u&&c.setReferrerUrl(u);a&&c.setCustomUrl(a);c.trackPageView(n)}(e,r,t)}function s(e,r){var t=o();if(Number(e.version.split(".")[0])>2?(e.config.globalProperties.$piwik=t,e.config.globalProperties.$matomo=t,e.provide(u,t)):(e.prototype.$piwik=t,e.prototype.$matomo=t),r.trackInitialView&&r.router){var n=r.router.currentRoute.value?r.router.currentRoute.value:r.router.currentRoute;c(r,n)}r.router&&r.router.afterEach((function(e,o){c(r,e,o),r.enableLinkTracking&&t.enableLinkTracking()}))}function l(){return new Promise((function(e,r){var t=Date.now(),o=setInterval((function(){if(window.Piwik)return clearInterval(o),e();if(Date.now()>=t+3e3)throw clearInterval(o),new Error("[vue-matomo]: window.Piwik undefined after waiting for ".concat(3e3,"ms"))}),50)}))}function d(e){var r=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{},t=Object.assign({},a,r),o=t.host,i=t.siteId,u=t.trackerFileName,c=t.trackerUrl,d=t.trackerScriptUrl,f=d||"".concat(o,"/").concat(u,".js"),p=c||"".concat(o,"/").concat(u,".php");window._paq=window._paq||[],window._paq.push(["setTrackerUrl",p]),window._paq.push(["setSiteId",i]),t.requireConsent&&window._paq.push(["requireConsent"]),t.userId&&window._paq.push(["setUserId",t.userId]),t.enableLinkTracking&&window._paq.push(["enableLinkTracking"]),t.disableCookies&&window._paq.push(["disableCookies"]),t.requireCookieConsent&&window._paq.push(["requireCookieConsent"]),t.enableHeartBeatTimer&&window._paq.push(["enableHeartBeatTimer",t.heartBeatTimerInterval]),t.cookieDomain&&window._paq.push(["setCookieDomain",t.cookieDomain]),t.domains&&window._paq.push(["setDomains",t.domains]),t.preInitActions.forEach((function(e){return window._paq.push(e)})),n(f).then((function(){return l()})).then((function(){return s(e,t)})).catch((function(e){if(e.target)return console.error("[vue-matomo] An error occurred trying to load ".concat(e.target.src,". ")+"If the file exists you may have an ad- or trackingblocker enabled.");console.error(e)}))}}])}));
 
 /***/ }),
 
@@ -130993,6 +131056,16 @@ var index = {
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (index);
 
 
+
+/***/ }),
+
+/***/ "?e38f":
+/*!**********************!*\
+  !*** http (ignored) ***!
+  \**********************/
+/***/ (() => {
+
+/* (ignored) */
 
 /***/ }),
 

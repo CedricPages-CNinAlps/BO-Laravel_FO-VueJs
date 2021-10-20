@@ -33,7 +33,8 @@
                                 :src="product.src"
                                 :alt="product.alt"
                                 max-height="300"
-                                align="center"/>
+                                align="center"
+                            />
                         </router-link>
                     </v-col>
 
@@ -91,6 +92,13 @@ export default {
     name: "Slider",
     props: {
         products: Array
+    },
+    methods: {
+        // handleProductsSlider() {
+        //     this.$matomo.addListener()
+        //     this.$matomo.trackLink( url, '/catalogue/produit/' + this.products )
+        //     console.log( "click slider produit" + this.products.id )
+        // }
     }
 }
 </script>

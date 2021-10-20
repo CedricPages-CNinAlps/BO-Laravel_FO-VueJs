@@ -71,6 +71,13 @@ export default {
     data: () => ({
         show: false,
     }),
+    methods: {
+        // handleArticles() {
+        //     this.$matomo.addListener()
+        //     this.$matomo.trackLink( url, '/actualite/' + this.urlSEO )
+        //     console.log( "click article" + this.urlSEO )
+        // }
+    }
 }
 </script>
 
