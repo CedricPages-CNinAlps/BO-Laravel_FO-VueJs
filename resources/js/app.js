@@ -9,6 +9,28 @@ import '@mdi/font/css/materialdesignicons.css'
 // import { Icon } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
+import VueMatomo from 'vue-matomo'
+Vue.use(VueMatomo, {
+    host: 'http://127.0.0.1:8000/#',
+    siteId: 1,
+    trackerFileName: 'matomo',
+    router: router,
+    enableLinkTracking: true,
+    requireConsent: true,
+    trackInitialView: true,
+    disableCookies: true,
+    requireCookieConsent: false,
+    enableHeartBeatTimer: false,
+    heartBeatTimerInterval: 15,
+    debug: true,
+    userId: undefined,
+    cookieDomain: undefined,
+    domains: undefined,
+    preInitActions: [],
+    trackSiteSearch: false,
+    trackPageView: true
+})
+
 // const opts = {}
 // export default new Vuetify(opts)
 
@@ -18,12 +40,13 @@ require('alpinejs');
 window.Vue = require('vue').default;
 Vue.use(VueRouter)
 Vue.use(Vuetify)
+
 Vue.config.productionTip = false
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 
 Vue.component('menu-header', require('./components/subcomponents/Header').default);
-Vue.component('menu-footer', require('./components/subcomponents/Footer').default);
-Vue.component('menu-bis', require('./components/subcomponents/FooterNew').default);
+// Vue.component('menu-footer', require('./components/subcomponents/Footer').default);
+Vue.component('menu-footer', require('./components/subcomponents/FooterNew').default);
 
 
 import Home from "./components/Home";
@@ -59,96 +82,6 @@ const router = new VueRouter({routes});
 //     iconUrl: require("leaflet/dist/images/marker-icon.png"),
 //     shadowUrl: require("leaflet/dist/images/marker-shadow.png")
 // });
-
-// var orejimeConfig = {
-//     elementID: "orejime",
-//     appElement: "#app",
-//     cookieName: "orejime",
-//     cookieExpiresAfterDays: 365,
-//     cookieDomain: 'mydomain.com',
-//     stringifyCookie: (contents) => JSON.stringify(contents),
-//     parseCookie: (cookie) => JSON.parse(cookie),
-//     privacyPolicy: "",
-//     default: true,
-//     mustConsent: false,
-//     mustNotice: false,
-//     lang: "en",
-//     logo: false,
-//     debug: false,
-//     translations: {
-//         en: {
-//             consentModal: {
-//                 description: "This is an example of how to override an existing translation already used by Orejime",
-//             },
-//             inlineTracker: {
-//                 description: "Example of an inline tracking script",
-//             },
-//             externalTracker: {
-//                 description: "Example of an external tracking script",
-//             },
-//             purposes: {
-//                 analytics: "Analytics",
-//                 security: "Security"
-//             },
-//             categories: {
-//                 analytics: {
-//                     description: "A long form description of the category."
-//                 }
-//             }
-//         },
-//     },
-//     apps: [
-//         {
-//             name: "google-tag-manager",
-//             title: "Google Tag Manager",
-//             cookies: [
-//                 "_ga",
-//                 "_gat",
-//                 "_gid",
-//                 "__utma",
-//                 "__utmb",
-//                 "__utmc",
-//                 "__utmt",
-//                 "__utmz",
-//                 "_gat_gtag_" + GTM_UA,
-//                 "_gat_" + GTM_UA
-//             ],
-//             purposes: ["analytics"],
-//             callback: function (consent, app) {
-//                 console.log("User consent for app " + app.name + ": consent=" + consent)
-//             },
-//             required: false,
-//             optOut: false,
-//             default: true,
-//             onlyOnce: true,
-//         },
-//         {
-//             name: "inline-tracker",
-//             title: "Inline Tracker",
-//             purposes: ["analytics"],
-//             cookies: [
-//                 "inline-tracker"
-//                     ["cookieName", "/blog", "." + location.hostname],
-//                 ["cookieName", "/", "test.mydomain.com"],
-//             ]
-//         },
-//         {
-//             name: "external-tracker",
-//             title: "External Tracker",
-//             purposes: ["analytics", "security"],
-//             cookies: ["external-tracker"],
-//             required: true
-//         }
-//     ],
-//     categories: {
-//         apps: [
-//             "google-tag-manager",
-//             "external-tracker"
-//         ]
-//     }
-// }
-//
-// Orejime . init ( orejimeConfig ) ;
 
 const store = new Vuex.Store({
     state: {
@@ -317,6 +250,9 @@ const app = new Vue({
         this.$store.dispatch('loadTeamsList');
         this.$store.dispatch('loadEmployeesList');
         this.$store.dispatch('loadChantiersList');
+        this.$store.dispatch('loadFooterItemsList');
+        this.$store.dispatch('loadFooterLogosList');
+        this.$store.dispatch('loadFooterNetworksList');
         // if(localStorage.getItem('products')){
         //     this.productsList = JSON.parse(localStorage.getItem('products'))
         // }

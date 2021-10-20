@@ -14,32 +14,67 @@
         rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="https://unpkg.com/orejime@latest/dist/orejime.css" />
-    <script src="http://127.0.0.1:8000/#//orejime@latest/dist/orejime.js"></script>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
     <style>
-        ul{
+        ul {
             list-style-type: circle;
             margin-left: 100px;
             margin-top: 10px;
             margin-bottom: 10px;
         }
 
-        .video{
+        .video {
             display: flex;
             justify-content: center;
             padding: 20px;
         }
 
-        .image{
+        .image {
             display: flex;
             justify-content: center;
             padding: 20px;
         }
-
-
     </style>
+
+    {{--    <!-- Matomo -->--}}
+    {{--    <script>--}}
+    {{--        var _paq = window._paq = window._paq || [];--}}
+    {{--        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */--}}
+
+    {{--                    <!-- CODE CNIL OBLIGATOIRE -->--}}
+    {{--                    _paq.push([function() {--}}
+    {{--                        var self = this;--}}
+    {{--                        function getOriginalVisitorCookieTimeout() {--}}
+    {{--                            var now = new Date(),--}}
+    {{--                                nowTs = Math.round(now.getTime() / 1000),--}}
+    {{--                                visitorInfo = self.getVisitorInfo();--}}
+    {{--                            var createTs = parseInt(visitorInfo[2]);--}}
+    {{--                            var cookieTimeout = 33696000; // 13 mois en secondes--}}
+    {{--                            var originalTimeout = createTs + cookieTimeout - nowTs;--}}
+    {{--                            return originalTimeout;--}}
+    {{--                        }--}}
+    {{--                        this.setVisitorCookieTimeout( getOriginalVisitorCookieTimeout() );--}}
+    {{--                    }]);--}}
+    {{--                    <!-- FIN DU CODE CNIL -->--}}
+
+    {{--        _paq.push(['trackPageView']);--}}
+    {{--        _paq.push(['enableLinkTracking']);--}}
+    {{--        _paq.push(['disableCookies']);--}}
+    {{--        (function() {--}}
+    {{--            var u="//localhost/matomo/";--}}
+    {{--            _paq.push(['setTrackerUrl', u+'matomo.php']);--}}
+    {{--            _paq.push(['setSiteId', '1']);--}}
+    {{--            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];--}}
+    {{--            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);--}}
+    {{--        })();--}}
+    {{--    </script>--}}
+
+    {{--    <!-- Matomo Image Tracker-->--}}
+    {{--    <noscript>--}}
+    {{--    <img referrerpolicy="no-referrer-when-downgrade" src="http://localhost/matomo/matomo.php?idsite=1&amp;rec=1" style="border:0" alt="" />--}}
+    {{--    </noscript>--}}
+    {{--    <!-- End Matomo Code -->--}}
 
 </head>
 
@@ -48,14 +83,12 @@
 <v-app id="app">
     <menu-header></menu-header>
     <router-view></router-view>
-    <menu-bis></menu-bis>
-{{--    <menu-footer></menu-footer>--}}
+    <menu-footer></menu-footer>
 </v-app>
 
 <script src="{{ mix('js/app.js') }}"></script>
+<script src="{{ 'vue-matomo/dist/vue-matomo.js' }}"></script>
 
 </body>
 
 </html>
-
-

@@ -13,7 +13,8 @@
         "laravel/framework": "^8.40",
         "laravel/tinker": "^2.5",
         "laravel/ui": "^3.3",
-      "ext-json": "*"
+      "ext-json": "*",
+        "robbrazier/piwik": "~4.1"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",

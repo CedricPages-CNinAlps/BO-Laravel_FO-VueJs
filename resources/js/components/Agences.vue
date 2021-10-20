@@ -76,12 +76,6 @@ export default {
     data: () => ({
         idPage: 5,
     }),
-    // beforeCreate() {
-    //     this.$store.dispatch('loadJumbotronsList');
-    //         this.$store.dispatch('loadAgencesList');
-    //         this.$store.dispatch('loadChantiersList');
-    //     this.$store.dispatch('loadContentsList');
-    // },
     computed: {
         ...mapState([
             'jumbotronsList',
@@ -89,7 +83,13 @@ export default {
             'chantiersList',
             'contentsList',
         ])
-    }
+    },
+    mounted() {
+        this.$matomo && this.$matomo.trackPageView(this.name);
+        // let matomoScript = document.createElement('script')
+        // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
+        // document.head.appendChild(matomoScript)
+    },
 }
 </script>
 

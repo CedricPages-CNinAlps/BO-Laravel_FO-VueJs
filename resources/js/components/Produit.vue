@@ -145,6 +145,12 @@ export default {
         this.product = this.$route.params.product ;
 
     },
+    mounted() {
+        this.$matomo && this.$matomo.trackPageView(this.product.name);
+        // let matomoScript = document.createElement('script')
+        // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
+        // document.head.appendChild(matomoScript)
+    },
 }
 </script>
 

@@ -186,8 +186,9 @@
                         <v-checkbox
                             class="checkbox form-check-input"
                             v-model="checkbox"
-                            :rules="[v => !!v || 'Vous devez accepter de continuer !']"
-                            label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
+                            :rules="[v => !!v || 'Vous devez accepter pour nous contacter avant de continuer !']"
+                            label="Le Groupe MO traite les données recueillies pour [finalités du traitement].
+                            Pour en savoir plus sur la gestion de vos données personnelles et pour exercer vos droits, merci de nous contacter sur [Mail gestion RGPD]."
                             required
                         ></v-checkbox>
                     </div>
@@ -286,7 +287,13 @@ export default {
         reset() {
             this.$refs.form.reset()
         },
-    }
+    },
+    mounted() {
+        this.$matomo && this.$matomo.trackPageView(this.name);
+        // let matomoScript = document.createElement('script')
+        // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
+        // document.head.appendChild(matomoScript)
+    },
 }
 </script>
 

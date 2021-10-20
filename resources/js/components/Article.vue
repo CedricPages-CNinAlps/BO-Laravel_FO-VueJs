@@ -53,7 +53,10 @@ export default {
         this.urlSEO = this.$route.params.urlSEO;
     },
     mounted() {
-        this.$store.dispatch('loadArticlesList')
+        this.$matomo && this.$matomo.trackPageView(this.title);
+        // let matomoScript = document.createElement('script')
+        // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
+        // document.head.appendChild(matomoScript)
     },
     computed: {
         ...mapState([
