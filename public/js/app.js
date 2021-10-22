@@ -5875,12 +5875,46 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "FooterNew",
   data: function data() {
     return {
-      show: false
+      show: false,
+      showRGPD: false
     };
   },
   mounted: function mounted() {
@@ -6014,10 +6048,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-//
-//
-//
-//
 //
 //
 //
@@ -62682,10 +62712,79 @@ var render = function() {
                   width: "100"
                 }
               }),
-              _vm._v(
-                "\n            " +
-                  _vm._s(new Date().getFullYear()) +
-                  "\n        "
+              _vm._v("\n            " + _vm._s(new Date().getFullYear()) + " "),
+              _c("br")
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-footer",
+        { staticClass: "footer", attrs: { color: "#079e39" } },
+        [
+          _c(
+            "v-row",
+            { attrs: { justify: "center", "no-gutters": "" } },
+            [
+              _c(
+                "v-btn",
+                {
+                  staticClass: "my-2",
+                  attrs: { color: "white", text: "", rounded: "" },
+                  on: {
+                    click: function($event) {
+                      _vm.showRGPD = !_vm.showRGPD
+                    }
+                  }
+                },
+                [
+                  _vm._v(
+                    "\n                Gestion de l'accord de suivi de navigation\n            "
+                  )
+                ]
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                {
+                  staticClass: "text-center white--text details",
+                  attrs: { cols: "12" }
+                },
+                [
+                  _c("v-expand-transition", [
+                    _c(
+                      "div",
+                      {
+                        directives: [
+                          {
+                            name: "show",
+                            rawName: "v-show",
+                            value: _vm.showRGPD,
+                            expression: "showRGPD"
+                          }
+                        ]
+                      },
+                      [
+                        _c("iframe", {
+                          staticStyle: {
+                            border: "0",
+                            height: "auto",
+                            width: "2000px",
+                            "text-align": "center"
+                          },
+                          attrs: {
+                            src:
+                              "http://localhost/matomo/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=079e39&fontColor=ffffff&fontSize=&fontFamily="
+                          }
+                        })
+                      ]
+                    )
+                  ])
+                ],
+                1
               )
             ],
             1
@@ -62917,20 +63016,7 @@ var render = function() {
           )
         ],
         1
-      ),
-      _vm._v(" "),
-      _c("iframe", {
-        staticStyle: {
-          border: "0",
-          height: "auto",
-          width: "2000px",
-          "text-align": "center"
-        },
-        attrs: {
-          src:
-            "http://localhost/matomo/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=079e39&fontColor=ffffff&fontSize=&fontFamily="
-        }
-      })
+      )
     ],
     1
   )

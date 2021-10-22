@@ -92,9 +92,42 @@
                     src="/assets/logos/Groupe_MO.png"
                     width="100"
                 />
-                {{ new Date().getFullYear() }}
+                {{ new Date().getFullYear() }} <br>
             </v-col>
         </div>
+        <v-footer
+            class="footer"
+            color="#079e39"
+        >
+            <v-row
+                justify="center"
+                no-gutters
+            >
+                <v-btn
+                    color="white"
+                    text
+                    rounded
+                    class="my-2"
+                    @click="showRGPD = !showRGPD"
+                >
+                    Gestion de l'accord de suivi de navigation
+                </v-btn>
+
+                <v-col
+                    class="text-center white--text details"
+                    cols="12"
+                >
+                    <v-expand-transition>
+                        <div v-show="showRGPD">
+                                <iframe
+                                    style="border: 0; height: auto; width: 2000px; text-align: center;"
+                                    src="http://localhost/matomo/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=079e39&fontColor=ffffff&fontSize=&fontFamily="
+                                ></iframe>
+                        </div>
+                    </v-expand-transition>
+                </v-col>
+            </v-row>
+        </v-footer>
     </div>
 </template>
 
@@ -105,6 +138,7 @@ export default {
     name: "FooterNew",
     data: () => ({
         show: false,
+        showRGPD: false,
     }),
     mounted() {
         this.$store.dispatch('loadFooterItemsList'),
@@ -137,7 +171,7 @@ export default {
         /* height: 300px;*/
     }
 
-    #vuetify-theme-stylesheet>.showBlock>a {
+    #vuetify-theme-stylesheet > .showBlock > a {
         color: white !important;
     }
 

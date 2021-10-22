@@ -14,10 +14,6 @@
                     </v-img>
             </v-col>
         </v-row>
-        <iframe
-            style="border: 0; height: auto; width: 2000px; text-align: center;"
-            src="http://localhost/matomo/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=079e39&fontColor=ffffff&fontSize=&fontFamily="
-        ></iframe>
     </div>
 </template>
 
