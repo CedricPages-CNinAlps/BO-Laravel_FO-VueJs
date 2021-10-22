@@ -212,6 +212,29 @@ const store = new Vuex.Store({
     },
 });
 
+import VueMatomo from 'vue-matomo'
+Vue.use(VueMatomo, {
+    // Configure your matomo server and site by providing
+    host: 'http://127.0.0.1:8000/#',
+    siteId: 1,
+    trackerFileName: 'matomo',
+    trackerUrl: 'http://localhost/matomo/matomo.php',
+    router: router,
+    enableLinkTracking: true,
+    requireConsent: false,
+    trackInitialView: true,
+    disableCookies: false,
+    requireCookieConsent: false,
+    enableHeartBeatTimer: false,
+    heartBeatTimerInterval: 15,
+    debug: false,
+    userId: undefined,
+    // cookieDomain: undefined,
+    domains: undefined,
+    preInitActions: [],
+    trackSiteSearch: false
+});
+
 const app = new Vue({
     el: '#app',
     store,
