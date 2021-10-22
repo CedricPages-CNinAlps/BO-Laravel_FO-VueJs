@@ -6033,6 +6033,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "Jumbotron",
   props: {
@@ -6304,6 +6308,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_15__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vue_matomo__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! vue-matomo */ "./node_modules/vue-matomo/dist/vue-matomo.js");
+/* harmony import */ var vue_matomo__WEBPACK_IMPORTED_MODULE_17___default = /*#__PURE__*/__webpack_require__.n(vue_matomo__WEBPACK_IMPORTED_MODULE_17__);
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -6537,6 +6543,28 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_16__["default"].Store({
       });
     }
   }
+});
+
+vue__WEBPACK_IMPORTED_MODULE_4__["default"].use((vue_matomo__WEBPACK_IMPORTED_MODULE_17___default()), {
+  // Configure your matomo server and site by providing
+  host: 'http://127.0.0.1:8000/#',
+  siteId: 1,
+  trackerFileName: 'matomo',
+  trackerUrl: 'http://localhost/matomo/matomo.php',
+  router: router,
+  enableLinkTracking: true,
+  requireConsent: false,
+  trackInitialView: true,
+  disableCookies: false,
+  requireCookieConsent: false,
+  enableHeartBeatTimer: false,
+  heartBeatTimerInterval: 15,
+  debug: false,
+  userId: undefined,
+  // cookieDomain: undefined,
+  domains: undefined,
+  preInitActions: [],
+  trackSiteSearch: false
 });
 var app = new vue__WEBPACK_IMPORTED_MODULE_4__["default"]({
   el: '#app',
@@ -62889,7 +62917,20 @@ var render = function() {
           )
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _c("iframe", {
+        staticStyle: {
+          border: "0",
+          height: "auto",
+          width: "2000px",
+          "text-align": "center"
+        },
+        attrs: {
+          src:
+            "http://localhost/matomo/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=079e39&fontColor=ffffff&fontSize=&fontFamily="
+        }
+      })
     ],
     1
   )
@@ -63320,6 +63361,16 @@ function normalizeComponent (
   }
 }
 
+
+/***/ }),
+
+/***/ "./node_modules/vue-matomo/dist/vue-matomo.js":
+/*!****************************************************!*\
+  !*** ./node_modules/vue-matomo/dist/vue-matomo.js ***!
+  \****************************************************/
+/***/ ((module) => {
+
+!function(e,r){if(true)module.exports=r();else { var o, t; }}(window,(function(){return function(e){var r={};function t(o){if(r[o])return r[o].exports;var n=r[o]={i:o,l:!1,exports:{}};return e[o].call(n.exports,n,n.exports,t),n.l=!0,n.exports}return t.m=e,t.c=r,t.d=function(e,r,o){t.o(e,r)||Object.defineProperty(e,r,{enumerable:!0,get:o})},t.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},t.t=function(e,r){if(1&r&&(e=t(e)),8&r)return e;if(4&r&&"object"==typeof e&&e&&e.__esModule)return e;var o=Object.create(null);if(t.r(o),Object.defineProperty(o,"default",{enumerable:!0,value:e}),2&r&&"string"!=typeof e)for(var n in e)t.d(o,n,function(r){return e[r]}.bind(null,n));return o},t.n=function(e){var r=e&&e.__esModule?function(){return e.default}:function(){return e};return t.d(r,"a",r),r},t.o=function(e,r){return Object.prototype.hasOwnProperty.call(e,r)},t.p="",t(t.s=0)}([function(e,r,t){"use strict";function o(){return window.Piwik.getAsyncTracker()}function n(e){return new Promise((function(r,t){var o=document.createElement("script");o.async=!0,o.defer=!0,o.src=e,(document.head||document.getElementsByTagName("head")[0]).appendChild(o),o.onload=r,o.onerror=t}))}function i(e,r){return e.resolve(r).href}t.r(r),t.d(r,"matomoKey",(function(){return u})),t.d(r,"default",(function(){return d}));var a={debug:!1,disableCookies:!1,requireCookieConsent:!1,enableHeartBeatTimer:!1,enableLinkTracking:!0,heartBeatTimerInterval:15,requireConsent:!1,trackInitialView:!0,trackSiteSearch:!1,trackerFileName:"matomo",trackerUrl:void 0,trackerScriptUrl:void 0,userId:void 0,cookieDomain:void 0,domains:void 0,preInitActions:[]},u="Matomo";function c(e,r,t){if("function"==typeof e.trackSiteSearch){var n=e.trackSiteSearch(r);if(n)return void function(e,r){var t=r.keyword,n=r.category,i=r.resultsCount,a=o();e.debug&&console.debug("[vue-matomo] Site Search "+t),a.trackSiteSearch(t,n,i)}(e,n)}!function(e,r,t){var n,a,u,c=o();if(e.router){if(a=i(e.router,r.fullPath),u=t&&t.fullPath?i(e.router,t.fullPath):void 0,r.meta.analyticsIgnore)return void(e.debug&&console.debug("[vue-matomo] Ignoring "+a));e.debug&&console.debug("[vue-matomo] Tracking "+a),n=r.meta.title||a}u&&c.setReferrerUrl(u);a&&c.setCustomUrl(a);c.trackPageView(n)}(e,r,t)}function s(e,r){var t=o();if(Number(e.version.split(".")[0])>2?(e.config.globalProperties.$piwik=t,e.config.globalProperties.$matomo=t,e.provide(u,t)):(e.prototype.$piwik=t,e.prototype.$matomo=t),r.trackInitialView&&r.router){var n=r.router.currentRoute.value?r.router.currentRoute.value:r.router.currentRoute;c(r,n)}r.router&&r.router.afterEach((function(e,o){c(r,e,o),r.enableLinkTracking&&t.enableLinkTracking()}))}function l(){return new Promise((function(e,r){var t=Date.now(),o=setInterval((function(){if(window.Piwik)return clearInterval(o),e();if(Date.now()>=t+3e3)throw clearInterval(o),new Error("[vue-matomo]: window.Piwik undefined after waiting for ".concat(3e3,"ms"))}),50)}))}function d(e){var r=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{},t=Object.assign({},a,r),o=t.host,i=t.siteId,u=t.trackerFileName,c=t.trackerUrl,d=t.trackerScriptUrl,f=d||"".concat(o,"/").concat(u,".js"),p=c||"".concat(o,"/").concat(u,".php");window._paq=window._paq||[],window._paq.push(["setTrackerUrl",p]),window._paq.push(["setSiteId",i]),t.requireConsent&&window._paq.push(["requireConsent"]),t.userId&&window._paq.push(["setUserId",t.userId]),t.enableLinkTracking&&window._paq.push(["enableLinkTracking"]),t.disableCookies&&window._paq.push(["disableCookies"]),t.requireCookieConsent&&window._paq.push(["requireCookieConsent"]),t.enableHeartBeatTimer&&window._paq.push(["enableHeartBeatTimer",t.heartBeatTimerInterval]),t.cookieDomain&&window._paq.push(["setCookieDomain",t.cookieDomain]),t.domains&&window._paq.push(["setDomains",t.domains]),t.preInitActions.forEach((function(e){return window._paq.push(e)})),n(f).then((function(){return l()})).then((function(){return s(e,t)})).catch((function(e){if(e.target)return console.error("[vue-matomo] An error occurred trying to load ".concat(e.target.src,". ")+"If the file exists you may have an ad- or trackingblocker enabled.");console.error(e)}))}}])}));
 
 /***/ }),
 
