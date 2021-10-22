@@ -26,7 +26,7 @@ use App\Http\Controllers\ContactController;
 |--------------------------------------------------------------------------
 */
 Route::get('/', function () {
-    return view('Home');
+    return view('homepage');
 });
 
 /* Routes d'appel des Controllers et de leurs fonctions */

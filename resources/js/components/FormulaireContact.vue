@@ -22,9 +22,10 @@
                 <div class="form-group">
                     <label for="company">Société</label>
                     <v-text-field type="text" class="form-control" name="company" id="company"
-                                  v-model="fields.company"
+                                  v-model="fields.company && fields.company.length > 2"
                                   :counter="100"
                                   maxlength="100"
+                                  minlength="2"
                                   :rules="companyRules"
                                   clearable
                                   required
@@ -252,11 +253,11 @@ export default {
         ],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
-            v => v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ',
+            // v => v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ',
         ],
         nameRules: [
             v => !!v || 'Prénom et nom sont requis',
-            v => v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères',
+            // v => v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères',
         ],
         emailRules: [
             v => !!v || 'Un E-mail est requis',
@@ -265,14 +266,14 @@ export default {
         phoneRules: [
             v => !!v || 'Un téléphone est requis',
             v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
-            v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
+            // v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
         ],
         subjectRules: [
             v => !!v || 'Un téléphone est requis',
-            v => v.length >= 10 || 'L\'Objet doit comporter 10 caractères minimum',
+            // v => v.length >= 10 || 'L\'Objet doit comporter 10 caractères minimum',
         ],
         messageRules: [
-            v => v.length >= 25 || 'Min 25 caractères',
+            // v => v.length >= 25 || 'Min 25 caractères',
         ],
         selectRules: [
             v => !!v || 'Merci de selectionner une valeur',
@@ -288,12 +289,12 @@ export default {
             this.$refs.form.reset()
         },
     },
-    mounted() {
-        // this.$matomo && this.$matomo.trackPageView(this.name);
-        // let matomoScript = document.createElement('script')
-        // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
-        // document.head.appendChild(matomoScript)
-    },
+    // mounted() {
+    //     // this.$matomo && this.$matomo.trackPageView(this.name);
+    //     // let matomoScript = document.createElement('script')
+    //     // matomoScript.setAttribute('src', 'vue-matomo/dist/vue-matomo.js')
+    //     // document.head.appendChild(matomoScript)
+    // },
 }
 </script>
 
