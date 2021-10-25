@@ -6422,6 +6422,7 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_5__["default"]({
 //     iconUrl: require("leaflet/dist/images/marker-icon.png"),
 //     shadowUrl: require("leaflet/dist/images/marker-shadow.png")
 // });
+// const cookieManager = cookieManager.init(configuration_object);
 
 var store = new vuex__WEBPACK_IMPORTED_MODULE_16__["default"].Store({
   state: {
@@ -6601,6 +6602,7 @@ var app = new vue__WEBPACK_IMPORTED_MODULE_4__["default"]({
   store: store,
   router: router,
   vuetify: _src_plugins_vuetify__WEBPACK_IMPORTED_MODULE_0__["default"],
+  // cookieManager,
   created: function created() {
     this.$store.dispatch('loadJumbotronsList');
     this.$store.dispatch('loadContentsList');

@@ -80,6 +80,8 @@
 </script>
 <noscript><p><img src="//localhost/matomo/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
 <!-- End Matomo Code -->
+<script src="{{ asset('../cookie-manager.js')}}"></script>
+
 
 </body>
 

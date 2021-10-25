@@ -60,6 +60,8 @@ const router = new VueRouter({routes});
 //     shadowUrl: require("leaflet/dist/images/marker-shadow.png")
 // });
 
+// const cookieManager = cookieManager.init(configuration_object);
+
 const store = new Vuex.Store({
     state:{
         ongletsList: [],
@@ -240,6 +242,7 @@ const app = new Vue({
     store,
     router : router,
     vuetify,
+    // cookieManager,
     created() {
         this.$store.dispatch('loadJumbotronsList');
         this.$store.dispatch('loadContentsList');

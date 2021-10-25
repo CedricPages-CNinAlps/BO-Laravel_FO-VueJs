@@ -10,6 +10,7 @@
     "watch-poll": "mix watch -- --watch-options-poll=1000"
   },
   "dependencies": {
+    "@dvsa/cookie-manager": "^1.0.11",
     "leaflet": "^1.7.1",
     "vue-matomo": "^4.1.0",
     "vue-router": "^3.5.1",
