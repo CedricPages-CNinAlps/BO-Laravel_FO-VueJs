@@ -25,9 +25,13 @@ use App\Http\Controllers\ContactController;
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
+//Route::get('/', function () {
+//    return view('Home');
+//});
+
 Route::get('/', function () {
     return view('Home');
-});
+})->middleware(['auth']);
 
 /* Routes d'appel des Controllers et de leurs fonctions */
 Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
@@ -47,9 +51,9 @@ Route::get('/productsList', [ProductController::class, 'index']);
 /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
 Route::post('/submit', [ContactController::class, 'submit']);
 
-Route::get('/mail', function () {
-    return view('templatesMails.contact');
-});
+//Route::get('/mail', function () {
+//    return view('templatesMails.contact');
+//});
 
 /*
 |--------------------------------------------------------------------------
