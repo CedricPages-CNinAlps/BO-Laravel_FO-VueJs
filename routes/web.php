@@ -49,7 +49,7 @@ Route::prefix('order')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', HomeController::class)->middleware(['auth'])->name('home');
 //Route::get('/', function () {
 //    dd('here');
 //    return view('home');
