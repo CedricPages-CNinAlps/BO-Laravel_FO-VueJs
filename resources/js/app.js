@@ -1,11 +1,11 @@
 require('./bootstrap')
+require('alpinejs')
 
 import Vue from 'vue'
 
 Vue.config.devtools = 'production' !== process.env.MIX_APP_ENV
 
 import VueRouter from 'vue-router'
-
 import vuetify from '../../src/plugins/vuetify'
 import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
@@ -16,8 +16,6 @@ import 'leaflet/dist/leaflet.css'
 
 // const opts = {}
 // export default new Vuetify(opts)
-
-require('alpinejs')
 
 window.Vue = require('vue').default
 Vue.use(VueRouter)
@@ -231,7 +229,7 @@ Vue.use(VueMatomo, {
     trackSiteSearch: false,
 })
 
-if ((undefined !== window.front || 'undefined' !== window.front) && 'true' === window.front) {
+// if ((undefined !== window.front || 'undefined' !== window.front) && 'true' === window.front) {
     const app = new Vue({
         el: '#app',
         store,
@@ -266,4 +264,4 @@ if ((undefined !== window.front || 'undefined' !== window.front) && 'true' === w
             },
         },
     })
-}
+// }

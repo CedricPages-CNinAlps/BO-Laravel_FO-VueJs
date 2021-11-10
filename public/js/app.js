@@ -26408,6 +26408,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
+__webpack_require__(/*! alpinejs */ "./node_modules/alpinejs/dist/module.esm.js");
+
 
 vue__WEBPACK_IMPORTED_MODULE_0__["default"].config.devtools = 'production' !== "local";
 
@@ -26418,8 +26420,6 @@ vue__WEBPACK_IMPORTED_MODULE_0__["default"].config.devtools = 'production' !== "
 
  // const opts = {}
 // export default new Vuetify(opts)
-
-__webpack_require__(/*! alpinejs */ "./node_modules/alpinejs/dist/module.esm.js");
 
 window.Vue = (__webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js")["default"]);
 vue__WEBPACK_IMPORTED_MODULE_0__["default"].use(vue_router__WEBPACK_IMPORTED_MODULE_5__["default"]);
@@ -26663,42 +26663,40 @@ vue__WEBPACK_IMPORTED_MODULE_0__["default"].use((vue_matomo__WEBPACK_IMPORTED_MO
   domains: undefined,
   preInitActions: [],
   trackSiteSearch: false
-});
+}); // if ((undefined !== window.front || 'undefined' !== window.front) && 'true' === window.front) {
 
-if ((undefined !== window.front || 'undefined' !== window.front) && 'true' === window.front) {
-  var app = new vue__WEBPACK_IMPORTED_MODULE_0__["default"]({
-    el: '#app',
-    store: store,
-    router: router,
-    vuetify: _src_plugins_vuetify__WEBPACK_IMPORTED_MODULE_1__["default"],
-    created: function created() {
-      this.$store.dispatch('loadJumbotronsList');
-      this.$store.dispatch('loadContentsList');
-      this.$store.dispatch('loadArticlesList');
-      this.$store.dispatch('loadProductsList');
-      this.$store.dispatch('loadAgencesList');
-      this.$store.dispatch('loadActivitiesList');
-      this.$store.dispatch('loadTeamsList');
-      this.$store.dispatch('loadEmployeesList');
-      this.$store.dispatch('loadChantiersList'); // if(localStorage.getItem('products')){
-      //     this.productsList = JSON.parse(localStorage.getItem('products'))
-      // }
+var app = new vue__WEBPACK_IMPORTED_MODULE_0__["default"]({
+  el: '#app',
+  store: store,
+  router: router,
+  vuetify: _src_plugins_vuetify__WEBPACK_IMPORTED_MODULE_1__["default"],
+  created: function created() {
+    this.$store.dispatch('loadJumbotronsList');
+    this.$store.dispatch('loadContentsList');
+    this.$store.dispatch('loadArticlesList');
+    this.$store.dispatch('loadProductsList');
+    this.$store.dispatch('loadAgencesList');
+    this.$store.dispatch('loadActivitiesList');
+    this.$store.dispatch('loadTeamsList');
+    this.$store.dispatch('loadEmployeesList');
+    this.$store.dispatch('loadChantiersList'); // if(localStorage.getItem('products')){
+    //     this.productsList = JSON.parse(localStorage.getItem('products'))
+    // }
+  },
+  // watch: {
+  //     productsList : function () {
+  //         localStorage.setItem('products', JSON.stringify(this.productsList))
+  //     }
+  // },
+  computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_16__.mapState)(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList'])), {}, {
+    sliderProductsLimit: function sliderProductsLimit() {
+      return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList;
     },
-    // watch: {
-    //     productsList : function () {
-    //         localStorage.setItem('products', JSON.stringify(this.productsList))
-    //     }
-    // },
-    computed: _objectSpread(_objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_16__.mapState)(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList'])), {}, {
-      sliderProductsLimit: function sliderProductsLimit() {
-        return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList;
-      },
-      sliderArticlesLimit: function sliderArticlesLimit() {
-        return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList;
-      }
-    })
-  });
-}
+    sliderArticlesLimit: function sliderArticlesLimit() {
+      return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList;
+    }
+  })
+}); // }
 
 /***/ }),
 
