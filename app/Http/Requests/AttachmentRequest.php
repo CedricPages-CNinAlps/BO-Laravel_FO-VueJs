@@ -6,18 +6,17 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class AttachmentRequest extends FormRequest
 {
-
-    public function expectsJson()
-    {
-        return true;
-    }
-
     /**
      * Determine if the user is authorized to make this request.
      *
      * @return bool
      */
     public function authorize()
+    {
+        return true;
+    }
+
+    public function expectsJson()
     {
         return true;
     }
@@ -30,9 +29,9 @@ class AttachmentRequest extends FormRequest
     public function rules()
     {
         return [
-            'attachable_id' => 'required|int',
+            'attachable_id'   => 'required|int',
             'attachable_type' => 'required',
-            'image' => 'required|image'
+            'image'           => 'required|image',
         ];
     }
 }

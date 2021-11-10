@@ -10,58 +10,14 @@ use Illuminate\Support\Facades\Storage;
 
 class FooterNetworkController extends Controller
 {
-
-    public function index()
-    {
-        $footerNetworksList = FooterNetwork::all();
-        return response()->json($footerNetworksList);
-    }
-
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images = Image::all();
+        $images      = Image::all();
         $directories = Storage::directories('public/assets');
-        $footers = Footer::all();
-        return view('contents.footer.addFooterNetwork', ['footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
-    }
+        $footers     = Footer::all();
 
-    // Méthode montrant l'ajout
-    public function show(Request $request)
-    {
-        $newFooterNetwork = new FooterNetwork;
-        $newFooterNetwork->footers_id = $request->input('footers_id');
-        $newFooterNetwork->nameNetwork = $request->input('nameNetwork');
-        $newFooterNetwork->altNetwork = $request->input('altNetwork');
-        $newFooterNetwork->srcNetwork = $request->input('srcNetwork');
-        $newFooterNetwork->urlNetwork = $request->input('urlNetwork');
-        $newFooterNetwork->save();
-        return redirect()->route('footer-manage');
-    }
-
-    // Méthode pour appeler la page d'édition
-    public function edit($id)
-    {
-        $images = Image::all();
-        $directories = Storage::directories('public/assets');
-        $editFooterNetwork = FooterNetwork::find($id);
-        $footers = Footer::all();
-
-        return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork, 'footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
-    }
-
-    // Méthode montrant la mise à jour
-    public function update(Request $request, $id)
-    {
-        $updateFooterNetwork = FooterNetwork::find($id);
-        $updateFooterNetwork->footers_id = $request->input('footers_id');
-        $updateFooterNetwork->nameNetwork = $request->input('nameNetwork');
-        $updateFooterNetwork->altNetwork = $request->input('altNetwork');
-        $updateFooterNetwork->srcNetwork = $request->input('srcNetwork');
-        $updateFooterNetwork->urlNetwork = $request->input('urlNetwork');
-        $updateFooterNetwork->save();
-
-        return redirect()->route('footer-manage');
+        return view('contents.footer.addFooterNetwork', ['footers' => $footers, 'directories' => $directories, 'images' => $images]);
     }
 
     // Méthode de confirmation de suppression
@@ -69,6 +25,53 @@ class FooterNetworkController extends Controller
     {
         $deleteFooterNetwork = FooterNetwork::find($id);
         $deleteFooterNetwork->delete();
+
         return view('contents.footer.manageFooter', ['id' => $id]);
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $images            = Image::all();
+        $directories       = Storage::directories('public/assets');
+        $editFooterNetwork = FooterNetwork::find($id);
+        $footers           = Footer::all();
+
+        return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork, 'footers' => $footers, 'directories' => $directories, 'images' => $images]);
+    }
+
+    public function index()
+    {
+        $footerNetworksList = FooterNetwork::all();
+
+        return response()->json($footerNetworksList);
+    }
+
+    // Méthode montrant l'ajout
+    public function show(Request $request)
+    {
+        $newFooterNetwork              = new FooterNetwork();
+        $newFooterNetwork->footers_id  = $request->input('footers_id');
+        $newFooterNetwork->nameNetwork = $request->input('nameNetwork');
+        $newFooterNetwork->altNetwork  = $request->input('altNetwork');
+        $newFooterNetwork->srcNetwork  = $request->input('srcNetwork');
+        $newFooterNetwork->urlNetwork  = $request->input('urlNetwork');
+        $newFooterNetwork->save();
+
+        return redirect()->route('footer-manage');
+    }
+
+    // Méthode montrant la mise à jour
+    public function update(Request $request, $id)
+    {
+        $updateFooterNetwork              = FooterNetwork::find($id);
+        $updateFooterNetwork->footers_id  = $request->input('footers_id');
+        $updateFooterNetwork->nameNetwork = $request->input('nameNetwork');
+        $updateFooterNetwork->altNetwork  = $request->input('altNetwork');
+        $updateFooterNetwork->srcNetwork  = $request->input('srcNetwork');
+        $updateFooterNetwork->urlNetwork  = $request->input('urlNetwork');
+        $updateFooterNetwork->save();
+
+        return redirect()->route('footer-manage');
     }
 }

@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateFooterNetworksTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('footer_networks');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -23,15 +33,5 @@ class CreateFooterNetworksTable extends Migration
             $table->string('urlNetwork')->nullable();
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('footer_networks');
     }
 }

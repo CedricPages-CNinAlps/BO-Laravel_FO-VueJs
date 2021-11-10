@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateJumbotronsTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('jumbotrons');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -17,21 +27,11 @@ class CreateJumbotronsTable extends Migration
             $table->id();
             $table->bigInteger('header_onglets_id')->unsigned();
             $table->foreign('header_onglets_id')->references('id')->on('header_onglets');
-            $table->string('title',90);
+            $table->string('title', 90);
             $table->text('content');
-            $table->string('img',255);
-            $table->string('alt',255);
+            $table->string('img', 255);
+            $table->string('alt', 255);
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('jumbotrons');
     }
 }

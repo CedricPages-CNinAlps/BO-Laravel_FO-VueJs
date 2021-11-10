@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateTeamsTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('teams');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -15,20 +25,10 @@ class CreateTeamsTable extends Migration
     {
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
-            $table->string('name',255);
-            $table->string('img',255)->nullable();
-            $table->string('alt',255)->nullable();
+            $table->string('name', 255);
+            $table->string('img', 255)->nullable();
+            $table->string('alt', 255)->nullable();
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('teams');
     }
 }

@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateProductsTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('products');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -22,7 +32,7 @@ class CreateProductsTable extends Migration
             $table->string('src');
             $table->string('alt');
             $table->string('pdf')->nullable();
-            $table->float('rating',2,1)->nullable();
+            $table->float('rating', 2, 1)->nullable();
             $table->float('price', 8, 2)->nullable();
             $table->string('certification')->nullable();
             $table->longText('detail')->nullable();
@@ -36,15 +46,5 @@ class CreateProductsTable extends Migration
             $table->string('alt4')->nullable();
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('products');
     }
 }

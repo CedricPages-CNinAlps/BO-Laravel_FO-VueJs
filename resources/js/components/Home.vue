@@ -1,6 +1,5 @@
 <template>
     <v-app id="home">
-
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -8,21 +7,20 @@
             :img="jumbo.img"
             :alt="jumbo.alt"
             :title="jumbo.title"
-            :content="jumbo.content"/>
-
-        <Slider
-            class="slider"
-            :products="sliderProductsLimit"
+            :content="jumbo.content"
         />
+
+        <Slider class="slider" :products="sliderProductsLimit" />
 
         <BlocContent
             v-for="content in contentsList"
             :key="content.titre_h2"
             v-if="content.header_onglets_id === idPage && content.position === 'top'"
             :content="content.content"
-            :title="content.titre_h2"/>
+            :title="content.titre_h2"
+        />
 
-        <LightJumbotron sub-title="Nos derniers actualité"/>
+        <LightJumbotron sub-title="Nos derniers actualité" />
 
         <v-container class="section-articles">
             <BlocArticleSynthese
@@ -43,61 +41,56 @@
             :key="content.titre_h2"
             v-if="content.header_onglets_id === idPage && content.position === 'center'"
             :content="content.content"
-            :title="content.titre_h2"/>
+            :title="content.titre_h2"
+        />
 
         <BlocContent
             v-for="content in contentsList"
             :key="content.titre_h2"
             v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
             :content="content.content"
-            :title="content.titre_h2"/>
-
+            :title="content.titre_h2"
+        />
     </v-app>
 </template>
 
 <script>
-
-import Jumbotron from "./subcomponents/Jumbotron";
-import LightJumbotron from "./subcomponents/LightJumbotron";
-import {mapState} from 'vuex'
-import BlocContent from "./subcomponents/BlocContent";
-import Slider from "./subcomponents/Slider";
-import BlocArticleSynthese from "./subcomponents/BlocArticleSynthese";
+import Jumbotron from './subcomponents/Jumbotron'
+import LightJumbotron from './subcomponents/LightJumbotron'
+import { mapState } from 'vuex'
+import BlocContent from './subcomponents/BlocContent'
+import Slider from './subcomponents/Slider'
+import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 
 export default {
-    name: "Home",
-    components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese},
+    name: 'Home',
+    components: { Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese },
     data: () => ({
         idPage: 1,
         limitSlider: 4,
         limitArticle: 3,
     }),
-    // beforeCreate() {
+    // created: async function () {
+    //     await axios.get(this.api_uri + 'trans').then(response => this.store.dispatch('general/updateI18n', i18n))
+
     //     this.$store.dispatch('loadJumbotronsList');
     //     this.$store.dispatch('loadContentsList');
     //     this.$store.dispatch('loadArticlesList');
     //     this.$store.dispatch('loadProductsList');
     // },
     computed: {
-        ...mapState([
-            'jumbotronsList',
-            'contentsList',
-            'articlesList',
-            'productsList'
-        ]),
-        sliderProductsLimit(){
-            return this.limitSlider ? this.productsList.slice(0,this.limitSlider) : this.productsList
+        ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList']),
+        sliderProductsLimit() {
+            return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
         },
-        sliderArticlesLimit(){
-            return this.limitArticle ? this.articlesList.slice(0,this.limitArticle) : this.articlesList
+        sliderArticlesLimit() {
+            return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
         },
-    }
-
+    },
 }
 </script>
 
 <style lang="scss" scoped>
-
 .section-articles {
     display: flex;
     flex-wrap: wrap;
@@ -105,8 +98,7 @@ export default {
     justify-content: space-between;
 }
 
-.slider{
+.slider {
     padding-bottom: 40px;
 }
-
 </style>

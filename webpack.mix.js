@@ -1,4 +1,4 @@
-const mix = require('laravel-mix');
+const mix = require('laravel-mix')
 
 /*
  |--------------------------------------------------------------------------
@@ -11,8 +11,52 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.js('resources/js/app.js', 'public/js').vue({ version: 2 }).postCss('resources/css/app.css', 'public/css', [
-    require('postcss-import'),
-    require('tailwindcss'),
-    require('autoprefixer'),
-]);
+if (false === mix.inProduction() && true === process.env.MIX_LIVERELOAD) {
+    let LiveReloadPlugin = require('webpack-livereload-plugin')
+
+    mix.webpackConfig({
+        devServer: {
+            publicPath: '/',
+            compress: true,
+            hot: true,
+            inline: true,
+        },
+        plugins: [new LiveReloadPlugin()],
+    })
+}
+
+mix.disableNotifications()
+    .options({
+        processCssUrls: false,
+        sassOptions: {
+            includePaths: ['node_modules/compass-mixins-fixed'],
+        },
+        uglify: {
+            parallel: true,
+            uglifyOptions: {
+                compress: true === mix.inProduction() || true === process.env.MIX_COMPRESS ? true : false,
+                mangle: true,
+            },
+        },
+    })
+    .sourceMaps(true === mix.inProduction() || true === process.env.MIX_VERSIONING ? false : true, 'source-map')
+
+if (true === mix.inProduction() || true === process.env.MIX_VERSIONING) {
+    mix.version()
+}
+
+/**
+ * Copy all files.
+ */
+mix.copy('resources/images', 'public/images')
+    .copy('node_modules/roboto-font/fonts/Roboto', 'public/fonts/Roboto')
+    .copy('node_modules/@mdi/font/fonts', 'public/fonts')
+
+
+// Front-end
+mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js')
+
+mix.postCss('resources/css/app.css', 'public/css', [require('postcss-import'), require('tailwindcss'), require('autoprefixer')])
+
+// Back-end
+// mix.js('resources/js/admin.js', 'public/js')

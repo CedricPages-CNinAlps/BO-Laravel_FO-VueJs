@@ -7,14 +7,12 @@
 
 <script>
 export default {
-    name: "BlocContent",
+    name: 'BlocContent',
     props: {
         title: String,
-        content: String
-    }
+        content: String,
+    },
 }
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

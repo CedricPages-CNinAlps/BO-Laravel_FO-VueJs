@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateActivitiesTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('activities');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -15,19 +25,9 @@ class CreateActivitiesTable extends Migration
     {
         Schema::create('activities', function (Blueprint $table) {
             $table->id();
-            $table->string('name',45);
+            $table->string('name', 45);
             $table->longText('description');
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('activities');
     }
 }

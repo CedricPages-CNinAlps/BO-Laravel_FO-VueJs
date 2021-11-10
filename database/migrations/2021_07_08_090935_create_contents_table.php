@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateContentsTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('contents');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -22,15 +32,5 @@ class CreateContentsTable extends Migration
             $table->longText('content')->nullable();
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('contents');
     }
 }

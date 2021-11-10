@@ -12,18 +12,17 @@
 
 <script>
 export default {
-    name: "LightJumbotron",
-    props:{
-        subTitle: String
-    }
+    name: 'LightJumbotron',
+    props: {
+        subTitle: String,
+    },
 }
 </script>
 
 <style lang="scss" scoped>
-
 .jumbotron-light {
     background-position: center;
-    background-image: url("https://picsum.photos/id/870/200/300?grayscale&blur=2");
+    background-image: url('https://picsum.photos/id/870/200/300?grayscale&blur=2');
     background-size: cover;
     padding: 20px;
     margin-top: 20px;
@@ -34,8 +33,7 @@ export default {
         color: black;
         background-color: rgba(255, 255, 255, 0.6);
         border-radius: 10px;
-        padding: 10px
+        padding: 10px;
     }
 }
-
 </style>

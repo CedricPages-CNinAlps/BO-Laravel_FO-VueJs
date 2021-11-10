@@ -12,19 +12,19 @@
                     <td>
                         <a href="http://groupe-mo.fr/" style="display:block; height:100px; margin:0 auto 30px;">
                             @if( $agences == 'Agence CMO')
-                            <img src="https://scontent-cdt1-1.xx.fbcdn.net/v/t31.18172-8/15875279_1440949822611898_5004918354912189158_o.jpg?_nc_cat=105&ccb=1-5&_nc_sid=973b4a&_nc_ohc=f_blTiNVMN8AX9FEmIP&_nc_ht=scontent-cdt1-1.xx&oh=62d41a0f193644272c36c9a3033a09e0&oe=618C233B" height="100" alt="Agence CMO"
+                                <img src="https://scontent-cdt1-1.xx.fbcdn.net/v/t31.18172-8/15875279_1440949822611898_5004918354912189158_o.jpg?_nc_cat=105&ccb=1-5&_nc_sid=973b4a&_nc_ohc=f_blTiNVMN8AX9FEmIP&_nc_ht=scontent-cdt1-1.xx&oh=62d41a0f193644272c36c9a3033a09e0&oe=618C233B" height="100" alt="Agence CMO"
                                  style="display:block; border:0; margin:0;">
 
                             @elseif ($agences == 'Agence DMO')
-                            <img src="/assets/logos/DMO.jpg" height="100" alt="Agence DMO"
+                                <img src="/assets/logos/DMO.jpg" height="100" alt="Agence DMO"
                                  style="display:block; border:0; margin:0;">
 
                             @elseif ($agences == 'Agence EMO')
-                            <img src="https://scontent-cdt1-1.xx.fbcdn.net/v/t31.18172-8/11035706_953218538051698_5058993436079347533_o.jpg?_nc_cat=101&ccb=1-5&_nc_sid=973b4a&_nc_ohc=0pARFyyxpxQAX9DjJQl&_nc_ht=scontent-cdt1-1.xx&oh=38131524da3d99810f9227e0f67abc2c&oe=618B9545" height="100" alt="Agence EMO"
+                                <img src="https://scontent-cdt1-1.xx.fbcdn.net/v/t31.18172-8/11035706_953218538051698_5058993436079347533_o.jpg?_nc_cat=101&ccb=1-5&_nc_sid=973b4a&_nc_ohc=0pARFyyxpxQAX9DjJQl&_nc_ht=scontent-cdt1-1.xx&oh=38131524da3d99810f9227e0f67abc2c&oe=618B9545" height="100" alt="Agence EMO"
                                  style="display:block; border:0; margin:0;">
 
                             @else
-                            <img src="/logos/Groupe_MO.png" height="120" alt="Groupe MO"
+                                <img src="/logos/Groupe_MO.png" height="120" alt="Groupe MO"
                                  style="display:block; border:0; margin:0;">
 
                             @endif

@@ -2,16 +2,12 @@
     <div class="jumbotron-style">
         <v-row dense>
             <v-col>
-                    <v-img
-                        :src="img"
-                        :alt="alt"
-                        class="img white--text align-end"
-                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
-                        <v-container class="contentJumbotron">
-                            <h1 class="text-h1 title" v-text="title"></h1>
-                            <p class="content scroller" id="style" v-html="content"></p>
-                        </v-container>
-                    </v-img>
+                <v-img :src="img" :alt="alt" class="img white--text align-end" gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
+                    <v-container class="contentJumbotron">
+                        <h1 class="text-h1 title" v-text="title"></h1>
+                        <p class="content scroller" id="style" v-html="content"></p>
+                    </v-container>
+                </v-img>
             </v-col>
         </v-row>
     </div>
@@ -19,18 +15,17 @@
 
 <script>
 export default {
-    name: "Jumbotron",
+    name: 'Jumbotron',
     props: {
         img: String,
         alt: String,
         title: String,
-        content: String
+        content: String,
     },
 }
 </script>
 
 <style lang="scss" scoped>
-
 .jumbotron-style {
     background-size: cover;
     background-position: top;
@@ -62,18 +57,17 @@ export default {
     #style::-webkit-scrollbar-track {
         -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
         border-radius: 10px;
-        background-color: #F5F5F5;
+        background-color: #f5f5f5;
     }
 
     #style::-webkit-scrollbar {
         width: 3px;
-        background-color: #F5F5F5;
+        background-color: #f5f5f5;
     }
 
     #style::-webkit-scrollbar-thumb {
         border-radius: 10px;
         background-color: white;
     }
-
 }
 </style>

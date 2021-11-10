@@ -7,52 +7,10 @@ use Illuminate\Http\Request;
 
 class HeaderOngletController extends Controller
 {
-
-    // Méthode pour le front-office
-    public function index()
-    {
-        $onglets = HeaderOnglet::all();
-        return response()->json($onglets);
-    }
-
-    // Méthode pour le back-office
-    public function manageTabs()
-    {
-        $tabs = HeaderOnglet::all();
-        return view('contents.header.manageHeader', ['tabs' => $tabs]);
-    }
-
     // Méthode pour appeler la page d'ajout
     public function create()
     {
         return view('contents.header.addTab');
-    }
-
-    // Méthode montrant l'ajout
-    public function show(Request $request)
-    {
-        $newTab = new HeaderOnglet;
-        $newTab->onglet = $request->input('onglet');
-        $newTab->route = $request->input('route');
-        $newTab->save();
-        return view('contents.header.addedTab', ['newTab' => $newTab]);
-    }
-
-    // Méthode pour appeler la page d'édition
-    public function edit($id)
-    {
-        $editTab = HeaderOnglet::find($id);
-        return view('contents.header.editTab', ['editTab' => $editTab]);
-    }
-
-    // Méthode montrant la mise à jour
-    public function update(Request $request, $id)
-    {
-        $updateTab = HeaderOnglet::find($id);
-        $updateTab->onglet = $request->input('onglet');
-        $updateTab->route = $request->input('route');
-        $updateTab->save();
-        return view('contents.header.editedTab', ['updateTab' => $updateTab]);
     }
 
     // Méthode de confirmation de suppression
@@ -60,6 +18,53 @@ class HeaderOngletController extends Controller
     {
         $deleteTab = HeaderOnglet::find($id);
         $deleteTab->delete();
+
         return view('contents.header.tabDelete', ['id' => $id]);
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $editTab = HeaderOnglet::find($id);
+
+        return view('contents.header.editTab', ['editTab' => $editTab]);
+    }
+
+    // Méthode pour le front-office
+    public function index()
+    {
+        $onglets = HeaderOnglet::all();
+
+        return response()->json($onglets);
+    }
+
+    // Méthode pour le back-office
+    public function manageTabs()
+    {
+        $tabs = HeaderOnglet::all();
+
+        return view('contents.header.manageHeader', ['tabs' => $tabs]);
+    }
+
+    // Méthode montrant l'ajout
+    public function show(Request $request)
+    {
+        $newTab         = new HeaderOnglet();
+        $newTab->onglet = $request->input('onglet');
+        $newTab->route  = $request->input('route');
+        $newTab->save();
+
+        return view('contents.header.addedTab', ['newTab' => $newTab]);
+    }
+
+    // Méthode montrant la mise à jour
+    public function update(Request $request, $id)
+    {
+        $updateTab         = HeaderOnglet::find($id);
+        $updateTab->onglet = $request->input('onglet');
+        $updateTab->route  = $request->input('route');
+        $updateTab->save();
+
+        return view('contents.header.editedTab', ['updateTab' => $updateTab]);
     }
 }

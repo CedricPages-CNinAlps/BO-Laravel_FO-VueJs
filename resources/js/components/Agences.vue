@@ -1,6 +1,5 @@
 <template>
     <v-app id="agency">
-
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -8,71 +7,71 @@
             :img="jumbo.img"
             :alt="jumbo.alt"
             :title="jumbo.title"
-            :content="jumbo.content" />
+            :content="jumbo.content"
+        />
 
-            <v-container class="section-map-agency">
-                <BlocContent
-                    v-for="content in contentsList"
-                    :key="content.titre_h2"
-                    v-if="content.header_onglets_id === idPage && content.position === 'top'"
-                    :content="content.content"
-                    :title="content.titre_h2"/>
+        <v-container class="section-map-agency">
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'top'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
 
-                <BlocMap
-                    :agencies="agencesList"
-                    :chantiers="chantiersList"
-                />
-            </v-container>
+            <BlocMap :agencies="agencesList" :chantiers="chantiersList" />
+        </v-container>
 
-            <LightJumbotron sub-title="Où nous trouver"/>
+        <LightJumbotron sub-title="Où nous trouver" />
 
-            <v-container class="section-agency">
+        <v-container class="section-agency">
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'center'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
 
-                <BlocContent
-                    v-for="content in contentsList"
-                    :key="content.titre_h2"
-                    v-if="content.header_onglets_id === idPage && content.position === 'center'"
-                    :content="content.content"
-                    :title="content.titre_h2"/>
-
-                <BlocAgenceDetail v-for="agence in agencesList"
-                                  :key="agence.id"
-                                  :agency-name="agence.name"
-                                  :agency-img="agence.logo"
-                                  :agency-alt="agence.alt"
-                                  :agency-address="agence.address"
-                                  :agency-zip="agence.postal_code"
-                                  :agency-city="agence.city"
-                                  :agency-country="agence.country"
-                                  :agency-hours-week="agence.hours_week"
-                                  :agency-hour-end-week="agence.hours_end_week"
-                                  :agency-hour-week-end="agence.hours_weekend"
-                                  :agency-tel="agence.phone"
-                                  :agency-mail="agence.mail"
-                />
-            </v-container>
+            <BlocAgenceDetail
+                v-for="agence in agencesList"
+                :key="agence.id"
+                :agency-name="agence.name"
+                :agency-img="agence.logo"
+                :agency-alt="agence.alt"
+                :agency-address="agence.address"
+                :agency-zip="agence.postal_code"
+                :agency-city="agence.city"
+                :agency-country="agence.country"
+                :agency-hours-week="agence.hours_week"
+                :agency-hour-end-week="agence.hours_end_week"
+                :agency-hour-week-end="agence.hours_weekend"
+                :agency-tel="agence.phone"
+                :agency-mail="agence.mail"
+            />
+        </v-container>
 
         <BlocContent
             v-for="content in contentsList"
             :key="content.titre_h2"
             v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
             :content="content.content"
-            :title="content.titre_h2"/>
-
+            :title="content.titre_h2"
+        />
     </v-app>
 </template>
 
 <script>
-import BlocAgenceDetail from "./subcomponents/BlocAgenceDetail";
-import BlocMap from "./subcomponents/BlocMap";
-import Jumbotron from "./subcomponents/Jumbotron";
-import LightJumbotron from "./subcomponents/LightJumbotron";
-import {mapState} from "vuex";
-import BlocContent from "./subcomponents/BlocContent";
+import BlocAgenceDetail from './subcomponents/BlocAgenceDetail'
+import BlocMap from './subcomponents/BlocMap'
+import Jumbotron from './subcomponents/Jumbotron'
+import LightJumbotron from './subcomponents/LightJumbotron'
+import { mapState } from 'vuex'
+import BlocContent from './subcomponents/BlocContent'
 
 export default {
-    name: "Agences",
-    components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
+    name: 'Agences',
+    components: { BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron },
     data: () => ({
         idPage: 5,
     }),
@@ -83,18 +82,13 @@ export default {
     //     this.$store.dispatch('loadContentsList');
     // },
     computed: {
-        ...mapState([
-            'jumbotronsList',
-            'agencesList',
-            'chantiersList',
-            'contentsList',
-        ])
-    }
+        ...mapState(['jumbotronsList', 'agencesList', 'chantiersList', 'contentsList']),
+    },
 }
 </script>
 
 <style lang="scss" scoped>
-.section-agency{
+.section-agency {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;

@@ -9,26 +9,104 @@ use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
+    // Méthode pour appeler la page d'ajout
+    public function createPost()
+    {
+        $images      = Image::all();
+        $directories = Storage::directories('public/assets');
+        $postAdd     = Post::draft();
+
+        return view('contents.posts.addPost', ['postAdd' => $postAdd, 'directories' => $directories, 'images' => $images]);
+    }
+
+    //----------------------------------------------------------------------------------------------------//
+
+    public function createTest()
+    {
+        $post = Post::draft();
+
+        return $this->edit($post);
+    }
+
+    // Méthode de confirmation de suppression
+    public function destroyPost($id)
+    {
+        $deletePost = Post::find($id);
+        $deletePost->delete();
+
+        return view('contents.posts.postDelete', ['id' => $id]);
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function editPost($id)
+    {
+        $images      = Image::all();
+        $directories = Storage::directories('public/assets');
+        $editPost    = Post::find($id);
+
+        return view('contents.posts.editPost', ['editPost' => $editPost, 'directories' => $directories, 'images' => $images]);
+    }
+
+    public function editTest(Post $post)
+    {
+        return view('contents.posts.edit', ['postEdit' => $post, 'editor' => 'tinymce']);
+    }
+
     public function indexPost()
     {
         $posts = Post::all();
+
         return response()->json($posts);
+    }
+
+    public function indexTest()
+    {
+        return Post::notDraft()->get();
     }
 
     // Méthode pour le back-office
     public function managePosts()
     {
         $posts = Post::all();
+
         return view('contents.posts.managePosts', ['posts' => $posts]);
     }
 
-    // Méthode pour appeler la page d'ajout
-    public function createPost()
+    // Méthode montrant l'ajout
+    public function showPost(Request $request)
     {
-        $images = Image::all();
-        $directories = Storage::directories('public/assets');
-        $postAdd = Post::draft();
-        return view('contents.posts.addPost', ['postAdd' => $postAdd, 'directories'=>$directories, 'images'=>$images]);
+        $newPost           = new Post();
+        $newPost->name     = $request->input('name');
+        $newPost->urlSEO   = $this->Url_Rewriting($newPost->name);
+        $newPost->abstract = $request->input('abstract');
+        $newPost->content  = $request->input('content');
+        $newPost->img      = $request->input('img');
+        $newPost->alt      = $request->input('alt');
+        $newPost->save();
+
+        return view('contents.posts.addedPost', ['newPost' => $newPost]);
+    }
+
+    // Méthode montrant la mise à jour
+    public function updatePost(Request $request, $id)
+    {
+        $updatePost       = Post::find($id);
+        $updatePost->name = $request->input('name');
+//        $updatePost->urlSEO = $this->Url_Rewriting($updatePost->name);
+        $updatePost->abstract = $request->input('abstract');
+        $updatePost->content  = $request->input('content');
+        $updatePost->img      = $request->input('img');
+        $updatePost->alt      = $request->input('alt');
+        $updatePost->save();
+
+        return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
+    }
+
+    public function updateTest(Request $request, Post $post)
+    {
+        $post->update($request->all());
+
+        return redirect()->route('posts.edit', ['id' => $post->id])->with('success', 'Article modifié');
     }
 
     public function Url_Rewriting($name)
@@ -38,85 +116,17 @@ class PostController extends Controller
 
         // On supprime les accents
         str_replace(
-            "ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ" . "ìíîïÙÚÛÜùúûüÿÑñ",
-            "AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn",
-            $name);
+            'ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ'.'ìíîïÙÚÛÜùúûüÿÑñ',
+            'AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn',
+            $name
+        );
 
         // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
-        $name = strtolower(preg_replace('#[[:space:]]+#', "-", $name));
+        $name = strtolower(preg_replace('#[[:space:]]+#', '-', $name));
 
         // On remplace les tirets multiples qui se suivent par un seul tiret
-        $name = preg_replace('#-{2,3}#','-',$name);
+        $name = preg_replace('#-{2,3}#', '-', $name);
+
         return $name;
     }
-
-    // Méthode montrant l'ajout
-    public function showPost(Request $request)
-    {
-        $newPost = new Post;
-        $newPost->name = $request->input('name');
-        $newPost->urlSEO = $this->Url_Rewriting($newPost->name);
-        $newPost->abstract = $request->input('abstract');
-        $newPost->content = $request->input('content');
-        $newPost->img = $request->input('img');
-        $newPost->alt = $request->input('alt');
-        $newPost->save();
-        return view('contents.posts.addedPost', ['newPost' => $newPost]);
-    }
-
-    // Méthode pour appeler la page d'édition
-    public function editPost($id)
-    {
-        $images = Image::all();
-        $directories = Storage::directories('public/assets');
-        $editPost = Post::find($id);
-        return view('contents.posts.editPost', ['editPost' => $editPost, 'directories'=>$directories, 'images'=>$images]);
-    }
-
-    // Méthode montrant la mise à jour
-    public function updatePost(Request $request, $id)
-    {
-        $updatePost = Post::find($id);
-        $updatePost->name = $request->input('name');
-//        $updatePost->urlSEO = $this->Url_Rewriting($updatePost->name);
-        $updatePost->abstract = $request->input('abstract');
-        $updatePost->content = $request->input('content');
-        $updatePost->img = $request->input('img');
-        $updatePost->alt = $request->input('alt');
-        $updatePost->save();
-        return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
-    }
-
-    // Méthode de confirmation de suppression
-    public function destroyPost($id)
-    {
-        $deletePost = Post::find($id);
-        $deletePost->delete();
-        return view('contents.posts.postDelete', ['id' => $id]);
-    }
-
-//----------------------------------------------------------------------------------------------------//
-
-    public function createTest()
-    {
-        $post = Post::draft();
-        return $this->edit($post);
-    }
-
-    public function indexTest()
-    {
-        return Post::notDraft()->get();
-    }
-
-    public function editTest(Post $post)
-    {
-        return view('contents.posts.edit', ['postEdit' => $post, 'editor' => 'tinymce']);
-    }
-
-    public function updateTest(Request $request, Post $post)
-    {
-        $post->update($request->all());
-        return redirect()->route('posts.edit', ['id' => $post->id])->with('success', 'Article modifié');
-    }
-
 }

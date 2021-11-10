@@ -1,17 +1,6 @@
 <template>
-    <v-card
-        itemscope itemtype="https://schema.org/Person"
-        class="mx-auto agency-bloc-detail"
-        max-width="260"
-    >
-        <v-img
-            class="white--text align-end"
-            max-height="250px"
-            :src=agencyImg
-            :alt="agencyAlt"
-            itemprop="logo"
-        >
-        </v-img>
+    <v-card itemscope itemtype="https://schema.org/Person" class="mx-auto agency-bloc-detail" max-width="260">
+        <v-img class="white--text align-end" max-height="250px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"> </v-img>
 
         <v-card-title class="name-agency-detail">{{ agencyName }}</v-card-title>
 
@@ -19,10 +8,11 @@
             <span itemprop="streetAddress">{{ agencyAddress }}</span>
             <span itemprop="addressLocality">{{ agencyZip }} {{ agencyCity }}</span>
             <span>{{ agencyCountry }}</span>
-            <br>
+            <br />
             <address>
-                <a :href='"tel:"+ agencyTel' itemprop="telephone">Tél. {{ agencyTel }}</a><br>
-                <a :href='"mailto:"+ agencyMail' itemprop="email">Mail. {{ agencyMail }}</a>
+                <a :href="'tel:' + agencyTel" itemprop="telephone">Tél. {{ agencyTel }}</a
+                ><br />
+                <a :href="'mailto:' + agencyMail" itemprop="email">Mail. {{ agencyMail }}</a>
             </address>
         </v-card-text>
 
@@ -35,14 +25,12 @@
             <div>Samedi : {{ agencyHourWeekEnd }}</div>
             <div>Dimanche : Fermé</div>
         </v-card-text>
-
-
     </v-card>
 </template>
 
 <script>
 export default {
-    name: "BlocAgenceDetail",
+    name: 'BlocAgenceDetail',
     props: {
         agencyName: String,
         agencyAlt: String,
@@ -55,8 +43,8 @@ export default {
         agencyHourEndWeek: String,
         agencyHourWeekEnd: String,
         agencyTel: String,
-        agencyMail: String
-    }
+        agencyMail: String,
+    },
 }
 </script>
 
@@ -78,15 +66,14 @@ export default {
         align-items: center;
     }
 
-    .agency-hours{
+    .agency-hours {
         padding-bottom: 10px;
     }
 
     @media only screen and (min-width: 800px) {
-        .agency-bloc-detail{
+        .agency-bloc-detail {
             max-width: 450px !important;
         }
     }
 }
-
 </style>

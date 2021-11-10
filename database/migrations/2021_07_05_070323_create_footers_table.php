@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateFootersTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('footers');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -31,15 +41,5 @@ class CreateFootersTable extends Migration
             $table->string('champs_12')->nullable();
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('footers');
     }
 }

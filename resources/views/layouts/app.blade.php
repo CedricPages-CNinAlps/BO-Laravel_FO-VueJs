@@ -17,10 +17,13 @@
               integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
 
         <!-- Styles -->
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+        <link rel="stylesheet" href="{{ mix('css/app.css') }}">
 
         <!-- Scripts -->
-        <script src="{{ asset('js/app.js') }}"></script>
+        @guest
+        @endguest
+        <script src="{{ mix('js/app.js') }}"></script>
+        @stack('js')
 
         <style>
             .vr{
@@ -135,7 +138,7 @@
     </body>
 </html>
 <script>
-    import Selectable from "/public/js/app";
+    import Selectable from "/js/app";
     export default {
         components: {Selectable}
     }

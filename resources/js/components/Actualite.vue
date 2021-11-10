@@ -1,6 +1,5 @@
 <template>
     <v-app id="actualite">
-
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -8,7 +7,8 @@
             :img="jumbo.img"
             :alt="jumbo.alt"
             :title="jumbo.title"
-            :content="jumbo.content"/>
+            :content="jumbo.content"
+        />
 
         <v-container class="section-articles">
             <BlocContent
@@ -16,7 +16,8 @@
                 :key="content.titre_h2"
                 v-if="content.header_onglets_id === idPage && content.position === 'top'"
                 :content="content.content"
-                :title="content.titre_h2"/>
+                :title="content.titre_h2"
+            />
 
             <BlocArticleSynthese
                 v-for="article in articlesList"
@@ -30,19 +31,18 @@
                 :url-s-e-o="article.urlSEO"
             />
         </v-container>
-
     </v-app>
 </template>
 
 <script>
-import Jumbotron from "./subcomponents/Jumbotron";
-import {mapState} from "vuex";
-import BlocArticleSynthese from "./subcomponents/BlocArticleSynthese";
-import BlocContent from "./subcomponents/BlocContent";
+import Jumbotron from './subcomponents/Jumbotron'
+import { mapState } from 'vuex'
+import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
+import BlocContent from './subcomponents/BlocContent'
 
 export default {
-    name: "Actualite",
-    components: {BlocContent, BlocArticleSynthese, Jumbotron},
+    name: 'Actualite',
+    components: { BlocContent, BlocArticleSynthese, Jumbotron },
     data: () => ({
         idPage: 4,
     }),
@@ -53,17 +53,13 @@ export default {
     //
     // },
     computed: {
-        ...mapState([
-            'jumbotronsList',
-            'articlesList',
-            'contentsList',
-        ])
-    }
+        ...mapState(['jumbotronsList', 'articlesList', 'contentsList']),
+    },
 }
 </script>
 
 <style lang="scss" scoped>
-.section-articles{
+.section-articles {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;

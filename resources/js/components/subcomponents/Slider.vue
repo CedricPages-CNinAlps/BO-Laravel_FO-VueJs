@@ -1,20 +1,8 @@
 <template>
     <v-container class="slider">
-        <v-carousel
-            class="carousel"
-            align="center"
-            cycle
-            max-height="300"
-            hide-delimiter-background
-        >
-
-            <v-carousel-item
-                v-for="product in products"
-                :key="product.id">
-
-                <div class="display-2"
-                     align="center"
-                     v-html="product.name"></div>
+        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background>
+            <v-carousel-item v-for="product in products" :key="product.id">
+                <div class="display-2" align="center" v-html="product.name"></div>
 
                 <v-row>
                     <v-col class="slider-image">
@@ -22,65 +10,41 @@
                             @click.native="$scrollToTop"
                             class="detail"
                             :to="{
-                    name:'produit',
-                    params:{
-                        id:product.id,
-                        urlProduct:product.urlProduct,
-                        product:product
-                    }}">
-                            <v-img
-                                contain
-                                :src="product.src"
-                                :alt="product.alt"
-                                max-height="300"
-                                align="center"/>
+                                name: 'produit',
+                                params: {
+                                    id: product.id,
+                                    urlProduct: product.urlProduct,
+                                    product: product,
+                                },
+                            }"
+                        >
+                            <v-img contain :src="product.src" :alt="product.alt" max-height="300" align="center" />
                         </router-link>
                     </v-col>
 
-                    <v-col
-                        class="slider-content"
-                        align="center"
-                    >
+                    <v-col class="slider-content" align="center">
                         <div class="display-1">
                             <div class="title-slider" v-html="product.brand"></div>
-                            <div>
-                                {{ product.price }} €
-                            </div>
-                            <v-rating
-                                :value="product.rating"
-                                color="#FED332"
-                                background-color="#F04923"
-                                dense
-                                half-increments
-                                readonly
-                                size="30"
-                            ></v-rating>
+                            <div>{{ product.price }} €</div>
+                            <v-rating :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>
                         </div>
 
                         <router-link
                             @click.native="$scrollToTop"
                             class="detail"
                             :to="{
-                    name:'produit',
-                    params:{
-                        id:product.id,
-                        urlProduct:product.urlProduct,
-                        product:product
-                    }}">
-                            <v-btn
-                                class="ma-2 button-slider"
-                                depressed
-                                elevation="6"
-                                color="#11a84b"
-                            >
-                                Voir plus
-                            </v-btn>
+                                name: 'produit',
+                                params: {
+                                    id: product.id,
+                                    urlProduct: product.urlProduct,
+                                    product: product,
+                                },
+                            }"
+                        >
+                            <v-btn class="ma-2 button-slider" depressed elevation="6" color="#11a84b"> Voir plus </v-btn>
                         </router-link>
-
                     </v-col>
-
                 </v-row>
-
             </v-carousel-item>
         </v-carousel>
     </v-container>
@@ -88,15 +52,14 @@
 
 <script>
 export default {
-    name: "Slider",
+    name: 'Slider',
     props: {
-        products: Array
-    }
+        products: Array,
+    },
 }
 </script>
 
 <style lang="scss" scoped>
-
 .slider {
     display: flex;
     flex-direction: column;
@@ -109,7 +72,8 @@ export default {
     max-height: 400px;
     max-width: 800px;
 
-    .slider-content, .slider-image{
+    .slider-content,
+    .slider-image {
         width: 50%;
     }
 
@@ -125,5 +89,4 @@ export default {
         padding-top: 60px;
     }
 }
-
 </style>

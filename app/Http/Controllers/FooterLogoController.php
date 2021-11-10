@@ -10,62 +10,14 @@ use Illuminate\Support\Facades\Storage;
 
 class FooterLogoController extends Controller
 {
-
-    public function index()
-    {
-        $footerLogosList = FooterLogo::all();
-        return response()->json($footerLogosList);
-    }
-
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images = Image::all();
+        $images      = Image::all();
         $directories = Storage::directories('public/assets');
-        $footers = Footer::all();
-        return view('contents.footer.addFooterLogo', ['footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
-    }
+        $footers     = Footer::all();
 
-    // Méthode montrant l'ajout
-    public function show(Request $request)
-    {
-        $newFooterLogo = new FooterLogo;
-        $newFooterLogo->footers_id = $request->input('footers_id');
-        $newFooterLogo->nameLogo = $request->input('nameLogo');
-        $newFooterLogo->altLogo = $request->input('altLogo');
-        $newFooterLogo->srcLogo = $request->input('srcLogo');
-        $newFooterLogo->widthLogo = $request->input('widthLogo');
-        $newFooterLogo->heightLogo = $request->input('heightLogo');
-        $newFooterLogo->urlLogo = $request->input('urlLogo');
-        $newFooterLogo->save();
-        return redirect()->route('footer-manage');
-    }
-
-    // Méthode pour appeler la page d'édition
-    public function edit($id)
-    {
-        $images = Image::all();
-        $directories = Storage::directories('public/assets');
-        $editFooterLogo = FooterLogo::find($id);
-        $footers = Footer::all();
-
-        return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo, 'footers' => $footers, 'directories'=>$directories, 'images'=>$images]);
-    }
-
-    // Méthode montrant la mise à jour
-    public function update(Request $request, $id)
-    {
-        $updateFooterLogo = FooterLogo::find($id);
-        $updateFooterLogo->footers_id = $request->input('footers_id');
-        $updateFooterLogo->nameLogo = $request->input('nameLogo');
-        $updateFooterLogo->altLogo = $request->input('altLogo');
-        $updateFooterLogo->srcLogo = $request->input('srcLogo');
-        $updateFooterLogo->widthLogo = $request->input('widthLogo');
-        $updateFooterLogo->heightLogo = $request->input('heightLogo');
-        $updateFooterLogo->urlLogo = $request->input('urlLogo');
-        $updateFooterLogo->save();
-
-        return redirect()->route('footer-manage');
+        return view('contents.footer.addFooterLogo', ['footers' => $footers, 'directories' => $directories, 'images' => $images]);
     }
 
     // Méthode de confirmation de suppression
@@ -73,6 +25,57 @@ class FooterLogoController extends Controller
     {
         $deleteFooterLogo = FooterLogo::find($id);
         $deleteFooterLogo->delete();
+
         return view('contents.footer.manageFooter', ['id' => $id]);
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $images         = Image::all();
+        $directories    = Storage::directories('public/assets');
+        $editFooterLogo = FooterLogo::find($id);
+        $footers        = Footer::all();
+
+        return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo, 'footers' => $footers, 'directories' => $directories, 'images' => $images]);
+    }
+
+    public function index()
+    {
+        $footerLogosList = FooterLogo::all();
+
+        return response()->json($footerLogosList);
+    }
+
+    // Méthode montrant l'ajout
+    public function show(Request $request)
+    {
+        $newFooterLogo             = new FooterLogo();
+        $newFooterLogo->footers_id = $request->input('footers_id');
+        $newFooterLogo->nameLogo   = $request->input('nameLogo');
+        $newFooterLogo->altLogo    = $request->input('altLogo');
+        $newFooterLogo->srcLogo    = $request->input('srcLogo');
+        $newFooterLogo->widthLogo  = $request->input('widthLogo');
+        $newFooterLogo->heightLogo = $request->input('heightLogo');
+        $newFooterLogo->urlLogo    = $request->input('urlLogo');
+        $newFooterLogo->save();
+
+        return redirect()->route('footer-manage');
+    }
+
+    // Méthode montrant la mise à jour
+    public function update(Request $request, $id)
+    {
+        $updateFooterLogo             = FooterLogo::find($id);
+        $updateFooterLogo->footers_id = $request->input('footers_id');
+        $updateFooterLogo->nameLogo   = $request->input('nameLogo');
+        $updateFooterLogo->altLogo    = $request->input('altLogo');
+        $updateFooterLogo->srcLogo    = $request->input('srcLogo');
+        $updateFooterLogo->widthLogo  = $request->input('widthLogo');
+        $updateFooterLogo->heightLogo = $request->input('heightLogo');
+        $updateFooterLogo->urlLogo    = $request->input('urlLogo');
+        $updateFooterLogo->save();
+
+        return redirect()->route('footer-manage');
     }
 }

@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\Schema;
 class CreateAttachmentsTable extends Migration
 {
     /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('attachments');
+    }
+
+    /**
      * Run the migrations.
      *
      * @return void
@@ -20,15 +30,5 @@ class CreateAttachmentsTable extends Migration
             $table->integer('attachable_id')->unsigned();
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('attachments');
     }
 }

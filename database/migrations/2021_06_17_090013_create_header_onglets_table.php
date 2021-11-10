@@ -6,6 +6,10 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateHeaderOngletsTable extends Migration
 {
+    public function down()
+    {
+        Schema::dropIfExists('header_onglets');
+    }
 
     public function up()
     {
@@ -15,10 +19,5 @@ class CreateHeaderOngletsTable extends Migration
             $table->string('route');
             $table->timestamps();
         });
-    }
-
-    public function down()
-    {
-        Schema::dropIfExists('header_onglets');
     }
 }

@@ -1,56 +1,65 @@
-import Vue from "vue";
+require('./bootstrap')
+
+import Vue from 'vue'
+
+Vue.config.devtools = 'production' !== process.env.MIX_APP_ENV
+
 import VueRouter from 'vue-router'
 
-import vuetify from "../../src/plugins/vuetify";
+import vuetify from '../../src/plugins/vuetify'
 import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
 import '@mdi/font/css/materialdesignicons.css'
 
 // import { Icon } from "leaflet";
-import "leaflet/dist/leaflet.css";
+import 'leaflet/dist/leaflet.css'
 
 // const opts = {}
 // export default new Vuetify(opts)
 
-require('./bootstrap');
-require('alpinejs');
+require('alpinejs')
 
-window.Vue = require('vue').default;
+window.Vue = require('vue').default
 Vue.use(VueRouter)
 Vue.use(Vuetify)
 Vue.config.productionTip = false
-Vue.prototype.$scrollToTop = () => window.scrollTo(0,0)
+Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 
-Vue.component('menu-header', require('./components/subcomponents/Header').default);
-Vue.component('menu-footer', require('./components/subcomponents/Footer').default);
-Vue.component('menu-bis', require('./components/subcomponents/FooterNew').default);
+Vue.component('menu-header', require('./components/subcomponents/Header').default)
+Vue.component('menu-footer', require('./components/subcomponents/Footer').default)
+Vue.component('menu-bis', require('./components/subcomponents/FooterNew').default)
 
-
-import Home from "./components/Home";
-import Groupe from "./components/Groupe";
-import Actualite from "./components/Actualite";
-import Agences from "./components/Agences";
+import Home from './components/Home'
+import Groupe from './components/Groupe'
+import Actualite from './components/Actualite'
+import Agences from './components/Agences'
 // import Contact from "./components/Contact";
-import FormulaireContact from "./components/FormulaireContact";
-import Article from "./components/Article";
-import Produit from "./components/Produit";
-import Catalogue from "./components/Catalogue";
+import FormulaireContact from './components/FormulaireContact'
+import Article from './components/Article'
+import Produit from './components/Produit'
+import Catalogue from './components/Catalogue'
 
-import axios from "axios";
-import Vuex, {mapState} from 'vuex'
+import axios from 'axios'
+import Vuex, { mapState } from 'vuex'
 
 const routes = [
-    {path: '/', component: Home},
-    {path: '/le-groupe', component: Groupe},
-    {path: '/actualite', component: Actualite},
-    {path: '/agences', component: Agences},
-    {path: '/contact', component: FormulaireContact},
-    {path: '/catalogue', component: Catalogue},
-    {path: '/actualite/:urlSEO',name:"article", component:Article, props: true},
-    {path: '/catalogue/produit/:urlProduct',name:"produit", component:Produit, props: true}
-];
+    {
+        path: '/',
+        component: require('./components/Home.vue').default,
+        name: 'home',
+    },
+    { path: '/le-groupe', component: require('./components/Groupe.vue').default, name: 'le-groupe' },
+    { path: '/actualite', component: require('./components/Actualite.vue').default, name: 'actualite' },
+    { path: '/agences', component: require('./components/Agences.vue').default, name: 'agences' },
+    { path: '/contact', component: require('./components/FormulaireContact.vue').default, name: 'contact' },
+    { path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue' },
+    { path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true },
+    { path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true },
 
-const router = new VueRouter({routes});
+    // <router-link :to="{ name: 'dashboard' }" exact>Tableau de bord</router-link>
+]
+
+const router = new VueRouter({ routes })
 //
 // delete Icon.Default.prototype._getIconUrl;
 //
@@ -61,7 +70,7 @@ const router = new VueRouter({routes});
 // });
 
 const store = new Vuex.Store({
-    state:{
+    state: {
         ongletsList: [],
         jumbotronsList: [],
         agencesList: [],
@@ -74,31 +83,31 @@ const store = new Vuex.Store({
         footerLogosList: [],
         footerNetworksList: [],
         contentsList: [],
-        productsList: []
+        productsList: [],
     },
     mutations: {
-        SET_ONGLETS_LIST (state, ongletsList) {
+        SET_ONGLETS_LIST(state, ongletsList) {
             this.state.ongletsList = ongletsList
         },
-        SET_JUMBOTRONS_LIST (state, jumbotronsList) {
+        SET_JUMBOTRONS_LIST(state, jumbotronsList) {
             this.state.jumbotronsList = jumbotronsList
         },
-        SET_AGENCES_LIST (state, agencesList) {
+        SET_AGENCES_LIST(state, agencesList) {
             this.state.agencesList = agencesList
         },
-        SET_ACTIVITIES_LIST (state, activitiesList) {
+        SET_ACTIVITIES_LIST(state, activitiesList) {
             this.state.activitiesList = activitiesList
         },
-        SET_TEAMS_LIST (state, teamsList) {
+        SET_TEAMS_LIST(state, teamsList) {
             this.state.teamsList = teamsList
         },
-        SET_EMPLOYEES_LIST (state, employeesList) {
+        SET_EMPLOYEES_LIST(state, employeesList) {
             this.state.employeesList = employeesList
         },
-        SET_CHANTIERS_LIST (state, chantiersList) {
+        SET_CHANTIERS_LIST(state, chantiersList) {
             this.state.chantiersList = chantiersList
         },
-        SET_ARTICLES_LIST (state, articlesList) {
+        SET_ARTICLES_LIST(state, articlesList) {
             this.state.articlesList = articlesList
         },
         SET_FOOTER_ITEMS_LIST(state, footerItemsList) {
@@ -117,108 +126,95 @@ const store = new Vuex.Store({
             this.state.productsList = productsList
         },
     },
-    actions:{
-        loadOngletsList ({commit}) {
-            axios.get('http://127.0.0.1:8000/ongletsList')
-                .then(ongletsListResponse => {
-                    let ongletsList = ongletsListResponse.data
-                    commit('SET_ONGLETS_LIST', ongletsList)
-                })
+    actions: {
+        loadOngletsList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/ongletsList').then(ongletsListResponse => {
+                let ongletsList = ongletsListResponse.data
+                commit('SET_ONGLETS_LIST', ongletsList)
+            })
         },
-        loadJumbotronsList ({commit}) {
-            axios.get('http://127.0.0.1:8000/jumbotronsList')
-                .then(jumbotronsListResponse => {
-                    let jumbotronsList = jumbotronsListResponse.data
-                    commit('SET_JUMBOTRONS_LIST', jumbotronsList)
-                })
+        loadJumbotronsList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/jumbotronsList').then(jumbotronsListResponse => {
+                let jumbotronsList = jumbotronsListResponse.data
+                commit('SET_JUMBOTRONS_LIST', jumbotronsList)
+            })
         },
-        loadAgencesList ({commit}) {
-            axios.get('http://127.0.0.1:8000/agencesList')
-                .then(agencesListResponse => {
-                    let agencesList = agencesListResponse.data
-                    commit('SET_AGENCES_LIST', agencesList)
-                })
+        loadAgencesList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/agencesList').then(agencesListResponse => {
+                let agencesList = agencesListResponse.data
+                commit('SET_AGENCES_LIST', agencesList)
+            })
         },
-        loadActivitiesList ({commit}) {
-            axios.get('http://127.0.0.1:8000/activitiesList')
-                .then(activitiesListResponse => {
-                    let activitiesList = activitiesListResponse.data
-                    commit('SET_ACTIVITIES_LIST', activitiesList)
-                })
+        loadActivitiesList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/activitiesList').then(activitiesListResponse => {
+                let activitiesList = activitiesListResponse.data
+                commit('SET_ACTIVITIES_LIST', activitiesList)
+            })
         },
-        loadTeamsList ({commit}) {
-            axios.get('http://127.0.0.1:8000/teamsList')
-                .then(teamsListResponse => {
-                    let teamsList = teamsListResponse.data
-                    commit('SET_TEAMS_LIST', teamsList)
-                })
+        loadTeamsList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/teamsList').then(teamsListResponse => {
+                let teamsList = teamsListResponse.data
+                commit('SET_TEAMS_LIST', teamsList)
+            })
         },
-        loadEmployeesList ({commit}) {
-            axios.get('http://127.0.0.1:8000/employeesList')
-                .then(employeesListResponse => {
-                    let employeesList = employeesListResponse.data
-                    commit('SET_EMPLOYEES_LIST', employeesList)
-                })
+        loadEmployeesList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/employeesList').then(employeesListResponse => {
+                let employeesList = employeesListResponse.data
+                commit('SET_EMPLOYEES_LIST', employeesList)
+            })
         },
-        loadChantiersList ({commit}) {
-            axios.get('http://127.0.0.1:8000/chantiersList')
-                .then(chantiersListResponse => {
-                    let chantiersList = chantiersListResponse.data
-                    commit('SET_CHANTIERS_LIST', chantiersList)
-                })
+        loadChantiersList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/chantiersList').then(chantiersListResponse => {
+                let chantiersList = chantiersListResponse.data
+                commit('SET_CHANTIERS_LIST', chantiersList)
+            })
         },
-        loadArticlesList ({commit}) {
-            axios.get('http://127.0.0.1:8000/articlesList')
-                .then(articlesListResponse => {
-                    let articlesList = articlesListResponse.data
-                    commit('SET_ARTICLES_LIST', articlesList)
-                })
+        loadArticlesList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/articlesList').then(articlesListResponse => {
+                let articlesList = articlesListResponse.data
+                commit('SET_ARTICLES_LIST', articlesList)
+            })
         },
-        loadFooterItemsList ({commit}) {
-            axios.get('http://127.0.0.1:8000/footerItemsList')
-                .then(footerItemsListResponse => {
-                    let footerItemsList = footerItemsListResponse.data
-                    commit('SET_FOOTER_ITEMS_LIST', footerItemsList)
-                })
+        loadFooterItemsList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/footerItemsList').then(footerItemsListResponse => {
+                let footerItemsList = footerItemsListResponse.data
+                commit('SET_FOOTER_ITEMS_LIST', footerItemsList)
+            })
         },
-        loadFooterLogosList ({commit}) {
-            axios.get('http://127.0.0.1:8000/footerLogosList')
-                .then(footerLogosListResponse => {
-                    let footerLogosList = footerLogosListResponse.data
-                    commit('SET_FOOTER_LOGOS_LIST', footerLogosList)
-                })
+        loadFooterLogosList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/footerLogosList').then(footerLogosListResponse => {
+                let footerLogosList = footerLogosListResponse.data
+                commit('SET_FOOTER_LOGOS_LIST', footerLogosList)
+            })
         },
-        loadFooterNetworksList ({commit}) {
-            axios.get('http://127.0.0.1:8000/footerNetworksList')
-                .then(footerNetworksListResponse => {
-                    let footerNetworksList = footerNetworksListResponse.data
-                    commit('SET_FOOTER_NETWORKS_LIST', footerNetworksList)
-                })
+        loadFooterNetworksList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/footerNetworksList').then(footerNetworksListResponse => {
+                let footerNetworksList = footerNetworksListResponse.data
+                commit('SET_FOOTER_NETWORKS_LIST', footerNetworksList)
+            })
         },
-        loadContentsList ({commit}) {
-            axios.get('http://127.0.0.1:8000/contentsList')
-                .then(contentsListResponse => {
-                    let contentsList = contentsListResponse.data
-                    commit('SET_CONTENTS_LIST', contentsList)
-                })
+        loadContentsList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/contentsList').then(contentsListResponse => {
+                let contentsList = contentsListResponse.data
+                commit('SET_CONTENTS_LIST', contentsList)
+            })
         },
-        loadProductsList ({commit}) {
-            axios.get('http://127.0.0.1:8000/productsList')
-                .then(productsListResponse => {
-                    let productsList = productsListResponse.data
-                    commit('SET_PRODUCTS_LIST', productsList)
-                })
+        loadProductsList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/productsList').then(productsListResponse => {
+                let productsList = productsListResponse.data
+                commit('SET_PRODUCTS_LIST', productsList)
+            })
         },
     },
-});
+})
 
 import VueMatomo from 'vue-matomo'
 Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
-    host: 'http://127.0.0.1:8000/#',
+    host: process.env.MIX_APP_URL + '/#',
     siteId: 1,
     trackerFileName: 'matomo',
-    trackerUrl: 'http://localhost/matomo/matomo.php',
+    trackerUrl: process.env.MIX_APP_URL + '/matomo/matomo.php',
     router: router,
     enableLinkTracking: true,
     requireConsent: false,
@@ -232,50 +228,42 @@ Vue.use(VueMatomo, {
     // cookieDomain: undefined,
     domains: undefined,
     preInitActions: [],
-    trackSiteSearch: false
-});
+    trackSiteSearch: false,
+})
 
-const app = new Vue({
-    el: '#app',
-    store,
-    router : router,
-    vuetify,
-    created() {
-        this.$store.dispatch('loadJumbotronsList');
-        this.$store.dispatch('loadContentsList');
-        this.$store.dispatch('loadArticlesList');
-        this.$store.dispatch('loadProductsList');
-        this.$store.dispatch('loadAgencesList');
-        this.$store.dispatch('loadActivitiesList');
-        this.$store.dispatch('loadTeamsList');
-        this.$store.dispatch('loadEmployeesList');
-        this.$store.dispatch('loadChantiersList');
-        // if(localStorage.getItem('products')){
-        //     this.productsList = JSON.parse(localStorage.getItem('products'))
-        // }
-    },
-    // watch: {
-    //     productsList : function () {
-    //         localStorage.setItem('products', JSON.stringify(this.productsList))
-    //     }
-    // },
-    computed: {
-        ...mapState([
-            'jumbotronsList',
-            'contentsList',
-            'articlesList',
-            'productsList',
-            'agencesList',
-            'chantiersList',
-            'activitiesList',
-            'teamsList',
-            'employeesList',
-        ]),
-        sliderProductsLimit(){
-            return this.limitSlider ? this.productsList.slice(0,this.limitSlider) : this.productsList
+if ((undefined !== window.front || 'undefined' !== window.front) && 'true' === window.front) {
+    const app = new Vue({
+        el: '#app',
+        store,
+        router: router,
+        vuetify,
+        created() {
+            this.$store.dispatch('loadJumbotronsList')
+            this.$store.dispatch('loadContentsList')
+            this.$store.dispatch('loadArticlesList')
+            this.$store.dispatch('loadProductsList')
+            this.$store.dispatch('loadAgencesList')
+            this.$store.dispatch('loadActivitiesList')
+            this.$store.dispatch('loadTeamsList')
+            this.$store.dispatch('loadEmployeesList')
+            this.$store.dispatch('loadChantiersList')
+            // if(localStorage.getItem('products')){
+            //     this.productsList = JSON.parse(localStorage.getItem('products'))
+            // }
         },
-        sliderArticlesLimit(){
-            return this.limitArticle ? this.articlesList.slice(0,this.limitArticle) : this.articlesList
+        // watch: {
+        //     productsList : function () {
+        //         localStorage.setItem('products', JSON.stringify(this.productsList))
+        //     }
+        // },
+        computed: {
+            ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList']),
+            sliderProductsLimit() {
+                return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
+            },
+            sliderArticlesLimit() {
+                return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
+            },
         },
-    }
-});
+    })
+}

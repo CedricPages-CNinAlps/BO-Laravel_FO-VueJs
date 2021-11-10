@@ -2,11 +2,7 @@
     <div class="jumbotron-article">
         <v-row dense>
             <v-col>
-                <v-img flex
-                    class="img white--text align-end"
-                    :src="img"
-                    :alt="alt"
-                >
+                <v-img flex class="img white--text align-end" :src="img" :alt="alt">
                     <v-container fill-height>
                         <v-layout>
                             <v-flex class="title">
@@ -22,22 +18,21 @@
 
 <script>
 export default {
-    name: "JumbotronArticle",
+    name: 'JumbotronArticle',
     props: {
         img: String,
         alt: String,
-        articleTitle: String
-    }
+        articleTitle: String,
+    },
 }
 </script>
 
 <style lang="scss" scoped>
-
 .jumbotron-article {
     background-position: center;
     background-size: cover;
 
-    .title{
+    .title {
         justify-content: center !important;
     }
 
@@ -48,8 +43,7 @@ export default {
     }
 
     .img {
-        max-height: 250px
+        max-height: 250px;
     }
 }
-
 </style>
