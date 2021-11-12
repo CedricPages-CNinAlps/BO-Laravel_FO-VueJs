@@ -6,18 +6,18 @@ use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Auth\RegisteredUserController;
+//use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
-use Spatie\Honeypot\ProtectAgainstSpam;
+//use Spatie\Honeypot\ProtectAgainstSpam;
 
-Route::get('mocdeedcom/register', [RegisteredUserController::class, 'create'])
-    ->middleware('guest')
-    ->name('register');
-
-Route::post('mocdeedcom/register', [RegisteredUserController::class, 'store'])
-    ->middleware(['guest', ProtectAgainstSpam::class]);
+//Route::get('mocdeedcom/register', [RegisteredUserController::class, 'create'])
+//    ->middleware('guest')
+//    ->name('register');
+//
+//Route::post('mocdeedcom/register', [RegisteredUserController::class, 'store'])
+//    ->middleware(['guest', ProtectAgainstSpam::class]);
 
 Route::get('login', [AuthenticatedSessionController::class, 'create'])
     ->middleware('guest')
