@@ -26071,7 +26071,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _mdi_font_css_materialdesignicons_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @mdi/font/css/materialdesignicons.css */ "./node_modules/@mdi/font/css/materialdesignicons.css");
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
@@ -26117,16 +26118,123 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'Header',
-  // data: () => ({
-  //     ongletsList: {}
-  // }),
+  data: function data() {
+    return {
+      //     ongletsList: {}
+      drawer: false,
+      icons: {
+        iconfont: 'mdi' // default - only for display purposes
+
+      }
+    };
+  },
   mounted: function mounted() {
     this.$store.dispatch('loadOngletsList');
   },
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_0__.mapState)(['ongletsList'])) // created() {
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(['ongletsList'])) // created() {
   //     axios.all([
   //         axios.get('http://127.0.0.1:8000/ongletsList')
   //     ])
@@ -27216,7 +27324,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 224px;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  width: 120px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11a84b !important;\n  background-color: #00a12c2a;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AAmEA;EACI,iBAAA;AAlEJ;AAqEA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,YAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;AAlEJ;AAoEI;EACI,8BAAA;EACA,mBAAA;EACA,yBAAA;EACA,2BAAA;EACA,aAAA;AAlER;AAqEI;EACI,6BAAA;AAnER","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    max-height: 224px;\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    width: 120px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    :hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 224px;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11a84b !important;\n  background-color: #00a12c2a;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 640px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AA2KA;EACI,iBAAA;AA1KJ;AA6KA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;AA1KJ;AA4KI;EACI,8BAAA;EACA,mBAAA;EACA,yBAAA;EACA,2BAAA;EACA,aAAA;AA1KR;AA6KI;EACI,6BAAA;AA3KR;AA+KA;EACI,gBAAA;EACJ,aAAA;EACI,mBAAA;EACA,sBAAA;EACA,qBAAA;AA5KJ;AA+KA;EACI,aAAA;AA5KJ;AA+KA;AAEI;IAEI,cAAA;AA9KN;AAiLE;IACI,aAAA;AA9KN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    max-height: 224px;\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    :hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar{\n    margin-top:20px;\ndisplay: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon{\n    display: none;\n}\n\n@media (max-width: 640px)\n{\n    .burger-icon\n    {\n        display: block;\n    }\n\n    .navigation{\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -67465,79 +67573,167 @@ var render = function () {
     { staticClass: "header" },
     [
       _c(
-        "v-app-bar",
-        {
-          attrs: { "shrink-on-scroll": "", "max-height": "222" },
-          scopedSlots: _vm._u([
-            {
-              key: "extension",
-              fn: function () {
-                return [
-                  _c(
-                    "v-tabs",
-                    [
-                      _c("v-spacer"),
-                      _vm._v(" "),
-                      _vm._l(_vm.ongletsList, function (tab) {
-                        return _c(
-                          "router-link",
-                          {
-                            key: tab.id,
-                            staticClass: "navigation",
-                            attrs: { to: tab.route },
-                          },
-                          [
-                            _c("v-tab", {
-                              domProps: { textContent: _vm._s(tab.onglet) },
-                            }),
-                          ],
-                          1
-                        )
-                      }),
-                      _vm._v(" "),
-                      _c("v-spacer"),
-                    ],
-                    2
-                  ),
-                ]
-              },
-              proxy: true,
-            },
-          ]),
-        },
+        "v-container",
         [
           _c(
-            "v-container",
+            "v-row",
+            {
+              staticStyle: { "flex-wrap": "wrap" },
+              attrs: { "no-gutters": "" },
+            },
             [
               _c(
-                "v-row",
+                "v-col",
                 {
-                  staticStyle: { "flex-wrap": "wrap" },
-                  attrs: { "no-gutters": "" },
+                  staticClass: "flex-grow-0 flex-shrink-0",
+                  staticStyle: { "min-width": "100px" },
                 },
                 [
                   _c(
-                    "v-col",
-                    {
-                      staticClass: "flex-grow-0 flex-shrink-0",
-                      staticStyle: { "min-width": "100px" },
-                      attrs: { cols: "2" },
-                    },
+                    "router-link",
+                    { attrs: { to: "/" } },
                     [
+                      _c("v-img", {
+                        staticClass: "shrink",
+                        attrs: {
+                          alt: "Groupe MO Logo",
+                          contain: "",
+                          src: "/assets/logos/Groupe_MO.png",
+                          transition: "scale-transition",
+                          width: "150",
+                        },
+                      }),
+                    ],
+                    1
+                  ),
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c("v-col", {
+                staticClass: "flex-grow-1 flex-shrink-0",
+                staticStyle: { "min-width": "100px", "max-width": "100%" },
+                attrs: { cols: "1" },
+              }),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                {
+                  staticClass: "flex-grow-0 flex-shrink-1",
+                  staticStyle: { "min-width": "100px" },
+                },
+                [
+                  _c(
+                    "router-link",
+                    { attrs: { to: "/agences" } },
+                    [
+                      _c("v-img", {
+                        staticClass: "shrink",
+                        attrs: {
+                          alt: "Localisation agences Groupe MO",
+                          contain: "",
+                          src: "/assets/icons/meeting-point.svg",
+                          transition: "scale-transition",
+                          width: "130",
+                        },
+                      }),
+                    ],
+                    1
+                  ),
+                ],
+                1
+              ),
+            ],
+            1
+          ),
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-toolbar",
+        { staticClass: "nav-toolbar", attrs: { flat: "", app: "" } },
+        [
+          _c("v-app-bar-nav-icon", {
+            staticClass: "green--text burger-icon",
+            attrs: { "x-large": "" },
+            on: {
+              click: function ($event) {
+                _vm.drawer = !_vm.drawer
+              },
+            },
+          }),
+          _vm._v(" "),
+          _c("v-spacer"),
+          _vm._v(" "),
+          _vm._l(_vm.ongletsList, function (tab) {
+            return _c("v-btn", {
+              key: tab.id,
+              staticClass: "navigation",
+              attrs: { flat: "", color: "light", to: tab.route },
+              domProps: { textContent: _vm._s(tab.onglet) },
+            })
+          }),
+          _vm._v(" "),
+          _c("v-spacer"),
+        ],
+        2
+      ),
+      _vm._v(" "),
+      _c(
+        "v-toolbar",
+        {
+          staticClass: "hidden-sm-and-up",
+          attrs: { flat: "", light: "", color: "white darken-3" },
+        },
+        [
+          _c("v-spacer"),
+          _vm._v(" "),
+          _c(
+            "v-dialog",
+            {
+              attrs: {
+                fullscreen: "",
+                "hide-overlay": "",
+                transition: "dialog-bottom-transition",
+              },
+              model: {
+                value: _vm.drawer,
+                callback: function ($$v) {
+                  _vm.drawer = $$v
+                },
+                expression: "drawer",
+              },
+            },
+            [
+              _c("v-app-bar-nav-icon", {
+                attrs: { slot: "activator", dark: "" },
+                slot: "activator",
+              }),
+              _vm._v(" "),
+              _c(
+                "v-card",
+                [
+                  _c(
+                    "v-toolbar",
+                    { attrs: { flat: "", color: "light darken-2" } },
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
                       _c(
-                        "router-link",
-                        { attrs: { to: "/" } },
-                        [
-                          _c("v-img", {
-                            staticClass: "shrink mr-2",
-                            attrs: {
-                              alt: "Groupe MO Logo",
-                              contain: "",
-                              src: "/assets/logos/Groupe_MO.png",
-                              transition: "scale-transition",
-                              width: "150",
+                        "v-btn",
+                        {
+                          attrs: { icon: "" },
+                          nativeOn: {
+                            click: function ($event) {
+                              _vm.drawer = !_vm.drawer
                             },
-                          }),
+                          },
+                        },
+                        [
+                          _c("v-icon", { attrs: { "x-large": "" } }, [
+                            _vm._v("mdi-close"),
+                          ]),
                         ],
                         1
                       ),
@@ -67545,34 +67741,33 @@ var render = function () {
                     1
                   ),
                   _vm._v(" "),
-                  _c("v-col", {
-                    staticClass: "flex-grow-1 flex-shrink-0",
-                    staticStyle: { "min-width": "100px", "max-width": "100%" },
-                    attrs: { cols: "1" },
-                  }),
-                  _vm._v(" "),
                   _c(
-                    "v-col",
-                    {
-                      staticClass: "flex-grow-0 flex-shrink-1",
-                      staticStyle: { "min-width": "100px" },
-                      attrs: { cols: "2" },
-                    },
+                    "v-list",
                     [
                       _c(
-                        "router-link",
-                        { attrs: { to: "/agences" } },
+                        "v-list-item-title",
                         [
-                          _c("v-img", {
-                            staticClass: "shrink mr-2",
-                            attrs: {
-                              alt: "Localisation agences Groupe MO",
-                              contain: "",
-                              src: "/assets/icons/meeting-point.svg",
-                              transition: "scale-transition",
-                              width: "130",
-                            },
-                          }),
+                          _c(
+                            "v-list-item-content",
+                            _vm._l(_vm.ongletsList, function (tab) {
+                              return _c("v-btn", {
+                                key: tab.id,
+                                staticStyle: { margin: "10px" },
+                                attrs: {
+                                  flat: "",
+                                  color: "light",
+                                  to: tab.route,
+                                },
+                                domProps: { textContent: _vm._s(tab.onglet) },
+                                nativeOn: {
+                                  click: function ($event) {
+                                    _vm.drawer = !_vm.drawer
+                                  },
+                                },
+                              })
+                            }),
+                            1
+                          ),
                         ],
                         1
                       ),
