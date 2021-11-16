@@ -29,7 +29,8 @@
                    class="nav-toolbar"
         >
             <!--MENU DESKTOP-->
-            <v-app-bar-nav-icon @click=" drawer = !drawer " x-large class="green--text burger-icon"></v-app-bar-nav-icon>
+            <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
+                                class="green--text burger-icon"></v-app-bar-nav-icon>
             <v-spacer></v-spacer>
             <v-btn flat color="light"
                    class="navigation"
@@ -77,11 +78,19 @@
                         </v-btn>
                     </v-toolbar>
 
+                    <router-link to="/"
+                                 class="logo-mobile">
+                        <v-img @click.native="drawer = !drawer"
+                               alt="Groupe MO Logo" contain
+                               src="/assets/logos/Groupe_MO.png"
+                               transition="scale-transition" width="100"/>
+                    </router-link>
+
                     <v-list>
                         <v-list-item-title>
                             <v-list-item-content>
                                 <v-btn style="margin: 10px"
-                                    flat color="light"
+                                       flat color="light"
                                        @click.native="drawer = !drawer"
                                        v-for="tab in ongletsList"
                                        :key="tab.id"
@@ -198,26 +207,29 @@ export default {
     }
 }
 
-.nav-toolbar{
-    margin-top:20px;
-display: flex;
+.nav-toolbar {
+    margin-top: 20px;
+    display: flex;
     align-items: center;
     flex-direction: column;
     align-content: center;
 }
 
-.burger-icon{
+.burger-icon {
     display: none;
 }
 
-@media (max-width: 640px)
-{
-    .burger-icon
-    {
+.logo-mobile{
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    .burger-icon {
         display: block;
     }
 
-    .navigation{
+    .navigation {
         display: none;
     }
 }

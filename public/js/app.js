@@ -26217,6 +26217,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -26569,7 +26578,7 @@ var routes = [{
   component: (__webpack_require__(/*! ./components/Agences.vue */ "./resources/js/components/Agences.vue")["default"]),
   name: 'agences'
 }, {
-  path: '/contact',
+  path: '/contact-prenons-un-cafe',
   component: (__webpack_require__(/*! ./components/FormulaireContact.vue */ "./resources/js/components/FormulaireContact.vue")["default"]),
   name: 'contact'
 }, {
@@ -27324,7 +27333,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 224px;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11a84b !important;\n  background-color: #00a12c2a;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 640px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AA2KA;EACI,iBAAA;AA1KJ;AA6KA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;AA1KJ;AA4KI;EACI,8BAAA;EACA,mBAAA;EACA,yBAAA;EACA,2BAAA;EACA,aAAA;AA1KR;AA6KI;EACI,6BAAA;AA3KR;AA+KA;EACI,gBAAA;EACJ,aAAA;EACI,mBAAA;EACA,sBAAA;EACA,qBAAA;AA5KJ;AA+KA;EACI,aAAA;AA5KJ;AA+KA;AAEI;IAEI,cAAA;AA9KN;AAiLE;IACI,aAAA;AA9KN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    max-height: 224px;\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    :hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar{\n    margin-top:20px;\ndisplay: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon{\n    display: none;\n}\n\n@media (max-width: 640px)\n{\n    .burger-icon\n    {\n        display: block;\n    }\n\n    .navigation{\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 224px;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11a84b !important;\n  background-color: #00a12c2a;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n.logo-mobile[data-v-b1ad695e] {\n  flex-wrap: wrap;\n  justify-content: center;\n}\n@media (max-width: 640px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AAoLA;EACI,iBAAA;AAnLJ;AAsLA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;AAnLJ;AAqLI;EACI,8BAAA;EACA,mBAAA;EACA,yBAAA;EACA,2BAAA;EACA,aAAA;AAnLR;AAsLI;EACI,6BAAA;AApLR;AAwLA;EACI,gBAAA;EACA,aAAA;EACA,mBAAA;EACA,sBAAA;EACA,qBAAA;AArLJ;AAwLA;EACI,aAAA;AArLJ;AAwLA;EACI,eAAA;EACA,uBAAA;AArLJ;AAwLA;AACI;IACI,cAAA;AArLN;AAwLE;IACI,aAAA;AArLN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    max-height: 224px;\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    :hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar {\n    margin-top: 20px;\n    display: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon {\n    display: none;\n}\n\n.logo-mobile{\n    flex-wrap: wrap;\n    justify-content: center;\n}\n\n@media (max-width: 640px) {\n    .burger-icon {\n        display: block;\n    }\n\n    .navigation {\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -67737,6 +67746,28 @@ var render = function () {
                         ],
                         1
                       ),
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "router-link",
+                    { staticClass: "logo-mobile", attrs: { to: "/" } },
+                    [
+                      _c("v-img", {
+                        attrs: {
+                          alt: "Groupe MO Logo",
+                          contain: "",
+                          src: "/assets/logos/Groupe_MO.png",
+                          transition: "scale-transition",
+                          width: "100",
+                        },
+                        nativeOn: {
+                          click: function ($event) {
+                            _vm.drawer = !_vm.drawer
+                          },
+                        },
+                      }),
                     ],
                     1
                   ),
