@@ -1,5 +1,5 @@
 <template>
-    <v-app id="agency">
+    <div id="agency">
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -19,10 +19,10 @@
                 :title="content.titre_h2"
             />
 
-            <BlocMap :agencies="agencesList" :chantiers="chantiersList" />
+            <BlocMap :agencies="agencesList" :chantiers="chantiersList"/>
         </v-container>
 
-        <LightJumbotron sub-title="Où nous trouver" />
+        <LightJumbotron sub-title="Où nous trouver"/>
 
         <v-container class="section-agency">
             <BlocContent
@@ -49,16 +49,17 @@
                 :agency-tel="agence.phone"
                 :agency-mail="agence.mail"
             />
-        </v-container>
 
-        <BlocContent
-            v-for="content in contentsList"
-            :key="content.titre_h2"
-            v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
-            :content="content.content"
-            :title="content.titre_h2"
-        />
-    </v-app>
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
+
+        </v-container>
+    </div>
 </template>
 
 <script>
@@ -66,12 +67,12 @@ import BlocAgenceDetail from './subcomponents/BlocAgenceDetail'
 import BlocMap from './subcomponents/BlocMap'
 import Jumbotron from './subcomponents/Jumbotron'
 import LightJumbotron from './subcomponents/LightJumbotron'
-import { mapState } from 'vuex'
+import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 
 export default {
     name: 'Agences',
-    components: { BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron },
+    components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
         idPage: 5,
     }),

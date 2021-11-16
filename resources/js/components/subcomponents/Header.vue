@@ -1,5 +1,5 @@
 <template>
-    <v-app class="header">
+    <div class="header">
 
         <v-container>
             <v-row no-gutters style="flex-wrap: wrap">
@@ -29,40 +29,26 @@
                    class="nav-toolbar"
         >
             <!--MENU DESKTOP-->
-            <v-app-bar-nav-icon @click=" drawer = !drawer " x-large class="green--text burger-icon"></v-app-bar-nav-icon>
+            <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
+                                class="green--text burger-icon"></v-app-bar-nav-icon>
             <v-spacer></v-spacer>
             <v-btn flat color="light"
                    class="navigation"
                    v-for="tab in ongletsList"
                    :key="tab.id"
                    :to="tab.route"
-                   v-text="tab.onglet">
+            >
+                <v-icon
+                    color="#079e39"
+                    class="pr-5"
+                >
+                    {{ tab.icon }}
+                </v-icon>
+                {{ tab.onglet }}
                 <!--                    <span>Sign Out</span>-->
             </v-btn>
             <v-spacer></v-spacer>
         </v-toolbar>
-
-        <!--            <v-navigation-drawer app v-model="drawer" class="indigo">-->
-        <!--                <p>test</p>-->
-        <!--            </v-navigation-drawer>-->
-
-        <!--        <v-layout row justify-center>-->
-
-        <!--&lt;!&ndash;            MENU DESKTOP&ndash;&gt;-->
-        <!--            <v-toolbar flat light color="white darken-1" class="hidden-xs-and-down">-->
-        <!--                <v-spacer></v-spacer>-->
-        <!--                <v-toolbar-items>-->
-        <!--                    <v-btn-->
-        <!--                        v-for="tab in ongletsList"-->
-        <!--                        :key="tab.id"-->
-        <!--                        :to="tab.route"-->
-        <!--                        v-text="tab.onglet"-->
-        <!--                        flat-->
-        <!--                    ></v-btn>-->
-        <!--                </v-toolbar-items>-->
-        <!--                <v-spacer></v-spacer>-->
-        <!--            </v-toolbar>-->
-
 
         <!--            MENU MOBILE-->
         <v-toolbar flat light color="white darken-3" class="hidden-sm-and-up">
@@ -77,16 +63,31 @@
                         </v-btn>
                     </v-toolbar>
 
+                    <router-link to="/">
+                        <v-img
+                            @click.native="drawer = !drawer"
+                            alt="Groupe MO Logo" class="shrink"
+                            contain src="/assets/logos/Groupe_MO.png"
+                            transition="scale-transition" width="100"></v-img>
+                    </router-link>
+
                     <v-list>
                         <v-list-item-title>
                             <v-list-item-content>
                                 <v-btn style="margin: 10px"
-                                    flat color="light"
+                                       flat color="light"
                                        @click.native="drawer = !drawer"
                                        v-for="tab in ongletsList"
                                        :key="tab.id"
-                                       :to="tab.route"
-                                       v-text="tab.onglet">
+                                       :to="tab.route">
+                                    <v-icon
+                                        right
+                                        color="#079e39"
+                                        class="pr-5"
+                                    >
+                                        {{ tab.icon }}
+                                    </v-icon>
+                                    {{ tab.onglet }}
                                     <!--                    <span>Sign Out</span>-->
                                 </v-btn>
                             </v-list-item-content>
@@ -97,43 +98,7 @@
 
         </v-toolbar>
 
-        <!--        </v-layout>-->
-
-        <!--        <v-app-bar shrink-on-scroll max-height="222">-->
-        <!--            <v-container>-->
-        <!--                <v-row no-gutters style="flex-wrap: wrap">-->
-        <!--                    <v-col cols="2" style="min-width: 100px" class="flex-grow-0 flex-shrink-0">-->
-        <!--                        <router-link to="/">-->
-        <!--                            <v-img alt="Groupe MO Logo" class="shrink mr-2" contain src="/assets/logos/Groupe_MO.png" transition="scale-transition" width="150" />-->
-        <!--                        </router-link>-->
-        <!--                    </v-col>-->
-        <!--                    <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"> </v-col>-->
-        <!--                    <v-col cols="2" style="min-width: 100px" class="flex-grow-0 flex-shrink-1">-->
-        <!--                        <router-link to="/agences">-->
-        <!--                            <v-img-->
-        <!--                                alt="Localisation agences Groupe MO"-->
-        <!--                                class="shrink mr-2"-->
-        <!--                                contain-->
-        <!--                                src="/assets/icons/meeting-point.svg"-->
-        <!--                                transition="scale-transition"-->
-        <!--                                width="130"-->
-        <!--                            />-->
-        <!--                        </router-link>-->
-        <!--                    </v-col>-->
-        <!--                </v-row>-->
-        <!--            </v-container>-->
-
-        <!--            <template v-slot:extension>-->
-        <!--                <v-tabs>-->
-        <!--                    <v-spacer></v-spacer>-->
-        <!--                    <router-link class="navigation" v-for="tab in ongletsList" :key="tab.id" :to="tab.route">-->
-        <!--                        <v-tab v-text="tab.onglet"> </v-tab>-->
-        <!--                    </router-link>-->
-        <!--                    <v-spacer></v-spacer>-->
-        <!--                </v-tabs>-->
-        <!--            </template>-->
-        <!--        </v-app-bar>-->
-    </v-app>
+    </div>
 </template>
 
 <script>
@@ -170,7 +135,7 @@ export default {
 
 <style lang="scss" scoped>
 .header {
-    max-height: 224px;
+    /*max-height: 224px;*/
 }
 
 .navigation {
@@ -185,39 +150,37 @@ export default {
     text-decoration: none;
     background-color: transparent;
 
-    :hover {
+    /*:hover {
         border-radius: 30% 40% 50% 70%;
         border: solid 0.5px;
         color: #11a84b !important;
         background-color: #00a12c2a;
         padding: 10px;
-    }
+    }*/
 
     .btn-navigation {
         background-color: transparent;
     }
 }
 
-.nav-toolbar{
-    margin-top:20px;
-display: flex;
+.nav-toolbar {
+    margin-top: 20px;
+    display: flex;
     align-items: center;
     flex-direction: column;
     align-content: center;
 }
 
-.burger-icon{
+.burger-icon {
     display: none;
 }
 
-@media (max-width: 640px)
-{
-    .burger-icon
-    {
+@media (max-width: 1315px) {
+    .burger-icon {
         display: block;
     }
 
-    .navigation{
+    .navigation {
         display: none;
     }
 }

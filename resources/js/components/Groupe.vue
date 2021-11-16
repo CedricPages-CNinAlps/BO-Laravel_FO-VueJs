@@ -1,5 +1,5 @@
 <template>
-    <v-app id="groupe" class="le-groupe">
+    <div id="groupe" class="le-groupe">
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -56,7 +56,7 @@
                 :agencyAlt="agence.alt"
             />
         </v-container>
-    </v-app>
+    </div>
 </template>
 
 <script>

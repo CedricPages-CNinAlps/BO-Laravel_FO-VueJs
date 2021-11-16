@@ -1,5 +1,5 @@
 <template>
-    <v-app id="home">
+    <div id="home">
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -10,17 +10,19 @@
             :content="jumbo.content"
         />
 
-        <Slider class="slider" :products="sliderProductsLimit" />
+        <v-container>
+            <Slider class="slider" :products="sliderProductsLimit"/>
 
-        <BlocContent
-            v-for="content in contentsList"
-            :key="content.titre_h2"
-            v-if="content.header_onglets_id === idPage && content.position === 'top'"
-            :content="content.content"
-            :title="content.titre_h2"
-        />
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'top'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
+        </v-container>
 
-        <LightJumbotron sub-title="Nos derniers actualité" />
+        <LightJumbotron sub-title="Nos derniers actualité"/>
 
         <v-container class="section-articles">
             <BlocArticleSynthese
@@ -36,35 +38,37 @@
             />
         </v-container>
 
-        <BlocContent
-            v-for="content in contentsList"
-            :key="content.titre_h2"
-            v-if="content.header_onglets_id === idPage && content.position === 'center'"
-            :content="content.content"
-            :title="content.titre_h2"
-        />
+        <v-container>
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'center'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
 
-        <BlocContent
-            v-for="content in contentsList"
-            :key="content.titre_h2"
-            v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
-            :content="content.content"
-            :title="content.titre_h2"
-        />
-    </v-app>
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
+        </v-container>
+    </div>
 </template>
 
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
 import LightJumbotron from './subcomponents/LightJumbotron'
-import { mapState } from 'vuex'
+import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 import Slider from './subcomponents/Slider'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 
 export default {
     name: 'Home',
-    components: { Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese },
+    components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese},
     data: () => ({
         idPage: 1,
         limitSlider: 4,

@@ -1,5 +1,5 @@
 <template>
-    <v-app id="contact" scoped>
+    <div id="contact" scoped>
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -88,7 +88,7 @@
                 <div v-if="success" class="alert alert-success mt-3">Votre message a été envoyé.</div>
             </v-form>
         </v-container>
-    </v-app>
+    </div>
 </template>
 
 <script>

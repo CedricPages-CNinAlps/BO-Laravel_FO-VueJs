@@ -1,8 +1,8 @@
 <template>
-    <v-container>
+    <div>
         <h3 class="text-h3 active mb-1 py-2 transition-swing" v-html="title"></h3>
         <p class="text-justify py-4" v-html="content"></p>
-    </v-container>
+    </div>
 </template>
 
 <script>

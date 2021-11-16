@@ -24660,6 +24660,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 
@@ -24772,6 +24773,10 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
 //
 //
 //
@@ -25239,6 +25244,10 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
 //
 //
 //
@@ -26182,42 +26191,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -26570,7 +26543,7 @@ var routes = [{
   component: (__webpack_require__(/*! ./components/Agences.vue */ "./resources/js/components/Agences.vue")["default"]),
   name: 'agences'
 }, {
-  path: '/contact',
+  path: '/contact-prenons-un-cafe',
   component: (__webpack_require__(/*! ./components/FormulaireContact.vue */ "./resources/js/components/FormulaireContact.vue")["default"]),
   name: 'contact'
 }, {
@@ -26920,7 +26893,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".section-agency[data-v-555d29f2] {\n  display: flex;\n  flex-wrap: wrap;\n  flex-direction: row;\n  justify-content: space-between;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/Agences.vue"],"names":[],"mappings":"AA0FA;EACI,aAAA;EACA,eAAA;EACA,mBAAA;EACA,8BAAA;AAzFJ","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.section-agency {\n    display: flex;\n    flex-wrap: wrap;\n    flex-direction: row;\n    justify-content: space-between;\n}\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".section-agency[data-v-555d29f2] {\n  display: flex;\n  flex-wrap: wrap;\n  flex-direction: row;\n  justify-content: space-between;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/Agences.vue"],"names":[],"mappings":"AA2FA;EACI,aAAA;EACA,eAAA;EACA,mBAAA;EACA,8BAAA;AA1FJ","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.section-agency {\n    display: flex;\n    flex-wrap: wrap;\n    flex-direction: row;\n    justify-content: space-between;\n}\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -26974,7 +26947,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".section-produits[data-v-09ac1a0e] {\n  display: flex;\n  flex-wrap: wrap;\n  flex-direction: row;\n  justify-content: space-between;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/Catalogue.vue"],"names":[],"mappings":"AA6DA;EACI,aAAA;EACA,eAAA;EACA,mBAAA;EACA,8BAAA;AA5DJ","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.section-produits {\n    display: flex;\n    flex-wrap: wrap;\n    flex-direction: row;\n    justify-content: space-between;\n}\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".section-produits[data-v-09ac1a0e] {\n  display: flex;\n  flex-wrap: wrap;\n  flex-direction: row;\n  justify-content: space-between;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/Catalogue.vue"],"names":[],"mappings":"AAiEA;EACI,aAAA;EACA,eAAA;EACA,mBAAA;EACA,8BAAA;AAhEJ","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.section-produits {\n    display: flex;\n    flex-wrap: wrap;\n    flex-direction: row;\n    justify-content: space-between;\n}\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -27055,7 +27028,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".section-articles[data-v-f2b6376c] {\n  display: flex;\n  flex-wrap: wrap;\n  flex-direction: row;\n  justify-content: space-between;\n}\n.slider[data-v-f2b6376c] {\n  padding-bottom: 40px;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/Home.vue"],"names":[],"mappings":"AA6FA;EACI,aAAA;EACA,eAAA;EACA,mBAAA;EACA,8BAAA;AA5FJ;AA+FA;EACI,oBAAA;AA5FJ","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.section-articles {\n    display: flex;\n    flex-wrap: wrap;\n    flex-direction: row;\n    justify-content: space-between;\n}\n\n.slider {\n    padding-bottom: 40px;\n}\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".section-articles[data-v-f2b6376c] {\n  display: flex;\n  flex-wrap: wrap;\n  flex-direction: row;\n  justify-content: space-between;\n}\n.slider[data-v-f2b6376c] {\n  padding-bottom: 40px;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/Home.vue"],"names":[],"mappings":"AAiGA;EACI,aAAA;EACA,eAAA;EACA,mBAAA;EACA,8BAAA;AAhGJ;AAmGA;EACI,oBAAA;AAhGJ","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.section-articles {\n    display: flex;\n    flex-wrap: wrap;\n    flex-direction: row;\n    justify-content: space-between;\n}\n\n.slider {\n    padding-bottom: 40px;\n}\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -27325,7 +27298,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 224px;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11a84b !important;\n  background-color: #00a12c2a;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 640px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AA4KA;EACI,iBAAA;AA3KJ;AA8KA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;AA3KJ;AA6KI;EACI,8BAAA;EACA,mBAAA;EACA,yBAAA;EACA,2BAAA;EACA,aAAA;AA3KR;AA8KI;EACI,6BAAA;AA5KR;AAgLA;EACI,gBAAA;EACJ,aAAA;EACI,mBAAA;EACA,sBAAA;EACA,qBAAA;AA7KJ;AAgLA;EACI,aAAA;AA7KJ;AAgLA;AAEI;IAEI,cAAA;AA/KN;AAkLE;IACI,aAAA;AA/KN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    max-height: 224px;\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    :hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar{\n    margin-top:20px;\ndisplay: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon{\n    display: none;\n}\n\n@media (max-width: 640px)\n{\n    .burger-icon\n    {\n        display: block;\n    }\n\n    .navigation{\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  /*max-height: 224px;*/\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n  /*:hover {\n      border-radius: 30% 40% 50% 70%;\n      border: solid 0.5px;\n      color: #11a84b !important;\n      background-color: #00a12c2a;\n      padding: 10px;\n  }*/\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 1315px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AAwIA;EACI,qBAAA;AAvIJ;AA0IA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;EAEA;;;;;;IAAA;AAlIJ;AA0II;EACI,6BAAA;AAxIR;AA4IA;EACI,gBAAA;EACA,aAAA;EACA,mBAAA;EACA,sBAAA;EACA,qBAAA;AAzIJ;AA4IA;EACI,aAAA;AAzIJ;AA4IA;AACI;IACI,cAAA;AAzIN;AA4IE;IACI,aAAA;AAzIN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    /*max-height: 224px;*/\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    /*:hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }*/\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar {\n    margin-top: 20px;\n    display: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon {\n    display: none;\n}\n\n@media (max-width: 1315px) {\n    .burger-icon {\n        display: block;\n    }\n\n    .navigation {\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -64880,7 +64853,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { attrs: { id: "actualite" } },
     [
       _vm._l(_vm.jumbotronsList, function (jumbo) {
@@ -64956,7 +64929,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { attrs: { id: "agency" } },
     [
       _vm._l(_vm.jumbotronsList, function (jumbo) {
@@ -65029,19 +65002,19 @@ var render = function () {
               },
             })
           }),
+          _vm._v(" "),
+          _vm._l(_vm.contentsList, function (content) {
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "bottom"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 },
+                })
+              : _vm._e()
+          }),
         ],
         2
       ),
-      _vm._v(" "),
-      _vm._l(_vm.contentsList, function (content) {
-        return content.header_onglets_id === _vm.idPage &&
-          content.position === "bottom"
-          ? _c("BlocContent", {
-              key: content.titre_h2,
-              attrs: { content: content.content, title: content.titre_h2 },
-            })
-          : _vm._e()
-      }),
     ],
     2
   )
@@ -65070,7 +65043,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { staticClass: "article" },
     [
       _c("JumbotronArticle", {
@@ -65164,7 +65137,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { attrs: { id: "catalogue" } },
     [
       _vm._l(_vm.jumbotronsList, function (jumbo) {
@@ -65181,15 +65154,19 @@ var render = function () {
           : _vm._e()
       }),
       _vm._v(" "),
-      _vm._l(_vm.contentsList, function (content) {
-        return content.header_onglets_id === _vm.idPage &&
-          content.position === "top"
-          ? _c("BlocContent", {
-              key: content.titre_h2,
-              attrs: { content: content.content, title: content.titre_h2 },
-            })
-          : _vm._e()
-      }),
+      _c(
+        "v-container",
+        _vm._l(_vm.contentsList, function (content) {
+          return content.header_onglets_id === _vm.idPage &&
+            content.position === "top"
+            ? _c("BlocContent", {
+                key: content.titre_h2,
+                attrs: { content: content.content, title: content.titre_h2 },
+              })
+            : _vm._e()
+        }),
+        1
+      ),
       _vm._v(" "),
       _c(
         "v-container",
@@ -65204,25 +65181,31 @@ var render = function () {
         1
       ),
       _vm._v(" "),
-      _vm._l(_vm.contentsList, function (content) {
-        return content.header_onglets_id === _vm.idPage &&
-          content.position === "center"
-          ? _c("BlocContent", {
-              key: content.titre_h2,
-              attrs: { content: content.content, title: content.titre_h2 },
-            })
-          : _vm._e()
-      }),
-      _vm._v(" "),
-      _vm._l(_vm.contentsList, function (content) {
-        return content.header_onglets_id === _vm.idPage &&
-          content.position === "bottom"
-          ? _c("BlocContent", {
-              key: content.titre_h2,
-              attrs: { content: content.content, title: content.titre_h2 },
-            })
-          : _vm._e()
-      }),
+      _c(
+        "v-container",
+        [
+          _vm._l(_vm.contentsList, function (content) {
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "center"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 },
+                })
+              : _vm._e()
+          }),
+          _vm._v(" "),
+          _vm._l(_vm.contentsList, function (content) {
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "bottom"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 },
+                })
+              : _vm._e()
+          }),
+        ],
+        2
+      ),
     ],
     2
   )
@@ -65251,7 +65234,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { attrs: { id: "contact", scoped: "" } },
     [
       _vm._l(_vm.jumbotronsList, function (jumbo) {
@@ -65772,7 +65755,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { staticClass: "le-groupe", attrs: { id: "groupe" } },
     [
       _vm._l(_vm.jumbotronsList, function (jumbo) {
@@ -65906,7 +65889,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { attrs: { id: "home" } },
     [
       _vm._l(_vm.jumbotronsList, function (jumbo) {
@@ -65923,20 +65906,26 @@ var render = function () {
           : _vm._e()
       }),
       _vm._v(" "),
-      _c("Slider", {
-        staticClass: "slider",
-        attrs: { products: _vm.sliderProductsLimit },
-      }),
-      _vm._v(" "),
-      _vm._l(_vm.contentsList, function (content) {
-        return content.header_onglets_id === _vm.idPage &&
-          content.position === "top"
-          ? _c("BlocContent", {
-              key: content.titre_h2,
-              attrs: { content: content.content, title: content.titre_h2 },
-            })
-          : _vm._e()
-      }),
+      _c(
+        "v-container",
+        [
+          _c("Slider", {
+            staticClass: "slider",
+            attrs: { products: _vm.sliderProductsLimit },
+          }),
+          _vm._v(" "),
+          _vm._l(_vm.contentsList, function (content) {
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "top"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 },
+                })
+              : _vm._e()
+          }),
+        ],
+        2
+      ),
       _vm._v(" "),
       _c("LightJumbotron", {
         attrs: { "sub-title": "Nos derniers actualité" },
@@ -65962,25 +65951,31 @@ var render = function () {
         1
       ),
       _vm._v(" "),
-      _vm._l(_vm.contentsList, function (content) {
-        return content.header_onglets_id === _vm.idPage &&
-          content.position === "center"
-          ? _c("BlocContent", {
-              key: content.titre_h2,
-              attrs: { content: content.content, title: content.titre_h2 },
-            })
-          : _vm._e()
-      }),
-      _vm._v(" "),
-      _vm._l(_vm.contentsList, function (content) {
-        return content.header_onglets_id === _vm.idPage &&
-          content.position === "bottom"
-          ? _c("BlocContent", {
-              key: content.titre_h2,
-              attrs: { content: content.content, title: content.titre_h2 },
-            })
-          : _vm._e()
-      }),
+      _c(
+        "v-container",
+        [
+          _vm._l(_vm.contentsList, function (content) {
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "center"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 },
+                })
+              : _vm._e()
+          }),
+          _vm._v(" "),
+          _vm._l(_vm.contentsList, function (content) {
+            return content.header_onglets_id === _vm.idPage &&
+              content.position === "bottom"
+              ? _c("BlocContent", {
+                  key: content.titre_h2,
+                  attrs: { content: content.content, title: content.titre_h2 },
+                })
+              : _vm._e()
+          }),
+        ],
+        2
+      ),
     ],
     2
   )
@@ -66615,7 +66610,7 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("v-container", [
+  return _c("div", [
     _c("h3", {
       staticClass: "text-h3 active mb-1 py-2 transition-swing",
       domProps: { innerHTML: _vm._s(_vm.title) },
@@ -67570,7 +67565,7 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-app",
+    "div",
     { staticClass: "header" },
     [
       _c(
@@ -67668,17 +67663,29 @@ var render = function () {
           _c("v-spacer"),
           _vm._v(" "),
           _vm._l(_vm.ongletsList, function (tab) {
-            return _c("v-btn", {
-              key: tab.id,
-              staticClass: "navigation",
-              attrs: {
-                flat: "",
-                color: "light",
-                hover: "green",
-                to: tab.route,
+            return _c(
+              "v-btn",
+              {
+                key: tab.id,
+                staticClass: "navigation",
+                attrs: { flat: "", color: "light", to: tab.route },
               },
-              domProps: { textContent: _vm._s(tab.onglet) },
-            })
+              [
+                _c(
+                  "v-icon",
+                  { staticClass: "pr-5", attrs: { color: "#079e39" } },
+                  [
+                    _vm._v(
+                      "\n                " + _vm._s(tab.icon) + "\n            "
+                    ),
+                  ]
+                ),
+                _vm._v(
+                  "\n            " + _vm._s(tab.onglet) + "\n            "
+                ),
+              ],
+              1
+            )
           }),
           _vm._v(" "),
           _c("v-spacer"),
@@ -67748,6 +67755,29 @@ var render = function () {
                   ),
                   _vm._v(" "),
                   _c(
+                    "router-link",
+                    { attrs: { to: "/" } },
+                    [
+                      _c("v-img", {
+                        staticClass: "shrink",
+                        attrs: {
+                          alt: "Groupe MO Logo",
+                          contain: "",
+                          src: "/assets/logos/Groupe_MO.png",
+                          transition: "scale-transition",
+                          width: "100",
+                        },
+                        nativeOn: {
+                          click: function ($event) {
+                            _vm.drawer = !_vm.drawer
+                          },
+                        },
+                      }),
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
                     "v-list",
                     [
                       _c(
@@ -67756,21 +67786,45 @@ var render = function () {
                           _c(
                             "v-list-item-content",
                             _vm._l(_vm.ongletsList, function (tab) {
-                              return _c("v-btn", {
-                                key: tab.id,
-                                staticStyle: { margin: "10px" },
-                                attrs: {
-                                  flat: "",
-                                  color: "light",
-                                  to: tab.route,
-                                },
-                                domProps: { textContent: _vm._s(tab.onglet) },
-                                nativeOn: {
-                                  click: function ($event) {
-                                    _vm.drawer = !_vm.drawer
+                              return _c(
+                                "v-btn",
+                                {
+                                  key: tab.id,
+                                  staticStyle: { margin: "10px" },
+                                  attrs: {
+                                    flat: "",
+                                    color: "light",
+                                    to: tab.route,
+                                  },
+                                  nativeOn: {
+                                    click: function ($event) {
+                                      _vm.drawer = !_vm.drawer
+                                    },
                                   },
                                 },
-                              })
+                                [
+                                  _c(
+                                    "v-icon",
+                                    {
+                                      staticClass: "pr-5",
+                                      attrs: { right: "", color: "#079e39" },
+                                    },
+                                    [
+                                      _vm._v(
+                                        "\n                                    " +
+                                          _vm._s(tab.icon) +
+                                          "\n                                "
+                                      ),
+                                    ]
+                                  ),
+                                  _vm._v(
+                                    "\n                                " +
+                                      _vm._s(tab.onglet) +
+                                      "\n                                "
+                                  ),
+                                ],
+                                1
+                              )
                             }),
                             1
                           ),
