@@ -26217,6 +26217,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -27324,7 +27325,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 224px;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11a84b !important;\n  background-color: #00a12c2a;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 640px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AA2KA;EACI,iBAAA;AA1KJ;AA6KA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;AA1KJ;AA4KI;EACI,8BAAA;EACA,mBAAA;EACA,yBAAA;EACA,2BAAA;EACA,aAAA;AA1KR;AA6KI;EACI,6BAAA;AA3KR;AA+KA;EACI,gBAAA;EACJ,aAAA;EACI,mBAAA;EACA,sBAAA;EACA,qBAAA;AA5KJ;AA+KA;EACI,aAAA;AA5KJ;AA+KA;AAEI;IAEI,cAAA;AA9KN;AAiLE;IACI,aAAA;AA9KN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    max-height: 224px;\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    :hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar{\n    margin-top:20px;\ndisplay: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon{\n    display: none;\n}\n\n@media (max-width: 640px)\n{\n    .burger-icon\n    {\n        display: block;\n    }\n\n    .navigation{\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  max-height: 224px;\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n}\n.navigation[data-v-b1ad695e] :hover {\n  border-radius: 30% 40% 50% 70%;\n  border: solid 0.5px;\n  color: #11a84b !important;\n  background-color: #00a12c2a;\n  padding: 10px;\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 640px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AA4KA;EACI,iBAAA;AA3KJ;AA8KA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;AA3KJ;AA6KI;EACI,8BAAA;EACA,mBAAA;EACA,yBAAA;EACA,2BAAA;EACA,aAAA;AA3KR;AA8KI;EACI,6BAAA;AA5KR;AAgLA;EACI,gBAAA;EACJ,aAAA;EACI,mBAAA;EACA,sBAAA;EACA,qBAAA;AA7KJ;AAgLA;EACI,aAAA;AA7KJ;AAgLA;AAEI;IAEI,cAAA;AA/KN;AAkLE;IACI,aAAA;AA/KN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    max-height: 224px;\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    :hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar{\n    margin-top:20px;\ndisplay: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon{\n    display: none;\n}\n\n@media (max-width: 640px)\n{\n    .burger-icon\n    {\n        display: block;\n    }\n\n    .navigation{\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -67586,7 +67587,7 @@ var render = function () {
                 "v-col",
                 {
                   staticClass: "flex-grow-0 flex-shrink-0",
-                  staticStyle: { "min-width": "100px" },
+                  staticStyle: { "min-width": "120px" },
                 },
                 [
                   _c(
@@ -67620,7 +67621,7 @@ var render = function () {
                 "v-col",
                 {
                   staticClass: "flex-grow-0 flex-shrink-1",
-                  staticStyle: { "min-width": "100px" },
+                  staticStyle: { "min-width": "120px" },
                 },
                 [
                   _c(
@@ -67670,7 +67671,12 @@ var render = function () {
             return _c("v-btn", {
               key: tab.id,
               staticClass: "navigation",
-              attrs: { flat: "", color: "light", to: tab.route },
+              attrs: {
+                flat: "",
+                color: "light",
+                hover: "green",
+                to: tab.route,
+              },
               domProps: { textContent: _vm._s(tab.onglet) },
             })
           }),

@@ -3,14 +3,14 @@
 
         <v-container>
             <v-row no-gutters style="flex-wrap: wrap">
-                <v-col style="min-width: 100px" class="flex-grow-0 flex-shrink-0">
+                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">
                     <router-link to="/">
                         <v-img alt="Groupe MO Logo" class="shrink" contain src="/assets/logos/Groupe_MO.png"
                                transition="scale-transition" width="150"/>
                     </router-link>
                 </v-col>
                 <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"></v-col>
-                <v-col style="min-width: 100px" class="flex-grow-0 flex-shrink-1">
+                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-1">
                     <router-link to="/agences">
                         <v-img
                             alt="Localisation agences Groupe MO"
