@@ -1,5 +1,5 @@
 <template>
-    <v-app class="article">
+    <div class="article">
         <JumbotronArticle :article-title="title" :img="img" :alt="alt" />
 
         <v-container class="article">
@@ -13,7 +13,7 @@
                 <v-btn class="btn-article" type="button" color="#11a84b" text> Retour à notre actualité </v-btn>
             </router-link>
         </v-container>
-    </v-app>
+    </div>
 </template>
 
 <script>
@@ -42,10 +42,6 @@ export default {
 
 <style lang="scss" scoped>
 .article {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
     H2 {
         padding-top: 20px;
         padding-bottom: 20px;

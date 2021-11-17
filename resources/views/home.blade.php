@@ -36,6 +36,9 @@
             padding: 20px;
         }
 
+        #app{
+/*            position: inherit !important;*/
+        }
 
     </style>
 

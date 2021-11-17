@@ -1,5 +1,5 @@
 <template>
-    <v-app id="actualite">
+    <div id="actualite">
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -31,7 +31,7 @@
                 :url-s-e-o="article.urlSEO"
             />
         </v-container>
-    </v-app>
+    </div>
 </template>
 
 <script>

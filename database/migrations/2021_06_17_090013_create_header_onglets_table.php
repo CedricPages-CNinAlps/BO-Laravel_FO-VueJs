@@ -17,6 +17,7 @@ class CreateHeaderOngletsTable extends Migration
             $table->id();
             $table->string('onglet');
             $table->string('route');
+            $table->string('icon');
             $table->timestamps();
         });
     }

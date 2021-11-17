@@ -1,5 +1,5 @@
 <template>
-    <v-app id="contact" scoped>
+    <div id="contact" scoped>
         <Jumbotron
             v-for="jumbo in jumbotronsList"
             :key="jumbo.id"
@@ -174,7 +174,7 @@
                 <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#11a84b"> Envoyer </v-btn>
             </v-form>
         </v-container>
-    </v-app>
+    </div>
 </template>
 
 <script>
