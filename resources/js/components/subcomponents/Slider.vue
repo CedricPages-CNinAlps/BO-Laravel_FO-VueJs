@@ -88,5 +88,21 @@ export default {
     .title-slider {
         padding-top: 60px;
     }
+
+    @media (max-width: 768px) {
+        .display-2 {
+            font-size: 1.5rem !important;
+            line-height: 1.562rem !important;
+        }
+
+        .display-1 {
+            font-size: 1.5rem !important;
+            line-height: 1.5rem !important;
+        }
+
+        .title-slider {
+            padding-top: 20px;
+        }
+    }
 }
 </style>
