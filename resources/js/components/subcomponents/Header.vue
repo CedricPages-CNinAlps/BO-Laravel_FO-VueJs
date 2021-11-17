@@ -157,10 +157,11 @@ export default {
     .btn-navigation {
         background-color: transparent;
     }
+}
 
-    .logo-groupe{
-        width: 200px;
-    }
+
+.logo-groupe{
+    width: 200px;
 }
 
 .nav-toolbar {

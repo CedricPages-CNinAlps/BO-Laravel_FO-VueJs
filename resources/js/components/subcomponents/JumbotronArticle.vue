@@ -5,7 +5,7 @@
                 <v-img :src="img" :alt="alt" class="img white--text align-end"
                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
                     <v-container class="contentJumbotron">
-                        <h1 class="text-h1 title scroller" v-text="articleTitle"></h1>
+                        <h1 class="text-h1 title" v-text="articleTitle"></h1>
                     </v-container>
                 </v-img>
             </v-col>
@@ -56,26 +56,6 @@ export default {
         }
     }
 
-    .scroller {
-        height: 100px;
-        overflow-y: auto;
-        scroll-behavior: auto;
-    }
 
-    #style::-webkit-scrollbar-track {
-        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
-        border-radius: 10px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar {
-        width: 3px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        background-color: white;
-    }
 }
 </style>
