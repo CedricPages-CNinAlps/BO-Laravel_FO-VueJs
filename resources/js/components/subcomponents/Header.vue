@@ -2,28 +2,33 @@
     <div class="header">
 
         <v-container>
-            <v-row no-gutters style="flex-wrap: wrap">
-                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">
+            <v-row no-gutters style="flex-wrap: wrap; justify-content: center">
+<!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                     <router-link to="/">
                         <v-img alt="Groupe MO Logo" class="shrink" contain src="/assets/logos/Groupe_MO.png"
-                               transition="scale-transition" width="150"/>
+                               transition="scale-transition" width="200"/>
                     </router-link>
-                </v-col>
-                <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"></v-col>
-                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-1">
-                    <router-link to="/agences">
-                        <v-img
-                            alt="Localisation agences Groupe MO"
-                            class="shrink"
-                            contain
-                            src="/assets/icons/meeting-point.svg"
-                            transition="scale-transition"
-                            width="130"
-                        />
-                    </router-link>
-                </v-col>
+<!--                </v-col>-->
+<!--                <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"></v-col>-->
+<!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-1">-->
+<!--                    <router-link to="/agences">-->
+<!--                        <v-img-->
+<!--                            alt="Localisation agences Groupe MO"-->
+<!--                            class="shrink"-->
+<!--                            contain-->
+<!--                            src="/assets/icons/meeting-point.svg"-->
+<!--                            transition="scale-transition"-->
+<!--                            width="130"-->
+<!--                        />-->
+<!--                    </router-link>-->
+<!--                </v-col>-->
             </v-row>
         </v-container>
+
+<!--        <v-divider-->
+<!--            color="#079e39"-->
+<!--            style="border-width: 1px !important"-->
+<!--        ></v-divider>-->
 
         <v-toolbar flat app
                    class="nav-toolbar"
@@ -41,6 +46,7 @@
                 <v-icon
                     color="#079e39"
                     class="pr-5"
+                    large
                 >
                     {{ tab.icon }}
                 </v-icon>
@@ -97,6 +103,11 @@
             </v-dialog>
 
         </v-toolbar>
+
+<!--        <v-divider-->
+<!--            color="#079e39"-->
+<!--            style="border-width: 4px !important"-->
+<!--        ></v-divider>-->
 
     </div>
 </template>
