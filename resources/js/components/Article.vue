@@ -42,10 +42,6 @@ export default {
 
 <style lang="scss" scoped>
 .article {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
     H2 {
         padding-top: 20px;
         padding-bottom: 20px;

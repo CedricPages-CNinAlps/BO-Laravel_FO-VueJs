@@ -2,13 +2,10 @@
     <div class="jumbotron-article">
         <v-row dense>
             <v-col>
-                <v-img flex class="img white--text align-end" :src="img" :alt="alt">
-                    <v-container fill-height>
-                        <v-layout>
-                            <v-flex class="title">
-                                <h1 class="text-h1 center">{{ articleTitle }}</h1>
-                            </v-flex>
-                        </v-layout>
+                <v-img :src="img" :alt="alt" class="img white--text align-end"
+                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
+                    <v-container class="contentJumbotron">
+                        <h1 class="text-h1 title scroller" v-text="articleTitle"></h1>
                     </v-container>
                 </v-img>
             </v-col>
@@ -29,21 +26,56 @@ export default {
 
 <style lang="scss" scoped>
 .jumbotron-article {
-    background-position: center;
     background-size: cover;
+    background-position: top;
 
     .title {
-        justify-content: center !important;
-    }
-
-    h1 {
-        color: black;
-        background-color: rgba(255, 255, 255, 0.6);
-        border-radius: 10px;
+        padding-bottom: 20px;
     }
 
     .img {
         max-height: 250px;
+    }
+
+    .contentJumbotron {
+        background-color: rgba(255, 255, 255, 0.6);
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 25px;
+        color: black;
+    }
+
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 3rem !important;
+            line-height: 3rem !important;
+        }
+
+        .img {
+            height: 200px;
+        }
+    }
+
+    .scroller {
+        height: 100px;
+        overflow-y: auto;
+        scroll-behavior: auto;
+    }
+
+    #style::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar {
+        width: 3px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background-color: white;
     }
 }
 </style>

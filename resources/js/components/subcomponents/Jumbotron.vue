@@ -2,7 +2,8 @@
     <div class="jumbotron-style">
         <v-row dense>
             <v-col>
-                <v-img :src="img" :alt="alt" class="img white--text align-end" gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
+                <v-img :src="img" :alt="alt" class="img white--text align-end"
+                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
                     <v-container class="contentJumbotron">
                         <h1 class="text-h1 title" v-text="title"></h1>
                         <p class="content scroller" id="style" v-html="content"></p>
@@ -12,6 +13,7 @@
         </v-row>
     </div>
 </template>
+
 
 <script>
 export default {
@@ -53,9 +55,13 @@ export default {
             font-size: 3rem !important;
             line-height: 3rem !important;
         }
+
+        .img {
+            height: 380px;
+        }
     }
 
-        .scroller {
+    .scroller {
         height: 100px;
         overflow-y: auto;
         scroll-behavior: auto;

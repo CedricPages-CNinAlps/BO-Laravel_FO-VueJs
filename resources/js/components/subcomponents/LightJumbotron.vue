@@ -35,5 +35,12 @@ export default {
         border-radius: 10px;
         padding: 10px;
     }
+
+    @media (max-width: 768px) {
+        h2 {
+            font-size: 2.75rem !important;
+            line-height: 2.75rem !important;
+        }
+    }
 }
 </style>
