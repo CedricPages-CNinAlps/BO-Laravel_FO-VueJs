@@ -70,6 +70,14 @@
                         <v-spacer></v-spacer>
                     </v-row>
 
+                    <router-link to="/"
+                                 class="logo-mobile">
+                        <v-img @click.native="drawer = !drawer"
+                               alt="Groupe MO Logo" contain
+                               src="/assets/logos/Groupe_MO.png"
+                               transition="scale-transition" width="100"/>
+                    </router-link>
+
                     <v-list>
                         <v-list-item-title style="max-width: 370px !important">
                             <v-list-item-content>
@@ -159,11 +167,14 @@ export default {
     }
 }
 
+<<<<<<< HEAD
 
 .logo-groupe{
     width: 200px;
 }
 
+=======
+>>>>>>> main
 .nav-toolbar {
     margin-top: 20px;
     display: flex;
@@ -176,7 +187,16 @@ export default {
     display: none;
 }
 
+<<<<<<< HEAD
 @media (max-width: 1315px) {
+=======
+.logo-mobile{
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+>>>>>>> main
     .burger-icon {
         display: block;
     }
