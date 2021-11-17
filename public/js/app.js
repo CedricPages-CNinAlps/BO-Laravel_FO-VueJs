@@ -26190,20 +26190,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -27311,7 +27297,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".header[data-v-b1ad695e] {\n  /*max-height: 224px;*/\n}\n.navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n  /*:hover {\n      border-radius: 30% 40% 50% 70%;\n      border: solid 0.5px;\n      color: #11a84b !important;\n      background-color: #00a12c2a;\n      padding: 10px;\n  }*/\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 1315px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AAqJA;EACI,qBAAA;AApJJ;AAuJA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;EAEA;;;;;;IAAA;AA/IJ;AAuJI;EACI,6BAAA;AArJR;AAyJA;EACI,gBAAA;EACA,aAAA;EACA,mBAAA;EACA,sBAAA;EACA,qBAAA;AAtJJ;AAyJA;EACI,aAAA;AAtJJ;AAyJA;AACI;IACI,cAAA;AAtJN;AAyJE;IACI,aAAA;AAtJN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.header {\n    /*max-height: 224px;*/\n}\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    /*:hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }*/\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar {\n    margin-top: 20px;\n    display: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon {\n    display: none;\n}\n\n@media (max-width: 1315px) {\n    .burger-icon {\n        display: block;\n    }\n\n    .navigation {\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".navigation[data-v-b1ad695e] {\n  margin-right: 30px;\n  margin-left: 30px;\n  margin-bottom: 10px;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-around;\n  align-content: center;\n  font-weight: bold;\n  text-decoration: none;\n  background-color: transparent;\n  /*:hover {\n      border-radius: 30% 40% 50% 70%;\n      border: solid 0.5px;\n      color: #11a84b !important;\n      background-color: #00a12c2a;\n      padding: 10px;\n  }*/\n}\n.navigation .btn-navigation[data-v-b1ad695e] {\n  background-color: transparent;\n}\n.nav-toolbar[data-v-b1ad695e] {\n  margin-top: 20px;\n  display: flex;\n  align-items: center;\n  flex-direction: column;\n  align-content: center;\n}\n.burger-icon[data-v-b1ad695e] {\n  display: none;\n}\n@media (max-width: 1315px) {\n.burger-icon[data-v-b1ad695e] {\n    display: block;\n}\n.navigation[data-v-b1ad695e] {\n    display: none;\n}\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Header.vue"],"names":[],"mappings":"AAwIA;EACI,kBAAA;EACA,iBAAA;EACA,mBAAA;EACA,aAAA;EACA,eAAA;EACA,6BAAA;EACA,qBAAA;EACA,iBAAA;EACA,qBAAA;EACA,6BAAA;EAEA;;;;;;IAAA;AAlIJ;AA0II;EACI,6BAAA;AAxIR;AA4IA;EACI,gBAAA;EACA,aAAA;EACA,mBAAA;EACA,sBAAA;EACA,qBAAA;AAzIJ;AA4IA;EACI,aAAA;AAzIJ;AA4IA;AACI;IACI,cAAA;AAzIN;AA4IE;IACI,aAAA;AAzIN;AACF","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.navigation {\n    margin-right: 30px;\n    margin-left: 30px;\n    margin-bottom: 10px;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-around;\n    align-content: center;\n    font-weight: bold;\n    text-decoration: none;\n    background-color: transparent;\n\n    /*:hover {\n        border-radius: 30% 40% 50% 70%;\n        border: solid 0.5px;\n        color: #11a84b !important;\n        background-color: #00a12c2a;\n        padding: 10px;\n    }*/\n\n    .btn-navigation {\n        background-color: transparent;\n    }\n}\n\n.nav-toolbar {\n    margin-top: 20px;\n    display: flex;\n    align-items: center;\n    flex-direction: column;\n    align-content: center;\n}\n\n.burger-icon {\n    display: none;\n}\n\n@media (max-width: 1315px) {\n    .burger-icon {\n        display: block;\n    }\n\n    .navigation {\n        display: none;\n    }\n}\n\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -27338,7 +27324,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".jumbotron-style[data-v-7837a3d0] {\n  background-size: cover;\n  background-position: top;\n  margin-bottom: 40px;\n  padding-bottom: 40px;\n}\n.jumbotron-style .title[data-v-7837a3d0] {\n  padding-bottom: 20px;\n}\n.jumbotron-style .img[data-v-7837a3d0] {\n  max-height: 300px;\n}\n.jumbotron-style .contentJumbotron[data-v-7837a3d0] {\n  background-color: rgba(255, 255, 255, 0.6);\n  border-radius: 10px;\n  padding: 10px;\n  margin-bottom: 25px;\n  color: black;\n}\n.jumbotron-style .scroller[data-v-7837a3d0] {\n  height: 100px;\n  overflow-y: auto;\n  scroll-behavior: auto;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar-track {\n  -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);\n  border-radius: 10px;\n  background-color: #f5f5f5;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar {\n  width: 3px;\n  background-color: #f5f5f5;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar-thumb {\n  border-radius: 10px;\n  background-color: white;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Jumbotron.vue"],"names":[],"mappings":"AA4BA;EACI,sBAAA;EACA,wBAAA;EACA,mBAAA;EACA,oBAAA;AA3BJ;AA6BI;EACI,oBAAA;AA3BR;AA8BI;EACI,iBAAA;AA5BR;AA+BI;EACI,0CAAA;EACA,mBAAA;EACA,aAAA;EACA,mBAAA;EACA,YAAA;AA7BR;AAgCI;EACI,aAAA;EACA,gBAAA;EACA,qBAAA;AA9BR;AAiCI;EACI,oDAAA;EACA,mBAAA;EACA,yBAAA;AA/BR;AAkCI;EACI,UAAA;EACA,yBAAA;AAhCR;AAmCI;EACI,mBAAA;EACA,uBAAA;AAjCR","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.jumbotron-style {\n    background-size: cover;\n    background-position: top;\n    margin-bottom: 40px;\n    padding-bottom: 40px;\n\n    .title {\n        padding-bottom: 20px;\n    }\n\n    .img {\n        max-height: 300px;\n    }\n\n    .contentJumbotron {\n        background-color: rgba(255, 255, 255, 0.6);\n        border-radius: 10px;\n        padding: 10px;\n        margin-bottom: 25px;\n        color: black;\n    }\n\n    .scroller {\n        height: 100px;\n        overflow-y: auto;\n        scroll-behavior: auto;\n    }\n\n    #style::-webkit-scrollbar-track {\n        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);\n        border-radius: 10px;\n        background-color: #f5f5f5;\n    }\n\n    #style::-webkit-scrollbar {\n        width: 3px;\n        background-color: #f5f5f5;\n    }\n\n    #style::-webkit-scrollbar-thumb {\n        border-radius: 10px;\n        background-color: white;\n    }\n}\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".jumbotron-style[data-v-7837a3d0] {\n  background-size: cover;\n  background-position: top;\n  margin-bottom: 40px;\n  padding-bottom: 40px;\n}\n.jumbotron-style .title[data-v-7837a3d0] {\n  padding-bottom: 20px;\n}\n.jumbotron-style .img[data-v-7837a3d0] {\n  max-height: 300px;\n}\n.jumbotron-style .contentJumbotron[data-v-7837a3d0] {\n  background-color: rgba(255, 255, 255, 0.6);\n  border-radius: 10px;\n  padding: 10px;\n  margin-bottom: 25px;\n  color: black;\n}\n@media (max-width: 768px) {\n.jumbotron-style h1[data-v-7837a3d0] {\n    font-size: 3rem !important;\n    line-height: 3rem !important;\n}\n}\n.jumbotron-style .scroller[data-v-7837a3d0] {\n  height: 100px;\n  overflow-y: auto;\n  scroll-behavior: auto;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar-track {\n  -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);\n  border-radius: 10px;\n  background-color: #f5f5f5;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar {\n  width: 3px;\n  background-color: #f5f5f5;\n}\n.jumbotron-style #style[data-v-7837a3d0]::-webkit-scrollbar-thumb {\n  border-radius: 10px;\n  background-color: white;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/subcomponents/Jumbotron.vue"],"names":[],"mappings":"AA4BA;EACI,sBAAA;EACA,wBAAA;EACA,mBAAA;EACA,oBAAA;AA3BJ;AA6BI;EACI,oBAAA;AA3BR;AA8BI;EACI,iBAAA;AA5BR;AA+BI;EACI,0CAAA;EACA,mBAAA;EACA,aAAA;EACA,mBAAA;EACA,YAAA;AA7BR;AAgCI;AACI;IACI,0BAAA;IACA,4BAAA;AA9BV;AACF;AAiCQ;EACA,aAAA;EACA,gBAAA;EACA,qBAAA;AA/BR;AAkCI;EACI,oDAAA;EACA,mBAAA;EACA,yBAAA;AAhCR;AAmCI;EACI,UAAA;EACA,yBAAA;AAjCR;AAoCI;EACI,mBAAA;EACA,uBAAA;AAlCR","sourcesContent":["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.jumbotron-style {\n    background-size: cover;\n    background-position: top;\n    margin-bottom: 40px;\n    padding-bottom: 40px;\n\n    .title {\n        padding-bottom: 20px;\n    }\n\n    .img {\n        max-height: 300px;\n    }\n\n    .contentJumbotron {\n        background-color: rgba(255, 255, 255, 0.6);\n        border-radius: 10px;\n        padding: 10px;\n        margin-bottom: 25px;\n        color: black;\n    }\n\n    @media (max-width: 768px) {\n        h1 {\n            font-size: 3rem !important;\n            line-height: 3rem !important;\n        }\n    }\n\n        .scroller {\n        height: 100px;\n        overflow-y: auto;\n        scroll-behavior: auto;\n    }\n\n    #style::-webkit-scrollbar-track {\n        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);\n        border-radius: 10px;\n        background-color: #f5f5f5;\n    }\n\n    #style::-webkit-scrollbar {\n        width: 3px;\n        background-color: #f5f5f5;\n    }\n\n    #style::-webkit-scrollbar-thumb {\n        border-radius: 10px;\n        background-color: white;\n    }\n}\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -67652,9 +67638,7 @@ var render = function () {
                     ),
                   ]
                 ),
-                _vm._v(
-                  "\n            " + _vm._s(tab.onglet) + "\n            "
-                ),
+                _vm._v("\n            " + _vm._s(tab.onglet) + "\n        "),
               ],
               1
             )
@@ -67669,14 +67653,14 @@ var render = function () {
         "v-toolbar",
         {
           staticClass: "hidden-sm-and-up",
+          staticStyle: { "max-width": "370px !important" },
           attrs: { flat: "", light: "", color: "white darken-3" },
         },
         [
-          _c("v-spacer"),
-          _vm._v(" "),
           _c(
             "v-dialog",
             {
+              staticStyle: { "max-width": "370px !important" },
               attrs: {
                 fullscreen: "",
                 "hide-overlay": "",
@@ -67698,43 +67682,14 @@ var render = function () {
               _vm._v(" "),
               _c(
                 "v-card",
+                { staticStyle: { "max-width": "370px !important" } },
                 [
                   _c(
-                    "v-toolbar",
-                    { attrs: { flat: "", color: "light darken-2" } },
+                    "v-row",
+                    { staticClass: "pa-6" },
                     [
                       _c("v-spacer"),
                       _vm._v(" "),
-                      _c(
-                        "v-btn",
-                        {
-                          attrs: { icon: "" },
-                          nativeOn: {
-                            click: function ($event) {
-                              _vm.drawer = !_vm.drawer
-                            },
-                          },
-                        },
-                        [
-                          _c("v-icon", { attrs: { "x-large": "" } }, [
-                            _vm._v("mdi-close"),
-                          ]),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    {
-                      staticStyle: {
-                        "flex-wrap": "wrap",
-                        "justify-content": "center",
-                      },
-                    },
-                    [
                       _c(
                         "router-link",
                         { attrs: { to: "/" } },
@@ -67757,6 +67712,8 @@ var render = function () {
                         ],
                         1
                       ),
+                      _vm._v(" "),
+                      _c("v-spacer"),
                     ],
                     1
                   ),
@@ -67766,6 +67723,7 @@ var render = function () {
                     [
                       _c(
                         "v-list-item-title",
+                        { staticStyle: { "max-width": "370px !important" } },
                         [
                           _c(
                             "v-list-item-content",

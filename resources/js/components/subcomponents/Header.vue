@@ -3,32 +3,27 @@
 
         <v-container>
             <v-row no-gutters style="flex-wrap: wrap; justify-content: center">
-<!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
-                    <router-link to="/">
-                        <v-img alt="Groupe MO Logo" class="shrink" contain src="/assets/logos/Groupe_MO.png"
-                               transition="scale-transition" width="200"/>
-                    </router-link>
-<!--                </v-col>-->
-<!--                <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"></v-col>-->
-<!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-1">-->
-<!--                    <router-link to="/agences">-->
-<!--                        <v-img-->
-<!--                            alt="Localisation agences Groupe MO"-->
-<!--                            class="shrink"-->
-<!--                            contain-->
-<!--                            src="/assets/icons/meeting-point.svg"-->
-<!--                            transition="scale-transition"-->
-<!--                            width="130"-->
-<!--                        />-->
-<!--                    </router-link>-->
-<!--                </v-col>-->
+                <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
+                <router-link to="/">
+                    <v-img alt="Groupe MO Logo" class="shrink" contain src="/assets/logos/Groupe_MO.png"
+                           transition="scale-transition" width="200"/>
+                </router-link>
+                <!--                </v-col>-->
+                <!--                <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"></v-col>-->
+                <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-1">-->
+                <!--                    <router-link to="/agences">-->
+                <!--                        <v-img-->
+                <!--                            alt="Localisation agences Groupe MO"-->
+                <!--                            class="shrink"-->
+                <!--                            contain-->
+                <!--                            src="/assets/icons/meeting-point.svg"-->
+                <!--                            transition="scale-transition"-->
+                <!--                            width="130"-->
+                <!--                        />-->
+                <!--                    </router-link>-->
+                <!--                </v-col>-->
             </v-row>
         </v-container>
-
-<!--        <v-divider-->
-<!--            color="#079e39"-->
-<!--            style="border-width: 1px !important"-->
-<!--        ></v-divider>-->
 
         <v-toolbar flat app
                    class="nav-toolbar"
@@ -51,34 +46,32 @@
                     {{ tab.icon }}
                 </v-icon>
                 {{ tab.onglet }}
-                <!--                    <span>Sign Out</span>-->
             </v-btn>
             <v-spacer></v-spacer>
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-        <v-toolbar flat light color="white darken-3" class="hidden-sm-and-up">
-            <v-spacer></v-spacer>
-            <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
+        <v-toolbar flat light color="white darken-3" class="hidden-sm-and-up" style="max-width: 370px !important" >
+            <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition" style="max-width: 370px !important" >
                 <v-app-bar-nav-icon dark slot="activator"></v-app-bar-nav-icon>
-                <v-card>
-                    <v-toolbar flat color="light darken-2">
-                        <v-spacer></v-spacer>
-                        <v-btn icon @click.native="drawer = !drawer">
-                            <v-icon x-large>mdi-close</v-icon>
-                        </v-btn>
-                    </v-toolbar>
+                <v-card style="max-width: 370px !important">
 
-                    <router-link to="/">
-                        <v-img
-                            @click.native="drawer = !drawer"
-                            alt="Groupe MO Logo" class="shrink"
-                            contain src="/assets/logos/Groupe_MO.png"
-                            transition="scale-transition" width="100"></v-img>
-                    </router-link>
+                    <v-row
+                        class="pa-6"
+                    >
+                        <v-spacer></v-spacer>
+                        <router-link to="/">
+                            <v-img
+                                @click.native="drawer = !drawer"
+                                alt="Groupe MO Logo" class="shrink"
+                                contain src="/assets/logos/Groupe_MO.png"
+                                transition="scale-transition" width="100"></v-img>
+                        </router-link>
+                        <v-spacer></v-spacer>
+                    </v-row>
 
                     <v-list>
-                        <v-list-item-title>
+                        <v-list-item-title style="max-width: 370px !important">
                             <v-list-item-content>
                                 <v-btn style="margin: 10px"
                                        flat color="light"
@@ -103,11 +96,6 @@
             </v-dialog>
 
         </v-toolbar>
-
-<!--        <v-divider-->
-<!--            color="#079e39"-->
-<!--            style="border-width: 4px !important"-->
-<!--        ></v-divider>-->
 
     </div>
 </template>
@@ -145,9 +133,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.header {
-    /*max-height: 224px;*/
-}
 
 .navigation {
     margin-right: 30px;

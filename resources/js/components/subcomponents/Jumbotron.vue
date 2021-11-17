@@ -48,7 +48,14 @@ export default {
         color: black;
     }
 
-    .scroller {
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 3rem !important;
+            line-height: 3rem !important;
+        }
+    }
+
+        .scroller {
         height: 100px;
         overflow-y: auto;
         scroll-behavior: auto;
