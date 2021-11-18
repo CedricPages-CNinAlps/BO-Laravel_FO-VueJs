@@ -212,7 +212,7 @@ Vue.use(VueMatomo, {
     host: process.env.MIX_APP_URL + '/#',
     siteId: 1,
     trackerFileName: 'matomo',
-    trackerUrl: process.env.MIX_APP_URL + '/matomo/matomo.php',
+    trackerUrl: process.env.MIX_APP_URL + '/matomo.php',
     router: router,
     enableLinkTracking: true,
     requireConsent: false,

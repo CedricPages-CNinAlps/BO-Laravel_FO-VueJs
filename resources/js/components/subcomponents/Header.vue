@@ -25,14 +25,13 @@
             </v-row>
         </v-container>
 
-        <v-toolbar flat app
-                   class="nav-toolbar"
+        <v-toolbar flat class="nav-toolbar"
         >
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
                                 class="green--text burger-icon"></v-app-bar-nav-icon>
             <v-spacer></v-spacer>
-            <v-btn flat color="light"
+            <v-btn color="light"
                    class="navigation"
                    v-for="tab in ongletsList"
                    :key="tab.id"
@@ -51,11 +50,11 @@
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-        <v-toolbar flat light color="white darken-3" class="hidden-sm-and-up" style="max-width: 370px !important">
-            <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition"
+        <v-toolbar light color="white darken-3" class="hidden-sm-and-up" style="max-width: 370px !important">
+            <v-dialog v-model="drawer" hide-overlay transition="dialog-bottom-transition white"
                       style="max-width: 370px !important">
-                <v-app-bar-nav-icon dark slot="activator"></v-app-bar-nav-icon>
-                <v-card style="max-width: 370px !important">
+                <v-app-bar-nav-icon dark v-slot:activator="scope"></v-app-bar-nav-icon>
+                <v-card style="max-width: 370px !important" v-on="scope">
 
                     <v-row
                         class="pa-6"
@@ -75,7 +74,7 @@
                         <v-list-item-title style="max-width: 370px !important">
                             <v-list-item-content>
                                 <v-btn style="margin: 10px"
-                                       flat color="light"
+                                       color="light"
                                        @click.native="drawer = !drawer"
                                        v-for="tab in ongletsList"
                                        :key="tab.id"

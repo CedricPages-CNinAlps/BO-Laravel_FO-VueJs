@@ -68,10 +68,10 @@
 
                 <v-col class="text-center white--text details" cols="12">
                     <v-expand-transition>
-                        <div v-show="showRGPD">
+                        <div v-show="showRGPD" class="consentTracking">
                             <iframe
-                                style="border: 0; height: auto; width: 2000px; text-align: center"
-                                src="http://localhost/matomo/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=079e39&fontColor=ffffff&fontSize=&fontFamily="
+                                style="border: 0; height: 200px; width: 600px;"
+                                src="https://matomo.groupe-mo.fr/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=&fontColor=ffffff&fontSize=&fontFamily="
                             ></iframe>
                         </div>
                     </v-expand-transition>
@@ -155,6 +155,11 @@ export default {
         .logos-line {
             display: grid;
         }
+    }
+
+    .consentTracking{
+        display: flex;
+        justify-content: center;
     }
 }
 
