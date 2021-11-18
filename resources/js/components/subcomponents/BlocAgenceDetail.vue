@@ -1,5 +1,5 @@
 <template>
-    <v-card itemscope itemtype="https://schema.org/Person" class="mx-auto agency-bloc-detail" max-width="550">
+    <v-card itemscope itemtype="https://schema.org/Person" class="mx-auto agency-bloc-detail" max-width="360">
         <v-img class="white--text align-end" max-height="250px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"> </v-img>
 
         <v-card-title class="name-agency-detail">{{ agencyName }}</v-card-title>
