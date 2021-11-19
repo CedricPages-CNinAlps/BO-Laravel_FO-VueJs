@@ -34,7 +34,7 @@
                                 </li>
                                 <!-- Nav Images -->
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('images-manage') }}"
+                                    <a class="nav-link dropdown-toggle" href="{{ route('importImages.index') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
                                         @svg('images/pictos/images-manage.svg', '')
@@ -42,13 +42,13 @@
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('images-manage') }}">{{ __('Gestion des images') }}</a>
+                                               href="{{ route('importImages.index') }}">{{ __('Gestion des images') }}</a>
                                         </li>
                                         <li>
                                             <hr class="dropdown-divider">
                                         </li>
                                         <li><a class="dropdown-item"
-                                               href="{{ route('image.create') }}">{{ __('Ajouter une image') }}</a></li>
+                                               href="{{ route('importImages.create') }}">{{ __('Ajouter une image') }}</a></li>
                                     </ul>
                                 </li>
                                 <!-- Nav Contenus -->
@@ -246,7 +246,7 @@
                                 </li>
                                 <!-- Nav Gestion User -->
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('images-manage') }}"
+                                    <a class="nav-link dropdown-toggle" href="{{ route('dashboard') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
                                         @svg('images/pictos/user-settings.svg', '')

@@ -310,7 +310,7 @@ Route::prefix('bo-groupe-mo')
         /* Routes IMPORT IMAGE */
         Route::prefix('image')
             ->group(function () {
-                Route::resource('products', ImportImageController::class);
+                Route::resource('importImages', ImportImageController::class);
 
 //                Route::get('manage', [ImageController::class, 'manageImages'])
 //                    ->name('images-manage');

@@ -14,7 +14,10 @@ class ImportImageController extends Controller
      */
     public function index()
     {
-        //
+        $importImages = ImportImage::latest()->paginate(5);
+
+        return view('contents.images.manageImages', compact('importImages'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
     /**
@@ -24,7 +27,7 @@ class ImportImageController extends Controller
      */
     public function create()
     {
-        //
+        return view('contents.images.addImage');
     }
 
     /**
@@ -35,7 +38,25 @@ class ImportImageController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'detail' => 'required',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $input = $request->all();
+
+        if ($image = $request->file('image')) {
+            $destinationPath = 'images/assets/';
+            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+            $image->move($destinationPath, $profileImage);
+            $input['image'] = "$profileImage";
+        }
+
+        ImportImage::create($input);
+
+        return redirect()->route('contents.images.manageImages')
+            ->with('success','Image created successfully.');
     }
 
     /**
@@ -46,7 +67,7 @@ class ImportImageController extends Controller
      */
     public function show(ImportImage $importImage)
     {
-        //
+                return view('contents.images.show',compact('importImage'));
     }
 
     /**
@@ -57,7 +78,7 @@ class ImportImageController extends Controller
      */
     public function edit(ImportImage $importImage)
     {
-        //
+        return view('contents.images.edit',compact('importImage'));
     }
 
     /**
@@ -69,7 +90,26 @@ class ImportImageController extends Controller
      */
     public function update(Request $request, ImportImage $importImage)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'detail' => 'required'
+        ]);
+
+        $input = $request->all();
+
+        if ($image = $request->file('image')) {
+            $destinationPath = 'images/assets/';
+            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+            $image->move($destinationPath, $profileImage);
+            $input['image'] = "$profileImage";
+        }else{
+            unset($input['image']);
+        }
+
+        $importImage->update($input);
+
+        return redirect()->route('contents.images.manageImages')
+            ->with('success','Image updated successfully');
     }
 
     /**
@@ -80,6 +120,9 @@ class ImportImageController extends Controller
      */
     public function destroy(ImportImage $importImage)
     {
-        //
+        $importImage->delete();
+
+        return redirect()->route('contents.images.manageImages')
+            ->with('success','Image deleted successfully');
     }
 }
