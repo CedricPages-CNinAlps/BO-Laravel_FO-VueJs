@@ -68,14 +68,13 @@
             var cookieTimeout = 33696000; // 13 mois en secondes
             var originalTimeout = createTs + cookieTimeout - nowTs;
             return originalTimeout;
-        }
         this.setVisitorCookieTimeout( getOriginalVisitorCookieTimeout() );
     }]);
     <!-- FIN DU CODE CNIL -->
     /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
     _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
     _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr"]);
-    _paq.push(["setDomains", ["*.preprod.groupe-mo.fr"]]);
+    _paq.push(["setDomains", ["*.matomo.groupe-mo.fr"]]);
     // _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);
     (function() {
@@ -86,7 +85,7 @@
         g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
     })();
 </script>
-<noscript><p><img src="//matomo.groupe-mo.fr/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
+{{--<noscript><p><img src="//matomo.groupe-mo.fr/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>--}}
 <!-- End Matomo Code -->
 
 </body>
