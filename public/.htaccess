@@ -5,9 +5,9 @@
 
     RewriteEngine On
 
-	## http -> https
-    RewriteCond %{HTTPS} off
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE,QSA]
+#	## http -> https
+#    RewriteCond %{HTTPS} off
+#    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE,QSA]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
