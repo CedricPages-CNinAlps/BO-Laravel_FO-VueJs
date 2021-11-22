@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
             supprimer.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/image/create">Nouvelle image</a>
+        <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle image</a>
 
         @if ($message = Session::get('success'))
             <div class="alert alert-success">
@@ -28,21 +28,21 @@
                     <th>Details</th>
                     <th width="280px">Action</th>
                 </tr>
-                @foreach ($importImages as $importImage)
+                @foreach ($pictures as $pic)
                     <tr>
                         <td>{{ ++$i }}</td>
                         <td>
-                            <div>Lien : {{$importImage->path}}</div>
-                            <div><img src="/images/assets/{{ $importImage->image }}" width="100px"></div>
+                            <div>Lien : {{$pic->path}}</div>
+                            <div><img src="/images/import/{{ $pic->image }}" width="100px"></div>
                         </td>
-                        <td>{{ $importImage->name }}</td>
-                        <td>{{ $importImage->detail }}</td>
+                        <td>{{ $pic->name }}</td>
+                        <td>{{ $pic->detail }}</td>
                         <td>
-                            <form action="{{ route('contents.images.destroy',$importImage->id) }}" method="POST">
+                            <form action="{{ route('contents.images.destroy',$pic->id) }}" method="POST">
 
-                                <a class="btn btn-info" href="{{ route('contents.images.show',$importImage->id) }}">Show</a>
+{{--                                <a class="btn btn-info" href="{{ route('contents.images.show',$importImage->id) }}">Show</a>--}}
 
-                                <a class="btn btn-primary" href="{{ route('contents.images.edit',$importImage->id) }}">Edit</a>
+                                <a class="btn btn-primary" href="{{ route('contents.images.edit',$pic->id) }}">Edit</a>
 
                                 @csrf
                                 @method('DELETE')
@@ -54,7 +54,7 @@
                 @endforeach
             </table>
 
-            {!! $importImages->links() !!}
+            {!! $pictures->links() !!}
 
 {{--            <table--}}
 {{--                class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-top">--}}

@@ -15,6 +15,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
 //use App\Http\Controllers\ImageController;
 use App\Http\Controllers\JumbotronController;
+use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TeamController;
@@ -308,10 +309,9 @@ Route::prefix('bo-groupe-mo')
             });
 
         /* Routes IMPORT IMAGE */
-        Route::prefix('image')
-            ->group(function () {
-                Route::resource('importImages', ImportImageController::class);
-
+//        Route::prefix('image')
+//            ->group(function () {
+//                Route::resource('importImages', ImportImageController::class);
 //                Route::get('manage', [ImageController::class, 'manageImages'])
 //                    ->name('images-manage');
 //                Route::middleware('auth')->group(function () {
@@ -321,6 +321,8 @@ Route::prefix('bo-groupe-mo')
 //                });
 //                Route::delete('delete/{id}', [ImageController::class, 'destroy'])
 //                    ->name('delete-image');
-            });
+//            });
+
+        Route::resource('pictures', PictureController::class);
     });
 

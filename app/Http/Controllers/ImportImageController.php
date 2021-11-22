@@ -10,7 +10,7 @@ class ImportImageController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\Response
      */
     public function index()
     {
@@ -23,7 +23,7 @@ class ImportImageController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\Response
      */
     public function create()
     {
@@ -34,23 +34,25 @@ class ImportImageController extends Controller
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\Response
      */
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+//            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'required|image|max:2048',
         ]);
 
         $input = $request->all();
 
         if ($image = $request->file('image')) {
             $destinationPath = 'images/assets/';
-            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
-            $image->move($destinationPath, $profileImage);
-            $input['image'] = "$profileImage";
+//            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+//            $image->move($destinationPath, $profileImage);
+//            $input['image'] = "$profileImage";
+            $input['image'] = "$destinationPath";
         }
 
         ImportImage::create($input);
@@ -63,7 +65,7 @@ class ImportImageController extends Controller
      * Display the specified resource.
      *
      * @param  \App\Models\ImportImage  $importImage
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\Response
      */
     public function show(ImportImage $importImage)
     {
@@ -74,7 +76,7 @@ class ImportImageController extends Controller
      * Show the form for editing the specified resource.
      *
      * @param  \App\Models\ImportImage  $importImage
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\Response
      */
     public function edit(ImportImage $importImage)
     {
@@ -86,7 +88,7 @@ class ImportImageController extends Controller
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \App\Models\ImportImage  $importImage
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\Response
      */
     public function update(Request $request, ImportImage $importImage)
     {
@@ -99,9 +101,10 @@ class ImportImageController extends Controller
 
         if ($image = $request->file('image')) {
             $destinationPath = 'images/assets/';
-            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
-            $image->move($destinationPath, $profileImage);
-            $input['image'] = "$profileImage";
+//            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+//            $image->move($destinationPath, $profileImage);
+//            $input['image'] = "$profileImage";
+            $input['image'] = "$destinationPath";
         }else{
             unset($input['image']);
         }
@@ -116,7 +119,7 @@ class ImportImageController extends Controller
      * Remove the specified resource from storage.
      *
      * @param  \App\Models\ImportImage  $importImage
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\Response
      */
     public function destroy(ImportImage $importImage)
     {

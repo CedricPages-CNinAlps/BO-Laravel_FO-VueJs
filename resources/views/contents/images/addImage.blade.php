@@ -8,54 +8,101 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/image/manage"
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('pictures.index') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle image</h1>
 
-        <form method="POST" action="{{ route('image.store') }}" enctype="multipart/form-data">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <strong>Whoops!</strong> There were some problems with your input.<br><br>
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('pictures.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
-            <div class="row g-3">
-                <div class="col-sm-6">
-                    <x-label for="folder" class="form-label">Téléchargement du fichier</x-label>
-                    <div class="form-group{{ $errors->has('image') ? ' is-invalid' : '' }}">
-                        <div class="custom-file">
-                            <input type="file" id="image" name="image"
-                                   class="{{ $errors->has('image') ? ' is-invalid ' : '' }}custom-file-input" required>
-                            <x-label class="custom-file-label" for="image"></x-label>
-                            @if ($errors->has('image'))
-                                <div class="invalid-feedback">
-                                    {{ $errors->first('image') }}
-                                </div>
-                            @endif
-                        </div>
-                        <br>
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12">
+                    <div class="form-group">
+                        <strong>Nom :</strong>
+                        <x-input type="text" name="name" class="form-control" placeholder="Name"/>
                     </div>
                 </div>
-
-                <div class="col-sm-6">
-                    <x-label for="folder" class="form-label">Dossier de ratachement de l'image</x-label>
-                    <select name="folder" id="folder" class="up rounded-md shadow-md" required>
-                        <option value="">Choisir le dossier de rattachement .....</option>
-                        @foreach($directories as $directory)
-                            <option value="{{$directory}}">{{ ucfirst(str_replace("public/assets/","",$directory)) }}</option>
-                        @endforeach
-                    </select>
+                <div class="col-xs-12 col-sm-12 col-md-12">
+                    <div class="form-group">
+                        <strong>Détail :</strong>
+                        <textarea class="form-control" style="height:150px" name="detail"
+                                  placeholder="Detail"></textarea>
+                    </div>
                 </div>
-
-                <div class="form-group flex justify-content-center">
-                    <img id="preview" class="img-fluid" src="#" alt="" width="400 px">
+                <div class="col-xs-12 col-sm-12 col-md-12">
+                    <div class="form-group">
+                        <strong>Image :</strong>
+                        <x-input type="file" name="image" class="form-control" placeholder="image"/>
+                    </div>
+                    <div class="form-group flex justify-content-center">
+                        <img id="preview" class="img-fluid" src="#" alt="" width="400 px">
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-center">
+                    <p class="validation"><strong>Pour confirmer l'ajout d'une image, cliquez sur "Ajouter".</strong>
+                    </p>
+                    <x-button type="submit" class="btn ml-3 btn-success">Ajouter</x-button>
                 </div>
             </div>
 
-            <hr class="my-5">
-
-            <p class="validation"><strong>Pour confirmer l'ajout d'une image, cliquez sur "Ajouter".</strong></p>
-            <x-button class="ml-3 btn-success">
-                {{ __('Ajouter') }}
-            </x-button>
         </form>
+
+        {{--        <form method="POST" action="{{ route('image.store') }}" enctype="multipart/form-data">--}}
+        {{--            @csrf--}}
+
+        {{--            <div class="row g-3">--}}
+        {{--                <div class="col-sm-6">--}}
+        {{--                    <x-label for="folder" class="form-label">Téléchargement du fichier</x-label>--}}
+        {{--                    <div class="form-group{{ $errors->has('image') ? ' is-invalid' : '' }}">--}}
+        {{--                        <div class="custom-file">--}}
+        {{--                            <input type="file" id="image" name="image"--}}
+        {{--                                   class="{{ $errors->has('image') ? ' is-invalid ' : '' }}custom-file-input" required>--}}
+        {{--                            <x-label class="custom-file-label" for="image"></x-label>--}}
+        {{--                            @if ($errors->has('image'))--}}
+        {{--                                <div class="invalid-feedback">--}}
+        {{--                                    {{ $errors->first('image') }}--}}
+        {{--                                </div>--}}
+        {{--                            @endif--}}
+        {{--                        </div>--}}
+        {{--                        <br>--}}
+        {{--                    </div>--}}
+        {{--                </div>--}}
+
+        {{--                <div class="col-sm-6">--}}
+        {{--                    <x-label for="folder" class="form-label">Dossier de ratachement de l'image</x-label>--}}
+        {{--                    <select name="folder" id="folder" class="up rounded-md shadow-md" required>--}}
+        {{--                        <option value="">Choisir le dossier de rattachement .....</option>--}}
+        {{--                        @foreach($directories as $directory)--}}
+        {{--                            <option value="{{$directory}}">{{ ucfirst(str_replace("public/assets/","",$directory)) }}</option>--}}
+        {{--                        @endforeach--}}
+        {{--                    </select>--}}
+        {{--                </div>--}}
+
+        {{--                <div class="form-group flex justify-content-center">--}}
+        {{--                    <img id="preview" class="img-fluid" src="#" alt="" width="400 px">--}}
+        {{--                </div>--}}
+        {{--            </div>--}}
+
+        {{--            <hr class="my-5">--}}
+
+        {{--            <p class="validation"><strong>Pour confirmer l'ajout d'une image, cliquez sur "Ajouter".</strong></p>--}}
+        {{--            <x-button class="ml-3 btn-success">--}}
+        {{--                {{ __('Ajouter') }}--}}
+        {{--            </x-button>--}}
+        {{--        </form>--}}
 
         <script>
             $(() => {
