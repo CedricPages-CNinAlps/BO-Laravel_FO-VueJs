@@ -11,7 +11,7 @@ class PictureController extends Controller
     {
         $pictures = Picture::latest()->paginate(5);
 
-        return view('contents.images.manageImages',compact('pictures'))
+        return view('contents.images.manageImages', compact('pictures'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
@@ -25,32 +25,34 @@ class PictureController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
         $input = $request->all();
 
-        if ($image = $request->file('image')) {
+        if ($request->has('image')) {
+            $image = $request->file('image');
             $destinationPath = '/images/import/';
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
             $image->move($destinationPath, $profileImage);
             $input['image'] = "$profileImage";
+            Picture::create($input);
+            return redirect()->route('contents.images.manageImages')
+                ->with('success', 'picture created successfully.');
         }
 
-        Picture::create($input);
-
         return redirect()->route('contents.images.manageImages')
-            ->with('success','picture created successfully.');
+            ->with('error', 'picture not created.');
     }
 
     public function show(Picture $picture)
     {
-        return view('contents.images.show',compact('picture'));
+        return view('contents.images.show', compact('picture'));
     }
 
     public function edit(Picture $picture)
     {
-        return view('contents.images.edit',compact('picture'));
+        return view('contents.images.edit', compact('picture'));
     }
 
     public function update(Request $request, Picture $picture)
@@ -67,14 +69,14 @@ class PictureController extends Controller
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
             $image->move($destinationPath, $profileImage);
             $input['image'] = "$profileImage";
-        }else{
+        } else {
             unset($input['image']);
         }
 
         $picture->update($input);
 
         return redirect()->route('contents.images.manageImages')
-            ->with('success','picture updated successfully');
+            ->with('success', 'picture updated successfully');
     }
 
     public function destroy(Picture $picture)
@@ -82,6 +84,6 @@ class PictureController extends Controller
         $picture->delete();
 
         return redirect()->route('contents.images.manageImages')
-            ->with('success','picture deleted successfully');
+            ->with('success', 'picture deleted successfully');
     }
 }
