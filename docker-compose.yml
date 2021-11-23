@@ -1,0 +1,86 @@
+version: "3"
+
+services:
+  # Nginx Service
+  webserver:
+    image: nginx:alpine
+    container_name: dk_myapp_webserver
+    restart: unless-stopped
+    tty: true
+    ports:
+      - 80:80
+      - 443:443
+      - 8080:8080
+    volumes:
+      - ./:/var/www
+      - ./.docker/nginx/conf.d/:/etc/nginx/conf.d/
+    networks:
+      - myApp-network
+
+  # PHP Service
+  app:
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
+    container_name: dk_myapp_app
+    restart: unless-stopped
+    tty: true
+    links:
+      - database
+      - redis
+      - mailcatcher
+    volumes:
+      - ./:/var/www
+      - ./.docker/php/conf/php.ini:/usr/local/etc/php/conf.d/php.ini
+      - ./.docker/php/conf/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
+    networks:
+      - myApp-network
+
+  # Cron Service
+  ofelia-cron:
+    build:
+      context: ./.docker/cron
+    container_name: dk_myapp_cron
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./.docker/cron/timezone:/etc/timezone
+      - ./.docker/cron/localtime:/etc/localtime
+    networks:
+      - myApp-network
+
+  # MySQL Service
+  database:
+    image: mysql:5.7
+    container_name: dk_myapp_database
+    restart: unless-stopped
+    tty: true
+    ports:
+      - 3306:3306
+    env_file: .env
+    volumes:
+      - myAppData-database:/var/lib/mysql/
+      - ./.docker/mysql/conf:/etc/mysql/conf.d/custom.cnf:ro
+    networks:
+      - myApp-network
+
+  # MailCatcher Service
+  mailcatcher:
+    image: jeanberu/mailcatcher:0.7.1
+    container_name: dk_myapp_mailcatcher
+    ports:
+      - 1025:1025
+      - 1080:1080
+    networks:
+      - myApp-network
+
+#Docker Networks
+networks:
+  myApp-network:
+    driver: bridge
+
+#Volumes
+volumes:
+  myAppData-database:
+    driver: local
+  myAppData-redis:
+    driver: local
