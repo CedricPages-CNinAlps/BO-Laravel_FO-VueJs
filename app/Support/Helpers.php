@@ -1,6 +1,7 @@
 <?php
 
-// use Carbon\Carbon;
+use BayAreaWebPro\SimpleCsv\SimpleCsv;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -168,88 +169,88 @@ if (! function_exists('get_unique_string')) {
     }
 }
 
-//if (! function_exists('csvToSql')) {
-//    /**
-//     * To perform a quick db:seed
-//     * convert a CSV file to a string SQl.
-//     *
-//     * @return string
-//     */
-//    function csvToSql(string $tableName, string $path)
-//    {
-//        $collection = collect(SimpleCsv::import($path)->toArray());
-//
-//        $keys   = '';
-//        $values = [];
-//
-//        $dates = ['begin_at', 'end_at', 'validated_at'];
-//
-//        $keysDates = [];
-//
-//        $dateTimes = ['publish_at', 'redeem_by', 'ended_at', 'redemption_at', 'expire', 'unsuscribe_at', 'created_at', 'updated_at', 'relaunch_at', 'retrive_at', 'remove_at', 'answered_at', 'read_at', 'email_verified_at', 'expire_at', 'expiration_at'];
-//
-//        $keysDateTimes = [];
-//
-//        $collection->each(function ($line) use (&$keys, &$values, $dates, &$keysDates, $dateTimes, &$keysDateTimes) {
-//            if ('' === trim($keys)) {
-//                $restricted = [
-//                    'range',
-//                ];
-//
-//                $autorised = [
-//                    '`range`',
-//                ];
-//
-//                $keysLine = array_keys($line);
-//
-//                foreach ($keysLine as $k => $v) {
-//                    if (in_array($v, $dates)) {
-//                        $keysDates[$v] = $k;
-//                    }
-//
-//                    if (in_array($v, $dateTimes)) {
-//                        $keysDateTimes[$v] = $k;
-//                    }
-//                }
-//
-//                $keys = str_replace($restricted, $autorised, '('.implode(',', $keysLine).')');
-//            }
-//
-//            $step_at = Carbon::now();
-//
-//            $lineValues = collect(array_values($line))
-//                ->transform(function ($lValue, $key) use ($step_at, $keysDates, $keysDateTimes) {
-//                    if (in_array($key, ['created_at', 'updated_at', 'deleted_at'])) {
-//                        $random = $step_at;
-//                    } elseif (in_array($key, ['expire_at'])) {
-//                        $random = $step_at->copy()->addYears(random_int(1, 3));
-//                    } elseif (in_array($key, ['relaunch_at'])) {
-//                        $random = $step_at->copy()->addMonths(1);
-//                    } else {
-//                        $random = (bool) random_int(0, 1) ? $step_at->copy()->subDays(random_int(0, 15)) : $step_at->copy()->subDays(random_int(0, 31));
-//                    }
-//
-//                    if (
-//                        in_array($key, $keysDates) &&
-//                        'NULL' !== $lValue
-//                    ) {
-//                        return $random->toDateString();
-//                    } elseif (
-//                        in_array($key, $keysDateTimes) &&
-//                        'NULL' !== $lValue
-//                    ) {
-//                        return $random->toDateTimeString();
-//                    } else {
-//                        return $lValue;
-//                    }
-//                })
-//                ->toArray();
-//
-//            $values[] = '("'.implode('","', $lineValues).'")';
-//        });
-//
-//        $sql = 'INSERT INTO '.$tableName.' '.$keys.' VALUES '.str_replace('"NULL"', 'NULL', implode(',', $values));
-//
-//        return $sql;
-//    }
-//}
+if (! function_exists('csvToSql')) {
+    /**
+     * To perform a quick db:seed
+     * convert a CSV file to a string SQl.
+     *
+     * @return string
+     */
+    function csvToSql(string $tableName, string $path)
+    {
+        $collection = collect(SimpleCsv::import($path)->toArray());
+
+        $keys   = '';
+        $values = [];
+
+        $dates = ['begin_at', 'end_at', 'validated_at'];
+
+        $keysDates = [];
+
+        $dateTimes = ['publish_at', 'redeem_by', 'ended_at', 'redemption_at', 'expire', 'unsuscribe_at', 'created_at', 'updated_at', 'relaunch_at', 'retrive_at', 'remove_at', 'answered_at', 'read_at', 'email_verified_at', 'expire_at', 'expiration_at'];
+
+        $keysDateTimes = [];
+
+        $collection->each(function ($line) use (&$keys, &$values, $dates, &$keysDates, $dateTimes, &$keysDateTimes) {
+            if ('' === trim($keys)) {
+                $restricted = [
+                    'range',
+                ];
+
+                $autorised = [
+                    '`range`',
+                ];
+
+                $keysLine = array_keys($line);
+
+                foreach ($keysLine as $k => $v) {
+                    if (in_array($v, $dates)) {
+                        $keysDates[$v] = $k;
+                    }
+
+                    if (in_array($v, $dateTimes)) {
+                        $keysDateTimes[$v] = $k;
+                    }
+                }
+
+                $keys = str_replace($restricted, $autorised, '('.implode(',', $keysLine).')');
+            }
+
+            $step_at = Carbon::now();
+
+            $lineValues = collect(array_values($line))
+                ->transform(function ($lValue, $key) use ($step_at, $keysDates, $keysDateTimes) {
+                    if (in_array($key, ['created_at', 'updated_at', 'deleted_at'])) {
+                        $random = $step_at;
+                    } elseif (in_array($key, ['expire_at'])) {
+                        $random = $step_at->copy()->addYears(random_int(1, 3));
+                    } elseif (in_array($key, ['relaunch_at'])) {
+                        $random = $step_at->copy()->addMonths(1);
+                    } else {
+                        $random = (bool) random_int(0, 1) ? $step_at->copy()->subDays(random_int(0, 15)) : $step_at->copy()->subDays(random_int(0, 31));
+                    }
+
+                    if (
+                        in_array($key, $keysDates) &&
+                        'NULL' !== $lValue
+                    ) {
+                        return $random->toDateString();
+                    } elseif (
+                        in_array($key, $keysDateTimes) &&
+                        'NULL' !== $lValue
+                    ) {
+                        return $random->toDateTimeString();
+                    } else {
+                        return $lValue;
+                    }
+                })
+                ->toArray();
+
+            $values[] = '("'.implode('","', $lineValues).'")';
+        });
+
+        $sql = 'INSERT INTO '.$tableName.' '.$keys.' VALUES '.str_replace('"NULL"', 'NULL', implode(',', $values));
+
+        return $sql;
+    }
+}

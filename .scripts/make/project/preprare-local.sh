@@ -12,9 +12,15 @@ if [ ! -f .env ]; then
     cp .env.local .env
 fi
 
-php artisan config:cache
-php artisan event:cache
-php artisan route:cache
-php artisan view:cache
+${_RUN} "php artisan optimize:clear"
 
-yarn dev
+if grep -Fxq "APP_CACHE=true" .env; then
+    ${_RUN} "php artisan config:cache"
+    ${_RUN} "php artisan event:cache"
+    ${_RUN} "php artisan route:cache"
+    ${_RUN} "php artisan view:cache"
+    ${_RUN} "php artisan package:discover"
+    ${_RUN} "php artisan optimize"
+fi;
+
+${_RUN} "yarn dev"

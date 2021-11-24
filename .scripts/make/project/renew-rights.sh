@@ -1,8 +1,10 @@
 #!/bin/bash
 
-chown -R cmovzrrl:users ./
-chmod -R 0705 ./storage ./bootstrap/cache
-rm -Rf ./storage/logs/*
+_RUN=$1
+
+${_RUN} "chown -R 1000:www ./"
+${_RUN} "chmod -R 0705 ./storage ./bootstrap/cache"
+${_RUN} "rm -Rf ./storage/logs/*"
 
 
 

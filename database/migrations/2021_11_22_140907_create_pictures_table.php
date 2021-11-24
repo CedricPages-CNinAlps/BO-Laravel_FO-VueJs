@@ -18,7 +18,7 @@ class CreatePicturesTable extends Migration
             $table->string('name');
             $table->text('detail');
             $table->string('image');
-            $table->text('path')->nullable();
+            $table->string('path',255)->nullable();
             $table->timestamps();
         });
     }

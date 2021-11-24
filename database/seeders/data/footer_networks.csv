@@ -1,0 +1,4 @@
+id,footers_id,nameNetwork,srcNetwork,altNetwork,urlNetwork,created_at,updated_at
+1,4,LinkedIn,/assets/reseau/linkedinWhite.svg,Lien vers le profil Linkedin du Groupe MO,https://fr.linkedin.com/,2021-07-16 07:46:47,2021-11-09 17:49:21
+2,4,Facebook,/assets/reseau/facebookWhite.svg,Lien vers le profil Facebook du Groupe MO,https://fr-fr.facebook.com/,2021-07-16 07:47:14,2021-11-09 17:49:31
+3,4,Twitter,/assets/reseau/twitterWhite.svg,Lien vers le profil Twitter du Groupe MO,https://twitter.com/?lang=fr,2021-07-16 07:49:07,2021-11-09 17:49:46

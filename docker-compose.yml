@@ -56,7 +56,7 @@ services:
     env_file: .env
     volumes:
       - grpMOData-database:/var/lib/mysql/
-      - ./.docker/mysql/conf:/etc/mysql/conf.d/custom.cnf:ro
+      - ./.docker/mysql/conf.d/custom.cnf:/etc/mysql/conf.d/custom.cnf:ro
     networks:
       - grpMO-network
 

@@ -1,16 +1,23 @@
 .DEFAULT_GOAL = help
-.PHONY: help design restart stop start ide-helper fix fix-php fix-prettier renew-app cache renew-rights ci check-files tests cs phpstan stan fix-stan unit queue-listen clean dist-clean db-reset update upgrade preprod local
+.PHONY: help ssh design restart stop start ide-helper fix fix-php fix-prettier renew-app cache renew-rights ci check-files tests cs phpstan stan fix-stan unit queue-listen clean dist-clean db-reset update upgrade preprod local
 
 include .env
 
+COMPOSE = docker-compose
+RUN = docker-compose run --rm app bash -c
+EXEC = docker exec -u www -t dk_grpmo_app
+INTERACTIVE_EXEC = docker exec -ti dk_grpmo_app
 COMPOSE_HTTP_TIMEOUT = 300
 
 help:	## Show this help
 	@grep -h -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 	@echo ''
 
+ssh:	## Acces to the dk_grpmo_app
+	@$(INTERACTIVE_EXEC) bash
+
 design:	## Acces to the dk_sp_app
-	yarn watch-poll
+	@$(INTERACTIVE_EXEC) bash -c "yarn watch-poll"
 
 restart: start	## Execute stop and start
 
@@ -35,10 +42,10 @@ renew-app:	## Renew the app
 	bash ./.scripts/make/project/renew-app.sh
 
 cache:	## Renew the cache
-	bash ./.scripts/make/project/cache.sh
+	bash ./.scripts/make/project/cache.sh "$(RUN)"
 
 renew-rights:	## Renew the rights for the projects
-	bash ./.scripts/make/project/renew-rights.sh  ## Ecrire les variable de .env
+	bash ./.scripts/make/project/renew-rights.sh "$(RUN)"
 
 ci: check-files tests	## Run the check-files and tests pipelines
 
@@ -57,7 +64,7 @@ stan: phpstan	## Run the PHPstan pipeline
 fix-stan: fix phpstan	## Run the fix and php-stan
 
 unit:	## Run the PHPUnit pipeline
-	bash ./.scripts/make/tests/unit.sh
+	bash ./.scripts/make/tests/unit.sh "$(RUN)"
 
 queue-listen:	## Show the queue listen by artisan through docker
 	bash ./.scripts/make/project/queue-listen.sh

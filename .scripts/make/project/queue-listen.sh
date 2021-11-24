@@ -1,3 +1,5 @@
 #!/bin/bash
 
-php artisan queue:listen
+_RUN=$1
+
+${_RUN} "php artisan queue:listen"

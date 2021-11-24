@@ -1,0 +1,5 @@
+id,name,attachable_type,attachable_id,created_at,updated_at
+1,8AMfT4CcZhkaAOa328x4pgC5Ffy88mp8egSQazQq.jpg,App\Models\Post,1,2021-07-02 13:13:38,2021-07-02 13:13:38
+2,n8tLIKJk1grbi1lZZpqtXe5HdO1J7iYT0oSEsBn2.jpg,App\Models\Post,1,2021-07-02 13:14:44,2021-07-02 13:14:44
+4,pzDGCnATMdMwHu5Ebx1MWg4UHnPXfR4l5S6kCzyA.jpg,App\Models\Post,1,2021-11-04 14:22:54,2021-11-04 14:22:54
+5,uxMvoDjorpbC8dpUPm8R9hTSrJ3bB5n7KErmfkJ6.jpg,App\Models\Post,1,2021-11-09 17:42:08,2021-11-09 17:42:08

@@ -1,0 +1,4 @@
+id,name,localisation,latitude,longitude,logo,alt,address,postal_code,city,country,hours_week,hours_end_week,hours_weekend,phone,mail,created_at,updated_at
+1,CMO,"cbn,",45.2198757798400000000000000,5.6802336102466280000000000,/assets/logos/CMO.jpg,",cbn,","cbn,",84163,"cnb,cv,cb",France,07:00–12:00 / 13:30–18:30,07:00–12:00 / 13:30–18:30,08:00–12:00,"cvb,",cvb@fsdfd.gt,2021-06-29 07:46:33,2021-11-18 08:48:08
+2,DMO,"cbn,",45.5949787102737800000000000,5.8907682424525910000000000,/assets/logos/DMO.jpg,"cbn,bn","cbn,",1856165,"cbn,cbn,",France,"07:00–12:00, 14:00–18:30",07:00–18:00,08:00–11:00,"cbn,",cv.nbb@fdsfs.gt,2021-06-29 07:46:33,2021-11-18 08:48:47
+3,EMO,"cbn,",45.5518602487538600000000000,5.4202973818521190000000000,/assets/logos/EMO.jpg,"cbn,","cbn,",8654654,"c,nb,nb",France,"07:30–12:00, 13:30–18:00","07:30–12:00, 13:30–17:00",Fermé,"cbn,bn,",cnbn@vsdvd.vf,2021-06-29 07:46:33,2021-11-18 08:49:12

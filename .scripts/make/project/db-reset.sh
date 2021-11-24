@@ -1,3 +1,5 @@
 #!/bin/bash
 
-php artisan migrate:fresh --database=mysql --force --seed
+_RUN=$1
+
+${_RUN} "php artisan migrate:fresh --force --seed"

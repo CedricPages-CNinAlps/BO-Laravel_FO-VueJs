@@ -1,0 +1,4 @@
+id,teams_id,first_name,last_name,function,img,alt,created_at,updated_at
+1,2,Toto,toto,toto,https://cdn.vuetifyjs.com/images/lists/1.jpg,Inco,2021-07-21 06:49:32,2021-07-21 06:49:50
+2,1,Thibault,Poulet,PDG,https://cdn.vuetifyjs.com/images/lists/1.jpg,Thibault Poulet PDG,2021-11-18 16:30:21,2021-11-18 16:30:53
+3,2,Romain,Lopez,Vendeur Caissier,https://cdn.vuetifyjs.com/images/lists/1.jpg,Romain Lopez Vendeur Caissier,2021-11-18 16:32:24,2021-11-18 16:32:24

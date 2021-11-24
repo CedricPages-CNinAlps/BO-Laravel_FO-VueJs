@@ -14,4 +14,4 @@ php artisan event:cache
 php artisan route:cache
 php artisan view:cache
 
-yarn prod
+${_RUN} "yarn prod"
