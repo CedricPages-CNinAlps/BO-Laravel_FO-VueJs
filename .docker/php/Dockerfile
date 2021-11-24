@@ -39,11 +39,11 @@ RUN apt-get update \
     && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer \
     # && composer global require "hirak/prestissimo" \
     # PHP-CS-Fixer
-    && curl -sL http://cs.sensiolabs.org/download/php-cs-fixer-v2.phar -o php-cs-fixer \
+    && curl -sL https://cs.symfony.com/download/php-cs-fixer-v3.phar -o php-cs-fixer \
     && chmod a+x php-cs-fixer \
     && mv php-cs-fixer /usr/local/bin/php-cs-fixer \
     # Node.js
-    && curl -sL https://deb.nodesource.com/setup_14.x | bash - \
+    && curl -sL https://deb.nodesource.com/setup_16.x | bash - \
     && apt-get update \
     && apt-get install -y nodejs \
     # Yarn
@@ -101,4 +101,5 @@ COPY conf/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
 # Expose port 9000 and start php-fpm server
 EXPOSE 9000
+USER www-data
 CMD ["php-fpm"]

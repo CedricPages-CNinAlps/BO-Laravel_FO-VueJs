@@ -3,8 +3,8 @@ version: "3"
 services:
   # Nginx Service
   webserver:
-    image: nginx:alpine
-    container_name: dk_myapp_webserver
+    image: registry.gitlab.com/groupemo/docker/nginx:1.0
+    container_name: dk_grpmo_webserver
     restart: unless-stopped
     tty: true
     ports:
@@ -15,14 +15,12 @@ services:
       - ./:/var/www
       - ./.docker/nginx/conf.d/:/etc/nginx/conf.d/
     networks:
-      - myApp-network
+      - grpMO-network
 
   # PHP Service
   app:
-    build:
-      context: .
-      dockerfile: .docker/php/Dockerfile
-    container_name: dk_myapp_app
+    image: registry.gitlab.com/groupemo/docker/php:1.0
+    container_name: dk_grpmo_app
     restart: unless-stopped
     tty: true
     links:
@@ -34,53 +32,50 @@ services:
       - ./.docker/php/conf/php.ini:/usr/local/etc/php/conf.d/php.ini
       - ./.docker/php/conf/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
     networks:
-      - myApp-network
+      - grpMO-network
 
   # Cron Service
   ofelia-cron:
-    build:
-      context: ./.docker/cron
-    container_name: dk_myapp_cron
+    image: registry.gitlab.com/groupemo/docker/cron:1.0
+    container_name: dk_grpmo_cron
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./.docker/cron/timezone:/etc/timezone
       - ./.docker/cron/localtime:/etc/localtime
     networks:
-      - myApp-network
+      - grpMO-network
 
   # MySQL Service
   database:
-    image: mysql:5.7
-    container_name: dk_myapp_database
+    image: registry.gitlab.com/groupemo/docker/mysql:1.0
+    container_name: dk_grpmo_database
     restart: unless-stopped
     tty: true
     ports:
       - 3306:3306
     env_file: .env
     volumes:
-      - myAppData-database:/var/lib/mysql/
+      - grpMOData-database:/var/lib/mysql/
       - ./.docker/mysql/conf:/etc/mysql/conf.d/custom.cnf:ro
     networks:
-      - myApp-network
+      - grpMO-network
 
   # MailCatcher Service
   mailcatcher:
-    image: jeanberu/mailcatcher:0.7.1
-    container_name: dk_myapp_mailcatcher
+    image: registry.gitlab.com/groupemo/docker/mailcatcher:1.0
+    container_name: dk_grpmo_mailcatcher
     ports:
       - 1025:1025
       - 1080:1080
     networks:
-      - myApp-network
+      - grpMO-network
 
 #Docker Networks
 networks:
-  myApp-network:
+  grpMO-network:
     driver: bridge
 
 #Volumes
 volumes:
-  myAppData-database:
-    driver: local
-  myAppData-redis:
+  grpMOData-database:
     driver: local
