@@ -20,7 +20,8 @@ use Database\Seeders\Calls\ProductsTableSeeder;
 use Database\Seeders\Calls\TeamsTableSeeder;
 use Database\Seeders\Calls\UsersTableSeeder;
 use Illuminate\Database\Seeder;
-use Laravelium\Sitemap\Model;
+use Illuminate\Database\Eloquent\Model;
+//use Laravelium\Sitemap\Model;
 use Schema;
 
 class DatabaseSeeder extends Seeder

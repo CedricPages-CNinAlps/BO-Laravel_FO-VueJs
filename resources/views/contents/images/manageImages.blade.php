@@ -38,11 +38,9 @@
                         <td>{{ $pic->name }}</td>
                         <td>{{ $pic->detail }}</td>
                         <td>
-                            <form action="{{ route('contents.images.destroy',$pic->id) }}" method="POST">
+                            <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
 
-{{--                                <a class="btn btn-info" href="{{ route('contents.images.show',$importImage->id) }}">Show</a>--}}
-
-                                <a class="btn btn-primary" href="{{ route('contents.images.edit',$pic->id) }}">Edit</a>
+                                <a class="btn btn-primary" href="{{ route('pictures.edit',$pic->id) }}">Edit</a>
 
                                 @csrf
                                 @method('DELETE')

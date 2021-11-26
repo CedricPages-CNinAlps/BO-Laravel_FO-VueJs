@@ -22,7 +22,7 @@ design:	## Acces to the dk_sp_app
 restart: start	## Execute stop and start
 
 stop:	## Stop and clear the project
-	bash ./.scripts/make/project/stop.sh
+	bash ./.scripts/make/project/stop.sh "$(RUN)"
 
 start: stop	## Start the project
 	bash ./.scripts/make/project/start.sh

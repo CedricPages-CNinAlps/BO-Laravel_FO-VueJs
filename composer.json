@@ -51,6 +51,9 @@
         }
     },
     "autoload-dev": {
+        "files": [
+            "app/Support/Helpers.php"
+        ],
         "psr-4": {
             "Tests\\": "tests/"
         }
@@ -65,6 +68,9 @@
         ],
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
+        ],
+        "renew-app": [
+            "bash .scripts/post-composer.sh"
         ]
     },
     "extra": {
@@ -75,7 +81,8 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "disable-tls": true
     },
     "minimum-stability": "dev",
     "prefer-stable": true

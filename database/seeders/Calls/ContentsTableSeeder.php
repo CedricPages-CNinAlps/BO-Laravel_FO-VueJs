@@ -14,6 +14,6 @@ class ContentsTableSeeder extends Seeder
      */
     public function run()
     {
-        DB::unprepared(csvToSql('attachments', 'database/seeders/data/attachments.csv'));
+        DB::unprepared(csvToSql('contents', 'database/seeders/data/contents.csv'));
     }
 }

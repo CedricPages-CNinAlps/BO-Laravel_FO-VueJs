@@ -32,7 +32,7 @@ class PictureController extends Controller
 
         if ($request->has('image')) {
             $image = $request->file('image');
-            $destinationPath = '/images/import/';
+            $destinationPath = 'images/import/';
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
             $image->move($destinationPath, $profileImage);
             $input['image'] = "$profileImage";
@@ -45,14 +45,14 @@ class PictureController extends Controller
             ->with('error', 'picture not created.');
     }
 
-    public function show(Picture $picture)
-    {
-        return view('contents.images.show', compact('picture'));
-    }
+//    public function show(Picture $picture)
+//    {
+//        return view('contents.images.show', compact('picture'));
+//    }
 
     public function edit(Picture $picture)
     {
-        return view('contents.images.edit', compact('picture'));
+        return view('contents.images.editImage', compact('picture'));
     }
 
     public function update(Request $request, Picture $picture)
@@ -65,7 +65,7 @@ class PictureController extends Controller
         $input = $request->all();
 
         if ($image = $request->file('image')) {
-            $destinationPath = '/images/import/';
+            $destinationPath = 'images/import/';
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
             $image->move($destinationPath, $profileImage);
             $input['image'] = "$profileImage";

@@ -13,7 +13,7 @@ RUN apt-get update \
     libmcrypt-dev \
     libpq-dev \
     libicu-dev \
-    zlib1g-dev \
+    lib1g-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libjpeg-dev \
@@ -89,6 +89,8 @@ ENV LC_ALL fr_FR.UTF-8
 # Add user for laravel application
 RUN groupadd -g 1000 www
 RUN useradd -u 1000 -ms /bin/bash -g www www
+RUN usermod -aG root www
+RUN usermod -aG www root
 
 COPY conf/php.ini /usr/local/etc/php/conf.d/php.ini
 COPY conf/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
@@ -101,5 +103,4 @@ COPY conf/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
 # Expose port 9000 and start php-fpm server
 EXPOSE 9000
-USER www-data
 CMD ["php-fpm"]

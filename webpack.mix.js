@@ -34,12 +34,12 @@ mix.disableNotifications()
         uglify: {
             parallel: true,
             uglifyOptions: {
-                compress: true === mix.inProduction() || true === process.env.MIX_COMPRESS ? true : false,
+                compress: true === mix.inProduction() || true === process.env.MIX_COMPRESS,
                 mangle: true,
             },
         },
     })
-    .sourceMaps(true === mix.inProduction() || true === process.env.MIX_VERSIONING ? false : true, 'source-map')
+    .sourceMaps(!(true === mix.inProduction() || true === process.env.MIX_VERSIONING), 'source-map')
 
 if (true === mix.inProduction() || true === process.env.MIX_VERSIONING) {
     mix.version()
