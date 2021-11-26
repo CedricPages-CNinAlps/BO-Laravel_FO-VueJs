@@ -37,12 +37,13 @@ class PictureController extends Controller
             $image->move($destinationPath, $profileImage);
             $input['image'] = "$profileImage";
             Picture::create($input);
-            return redirect()->route('contents.images.manageImages')
-                ->with('success', 'picture created successfully.');
         }
 
-        return redirect()->route('contents.images.manageImages')
-            ->with('error', 'picture not created.');
+        return redirect()->route('pictures.index')
+            ->with('success', 'picture created successfully.');
+//
+//        return redirect()->route('contents.images.manageImages')
+//            ->with('error', 'picture not created.');
     }
 
 //    public function show(Picture $picture)
@@ -75,7 +76,7 @@ class PictureController extends Controller
 
         $picture->update($input);
 
-        return redirect()->route('contents.images.manageImages')
+        return redirect()->route('pictures.index')
             ->with('success', 'picture updated successfully');
     }
 
@@ -83,7 +84,7 @@ class PictureController extends Controller
     {
         $picture->delete();
 
-        return redirect()->route('contents.images.manageImages')
+        return redirect()->route('pictures.index')
             ->with('success', 'picture deleted successfully');
     }
 }
