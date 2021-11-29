@@ -22,32 +22,33 @@
 
             <table class="table table-bordered">
                 <tr>
+                    <th width="280px">Action</th>
                     <th>No</th>
                     <th>Image</th>
                     <th>Name</th>
                     <th>Details</th>
-                    <th width="280px">Action</th>
                 </tr>
                 @foreach ($pictures as $pic)
                     <tr>
-                        <td>{{ ++$i }}</td>
+                        <td>
+                            <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
+
+                                <a class="btn btn-lg" href="{{ route('pictures.edit',$pic->id) }}">@svg('images/pictos/edit.svg', '') Edit</a>
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="btn btn-lg">@svg('images/pictos/delete.svg', '') Delete</button>
+                            </form>
+                        </td>
+                        <td>{{ $pic->id }}</td>
                         <td>
                             <div>Lien : {{$pic->path}}</div>
                             <div><img src="/images/import/{{ $pic->image }}" width="100px"></div>
                         </td>
                         <td>{{ $pic->name }}</td>
                         <td>{{ $pic->detail }}</td>
-                        <td>
-                            <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
 
-                                <a class="btn btn-primary" href="{{ route('pictures.edit',$pic->id) }}">Edit</a>
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit" class="btn btn-danger">Delete</button>
-                            </form>
-                        </td>
                     </tr>
                 @endforeach
             </table>

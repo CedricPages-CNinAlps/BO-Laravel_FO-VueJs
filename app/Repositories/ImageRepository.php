@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Image;
+use App\Models\Picture;
 use Intervention\Image\Facades\{Image as InterventionImage};
 
 class ImageRepository
@@ -19,6 +20,22 @@ class ImageRepository
 
         // Save in base
         $image       = new Image();
+        $image->name = $originalName;
+        $image->path = $pathImage;
+        $image->save();
+    }
+
+    public function storeBis($request)
+    {
+        // Save image
+        $file         = $request->image;
+        $folder       = $request->folder;
+        $originalName = $file->getClientOriginalName();
+        $pathImage    = '/'.$request->folder.'/'.$originalName;
+        $path         = $file->storeAs($folder, $originalName);
+
+        // Save in base
+        $image       = new Picture();
         $image->name = $originalName;
         $image->path = $pathImage;
         $image->save();

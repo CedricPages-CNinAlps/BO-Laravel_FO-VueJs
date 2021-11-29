@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Picture;
+use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
 
 class PictureController extends Controller
 {
+
     public function index()
     {
         $pictures = Picture::latest()->paginate(5);
