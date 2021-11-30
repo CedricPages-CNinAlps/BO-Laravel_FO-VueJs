@@ -14,7 +14,7 @@ class EmployeeController extends Controller
 //    public function manageEmployees()
 //    {
 //        $employees = Employee::all();
-//        return view('contents.employee.manageEmployees', ['employees' => $employees]);
+//        return view('contents.employees.manageEmployees', ['employees' => $employees]);
 //    }
 
     // Méthode pour appeler la page d'ajout
@@ -24,7 +24,7 @@ class EmployeeController extends Controller
         $directories = Storage::directories('public/assets');
         $teams       = Team::all();
 
-        return view('contents.employee.addEmployee', ['teams' => $teams, 'directories' => $directories, 'images' => $images]);
+        return view('contents.employees.addEmployee', ['team' => $teams, 'directories' => $directories, 'images' => $images]);
     }
 
     // Méthode pour appeler la page d'édition
@@ -35,7 +35,7 @@ class EmployeeController extends Controller
         $editEmployee = Employee::find($id);
         $teams        = Team::all();
 
-        return view('contents.employee.editEmployee', ['editEmployee' => $editEmployee, 'teams' => $teams, 'directories' => $directories, 'images' => $images]);
+        return view('contents.employees.editEmployee', ['editEmployee' => $editEmployee, 'team' => $teams, 'directories' => $directories, 'images' => $images]);
     }
 
     public function index()
@@ -57,7 +57,7 @@ class EmployeeController extends Controller
         $newEmployee->alt        = $request->input('alt');
         $newEmployee->save();
 
-        return redirect()->route('teams-manage');
+        return redirect()->route('team-manage');
     }
 
     // Méthode montrant la mise à jour
@@ -72,7 +72,7 @@ class EmployeeController extends Controller
         $updateEmployee->alt        = $request->input('alt');
         $updateEmployee->save();
 
-        return redirect()->route('teams-manage');
+        return redirect()->route('team-manage');
     }
 
     // Méthode de confirmation de suppression
@@ -80,6 +80,6 @@ class EmployeeController extends Controller
 //    {
 //        $deleteEmployee = Employee::find($id);
 //        $deleteEmployee->delete();
-//        return redirect()->route('teams-manage');
+//        return redirect()->route('team-manage');
 //    }
 }

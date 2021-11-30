@@ -169,7 +169,7 @@
                                 </li>
                                 <!-- Nav Teams -->
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('teams-manage') }}"
+                                    <a class="nav-link dropdown-toggle" href="{{ route('team-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
                                         @svg('images/pictos/teams-manage.svg', '')
@@ -177,7 +177,7 @@
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('teams-manage') }}">{{ __('Gestion des équipes') }}</a>
+                                               href="{{ route('team-manage') }}">{{ __('Gestion des équipes') }}</a>
                                         </li>
                                         <li>
                                             <hr class="dropdown-divider">
@@ -529,7 +529,7 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/teams-manage.svg', '')--}}
+                {{--                                    @svg('images/pictos/team-manage.svg', '')--}}
                 {{--                                    {{__('Equipes') }}--}}
                 {{--                                </div>--}}
 
@@ -540,7 +540,7 @@
                 {{--                        </x-slot>--}}
 
                 {{--                        <x-slot name="content">--}}
-                {{--                            <x-dropdown-link :href="route('teams-manage')">--}}
+                {{--                            <x-dropdown-link :href="route('team-manage')">--}}
                 {{--                                {{ __('Manage équipes') }}--}}
                 {{--                            </x-dropdown-link>--}}
                 {{--                            <x-dropdown-link :href="route('add-team')">--}}
@@ -747,7 +747,7 @@
                 {{--            </div>--}}
                 {{--            <div class="pt-4 pb-1 border-t border-gray-200">--}}
                 {{--                <div class="mt-3 space-y-1">--}}
-                {{--                    <x-responsive-nav-link :href="route('teams-manage')">--}}
+                {{--                    <x-responsive-nav-link :href="route('team-manage')">--}}
                 {{--                        {{ __('Manage équipes') }}--}}
                 {{--                    </x-responsive-nav-link>--}}
                 {{--                </div>--}}

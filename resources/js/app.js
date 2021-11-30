@@ -11,11 +11,7 @@ import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
 import '@mdi/font/css/materialdesignicons.css'
 
-// import { Icon } from "leaflet";
 import 'leaflet/dist/leaflet.css'
-
-// const opts = {}
-// export default new Vuetify(opts)
 
 window.Vue = require('vue').default
 Vue.use(VueRouter)
@@ -27,15 +23,15 @@ Vue.component('menu-header', require('./components/subcomponents/Header').defaul
 Vue.component('menu-footer', require('./components/subcomponents/Footer').default)
 Vue.component('menu-bis', require('./components/subcomponents/FooterNew').default)
 
-import Home from './components/Home'
-import Groupe from './components/Groupe'
-import Actualite from './components/Actualite'
-import Agences from './components/Agences'
+// import Home from './components/Home'
+// import Groupe from './components/Groupe'
+// import Actualite from './components/Actualite'
+// import Agences from './components/Agences'
 // import Contact from "./components/Contact";
-import FormulaireContact from './components/FormulaireContact'
-import Article from './components/Article'
-import Produit from './components/Produit'
-import Catalogue from './components/Catalogue'
+// import FormulaireContact from './components/FormulaireContact'
+// import Article from './components/Article'
+// import Produit from './components/Produit'
+// import Catalogue from './components/Catalogue'
 
 import axios from 'axios'
 import Vuex, { mapState } from 'vuex'
@@ -58,14 +54,6 @@ const routes = [
 ]
 
 const router = new VueRouter({ routes })
-//
-// delete Icon.Default.prototype._getIconUrl;
-//
-// Icon.Default.mergeOptions({
-//     iconRetinaUrl: require("leaflet/dist/images/marker-icon-2x.png"),
-//     iconUrl: require("leaflet/dist/images/marker-icon.png"),
-//     shadowUrl: require("leaflet/dist/images/marker-shadow.png")
-// });
 
 const store = new Vuex.Store({
     state: {

@@ -8,12 +8,12 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/team/manage"
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('team-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau collaborateur</h1>
 
-        <form class="newEmployee" method="POST" action="{{ route('added-employee') }}">
+        <form class="newEmployee" method="POST" action="{{ route('added-employees') }}">
             @csrf
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">

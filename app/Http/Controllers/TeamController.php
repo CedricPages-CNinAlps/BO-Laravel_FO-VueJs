@@ -33,7 +33,7 @@ class TeamController extends Controller
         $deleteEmployee = Employee::find($id);
         $deleteEmployee->delete();
 
-        return redirect()->route('teams-manage');
+        return redirect()->route('team-manage');
     }
 
     // Méthode pour appeler la page d'édition
@@ -59,7 +59,7 @@ class TeamController extends Controller
         $teams     = Team::all();
         $employees = Employee::all();
 
-        return view('contents.team.manageTeams', ['teams' => $teams, 'employees' => $employees]);
+        return view('contents.team.manageTeams', ['team' => $teams, 'employees' => $employees]);
     }
 
     // Méthode montrant l'ajout

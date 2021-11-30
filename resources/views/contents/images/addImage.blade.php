@@ -29,6 +29,16 @@
 
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12">
+                    <select name="folder" id="folder" class="up rounded-md shadow-md" required>
+                        <option value="">Choisir le dossier de rattachement .....</option>
+                        @foreach($directories as $directory)
+                            <option
+                                value="{{$directory}}">{{ ucfirst($directory) }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-12">
                     <div class="form-group">
                         <strong>Nom :</strong>
                         <x-input type="text" name="name" class="form-control" placeholder="Name"/>

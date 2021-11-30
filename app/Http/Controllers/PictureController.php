@@ -3,23 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\Picture;
-use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class PictureController extends Controller
 {
 
     public function index()
     {
-        $pictures = Picture::latest()->paginate(5);
+        $pictures = Picture::latest()->paginate(10);
 
         return view('contents.images.manageImages', compact('pictures'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
     public function create()
     {
-        return view('contents.images.addImage');
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
+        return view('contents.images.addImage', ['directories' => $directories]);
     }
 
     public function store(Request $request)
@@ -31,21 +34,29 @@ class PictureController extends Controller
         ]);
 
         $input = $request->all();
+        $directory = str_replace("public/assets/", "", $input['folder']);
 
         if ($request->has('image')) {
             $image = $request->file('image');
-            $destinationPath = 'images/import/';
+
+            $destinationPath = 'images/import/' . $directory;
+
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+//            $originalName = $imageSave->getClientOriginalName();
+
             $image->move($destinationPath, $profileImage);
-            $input['image'] = "$profileImage";
-            Picture::create($input);
+
+            $image = new Picture();
+            $image->name = $input['name'];
+            $image->detail = $input['detail'];
+            $image->image = $profileImage;
+            $image->path = "$destinationPath" . "/" . "$profileImage";
+            $image->save();
         }
 
         return redirect()->route('pictures.index')
-            ->with('success', 'picture created successfully.');
-//
-//        return redirect()->route('contents.images.manageImages')
-//            ->with('error', 'picture not created.');
+            ->with('success', 'Image créée avec succès');
+
     }
 
 //    public function show(Picture $picture)
@@ -55,7 +66,9 @@ class PictureController extends Controller
 
     public function edit(Picture $picture)
     {
-        return view('contents.images.editImage', compact('picture'));
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
+        return view('contents.images.editImage', compact('picture'), ['directories' => $directories]);
     }
 
     public function update(Request $request, Picture $picture)
@@ -67,11 +80,9 @@ class PictureController extends Controller
 
         $input = $request->all();
 
-        if ($image = $request->file('image')) {
-            $destinationPath = 'images/import/';
-            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
-            $image->move($destinationPath, $profileImage);
-            $input['image'] = "$profileImage";
+        if ($request->has('image')) {
+            $image = $request->file('image');
+            $input['image'] = "$image";
         } else {
             unset($input['image']);
         }
@@ -79,14 +90,25 @@ class PictureController extends Controller
         $picture->update($input);
 
         return redirect()->route('pictures.index')
-            ->with('success', 'picture updated successfully');
+            ->with('success', 'Image mise à jour avec succès');
     }
 
     public function destroy(Picture $picture)
     {
-        $picture->delete();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "images/import/", $directoriesList);
+
+        foreach ($directories as $directory) {
+            $image_path = public_path("{$directory}/{$picture->image}");
+
+            if (File::exists($image_path)) {
+                File::delete($image_path);
+            }
+
+            $picture->delete();
+        }
 
         return redirect()->route('pictures.index')
-            ->with('success', 'picture deleted successfully');
+            ->with('success', 'Image supprimée avec succès');
     }
 }

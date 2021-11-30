@@ -29,6 +29,7 @@
             @method('PUT')
 
             <div class="row">
+
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <div class="form-group">
                         <strong>Nom :</strong>
@@ -44,15 +45,23 @@
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <div class="form-group">
                         <strong>Image :</strong>
-                        <input type="file" name="image" class="form-control" placeholder="image">
-                        <img src="/images/import/{{ $picture->image }}" width="300px">
+{{--                        <input type="file" name="image" class="form-control" placeholder="image">--}}
+                        <img src="/{{ $picture->path }}" width="300px">
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 text-center">
-                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <x-button type="submit" class="btn btn-primary">Mettre à jours</x-button>
                 </div>
             </div>
 
+        </form>
+
+        <form action="{{ route('pictures.destroy',$picture->id) }}" method="POST">
+
+            @csrf
+            @method('DELETE')
+
+            <x-button type="submit" class="btn btn-danger">Supprimer</x-button>
         </form>
 
 

@@ -24,20 +24,4 @@ class ImageRepository
         $image->path = $pathImage;
         $image->save();
     }
-
-    public function storeBis($request)
-    {
-        // Save image
-        $file         = $request->image;
-        $folder       = $request->folder;
-        $originalName = $file->getClientOriginalName();
-        $pathImage    = '/'.$request->folder.'/'.$originalName;
-        $path         = $file->storeAs($folder, $originalName);
-
-        // Save in base
-        $image       = new Picture();
-        $image->name = $originalName;
-        $image->path = $pathImage;
-        $image->save();
-    }
 }
