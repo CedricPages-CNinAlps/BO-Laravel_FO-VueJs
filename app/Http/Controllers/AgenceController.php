@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Agence;
-use App\Models\Image;
+//use App\Models\Image;
+use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -12,8 +13,9 @@ class AgenceController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Image::all();
-        $directories = Storage::directories('public/assets');
+        $images      = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.agence.addAgence', ['directories' => $directories, 'images' => $images]);
     }
@@ -30,8 +32,9 @@ class AgenceController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images      = Image::all();
-        $directories = Storage::directories('public/assets');
+        $images      = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $editAgence  = Agence::find($id);
 
         return view('contents.agence.editAgence', ['editAgence' => $editAgence, 'directories' => $directories, 'images' => $images]);

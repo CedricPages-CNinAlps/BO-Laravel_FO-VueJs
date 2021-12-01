@@ -11,7 +11,8 @@
         <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/team/manage"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Collaborateur {{$editEmployee['first_name']}} {{$editEmployee['last_name']}} édition</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">
+            Collaborateur {{$editEmployee['first_name']}} {{$editEmployee['last_name']}} édition</h1>
 
         <form class="manage-employee" action="/bo-groupe-mo/employee/update/{{$editEmployee['id']}}" method="post">
             {{ method_field('PUT') }}
@@ -54,27 +55,29 @@
 
                     <div class="col-sm-6">
                         <h5>Lien du portrait</h5>
-{{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
-{{--                                 value="{{$editEmployee['img']}}" required></x-input>--}}
+                        {{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
+                        {{--                                 value="{{$editEmployee['img']}}" required></x-input>--}}
                         <x-input type="text" class="form-control" name="img" placeholder="URL image extérieure au site"
-                                 list="imageList" value="{{$editEmployee['img']}}" required>{{$editEmployee['img']}}</x-input>
+                                 list="imageList" value="{{$editEmployee['img']}}"
+                                 required>{{$editEmployee['img']}}</x-input>
                         <datalist id="imageList" class="up rounded-md shadow-md">
                             @foreach($directories as $directory)
                                 @foreach($images as $image)
-                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                    @if (str_contains($image['path'], $directory) && $directory == "employees")
                                         <option
                                             value="{{$image['path']}}">
-                                            {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+{{--                                            {{ ucfirst(str_replace("/images/import/","",$image['path']))}} ---}}
+                                             Nom : {{$image['name']}}
                                         </option>
                                     @endif
                                 @endforeach
                             @endforeach
                         </datalist>
                         <i style="font-size: xx-small" class="text-left">Si pas de photo, utiliser :
-                        <ul>
-                            <li>pour un homme : https://cdn.vuetifyjs.com/images/lists/1.jpg</li>
-                            <li>pour une femme : https://cdn.vuetifyjs.com/images/lists/4.jpg</li>
-                        </ul>
+                            <ul>
+                                <li>pour un homme : https://cdn.vuetifyjs.com/images/lists/1.jpg</li>
+                                <li>pour une femme : https://cdn.vuetifyjs.com/images/lists/4.jpg</li>
+                            </ul>
                         </i>
                     </div>
 

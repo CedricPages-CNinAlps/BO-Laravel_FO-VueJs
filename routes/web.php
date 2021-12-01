@@ -186,7 +186,7 @@ Route::prefix('bo-groupe-mo')
         Route::prefix('team')
             ->group(function () {
                 Route::get('manage', [TeamController::class, 'manageTeams'])
-                    ->name('team-manage');
+                    ->name('teams-manage');
                 Route::get('add', [TeamController::class, 'create'])
                     ->name('add-team');
                 Route::post('add', [TeamController::class, 'show'])
@@ -199,17 +199,17 @@ Route::prefix('bo-groupe-mo')
             });
 
         /* Routes EMPLOYEES */
-        Route::prefix('employees')
+        Route::prefix('employee')
             ->group(function () {
                 Route::get('add', [EmployeeController::class, 'create'])
-                    ->name('add-employees');
+                    ->name('add-employee');
                 Route::post('add', [EmployeeController::class, 'show'])
-                    ->name('added-employees');
+                    ->name('added-employee');
                 Route::get('edit/{id}', [EmployeeController::class, 'edit'])
-                    ->name('edit-employees');
+                    ->name('edit-employee');
                 Route::put('update/{id}', [EmployeeController::class, 'update']);
                 Route::delete('delete/{id}', [TeamController::class, 'destroyEmployee'])
-                    ->name('delete-employees');
+                    ->name('delete-employee');
             });
 
         /* Routes CHANTIERS */

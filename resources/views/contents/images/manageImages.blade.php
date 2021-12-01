@@ -18,7 +18,17 @@
             </div>
         @endif
 
+{{--        <select name="folder" id="folder" class="up rounded-md shadow-md" required>--}}
+{{--            <option value="">Choisir le dossier de rattachement .....</option>--}}
+{{--            @foreach($directories as $directory)--}}
+{{--                <option--}}
+{{--                    value="{{$directory}}">{{ ucfirst($directory) }}</option>--}}
+{{--            @endforeach--}}
+{{--        </select>--}}
+
         <div class="table-manage">
+
+{{--            <input type="text" id="myDirectory" onkeyup="selectDirectory()" placeholder="Search for directory...">--}}
 
             <table class="table table-bordered">
                 <tr>
@@ -54,7 +64,7 @@
                         <td>{{ $pic->created_at }}</td>
                         <td>
                             <div>Lien : {{$pic->path}}</div>
-                            <div><img src="/{{$pic->path}}" width="100px"></div>
+                            <div><img src="{{$pic->path}}" width="100px"></div>
 {{--                            <div><img src="/images/import/{{ $pic->image }}" width="100px"></div>--}}
                         </td>
                         <td>{{ $pic->name }}</td>

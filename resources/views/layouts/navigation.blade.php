@@ -169,7 +169,7 @@
                                 </li>
                                 <!-- Nav Teams -->
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('team-manage') }}"
+                                    <a class="nav-link dropdown-toggle" href="{{ route('teams-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
                                         @svg('images/pictos/teams-manage.svg', '')
@@ -177,7 +177,7 @@
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('team-manage') }}">{{ __('Gestion des équipes') }}</a>
+                                               href="{{ route('teams-manage') }}">{{ __('Gestion des équipes') }}</a>
                                         </li>
                                         <li>
                                             <hr class="dropdown-divider">

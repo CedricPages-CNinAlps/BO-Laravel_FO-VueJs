@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
-use App\Models\Image;
+//use App\Models\Image;
+use App\Models\Picture;
 use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -14,28 +15,30 @@ class EmployeeController extends Controller
 //    public function manageEmployees()
 //    {
 //        $employees = Employee::all();
-//        return view('contents.employees.manageEmployees', ['employees' => $employees]);
+//        return view('contents.employee.manageEmployees', ['employees' => $employees]);
 //    }
 
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Image::all();
-        $directories = Storage::directories('public/assets');
+        $images      = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $teams       = Team::all();
 
-        return view('contents.employees.addEmployee', ['team' => $teams, 'directories' => $directories, 'images' => $images]);
+        return view('contents.employee.addEmployee', ['teams' => $teams, 'directories' => $directories, 'images' => $images]);
     }
 
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images       = Image::all();
-        $directories  = Storage::directories('public/assets');
+        $images       = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $editEmployee = Employee::find($id);
         $teams        = Team::all();
 
-        return view('contents.employees.editEmployee', ['editEmployee' => $editEmployee, 'team' => $teams, 'directories' => $directories, 'images' => $images]);
+        return view('contents.employee.editEmployee', ['editEmployee' => $editEmployee, 'teams' => $teams, 'directories' => $directories, 'images' => $images]);
     }
 
     public function index()

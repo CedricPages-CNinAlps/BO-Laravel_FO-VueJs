@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Footer;
 use App\Models\FooterLogo;
-use App\Models\Image;
+//use App\Models\Image;
+use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,7 +14,7 @@ class FooterLogoController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Image::all();
+        $images      = Picture::all();
         $directories = Storage::directories('public/assets');
         $footers     = Footer::all();
 
@@ -32,8 +33,9 @@ class FooterLogoController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images         = Image::all();
-        $directories    = Storage::directories('public/assets');
+        $images         = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $editFooterLogo = FooterLogo::find($id);
         $footers        = Footer::all();
 

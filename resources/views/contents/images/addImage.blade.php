@@ -36,6 +36,7 @@
                                 value="{{$directory}}">{{ ucfirst($directory) }}</option>
                         @endforeach
                     </select>
+                    <p><i style="color: red"><strong>	&uarr;	&uarr;	&uarr; Attention : le dossier défini l'URL d'accès à l'image, &uarr;	&uarr;	&uarr; <br>celui-ci est <u>définitif lors de l'ajout et ne peut-être modifié après</u></strong></i></p>
                 </div>
 
                 <div class="col-xs-12 col-sm-12 col-md-12">

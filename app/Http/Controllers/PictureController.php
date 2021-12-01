@@ -13,8 +13,10 @@ class PictureController extends Controller
     public function index()
     {
         $pictures = Picture::latest()->paginate(10);
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
 
-        return view('contents.images.manageImages', compact('pictures'))
+        return view('contents.images.manageImages', compact('pictures'), ['directories' => $directories])
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
@@ -50,7 +52,7 @@ class PictureController extends Controller
             $image->name = $input['name'];
             $image->detail = $input['detail'];
             $image->image = $profileImage;
-            $image->path = "$destinationPath" . "/" . "$profileImage";
+            $image->path = "/"."$destinationPath" . "/" . "$profileImage";
             $image->save();
         }
 

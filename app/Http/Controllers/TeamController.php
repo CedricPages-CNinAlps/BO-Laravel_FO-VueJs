@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
-use App\Models\Image;
+//use App\Models\Image;
+use App\Models\Picture;
 use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -13,8 +14,9 @@ class TeamController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Image::all();
-        $directories = Storage::directories('public/assets');
+        $images      = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.team.addTeam', ['directories' => $directories, 'images' => $images]);
     }
@@ -39,8 +41,9 @@ class TeamController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images      = Image::all();
-        $directories = Storage::directories('public/assets');
+        $images      = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $editTeam    = Team::find($id);
 
         return view('contents.team.editTeam', ['editTeam' => $editTeam, 'directories' => $directories, 'images' => $images]);
@@ -59,7 +62,7 @@ class TeamController extends Controller
         $teams     = Team::all();
         $employees = Employee::all();
 
-        return view('contents.team.manageTeams', ['team' => $teams, 'employees' => $employees]);
+        return view('contents.team.manageTeams', ['teams' => $teams, 'employees' => $employees]);
     }
 
     // Méthode montrant l'ajout
