@@ -10,14 +10,25 @@ use Illuminate\Support\Facades\Storage;
 class PictureController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
-        $pictures = Picture::latest()->paginate(10);
-        $directoriesList = Storage::directories('public/assets');
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $query = $request->all();
 
-        return view('contents.images.manageImages', compact('pictures'), ['directories' => $directories])
-            ->with('i', (request()->input('page', 1) - 1) * 10);
+        $pictures = Picture::orderBy('name','asc')
+            ->when($request->queryDirectory, function ($query, $queryDirectory) {
+                return $query->where('path', 'like', '%/'.$queryDirectory.'/%');
+            })
+            ->paginate(1);
+
+        $directoriesList = str_replace("public/assets/", "", Storage::directories('public/assets'));
+        $directories = [];
+
+        foreach ($directoriesList as $v){
+            $directories[$v] = ucfirst($v);
+        }
+
+        return view('contents.images.manageImages', compact('pictures', 'directories', 'query'))
+            ->with('i', (request()->input('page', 1) - 1) * 1);
     }
 
     public function create()

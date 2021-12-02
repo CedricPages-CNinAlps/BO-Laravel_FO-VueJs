@@ -14,6 +14,7 @@ use Database\Seeders\Calls\FooterLogosTableSeeder;
 use Database\Seeders\Calls\FooterNetworksTableSeeder;
 use Database\Seeders\Calls\FootersTableSeeder;
 use Database\Seeders\Calls\HeaderOngletsTableSeeder;
+use Database\Seeders\Calls\JumbotronsTableSeeder;
 use Database\Seeders\Calls\PicturesTableSeeder;
 use Database\Seeders\Calls\PostsTableSeeder;
 use Database\Seeders\Calls\ProductsTableSeeder;

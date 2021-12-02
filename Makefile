@@ -25,21 +25,21 @@ stop:	## Stop and clear the project
 	bash ./.scripts/make/project/stop.sh "$(RUN)"
 
 start: stop	## Start the project
-	bash ./.scripts/make/project/start.sh
+	bash ./.scripts/make/project-preprod/start.sh
 
 ide-helper:	## Create or renew the file used by ide
-	bash ./.scripts/make/project/ide-helper.sh
+	bash ./.scripts/make/project-preprod/ide-helper.sh
 
 fix: fix-php fix-prettier	## Remove the .php_cs.cache, run the PHP-CS-Fixer and Prettier to fix the files
 
 fix-php:	## Remove the .php_cs.cache, run the PHP-CS-Fixer to fix the files
-	bash ./.scripts/make/project/fix-php.sh
+	bash ./.scripts/make/project-preprod/fix-php.sh
 
 fix-prettier:	## Run the Prettier to fix the files
-	bash ./.scripts/make/project/fix-prettier.sh
+	bash ./.scripts/make/project-preprod/fix-prettier.sh
 
 renew-app:	## Renew the app
-	bash ./.scripts/make/project/renew-app.sh
+	bash ./.scripts/make/project-preprod/renew-app.sh
 
 cache:	## Renew the cache
 	bash ./.scripts/make/project/cache.sh "$(RUN)"
@@ -67,25 +67,25 @@ unit:	## Run the PHPUnit pipeline
 	bash ./.scripts/make/tests/unit.sh "$(RUN)"
 
 queue-listen:	## Show the queue listen by artisan through docker
-	bash ./.scripts/make/project/queue-listen.sh
+	bash ./.scripts/make/project-preprod/queue-listen.sh
 
 clean:	## Clean the Laravel cache, view, config, route and delete some directories
-	bash ./.scripts/make/project/clean.sh
+	bash ./.scripts/make/project-preprod/clean.sh
 
 dist-clean: clean	## In addition to "clean" delete the node_modules and vendor directories
-	bash ./.scripts/make/project/dist-clean.sh
+	bash ./.scripts/make/project-preprod/dist-clean.sh
 
 db-reset:	## Rebuild, migrate and seed the database
-	bash ./.scripts/make/project/db-reset.sh
+	bash ./.scripts/make/project-preprod/db-reset.sh
 
 update:	## Update the depencencies of node_modules and vendor directories
-	bash ./.scripts/make/project/update.sh
+	bash ./.scripts/make/project-preprod/update.sh
 
 upgrade:	## Upgrade the depencencies of node_modules and vendor directories
-	bash ./.scripts/make/project/upgrade.sh
+	bash ./.scripts/make/project-preprod/upgrade.sh
 
 preprod:	## Build for preproduction
-	bash ./.scripts/make/project/preprare-preprod.sh
+	bash ./.scripts/make/project-preprod/preprare-preprod.sh
 
 local:	## Build for local
-	bash ./.scripts/make/project/preprare-local.sh
+	bash ./.scripts/make/project-preprod/preprare-local.sh

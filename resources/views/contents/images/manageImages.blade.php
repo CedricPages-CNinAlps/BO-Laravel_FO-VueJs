@@ -18,19 +18,20 @@
             </div>
         @endif
 
-{{--        <select name="folder" id="folder" class="up rounded-md shadow-md" required>--}}
-{{--            <option value="">Choisir le dossier de rattachement .....</option>--}}
-{{--            @foreach($directories as $directory)--}}
-{{--                <option--}}
-{{--                    value="{{$directory}}">{{ ucfirst($directory) }}</option>--}}
-{{--            @endforeach--}}
-{{--        </select>--}}
-
         <div class="table-manage">
 
-{{--            <input type="text" id="myDirectory" onkeyup="selectDirectory()" placeholder="Search for directory...">--}}
+                {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
+                {{ Form::close() }}
 
-            <table class="table table-bordered">
+                {{ Form::select('queryDirectory', $directories, (isset($query) && isset($query['queryDirectory']) ? $query['queryDirectory'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Choisir le dossier de recherche ___' ]) }}
+
+            {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
+
+            <a href="{{ route('pictures.index') }}" class="btn btn-outline-secondary btn-sm">
+                <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
+            </a>
+
+            <table class="table table-bordered" id="imageTable">
                 <tr>
                     <th>ID</th>
                     <th>DELETE</th>
@@ -74,7 +75,12 @@
                 @endforeach
             </table>
 
-            {!! $pictures->links() !!}
+{{--            {!! $pictures->links() !!}--}}
+            @if(!empty($query))
+                {!!$pictures->appends($query)->links()!!}
+            @else
+                {!! $pictures->links() !!}
+            @endif
 
         </div>
 
