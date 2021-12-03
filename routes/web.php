@@ -13,13 +13,16 @@ use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
-use App\Http\Controllers\ImageController;
+//use App\Http\Controllers\ImageController;
 use App\Http\Controllers\JumbotronController;
+use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ImportImageController;
+
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,7 +34,7 @@ if (App::environment('production') || App::environment('staging')) {
     URL::forceScheme('https');
 }
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 Route::get('/trans', TransController::class);
 
@@ -49,7 +52,7 @@ Route::prefix('order')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
-Route::get('/', HomeController::class)->middleware(['auth'])->name('home');
+Route::get('', HomeController::class)->middleware(['auth'])->name('home');
 //Route::get('/', function () {
 //    dd('here');
 //    return view('home');
@@ -82,7 +85,7 @@ Route::post('/submit', [ContactController::class, 'submit']);
 | Routes Back Office - Groupe MO avec authentification
 |--------------------------------------------------------------------------
 */
-Route::prefix('/bo-groupe-mo')
+Route::prefix('bo-groupe-mo')
     //->name('admin.')
     ->middleware(['auth'])
     ->group(function () {
@@ -148,141 +151,178 @@ Route::prefix('/bo-groupe-mo')
             ->name('delete-network');
 
         /* Routes AGENCES */
-        Route::get('agence/manage', [AgenceController::class, 'manageAgences'])
-            ->name('agence-manage');
-        Route::get('agence/add', [AgenceController::class, 'create'])
-            ->name('add-agence');
-        Route::post('agence/add', [AgenceController::class, 'show'])
-            ->name('added-agence');
-        Route::get('agence/edit/{id}', [AgenceController::class, 'edit'])
-            ->name('edit-agence');
-        Route::put('agence/update/{id}', [AgenceController::class, 'update']);
-        Route::delete('agence/delete/{id}', [AgenceController::class, 'destroy'])
-            ->name('delete-agence');
+        Route::prefix('agence')
+            ->group(function () {
+                Route::get('manage', [AgenceController::class, 'manageAgences'])
+                    ->name('agence-manage');
+                Route::get('add', [AgenceController::class, 'create'])
+                    ->name('add-agence');
+                Route::post('add', [AgenceController::class, 'show'])
+                    ->name('added-agence');
+                Route::get('edit/{id}', [AgenceController::class, 'edit'])
+                    ->name('edit-agence');
+                Route::put('update/{id}', [AgenceController::class, 'update']);
+                Route::delete('delete/{id}', [AgenceController::class, 'destroy'])
+                    ->name('delete-agence');
+            });
 
         /* Routes ACTIVITES */
-        Route::get('activity/manage', [ActivityController::class, 'manageActivities'])
-            ->name('activity-manage');
-        Route::get('activity/add', [ActivityController::class, 'create'])
-            ->name('add-activity');
-        Route::post('activity/add', [ActivityController::class, 'show'])
-            ->name('added-activity');
-        Route::get('activity/edit/{id}', [ActivityController::class, 'edit'])
-            ->name('edit-activity');
-        Route::put('activity/update/{id}', [ActivityController::class, 'update']);
-        Route::delete('activity/delete/{id}', [ActivityController::class, 'destroy'])
-            ->name('delete-activity');
+        Route::prefix('activity')
+            ->group(function () {
+                Route::get('manage', [ActivityController::class, 'manageActivities'])
+                    ->name('activity-manage');
+                Route::get('add', [ActivityController::class, 'create'])
+                    ->name('add-activity');
+                Route::post('add', [ActivityController::class, 'show'])
+                    ->name('added-activity');
+                Route::get('edit/{id}', [ActivityController::class, 'edit'])
+                    ->name('edit-activity');
+                Route::put('update/{id}', [ActivityController::class, 'update']);
+                Route::delete('delete/{id}', [ActivityController::class, 'destroy'])
+                    ->name('delete-activity');
+            });
 
         /* Routes TEAMS */
-        Route::get('team/manage', [TeamController::class, 'manageTeams'])
-            ->name('teams-manage');
-        Route::get('team/add', [TeamController::class, 'create'])
-            ->name('add-team');
-        Route::post('team/add', [TeamController::class, 'show'])
-            ->name('added-team');
-        Route::get('team/edit/{id}', [TeamController::class, 'edit'])
-            ->name('edit-team');
-        Route::put('team/update/{id}', [TeamController::class, 'update']);
-        Route::delete('team/delete/{id}', [TeamController::class, 'destroy'])
-            ->name('delete-team');
+        Route::prefix('team')
+            ->group(function () {
+                Route::get('manage', [TeamController::class, 'manageTeams'])
+                    ->name('teams-manage');
+                Route::get('add', [TeamController::class, 'create'])
+                    ->name('add-team');
+                Route::post('add', [TeamController::class, 'show'])
+                    ->name('added-team');
+                Route::get('edit/{id}', [TeamController::class, 'edit'])
+                    ->name('edit-team');
+                Route::put('update/{id}', [TeamController::class, 'update']);
+                Route::delete('delete/{id}', [TeamController::class, 'destroy'])
+                    ->name('delete-team');
+            });
 
         /* Routes EMPLOYEES */
-
-        Route::get('employee/add', [EmployeeController::class, 'create'])
-            ->name('add-employee');
-        Route::post('employee/add', [EmployeeController::class, 'show'])
-            ->name('added-employee');
-        Route::get('employee/edit/{id}', [EmployeeController::class, 'edit'])
-            ->name('edit-employee');
-        Route::put('employee/update/{id}', [EmployeeController::class, 'update']);
-        Route::delete('employee/delete/{id}', [TeamController::class, 'destroyEmployee'])
-            ->name('delete-employee');
+        Route::prefix('employee')
+            ->group(function () {
+                Route::get('add', [EmployeeController::class, 'create'])
+                    ->name('add-employee');
+                Route::post('add', [EmployeeController::class, 'show'])
+                    ->name('added-employee');
+                Route::get('edit/{id}', [EmployeeController::class, 'edit'])
+                    ->name('edit-employee');
+                Route::put('update/{id}', [EmployeeController::class, 'update']);
+                Route::delete('delete/{id}', [TeamController::class, 'destroyEmployee'])
+                    ->name('delete-employee');
+            });
 
         /* Routes CHANTIERS */
-        Route::get('chantier/manage', [ConstructionController::class, 'manageChantiers'])
-            ->name('chantiers-manage');
-        Route::get('chantier/add', [ConstructionController::class, 'create'])
-            ->name('add-chantier');
-        Route::post('chantier/add', [ConstructionController::class, 'show'])
-            ->name('added-chantier');
-        Route::get('chantier/edit/{id}', [ConstructionController::class, 'edit'])
-            ->name('edit-chantier');
-        Route::put('chantier/update/{id}', [ConstructionController::class, 'update']);
-        Route::delete('chantier/delete/{id}', [ConstructionController::class, 'destroy'])
-            ->name('delete-chantier');
+        Route::prefix('chantier')
+            ->group(function () {
+                Route::get('manage', [ConstructionController::class, 'manageChantiers'])
+                    ->name('chantiers-manage');
+                Route::get('add', [ConstructionController::class, 'create'])
+                    ->name('add-chantier');
+                Route::post('add', [ConstructionController::class, 'show'])
+                    ->name('added-chantier');
+                Route::get('edit/{id}', [ConstructionController::class, 'edit'])
+                    ->name('edit-chantier');
+                Route::put('update/{id}', [ConstructionController::class, 'update']);
+                Route::delete('delete/{id}', [ConstructionController::class, 'destroy'])
+                    ->name('delete-chantier');
+            });
 
         /* Routes JUMBOTRON */
-        Route::get('jumbotron/manage', [JumbotronController::class, 'manageJumbotrons'])
-            ->name('jumbotrons-manage');
-        Route::get('jumbotron/add', [JumbotronController::class, 'create'])
-            ->name('add-jumbotron');
-        Route::post('jumbotron/add', [JumbotronController::class, 'show'])
-            ->name('added-jumbotron');
-        Route::get('jumbotron/edit/{id}', [JumbotronController::class, 'edit'])
-            ->name('edit-jumbotron');
-        Route::put('jumbotron/update/{id}', [JumbotronController::class, 'update']);
-        Route::delete('jumbotron/delete/{id}', [JumbotronController::class, 'destroy'])
-            ->name('delete-jumbotron');
+        Route::prefix('jumbotron')
+            ->group(function () {
+                Route::get('manage', [JumbotronController::class, 'manageJumbotrons'])
+                    ->name('jumbotrons-manage');
+                Route::get('add', [JumbotronController::class, 'create'])
+                    ->name('add-jumbotron');
+                Route::post('add', [JumbotronController::class, 'show'])
+                    ->name('added-jumbotron');
+                Route::get('edit/{id}', [JumbotronController::class, 'edit'])
+                    ->name('edit-jumbotron');
+                Route::put('update/{id}', [JumbotronController::class, 'update']);
+                Route::delete('delete/{id}', [JumbotronController::class, 'destroy'])
+                    ->name('delete-jumbotron');
+            });
 
         /* Routes ARTICLE + ATTACHMENTS */
-        Route::get('posts/manage', [PostController::class, 'managePosts'])
-            ->name('posts-manage');
-        Route::get('posts/add', [PostController::class, 'createPost'])
-            ->name('add-post');
-        Route::post('posts/add', [PostController::class, 'showPost'])
-            ->name('added-article');
-        Route::get('posts/edit/{id}', [PostController::class, 'editPost'])
-            ->name('edit-post');
-        Route::put('posts/update/{id}', [PostController::class, 'updatePost']);
-        Route::delete('posts/delete/{id}', [PostController::class, 'destroyPost'])
-            ->name('delete-post');
+        Route::prefix('posts')
+            ->group(function () {
+                Route::get('manage', [PostController::class, 'managePosts'])
+                    ->name('posts-manage');
+                Route::get('add', [PostController::class, 'createPost'])
+                    ->name('add-post');
+                Route::post('add', [PostController::class, 'showPost'])
+                    ->name('added-article');
+                Route::get('edit/{id}', [PostController::class, 'editPost'])
+                    ->name('edit-post');
+                Route::put('update/{id}', [PostController::class, 'updatePost']);
+                Route::delete('delete/{id}', [PostController::class, 'destroyPost'])
+                    ->name('delete-post');
 
-        //------------------------//
-        Route::post('posts/attachments', [AttachmentController::class, 'store'])
-            ->name('attachments.store');
+                //------------------------//
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
+            });
+
         //Route::resource('posts', PostController::class);
 
         /* Routes CONTENT */
-        Route::get('content/manage', [ContentController::class, 'manageContents'])
-            ->name('contents-manage');
-        Route::get('content/add', [ContentController::class, 'create'])
-            ->name('add-content');
-        Route::post('content/add', [ContentController::class, 'show'])
-            ->name('added-content');
-        Route::get('content/edit/{id}', [ContentController::class, 'edit'])
-            ->name('edit-content');
-        Route::put('content/update/{id}', [ContentController::class, 'update']);
-        Route::delete('content/delete/{id}', [ContentController::class, 'destroy'])
-            ->name('delete-content');
+        Route::prefix('content')
+            ->group(function () {
+                Route::get('manage', [ContentController::class, 'manageContents'])
+                    ->name('contents-manage');
+                Route::get('add', [ContentController::class, 'create'])
+                    ->name('add-content');
+                Route::post('add', [ContentController::class, 'show'])
+                    ->name('added-content');
+                Route::get('edit/{id}', [ContentController::class, 'edit'])
+                    ->name('edit-content');
+                Route::put('update/{id}', [ContentController::class, 'update']);
+                Route::delete('delete/{id}', [ContentController::class, 'destroy'])
+                    ->name('delete-content');
+            });
 
         /* Routes PRODUCT */
-        Route::get('product/manage', [ProductController::class, 'manageProducts'])
-            ->name('products-manage');
-        Route::get('product/add', [ProductController::class, 'create'])
-            ->name('add-product');
-        Route::post('product/add', [ProductController::class, 'show'])
-            ->name('added-product');
-        Route::get('product/edit/{id}', [ProductController::class, 'edit'])
-            ->name('edit-product');
-        Route::put('product/update/{id}', [ProductController::class, 'update']);
-        Route::delete('product/delete/{id}', [ProductController::class, 'destroy'])
-            ->name('delete-product');
+        Route::prefix('product')
+            ->group(function () {
+                Route::get('manage', [ProductController::class, 'manageProducts'])
+                    ->name('products-manage');
+                Route::get('add', [ProductController::class, 'create'])
+                    ->name('add-product');
+                Route::post('add', [ProductController::class, 'show'])
+                    ->name('added-product');
+                Route::get('edit/{id}', [ProductController::class, 'edit'])
+                    ->name('edit-product');
+                Route::put('update/{id}', [ProductController::class, 'update']);
+                Route::delete('delete/{id}', [ProductController::class, 'destroy'])
+                    ->name('delete-product');
+            });
 
         /* Routes USERS */
-        Route::get('user/manage', [UserController::class, 'manageUsers'])
-            ->name('users-manage');
+        Route::prefix('user')
+            ->group(function () {
+                Route::get('manage', [UserController::class, 'manageUsers'])
+                    ->name('users-manage');
 
-        Route::delete('user/delete/{id}', [UserController::class, 'destroy'])
-            ->name('delete-user');
+                Route::delete('delete/{id}', [UserController::class, 'destroy'])
+                    ->name('delete-user');
+            });
 
         /* Routes IMPORT IMAGE */
-        Route::get('image/manage', [ImageController::class, 'manageImages'])
-            ->name('images-manage');
-        Route::middleware('auth')->group(function () {
-            Route::resource('image', ImageController::class, [
-                'only' => ['create', 'store'],
-            ]);
-        });
-        Route::delete('image/delete/{id}', [ImageController::class, 'destroy'])
-            ->name('delete-image');
+//        Route::prefix('image')
+//            ->group(function () {
+//                Route::resource('importImages', ImportImageController::class);
+//                Route::get('manage', [ImageController::class, 'manageImages'])
+//                    ->name('images-manage');
+//                Route::middleware('auth')->group(function () {
+//                    Route::resource('image', ImageController::class, [
+//                        'only' => ['create', 'store'],
+//                    ]);
+//                });
+//                Route::delete('delete/{id}', [ImageController::class, 'destroy'])
+//                    ->name('delete-image');
+//            });
+
+        Route::resource('pictures', PictureController::class);
     });
+

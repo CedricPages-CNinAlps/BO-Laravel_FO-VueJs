@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\HeaderOnglet;
-use App\Models\Image;
+//use App\Models\Image;
 use App\Models\Jumbotron;
+use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,8 +14,9 @@ class JumbotronController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Image::all();
-        $directories = Storage::directories('public/assets');
+        $images      = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $onglets     = HeaderOnglet::all();
 
         return view('contents.jumbotron.addJumbotron', ['onglets' => $onglets, 'directories' => $directories, 'images' => $images]);
@@ -32,8 +34,9 @@ class JumbotronController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images        = Image::all();
-        $directories   = Storage::directories('public/assets');
+        $images        = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $editJumbotron = Jumbotron::find($id);
         $onglets       = HeaderOnglet::all();
 

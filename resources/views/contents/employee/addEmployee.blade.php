@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/team/manage"
+        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('teams-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau collaborateur</h1>
@@ -56,10 +56,11 @@
                         <datalist id="imageList" class="up rounded-md shadow-md">
                             @foreach($directories as $directory)
                                 @foreach($images as $image)
-                                    @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                    @if (str_contains($image['path'], $directory) && $directory == "employees")
                                         <option
                                             value="{{$image['path']}}">
                                             {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                            Nom : {{$image['name']}}
                                         </option>
                                     @endif
                                 @endforeach

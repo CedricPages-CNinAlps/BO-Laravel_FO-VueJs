@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use function shell_exec;
+
 class HomeController extends Controller
 {
     /**
@@ -11,6 +13,8 @@ class HomeController extends Controller
      */
     public function __invoke()
     {
+//        phpinfo();
+//        var_dump(shell_exec('where php'));
         return view('home');
     }
 }

@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/team/add">Nouvelle équipe</a>
+        <a class="btn btn-success add" role="button" type="button" href="{{ route('add-team') }}">Nouvelle équipe</a>
 
         <div class="table-manage">
             <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">

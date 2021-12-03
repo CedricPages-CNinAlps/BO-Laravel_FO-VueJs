@@ -34,7 +34,7 @@
                                 </li>
                                 <!-- Nav Images -->
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('images-manage') }}"
+                                    <a class="nav-link dropdown-toggle" href="{{ route('pictures.index') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
                                         @svg('images/pictos/images-manage.svg', '')
@@ -42,13 +42,13 @@
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('images-manage') }}">{{ __('Gestion des images') }}</a>
+                                               href="{{ route('pictures.index') }}">{{ __('Gestion des images') }}</a>
                                         </li>
                                         <li>
                                             <hr class="dropdown-divider">
                                         </li>
                                         <li><a class="dropdown-item"
-                                               href="{{ route('image.create') }}">{{ __('Ajouter une image') }}</a></li>
+                                               href="{{ route('pictures.create') }}">{{ __('Ajouter une image') }}</a></li>
                                     </ul>
                                 </li>
                                 <!-- Nav Contenus -->
@@ -246,7 +246,7 @@
                                 </li>
                                 <!-- Nav Gestion User -->
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('images-manage') }}"
+                                    <a class="nav-link dropdown-toggle" href="{{ route('password.update') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
                                         @svg('images/pictos/user-settings.svg', '')
@@ -529,7 +529,7 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/teams-manage.svg', '')--}}
+                {{--                                    @svg('images/pictos/team-manage.svg', '')--}}
                 {{--                                    {{__('Equipes') }}--}}
                 {{--                                </div>--}}
 
@@ -540,7 +540,7 @@
                 {{--                        </x-slot>--}}
 
                 {{--                        <x-slot name="content">--}}
-                {{--                            <x-dropdown-link :href="route('teams-manage')">--}}
+                {{--                            <x-dropdown-link :href="route('team-manage')">--}}
                 {{--                                {{ __('Manage équipes') }}--}}
                 {{--                            </x-dropdown-link>--}}
                 {{--                            <x-dropdown-link :href="route('add-team')">--}}
@@ -747,7 +747,7 @@
                 {{--            </div>--}}
                 {{--            <div class="pt-4 pb-1 border-t border-gray-200">--}}
                 {{--                <div class="mt-3 space-y-1">--}}
-                {{--                    <x-responsive-nav-link :href="route('teams-manage')">--}}
+                {{--                    <x-responsive-nav-link :href="route('team-manage')">--}}
                 {{--                        {{ __('Manage équipes') }}--}}
                 {{--                    </x-responsive-nav-link>--}}
                 {{--                </div>--}}

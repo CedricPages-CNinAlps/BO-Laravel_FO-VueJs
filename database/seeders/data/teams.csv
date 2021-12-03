@@ -1,0 +1,4 @@
+id,name,img,alt,created_at,updated_at
+1,Direction,https://picsum.photos/id/1/400/500,Direction,NULL,NULL
+2,Magasin,https://picsum.photos/id/10/400/500,Magasin,NULL,NULL
+3,SAV,https://picsum.photos/id/100/400/500,SAV,NULL,NULL

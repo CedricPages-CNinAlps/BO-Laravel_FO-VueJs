@@ -8,13 +8,13 @@
     <title>Groupe MO</title>
 
     <!-- Fonts -->
-{{--    <link rel="preconnect" href="https://fonts.gstatic.com">--}}
-{{--    <link--}}
-{{--        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"--}}
-{{--        rel="stylesheet">--}}
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
     <style>
         ul{
@@ -36,9 +36,6 @@
             padding: 20px;
         }
 
-        #app{
-/*            position: inherit !important;*/
-        }
 
     </style>
 
@@ -46,13 +43,14 @@
 
 <body>
 
+<h1>TEST</h1>
+
 <v-app id="app">
     <menu-header></menu-header>
     <router-view></router-view>
     <menu-bis></menu-bis>
 {{--    <menu-footer></menu-footer>--}}
 </v-app>
-
 <script src="{{ mix('js/app.js') }}"></script>
 <!-- Matomo -->
 <script>
@@ -68,24 +66,20 @@
             var cookieTimeout = 33696000; // 13 mois en secondes
             var originalTimeout = createTs + cookieTimeout - nowTs;
             return originalTimeout;
+        }
         this.setVisitorCookieTimeout( getOriginalVisitorCookieTimeout() );
     }]);
     <!-- FIN DU CODE CNIL -->
     /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
     _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
-    _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr"]);
-    _paq.push(["setDomains", ["*.matomo.groupe-mo.fr"]]);
-    // _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
+    _paq.push(["setCookieDomain", "127.0.0.1/*"]);
     (function() {
-        var u="//matomo.groupe-mo.fr/";
-        // _paq.push(['setTrackerUrl', u+'matomo.php']);
-        // _paq.push(['setSiteId', '1']);
+        var u="//localhost/matomo/";
         var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-        g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        g.async=false; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
     })();
 </script>
-{{--<noscript><p><img src="//matomo.groupe-mo.fr/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>--}}
+<noscript><p><img src="//localhost/matomo/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
 <!-- End Matomo Code -->
 
 </body>

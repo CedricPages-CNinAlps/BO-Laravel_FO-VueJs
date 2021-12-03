@@ -1,0 +1,82 @@
+version: "3"
+
+services:
+  # Nginx Service
+  webserver:
+    image: registry.gitlab.com/groupemo/docker/nginx:1.0
+    container_name: dk_grpmo_webserver
+    restart: unless-stopped
+    tty: true
+    ports:
+      - 80:80
+      - 443:443
+      - 8080:8080
+    volumes:
+      - ./:/var/www
+      - ./.docker/nginx/conf.d/:/etc/nginx/conf.d/
+    networks:
+      - grpMO-network
+
+  # PHP Service
+  app:
+    image: registry.gitlab.com/groupemo/docker/php:1.0
+    container_name: dk_grpmo_app
+    restart: unless-stopped
+    tty: true
+    links:
+      - database
+      - redis
+      - mailcatcher
+    volumes:
+      - ./:/var/www
+      - ./.docker/php/conf/php.ini:/usr/local/etc/php/conf.d/php.ini
+      - ./.docker/php/conf/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
+    networks:
+      - grpMO-network
+
+  # Cron Service
+  ofelia-cron:
+    image: registry.gitlab.com/groupemo/docker/cron:1.0
+    container_name: dk_grpmo_cron
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./.docker/cron/timezone:/etc/timezone
+      - ./.docker/cron/localtime:/etc/localtime
+    networks:
+      - grpMO-network
+
+  # MySQL Service
+  database:
+    image: registry.gitlab.com/groupemo/docker/mysql:1.0
+    command: --default-authentication-plugin=mysql_native_password
+    container_name: dk_grpmo_database
+    restart: unless-stopped
+    tty: true
+    ports:
+      - 3306:3306
+    env_file: .env
+    volumes:
+      - grpMOData-database:/var/lib/mysql/
+      - ./.docker/mysql/conf.d/custom.cnf:/etc/mysql/conf.d/custom.cnf:ro
+    networks:
+      - grpMO-network
+
+  # MailCatcher Service
+  mailcatcher:
+    image: registry.gitlab.com/groupemo/docker/mailcatcher:1.0
+    container_name: dk_grpmo_mailcatcher
+    ports:
+      - 1025:1025
+      - 1080:1080
+    networks:
+      - grpMO-network
+
+#Docker Networks
+networks:
+  grpMO-network:
+    driver: bridge
+
+#Volumes
+volumes:
+  grpMOData-database:
+    driver: local

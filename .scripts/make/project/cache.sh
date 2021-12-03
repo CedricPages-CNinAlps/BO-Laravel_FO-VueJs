@@ -1,6 +1,8 @@
 #!/bin/bash
 
-php artisan config:cache
-php artisan event:cache
-php artisan route:cache
-php artisan view:cache
+_RUN=$1
+
+${_RUN} "php artisan config:cache"
+${_RUN} "php artisan event:cache"
+${_RUN} "php artisan route:cache"
+${_RUN} "php artisan view:cache"
