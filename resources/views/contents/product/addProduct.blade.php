@@ -202,10 +202,11 @@
                             <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
                                 @foreach($directories as $directory)
                                     @foreach($images as $image)
-                                        @if (str_contains($image['path'], str_replace("public","storage",$directory)))
+                                        @if (str_contains($image['path'], $directory) && $directory == "products")
                                             <option
                                                 value="{{$image['path']}}">
                                                 {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                                Nom : {{$image['name']}}
                                             </option>
                                         @endif
                                     @endforeach

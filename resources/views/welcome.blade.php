@@ -46,7 +46,7 @@
             @auth
                 <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="button btn btn-primary btn-lg">Dashboard</a>
             @else
-                <a href="{{ route('login') }}" class="button btn btn-primary btn-lg">Log in</a>
+                <a href="{{ route('login') }}" class="button btn btn-dark">Log in</a>
 
                 {{-- @if (Route::has('register'))
                     <a href="{{ route('register') }}" class="button btn btn-primary btn-lg">Register</a>

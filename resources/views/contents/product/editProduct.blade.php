@@ -208,16 +208,17 @@
                             <x-input type="text" class="form-control" name="src{{ $i }}" placeholder="URL image extérieure au site"
                                      list="imageList{{ $i }}" value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
                             <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
-                                @foreach($directories as $directory)
-                                    @foreach($images as $image)
-                                        @if (str_contains($image['path'], str_replace("public","storage",$directory)))
-                                            <option
-                                                value="{{$image['path']}}">
-{{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
-                                            </option>
-                                        @endif
+                                    @foreach($directories as $directory)
+                                        @foreach($images as $image)
+                                            @if (str_contains($image['path'], $directory) && $directory == "products")
+                                                <option
+                                                    value="{{$image['path']}}">
+                                                    {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                                    Nom : {{$image['name']}}
+                                                </option>
+                                            @endif
+                                        @endforeach
                                     @endforeach
-                                @endforeach
                             </datalist>
                         </div>
 
