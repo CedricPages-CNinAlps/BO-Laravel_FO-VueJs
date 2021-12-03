@@ -18,7 +18,7 @@ class PictureController extends Controller
             ->when($request->queryDirectory, function ($query, $queryDirectory) {
                 return $query->where('path', 'like', '%/'.$queryDirectory.'/%');
             })
-            ->paginate(1);
+            ->paginate(5);
 
         $directoriesList = str_replace("public/assets/", "", Storage::directories('public/assets'));
         $directories = [];
@@ -28,7 +28,7 @@ class PictureController extends Controller
         }
 
         return view('contents.images.manageImages', compact('pictures', 'directories', 'query'))
-            ->with('i', (request()->input('page', 1) - 1) * 1);
+            ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
     public function create()
