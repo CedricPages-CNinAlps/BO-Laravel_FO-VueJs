@@ -22,7 +22,7 @@ class ContentController extends Controller
         $deleteContent = Content::find($id);
         $deleteContent->delete();
 
-        return view('contents.content.ContentDelete', ['id' => $id]);
+        return view('contents.content.contentDelete', ['id' => $id]);
     }
 
     // Méthode pour appeler la page d'édition

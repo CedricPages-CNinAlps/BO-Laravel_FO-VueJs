@@ -208,17 +208,17 @@
                             <x-input type="text" class="form-control" name="src{{ $i }}" placeholder="URL image extérieure au site"
                                      list="imageList{{ $i }}" value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
                             <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
-                                    @foreach($directories as $directory)
-                                        @foreach($images as $image)
-                                            @if (str_contains($image['path'], $directory) && $directory == "products")
-                                                <option
-                                                    value="{{$image['path']}}">
-                                                    {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
-                                                    Nom : {{$image['name']}}
-                                                </option>
-                                            @endif
-                                        @endforeach
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && $directory == "products")
+                                            <option
+                                                value="{{$image['path']}}">
+                                                {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
                                     @endforeach
+                                @endforeach
                             </datalist>
                         </div>
 
@@ -237,7 +237,7 @@
                 <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,<strong>cliquez
                         sur
                         "Mettre à jour"</strong>.</p>
-                <x-button class="ml-3 btn-success">
+                <x-button class="ml-3 btn-success" style="color: white">
                     {{ __('Mettre à jour') }}
                 </x-button>
             </div>
@@ -248,7 +248,7 @@
                   method="post">
                 @method('DELETE')
                 @csrf
-                <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+                <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
             </form>
         </div>
     </section>

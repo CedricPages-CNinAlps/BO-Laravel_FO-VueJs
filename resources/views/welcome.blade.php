@@ -31,8 +31,21 @@
             margin: 50px;
         }
 
-        .button{
+        .button-login{
             margin: 20px;
+            color: white !important;
+            font-weight: bold !important;
+            background-color: #079e39 !important;
+        }
+        .button-dashboard{
+            margin: 20px;
+            color: white;
+            font-weight: bold;
+            background-color: #079e39;
+        }
+        .button-dashboard:hover{
+            background-color: lightgray;
+            color: white;
         }
     </style>
 </head>
@@ -44,9 +57,9 @@
         <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe MO</h1>
         <div class="form-floating">
             @auth
-                <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="button btn btn-primary btn-lg">Dashboard</a>
+                <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="button-dashboard btn">Dashboard</a>
             @else
-                <a href="{{ route('login') }}" class="button btn btn-dark">Log in</a>
+                <a href="{{ route('login') }}" class="button-login btn">Log in</a>
 
                 {{-- @if (Route::has('register'))
                     <a href="{{ route('register') }}" class="button btn btn-primary btn-lg">Register</a>

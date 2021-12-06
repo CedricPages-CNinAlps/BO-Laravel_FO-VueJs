@@ -123,8 +123,15 @@
                        style="margin-bottom: 40px">Retour à la synthèse</a>
                 </div>
                 <div class="col-sm-6">
-                    <a class="btn comeback btn-success" role="button" type="button"
-                       href="/bo-groupe-mo/product/edit/{{$newProduct['id']}}">Modifier l'édition</a>
+                    <a class="btn comeback btn-success" role="button" type="button" style="color: white" href="/bo-groupe-mo/product/edit/{{$newProduct['id']}}">Modifier l'édition</a>
+                </div>
+                <div class="col-sm-12">
+                    <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}"
+                          method="post">
+                        @method('DELETE')
+                        @csrf
+                        <x-button class="btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
+                    </form>
                 </div>
             </div>
 

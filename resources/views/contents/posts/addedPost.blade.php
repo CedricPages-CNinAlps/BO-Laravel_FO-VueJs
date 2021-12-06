@@ -35,6 +35,12 @@
         <section class="container text-center">
             <a class="comeback btn btn-success" role="button" type="button"
                href="/bo-groupe-mo/posts/edit/{{$newPost['id']}}" style="margin-bottom: 40px"> Continuer l'édition de l'article</a>
+            <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$newPost['id']}}"
+                  method="post">
+                @method('DELETE')
+                @csrf
+                <x-button class="btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
+            </form>
         </section>
 
         <hr class="my-5">

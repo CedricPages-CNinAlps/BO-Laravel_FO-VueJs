@@ -65,7 +65,7 @@
                 <div class="col-xs-12 col-sm-12 col-md-12 text-center">
                     <p class="validation"><strong>Pour confirmer l'ajout d'une image, cliquez sur "Ajouter".</strong>
                     </p>
-                    <x-button type="submit" class="btn ml-3 btn-success">Ajouter</x-button>
+                    <x-button type="submit" class="btn ml-3 btn-success" style="color: white">Ajouter</x-button>
                 </div>
             </div>
 

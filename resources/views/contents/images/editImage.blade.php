@@ -50,7 +50,7 @@
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 text-center">
-                    <x-button type="submit" class="btn btn-primary">Mettre à jours</x-button>
+                    <x-button type="submit" class="btn btn-success" style="color: white">Mettre à jour</x-button>
                 </div>
             </div>
 
@@ -61,7 +61,7 @@
             @csrf
             @method('DELETE')
 
-            <x-button type="submit" class="btn btn-danger">Supprimer</x-button>
+            <x-button type="submit" class="btn btn-danger" style="color: white">Supprimer</x-button>
         </form>
 
 

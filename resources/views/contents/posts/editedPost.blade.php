@@ -80,17 +80,22 @@
 
     <div class="container text-center">
         <div class="row g-3">
-
+            <div class="col-sm-6">
+                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
+                   style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+            </div>
+            <div class="col-sm-6">
+                <a class="btn comeback btn-success" role="button" type="button"
+                   href="/bo-groupe-mo/posts/edit/{{$updatePost['id']}}">Modifier l'édition</a>
+            </div>
             <div class="col-sm-12">
                 <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
                 <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$updatePost['id']}}"
                       method="post">
                     @method('DELETE')
                     @csrf
-                    <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+                    <x-button class="ml-3 btn btn-danger" type="submit"  style="color: white">{{ __('Supprimer') }}</x-button>
                 </form>
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
-                   style="margin-bottom: 40px">Retour à la synthèse</a>
             </div>
         </div>
     </div>
