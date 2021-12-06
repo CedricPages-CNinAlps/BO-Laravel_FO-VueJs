@@ -69,7 +69,7 @@
               method="post">
             @method('DELETE')
             @csrf
-            <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+            <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
         </form>
     </div>
 </x-app-layout>

@@ -24,16 +24,23 @@
                 </h2>
 
                 <div class="row g-3">
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <h5>Nom de l'onglet</h5>
                         <x-input type="text" class="form-control" name="onglet" placeholder="Nom de l'onglet"
                                  value="{{$editTab['onglet']}}" required></x-input>
                     </div>
 
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                         <h5>Structure de l'url <i>(Hors nom de domaine)</i></h5>
                         <x-input type="text" class="form-control" name="route" placeholder="Structure de l'url"
                                  value="{{$editTab['route']}}" required></x-input>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h5>Nom icon MDI</h5>
+                        <x-input type="text" class="form-control" name="icon" placeholder="mdi-name"
+                                 value="{{$editTab['icon']}}" required></x-input>
+                        <p><i>Lien pour chercher le nom (mdi-...) : <br><a href="https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons">https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons</a></i></p>
                     </div>
 
                 </div>
@@ -43,7 +50,7 @@
                 <p class="validation"><strong>Après tous changements</strong> dans les champs d'informations,<strong>cliquez
                         sur
                         "Mettre à jour"</strong>.</p>
-                <x-button class="ml-3 btn-success">
+                <x-button class="ml-3 btn-success" style="color: white">
                     {{ __('Mettre à jour') }}
                 </x-button>
             </div>
@@ -54,7 +61,7 @@
                   method="post">
                 @method('DELETE')
                 @csrf
-                <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+                <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
             </form>
         </div>
     </section>

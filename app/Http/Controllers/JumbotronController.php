@@ -28,7 +28,7 @@ class JumbotronController extends Controller
         $deleteJumbotron = Jumbotron::find($id);
         $deleteJumbotron->delete();
 
-        return view('contents.jumbotron.JumbotronDelete', ['id' => $id]);
+        return view('contents.jumbotron.jumbotronDelete', ['id' => $id]);
     }
 
     // Méthode pour appeler la page d'édition

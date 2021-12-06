@@ -20,6 +20,7 @@
                 <th>DELETE</th>
                 <th>NOM DE L'ONGLET</th>
                 <th>ROUTE</th>
+                <th>ICONE</th>
                 </thead>
 
                 @foreach ($tabs as $tab)
@@ -69,6 +70,7 @@
                     </td>
                     <td>{{$tab['onglet']}}</td>
                     <td>{{$tab['route']}}</td>
+                    <td>{{$tab['icon']}}</td>
                     </tbody>
                 @endforeach
 

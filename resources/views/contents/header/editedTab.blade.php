@@ -38,6 +38,11 @@
                     <p class="up rounded-md shadow-md">{{$updateTab['route']}}</p>
                 </div>
 
+                <div class="col-sm-6 font-semibold text-l text-gray-800 leading-tight">
+                    <h3>Icon</h3>
+                    <p class="up rounded-md shadow-md">{{$updateTab['icon']}}</p>
+                </div>
+
             </div>
 
         </div>
@@ -48,7 +53,7 @@
               method="post">
             @method('DELETE')
             @csrf
-            <x-button class="ml-3 btn btn-danger" type="submit">{{ __('Supprimer') }}</x-button>
+            <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
         </form>
     </div>
 </x-app-layout>

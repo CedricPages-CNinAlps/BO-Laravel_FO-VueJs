@@ -52,6 +52,7 @@ class HeaderOngletController extends Controller
         $newTab         = new HeaderOnglet();
         $newTab->onglet = $request->input('onglet');
         $newTab->route  = $request->input('route');
+        $newTab->icon  = $request->input('icon');
         $newTab->save();
 
         return view('contents.header.addedTab', ['newTab' => $newTab]);
@@ -63,6 +64,7 @@ class HeaderOngletController extends Controller
         $updateTab         = HeaderOnglet::find($id);
         $updateTab->onglet = $request->input('onglet');
         $updateTab->route  = $request->input('route');
+        $updateTab->icon  = $request->input('icon');
         $updateTab->save();
 
         return view('contents.header.editedTab', ['updateTab' => $updateTab]);

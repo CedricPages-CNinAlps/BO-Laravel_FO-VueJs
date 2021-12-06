@@ -60,7 +60,7 @@ class EmployeeController extends Controller
         $newEmployee->alt        = $request->input('alt');
         $newEmployee->save();
 
-        return redirect()->route('team-manage');
+        return redirect()->route('teams-manage');
     }
 
     // Méthode montrant la mise à jour
@@ -75,7 +75,7 @@ class EmployeeController extends Controller
         $updateEmployee->alt        = $request->input('alt');
         $updateEmployee->save();
 
-        return redirect()->route('team-manage');
+        return redirect()->route('teams-manage');
     }
 
     // Méthode de confirmation de suppression
@@ -83,6 +83,6 @@ class EmployeeController extends Controller
 //    {
 //        $deleteEmployee = Employee::find($id);
 //        $deleteEmployee->delete();
-//        return redirect()->route('team-manage');
+//        return redirect()->route('teams-manage');
 //    }
 }

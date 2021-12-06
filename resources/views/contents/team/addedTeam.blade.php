@@ -44,11 +44,19 @@
         <div class="row g-3">
             <div class="col-sm-6">
                 <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/team/manage"
-                   style="margin-bottom: 40px">Retour à la synthèse</a>
+                   style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
             </div>
             <div class="col-sm-6">
                 <a class="btn comeback btn-success" role="button" type="button"
-                   href="/bo-groupe-mo/team/edit/{{$newTeam['id']}}">Modifier le nouvel ajout</a>
+                   href="/bo-groupe-mo/team/edit/{{$newTeam['id']}}" style="color: white">Modifier le nouvel ajout</a>
+            </div>
+            <div class="col-sm-12">
+                <form class="delete-team" action="/bo-groupe-mo/team/delete/{{$newTeam['id']}}"
+                      method="post">
+                    @method('DELETE')
+                    @csrf
+                    <x-button class="btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
+                </form>
             </div>
         </div>
 
