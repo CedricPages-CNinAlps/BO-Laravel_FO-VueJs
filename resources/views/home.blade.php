@@ -54,33 +54,33 @@
 <script src="{{ mix('js/app.js') }}"></script>
 <script src="{{ mix('js/frontoffice.js') }}"></script>
 <!-- Matomo -->
-<script>
-    var _paq = window._paq = window._paq || [];
-    <!-- CODE CNIL OBLIGATOIRE -->
-    _paq.push([function() {
-        var self = this;
-        function getOriginalVisitorCookieTimeout() {
-            var now = new Date(),
-                nowTs = Math.round(now.getTime() / 1000),
-                visitorInfo = self.getVisitorInfo();
-            var createTs = parseInt(visitorInfo[2]);
-            var cookieTimeout = 33696000; // 13 mois en secondes
-            var originalTimeout = createTs + cookieTimeout - nowTs;
-            return originalTimeout;
-        }
-        this.setVisitorCookieTimeout( getOriginalVisitorCookieTimeout() );
-    }]);
-    <!-- FIN DU CODE CNIL -->
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
-    _paq.push(["setCookieDomain", "preprod.groupe-mo"]);
-    (function() {
-        var u="//preprod.groupe-mo/matomo/";
-        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-        g.async=false; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-    })();
-</script>
-<noscript><p><img src="//preprod.groupe-mo/matomo/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
+{{--<script>--}}
+{{--    var _paq = window._paq = window._paq || [];--}}
+{{--    <!-- CODE CNIL OBLIGATOIRE -->--}}
+{{--    _paq.push([function() {--}}
+{{--        var self = this;--}}
+{{--        function getOriginalVisitorCookieTimeout() {--}}
+{{--            var now = new Date(),--}}
+{{--                nowTs = Math.round(now.getTime() / 1000),--}}
+{{--                visitorInfo = self.getVisitorInfo();--}}
+{{--            var createTs = parseInt(visitorInfo[2]);--}}
+{{--            var cookieTimeout = 33696000; // 13 mois en secondes--}}
+{{--            var originalTimeout = createTs + cookieTimeout - nowTs;--}}
+{{--            return originalTimeout;--}}
+{{--        }--}}
+{{--        this.setVisitorCookieTimeout( getOriginalVisitorCookieTimeout() );--}}
+{{--    }]);--}}
+{{--    <!-- FIN DU CODE CNIL -->--}}
+{{--    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */--}}
+{{--    _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);--}}
+{{--    _paq.push(["setCookieDomain", "preprod.groupe-mo"]);--}}
+{{--    (function() {--}}
+{{--        var u="//preprod.groupe-mo/matomo/";--}}
+{{--        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];--}}
+{{--        g.async=false; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);--}}
+{{--    })();--}}
+{{--</script>--}}
+{{--<noscript><p><img src="//preprod.groupe-mo/matomo/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>--}}
 <!-- End Matomo Code -->
 
 </body>

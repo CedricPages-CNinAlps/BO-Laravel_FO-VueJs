@@ -39,15 +39,22 @@ const routes = [
         component: require('./components/Home.vue').default,
         name: 'home',
     },
-    { path: '/le-groupe', component: require('./components/Groupe.vue').default, name: 'le-groupe' },
-    { path: '/actualite', component: require('./components/Actualite.vue').default, name: 'actualite' },
-    { path: '/agences', component: require('./components/Agences.vue').default, name: 'agences' },
-    { path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact' },
-    { path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue' },
-    { path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true },
-    { path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true },
-
-    // <router-link :to="{ name: 'dashboard' }" exact>Tableau de bord</router-link>
+    {path: '/le-groupe', component: require('./components/Groupe.vue').default, name: 'le-groupe'},
+    {path: '/actualite', component: require('./components/Actualite.vue').default, name: 'actualite'},
+    {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
+    {
+        path: '/contact-prenons-un-cafe',
+        component: require('./components/FormulaireContact.vue').default,
+        name: 'contact'
+    },
+    {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
+    {path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
+    {
+        path: '/catalogue/produit/:urlProduct',
+        component: require('./components/Produit.vue').default,
+        name: 'produit',
+        props: true
+    },
 ]
 
 const router = new VueRouter({ routes })
