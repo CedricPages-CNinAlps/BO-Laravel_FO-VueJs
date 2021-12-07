@@ -26,7 +26,7 @@
 
             <div class="my-4 text-subtitle-1 brand">Marque : {{ product.brand }}</div>
 
-            <div class="description" v-html="product.description"></div>
+            <div class="description scroller" v-html="product.description"></div>
         </v-card-text>
 
         <v-card-actions class="button-product">
@@ -105,6 +105,28 @@ export default {
         .product-bloc {
             max-width: 350px !important;
         }
+    }
+
+    .scroller {
+        height: 100px;
+        overflow-y: auto;
+        scroll-behavior: auto;
+    }
+
+    #style::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar {
+        width: 3px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background-color: white;
     }
 }
 </style>

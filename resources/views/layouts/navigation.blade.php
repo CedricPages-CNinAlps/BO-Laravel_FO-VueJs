@@ -28,7 +28,7 @@
                                 <!-- Nav Users -->
                                 <li class="nav-item">
                                     <a class="nav-link" aria-current="page" href="{{ route('users-manage') }}">
-                                        @svg('images/pictos/user-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/user-manage.svg', '')</div>
                                         {{ __('Users') }}
                                     </a>
                                 </li>
@@ -37,7 +37,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('pictures.index') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/images-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/images-manage.svg', '')</div>
                                         {{ __('Images') }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -56,7 +56,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('contents-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/contents-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/contents-manage.svg', '')</div>
                                         {{ __('Contenus')  }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -75,7 +75,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('posts-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/articles-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/articles-manage.svg', '')</div>
                                         {{ __('Articles')  }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -94,7 +94,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('products-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/products-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/products-manage.svg', '')</div>
                                         {{ __('Produits')  }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -113,7 +113,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('agence-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/agencies-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/agencies-manage.svg', '')</div>
                                         {{  __('Agences')  }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -132,7 +132,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('chantiers-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/construction-sites-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/construction-sites-manage.svg', '')</div>
                                         {{ __('Chantiers')  }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -152,7 +152,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('activity-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/activities-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/activities-manage.svg', '')</div>
                                         {{ __('Activités') }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -172,7 +172,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('teams-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/teams-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/teams-manage.svg', '')</div>
                                         {{ __('Equipes') }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -191,7 +191,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('jumbotrons-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/jumbotrons-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/jumbotrons-manage.svg', '')</div>
                                         {{ __('Jumbotrons') }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -211,7 +211,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('header-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/header-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/header-manage.svg', '')</div>
                                         {{ __('Header') }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -230,7 +230,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('footer-manage') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/footer-manage.svg', '')
+                                        <div class="svg">@svg('images/pictos/footer-manage.svg', '')</div>
                                         {{ __('Footer') }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -249,7 +249,7 @@
                                     <a class="nav-link dropdown-toggle" href="{{ route('password.update') }}"
                                        id="navbarDropdown" role="button" data-bs-toggle="dropdown"
                                        aria-expanded="false">
-                                        @svg('images/pictos/user-settings.svg', '')
+                                        <div class="svg">@svg('images/pictos/user-settings.svg', '')</div>
                                         {{ Auth::user()->name }}
                                     </a>
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -266,7 +266,7 @@
                                             <x-dropdown-link :href="route('logout')"
                                                              onclick="event.preventDefault();
                                                              this.closest('form').submit();">
-                                                @svg('images/pictos/exit-to-app.svg', '')
+                                                <div class="svg">@svg('images/pictos/exit-to-app.svg', '')</div>
                                                 {{ __('Déconnexion') }}
                                             </x-dropdown-link>
                                         </form>
@@ -281,7 +281,7 @@
                 {{--                <!-- Nav Users -->--}}
                 {{--                <div class="hidden sm:flex sm:items-center sm:ml-6">--}}
                 {{--                                        <button class="ml-3" align="center" width="48" href="{{route('users-manage')}}">--}}
-                {{--                                            @svg('images/pictos/user-manage.svg', '')--}}
+                {{--                                            <div class="svg">@svg('images/pictos/user-manage.svg', '')</div>--}}
                 {{--                                            {{ __('Users') }}--}}
                 {{--                                        </button>--}}
                 {{--                    <x-dropdown align="center" width="48" href="{{ route('users-manage') }}">--}}
@@ -289,12 +289,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/user-manage.svg', '')--}}
+            {{--                                    <div class="svg">@svg('images/pictos/user-manage.svg', '')</div>--}}
                 {{--                                    {{ __('Users') }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+        {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
 
                 {{--                            </button>--}}
@@ -319,12 +319,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/images-manage.svg', '')--}}
+    {{--                                    <div class="svg">@svg('images/pictos/images-manage.svg', '')</nav>div>--}}
                 {{--                                    {{ __('Images') }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
 
                 {{--                            </button>--}}
@@ -351,12 +351,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                                    @svg('images/pictos/contents-manage.svg', '')--}}
+                {{--                                                    <div class="svg">@svg('images/pictos/contents-manage.svg', '')</div>--}}
                 {{--                                                    {{ __('Contenus')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -381,12 +381,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/articles-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/articles-manage.svg', '')</div>--}}
                 {{--                                    {{ __('Articles')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -411,12 +411,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/products-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/products-manage.svg', '')</div>--}}
                 {{--                                    {{ __('Produits')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -441,12 +441,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/agencies-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/agencies-manage.svg', '')</div>--}}
                 {{--                                    {{  __('Agences')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -468,12 +468,12 @@
                 {{--                                <button--}}
                 {{--                                    class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                    <div>--}}
-                {{--                                        @svg('images/pictos/construction-sites-manage.svg', '')--}}
+                {{--                                        <div class="svg">@svg('images/pictos/construction-sites-manage.svg</div>', '')--}}
                 {{--                                        {{ __('Chantiers')  }}--}}
                 {{--                                    </div>--}}
 
                 {{--                                    <div class="ml-1">--}}
-                {{--                                        @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                        <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                    </div>--}}
                 {{--                                </button>--}}
                 {{--                            </x-slot>--}}
@@ -499,12 +499,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/activities-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/activities-manage.svg', '')</div>--}}
                 {{--                                    {{  __('Activités')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -529,12 +529,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/team-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/team-manage.svg', '')</div>--}}
                 {{--                                    {{__('Equipes') }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -559,12 +559,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/jumbotrons-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/jumbotrons-manage.svg', '')</div>--}}
                 {{--                                    {{ __('Jumbotron')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -587,12 +587,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/header-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/header-manage.svg', '')</div>--}}
                 {{--                                    {{  __('Header')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -615,12 +615,12 @@
                 {{--                            <button--}}
                 {{--                                class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
                 {{--                                <div>--}}
-                {{--                                    @svg('images/pictos/footer-manage.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/footer-manage.svg', '')</div>--}}
                 {{--                                    {{  __('Footer')  }}--}}
                 {{--                                </div>--}}
 
                 {{--                                <div class="ml-1">--}}
-                {{--                                    @svg('images/pictos/down-arrow.svg', '')--}}
+                {{--                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
                 {{--                                </div>--}}
                 {{--                            </button>--}}
                 {{--                        </x-slot>--}}
@@ -645,12 +645,12 @@
 {{--                                            <button--}}
 {{--                                                class="flex align-items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">--}}
 {{--                                                <div>--}}
-{{--                                                    @svg('images/pictos/user-settings.svg', '')--}}
+{{--                                                    <div class="svg">@svg('images/pictos/user-settings.svg', '')</div>--}}
 {{--                                                    {{ Auth::user()->name }}--}}
 {{--                                                </div>--}}
 
 {{--                                                <div class="ml-1">--}}
-{{--                                                    @svg('images/pictos/down-arrow.svg', '')--}}
+{{--                                                    <div class="svg">@svg('images/pictos/down-arrow.svg', '')</div>--}}
 {{--                                                </div>--}}
 {{--                                            </button>--}}
 {{--                                        </x-slot>--}}

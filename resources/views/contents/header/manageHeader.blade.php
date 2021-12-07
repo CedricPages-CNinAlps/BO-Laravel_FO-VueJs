@@ -71,6 +71,7 @@
                     <td>{{$tab['onglet']}}</td>
                     <td>{{$tab['route']}}</td>
                     <td>{{$tab['icon']}}</td>
+                    <td>{{$tab['icon']}} <x-g{{$tab['icon']}}/></td>
                     </tbody>
                 @endforeach
 

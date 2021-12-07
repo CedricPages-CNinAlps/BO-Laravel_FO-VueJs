@@ -77,7 +77,7 @@
                 <hr class="my-5">
 
                 <p class="validation"><strong>Pour confirmer le nouveau réseau, cliquez sur "Ajouter".</strong></p>
-                <x-button class="ml-3 btn-success">
+                <x-button class="ml-3 btn-success" style="color: white">
                     {{ __('Ajouter') }}
                 </x-button>
             </div>
