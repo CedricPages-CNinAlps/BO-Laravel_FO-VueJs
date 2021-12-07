@@ -11,7 +11,7 @@
             supprimer des informations.</p> <br>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <thead class="align-middle table-light text-center">
                 <th>ID</th>
                 <th>DELETE</th>

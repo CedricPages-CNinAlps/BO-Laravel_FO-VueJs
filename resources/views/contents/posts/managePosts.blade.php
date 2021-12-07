@@ -13,7 +13,7 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/posts/add">Nouvel article</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-top">
+            <table class="table  table-light table-striped table-hover table-sm  align-top">
                 <thead class="align-middle table-light text-center">
                 <th>ID</th>
                 <th>EDIT</th>

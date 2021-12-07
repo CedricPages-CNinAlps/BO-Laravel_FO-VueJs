@@ -14,7 +14,7 @@
             footer</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <thead class="align-middle table-light text-center">
                 <th>ID</th>
                 <th>EDIT</th>
@@ -90,7 +90,7 @@
                         </ol>
                     </td>
                     <td>
-                        <table class="table table-secondary table-hover table-sm align-middle">
+                        <table class="table  table-hover table-sm align-middle">
                             @foreach($footerLogosList as $logo)
                                 @if($item['id'] == $logo['footers_id'])
                                     <tbody>
@@ -160,7 +160,7 @@
                         </table>
                     </td>
                     <td>
-                        <table class="table table-secondary table-hover table-sm align-middle">
+                        <table class="table  table-hover table-sm align-middle">
                             @foreach($footerNetworks as $network)
                                 @if($item['id'] == $network['footers_id'])
                                     <tbody>

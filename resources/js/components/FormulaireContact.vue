@@ -148,10 +148,11 @@
                         v-model="fields.message"
                         :counter="4000"
                         maxlength="4000"
-                        :rules="messageRules"
                         clearable
                         required
-                    ></v-textarea>
+                    >
+<!--                        :rules="messageRules"-->
+                    </v-textarea>
                     <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
                 </div>
 
@@ -195,17 +196,19 @@ export default {
         agences: ['Agence CMO', 'Agence DMO', 'Agence EMO', 'Service Web'],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
-            v => v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ',
+            // v => v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ',
         ],
-        nameRules: [v => !!v || 'Prénom et nom sont requis', v => v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères'],
+        nameRules: [v => !!v || 'Prénom et nom sont requis'],
+        // v => v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères'],
         emailRules: [v => !!v || 'Un E-mail est requis', v => /.+@.+\..+/.test(v) || "L'e-mail doit être valide"],
         phoneRules: [
             v => !!v || 'Un téléphone est requis',
             v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
-            v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
+            // v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
         ],
-        subjectRules: [v => !!v || 'Un téléphone est requis', v => v.length >= 10 || "L'Objet doit comporter 10 caractères minimum"],
-        messageRules: [v => v.length >= 25 || 'Min 25 caractères'],
+        subjectRules: [v => !!v || 'Un téléphone est requis'],
+        // v => v.length >= 10 || "L'Objet doit comporter 10 caractères minimum"],
+        // messageRules: [v => v.length >= 25 || 'Min 25 caractères'],
         selectRules: [v => !!v || 'Merci de selectionner une valeur'],
     }),
     computed: {

@@ -31,7 +31,7 @@
                 <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
             </a>
 
-            <table class="table table-bordered" id="imageTable">
+            <table class="table " id="imageTable">
                 <tr>
                     <th>ID</th>
                     <th>DELETE</th>

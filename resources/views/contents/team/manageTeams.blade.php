@@ -13,7 +13,7 @@
         <a class="btn btn-success add" role="button" type="button" href="{{ route('add-team') }}">Nouvelle équipe</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <thead class="align-middle table-light text-center">
                 <th>ID</th>
                 <th>EDIT</th>
@@ -76,7 +76,7 @@
 {{--                    <td>{{$team['img']}}</td>--}}
                     <td><img src="{{$team['img']}}" width="100px"></td>
                     <td>
-                        <table class="table table-secondary table-hover table-sm align-middle">
+                        <table class="table  table-hover table-sm align-middle">
                             @foreach($employees as $employee)
                                 @if($team['id'] == $employee['teams_id'])
                                     <tbody>
