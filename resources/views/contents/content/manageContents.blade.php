@@ -14,7 +14,7 @@
 
         <div class="table-manage">
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
-                <thead class="align-middle table-light text-center">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
@@ -22,10 +22,10 @@
                 <th>Position</th>
                 <th>Titre H2</th>
                 <th>Contenu</th>
-                </thead>
+                </tr>
 
                 @foreach ($contents as $content)
-                    <tbody class="align-top">
+                    <tr class="align-top">
                     <td class="text-center" style="width: 60px">{{$content['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -77,7 +77,7 @@
                     <td>{{$content['position']}}</td>
                     <td>{{$content['titre_h2']}}</td>
                     <td>{{$content['content']}}</td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

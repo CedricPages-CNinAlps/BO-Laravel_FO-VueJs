@@ -4,3 +4,8 @@
 //     components: {Selectable}
 // }
 //
+require('./bootstrap')
+require('alpinejs')
+
+require("./resources/popper")
+require("./resources/bootstrap")

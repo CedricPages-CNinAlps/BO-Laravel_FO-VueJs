@@ -2,7 +2,7 @@
     <div class="header">
 
         <v-container>
-            <v-row no-gutters style="flex-wrap: wrap; justify-content: center">
+            <v-row no-gutters style="flex-wrap: wrap !important; justify-content: center !important">
                 <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                 <router-link to="/">
                     <v-img alt="Groupe MO Logo" class="shrink logo-groupe" contain src="/assets/logos/Groupe_MO.png"

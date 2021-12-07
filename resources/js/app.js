@@ -1,5 +1,5 @@
-require('./bootstrap')
-require('alpinejs')
+// require('./bootstrap')
+// require('alpinejs')
 
 // import Vue from 'vue'
 //

@@ -31,8 +31,8 @@
                 <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
             </a>
 
-            <table class="table " id="imageTable">
-                <tr>
+            <table class="table table-light  table-striped table-hover table-sm align-middle" id="imageTable">
+                <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
                     <th>DELETE</th>
                     <th>EDIT</th>

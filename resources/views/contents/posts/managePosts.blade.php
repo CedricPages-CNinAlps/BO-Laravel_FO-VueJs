@@ -14,7 +14,7 @@
 
         <div class="table-manage">
             <table class="table  table-light table-striped table-hover table-sm  align-top">
-                <thead class="align-middle table-light text-center">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
@@ -25,10 +25,10 @@
 {{--                <th>Lien image</th>--}}
                 <th>ALT image</th>
                 <th>Visuel</th>
-                </thead>
+                </tr>
 
                 @foreach ($posts as $post)
-                    <tbody>
+                    <tr>
                     <td class="text-center" style="width: 60px">{{$post['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -79,7 +79,7 @@
 {{--                    <td>{{$post['img']}}</td>--}}
                     <td>{{$post['alt']}}</td>
                     <td><img src="{{$post['img']}}" width="100px"></td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

@@ -14,7 +14,7 @@
 
         <div class="table-manage">
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
-                <thead class="align-middle table-light text-center">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
@@ -34,10 +34,10 @@
                     <th>Image {{ $i }}</th>
                     <th>Description image {{ $i }}</th>
                 @endfor
-                </thead>
+                </tr>
 
                 @foreach ($products as $product)
-                    <tbody class="align-top">
+                    <tr class="align-top">
                     <td class="text-center" style="width: 60px">{{$product['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -101,7 +101,7 @@
                     </td>
                     <td>{{$product['alt'.$i]}}</td>
                     @endfor
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>
