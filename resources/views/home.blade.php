@@ -43,8 +43,6 @@
 
 <body>
 
-{{--<h1>TEST</h1>--}}
-
 <v-app id="app">
     <menu-header></menu-header>
     <router-view></router-view>
