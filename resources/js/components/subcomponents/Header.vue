@@ -1,7 +1,8 @@
 <template>
     <div class="header">
 
-        <v-container style="display: flex !important; flex-direction: column !important; align-items: center !important">
+        <v-container
+            style="display: flex !important; flex-direction: column !important; align-items: center !important">
             <v-row no-gutters>
                 <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                 <router-link to="/">
@@ -56,6 +57,7 @@
                 <v-app-bar-nav-icon dark v-slot:activator="scope"></v-app-bar-nav-icon>
                 <v-card style="max-width: 370px !important" v-on="scope">
 
+
                     <v-row
                         class="pa-6"
                     >
@@ -109,6 +111,7 @@ export default {
     data: () => ({
         //     ongletsList: {}
         drawer: false,
+        scope:'',
         icons: {
             iconfont: 'mdi', // default - only for display purposes
         },

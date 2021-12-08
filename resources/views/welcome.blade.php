@@ -6,17 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>BO Groupe MO</title>
-
-    <!-- Fonts -->
-{{--    <link rel="preconnect" href="https://fonts.gstatic.com">--}}
-{{--    <link--}}
-{{--        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"--}}
-{{--        rel="stylesheet">--}}
-    <!-- Bootstrap core CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+    <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
 
     <!-- Styles -->
+{{--    <link rel="stylesheet" href="{{ mix('css/app.css') }}">--}}
+
     <style>
 
         .text-center {
@@ -42,6 +36,8 @@
             color: white;
             font-weight: bold;
             background-color: #079e39;
+            padding:10px;
+            border-radius: 5px;
         }
         .button-dashboard:hover{
             background-color: lightgray;
@@ -57,7 +53,7 @@
         <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe MO</h1>
         <div class="form-floating">
             @auth
-                <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="button-dashboard btn">Dashboard</a>
+                <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="btn button-dashboard">Dashboard</a>
             @else
                 <a href="{{ route('login') }}" class="button-login btn">Log in</a>
 
@@ -67,15 +63,9 @@
             @endauth
         </div>
 
-    <p class="mt-5 mb-3 text-muted">Backoffice de gestion du site SPA du Groupe MO</p>
+    <p class="mt-10 mb-3 pt-5 text-muted">Backoffice de gestion du site SPA du Groupe MO</p>
     @endif
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
-        integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js"
-        integrity="sha384-Atwg2Pkwv9vp0ygtn1JAojH0nYbwNJLPhwyoVbhoPwBhjQPR5VtM2+xf0Uwh9KtT"
-        crossorigin="anonymous"></script>
 </body>
 </html>
