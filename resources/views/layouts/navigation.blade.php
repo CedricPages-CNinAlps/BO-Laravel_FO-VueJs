@@ -26,6 +26,15 @@
 
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <!-- Nav FrontOffice -->
+                                <li class="nav-item bg-lg">
+                                    <a class="nav-link" aria-current="page" href="https://preprod.groupe-mo.fr/" target="_blank">
+                                        @svg('images/pictos/web.svg', '')
+                                        {{ __('SITEWEB') }}
+                                    </a>
+                                </li>
+
+                                <div class="vr"></div>
 
                                 <!-- Nav Users -->
                                 <li class="nav-item bg-lg">
@@ -34,6 +43,8 @@
                                         {{ __('Users') }}
                                     </a>
                                 </li>
+
+                                <div class="vr"></div>
 
                                 <!-- Nav Images -->
                                 <li class="nav-item bg-lg">
@@ -253,6 +264,8 @@
 {{--                                    </ul>--}}
 {{--                                </li>--}}
 
+                                <div class="vr"></div>
+
                                 <!-- Nav Jumbotrons -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('jumbotrons-manage') }}">
@@ -334,6 +347,8 @@
 {{--                                               href="{{ route('add-item') }}">{{ __('Ajouter un items') }}</a></li>--}}
 {{--                                    </ul>--}}
 {{--                                </li>--}}
+
+                                <div class="vr"></div>
 
                                 <!-- Nav Gestion User -->
                                 <li class="nav-item bg-lg">

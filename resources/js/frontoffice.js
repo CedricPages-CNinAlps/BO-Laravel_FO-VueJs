@@ -20,16 +20,6 @@ Vue.component('menu-header', require('./components/subcomponents/Header').defaul
 Vue.component('menu-footer', require('./components/subcomponents/Footer').default)
 Vue.component('menu-bis', require('./components/subcomponents/FooterNew').default)
 
-// import Home from './components/Home'
-// import Groupe from './components/Groupe'
-// import Actualite from './components/Actualite'
-// import Agences from './components/Agences'
-// import Contact from "./components/Contact";
-// import FormulaireContact from './components/FormulaireContact'
-// import Article from './components/Article'
-// import Produit from './components/Produit'
-// import Catalogue from './components/Catalogue'
-
 import axios from 'axios'
 import Vuex, { mapState } from 'vuex'
 
@@ -198,35 +188,57 @@ const store = new Vuex.Store({
     },
 })
 
-// import VueMatomo from 'vue-matomo'
-// Vue.use(VueMatomo, {
+import VueMatomo from 'vue-matomo'
+Vue.use(VueMatomo,{
+    // Configure your matomo server and site by providing
+    host: process.env.MIX_APP_URL,
+    siteId: 1,
+    trackerFileName: '#/matomo',
+    trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
+    router: router,
+    enableLinkTracking: true,
+    requireConsent: true,
+    trackInitialView: true,
+    disableCookies: true,
+    requireCookieConsent: true,
+    enableHeartBeatTimer: true,
+    heartBeatTimerInterval: 15,
+    debug: false,
+    userId: undefined,
+    // cookieDomain: undefined,
+    domains: undefined,
+    preInitActions: [],
+    trackSiteSearch: true,
+})
+
+// const vuematomo = new VueMatomo ({
 //     // Configure your matomo server and site by providing
-//     host: process.env.MIX_APP_URL,
+//     host: process.env.MIX_APP_URL + '/#',
 //     siteId: 1,
 //     trackerFileName: 'matomo',
-//     trackerUrl: 'matomo.groupe-mo.fr/matomo.php',
+//     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
 //     router: router,
 //     enableLinkTracking: true,
-//     requireConsent: false,
+//     requireConsent: true,
 //     trackInitialView: true,
-//     disableCookies: false,
-//     requireCookieConsent: false,
-//     enableHeartBeatTimer: false,
+//     disableCookies: true,
+//     requireCookieConsent: true,
+//     enableHeartBeatTimer: true, //false
 //     heartBeatTimerInterval: 15,
 //     debug: false,
 //     userId: undefined,
-//     // cookieDomain: undefined,
+//     cookieDomain: undefined,
 //     domains: undefined,
 //     preInitActions: [],
-//     trackSiteSearch: false,
+//     trackSiteSearch: true,
 // })
 
-// if ((undefined !== window.front || 'undefined' !== window.front) && 'true' === window.front) {
 const app = new Vue({
     el: '#app',
     store,
     router: router,
     vuetify,
+    VueMatomo,
     created() {
         this.$store.dispatch('loadJumbotronsList')
         this.$store.dispatch('loadContentsList')
@@ -237,15 +249,7 @@ const app = new Vue({
         this.$store.dispatch('loadTeamsList')
         this.$store.dispatch('loadEmployeesList')
         this.$store.dispatch('loadChantiersList')
-        // if(localStorage.getItem('products')){
-        //     this.productsList = JSON.parse(localStorage.getItem('products'))
-        // }
     },
-    // watch: {
-    //     productsList : function () {
-    //         localStorage.setItem('products', JSON.stringify(this.productsList))
-    //     }
-    // },
     computed: {
         ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList']),
         sliderProductsLimit() {
@@ -256,4 +260,4 @@ const app = new Vue({
         },
     },
 })
-// }
+
