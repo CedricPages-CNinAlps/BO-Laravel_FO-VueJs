@@ -13,18 +13,18 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/activity/add">Nouvelle activité</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-light text-center">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
                 <th>NOM</th>
                 <th>Description</th>
 
-                </thead>
+                </tr>
 
                 @foreach ($activities as $activity)
-                    <tbody class="align-top">
+                    <tr class="align-top">
                     <td class="text-center" style="width: 60px">{{$activity['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -70,7 +70,7 @@
                     </td>
                     <td>{{$activity['name']}}</td>
                     <td>{{$activity['description']}}</td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

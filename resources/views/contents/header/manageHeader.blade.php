@@ -13,18 +13,18 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add">Nouvel onglet</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-light text-center">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
                 <th>NOM DE L'ONGLET</th>
                 <th>ROUTE</th>
                 <th>ICONE</th>
-                </thead>
+                </tr>
 
                 @foreach ($tabs as $tab)
-                    <tbody>
+                    <tr>
                     <td class="text-center" style="width: 60px">{{$tab['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -71,8 +71,7 @@
                     <td>{{$tab['onglet']}}</td>
                     <td>{{$tab['route']}}</td>
                     <td>{{$tab['icon']}}</td>
-                    <td>{{$tab['icon']}} <x-g{{$tab['icon']}}/></td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

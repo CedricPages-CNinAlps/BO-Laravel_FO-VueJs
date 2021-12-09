@@ -7,14 +7,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Backoffice Groupe MO') }}</title>
-
-    <!-- Fonts -->
+    {{--    Favicon--}}
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
-{{--        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">--}}
-
-<!-- Bootstrap core CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
 
     <!-- Styles -->
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
@@ -28,9 +22,9 @@
     <style>
         .vr {
             margin-left: 10px;
-            border-left: 1px solid lightgrey;
-            /*border-left: thick double lightgrey;*/
-            height: 64px;
+            border-left: 1px solid grey;
+            border-left: thick double lightgrey;
+            height: 80px;
         }
 
         .table-manage {
@@ -90,24 +84,24 @@
         }
 
         @media (max-width: 1315px) {
-            .svg {
+            a.nav-link svg {
                 display: none
             }
 
-            .nav-item{
-                background-color:white !important
+            .nav-item {
+                background-color: white !important
             }
         }
 
     </style>
 </head>
 <body class="font-sans antialiased">
-<div class="min-h-screen bg-gray-100">
+<div class="min-h-screen">
 @include('layouts.navigation')
 
 <!-- Page Heading -->
-    <header class="bg-white shadow">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+    <header class="bg-gray-100 shadow">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 mt-10">
             {{ $header }}
         </div>
     </header>
@@ -122,37 +116,52 @@
     </main>
 </div>
 
-{{--        <!-- Matomo -->--}}
-{{--        <script>--}}
-{{--            var _paq = window._paq = window._paq || [];--}}
-{{--            /* tracker methods like "setCustomDimension" should be called before "trackPageView" */--}}
-{{--            _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);--}}
-{{--            _paq.push(['trackPageView']);--}}
-{{--            _paq.push(['enableLinkTracking']);--}}
-{{--            (function() {--}}
-{{--                var u="//localhost/matomo/";--}}
-{{--                _paq.push(['setTrackerUrl', u+'matomo.php']);--}}
-{{--                _paq.push(['setSiteId', '2']);--}}
-{{--                var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];--}}
-{{--                g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);--}}
-{{--            })();--}}
-{{--        </script>--}}
-{{--        <noscript><p><img src="//localhost/matomo/matomo.php?idsite=2&amp;rec=1" style="border:0;" alt="" /></p></noscript>--}}
-{{--        <!-- End Matomo Code -->--}}
-
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"
-        integrity="sha384-q2kxQ16AaE6UbzuKqyBE9/u/KzioAlnx2maXQHiDX9d4/zp8Ok3f+M7DPm+Ib6IU"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.min.js"
-        integrity="sha384-pQQkAEnwaBkjpqZ8RU1fF1AKtTcHJwFl3pblpTlHXybJjHpMYo79HY3hIi4NKxyj"
-        crossorigin="anonymous"></script>
-
 </body>
 </html>
-<script>
-    import Selectable from "/js/app";
+{{--<script>--}}
+{{--    import Selectable from "/js/app";--}}
 
-    export default {
-        components: {Selectable}
-    }
+{{--    export default {--}}
+{{--        components: {Selectable}--}}
+{{--    }--}}
+{{--</script>--}}
+
+<!-- Matomo -->
+<script type="text/javascript">
+    var _paq = window._paq = window._paq || [];
+    <!-- CODE CNIL OBLIGATOIRE -->
+    _paq.push([function () {
+        var self = this;
+
+        function getOriginalVisitorCookieTimeout() {
+            var now = new Date(),
+                nowTs = Math.round(now.getTime() / 1000),
+                visitorInfo = self.getVisitorInfo();
+            var createTs = parseInt(visitorInfo[2]);
+            var cookieTimeout = 33696000; // 13 mois en secondes
+            var originalTimeout = createTs + cookieTimeout - nowTs;
+            return originalTimeout;
+        }
+
+        this.setVisitorCookieTimeout(getOriginalVisitorCookieTimeout());
+    }]);
+    <!-- FIN DU CODE CNIL -->
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(["setDocumentTitle", "/" + document.title]);
+    _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr/*"]);
+    _paq.push(["setDoNotTrack", true]);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function () {
+        var u = "//matomo.groupe-mo.fr/";
+        _paq.push(['setTrackerUrl', u + 'matomo.php']);
+        _paq.push(['setSiteId', '1']);
+        var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+        g.type='text/javascript';
+        g.async = true;
+        g.src = u + 'matomo.js';
+        s.parentNode.insertBefore(g, s);
+    })();
 </script>
+<noscript><p><img src="//matomo.groupe-mo.fr/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt=""/></p></noscript>
+<!-- End Matomo Code -->

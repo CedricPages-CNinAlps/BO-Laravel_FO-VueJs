@@ -13,8 +13,8 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/chantier/add">Nouveau chantier</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-light text-center">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
@@ -23,10 +23,10 @@
                 <th>Latitude</th>
                 <th>Longitude</th>
 
-                </thead>
+                </tr>
 
                 @foreach ($chantiers as $chantier)
-                    <tbody>
+                    <tr>
                     <td class="text-center" style="width: 60px">{{$chantier['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -74,7 +74,7 @@
                     <td>{{$chantier['localisation']}}</td>
                     <td>{{$chantier['latitude']}}</td>
                     <td>{{$chantier['longitude']}}</td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

@@ -11,8 +11,8 @@
             supprimer des informations.</p> <br>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-light text-center">
+            <table class="table table-light table-striped table-hover table-sm align-middle">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>DELETE</th>
                 <th>NOM</th>
@@ -20,10 +20,10 @@
                 <th>rôle</th>
                 <th>date de création</th>
                 <th>mise à jour</th>
-                </thead>
+                </tr>
 
                 @foreach ($users as $user)
-                    <tbody>
+                    <tr>
                     <td class="text-center" style="width: 60px">{{$user['id']}}</td>
                     @if( $user['role'] !== "admin")
                     <td style="width: 60px">
@@ -63,7 +63,7 @@
                     <td>{{$user['role']}}</td>
                     <td>{{$user['created_at']}}</td>
                     <td>{{$user['updated_at']}}</td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

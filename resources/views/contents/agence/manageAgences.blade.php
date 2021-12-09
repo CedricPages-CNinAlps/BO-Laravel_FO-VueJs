@@ -13,8 +13,8 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/agence/add">Nouvelle agence</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-light text-center">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
@@ -34,10 +34,10 @@
 {{--                <th>SRC Logo</th>--}}
                 <th>ALT Logo</th>
                 <th>Visuel</th>
-                </thead>
+                </tr>
 
                 @foreach ($agences as $agence)
-                    <tbody>
+                    <tr>
                     <td class="text-center" style="width: 60px">{{$agence['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -97,7 +97,7 @@
 {{--                    <td>{{$agence['logo']}}</td>--}}
                     <td>{{$agence['alt']}}</td>
                     <td><img src="{{$agence['logo']}}" width="100px"></td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

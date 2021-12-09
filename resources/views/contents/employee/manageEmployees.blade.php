@@ -13,8 +13,8 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/employee/add">Nouveau collaborateur</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-dark text-center">
+            <table class="table  table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-dark text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
@@ -26,10 +26,10 @@
                 <th>Description portrait</th>
                 <th>Visuel</th>
 
-                </thead>
+                </tr>
 
                 @foreach ($employees as $employee)
-                    <tbody>
+                    <tr>
                     <td class="text-center" style="width: 60px">{{$employee['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -80,7 +80,7 @@
                     <td>{{$employee['alt']}}</td>
                     <td>{{$employee['img']}}</td>
                     <td><img src="{{$employee['img']}}" width="100px"></td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>

@@ -18,7 +18,7 @@
                     <label for="company">Société</label>
                     <v-text-field
                         type="text"
-                        class="form-control"
+
                         name="company"
                         id="company"
                         v-model="fields.company"
@@ -45,7 +45,7 @@
                             <label for="firstname">Prénom</label>
                             <v-text-field
                                 type="text"
-                                class="form-control"
+
                                 name="firstname"
                                 id="firstname"
                                 v-model="fields.firstname"
@@ -63,7 +63,7 @@
                             <label for="lastname">Nom</label>
                             <v-text-field
                                 type="text"
-                                class="form-control"
+
                                 name="lastname"
                                 id="lastname"
                                 v-model="fields.lastname"
@@ -84,7 +84,7 @@
                     <v-col cols="12" md="8">
                         <div class="form-group">
                             <label for="email">E-mail</label>
-                            <v-text-field type="email" class="form-control" name="email" id="email" v-model="fields.email" :rules="emailRules" clearable required />
+                            <v-text-field type="email"  name="email" id="email" v-model="fields.email" :rules="emailRules" clearable required />
                             <div v-if="errors && errors.email" class="red--text">{{ errors.email[0] }}</div>
                         </div>
                     </v-col>
@@ -93,7 +93,7 @@
                             <label for="mobilePhone">Téléphone</label>
                             <v-text-field
                                 type="text"
-                                class="form-control"
+
                                 name="mobilePhone"
                                 id="mobilePhone"
                                 v-model="fields.mobilePhone"
@@ -123,7 +123,7 @@
                             <label for="subject">Objet de la demande</label>
                             <v-text-field
                                 type="subject"
-                                class="form-control"
+
                                 name="subject"
                                 id="subject"
                                 v-model="fields.subject"
@@ -141,17 +141,18 @@
                 <div class="form-group">
                     <label for="message">Message</label>
                     <v-textarea
-                        class="form-control"
+
                         id="message"
                         name="message"
                         rows="5"
                         v-model="fields.message"
                         :counter="4000"
                         maxlength="4000"
-                        :rules="messageRules"
                         clearable
                         required
-                    ></v-textarea>
+                    >
+<!--                        :rules="messageRules"-->
+                    </v-textarea>
                     <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
                 </div>
 
@@ -159,7 +160,7 @@
 
                 <div class="form-check">
                     <v-checkbox
-                        class="checkbox form-check-input"
+                        class="checkbox"
                         v-model="checkbox"
                         :rules="[v => !!v || 'Vous devez accepter de continuer !']"
                         label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
@@ -195,17 +196,19 @@ export default {
         agences: ['Agence CMO', 'Agence DMO', 'Agence EMO', 'Service Web'],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
-            v => v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ',
+            // v => v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ',
         ],
-        nameRules: [v => !!v || 'Prénom et nom sont requis', v => v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères'],
+        nameRules: [v => !!v || 'Prénom et nom sont requis'],
+        // v => v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères'],
         emailRules: [v => !!v || 'Un E-mail est requis', v => /.+@.+\..+/.test(v) || "L'e-mail doit être valide"],
         phoneRules: [
             v => !!v || 'Un téléphone est requis',
             v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
-            v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
+            // v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
         ],
-        subjectRules: [v => !!v || 'Un téléphone est requis', v => v.length >= 10 || "L'Objet doit comporter 10 caractères minimum"],
-        messageRules: [v => v.length >= 25 || 'Min 25 caractères'],
+        subjectRules: [v => !!v || 'Un téléphone est requis'],
+        // v => v.length >= 10 || "L'Objet doit comporter 10 caractères minimum"],
+        // messageRules: [v => v.length >= 25 || 'Min 25 caractères'],
         selectRules: [v => !!v || 'Merci de selectionner une valeur'],
     }),
     computed: {
@@ -227,7 +230,6 @@ export default {
 
     .divider-contact {
         margin-top: 40px !important;
-        padding-bottom: 20px !important;
     }
 
     .button-contact {

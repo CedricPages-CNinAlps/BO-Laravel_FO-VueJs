@@ -1,8 +1,9 @@
 <template>
     <div class="header">
 
-        <v-container>
-            <v-row no-gutters style="flex-wrap: wrap; justify-content: center">
+        <v-container
+            style="display: flex !important; flex-direction: column !important; align-items: center !important">
+            <v-row no-gutters>
                 <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                 <router-link to="/">
                     <v-img alt="Groupe MO Logo" class="shrink logo-groupe" contain src="/assets/logos/Groupe_MO.png"
@@ -55,6 +56,7 @@
                       style="max-width: 370px !important">
                 <v-app-bar-nav-icon dark v-slot:activator="scope"></v-app-bar-nav-icon>
                 <v-card style="max-width: 370px !important" v-on="scope">
+
 
                     <v-row
                         class="pa-6"
@@ -109,6 +111,7 @@ export default {
     data: () => ({
         //     ongletsList: {}
         drawer: false,
+        scope:'',
         icons: {
             iconfont: 'mdi', // default - only for display purposes
         },

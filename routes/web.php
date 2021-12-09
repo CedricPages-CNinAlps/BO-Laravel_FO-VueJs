@@ -41,13 +41,6 @@ Route::get('/trans', TransController::class);
 Route::get('/icons', IconsController::class);
 
 /*
-Route::prefix('order')
-    ->name('order.')
-    ->group(function () {
-        Route::get('{order_id}', [OrderController::class, 'show'])->name('home');
-    });
-*/
-/*
 |--------------------------------------------------------------------------
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------

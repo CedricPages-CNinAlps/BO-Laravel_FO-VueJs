@@ -6,31 +6,32 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>Groupe MO</title>
+    <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-        rel="stylesheet">
+{{--    <link rel="preconnect" href="https://fonts.gstatic.com">--}}
+{{--    <link--}}
+{{--        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"--}}
+{{--        rel="stylesheet">--}}
 
-    <!-- Styles -->
+<!-- Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
     <style>
-        ul{
+        ul {
             list-style-type: circle;
             margin-left: 100px;
             margin-top: 10px;
             margin-bottom: 10px;
         }
 
-        .video{
+        .video {
             display: flex;
             justify-content: center;
             padding: 20px;
         }
 
-        .image{
+        .image {
             display: flex;
             justify-content: center;
             padding: 20px;
@@ -38,26 +39,26 @@
 
 
     </style>
-
 </head>
 
 <body>
-
-<h1>TEST</h1>
 
 <v-app id="app">
     <menu-header></menu-header>
     <router-view></router-view>
     <menu-bis></menu-bis>
-{{--    <menu-footer></menu-footer>--}}
 </v-app>
+
 <script src="{{ mix('js/app.js') }}"></script>
+<script src="{{ mix('js/frontoffice.js') }}"></script>
+
 <!-- Matomo -->
-<script>
+<script type="text/javascript">
     var _paq = window._paq = window._paq || [];
     <!-- CODE CNIL OBLIGATOIRE -->
-    _paq.push([function() {
+    _paq.push([function () {
         var self = this;
+
         function getOriginalVisitorCookieTimeout() {
             var now = new Date(),
                 nowTs = Math.round(now.getTime() / 1000),
@@ -67,23 +68,25 @@
             var originalTimeout = createTs + cookieTimeout - nowTs;
             return originalTimeout;
         }
-        this.setVisitorCookieTimeout( getOriginalVisitorCookieTimeout() );
+
+        this.setVisitorCookieTimeout(getOriginalVisitorCookieTimeout());
     }]);
     <!-- FIN DU CODE CNIL -->
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+{{--    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */--}}
     _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
-    _paq.push(["setCookieDomain", "127.0.0.1/*"]);
-    (function() {
-        var u="//localhost/matomo/";
-        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-        g.async=false; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    _paq.push(["setCookieDomain", "preprod.groupe-mo.fr/*"]);
+    (function () {
+        var u = "//matomo.groupe-mo.fr/";
+        var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+        g.type='text/javascript';
+        g.async = true;
+        g.src = u + 'matomo.js';
+        s.parentNode.insertBefore(g, s);
     })();
 </script>
-<noscript><p><img src="//localhost/matomo/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
 <!-- End Matomo Code -->
 
 </body>
-
 </html>
 
 

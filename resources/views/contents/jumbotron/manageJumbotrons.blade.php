@@ -13,8 +13,8 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/jumbotron/add">Nouveau jumbotron</a>
 
         <div class="table-manage">
-            <table class="table table-secondary table-light table-striped table-hover table-sm table-bordered align-middle">
-                <thead class="align-middle table-light text-center">
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
                 <th>EDIT</th>
                 <th>DELETE</th>
@@ -25,10 +25,10 @@
 {{--                <th>Lien image</th>--}}
                 <th>Visuel</th>
 
-                </thead>
+                </tr>
 
                 @foreach ($jumbotrons as $jumbotron)
-                    <tbody class="align-top">
+                    <tr class="align-top">
                     <td class="text-center" style="width: 60px">{{$jumbotron['id']}}</td>
                     <td style="width: 60px">
                         <a class="btn edit-header" role="button" type="button"
@@ -82,7 +82,7 @@
                     <td>{{$jumbotron['alt']}}</td>
 {{--                    <td>{{$jumbotron['img']}}</td>--}}
                     <td><img src="{{$jumbotron['img']}}" width="100px"></td>
-                    </tbody>
+                    </tr>
                 @endforeach
 
             </table>
