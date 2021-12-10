@@ -46,6 +46,7 @@ Route::get('/icons', IconsController::class);
 |--------------------------------------------------------------------------
 */
 Route::get('', HomeController::class)->middleware(['auth'])->name('home');
+//Route::get('', HomeController::class)->where('vue', '[\/\w\.-]*');
 //Route::get('/', function () {
 //    dd('here');
 //    return view('home');

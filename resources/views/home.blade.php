@@ -51,6 +51,7 @@
 
 <script src="{{ mix('js/app.js') }}"></script>
 <script src="{{ mix('js/frontoffice.js') }}"></script>
+{{--<script src="/#/vue-matomo/dist/vue-matomo.js"></script>--}}
 
 <!-- Matomo -->
 <script type="text/javascript">

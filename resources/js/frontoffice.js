@@ -47,7 +47,12 @@ const routes = [
     },
 ]
 
-const router = new VueRouter({ routes })
+const router = new VueRouter({
+    mode: 'history',
+    fallback: true,
+    base: '/',
+    routes
+})
 
 const store = new Vuex.Store({
     state: {
@@ -193,7 +198,7 @@ Vue.use(VueMatomo,{
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL,
     siteId: 1,
-    trackerFileName: '#/matomo',
+    trackerFileName: 'matomo',
     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
     router: router,
     enableLinkTracking: true,
@@ -210,28 +215,6 @@ Vue.use(VueMatomo,{
     preInitActions: [],
     trackSiteSearch: true,
 })
-
-// const vuematomo = new VueMatomo ({
-//     // Configure your matomo server and site by providing
-//     host: process.env.MIX_APP_URL + '/#',
-//     siteId: 1,
-//     trackerFileName: 'matomo',
-//     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
-//     router: router,
-//     enableLinkTracking: true,
-//     requireConsent: true,
-//     trackInitialView: true,
-//     disableCookies: true,
-//     requireCookieConsent: true,
-//     enableHeartBeatTimer: true, //false
-//     heartBeatTimerInterval: 15,
-//     debug: false,
-//     userId: undefined,
-//     cookieDomain: undefined,
-//     domains: undefined,
-//     preInitActions: [],
-//     trackSiteSearch: true,
-// })
 
 const app = new Vue({
     el: '#app',
