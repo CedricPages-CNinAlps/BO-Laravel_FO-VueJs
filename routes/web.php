@@ -13,6 +13,7 @@ use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
+
 //use App\Http\Controllers\ImageController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\PictureController;
