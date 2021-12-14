@@ -2,10 +2,10 @@
     <div class="header">
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important">
-            <v-row no-gutters>
+            <v-row no-gutters itemscope itemtype="https://schema.org/Brand">
                 <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
-                <router-link to="/">
-                    <v-img alt="Groupe MO Logo" class="shrink logo-groupe" contain src="/assets/logos/Groupe_MO.png"
+                <router-link to="/" itemprop="targetUrl">
+                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain src="/assets/logos/Groupe_MO.png"
                            transition="scale-transition"/>
                 </router-link>
                 <!--                </v-col>-->

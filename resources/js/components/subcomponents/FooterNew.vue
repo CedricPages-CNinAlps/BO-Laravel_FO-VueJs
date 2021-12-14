@@ -24,10 +24,11 @@
                                 <div v-html="item.champs_11"></div>
                                 <div v-html="item.champs_12"></div>
                             </v-col>
-                            <div class="logos-line">
+                            <div class="logos-line" itemscope itemtype="https://schema.org/Brand">
                                 <div align="center" v-for="logo in footerLogosList" :key="logo.id">
-                                    <a :href="logo.urlLogo" target="_blank" class="logos">
+                                    <a itemprop="targetUrl" :href="logo.urlLogo" target="_blank" class="logos">
                                         <v-img
+                                            itemprop="logo"
                                             contain
                                             class="img-footer"
                                             v-if="logo.footers_id === item.id"
@@ -40,10 +41,10 @@
                                     <p v-if="logo.footers_id === item.id" v-html="logo.nameLogo"></p>
                                 </div>
                             </div>
-                            <div class="networks-line">
+                            <div class="networks-line" itemscope itemtype="https://schema.org/SocialMediaPosting">
                                 <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
                                     <a :href="reseau.urlNetwork" target="_blank" class="network">
-                                        <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"
+                                        <v-img itemprop="targetUrl" contain class="icon-footer" v-if="reseau.footers_id === item.id"
                                                :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
                                     </a>
                                 </div>
@@ -55,8 +56,8 @@
         </v-footer>
 
         <div>
-            <v-col class="py-4 text-center white--text basFooter">
-                <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.png" width="100"/>
+            <v-col class="py-4 text-center white--text basFooter" itemscope itemtype="https://schema.org/Brand">
+                <v-img itemprop="logo" class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.png" width="100"/>
                 {{ new Date().getFullYear() }} <br/>
             </v-col>
         </div>
