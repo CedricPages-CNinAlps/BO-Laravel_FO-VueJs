@@ -13,6 +13,7 @@ use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
+
 //use App\Http\Controllers\ImageController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\PictureController;
@@ -46,6 +47,7 @@ Route::get('/icons', IconsController::class);
 |--------------------------------------------------------------------------
 */
 Route::get('', HomeController::class)->middleware(['auth'])->name('home');
+//Route::get('', HomeController::class)->where('vue', '[\/\w\.-]*');
 //Route::get('/', function () {
 //    dd('here');
 //    return view('home');
