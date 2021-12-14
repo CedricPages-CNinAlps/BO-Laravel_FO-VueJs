@@ -219,6 +219,12 @@ export default {
             this.$refs.form.reset()
         },
     },
+    created() {
+        document.title = 'Groupe MO - Nous contacter'
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences et nous vous aiderons à répondre à vos besoin')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter agence CMO, Contacter agence DMO, Contacter agence EMO')
+    }
 }
 </script>
 

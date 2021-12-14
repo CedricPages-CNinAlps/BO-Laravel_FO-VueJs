@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HeaderOnglet;
 use function shell_exec;
 
 class HomeController extends Controller
@@ -15,6 +16,7 @@ class HomeController extends Controller
     {
 //        phpinfo();
 //        var_dump(shell_exec('where php'));
-        return view('home');
+        $onglets = HeaderOnglet::all();
+        return view('home', ['onglets' => $onglets]);
     }
 }
