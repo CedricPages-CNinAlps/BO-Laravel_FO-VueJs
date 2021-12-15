@@ -1,12 +1,13 @@
 <template>
     <v-container class="slider">
         <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background>
-            <v-carousel-item v-for="product in products" :key="product.id">
-                <div class="display-2" align="center" v-html="product.name"></div>
+            <v-carousel-item v-for="product in products" :key="product.id" itemscope itemtype="https://schema.org/Product">
+                <div class="display-2" align="center" v-html="product.name" itemprop="name"></div>
 
                 <v-row>
                     <v-col class="slider-image">
                         <router-link
+                            itemprop="url"
                             @click.native="$scrollToTop"
                             class="detail"
                             :to="{
@@ -14,22 +15,23 @@
                                 params: {
                                     id: product.id,
                                     urlProduct: product.urlProduct,
-                                    product: product,
-                                },
+                                    product: product
+                                }
                             }"
                         >
-                            <v-img contain :src="product.src" :alt="product.alt" max-height="300" align="center" />
+                            <v-img itemprop="image" contain :src="product.src" :alt="product.alt" max-height="300" align="center" />
                         </router-link>
                     </v-col>
 
                     <v-col class="slider-content" align="center">
                         <div class="display-1">
-                            <div class="title-slider" v-html="product.brand"></div>
-                            <div>{{ product.price }} €</div>
+                            <div class="title-slider" v-html="product.brand" itemprop="brand"></div>
+                            <div itemprop="award">{{ product.price }} €</div>
                             <v-rating :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>
                         </div>
 
                         <router-link
+                            itemprop="url"
                             @click.native="$scrollToTop"
                             class="detail"
                             :to="{
@@ -37,8 +39,8 @@
                                 params: {
                                     id: product.id,
                                     urlProduct: product.urlProduct,
-                                    product: product,
-                                },
+                                    product: product
+                                }
                             }"
                         >
                             <v-btn class="ma-2 button-slider" depressed elevation="6" color="#11a84b"> Voir plus </v-btn>

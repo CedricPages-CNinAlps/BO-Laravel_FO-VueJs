@@ -41,10 +41,10 @@
                                     <p v-if="logo.footers_id === item.id" v-html="logo.nameLogo"></p>
                                 </div>
                             </div>
-                            <div class="networks-line" itemscope itemtype="https://schema.org/SocialMediaPosting">
+                            <div class="networks-line" itemscope itemtype="https://schema.org/MediaSubscription">
                                 <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
-                                    <a :href="reseau.urlNetwork" target="_blank" class="network">
-                                        <v-img itemprop="targetUrl" contain class="icon-footer" v-if="reseau.footers_id === item.id"
+                                    <a itemprop="url" :href="reseau.urlNetwork" target="_blank" class="network">
+                                        <v-img itemprop="image" contain class="icon-footer" v-if="reseau.footers_id === item.id"
                                                :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
                                     </a>
                                 </div>
