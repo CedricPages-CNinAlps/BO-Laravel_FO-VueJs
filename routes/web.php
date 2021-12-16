@@ -46,6 +46,7 @@ Route::get('/icons', IconsController::class);
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
+//Route::get('/{uri}', [HomeController::class, 'index'])->middleware(['auth'])->where('uri', '.*');
 Route::get('', HomeController::class)->middleware(['auth'])->name('home');
 //Route::get('', HomeController::class)->where('vue', '[\/\w\.-]*');
 //Route::get('/', function () {

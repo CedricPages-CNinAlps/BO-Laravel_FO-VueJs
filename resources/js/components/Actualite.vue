@@ -55,6 +55,12 @@ export default {
     computed: {
         ...mapState(['jumbotronsList', 'articlesList', 'contentsList']),
     },
+    created() {
+        document.title = 'Groupe MO - Notre actualité'
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Actualité du Groupe MO')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez l\'actualité du Groupe MO et de ses agences sur cette page')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Actualité Groupe MO, Actualité agence CMO, Actualité agence DMO, Actualité agence EMO')
+    }
 }
 </script>
 

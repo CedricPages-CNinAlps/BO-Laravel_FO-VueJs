@@ -35,7 +35,7 @@ const router = new VueRouter({
         {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
         {path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true}
-        ]
+    ]
 })
 
 export default router;

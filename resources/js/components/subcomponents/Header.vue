@@ -1,12 +1,11 @@
 <template>
     <div class="header">
-
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important">
-            <v-row no-gutters>
+            <v-row no-gutters itemscope itemtype="https://schema.org/Brand">
                 <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
-                <router-link to="/">
-                    <v-img alt="Groupe MO Logo" class="shrink logo-groupe" contain src="/assets/logos/Groupe_MO.png"
+                <router-link to="/" itemprop="targetUrl">
+                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain src="/assets/logos/Groupe_MO.png"
                            transition="scale-transition"/>
                 </router-link>
                 <!--                </v-col>-->
@@ -109,9 +108,9 @@ import '@mdi/font/css/materialdesignicons.css'
 export default {
     name: 'Header',
     data: () => ({
-        //     ongletsList: {}
+        // ongletsList: {},
         drawer: false,
-        scope:'',
+        scope: '',
         icons: {
             iconfont: 'mdi', // default - only for display purposes
         },
@@ -122,6 +121,17 @@ export default {
     computed: {
         ...mapState(['ongletsList']),
     },
+    // created() {
+    //     ongletsList.forEach(item => {
+    //         let $onglet = item['onglet']
+    //         return $onglet
+    //     })
+    //
+    //     document.title = this.$onglet
+    //     document.querySelector('meta[name="title"]').setAttribute('content', this.$onglet)
+    //     document.querySelector('meta[name="description"]').setAttribute('content', 'description ' + this.$onglet)
+    //     document.querySelector('meta[name="keywords"]').setAttribute('content', '')
+    // }
     // created() {
     //     axios.all([
     //         axios.get('http://127.0.0.1:8000/ongletsList')

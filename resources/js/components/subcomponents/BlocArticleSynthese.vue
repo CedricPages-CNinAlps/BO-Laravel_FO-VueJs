@@ -1,9 +1,9 @@
 <template>
-    <v-card class="mx-auto article-bloc" max-width="360">
-        <v-img :src="img" :alt="alt" height="200px"></v-img>
+    <v-card class="mx-auto article-bloc" max-width="360" itemscope itemtype="https://schema.org/Article">
+        <v-img :src="img" :alt="alt" height="200px" itemprop="image"></v-img>
 
         <v-card-title>
-            {{ title }}
+            <span itemprop="name">{{ title }}</span>
         </v-card-title>
 
         <v-card-actions>
@@ -16,6 +16,7 @@
                         id: id,
                         title: title,
                         content: content,
+                        abstract: abstract,
                         img: img,
                         alt: alt,
                         urlSEO: urlSEO,
@@ -28,7 +29,7 @@
             <v-spacer></v-spacer>
 
             <v-btn text color="orange lighten-2" @click="show = !show"
-                >Résumé <v-icon>{{ show ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+                >Résumé<v-icon>{{ show ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
             </v-btn>
         </v-card-actions>
 
@@ -36,7 +37,9 @@
             <div v-show="show">
                 <v-divider></v-divider>
 
-                <v-card-text v-html="abstract" />
+                <v-card-text>
+                    <span itemprop="abstract">{{ abstract }}</span>
+                </v-card-text>
             </div>
         </v-expand-transition>
     </v-card>
