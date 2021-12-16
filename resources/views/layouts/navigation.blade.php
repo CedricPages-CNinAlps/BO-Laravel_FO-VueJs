@@ -20,7 +20,7 @@
                     <div class="container-fluid bg-white">
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                                aria-expanded="false" aria-label="Toggle navigation">
+                                aria-expanded="false" aria-label="toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
 

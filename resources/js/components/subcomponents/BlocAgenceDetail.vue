@@ -1,18 +1,17 @@
 <template>
-    <v-card itemscope itemtype="https://schema.org/Person" class="mx-auto agency-bloc-detail" max-width="360">
+    <v-card itemscope itemtype="https://schema.org/Organization" class="mx-auto agency-bloc-detail" max-width="360">
         <v-img class="white--text align-end" max-height="250px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"> </v-img>
 
-        <v-card-title class="name-agency-detail">{{ agencyName }}</v-card-title>
+        <v-card-title class="name-agency-detail"><span itemprop="name">{{ agencyName }}</span></v-card-title>
 
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
             <span itemprop="streetAddress">{{ agencyAddress }}</span>
-            <span itemprop="addressLocality">{{ agencyZip }} {{ agencyCity }}</span>
+            <span itemprop="postalCode">{{ agencyZip }}</span> <span itemprop="addressLocality">{{ agencyCity }}</span>
             <span>{{ agencyCountry }}</span>
             <br />
             <address>
-                <a :href="'tel:' + agencyTel" itemprop="telephone">Tél. {{ agencyTel }}</a
-                ><br />
-                <a :href="'mailto:' + agencyMail" itemprop="email">Mail. {{ agencyMail }}</a>
+                Tél. <a :href="'tel:' + agencyTel"><span itemprop="telephone">{{ agencyTel }}</span></a><br>
+                Mail. <a :href="'mailto:' + agencyMail"><span itemprop="email">{{ agencyMail }}</span></a>
             </address>
         </v-card-text>
 

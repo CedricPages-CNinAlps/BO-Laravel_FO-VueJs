@@ -1,5 +1,5 @@
 <template>
-    <div class="map" style="height: 60vh">
+    <div class="map" style="height: 60vh" itemscope itemtype="https://schema.org/Organization">
         <LMap :zoom="zoom" :center="center">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
@@ -20,21 +20,22 @@
                 <LTooltip>{{ agency.name }}</LTooltip>
                 <LPopup>
                     <div>
-                        <h3>{{ agency.name }}</h3>
+                        <h3><span itemprop="name">{{ agency.name }}</span></h3>
                         <address>
                             <span itemprop="streetAddress">{{ agency.address }}, </span>
-                            <span itemprop="addressLocality">{{ agency.postal_code }} {{ agency.city }}, </span>
+                            <span itemprop="postalCode">{{ agency.postal_code }}</span>
+                            <span itemprop="addressLocality">{{ agency.city }}, </span>
                             <span>{{ agency.country }}</span
                             ><br />
                             <br />
-                            <a :href="'tel:' + agency.phone" itemprop="telephone">Tél. {{ agency.phone }}</a
+                            Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{ agency.phone }}</span></a
                             ><br />
-                            <a :href="'mailto:' + agency.mail" itemprop="email">Mail. {{ agency.mail }}</a>
+                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>
                         </address>
                         <br />
                         <div class="logos">
-                            <v-row>
-                                <v-img class="white--text align-end" max-width="90px" src="/assets/logos/Groupe_MO.png" alt="Groupe MO Logo"> </v-img>
+                            <v-row style="height: 80px;">
+                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png" alt="Groupe MO Logo"> </v-img>
                                 <v-img class="white--text align-end" max-width="150px" :src="agency.logo" :alt="agency.alt"> </v-img>
                             </v-row>
                         </div>
@@ -72,11 +73,10 @@ export default {
             bounds: null,
             circle: {
                 radius: 5,
-                colorEMO: '#F04923',
-                colorCMO: '#FED332',
-                colorDMO: '#F8B226',
-                // colorDMO: '#DAC029',
-                colorMO: '#11A84B',
+                colorEMO: '#e63b11',
+                colorCMO: '#ffd51a',
+                colorDMO: '#dc9f2a',
+                colorMO: '#079e39',
             },
         }
     },

@@ -14,7 +14,7 @@
             <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid">
                 <p class="display-1 sous-titre">Informations générales</p>
 
-                <div class="form-group">
+                <div class="form-group" itemprop="name">
                     <label for="company">Société</label>
                     <v-text-field
                         type="text"

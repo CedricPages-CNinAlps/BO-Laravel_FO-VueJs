@@ -83,7 +83,7 @@
             border-color: red
         }
 
-        @media (max-width: 1315px) {
+        @media (max-width: 990px) {
             a.nav-link svg {
                 display: none
             }

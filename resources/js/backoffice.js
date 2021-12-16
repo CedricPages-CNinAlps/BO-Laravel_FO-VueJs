@@ -3,7 +3,7 @@
 // export default {
 //     components: {Selectable}
 // }
-//
+
 require('./bootstrap')
 require('alpinejs')
 
