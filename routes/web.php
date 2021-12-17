@@ -13,8 +13,6 @@ use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
-
-//use App\Http\Controllers\ImageController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PostController;
@@ -22,8 +20,6 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\ImportImageController;
-
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -40,41 +36,6 @@ require __DIR__ . '/auth.php';
 Route::get('/trans', TransController::class);
 
 Route::get('/icons', IconsController::class);
-
-/*
-|--------------------------------------------------------------------------
-| Routes Front Office - Groupe MO
-|--------------------------------------------------------------------------
-*/
-//Route::get('/{uri}', [HomeController::class, 'index'])->middleware(['auth'])->where('uri', '.*');
-Route::get('', HomeController::class)->middleware(['auth'])->name('home');
-//Route::get('', HomeController::class)->where('vue', '[\/\w\.-]*');
-//Route::get('/', function () {
-//    dd('here');
-//    return view('home');
-//})->name('home');
-
-/* Routes d'appel des Controllers et de leurs fonctions */
-Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
-Route::get('/agencesList', [AgenceController::class, 'index']);
-Route::get('/activitiesList', [ActivityController::class, 'index']);
-Route::get('/teamsList', [TeamController::class, 'index']);
-Route::get('/employeesList', [EmployeeController::class, 'index']);
-Route::get('/chantiersList', [ConstructionController::class, 'index']);
-Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
-Route::get('/articlesList', [PostController::class, 'indexPost']);
-Route::get('/footerItemsList', [FooterController::class, 'index']);
-Route::get('/footerLogosList', [FooterLogoController::class, 'index']);
-Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
-Route::get('/contentsList', [ContentController::class, 'index']);
-Route::get('/productsList', [ProductController::class, 'index']);
-
-/* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
-Route::post('/submit', [ContactController::class, 'submit']);
-
-//Route::get('/mail', function () {
-//    return view('templatesMails.contact');
-//});
 
 /*
 |--------------------------------------------------------------------------
@@ -305,20 +266,42 @@ Route::prefix('bo-groupe-mo')
             });
 
         /* Routes IMPORT IMAGE */
-//        Route::prefix('image')
-//            ->group(function () {
-//                Route::resource('importImages', ImportImageController::class);
-//                Route::get('manage', [ImageController::class, 'manageImages'])
-//                    ->name('images-manage');
-//                Route::middleware('auth')->group(function () {
-//                    Route::resource('image', ImageController::class, [
-//                        'only' => ['create', 'store'],
-//                    ]);
-//                });
-//                Route::delete('delete/{id}', [ImageController::class, 'destroy'])
-//                    ->name('delete-image');
-//            });
-
         Route::resource('pictures', PictureController::class);
     });
 
+/*
+|--------------------------------------------------------------------------
+| Routes Front Office - Groupe MO
+|--------------------------------------------------------------------------
+*/
+Route::prefix('/')
+    //->name('admin.')
+    ->middleware(['auth'])
+    ->group(function () {
+        Route::get('/', HomeController::class)->middleware(['auth'])->name('home');
+
+        /* Routes d'appel des Controllers et de leurs fonctions */
+        Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
+        Route::get('/agencesList', [AgenceController::class, 'index']);
+        Route::get('/activitiesList', [ActivityController::class, 'index']);
+        Route::get('/teamsList', [TeamController::class, 'index']);
+        Route::get('/employeesList', [EmployeeController::class, 'index']);
+        Route::get('/chantiersList', [ConstructionController::class, 'index']);
+        Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
+        Route::get('/articlesList', [PostController::class, 'indexPost']);
+        Route::get('/footerItemsList', [FooterController::class, 'index']);
+        Route::get('/footerLogosList', [FooterLogoController::class, 'index']);
+        Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
+        Route::get('/contentsList', [ContentController::class, 'index']);
+        Route::get('/productsList', [ProductController::class, 'index']);
+
+        /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
+        Route::post('/submit', [ContactController::class, 'submit']);
+
+//Route::get('/mail', function () {
+//    return view('templatesMails.contact');
+//});*
+
+        Route::get('/{vue_capture?}', HomeController::class)
+            ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');
+    });

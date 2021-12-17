@@ -55,7 +55,8 @@ mix.copy('resources/images', 'public/images')
 
 // Front-end
 // mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js')
-mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js').js('resources/js/frontoffice.js', 'public/js')
+// mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js').js('resources/js/frontoffice.js', 'public/js')
+mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js').js('resources/js/admin.js', 'public/js')
 
 mix.postCss('resources/css/app.css', 'public/css', [require('postcss-import'), require('tailwindcss'), require('autoprefixer')])
 

@@ -25,7 +25,6 @@ import Vuex, { mapState } from 'vuex'
 
 const router = new VueRouter({
     mode: 'history',
-    base: '/',
     routes: [
         {path: '/', component: require('./components/Home.vue').default, name: 'home'},
         {path: '/le-groupe', component: require('./components/Groupe.vue').default, name: 'le-groupe'},
@@ -34,34 +33,35 @@ const router = new VueRouter({
         {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact'},
         {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
-        {path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true}
+        {path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
+        {path: '*', redirect: '/'},
     ]
 })
 
 export default router;
 
-import VueMatomo from 'vue-matomo'
-Vue.use(VueMatomo,{
-    // Configure your matomo server and site by providing
-    host: process.env.MIX_APP_URL,
-    siteId: 1,
-    trackerFileName: '#/matomo',
-    trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
-    router: router,
-    enableLinkTracking: true,
-    requireConsent: true,
-    trackInitialView: true,
-    disableCookies: true,
-    requireCookieConsent: true,
-    enableHeartBeatTimer: true,
-    heartBeatTimerInterval: 15,
-    debug: false,
-    userId: undefined,
-    // cookieDomain: undefined,
-    domains: undefined,
-    preInitActions: [],
-    trackSiteSearch: true,
-})
+// import VueMatomo from 'vue-matomo'
+// Vue.use(VueMatomo,{
+//     // Configure your matomo server and site by providing
+//     host: process.env.MIX_APP_URL,
+//     siteId: 1,
+//     trackerFileName: 'matomo',
+//     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
+//     router: router,
+//     enableLinkTracking: true,
+//     requireConsent: true,
+//     trackInitialView: true,
+//     disableCookies: true,
+//     requireCookieConsent: true,
+//     enableHeartBeatTimer: true,
+//     heartBeatTimerInterval: 15,
+//     debug: false,
+//     userId: undefined,
+//     // cookieDomain: undefined,
+//     domains: undefined,
+//     preInitActions: [],
+//     trackSiteSearch: true,
+// })
 
 const store = new Vuex.Store({
     state: {
@@ -205,9 +205,9 @@ const store = new Vuex.Store({
 const app = new Vue({
     el: '#app',
     store,
-    router: router,
+    router,
     vuetify,
-    VueMatomo,
+    // VueMatomo,
     created() {
         this.$store.dispatch('loadJumbotronsList')
         this.$store.dispatch('loadContentsList')
@@ -228,5 +228,6 @@ const app = new Vue({
             return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
         },
     },
+    render: h => h(require('./Admin.vue').default),
 })
 

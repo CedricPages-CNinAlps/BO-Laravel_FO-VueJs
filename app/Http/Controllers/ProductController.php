@@ -53,21 +53,26 @@ class ProductController extends Controller
     public function manageProducts(Request $request)
     {
 //        $products = Product::all();
-//        $products = Product::all()->paginate(5);
 
         $query = $request->all();
 
         $products = Product::orderBy('id','asc')
             ->when($request->queryName, function ($query, $queryName) {
-                return $query->where('name', 'like', '%/'.$queryName.'/%');
+                return $query->where('name', 'like', '%'.$queryName.'%');
+            })
+            ->when($request->queryMarque, function ($query, $queryMarque) {
+                return $query->where('brand', 'like', '%'.$queryMarque.'%');
+            })
+            ->when($request->queryDesciption, function ($query, $queryDesciption) {
+                return $query->where('description', 'like', '%'.$queryDesciption.'%');
+            })
+            ->when($request->queryDetail, function ($query, $queryDetail) {
+                return $query->where('detail', 'like', '%'.$queryDetail.'%');
             })
             ->paginate(5);
 
-        $nameProducts = '';
-
 //        return view('contents.product.manageProducts', ['products' => $products]);
-//            ->with('i', (request()->input('page', 1) - 1) * 5);
-        return view('contents.product.manageProducts', compact('products','nameProducts','query'))
+        return view('contents.product.manageProducts', compact('products','query'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
