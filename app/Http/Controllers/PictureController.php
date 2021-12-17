@@ -25,6 +25,29 @@ class PictureController extends Controller
 
         foreach ($directoriesList as $v){
             $directories[$v] = ucfirst($v);
+            switch ($directories[$v]) {
+                case 'Agencies':
+                    $directories[$v] = 'Agences';
+                    break;
+                case 'Employees':
+                    $directories[$v] = 'Employés';
+                    break;
+                case 'Networks':
+                    $directories[$v] = 'Réseaux sociaux';
+                    break;
+                case 'Other':
+                    $directories[$v] = 'Autres';
+                    break;
+                case 'Post-articles':
+                    $directories[$v] = 'Images en-tête articles';
+                    break;
+                case 'Products':
+                    $directories[$v] = 'Produits';
+                    break;
+                case 'Teams':
+                    $directories[$v] = 'Equipes';
+                    break;
+            }
         }
 
         return view('contents.images.manageImages', compact('pictures', 'directories', 'query'))

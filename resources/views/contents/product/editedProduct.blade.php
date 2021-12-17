@@ -10,7 +10,7 @@
 
         <div class="row g-3">
             <div class="col-sm-6">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/product/manage"
+                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('products-manage') }}"
                    style="margin-bottom: 40px">Retour à la synthèse</a>
             </div>
             <div class="col-sm-6">

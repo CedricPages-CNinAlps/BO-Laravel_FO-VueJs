@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Models\Picture;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
@@ -48,11 +49,26 @@ class ProductController extends Controller
     }
 
     // Méthode pour le back-office
-    public function manageProducts()
+//    public function manageProducts()
+    public function manageProducts(Request $request)
     {
-        $products = Product::all();
+//        $products = Product::all();
+//        $products = Product::all()->paginate(5);
 
-        return view('contents.product.manageProducts', ['products' => $products]);
+        $query = $request->all();
+
+        $products = Product::orderBy('id','asc')
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('name', 'like', '%/'.$queryName.'/%');
+            })
+            ->paginate(5);
+
+        $nameProducts = '';
+
+//        return view('contents.product.manageProducts', ['products' => $products]);
+//            ->with('i', (request()->input('page', 1) - 1) * 5);
+        return view('contents.product.manageProducts', compact('products','nameProducts','query'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
     // Méthode montrant l'ajout

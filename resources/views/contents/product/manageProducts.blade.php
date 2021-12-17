@@ -13,6 +13,18 @@
         <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/product/add">Nouveau produit</a>
 
         <div class="table-manage">
+
+            {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
+            {{ Form::close() }}
+
+            {{ Form::input('queryName', $nameProducts, (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom produit' ]) }}
+
+            {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
+
+            <a href="{{ route('products-manage') }}" class="btn btn-outline-secondary btn-sm">
+                <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
+            </a>
+
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                 <th>ID</th>
@@ -105,6 +117,13 @@
                 @endforeach
 
             </table>
+
+            @if(!empty($query))
+                {!!$products->appends($query)->links()!!}
+            @else
+                {!! $products->links() !!}
+            @endif
+
         </div>
 
     </section>
