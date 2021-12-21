@@ -8,7 +8,6 @@
     <meta name="description" content="">
     <meta name="keywords" content="">
 
-
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
 
     <!-- Fonts & Styles -->

@@ -51,12 +51,55 @@ class JumbotronController extends Controller
     }
 
     // Méthode pour le back-office
-    public function manageJumbotrons()
+    public function manageJumbotrons(Request $request)
     {
-        $jumbotrons = Jumbotron::all();
-        $onglets    = HeaderOnglet::all();
+        $query = $request->all();
 
-        return view('contents.jumbotron.manageJumbotrons', ['jumbotrons' => $jumbotrons, 'onglets' => $onglets]);
+        $onglets    = HeaderOnglet::all();
+//        $jumbotrons = Jumbotron::all();
+        $jumbotrons = Jumbotron::orderBy('id','asc')
+            ->when($request->queryPage, function ($query, $queryPage) {
+                return $query->where('header_onglets_id', 'like', '%'.$queryPage.'%');
+            })
+            ->when($request->queryTitle, function ($query, $queryTitle) {
+                return $query->where('title', 'like', '%'.$queryTitle.'%');
+            })
+            ->when($request->queryContent, function ($query, $queryContent) {
+                return $query->where('content', 'like', '%'.$queryContent.'%');
+            })
+            ->paginate(6);
+
+        $directoriesListPages = [1,2,3,4,5,6];
+        $directoriesPages = [];
+
+        foreach ($directoriesListPages as $v){
+            $directoriesPages[$v] = $v;
+            switch ($directoriesPages[$v]) {
+                case 1:
+                    $directoriesPages[$v] = 'Accueil';
+                    break;
+                case 2:
+                    $directoriesPages[$v] = 'Groupe';
+                    break;
+                case 3:
+                    $directoriesPages[$v] = 'Catalogue';
+                    break;
+                case 4:
+                    $directoriesPages[$v] = 'Actualité';
+                    break;
+                case 5:
+                    $directoriesPages[$v] = 'Agences';
+                    break;
+                case 6:
+                    $directoriesPages[$v] = 'Prenons un café';
+                    break;
+            }
+        }
+
+        $countJumbotrons = Jumbotron::count();
+
+        return view('contents.jumbotron.manageJumbotrons', compact('jumbotrons', 'onglets', 'directoriesPages', 'query', 'countJumbotrons'))
+            ->with('i', (request()->input('page', 1) - 1) * 6);
     }
 
     // Méthode montrant l'ajout

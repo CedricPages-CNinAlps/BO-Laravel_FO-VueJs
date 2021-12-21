@@ -34,6 +34,8 @@
                 <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
             </a>
 
+            <h4 class="py-3">Nombre total d'images : {{ $countPictures }}</h4>
+
             <table class="table table-light  table-striped table-hover table-sm align-middle" id="imageTable">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>

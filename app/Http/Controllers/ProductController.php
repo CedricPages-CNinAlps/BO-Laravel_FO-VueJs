@@ -71,8 +71,10 @@ class ProductController extends Controller
             })
             ->paginate(5);
 
+        $countProducts = Product::count();
+
 //        return view('contents.product.manageProducts', ['products' => $products]);
-        return view('contents.product.manageProducts', compact('products','query'))
+        return view('contents.product.manageProducts', compact('products','query', 'countProducts'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 

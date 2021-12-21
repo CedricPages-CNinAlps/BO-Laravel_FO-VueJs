@@ -56,7 +56,9 @@ class PictureController extends Controller
             }
         }
 
-        return view('contents.images.manageImages', compact('pictures', 'directories', 'query'))
+        $countPictures = Picture::count();
+
+        return view('contents.images.manageImages', compact('pictures', 'directories', 'query', 'countPictures'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 

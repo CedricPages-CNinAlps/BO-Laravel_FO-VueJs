@@ -38,11 +38,24 @@ class ActivityController extends Controller
     }
 
     // Méthode pour le back-office
-    public function manageActivities()
+    public function manageActivities(Request $request)
     {
-        $activities = Activity::all();
+        $query = $request->all();
 
-        return view('contents.activity.manageActivities', ['activities' => $activities]);
+        $activities = Activity::orderBy('id','asc')
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('name', 'like', '%'.$queryName.'%');
+            })
+            ->when($request->queryDescription, function ($query, $queryDescription) {
+                return $query->where('description', 'like', '%'.$queryDescription.'%');
+            })
+            ->paginate(5);
+
+        $countActivities = Activity::count();
+
+        return view('contents.activity.manageActivities', compact('activities', 'query', 'countActivities'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
+
     }
 
     // Méthode montrant l'ajout
