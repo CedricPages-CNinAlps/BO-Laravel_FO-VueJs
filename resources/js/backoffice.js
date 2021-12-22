@@ -7,6 +7,6 @@
 require('./bootstrap')
 require('alpinejs')
 
-require("./resources/popper")
-require("./resources/bootstrap")
+require("./resources/popper.js")
+require("./resources/bootstrap.js")
 
