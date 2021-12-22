@@ -3,6 +3,19 @@
         <menu-header></menu-header>
         <router-view></router-view>
         <footer-new></footer-new>
+        <v-btn
+            v-scroll="onScroll"
+            v-show="fab"
+            fab
+            dark
+            fixed
+            bottom
+            right
+            color="#079e39"
+            @click="toTop"
+        >
+            <v-icon>keyboard_arrow_up</v-icon>
+        </v-btn>
     </v-app>
 </template>
 
@@ -11,10 +24,23 @@ import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
 
 export default {
+    data: () => ({
+        fab: false
+    }),
     components: {
         MenuHeader,
         FooterNew,
     },
+    methods: {
+        onScroll (e) {
+            if (typeof window === 'undefined') return
+            const top = window.pageYOffset ||   e.target.scrollTop || 0
+            this.fab = top > 20
+        },
+        toTop () {
+            this.$vuetify.goTo(0)
+        }
+    }
 }
 </script>
 

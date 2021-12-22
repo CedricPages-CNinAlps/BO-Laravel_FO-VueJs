@@ -2,7 +2,7 @@
     <v-card itemscope itemtype="https://schema.org/Organization" class="mx-auto agency-bloc-detail" max-width="360">
         <v-img class="white--text align-end" max-height="250px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"> </v-img>
 
-        <v-card-title class="name-agency-detail"><span itemprop="name">{{ agencyName }}</span></v-card-title>
+        <v-card-title class="name-agency-detail"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
 
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
             <span itemprop="streetAddress">{{ agencyAddress }}</span>

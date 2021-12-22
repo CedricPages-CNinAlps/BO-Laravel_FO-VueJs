@@ -20,13 +20,12 @@
                 <LTooltip>{{ agency.name }}</LTooltip>
                 <LPopup>
                     <div>
-                        <h3><span itemprop="name">{{ agency.name }}</span></h3>
+                        <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
                         <address>
                             <span itemprop="streetAddress">{{ agency.address }}, </span>
                             <span itemprop="postalCode">{{ agency.postal_code }}</span>
-                            <span itemprop="addressLocality">{{ agency.city }}, </span>
-                            <span>{{ agency.country }}</span
-                            ><br />
+                            <span itemprop="addressLocality">{{ agency.city }}, {{ agency.country }}</span>
+                            <br />
                             <br />
                             Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{ agency.phone }}</span></a
                             ><br />
