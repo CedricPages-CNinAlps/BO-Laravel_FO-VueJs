@@ -1,9 +1,9 @@
 <template>
-    <div>
+    <v-app>
         <menu-header></menu-header>
         <router-view></router-view>
         <footer-new></footer-new>
-    </div>
+    </v-app>
 </template>
 
 <script>
@@ -11,13 +11,31 @@ import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
 
 export default {
-    data() {
-        return {
-        }
-    },
     components: {
         MenuHeader,
         FooterNew,
     },
 }
 </script>
+
+<style>
+ul {
+    list-style-type: circle;
+    margin-left: 100px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.video {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.image {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+</style>

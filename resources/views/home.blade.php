@@ -13,27 +13,6 @@
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-    <style>
-        ul {
-            list-style-type: circle;
-            margin-left: 100px;
-            margin-top: 10px;
-            margin-bottom: 10px;
-        }
-
-        .video {
-            display: flex;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .image {
-            display: flex;
-            justify-content: center;
-            padding: 20px;
-        }
-
-    </style>
 </head>
 
 <body>
@@ -44,7 +23,7 @@
 {{--    <menu-bis></menu-bis>--}}
 {{--</v-app>--}}
 
-<v-app id="app"></v-app>
+<div id="app"></div>
 <script src="{{ mix('js/admin.js') }}"></script>
 
 {{--<script src="{{ mix('js/app.js') }}"></script>--}}
