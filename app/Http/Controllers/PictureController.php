@@ -18,6 +18,12 @@ class PictureController extends Controller
             ->when($request->queryDirectory, function ($query, $queryDirectory) {
                 return $query->where('path', 'like', '%/'.$queryDirectory.'/%');
             })
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('name', 'like', '%'.$queryName.'%');
+            })
+            ->when($request->queryDetail, function ($query, $queryDetail) {
+                return $query->where('detail', 'like', '%'.$queryDetail.'%');
+            })
             ->paginate(5);
 
         $directoriesList = str_replace("public/assets/", "", Storage::directories('public/assets'));
@@ -25,9 +31,34 @@ class PictureController extends Controller
 
         foreach ($directoriesList as $v){
             $directories[$v] = ucfirst($v);
+            switch ($directories[$v]) {
+                case 'Agencies':
+                    $directories[$v] = 'Agences';
+                    break;
+                case 'Employees':
+                    $directories[$v] = 'Employés';
+                    break;
+                case 'Networks':
+                    $directories[$v] = 'Réseaux sociaux';
+                    break;
+                case 'Other':
+                    $directories[$v] = 'Autres';
+                    break;
+                case 'Post-articles':
+                    $directories[$v] = 'Images en-tête articles';
+                    break;
+                case 'Products':
+                    $directories[$v] = 'Produits';
+                    break;
+                case 'Teams':
+                    $directories[$v] = 'Equipes';
+                    break;
+            }
         }
 
-        return view('contents.images.manageImages', compact('pictures', 'directories', 'query'))
+        $countPictures = Picture::count();
+
+        return view('contents.images.manageImages', compact('pictures', 'directories', 'query', 'countPictures'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 

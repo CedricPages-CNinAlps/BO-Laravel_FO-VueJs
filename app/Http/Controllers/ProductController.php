@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Models\Picture;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
@@ -48,11 +49,33 @@ class ProductController extends Controller
     }
 
     // Méthode pour le back-office
-    public function manageProducts()
+//    public function manageProducts()
+    public function manageProducts(Request $request)
     {
-        $products = Product::all();
+//        $products = Product::all();
 
-        return view('contents.product.manageProducts', ['products' => $products]);
+        $query = $request->all();
+
+        $products = Product::orderBy('id','asc')
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('name', 'like', '%'.$queryName.'%');
+            })
+            ->when($request->queryMarque, function ($query, $queryMarque) {
+                return $query->where('brand', 'like', '%'.$queryMarque.'%');
+            })
+            ->when($request->queryDesciption, function ($query, $queryDesciption) {
+                return $query->where('description', 'like', '%'.$queryDesciption.'%');
+            })
+            ->when($request->queryDetail, function ($query, $queryDetail) {
+                return $query->where('detail', 'like', '%'.$queryDetail.'%');
+            })
+            ->paginate(5);
+
+        $countProducts = Product::count();
+
+//        return view('contents.product.manageProducts', ['products' => $products]);
+        return view('contents.product.manageProducts', compact('products','query', 'countProducts'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
     // Méthode montrant l'ajout

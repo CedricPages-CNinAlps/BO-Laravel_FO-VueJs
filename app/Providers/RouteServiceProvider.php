@@ -43,9 +43,15 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/api.php'));
 
+//            Route::prefix('bo-groupe-mo')
+//                ->middleware(['auth'])
+//                ->namespace($this->namespace)
+//                ->group(base_path('routes/admin-bo.php'));
+
             Route::middleware('web')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/web.php'));
+
         });
     }
 

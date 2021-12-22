@@ -68,11 +68,26 @@ class PostController extends Controller
     }
 
     // Méthode pour le back-office
-    public function managePosts()
+    public function managePosts(Request $request)
     {
-        $posts = Post::all();
+        $query = $request->all();
 
-        return view('contents.posts.managePosts', ['posts' => $posts]);
+        $posts = Post::orderBy('id','asc')
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('name', 'like', '%'.$queryName.'%');
+            })
+            ->when($request->queryAbstract, function ($query, $queryAbstract) {
+                return $query->where('abstract', 'like', '%'.$queryAbstract.'%');
+            })
+            ->when($request->queryContent, function ($query, $queryContent) {
+                return $query->where('content', 'like', '%'.$queryContent.'%');
+            })
+            ->paginate(5);
+
+        $countPosts = Post::count();
+
+        return view('contents.posts.managePosts', compact('posts', 'query', 'countPosts'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
     // Méthode montrant l'ajout

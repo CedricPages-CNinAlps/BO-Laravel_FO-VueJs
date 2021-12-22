@@ -42,11 +42,29 @@ class ConstructionController extends Controller
     }
 
     // Méthode pour le back-office
-    public function manageChantiers()
+    public function manageChantiers(Request $request)
     {
-        $chantiers = Construction::all();
+        $query = $request->all();
 
-        return view('contents.chantier.manageChantiers', ['chantiers' => $chantiers]);
+        $chantiers = Construction::orderBy('id','asc')
+            ->when($request->queryAgence, function ($query, $queryAgence) {
+                return $query->where('agence', 'like', '%'.$queryAgence.'%');
+            })
+            ->when($request->queryLocalisation, function ($query, $queryLocalisation) {
+                return $query->where('localisation', 'like', '%'.$queryLocalisation.'%');
+            })
+            ->paginate(8);
+
+        $directoriesListAgences = ['CMO','DMO','EMO', 'Groupe MO'];
+        $directoriesAgences = [];
+        foreach ($directoriesListAgences as $v){
+            $directoriesAgences[$v] = $v;
+        }
+
+        $countConstructions = Construction::count();
+
+        return view('contents.chantier.manageChantiers', compact('chantiers', 'directoriesAgences', 'query', 'countConstructions'))
+            ->with('i', (request()->input('page', 1) - 1) * 8);
     }
 
     // Méthode montrant l'ajout

@@ -13,6 +13,32 @@
         <a class="btn btn-success add" role="button" type="button" href="{{ route('add-team') }}">Nouvelle équipe</a>
 
         <div class="table-manage">
+
+            {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
+            {{ Form::close() }}
+
+            {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom équipe' ]) }}
+            {{ Form::text('queryFirstName', (isset($query) && isset($query['queryFirstName']) ? $query['queryFirstName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom employé' ]) }}
+            {{ Form::text('queryLastName', (isset($query) && isset($query['queryLastName']) ? $query['queryLastName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom employé' ]) }}
+
+            {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
+
+            <a href="{{ route('teams-manage') }}" class="btn btn-outline-secondary btn-sm">
+                <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
+            </a>
+
+            <h4 class="py-3">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        Nombre d'équipes : {{ $countTeams }}
+                    </div>
+
+                    <div class="col-sm-6">
+                        Nombre d'employés : {{ $countEmployees }}
+                    </div>
+                </div>
+            </h4>
+
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
@@ -23,7 +49,7 @@
                     {{--                <th>Lien image</th>--}}
                     <th>Visuel</th>
                     <th>Collaborateur(s) <a class="btn btn-primary add" role="button" type="button"
-                                            href="/bo-groupe-mo/employee/add">+</a></th>
+                                            href="{{ route('add-employee') }}">+</a></th>
                 </tr>
 
                 @foreach ($teams as $team)
@@ -84,15 +110,21 @@
                                                     </ol>
                                                 </ul>
                                             </td>
-                                            @endif
-                                            @endforeach
                                         </tr>
+                                    @endif
+                                @endforeach
                             </table>
                         </td>
                     </tr>
                 @endforeach
 
             </table>
+
+            @if(!empty($query))
+                {!!$teams->appends($query)->links()!!}
+            @else
+                {!! $teams->links() !!}
+            @endif
         </div>
 
     </section>

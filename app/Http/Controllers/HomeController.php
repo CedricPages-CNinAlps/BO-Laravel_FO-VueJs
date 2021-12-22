@@ -13,9 +13,9 @@ class HomeController extends Controller
         return view('home', ['onglets' => $onglets]);
     }
 
-    public function index()
-    {
-        $onglets = HeaderOnglet::all();
-        return view('home', ['onglets' => $onglets]);
-    }
+//    public function index()
+//    {
+//        $onglets = HeaderOnglet::all();
+//        return view('home', ['onglets' => $onglets]);
+//    }
 }

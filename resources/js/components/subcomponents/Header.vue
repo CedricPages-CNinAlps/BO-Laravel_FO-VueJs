@@ -25,8 +25,7 @@
             </v-row>
         </v-container>
 
-        <v-toolbar flat class="nav-toolbar"
-        >
+        <v-toolbar flat class="nav-toolbar">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
                                 class="green--text burger-icon"></v-app-bar-nav-icon>
@@ -52,10 +51,9 @@
         <!--            MENU MOBILE-->
         <v-toolbar light color="white darken-3" class="hidden-sm-and-up" style="max-width: 370px !important">
             <v-dialog v-model="drawer" hide-overlay transition="dialog-bottom-transition white"
-                      style="max-width: 370px !important">
+                      >
                 <v-app-bar-nav-icon dark v-slot:activator="scope"></v-app-bar-nav-icon>
-                <v-card style="max-width: 370px !important" v-on="scope">
-
+                <v-card v-on="scope">
 
                     <v-row
                         class="pa-6"

@@ -10,7 +10,8 @@
         <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
             supprimer.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle image</a>
+        <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
+            image</a>
 
         @if ($message = Session::get('success'))
             <div class="alert alert-success">
@@ -20,16 +21,20 @@
 
         <div class="table-manage">
 
-                {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
-                {{ Form::close() }}
+            {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
+            {{ Form::close() }}
 
-                {{ Form::select('queryDirectory', $directories, (isset($query) && isset($query['queryDirectory']) ? $query['queryDirectory'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Choisir le dossier de recherche ___' ]) }}
+            {{ Form::select('queryDirectory', $directories, (isset($query) && isset($query['queryDirectory']) ? $query['queryDirectory'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Choisir le dossier de recherche ___' ]) }}
+            {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom image' ]) }}
+            {{ Form::text('queryDetail', (isset($query) && isset($query['queryDetail']) ? $query['queryDetail'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Detail image' ]) }}
 
             {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
 
             <a href="{{ route('pictures.index') }}" class="btn btn-outline-secondary btn-sm">
                 <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
             </a>
+
+            <h4 class="py-3">Nombre total d'images : {{ $countPictures }}</h4>
 
             <table class="table table-light  table-striped table-hover table-sm align-middle" id="imageTable">
                 <tr class="align-middle table-secondary text-center">
@@ -61,12 +66,12 @@
                                 <button type="submit" class="btn btn-lg">@svg('images/pictos/edit.svg', '')</button>
                             </form>
                         </td>
-{{--                        <td>{{ ++$i }}<br>{{ $pic->created_at }}</td>--}}
+                        {{--                        <td>{{ ++$i }}<br>{{ $pic->created_at }}</td>--}}
                         <td>{{ $pic->created_at }}</td>
                         <td>
                             <div>Lien : {{$pic->path}}</div>
                             <div><img src="{{$pic->path}}" width="100px"></div>
-{{--                            <div><img src="/images/import/{{ $pic->image }}" width="100px"></div>--}}
+                            {{--                            <div><img src="/images/import/{{ $pic->image }}" width="100px"></div>--}}
                         </td>
                         <td>{{ $pic->name }}</td>
                         <td>{{ $pic->detail }}</td>
@@ -75,7 +80,7 @@
                 @endforeach
             </table>
 
-{{--            {!! $pictures->links() !!}--}}
+            {{--            {!! $pictures->links() !!}--}}
             @if(!empty($query))
                 {!!$pictures->appends($query)->links()!!}
             @else

@@ -42,12 +42,64 @@ class ContentController extends Controller
     }
 
     // Méthode pour le back-office
-    public function manageContents()
+    public function manageContents(Request $request)
     {
-        $contents = Content::all();
+        $query = $request->all();
         $onglets  = HeaderOnglet::all();
 
-        return view('contents.content.manageContents', ['contents' => $contents, 'onglets' => $onglets]);
+        $contents = Content::orderBy('id','asc')
+            ->when($request->queryPage, function ($query, $queryPage) {
+                return $query->where('header_onglets_id', 'like', '%'.$queryPage.'%');
+            })
+            ->when($request->queryPosition, function ($query, $queryPosition) {
+                return $query->where('position', 'like', '%'.$queryPosition.'%');
+            })
+            ->when($request->queryTitle, function ($query, $queryTitle) {
+                return $query->where('titre_h2', 'like', '%'.$queryTitle.'%');
+            })
+            ->when($request->queryContent, function ($query, $queryContent) {
+                return $query->where('content', 'like', '%'.$queryContent.'%');
+            })
+            ->paginate(5);
+
+        $directoriesListPages = [1,2,3,4,5,6];
+        $directoriesListPosition = ['top','center','bottom'];
+        $directoriesPages = [];
+        $directoriesPosition = [];
+
+        foreach ($directoriesListPages as $v){
+            $directoriesPages[$v] = $v;
+            switch ($directoriesPages[$v]) {
+                case 1:
+                    $directoriesPages[$v] = 'Accueil';
+                    break;
+                case 2:
+                    $directoriesPages[$v] = 'Groupe';
+                    break;
+                case 3:
+                    $directoriesPages[$v] = 'Catalogue';
+                    break;
+                case 4:
+                    $directoriesPages[$v] = 'Actualité';
+                    break;
+                case 5:
+                    $directoriesPages[$v] = 'Agences';
+                    break;
+                case 6:
+                    $directoriesPages[$v] = 'Prenons un café';
+                    break;
+            }
+        }
+
+        foreach ($directoriesListPosition as $v){
+            $directoriesPosition[$v] = ucfirst($v);
+        }
+
+        $countContents = Content::count();
+
+        return view('contents.content.manageContents', compact('contents', 'onglets', 'directoriesPages', 'directoriesPosition', 'query', 'countContents'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
+
     }
 
     // Méthode montrant l'ajout
