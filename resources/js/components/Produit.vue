@@ -13,7 +13,7 @@
                       half-increments readonly size="30"></v-rating>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
-                <v-btn class="btn-product" type="button" color="#11a84b" text> Retour au catalogue</v-btn>
+                <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
             </router-link>
 
             <v-row>
@@ -59,7 +59,7 @@
             </v-row>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
-                <v-btn class="btn-product" type="button" color="#11a84b" text> Retour au catalogue</v-btn>
+                <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
             </router-link>
         </v-container>
     </div>

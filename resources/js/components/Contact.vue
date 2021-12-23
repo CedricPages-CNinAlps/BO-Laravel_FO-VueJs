@@ -81,7 +81,7 @@
                     ></v-checkbox>
                 </div>
 
-                <v-btn :disabled="!checkbox" color="#11a84b" class="mr-4 button-contact" @click="validate"> Validation </v-btn>
+                <v-btn :disabled="!checkbox" color="#079e39" class="mr-4 button-contact" @click="validate"> Validation </v-btn>
 
                 <v-btn color="#F04923" class="mr-4 button-contact" @click="reset"> Reset Form </v-btn>
 
@@ -156,7 +156,7 @@ export default {
 <style lang="scss" scoped>
 #contact {
     .form-contact {
-        caret-color: #11a84b !important;
+        caret-color: #079e39 !important;
     }
 
     .divider-contact {

@@ -4,6 +4,7 @@
         <router-view></router-view>
         <footer-new></footer-new>
         <v-btn
+            class="top-button"
             v-scroll="onScroll"
             v-show="fab"
             fab
@@ -14,7 +15,7 @@
             color="#079e39"
             @click="toTop"
         >
-            <v-icon>keyboard_arrow_up</v-icon>
+            <v-icon x-large>mdi-chevron-up</v-icon>
         </v-btn>
     </v-app>
 </template>
@@ -22,6 +23,7 @@
 <script>
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
+import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     data: () => ({
@@ -32,12 +34,12 @@ export default {
         FooterNew,
     },
     methods: {
-        onScroll (e) {
+        onScroll(e) {
             if (typeof window === 'undefined') return
-            const top = window.pageYOffset ||   e.target.scrollTop || 0
+            const top = window.pageYOffset || e.target.scrollTop || 0
             this.fab = top > 20
         },
-        toTop () {
+        toTop() {
             this.$vuetify.goTo(0)
         }
     }
@@ -62,6 +64,11 @@ ul {
     display: flex;
     justify-content: center;
     padding: 20px;
+}
+
+.top-button {
+    border: solid 0.2rem;
+    border-color: white !important;
 }
 
 </style>

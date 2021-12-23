@@ -7,7 +7,7 @@
 
         <v-card-actions class="button-agency">
             <router-link class="detail" to="/agences" itemprop="targetUrl">
-                <v-btn class="btn-agency" color="#11a84b" text> Voir plus </v-btn>
+                <v-btn class="btn-agency" color="#079e39" text> Voir plus </v-btn>
             </router-link>
         </v-card-actions>
     </v-card>

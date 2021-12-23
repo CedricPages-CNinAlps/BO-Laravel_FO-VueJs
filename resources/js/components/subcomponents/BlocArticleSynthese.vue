@@ -23,7 +23,7 @@
                     },
                 }"
             >
-                <v-btn class="btn-lire" color="#11a84b" text> Lire </v-btn>
+                <v-btn class="btn-lire" color="#079e39" text> Lire </v-btn>
             </router-link>
 
             <v-spacer></v-spacer>
@@ -37,7 +37,7 @@
             <div v-show="show">
                 <v-divider></v-divider>
 
-                <v-card-text>
+                <v-card-text class="scroller" id="style">
                     <span itemprop="abstract">{{ abstract }}</span>
                 </v-card-text>
             </div>
@@ -83,6 +83,28 @@ export default {
         .article-bloc {
             max-width: 350px !important;
         }
+    }
+
+    .scroller {
+        height: 100px;
+        overflow-y: auto;
+        scroll-behavior: auto;
+    }
+
+    #style::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar {
+        width: 3px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background-color: #079e39;
     }
 }
 </style>

@@ -28,7 +28,8 @@
         <v-toolbar flat class="nav-toolbar">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
-                                class="green--text burger-icon"></v-app-bar-nav-icon>
+                                class="green--text burger-icon">
+            </v-app-bar-nav-icon>
             <v-spacer></v-spacer>
             <v-btn color="light"
                    class="navigation"
@@ -49,9 +50,8 @@
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-            <v-dialog v-model="drawer" white hide-overlay transition="dialog-bottom-transition white" style="width: 370px !important"
-                      >
-                <v-card v-on="scope">
+            <v-dialog class="dial-menu" v-model="drawer" transition="dialog-bottom-transition center" style="width: 370px !important;">
+                <v-card v-on="scope" style="width: 370px !important">
 
                     <v-row
                         class="pa-6"
@@ -184,6 +184,9 @@ export default {
     display: none;
 }
 
+#app > div.v-dialog__content.v-dialog__content--active > div{
+    display: contents !important;
+}
 
 @media (max-width: 1315px) {
 
