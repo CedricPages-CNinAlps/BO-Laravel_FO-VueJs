@@ -43,7 +43,7 @@
                                 }
                             }"
                         >
-                            <v-btn class="ma-2 button-slider" depressed elevation="6" color="#11a84b"> Voir plus </v-btn>
+                            <v-btn class="ma-2 button-slider" depressed elevation="6" color="#079e39"> Voir plus </v-btn>
                         </router-link>
                     </v-col>
                 </v-row>

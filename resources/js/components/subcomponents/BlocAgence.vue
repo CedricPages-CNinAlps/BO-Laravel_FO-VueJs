@@ -2,12 +2,12 @@
     <v-card class="mx-auto agency-bloc" max-width="260" itemscope itemtype="https://schema.org/Organization">
         <v-img class="white--text align-end" max-height="200px" :src="agencyImg" :alt="agencyAlt"></v-img>
 
-        <v-card-title class="localisation-agency"><span itemprop="name">{{ agencyName }}</span></v-card-title>
+        <v-card-title class="localisation-agency"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
         <v-card-text class="body-1 grey--text text--darken-1 text-center"><span itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
 
         <v-card-actions class="button-agency">
             <router-link class="detail" to="/agences" itemprop="targetUrl">
-                <v-btn class="btn-agency" color="#11a84b" text> Voir plus </v-btn>
+                <v-btn class="btn-agency" color="#079e39" text> Voir plus </v-btn>
             </router-link>
         </v-card-actions>
     </v-card>

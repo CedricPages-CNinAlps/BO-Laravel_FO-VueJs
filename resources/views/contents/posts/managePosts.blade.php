@@ -64,7 +64,12 @@
                     </td>
                     <td>{{$post['name']}}</td>
                     <td>/{{$post['urlSEO']}}</td>
-                    <td>{{$post['abstract']}}</td>
+                    <td>
+                        {{ str_limit(strip_tags($post['abstract']), 300) }}
+                        @if (strlen(strip_tags($post['abstract'])) > 300)
+                            <br><a href="/bo-groupe-mo/posts/edit/{{$post['id']}}" class="btn btn-link btn-sm">Voir plus</a>
+                        @endif
+                    </td>
                     <td>
                         {{ str_limit(strip_tags($post['content']), 300) }}
                         @if (strlen(strip_tags($post['content'])) > 300)

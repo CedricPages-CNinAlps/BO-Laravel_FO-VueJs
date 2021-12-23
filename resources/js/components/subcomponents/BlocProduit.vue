@@ -26,7 +26,7 @@
 
             <div class="my-4 text-subtitle-1 brand">Marque : {{ product.brand }}</div>
 
-            <div class="description scroller" v-html="product.description"></div>
+            <div class="description scroller" id="style" v-html="product.description"></div>
         </v-card-text>
 
         <v-card-actions class="button-product">
@@ -42,7 +42,7 @@
                     },
                 }"
             >
-                <v-btn class="btn-product" color="#11a84b" text> Plus d'information </v-btn>
+                <v-btn class="btn-product" color="#079e39" text> Plus d'information </v-btn>
             </router-link>
         </v-card-actions>
     </v-card>
@@ -126,7 +126,7 @@ export default {
 
     #style::-webkit-scrollbar-thumb {
         border-radius: 10px;
-        background-color: white;
+        background-color: #079e39;
     }
 }
 </style>

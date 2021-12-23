@@ -4,13 +4,13 @@
 
         <v-container class="article">
             <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
-                <v-btn class="btn-article" type="button" color="#11a84b" text> Retour à notre actualité </v-btn>
+                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité </v-btn>
             </router-link>
 
             <section class="content-article" v-html="content" itemprop="text"></section>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
-                <v-btn class="btn-article" type="button" color="#11a84b" text> Retour à notre actualité </v-btn>
+                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité </v-btn>
             </router-link>
         </v-container>
     </div>

@@ -28,7 +28,8 @@
         <v-toolbar flat class="nav-toolbar">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
-                                class="green--text burger-icon"></v-app-bar-nav-icon>
+                                class="green--text burger-icon">
+            </v-app-bar-nav-icon>
             <v-spacer></v-spacer>
             <v-btn color="light"
                    class="navigation"
@@ -49,17 +50,14 @@
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-        <v-toolbar light color="white darken-3" class="hidden-sm-and-up" style="max-width: 370px !important">
-            <v-dialog v-model="drawer" hide-overlay transition="dialog-bottom-transition white"
-                      >
-                <v-app-bar-nav-icon dark v-slot:activator="scope"></v-app-bar-nav-icon>
-                <v-card v-on="scope">
+            <v-dialog class="dial-menu" v-model="drawer" transition="dialog-bottom-transition center" style="width: 370px !important;">
+                <v-card v-on="scope" style="width: 370px !important">
 
                     <v-row
                         class="pa-6"
                     >
                         <v-spacer></v-spacer>
-                        <router-link to="/">
+                        <router-link to="/" class="logo-mobile">
                             <v-img
                                 @click.native="drawer = !drawer"
                                 alt="Groupe MO Logo" class="shrink"
@@ -69,11 +67,11 @@
                         <v-spacer></v-spacer>
                     </v-row>
 
-                    <v-list>
-                        <v-list-item-title style="max-width: 370px !important">
+                    <v-list style="display: grid; justify-content: center">
+                        <v-list-item-title style="width: 320px !important">
                             <v-list-item-content>
-                                <v-btn style="margin: 10px"
-                                       color="light"
+                                <v-btn style="margin-bottom: 20px"
+                                    color="light"
                                        @click.native="drawer = !drawer"
                                        v-for="tab in ongletsList"
                                        :key="tab.id"
@@ -94,7 +92,7 @@
                 </v-card>
             </v-dialog>
 
-        </v-toolbar>
+<!--        </v-toolbar>-->
 
     </div>
 </template>
@@ -186,11 +184,14 @@ export default {
     display: none;
 }
 
+#app > div.v-dialog__content.v-dialog__content--active > div{
+    display: contents !important;
+}
 
 @media (max-width: 1315px) {
 
     .logo-mobile {
-        flex-wrap: wrap;
+        display: flex;
         justify-content: center;
     }
 

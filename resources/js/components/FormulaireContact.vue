@@ -172,7 +172,7 @@
 
                 <v-btn color="#F04923" class="ma-6 button-contact" @click="reset"> Effacer </v-btn>
 
-                <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#11a84b"> Envoyer </v-btn>
+                <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer </v-btn>
             </v-form>
         </v-container>
     </div>
@@ -231,7 +231,7 @@ export default {
 <style lang="scss" scoped>
 #contact {
     .form-contact {
-        caret-color: #11a84b !important;
+        caret-color: #079e39 !important;
     }
 
     .divider-contact {
