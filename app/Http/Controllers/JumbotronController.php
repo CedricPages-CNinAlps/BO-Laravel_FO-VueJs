@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\HeaderOnglet;
+
 //use App\Models\Image;
 use App\Models\Jumbotron;
 use App\Models\Picture;
@@ -14,10 +15,10 @@ class JumbotronController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Picture::all();
+        $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $onglets     = HeaderOnglet::all();
+        $onglets = HeaderOnglet::all();
 
         return view('contents.jumbotron.addJumbotron', ['onglets' => $onglets, 'directories' => $directories, 'images' => $images]);
     }
@@ -34,11 +35,11 @@ class JumbotronController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images        = Picture::all();
+        $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editJumbotron = Jumbotron::find($id);
-        $onglets       = HeaderOnglet::all();
+        $onglets = HeaderOnglet::all();
 
         return view('contents.jumbotron.editJumbotron', ['editJumbotron' => $editJumbotron, 'onglets' => $onglets, 'directories' => $directories, 'images' => $images]);
     }
@@ -55,24 +56,24 @@ class JumbotronController extends Controller
     {
         $query = $request->all();
 
-        $onglets    = HeaderOnglet::all();
+        $onglets = HeaderOnglet::all();
 //        $jumbotrons = Jumbotron::all();
-        $jumbotrons = Jumbotron::orderBy('id','asc')
+        $jumbotrons = Jumbotron::orderBy('id', 'asc')
             ->when($request->queryPage, function ($query, $queryPage) {
-                return $query->where('header_onglets_id', 'like', '%'.$queryPage.'%');
+                return $query->where('header_onglets_id', 'like', '%' . $queryPage . '%');
             })
             ->when($request->queryTitle, function ($query, $queryTitle) {
-                return $query->where('title', 'like', '%'.$queryTitle.'%');
+                return $query->where('title', 'like', '%' . $queryTitle . '%');
             })
             ->when($request->queryContent, function ($query, $queryContent) {
-                return $query->where('content', 'like', '%'.$queryContent.'%');
+                return $query->where('content', 'like', '%' . $queryContent . '%');
             })
             ->paginate(6);
 
-        $directoriesListPages = [1,2,3,4,5,6];
+        $directoriesListPages = [1, 2, 3, 4, 5, 6];
         $directoriesPages = [];
 
-        foreach ($directoriesListPages as $v){
+        foreach ($directoriesListPages as $v) {
             $directoriesPages[$v] = $v;
             switch ($directoriesPages[$v]) {
                 case 1:
@@ -105,12 +106,12 @@ class JumbotronController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
-        $newJumbotron                    = new Jumbotron();
+        $newJumbotron = new Jumbotron();
         $newJumbotron->header_onglets_id = $request->input('header_onglets_id');
-        $newJumbotron->title             = $request->input('title');
-        $newJumbotron->content           = $request->input('content');
-        $newJumbotron->img               = $request->input('img');
-        $newJumbotron->alt               = $request->input('alt');
+        $newJumbotron->title = $request->input('title');
+        $newJumbotron->content = $request->input('content');
+        $newJumbotron->img = $request->input('img');
+        $newJumbotron->alt = $request->input('alt');
         $newJumbotron->save();
 
         return view('contents.jumbotron.addedJumbotron', ['newJumbotron' => $newJumbotron]);
@@ -119,12 +120,12 @@ class JumbotronController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateJumbotron                    = Jumbotron::find($id);
+        $updateJumbotron = Jumbotron::find($id);
         $updateJumbotron->header_onglets_id = $request->input('header_onglets_id');
-        $updateJumbotron->title             = $request->input('title');
-        $updateJumbotron->content           = $request->input('content');
-        $updateJumbotron->img               = $request->input('img');
-        $updateJumbotron->alt               = $request->input('alt');
+        $updateJumbotron->title = $request->input('title');
+        $updateJumbotron->content = $request->input('content');
+        $updateJumbotron->img = $request->input('img');
+        $updateJumbotron->alt = $request->input('alt');
         $updateJumbotron->save();
 
         return view('contents.jumbotron.editedJumbotron', ['updateJumbotron' => $updateJumbotron]);

@@ -48,6 +48,7 @@ const store = new Vuex.Store({
         footerNetworksList: [],
         contentsList: [],
         productsList: [],
+        servicesContactsList: []
     },
     mutations: {
         SET_ONGLETS_LIST(state, ongletsList) {
@@ -88,6 +89,9 @@ const store = new Vuex.Store({
         },
         SET_PRODUCTS_LIST(state, productsList) {
             this.state.productsList = productsList
+        },
+        SET_SERVICES_CONTACTS_LIST(state, servicesContactsList) {
+            this.state.servicesContactsList = servicesContactsList
         },
     },
     actions: {
@@ -169,6 +173,12 @@ const store = new Vuex.Store({
                 commit('SET_PRODUCTS_LIST', productsList)
             })
         },
+        loadServicesContactsList({ commit }) {
+            axios.get(process.env.MIX_APP_URL + '/servicesContactsList').then(servicesContactsListResponse => {
+                let servicesContactsList = servicesContactsListResponse.data
+                commit('SET_SERVICES_CONTACTS_LIST', servicesContactsList)
+            })
+        },
     },
 })
 
@@ -210,9 +220,10 @@ const app = new Vue({
         this.$store.dispatch('loadTeamsList')
         this.$store.dispatch('loadEmployeesList')
         this.$store.dispatch('loadChantiersList')
+        this.$store.dispatch('loadServicesContactsList')
     },
     computed: {
-        ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList']),
+        ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList', 'servicesContactsList']),
         sliderProductsLimit() {
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
         },

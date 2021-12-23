@@ -35,7 +35,8 @@
                     <v-col cols="12" md="2">
                         <div class="form-group">
                             <label for="gender">Mme./M.</label>
-                            <v-select name="gender" id="gender" v-model="fields.gender" :items="gender" :rules="selectRules" clearable required> </v-select>
+                            <v-select name="gender" id="gender" v-model="fields.gender" :items="gender"
+                                      :rules="selectRules" clearable required></v-select>
                             <div v-if="errors && errors.gender" class="red--text">{{ errors.gender[0] }}</div>
                         </div>
                     </v-col>
@@ -84,7 +85,8 @@
                     <v-col cols="12" md="8">
                         <div class="form-group">
                             <label for="email">E-mail</label>
-                            <v-text-field type="email"  name="email" id="email" v-model="fields.email" :rules="emailRules" clearable required />
+                            <v-text-field type="email" name="email" id="email" v-model="fields.email"
+                                          :rules="emailRules" clearable required/>
                             <div v-if="errors && errors.email" class="red--text">{{ errors.email[0] }}</div>
                         </div>
                     </v-col>
@@ -114,11 +116,53 @@
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences">Qui voulez-vous contacter ?</label>
-                            <v-select name="agences" id="agences" v-model="fields.agences" :items="agences" :rules="selectRules" clearable required> </v-select>
+                            <v-select name="agences" id="agences" v-model="fields.agences" :items="agences"
+                                      :rules="selectRules" clearable required></v-select>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
                         </div>
                     </v-col>
+
+                    <!--                    Début Partie Checkbox-->
                     <v-col cols="12" md="8">
+                        <v-list
+                            flat
+                            subheader
+                            three-line
+                        >
+                            <label>Vous êtes intéresser par ...</label>
+
+                            <v-list-item-group
+                                v-model="settings"
+                                multiple
+                                active-class=""
+                                v-for="(service, index) in services"
+                                :key="index"
+                            >
+                                <v-subheader>Service {{ service.index }}</v-subheader>
+
+                                <v-list-item>
+                                    <template v-slot:default="{ active }">
+                                        <v-list-item-action>
+                                            <v-checkbox :input-value="active"></v-checkbox>
+                                        </v-list-item-action>
+
+                                        <v-list-item-content>
+                                            <v-list-item-title>{{ service[index] }} Notifications</v-list-item-title>
+                                        </v-list-item-content>
+                                    </template>
+                                </v-list-item>
+
+                            </v-list-item-group>
+
+                            <!--                            <v-subheader>Service après-vente</v-subheader>-->
+                            <!--                            <v-subheader>Service administratif</v-subheader>-->
+
+                        </v-list>
+                    </v-col>
+                    <!--                    Fin Partie Checkbox-->
+
+
+                    <v-col cols="12" md="12">
                         <div class="form-group">
                             <label for="subject">Objet de la demande</label>
                             <v-text-field
@@ -151,7 +195,7 @@
                         clearable
                         required
                     >
-<!--                        :rules="messageRules"-->
+                        <!--                        :rules="messageRules"-->
                     </v-textarea>
                     <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
                 </div>
@@ -168,11 +212,13 @@
                     ></v-checkbox>
                 </div>
 
-                <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été envoyé au destinataire </v-alert>
+                <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
+                    envoyé au destinataire
+                </v-alert>
 
-                <v-btn color="#F04923" class="ma-6 button-contact" @click="reset"> Effacer </v-btn>
+                <v-btn color="#F04923" class="ma-6 button-contact" @click="reset"> Effacer</v-btn>
 
-                <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer </v-btn>
+                <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer</v-btn>
             </v-form>
         </v-container>
     </div>
@@ -180,12 +226,12 @@
 
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
-import { mapState } from 'vuex'
+import {mapState} from 'vuex'
 import FormMixin from '../FormMixin'
 
 export default {
     name: 'FormulaireContact',
-    components: { Jumbotron },
+    components: {Jumbotron},
     mixins: [FormMixin],
     data: () => ({
         action: '/submit',
@@ -209,7 +255,7 @@ export default {
         subjectRules: [v => !!v || 'Un téléphone est requis'],
         // v => v.length >= 10 || "L'Objet doit comporter 10 caractères minimum"],
         // messageRules: [v => v.length >= 25 || 'Min 25 caractères'],
-        selectRules: [v => !!v || 'Merci de selectionner une valeur'],
+        selectRules: [v => !!v || 'Merci de selectionner une valeur']
     }),
     computed: {
         ...mapState(['jumbotronsList']),
