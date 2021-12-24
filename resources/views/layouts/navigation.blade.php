@@ -54,26 +54,6 @@
                                     </a>
                                 </li>
 
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('pictures.index') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/images-manage.svg', '')--}}
-{{--                                        {{ __('Images') }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('pictures.index') }}">{{ __('Gestion des images') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('pictures.create') }}">{{ __('Ajouter une image') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-
                                 <!-- Nav Contenus -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('contents-manage') }}">
@@ -81,25 +61,6 @@
                                         {{ __('Contenus') }}
                                     </a>
                                 </li>
-
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('contents-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/contents-manage.svg', '')--}}
-{{--                                        {{ __('Contenus')  }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('contents-manage') }}">{{ __('Gestion des contenus') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-content') }}">{{ __('Ajouter contenu') }}</a></li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
 
                                 <!-- Nav Articles -->
                                 <li class="nav-item bg-lg">
@@ -109,25 +70,6 @@
                                     </a>
                                 </li>
 
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('posts-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/articles-manage.svg', '')--}}
-{{--                                        {{ __('Articles')  }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('posts-manage') }}">{{ __('Gestion des articles') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-post') }}">{{ __('Ajouter un article') }}</a></li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-
                                 <!-- Nav Products -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('products-manage') }}">
@@ -136,25 +78,6 @@
                                     </a>
                                 </li>
 
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('products-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/products-manage.svg', '')--}}
-{{--                                        {{ __('Produits')  }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('products-manage') }}">{{ __('Gestion des produits') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-product') }}">{{ __('Ajouter un produit') }}</a></li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-
                                 <!-- Nav Agencies -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('agence-manage') }}">
@@ -162,24 +85,6 @@
                                         {{ __('Agences') }}
                                     </a>
                                 </li>
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('agence-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/agencies-manage.svg', '')--}}
-{{--                                        {{  __('Agences')  }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('agence-manage') }}">{{ __('Gestion des agences') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-agence') }}">{{ __('Ajouter une agence') }}</a></li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
 
                                 <!-- Nav Chantiers -->
                                 <li class="nav-item bg-lg">
@@ -189,26 +94,6 @@
                                     </a>
                                 </li>
 
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('chantiers-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/construction-sites-manage.svg', '')--}}
-{{--                                        {{ __('Chantiers')  }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('chantiers-manage') }}">{{ __('Gestion des chantiers') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-chantier') }}">{{ __('Ajouter un chantier') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-
                                 <!-- Nav Activity -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('activity-manage') }}">
@@ -216,26 +101,6 @@
                                         {{ __('Activités') }}
                                     </a>
                                 </li>
-
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('activity-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/activities-manage.svg', '')--}}
-{{--                                        {{ __('Activités') }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('activity-manage') }}">{{ __('Gestion des activités') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-activity') }}">{{ __('Ajouter une activité') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
 
                                 <!-- Nav Teams -->
                                 <li class="nav-item bg-lg">
@@ -245,24 +110,13 @@
                                     </a>
                                 </li>
 
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('teams-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/teams-manage.svg', '')--}}
-{{--                                        {{ __('Equipes') }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('teams-manage') }}">{{ __('Gestion des équipes') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-team') }}">{{ __('Ajouter une équipe') }}</a></li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
+                            <!-- Nav Affirmations Contacts -->
+                                <li class="nav-item bg-lg">
+                                    <a class="nav-link" aria-current="page" href="{{ route('servicescontacts-manage') }}">
+                                        @svg('images/pictos/affirmation.svg', '')
+                                        {{ __('Contact') }}
+                                    </a>
+                                </li>
 
                                 <div class="vr"></div>
 
@@ -274,26 +128,6 @@
                                     </a>
                                 </li>
 
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('jumbotrons-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/jumbotrons-manage.svg', '')--}}
-{{--                                        {{ __('Jumbotrons') }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('jumbotrons-manage') }}">{{ __('Gestion des jumbotrons') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-jumbotron') }}">{{ __('Ajouter un jumbotron') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-
                                 <!-- Nav Header -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('header-manage') }}">
@@ -302,25 +136,6 @@
                                     </a>
                                 </li>
 
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('header-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/header-manage.svg', '')--}}
-{{--                                        {{ __('Header') }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('header-manage') }}">{{ __('Gestion des onglets') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-tab') }}">{{ __('Ajouter un onglet') }}</a></li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-
                                 <!-- Nav Footer -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('footer-manage') }}">
@@ -328,25 +143,6 @@
                                         {{ __('Footer') }}
                                     </a>
                                 </li>
-
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('footer-manage') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/footer-manage.svg', '')--}}
-{{--                                        {{ __('Footer') }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('footer-manage') }}">{{ __('Gestion des items') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <hr class="dropdown-divider">--}}
-{{--                                        </li>--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('add-item') }}">{{ __('Ajouter un items') }}</a></li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
 
                                 <div class="vr"></div>
 
@@ -357,20 +153,6 @@
                                         Setting
                                     </a>
                                 </li>
-
-{{--                                <li class="nav-item dropdown">--}}
-{{--                                    <a class="nav-link dropdown-toggle" href="{{ route('password.update') }}"--}}
-{{--                                       id="navbarDropdown" role="button" data-bs-toggle="dropdown"--}}
-{{--                                       aria-expanded="false">--}}
-{{--                                        @svg('images/pictos/user-settings.svg', '')--}}
-{{--                                        {{ Auth::user()->name }}--}}
-{{--                                    </a>--}}
-{{--                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">--}}
-{{--                                        <li><a class="dropdown-item"--}}
-{{--                                               href="{{ route('changePassword') }}">{{ __('Modifier mot de passe') }}</a>--}}
-{{--                                        </li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
 
                                 <li class="nav-item bg-lg">
                                     <!-- Authentication -->

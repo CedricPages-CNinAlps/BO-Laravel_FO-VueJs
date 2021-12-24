@@ -124,40 +124,27 @@
 
                     <!--                    Début Partie Checkbox-->
                     <v-col cols="12" md="8">
-                        <v-list
-                            flat
-                            subheader
-                            three-line
-                        >
-                            <label>Vous êtes intéresser par ...</label>
+                        <div class="form-group">
+                            <label for="service">Qui voulez-vous contacter ?</label>
+                            <v-select name="service" id="service"
+                                      v-model="fields.service" :items="selectServices()"
+                                      :rules="selectRules" clearable required></v-select>
+                            <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
+                        </div>
+                    </v-col>
 
-                            <v-list-item-group
-                                v-model="settings"
-                                multiple
-                                active-class=""
-                                v-for="(service, index) in services"
-                                :key="index"
-                            >
-                                <v-subheader>Service {{ service.index }}</v-subheader>
-
-                                <v-list-item>
-                                    <template v-slot:default="{ active }">
-                                        <v-list-item-action>
-                                            <v-checkbox :input-value="active"></v-checkbox>
-                                        </v-list-item-action>
-
-                                        <v-list-item-content>
-                                            <v-list-item-title>{{ service[index] }} Notifications</v-list-item-title>
-                                        </v-list-item-content>
-                                    </template>
-                                </v-list-item>
-
-                            </v-list-item-group>
-
-                            <!--                            <v-subheader>Service après-vente</v-subheader>-->
-                            <!--                            <v-subheader>Service administratif</v-subheader>-->
-
-                        </v-list>
+                    <v-col cols="12" md="12">
+                        <div class="form-group">
+                            <label for="affirmation">Vous êtes intéresser par ...</label>
+                            <v-select multiple
+                                      name="service" id="service"
+                                      v-model="fields.affirmation" :items="selectAffirmations()"
+                                      :rules="selectRules" clearable required></v-select>
+                            <div v-if="errors && errors.affirmation" class="red--text">{{
+                                    errors.affirmation[0]
+                                }}
+                            </div>
+                        </div>
                     </v-col>
                     <!--                    Fin Partie Checkbox-->
 
@@ -255,15 +242,23 @@ export default {
         subjectRules: [v => !!v || 'Un téléphone est requis'],
         // v => v.length >= 10 || "L'Objet doit comporter 10 caractères minimum"],
         // messageRules: [v => v.length >= 25 || 'Min 25 caractères'],
-        selectRules: [v => !!v || 'Merci de selectionner une valeur']
+        selectRules: [v => !!v || 'Merci de selectionner une valeur'],
     }),
     computed: {
-        ...mapState(['jumbotronsList']),
+        ...mapState(['jumbotronsList', 'servicesContactsList']),
     },
     methods: {
         reset() {
             this.$refs.form.reset()
         },
+        selectServices() {
+            let services = this.servicesContactsList.map(service => service.name)
+            return services
+        },
+        selectAffirmations() {
+            let affirmations = this.servicesContactsList.map(affirm => affirm.affirmation)
+            return affirmations
+        }
     },
     created() {
         document.title = 'Groupe MO - Nous contacter'
