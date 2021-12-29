@@ -91,6 +91,14 @@
             .nav-item {
                 background-color: white !important
             }
+
+            .vr{
+                margin-left: 1px;
+                border-left: 1px solid grey;
+                border-left: thick double lightgrey;
+                height: 0.5px;
+                width: 150px;
+            }
         }
 
     </style>

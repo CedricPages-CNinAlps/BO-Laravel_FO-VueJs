@@ -17,6 +17,7 @@ use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ServicesContactsController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransController;
 use App\Http\Controllers\UserController;
@@ -267,6 +268,22 @@ Route::prefix('bo-groupe-mo')
 
         /* Routes IMPORT IMAGE */
         Route::resource('pictures', PictureController::class);
+
+        /* Routes ServicesContact */
+        Route::prefix('servicescontacts')
+            ->group(function () {
+                Route::get('manage', [ServicesContactsController::class, 'manageServicesContacts'])
+                    ->name('servicescontacts-manage');
+                Route::get('add', [ServicesContactsController::class, 'create'])
+                    ->name('add-servicescontacts');
+                Route::post('add', [ServicesContactsController::class, 'show'])
+                    ->name('added-servicescontacts');
+                Route::get('edit/{id}', [ServicesContactsController::class, 'edit'])
+                    ->name('edit-servicescontacts');
+                Route::put('update/{id}', [ServicesContactsController::class, 'update']);
+                Route::delete('delete/{id}', [ServicesContactsController::class, 'destroy'])
+                    ->name('delete-servicescontacts');
+            });
     });
 
 /*
@@ -294,6 +311,7 @@ Route::prefix('/')
         Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
         Route::get('/contentsList', [ContentController::class, 'index']);
         Route::get('/productsList', [ProductController::class, 'index']);
+        Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);

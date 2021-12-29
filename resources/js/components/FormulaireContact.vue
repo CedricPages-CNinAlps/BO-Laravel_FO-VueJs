@@ -35,7 +35,8 @@
                     <v-col cols="12" md="2">
                         <div class="form-group">
                             <label for="gender">Mme./M.</label>
-                            <v-select name="gender" id="gender" v-model="fields.gender" :items="gender" :rules="selectRules" clearable required> </v-select>
+                            <v-select name="gender" id="gender" v-model="fields.gender" :items="gender"
+                                      :rules="selectRules" clearable required></v-select>
                             <div v-if="errors && errors.gender" class="red--text">{{ errors.gender[0] }}</div>
                         </div>
                     </v-col>
@@ -84,7 +85,8 @@
                     <v-col cols="12" md="8">
                         <div class="form-group">
                             <label for="email">E-mail</label>
-                            <v-text-field type="email"  name="email" id="email" v-model="fields.email" :rules="emailRules" clearable required />
+                            <v-text-field type="email" name="email" id="email" v-model="fields.email"
+                                          :rules="emailRules" clearable required/>
                             <div v-if="errors && errors.email" class="red--text">{{ errors.email[0] }}</div>
                         </div>
                     </v-col>
@@ -114,34 +116,52 @@
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences">Qui voulez-vous contacter ?</label>
-                            <v-select name="agences" id="agences" v-model="fields.agences" :items="agences" :rules="selectRules" clearable required> </v-select>
+                            <v-select name="agences" id="agences" v-model="fields.agences" :items="agences"
+                                      :rules="selectRules" item-value="" clearable required></v-select>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
                         </div>
                     </v-col>
-                    <v-col cols="12" md="8">
+
+                    <v-col cols="12" md="8" v-show="fields.agences!='Service Web'">
+                        <div class="form-group">
+                            <label for="service">Qui voulez-vous contacter ?</label>
+                            <v-select name="service" id="service"
+                                      v-model="fields.service" :items="selectServices()"
+                                      :rules="selectRules" clearable required></v-select>
+                            <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
+                        </div>
+                    </v-col>
+
+                    <v-col cols="12" md="12" v-show="fields.service!=null">
+                        <div class="form-group">
+                            <label for="affirmation">Vous êtes intéresser par ...</label>
+                            <v-select name="affirmation" id="affirmation"
+                                      v-model="fields.affirmation" :items="selectAffirmationsBis()"
+                                      :rules="selectRules" clearable required></v-select>
+                            <div v-if="errors && errors.affirmation" class="red--text">{{ errors.affirmation[0] }}</div>
+                        </div>
+                    </v-col>
+
+                    <v-col cols="12" md="12" v-show="(fields.affirmation==='Autres demandes')||(fields.agences==='Service Web')">
                         <div class="form-group">
                             <label for="subject">Objet de la demande</label>
                             <v-text-field
                                 type="subject"
-
                                 name="subject"
                                 id="subject"
                                 v-model="fields.subject"
-                                :rules="subjectRules"
                                 :counter="100"
                                 maxlength="100"
                                 clearable
-                                required
                             />
                             <div v-if="errors && errors.subject" class="red--text">{{ errors.subject[0] }}</div>
                         </div>
                     </v-col>
                 </v-row>
 
-                <div class="form-group">
+                <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences==='Service Web')">
                     <label for="message">Message</label>
                     <v-textarea
-
                         id="message"
                         name="message"
                         rows="5"
@@ -151,7 +171,6 @@
                         clearable
                         required
                     >
-<!--                        :rules="messageRules"-->
                     </v-textarea>
                     <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
                 </div>
@@ -168,11 +187,13 @@
                     ></v-checkbox>
                 </div>
 
-                <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été envoyé au destinataire </v-alert>
+                <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
+                    envoyé au destinataire
+                </v-alert>
 
-                <v-btn color="#F04923" class="ma-6 button-contact" @click="reset"> Effacer </v-btn>
+                <v-btn color="#F04923" class="ma-6 button-contact" @click="reset">Effacer</v-btn>
 
-                <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer </v-btn>
+                <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer</v-btn>
             </v-form>
         </v-container>
     </div>
@@ -180,12 +201,12 @@
 
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
-import { mapState } from 'vuex'
+import {mapState} from 'vuex'
 import FormMixin from '../FormMixin'
 
 export default {
     name: 'FormulaireContact',
-    components: { Jumbotron },
+    components: {Jumbotron},
     mixins: [FormMixin],
     data: () => ({
         action: '/submit',
@@ -196,28 +217,35 @@ export default {
         agences: ['Agence CMO', 'Agence DMO', 'Agence EMO', 'Service Web'],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
-            // v => v.length >= 2 || 'La société doivent contenir au minimu 2 caractères, si non professionnel merci d\'écrire "Particulier" ',
         ],
         nameRules: [v => !!v || 'Prénom et nom sont requis'],
-        // v => v.length >= 2 || 'Le nom et prénom doivent contenir au minimu 2 caractères'],
         emailRules: [v => !!v || 'Un E-mail est requis', v => /.+@.+\..+/.test(v) || "L'e-mail doit être valide"],
         phoneRules: [
             v => !!v || 'Un téléphone est requis',
             v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
-            // v => v.length <= 10 || 'Le téléphone doit comporter 10 caractères',
         ],
-        subjectRules: [v => !!v || 'Un téléphone est requis'],
-        // v => v.length >= 10 || "L'Objet doit comporter 10 caractères minimum"],
-        // messageRules: [v => v.length >= 25 || 'Min 25 caractères'],
         selectRules: [v => !!v || 'Merci de selectionner une valeur'],
     }),
     computed: {
-        ...mapState(['jumbotronsList']),
+        ...mapState(['jumbotronsList', 'servicesContactsList']),
     },
     methods: {
         reset() {
             this.$refs.form.reset()
         },
+        selectServices() {
+            return this.servicesContactsList.map(service => service.name)
+        },
+        // selectAffirmations() {
+        //     return this.servicesContactsList.map(affirm => affirm.affirmation)
+        // },
+        selectAffirmationsBis() {
+            let affirmationsList = this.servicesContactsList.filter( affirm =>
+                affirm.name === this.fields.service
+            )
+
+            return affirmationsList.map(element => element.affirmation)
+        }
     },
     created() {
         document.title = 'Groupe MO - Nous contacter'
