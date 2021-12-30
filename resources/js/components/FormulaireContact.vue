@@ -124,7 +124,7 @@
 
                     <v-col cols="12" md="8" v-show="fields.agences!='Service Web'">
                         <div class="form-group">
-                            <label for="service">Qui voulez-vous contacter ?</label>
+                            <label for="service">Quel service ?</label>
                             <v-select name="service" id="service"
                                       v-model="fields.service" :items="selectServices()"
                                       :rules="selectRules" clearable required></v-select>

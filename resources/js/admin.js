@@ -183,6 +183,7 @@ const store = new Vuex.Store({
 })
 
 import VueMatomo from 'vue-matomo'
+require("vue-matomo")
 Vue.use(VueMatomo,{
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL,
@@ -191,18 +192,17 @@ Vue.use(VueMatomo,{
     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
     router: router,
     enableLinkTracking: true,
-    requireConsent: true,
+    requireConsent: false,
     trackInitialView: true,
-    disableCookies: true,
-    requireCookieConsent: true,
-    enableHeartBeatTimer: true,
+    disableCookies: false,
+    requireCookieConsent: false,
+    enableHeartBeatTimer: false,
     heartBeatTimerInterval: 15,
     debug: false,
     userId: undefined,
-    // cookieDomain: undefined,
     domains: undefined,
     preInitActions: [],
-    trackSiteSearch: true,
+    trackSiteSearch: false,
 })
 
 const app = new Vue({
@@ -210,7 +210,9 @@ const app = new Vue({
     vuetify,
     router,
     store,
+    VueMatomo,
     created() {
+        this.$matomo
         this.$store.dispatch('loadJumbotronsList')
         this.$store.dispatch('loadContentsList')
         this.$store.dispatch('loadArticlesList')

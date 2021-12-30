@@ -27,7 +27,8 @@
         "spatie/laravel-disable-floc": "^1.0",
         "spatie/laravel-honeypot": "^3.0",
         "spatie/schema-org": "^3.4",
-        "webpatser/laravel-uuid": "^4.0"
+        "webpatser/laravel-uuid": "^4.0",
+        "robbrazier/piwik": "~4.1"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
