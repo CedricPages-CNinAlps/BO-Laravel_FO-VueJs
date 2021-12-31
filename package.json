@@ -17,7 +17,7 @@
         "@babel/preset-env": "^7.15.8",
         "@mdi/font": "^6.4.95",
         "@popperjs/core": "^2.10.2",
-        "@tailwindcss/forms": "^0.3.4",
+        "@tailwindcss/forms": "^0.4.0",
         "@types/leaflet": "^1.5.7",
         "alpinejs": "^3.5.1",
         "autoprefixer": "^10.1.0",
