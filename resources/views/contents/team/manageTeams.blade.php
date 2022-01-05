@@ -35,7 +35,6 @@
 
                     <div class="col-sm-6">
                         Nombre d'employés : {{ $countEmployees }} <br>
-                        <a class="btn btn-success" role="button" type="button" href="{{ route('employees-manage') }}">Voir les employés</a>
                     </div>
                 </div>
             </h4>
@@ -50,7 +49,9 @@
                     {{--                <th>Lien image</th>--}}
                     <th>Visuel</th>
                     <th>Collaborateur(s) <a class="btn btn-primary add" role="button" type="button"
-                                            href="{{ route('add-employee') }}">+</a></th>
+                                            href="{{ route('add-employee') }}">+</a>
+                        <a class="btn btn-success add" role="button" type="button" href="{{ route('employees-manage') }}">Voir les employés</a>
+                    </th>
                 </tr>
 
                 @foreach ($teams as $team)

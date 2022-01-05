@@ -13,7 +13,8 @@
                 </v-list-item-avatar>
 
                 <v-list-item-content class="name-list-team grey--text text--darken-1">
-                    <v-list-item-title v-text="employee.first_name + ' ' + employee.last_name + ' - ' + employee.function"></v-list-item-title>
+                    <v-list-item-title v-text="employee.first_name + ' ' + employee.last_name"></v-list-item-title>
+                    <v-list-item-subtitle v-text="employee.function"></v-list-item-subtitle>
                 </v-list-item-content>
             </v-list-item>
         </v-list>
@@ -47,12 +48,12 @@ export default {
 }
 
 .name-list-team {
-    padding-left: 20px;
+    padding-left: 10px;
 }
 
 @media only screen and (min-width: 800px) {
     .list-team {
-        padding-left: 50px;
+        padding-left: 20px;
     }
 
     .team-bloc {
