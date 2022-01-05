@@ -182,35 +182,34 @@ const store = new Vuex.Store({
     },
 })
 
-import VueMatomo from 'vue-matomo'
-require("vue-matomo")
-Vue.use(VueMatomo,{
-    // Configure your matomo server and site by providing
-    host: process.env.MIX_APP_URL,
-    siteId: 1,
-    trackerFileName: 'matomo',
-    trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
-    router: router,
-    enableLinkTracking: true,
-    requireConsent: false,
-    trackInitialView: true,
-    disableCookies: false,
-    requireCookieConsent: false,
-    enableHeartBeatTimer: false,
-    heartBeatTimerInterval: 15,
-    debug: false,
-    userId: undefined,
-    domains: undefined,
-    preInitActions: [],
-    trackSiteSearch: false,
-})
+// import VueMatomo from 'vue-matomo'
+// require("vue-matomo")
+// Vue.use(VueMatomo,{
+//     // Configure your matomo server and site by providing
+//     host: process.env.MIX_APP_URL + '/*',
+//     siteId: 1,
+//     trackerFileName: 'matomo',
+//     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
+//     router: router,
+//     enableLinkTracking: true,
+//     requireConsent: false,
+//     trackInitialView: true,
+//     disableCookies: false,
+//     requireCookieConsent: false,
+//     enableHeartBeatTimer: false,
+//     heartBeatTimerInterval: 15,
+//     debug: false,
+//     userId: undefined,
+//     domains: undefined,
+//     preInitActions: [],
+//     trackSiteSearch: false,
+// })
 
 const app = new Vue({
     el: '#app',
     vuetify,
     router,
     store,
-    VueMatomo,
     created() {
         this.$matomo
         this.$store.dispatch('loadJumbotronsList')
@@ -234,4 +233,4 @@ const app = new Vue({
         },
     },
     render: h => h(require('./Admin.vue').default),
-})
+});

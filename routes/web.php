@@ -159,6 +159,8 @@ Route::prefix('bo-groupe-mo')
         /* Routes EMPLOYEES */
         Route::prefix('employee')
             ->group(function () {
+                Route::get('manage', [EmployeeController::class, 'manageEmployees'])
+                    ->name('employees-manage');
                 Route::get('add', [EmployeeController::class, 'create'])
                     ->name('add-employee');
                 Route::post('add', [EmployeeController::class, 'show'])

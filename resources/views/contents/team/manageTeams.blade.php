@@ -18,8 +18,8 @@
             {{ Form::close() }}
 
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom équipe' ]) }}
-            {{ Form::text('queryFirstName', (isset($query) && isset($query['queryFirstName']) ? $query['queryFirstName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom employé' ]) }}
-            {{ Form::text('queryLastName', (isset($query) && isset($query['queryLastName']) ? $query['queryLastName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom employé' ]) }}
+{{--            {{ Form::text('queryFirstName', (isset($query) && isset($query['queryFirstName']) ? $query['queryFirstName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom employé' ]) }}--}}
+{{--            {{ Form::text('queryLastName', (isset($query) && isset($query['queryLastName']) ? $query['queryLastName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom employé' ]) }}--}}
 
             {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
 
@@ -34,7 +34,8 @@
                     </div>
 
                     <div class="col-sm-6">
-                        Nombre d'employés : {{ $countEmployees }}
+                        Nombre d'employés : {{ $countEmployees }} <br>
+                        <a class="btn btn-success" role="button" type="button" href="{{ route('employees-manage') }}">Voir les employés</a>
                     </div>
                 </div>
             </h4>
@@ -74,7 +75,7 @@
                         <td>{{$team['name']}}</td>
                         <td>{{$team['alt']}}</td>
                         {{--                    <td>{{$team['img']}}</td>--}}
-                        <td><img src="{{$team['img']}}" width="100px"></td>
+                        <td><img src="{{$team['img']}}" width="100px"/></td>
                         <td>
                             <table class="table  table-hover table-sm align-middle">
                                 @foreach($employees as $employee)

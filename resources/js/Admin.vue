@@ -41,8 +41,11 @@ export default {
         },
         toTop() {
             this.$vuetify.goTo(0)
-        }
-    }
+        },
+    },
+    // mounted() {
+    //     window._paq.push(['trackPageView'])
+    // }
 }
 </script>
 

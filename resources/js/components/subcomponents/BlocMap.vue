@@ -3,6 +3,31 @@
         <LMap :zoom="zoom" :center="center">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
+            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]">
+                <LTooltip>{{ agency.name }}</LTooltip>
+                <LPopup>
+                    <div>
+                        <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
+                        <address>
+                            <span itemprop="streetAddress">{{ agency.address }}, </span>
+                            <span itemprop="postalCode">{{ agency.postal_code }}</span>
+                            <span itemprop="addressLocality">{{ agency.city }}, {{ agency.country }}</span>
+                            <br />
+                            <br />
+                            Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{ agency.phone }}</span></a
+                        ><br />
+                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>
+                        </address>
+                        <br />
+                        <div class="logos">
+                            <v-row style="height: 80px;">
+                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png" alt="Groupe MO Logo"> </v-img>
+                                <v-img class="white--text align-end" max-width="150px" :src="agency.logo" :alt="agency.alt"> </v-img>
+                            </v-row>
+                        </div>
+                    </div>
+                </LPopup>
+            </LMarker>
             <LCircleMarker
                 v-for="chantier in chantiers"
                 :key="chantier.id"
@@ -16,31 +41,6 @@
             >
                 <LTooltip>Chantiers fournis par {{ chantier.agence }}</LTooltip>
             </LCircleMarker>
-            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]">
-                <LTooltip>{{ agency.name }}</LTooltip>
-                <LPopup>
-                    <div>
-                        <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
-                        <address>
-                            <span itemprop="streetAddress">{{ agency.address }}, </span>
-                            <span itemprop="postalCode">{{ agency.postal_code }}</span>
-                            <span itemprop="addressLocality">{{ agency.city }}, {{ agency.country }}</span>
-                            <br />
-                            <br />
-                            Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{ agency.phone }}</span></a
-                            ><br />
-                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>
-                        </address>
-                        <br />
-                        <div class="logos">
-                            <v-row style="height: 80px;">
-                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png" alt="Groupe MO Logo"> </v-img>
-                                <v-img class="white--text align-end" max-width="150px" :src="agency.logo" :alt="agency.alt"> </v-img>
-                            </v-row>
-                        </div>
-                    </div>
-                </LPopup>
-            </LMarker>
         </LMap>
     </div>
 </template>
@@ -71,7 +71,7 @@ export default {
             center: [45.38648711959771, 5.737524783481884],
             bounds: null,
             circle: {
-                radius: 5,
+                radius: 2,
                 colorEMO: '#e63b11',
                 colorCMO: '#ffd51a',
                 colorDMO: '#dc9f2a',

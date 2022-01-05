@@ -55,6 +55,7 @@
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <div class="form-group">
                         <strong>Image :</strong>
+                        <br><a class="btn btn-warning my-2" role="button" type="button" href="https://compressjpeg.com/">Outil de compression d'image</a>
                         <x-input type="file" name="image" class="form-control" placeholder="image"/>
                     </div>
                     <div class="form-group flex justify-content-center">

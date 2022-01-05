@@ -64,8 +64,37 @@ class PictureController extends Controller
 
     public function create()
     {
-        $directoriesList = Storage::directories('public/assets');
-        $directories = str_replace("public/assets/", "", $directoriesList);
+//        $directoriesList = Storage::directories('public/assets');
+//        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directoriesList = str_replace("public/assets/", "", Storage::directories('public/assets'));
+        $directories = [];
+
+        foreach ($directoriesList as $v){
+            $directories[$v] = ucfirst($v);
+            switch ($directories[$v]) {
+                case 'Agencies':
+                    $directories[$v] = 'Agences';
+                    break;
+                case 'Employees':
+                    $directories[$v] = 'Employés';
+                    break;
+                case 'Networks':
+                    $directories[$v] = 'Réseaux sociaux';
+                    break;
+                case 'Other':
+                    $directories[$v] = 'Autres';
+                    break;
+                case 'Post-articles':
+                    $directories[$v] = 'Images en-tête articles';
+                    break;
+                case 'Products':
+                    $directories[$v] = 'Produits';
+                    break;
+                case 'Teams':
+                    $directories[$v] = 'Equipes';
+                    break;
+            }
+        }
         return view('contents.images.addImage', ['directories' => $directories]);
     }
 
@@ -112,6 +141,7 @@ class PictureController extends Controller
     {
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
+
         return view('contents.images.editImage', compact('picture'), ['directories' => $directories]);
     }
 
