@@ -1,11 +1,11 @@
 <template>
     <div class="product-pages">
         <v-container class="mx-auto my-12 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
-            <h1 class="text-h1 text-center">
+            <h1 class="text-center title-product">
                 <span itemprop="name">{{ product.name }}</span>
             </h1>
 
-            <h3 class="my-4 text-h3 text-center">
+            <h3 class="my-4 text-center title-brand">
                 <span itemprop="brand">Marque : {{ product.brand }}</span>
             </h3>
 
@@ -19,22 +19,25 @@
 
             <v-row>
                 <v-col class="my-4">
-                    <v-carousel
-                        cycle
-                        hide-delimiters
-                        show-arrows-on-hover
-                    >
+                        <v-carousel
+                            cycle
+                            hide-delimiters
+                            show-arrows-on-hover
+                            interval="2000"
+                        >
                             <v-carousel-item
+                                class="product-image-slide"
                                 itemprop="image"
                                 v-for="(item,i) in items"
                                 :key="i"
                                 :src="item.src || '/images/import/other/20220105161852.png'"
                                 :alt="item.alt || 'no more picture'"
-                                contain height="450" max-width="500"
+                                contain
                                 reverse-transition="fade-transition"
                                 transition="fade-transition"
+                                style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
                             ></v-carousel-item>
-                    </v-carousel>
+                        </v-carousel>
 
                     <v-row align="center" class="pa-2 ma-6" style="flex-wrap: nowrap; justify-content: center">
                         <div v-for="(item,i) in items"
@@ -69,7 +72,7 @@
                         <v-card-title> Certifications, normes et agréments</v-card-title>
                         <p v-html="product.certification"></p>
 
-                        <h4 class="text-h4 my-3"><span itemprop="award">A part de {{ product.price }} €ht</span></h4>
+                        <h4 class="my-3"><span itemprop="award">A partir de {{ product.price }} €ht</span></h4>
                     </v-card-text>
 
                     <v-divider class="mx-4"></v-divider>
@@ -168,6 +171,23 @@ export default {
 
     .detail {
         text-decoration: none;
+    }
+
+    .product-image-slide {
+        max-width: 500px !important;
+    }
+
+    @media (max-width: 768px) {
+        .title-brand .title-product {
+            font-size: 2rem !important;
+            line-height: 2.5rem !important;
+        }
+    }
+
+    @media (max-width: 530px) {
+        .product-image-slide {
+           max-width: 400px !important;
+        }
     }
 }
 </style>

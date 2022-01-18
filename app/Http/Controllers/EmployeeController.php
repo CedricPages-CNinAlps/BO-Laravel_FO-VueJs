@@ -26,12 +26,12 @@ class EmployeeController extends Controller
             ->when($request->queryFunction, function ($query, $queryFunction) {
                 return $query->where('function', 'like', '%' . $queryFunction . '%');
             })
-            ->paginate(4);
+            ->paginate(10);
 
         $countEmployees = Employee::count();
 
         return view('contents.employee.manageEmployees', compact('employees', 'query', 'countEmployees'))
-            ->with('i', (request()->input('page', 1) - 1) * 4);
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
     // Méthode pour appeler la page d'ajout

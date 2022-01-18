@@ -71,7 +71,7 @@ export default {
     components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese},
     data: () => ({
         idPage: 1,
-        limitSlider: 4,
+        limitSlider: 6,
         limitArticle: 3,
     }),
     // created: async function () {

@@ -18,6 +18,7 @@
                 <th>NOM</th>
                 <th>email</th>
                 <th>rôle</th>
+                    <th>mail confirmé</th>
                 <th>date de création</th>
                 <th>mise à jour</th>
                 </tr>
@@ -61,6 +62,7 @@
                     <td>{{$user['name']}}</td>
                     <td>{{$user['email']}}</td>
                     <td>{{$user['role']}}</td>
+                    <td>{{$user['email_verified_at']}}</td>
                     <td>{{$user['created_at']}}</td>
                     <td>{{$user['updated_at']}}</td>
                     </tr>
