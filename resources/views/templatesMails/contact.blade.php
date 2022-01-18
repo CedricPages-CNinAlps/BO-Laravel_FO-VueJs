@@ -62,8 +62,6 @@
                                                 </p>
                                                 <p style="margin:20 0 35px; font-size:12px; line-height:18px; color:#333333;">
                                                     {!! $form_message !!}</p>
-{{--                                                <p style="margin:20 0 35px; font-size:12px; line-height:18px; color:#333333;">--}}
-{{--                                                    {!! messageBis !!}</p>--}}
                                             </td>
                                             <td width="30"><p style="margin:0; font-size:1px; line-height:1px;">
                                                     &nbsp;</p></td>

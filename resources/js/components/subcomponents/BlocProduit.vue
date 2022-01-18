@@ -13,21 +13,23 @@
             }"
         >
             <v-img contain height="250" :src="product.src" :alt="product.alt"></v-img>
+
+            <v-card-title center class="title-product" v-html="product.name"/>
+
+            <v-card-text>
+                <v-row align="center" class="mx-0 rating">
+                    <v-rating class="rating" :value="product.rating" color="#FED332" background-color="#F04923" dense
+                              half-increments readonly size="30"></v-rating>
+
+                    <div class="grey--text ms-4 rating">{{ product.rating }} / 5</div>
+                </v-row>
+
+                <div class="my-4 text-subtitle-1 brand">Marque : {{ product.brand }}</div>
+
+                <div class="description scroller" id="style" v-html="product.description"></div>
+            </v-card-text>
         </router-link>
 
-        <v-card-title center class="title-product" v-html="product.name" />
-
-        <v-card-text>
-            <v-row align="center" class="mx-0 rating">
-                <v-rating class="rating" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>
-
-                <div class="grey--text ms-4 rating">{{ product.rating }} / 5</div>
-            </v-row>
-
-            <div class="my-4 text-subtitle-1 brand">Marque : {{ product.brand }}</div>
-
-            <div class="description scroller" id="style" v-html="product.description"></div>
-        </v-card-text>
 
         <v-card-actions class="button-product">
             <router-link
@@ -42,7 +44,7 @@
                     },
                 }"
             >
-                <v-btn class="btn-product" color="#079e39" text> Plus d'information </v-btn>
+                <v-btn class="btn-product" color="#079e39" text> Plus d'information</v-btn>
             </router-link>
         </v-card-actions>
     </v-card>
@@ -99,6 +101,7 @@ export default {
 
     .detail {
         text-decoration: none;
+        color: #1a1e21;
     }
 
     @media only screen and (min-width: 800px) {

@@ -12,6 +12,7 @@
 
         <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
             image</a>
+        <a class="btn btn-warning" role="button" type="button" href="https://compressjpeg.com/">Outil de compression d'image</a>
 
         @if ($message = Session::get('success'))
             <div class="alert alert-success">

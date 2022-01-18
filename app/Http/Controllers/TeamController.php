@@ -66,26 +66,25 @@ class TeamController extends Controller
             ->when($request->queryName, function ($query, $queryName) {
                 return $query->where('name', 'like', '%' . $queryName . '%');
             })
-            ->paginate(6);
+            ->paginate(2);
 
-//        $employees = Employee::all();
+        $employees = Employee::all();
 
-        $employees = Employee::orderBy('first_name', 'asc')
-            ->join('teams', 'employees.teams_id', '=', 'teams.id')
-            ->select('employees.*', 'teams.name')
-            ->when($request->queryFirstName, function ($query, $queryFirstName) {
-                return $query->where('first_name', 'like', '%' . $queryFirstName . '%');
-            })
-            ->when($request->queryLastName, function ($query, $queryLastName) {
-                return $query->where('last_name', 'like', '%' . $queryLastName . '%');
-            })
-            ->paginate(6);
+//        $employees = Employee::orderBy('first_name', 'asc')
+//            ->join('teams', 'employees.teams_id', '=', 'teams.id')
+//            ->select('employees.*', 'teams.name')
+//            ->when($request->queryFirstName, function ($query, $queryFirstName) {
+//                return $query->where('first_name', 'like', '%' . $queryFirstName . '%');
+//            })
+//            ->when($request->queryLastName, function ($query, $queryLastName) {
+//                return $query->where('last_name', 'like', '%' . $queryLastName . '%');
+//            })->paginate(100);
 
         $countTeams = Team::count();
         $countEmployees = Employee::count();
 
         return view('contents.team.manageTeams', compact('teams', 'employees', 'query', 'countTeams', 'countEmployees'))
-            ->with('i', (request()->input('page', 1) - 1) * 6);
+            ->with('i', (request()->input('page', 1) - 1) * 2);
     }
 
     // Méthode montrant l'ajout

@@ -1,15 +1,16 @@
 <template>
     <div class="product-pages">
         <v-container class="mx-auto my-12 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
-            <h1 class="text-h1 text-center">
+            <h1 class="text-center title-product">
                 <span itemprop="name">{{ product.name }}</span>
             </h1>
 
-            <h3 class="my-4 text-h3 text-center">
-            <span itemprop="brand">Marque : {{ product.brand }}</span>
+            <h3 class="my-4 text-center title-brand">
+                <span itemprop="brand">Marque : {{ product.brand }}</span>
             </h3>
 
-            <v-rating itemprop="review" align="center" :value="product.rating" color="#FED332" background-color="#F04923" dense
+            <v-rating itemprop="review" align="center" :value="product.rating" color="#FED332"
+                      background-color="#F04923" dense
                       half-increments readonly size="30"></v-rating>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
@@ -18,12 +19,36 @@
 
             <v-row>
                 <v-col class="my-4">
-                    <v-img itemprop="image" contain height="450" max-width="600" :src="product.src" :alt="product.alt"></v-img>
-                    <v-row align="center" class="mx-0">
-                        <v-img itemprop="image" contain height="125" max-width="125" :src="product.src1" :alt="product.alt1"></v-img>
-                        <v-img itemprop="image" contain height="125" max-width="125" :src="product.src2" :alt="product.alt2"></v-img>
-                        <v-img itemprop="image" contain height="125" max-width="125" :src="product.src3" :alt="product.alt3"></v-img>
-                        <v-img itemprop="image" contain height="125" max-width="125" :src="product.src4" :alt="product.alt4"></v-img>
+                        <v-carousel
+                            cycle
+                            hide-delimiters
+                            show-arrows-on-hover
+                            interval="2000"
+                        >
+                            <v-carousel-item
+                                class="product-image-slide"
+                                itemprop="image"
+                                v-for="(item,i) in items"
+                                :key="i"
+                                :src="item.src || '/images/import/other/20220105161852.png'"
+                                :alt="item.alt || 'no more picture'"
+                                contain
+                                reverse-transition="fade-transition"
+                                transition="fade-transition"
+                                style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
+                            ></v-carousel-item>
+                        </v-carousel>
+
+                    <v-row align="center" class="pa-2 ma-6" style="flex-wrap: nowrap; justify-content: center">
+                        <div v-for="(item,i) in items"
+                             :key="i"
+                             v-show="item.src != null"
+                             style="width: 140px"
+                        >
+                            <v-img itemprop="image" contain height="125" width="125"
+                                   :src="item.src"
+                                   :alt="item.alt"></v-img>
+                        </div>
                     </v-row>
                 </v-col>
 
@@ -38,7 +63,8 @@
                         </v-row>
 
                         <v-chip class="white--text">
-                            <span itemprop="potentialAction"><a :href="product.pdf" target="_blank">Fiche fournisseur</a></span>
+                            <span itemprop="potentialAction"><a :href="product.pdf"
+                                                                target="_blank">Fiche fournisseur</a></span>
                         </v-chip>
 
                         <span itemprop="description"><p class="my-4" v-html="product.description"></p></span>
@@ -46,7 +72,7 @@
                         <v-card-title> Certifications, normes et agréments</v-card-title>
                         <p v-html="product.certification"></p>
 
-                        <h4 class="text-h4 my-3"><span itemprop="award">A part de {{ product.price }} €ht</span></h4>
+                        <h4 class="my-3"><span itemprop="award">A partir de {{ product.price }} €ht</span></h4>
                     </v-card-text>
 
                     <v-divider class="mx-4"></v-divider>
@@ -73,11 +99,59 @@ export default {
     components: {LightJumbotron},
     created() {
         this.product = this.$route.params.product
-            document.title = 'Groupe MO - ' + this.product.name + 'de la marque ' + this.product.brand
-            document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.product.name + ' de la marque ' + this.product.brand )
-            document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.product.name + ' de la marque ' + this.product.brand + ' ,Prix de ' + this.product.price + '€ ,description : ' + this.product.description)
-            document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.product.name + ' ,Marque '+ this.product.brand + ' ,Prix ' + this.product.price + '€ ,Evaluation client ' + this.product.rating + '/5')
+        this.items = [
+            {
+                src: this.product.src,
+                alt: this.product.alt,
+            },
+            {
+                src: this.product.src1,
+                alt: this.product.alt1,
+            },
+            {
+                src: this.product.src2,
+                alt: this.product.alt2,
+            },
+            {
+                src: this.product.src3,
+                alt: this.product.alt3,
+            },
+            {
+                src: this.product.src4,
+                alt: this.product.alt4,
+            },
+        ]
+        document.title = 'Groupe MO - ' + this.product.name + 'de la marque ' + this.product.brand
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.product.name + ' de la marque ' + this.product.brand)
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.product.name + ' de la marque ' + this.product.brand + ' ,Prix de ' + this.product.price + '€ ,description : ' + this.product.description)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.product.name + ' ,Marque ' + this.product.brand + ' ,Prix ' + this.product.price + '€ ,Evaluation client ' + this.product.rating + '/5')
     },
+    computed: {
+        source() {
+            return this.items = [
+                {
+                    src: this.product.src || '/images/import/other/20220105155433.png',
+                    alt: this.product.alt || 'no more picture',
+                },
+                {
+                    src: this.product.src1 || '/images/import/other/20220105155433.png',
+                    alt: this.product.alt1 || 'no more picture',
+                },
+                {
+                    src: this.product.src2 || '/images/import/other/20220105155433.png',
+                    alt: this.product.alt2 || 'no more picture',
+                },
+                {
+                    src: this.product.src3 || '/images/import/other/20220105155433.png',
+                    alt: this.product.alt3 || 'no more picture',
+                },
+                {
+                    src: this.product.src4 || '/images/import/other/20220105155433.png',
+                    alt: this.product.alt4 || 'no more picture',
+                },
+            ]
+        }
+    }
 }
 </script>
 
@@ -97,6 +171,23 @@ export default {
 
     .detail {
         text-decoration: none;
+    }
+
+    .product-image-slide {
+        max-width: 500px !important;
+    }
+
+    @media (max-width: 768px) {
+        .title-brand .title-product {
+            font-size: 2rem !important;
+            line-height: 2.5rem !important;
+        }
+    }
+
+    @media (max-width: 530px) {
+        .product-image-slide {
+           max-width: 400px !important;
+        }
     }
 }
 </style>

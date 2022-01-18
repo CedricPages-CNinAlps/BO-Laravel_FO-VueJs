@@ -6,7 +6,7 @@
         <v-card-text class="body-1 grey--text text--darken-1 text-center"><span itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
 
         <v-card-actions class="button-agency">
-            <router-link class="detail" to="/agences" itemprop="targetUrl">
+            <router-link class="detail" to="/agences" itemprop="targetUrl" @click.native="$scrollToTop">
                 <v-btn class="btn-agency" color="#079e39" text> Voir plus </v-btn>
             </router-link>
         </v-card-actions>

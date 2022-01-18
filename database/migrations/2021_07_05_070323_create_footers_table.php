@@ -26,7 +26,7 @@ class CreateFootersTable extends Migration
         Schema::create('footers', function (Blueprint $table) {
             $table->id();
             $table->string('item');
-            $table->string('content')->nullable();
+            $table->longtext('content')->nullable();
             $table->string('champs_1')->nullable();
             $table->string('champs_2')->nullable();
             $table->string('champs_3')->nullable();

@@ -12,11 +12,27 @@ use Illuminate\Support\Facades\Storage;
 class EmployeeController extends Controller
 {
     // Méthode pour le back-officeEmployee
-//    public function manageEmployees()
-//    {
-//        $employees = Employee::all();
-//        return view('contents.employee.manageEmployees', ['employees' => $employees]);
-//    }
+    public function manageEmployees(Request $request)
+    {
+        $query = $request->all();
+
+        $employees = Employee::orderBy('first_name', 'asc')
+            ->when($request->queryFirstName, function ($query, $queryFirstName) {
+                return $query->where('first_name', 'like', '%' . $queryFirstName . '%');
+            })
+            ->when($request->queryLastName, function ($query, $queryLastName) {
+                return $query->where('last_name', 'like', '%' . $queryLastName . '%');
+            })
+            ->when($request->queryFunction, function ($query, $queryFunction) {
+                return $query->where('function', 'like', '%' . $queryFunction . '%');
+            })
+            ->paginate(10);
+
+        $countEmployees = Employee::count();
+
+        return view('contents.employee.manageEmployees', compact('employees', 'query', 'countEmployees'))
+            ->with('i', (request()->input('page', 1) - 1) * 10);
+    }
 
     // Méthode pour appeler la page d'ajout
     public function create()
@@ -79,10 +95,10 @@ class EmployeeController extends Controller
     }
 
     // Méthode de confirmation de suppression
-//    public function destroy($id)
-//    {
-//        $deleteEmployee = Employee::find($id);
-//        $deleteEmployee->delete();
-//        return redirect()->route('teams-manage');
-//    }
+    public function destroy($id)
+    {
+        $deleteEmployee = Employee::find($id);
+        $deleteEmployee->delete();
+        return redirect()->route('teams-manage');
+    }
 }

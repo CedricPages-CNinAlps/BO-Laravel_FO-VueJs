@@ -57,7 +57,9 @@
 
         <div>
             <v-col class="py-4 text-center white--text basFooter" itemscope itemtype="https://schema.org/Brand">
-                <v-img itemprop="logo" class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.png" width="100"/>
+                <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
+                    <v-img itemprop="logo" class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.png" width="100"/>
+                </router-link>
                 {{ new Date().getFullYear() }} <br/>
             </v-col>
         </div>

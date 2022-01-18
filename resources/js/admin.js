@@ -26,6 +26,7 @@ const router = new VueRouter({
         {path: '/actualite', component: require('./components/Actualite.vue').default, name: 'actualite'},
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
         {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact'},
+        {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
         {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
         {path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
@@ -183,26 +184,26 @@ const store = new Vuex.Store({
 })
 
 import VueMatomo from 'vue-matomo'
+require("vue-matomo")
 Vue.use(VueMatomo,{
     // Configure your matomo server and site by providing
-    host: process.env.MIX_APP_URL,
+    host: process.env.MIX_APP_URL + '/*',
     siteId: 1,
     trackerFileName: 'matomo',
     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
     router: router,
     enableLinkTracking: true,
-    requireConsent: true,
+    requireConsent: false,
     trackInitialView: true,
-    disableCookies: true,
-    requireCookieConsent: true,
-    enableHeartBeatTimer: true,
+    disableCookies: false,
+    requireCookieConsent: false,
+    enableHeartBeatTimer: false,
     heartBeatTimerInterval: 15,
     debug: false,
     userId: undefined,
-    // cookieDomain: undefined,
     domains: undefined,
     preInitActions: [],
-    trackSiteSearch: true,
+    trackSiteSearch: false,
 })
 
 const app = new Vue({
@@ -211,6 +212,7 @@ const app = new Vue({
     router,
     store,
     created() {
+        this.$matomo
         this.$store.dispatch('loadJumbotronsList')
         this.$store.dispatch('loadContentsList')
         this.$store.dispatch('loadArticlesList')
@@ -232,4 +234,4 @@ const app = new Vue({
         },
     },
     render: h => h(require('./Admin.vue').default),
-})
+});

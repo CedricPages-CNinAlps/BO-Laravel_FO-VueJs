@@ -33,10 +33,43 @@
                         <option value="">Choisir le dossier de rattachement .....</option>
                         @foreach($directories as $directory)
                             <option
-                                value="{{$directory}}">{{ ucfirst($directory) }}</option>
+                                value="{{$directory}}">
+{{--                                {{ ucfirst($directory)}}--}}
+                                @switch(ucfirst($directory))
+                                    @case('Agencies')
+                                    Agences
+                                    @break
+                                    @case('Employees')
+                                    Employés
+                                    @break
+                                    @case('Jumbotrons')
+                                    Jumbotrons
+                                    @break
+                                    @case('Logos')
+                                    Logos
+                                    @break
+                                    @case('Networks')
+                                    Réseaux sociaux
+                                    @break
+                                    @case('Other')
+                                    Autres
+                                    @break
+                                    @case('Post-articles')
+                                    Images en-tête articles
+                                    @break
+                                    @case('Products')
+                                    Produits
+                                    @break
+                                    @case('Teams')
+                                    Equipes
+                                    @break
+                                @endswitch
+                            </option>
                         @endforeach
                     </select>
-                    <p><i style="color: red"><strong>	&uarr;	&uarr;	&uarr; Attention : le dossier défini l'URL d'accès à l'image, &uarr;	&uarr;	&uarr; <br>celui-ci est <u>définitif lors de l'ajout et ne peut-être modifié après</u></strong></i></p>
+                    <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le dossier défini l'URL d'accès à
+                                l'image, &uarr; &uarr; &uarr; <br>celui-ci est <u>définitif lors de l'ajout et ne
+                                    peut-être modifié après</u></strong></i></p>
                 </div>
 
                 <div class="col-xs-12 col-sm-12 col-md-12">
@@ -55,6 +88,8 @@
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <div class="form-group">
                         <strong>Image :</strong>
+                        <br><a class="btn btn-warning my-2" role="button" type="button"
+                               href="https://compressjpeg.com/">Outil de compression d'image</a>
                         <x-input type="file" name="image" class="form-control" placeholder="image"/>
                     </div>
                     <div class="form-group flex justify-content-center">

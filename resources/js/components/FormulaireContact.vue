@@ -124,7 +124,7 @@
 
                     <v-col cols="12" md="8" v-show="fields.agences!='Service Web'">
                         <div class="form-group">
-                            <label for="service">Qui voulez-vous contacter ?</label>
+                            <label for="service">Quel service ?</label>
                             <v-select name="service" id="service"
                                       v-model="fields.service" :items="selectServices()"
                                       :rules="selectRules" clearable required></v-select>
@@ -142,7 +142,8 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="12" v-show="(fields.affirmation==='Autres demandes')||(fields.agences==='Service Web')">
+                    <v-col cols="12" md="12"
+                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences==='Service Web')">
                         <div class="form-group">
                             <label for="subject">Objet de la demande</label>
                             <v-text-field
@@ -182,9 +183,33 @@
                         class="checkbox"
                         v-model="checkbox"
                         :rules="[v => !!v || 'Vous devez accepter de continuer !']"
-                        label="Êtes-vous d'accord sur le stockage des données transmises à l'entreprise ...... ?"
+                        label="En cochant cette case, vous reconnaissez avoir pris connaissance des CGU (*), donnez votre accord sur la transmission de vos informations, ci-dessus, par mail et le stockage des données transmises au Groupe MO ?"
                         required
                     ></v-checkbox>
+                    <div style='font-size: x-small; font-style: italic;'>
+                        <p>
+                            <sup>*</sup><a href='/conditions-generales-utilisation' style="text-decoration:none;color: black">CGU</a>: Conditions Générales d'Utilisation
+                            Les informations recueillies sur ce formulaire sont transmisses et enregistrées dans un
+                            fichier mail informatisé par Microsoft Mail pour contacter le Groupe MO.
+
+                            La base légale du
+                            traitement est pour objectif commercial, service-aprés-vente ou administratif.
+                            Les données collectées seront communiquées aux seuls destinataires suivants : <u>
+                            {{ fields.agences }} {{ fields.service }}.</u>
+
+                            Les données sont conservées pendant une durée indeterminée de conservation des données prévue par les
+                            CGU. Vous pouvez accéder aux données vous concernant, les rectifier, demander leur effacement ou
+                            exercer votre droit à la limitation du traitement de vos données.
+
+                            Consultez le site cnil.fr pour plus d’informations sur vos droits.
+
+                            Pour exercer ces droits ou pour toute question sur le traitement de vos données dans ce
+                            dispositif, vous pouvez contacter le service chargé de l’exercice de ces droits dans les CGU.
+
+                            Si vous estimez, après nous avoir contactés, que vos droits « Informatique et Libertés » ne
+                            sont pas respectés, vous pouvez adresser une réclamation à la CNIL.
+                        </p>
+                    </div>
                 </div>
 
                 <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
@@ -240,7 +265,7 @@ export default {
         //     return this.servicesContactsList.map(affirm => affirm.affirmation)
         // },
         selectAffirmationsBis() {
-            let affirmationsList = this.servicesContactsList.filter( affirm =>
+            let affirmationsList = this.servicesContactsList.filter(affirm =>
                 affirm.name === this.fields.service
             )
 

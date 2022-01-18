@@ -66,7 +66,8 @@ class PictureController extends Controller
     {
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        return view('contents.images.addImage', ['directories' => $directories]);
+
+        return view('contents.images.addImage', compact('directories'));
     }
 
     public function store(Request $request)
@@ -112,6 +113,7 @@ class PictureController extends Controller
     {
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
+
         return view('contents.images.editImage', compact('picture'), ['directories' => $directories]);
     }
 
