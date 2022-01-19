@@ -17,18 +17,8 @@
 
 <body>
 
-{{--<v-app id="app">--}}
-{{--    <menu-header></menu-header>--}}
-{{--    <router-view></router-view>--}}
-{{--    <menu-bis></menu-bis>--}}
-{{--</v-app>--}}
-
 <div id="app"></div>
 <script src="{{ mix('js/admin.js') }}"></script>
-
-{{--<script src="{{ mix('js/app.js') }}"></script>--}}
-{{--<script src="{{ mix('js/frontoffice.js') }}"></script>--}}
-{{--<script src="vue-matomo/dist/vue-matomo.js"></script>--}}
 
 <!-- Matomo -->
 <script type="text/javascript">

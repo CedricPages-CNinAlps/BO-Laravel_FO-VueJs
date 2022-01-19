@@ -65,7 +65,7 @@
         </div>
         <v-footer class="footer" color="#079e39">
             <v-row justify="center" no-gutters>
-                <v-btn color="white" text rounded class="my-2" @click="showRGPD = !showRGPD"> Gestion de l'accord de
+                <v-btn color="white" text rounded class="my-2 consentTall" @click="showRGPD = !showRGPD"> Gestion de l'accord de
                     suivi de navigation
                 </v-btn>
 
@@ -73,7 +73,8 @@
                     <v-expand-transition>
                         <div v-show="showRGPD" class="consentTracking">
                             <iframe
-                                style="border: 0; height: 200px; width: 600px;"
+                                class="matomoConsent"
+                                style="border: 0;"
                                 src="https://matomo.groupe-mo.fr/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=&fontColor=ffffff&fontSize=&fontFamily="
                             ></iframe>
                         </div>
@@ -155,9 +156,28 @@ export default {
         justify-content: center;
     }
 
+    .matomoConsent{
+        height: 200px;
+        width: 1200px
+    }
+
     @media (max-width: 768px) {
         .logos-line {
             display: grid;
+        }
+
+        .matomoConsent{
+            width: 350px !important
+        }
+
+        .consentTall{
+            font-size: x-small;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .matomoConsent{
+            width: 600px
         }
     }
 
