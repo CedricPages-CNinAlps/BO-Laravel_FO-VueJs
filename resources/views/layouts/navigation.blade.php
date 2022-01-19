@@ -62,6 +62,8 @@
                                     </a>
                                 </li>
 
+                                <div class="vr"></div>
+
                                 <!-- Nav Contenus -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('contents-manage') }}">
