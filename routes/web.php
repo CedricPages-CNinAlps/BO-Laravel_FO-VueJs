@@ -15,6 +15,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\PictureController;
+use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServicesContactsController;
@@ -270,6 +271,9 @@ Route::prefix('bo-groupe-mo')
 
         /* Routes IMPORT IMAGE */
         Route::resource('pictures', PictureController::class);
+
+        /* Routes IMPORT VIDEO */
+        Route::resource('videos', VideoController::class);
 
         /* Routes ServicesContact */
         Route::prefix('servicescontacts')

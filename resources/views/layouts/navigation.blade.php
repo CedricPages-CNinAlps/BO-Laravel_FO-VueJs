@@ -54,6 +54,14 @@
                                     </a>
                                 </li>
 
+                                <!-- Nav Videos -->
+                                <li class="nav-item bg-lg">
+                                    <a class="nav-link" aria-current="page" href="{{ route('videos.index') }}">
+                                        @svg('images/pictos/videos-manage.svg', '')
+                                        {{ __('Videos') }}
+                                    </a>
+                                </li>
+
                                 <!-- Nav Contenus -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('contents-manage') }}">
