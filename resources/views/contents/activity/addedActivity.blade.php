@@ -24,7 +24,7 @@
 
             <div class="col-sm-6">
                 <h3>Description de l'activité</h3>
-                <p class="up rounded-md shadow-md">{{ $newActivity['description'] }}</p>
+                <textarea class="up rounded-md shadow-md" id="preview" style="height: 1000px; max-width: 1300px">{{ $newActivity['description'] }}</textarea>
             </div>
 
         </div>
@@ -32,11 +32,11 @@
         <hr class="my-5">
 
         <div class="row g-3">
-            <div class="col-sm-6">
+            <div class="col-sm-12">
                 <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/activity/manage"
                    style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
             </div>
-            <div class="col-sm-6">
+            <div class="col-sm-12">
                 <a class="btn comeback btn-success" role="button" type="button"
                    href="/bo-groupe-mo/activity/edit/{{$newActivity['id']}}" style="color: white">Modifier le nouvel ajout</a>
             </div>

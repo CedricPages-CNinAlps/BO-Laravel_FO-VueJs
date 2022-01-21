@@ -30,7 +30,7 @@
 
                     <div class="col-sm-9">
                         <x-label for="abstract" class="form-label">Résumé de l'article</x-label>
-                        <textarea type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
+                        <textarea type="textarea" id="editor2" class="form-control" name="abstract" placeholder="Résumé de l'article"
                                  required style="height: 350px; max-width: 1300px"></textarea>
                     </div>
 

@@ -36,15 +36,14 @@
 
             <div class="col-sm-12">
                 <h3>Résumé de l'article</h3>
-                <p class="up rounded-md shadow-md">{{ $updatePost['abstract'] }}</p>
+                <textarea class="up rounded-md shadow-md" id="preview" style="height: 150px; max-width: 1300px">{{ $updatePost['abstract'] }}</textarea>
             </div>
 
             <div class="col-sm-12">
                 <h3>Contenu de l'article</h3>
                 <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications
                         faites ici ne seront pas sauvegardées.</i></p>
-                <textarea class="up rounded-md shadow-md" id="editor"
-                          style="height: 1500px">{{ $updatePost['content'] }}</textarea>
+                <textarea class="up rounded-md shadow-md"  id="preview2" style="height: 1500px; max-width: 1300px">{{ $updatePost['content'] }}</textarea>
             </div>
 
         </div>

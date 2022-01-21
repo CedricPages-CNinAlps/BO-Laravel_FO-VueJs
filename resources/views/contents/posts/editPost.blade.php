@@ -46,7 +46,9 @@
 
                 <div class="col-sm-9">
                     <h5>Editer/corriger le résumé de l'article</h5>
-                    <textarea type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
+                    <textarea type="textarea"
+                              id="editor2"
+                              class="form-control" name="abstract" placeholder="Résumé de l'article"
                              required value="{{ $editPost->abstract }}" required style="height: 350px; max-width: 1300px">{{ $editPost->abstract }}</textarea>
                 </div>
 

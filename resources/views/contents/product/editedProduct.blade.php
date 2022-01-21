@@ -59,7 +59,7 @@
 
                 <div class="col-sm-12">
                     <h3>Description du produit</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['description'] }}</p>
+                    <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $updateProduct['description'] }}</textarea>
                 </div>
 
             </div>
@@ -94,7 +94,7 @@
 
                 <div class="col-sm-12">
                     <h3>Informations complémentaires</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['detail'] }}</p>
+                    <textarea class="up rounded-md shadow-md" id="preview2" style="height: 300px; max-width: 1300px">{{ $updateProduct['detail'] }}</textarea>
                 </div>
 
             </div>

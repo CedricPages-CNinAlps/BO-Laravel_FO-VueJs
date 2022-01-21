@@ -38,7 +38,7 @@
                 <v-divider></v-divider>
 
                 <v-card-text class="scroller" id="style">
-                    <span itemprop="abstract">{{ abstract }}</span>
+                    <span itemprop="abstract" v-html="abstract"></span>
                 </v-card-text>
             </div>
         </v-expand-transition>

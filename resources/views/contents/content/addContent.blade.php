@@ -48,9 +48,9 @@
 
                     <div class="col-sm-12">
                         <x-label for="content" class="form-label">Contenu</x-label>
-                        <p style="color: red"><i>Attention pour l'ajout de media, seul le lien fournie dans les onglets "Images" et "Video" et utilisable, import extérieur bloqué</i></p>
+                        <p style="color: red"><i>Attention pour l'ajout de medias et/ou images, seul le lien fournie dans les onglets "Images" et "Video" et utilisable, import extérieur bloqué</i></p>
                         <textarea type="textarea" id="editor" class="form-control" name="content" placeholder="Contenu"
-                                 style="height: 1400px; max-width: 1500px"></textarea>
+                                 style="height: 1000px; max-width: 1300px"></textarea>
                     </div>
 
 {{--                    <div class="col-sm-3">--}}

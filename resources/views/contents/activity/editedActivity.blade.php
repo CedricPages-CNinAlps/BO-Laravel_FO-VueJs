@@ -27,14 +27,14 @@
             </h2>
 
             <div class="row g-3">
-                <div class="col-sm-6">
+                <div class="col-sm-12">
                     <h3>Nom de l'activité</h3>
                     <p class="up rounded-md shadow-md">{{ $updateActivity['name'] }}</p>
                 </div>
 
-                <div class="col-sm-6">
+                <div class="col-sm-12">
                     <h3>Description</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateActivity['description'] }}</p>
+                    <textarea class="up rounded-md shadow-md" id="preview" style="height: 1000px; max-width: 1300px">{{ $updateActivity['description'] }}</textarea>
                 </div>
 
             </div>
