@@ -36,6 +36,8 @@
 
             <div class="col-sm-12">
                 <h3>Résumé de l'article</h3>
+                <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications
+                        faites ici ne seront pas sauvegardées.</i></p>
                 <textarea class="up rounded-md shadow-md" id="preview" style="height: 150px; max-width: 1300px">{{ $updatePost['abstract'] }}</textarea>
             </div>
 

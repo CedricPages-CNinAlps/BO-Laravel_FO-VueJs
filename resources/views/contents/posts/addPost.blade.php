@@ -28,32 +28,32 @@
                         <p><i style="color: red"><strong>	&uarr;	&uarr;	&uarr; Attention : le titre défini l'URL d'accès à l'article, celle-ci est définitive une fois l'enregistrement effectué 	&uarr;	&uarr;	&uarr;</strong></i></p>
                     </div>
 
-                    <div class="col-sm-9">
+                    <div class="col-sm-12">
                         <x-label for="abstract" class="form-label">Résumé de l'article</x-label>
                         <textarea type="textarea" id="editor2" class="form-control" name="abstract" placeholder="Résumé de l'article"
-                                 required style="height: 350px; max-width: 1300px"></textarea>
+                                  style="height: 1000px; max-width: 1300px"></textarea>
                     </div>
 
-                    <div class="col-sm-3">
-                        <x-label class="form-label">Utilisation du bloc</x-label>
-                        <div style="text-align: left; font-size: 14px">Vous pouvez utiliser dans cette partie des
-                            balises de mise en forme HTML, en y entourant le texte voulu. <br><br>
-                            <ul>
-                                <li><u>Texte en gras :</u> &lt;strong&gt; <strong>Gras</strong> &lt;/strong&gt;</li>
-                                <li><u>Texte en italique :</u> &lt;i&gt; <i>Italique</i> &lt;/i&gt;</li>
-                                <li><u>Texte en souligné :</u> &lt;u&gt; <u>Souligné</u> &lt;/u&gt;</li>
-                                <li><u>Faire une liste :</u>
-                                    <blockquote>&lt;ul&gt;
-                                        <ul>
-                                            <li>&lt;li&gt; Point 1 &lt;/li&gt;</li>
-                                            <li>&lt;li&gt; Point ... &lt;/li&gt;</li>
-                                        </ul> &lt;/ul&gt;
-                                    </blockquote>
-                                </li>
-                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>
-                            </ul>
-                        </div>
-                    </div>
+{{--                    <div class="col-sm-3">--}}
+{{--                        <x-label class="form-label">Utilisation du bloc</x-label>--}}
+{{--                        <div style="text-align: left; font-size: 14px">Vous pouvez utiliser dans cette partie des--}}
+{{--                            balises de mise en forme HTML, en y entourant le texte voulu. <br><br>--}}
+{{--                            <ul>--}}
+{{--                                <li><u>Texte en gras :</u> &lt;strong&gt; <strong>Gras</strong> &lt;/strong&gt;</li>--}}
+{{--                                <li><u>Texte en italique :</u> &lt;i&gt; <i>Italique</i> &lt;/i&gt;</li>--}}
+{{--                                <li><u>Texte en souligné :</u> &lt;u&gt; <u>Souligné</u> &lt;/u&gt;</li>--}}
+{{--                                <li><u>Faire une liste :</u>--}}
+{{--                                    <blockquote>&lt;ul&gt;--}}
+{{--                                        <ul>--}}
+{{--                                            <li>&lt;li&gt; Point 1 &lt;/li&gt;</li>--}}
+{{--                                            <li>&lt;li&gt; Point ... &lt;/li&gt;</li>--}}
+{{--                                        </ul> &lt;/ul&gt;--}}
+{{--                                    </blockquote>--}}
+{{--                                </li>--}}
+{{--                                <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/" target="_blank"&gt; <a href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;</li>--}}
+{{--                            </ul>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
 
                     <div class="col-sm-6">

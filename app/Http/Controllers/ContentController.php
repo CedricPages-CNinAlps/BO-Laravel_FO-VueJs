@@ -13,7 +13,7 @@ class ContentController extends Controller
     {
         $onglets = HeaderOnglet::all();
 
-        return view('contents.content.addContent', ['onglets' => $onglets]);
+        return view('contents.content.addContent', compact('onglets'));
     }
 
     // Méthode de confirmation de suppression
@@ -31,7 +31,7 @@ class ContentController extends Controller
         $editContent = Content::find($id);
         $onglets     = HeaderOnglet::all();
 
-        return view('contents.content.editContent', ['editContent' => $editContent, 'onglets' => $onglets]);
+        return view('contents.content.editContent', compact('editContent', 'onglets'));
     }
 
     public function index()
@@ -114,7 +114,7 @@ class ContentController extends Controller
 
         $onglets = HeaderOnglet::all();
 
-        return view('contents.content.addedContent', ['newContent' => $newContent, 'onglets' => $onglets]);
+        return view('contents.content.addedContent', compact('newContent', 'onglets'));
     }
 
     // Méthode montrant la mise à jour
@@ -129,6 +129,6 @@ class ContentController extends Controller
 
         $onglets = HeaderOnglet::all();
 
-        return view('contents.content.editedContent', ['updateContent' => $updateContent, 'onglets' => $onglets]);
+        return view('contents.content.editedContent', compact('updateContent', 'onglets'));
     }
 }

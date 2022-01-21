@@ -66,7 +66,7 @@ class ActivityController extends Controller
         $newActivity->description = $request->input('description');
         $newActivity->save();
 
-        return view('contents.activity.addedActivity', ['newActivity' => $newActivity]);
+        return view('contents.activity.addedActivity',  compact('newActivity'));
     }
 
     // Méthode montrant la mise à jour
@@ -77,6 +77,6 @@ class ActivityController extends Controller
         $updateActivity->description = $request->input('description');
         $updateActivity->save();
 
-        return view('contents.activity.editedActivity', ['updateActivity' => $updateActivity]);
+        return view('contents.activity.editedActivity',  compact('updateActivity'));
     }
 }

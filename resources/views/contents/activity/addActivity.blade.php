@@ -11,9 +11,9 @@
         <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('activity-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle activity</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle activité</h1>
 
-        <form class="newActivity" method="post" action="{{ route('added-activity') }}">
+        <form class="newActivity" method="POST" action="{{ route('added-activity') }}">
             @csrf
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -30,21 +30,20 @@
                         <x-label for="description" class="form-label">Description</x-label>
                         <p style="color: red"><i>Attention pour l'ajout de medias et/ou images, seul le lien fournie
                                 dans les onglets "Images" et "Video" et utilisable, import extérieur bloqué</i></p>
-                        <textarea type="textarea" id="editor"
-                                  class="form-control" name="description" placeholder="Description"
-                                  required style="height: 350px"></textarea>
+                        <textarea type="textarea" id="editor" class="form-control" name="description" placeholder="Description"
+                                  style="height: 1000px; max-width: 1300px"></textarea>
                     </div>
 
                 </div>
+
+                <hr class="my-5">
+
+                <p class="validation"><strong>Pour confirmer la nouvelle activité, cliquez sur "Ajouter".</strong></p>
+                <x-button class="ml-3 btn-success" style="color: white">
+                    {{ __('Ajouter') }}
+                </x-button>
+
             </div>
-
-            <hr class="my-5">
-
-            <p class="validation"><strong>Pour confirmer la nouvelle activité, cliquez sur "Ajouter".</strong></p>
-            <x-button class="ml-3 btn-success" style="color: white">
-                {{ __('Ajouter') }}
-            </x-button>
-
         </form>
 
     </section>
