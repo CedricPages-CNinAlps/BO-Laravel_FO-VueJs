@@ -34,26 +34,26 @@
 
                 <div class="col-sm-12 font-semibold text-l text-gray-800 leading-tight">
                     <h3>Contenu</h3>
-                    <p class="up rounded-md shadow-md">{{$updateFooterItem['content']}}</p>
+                    <textarea class="up rounded-md shadow-md" id="preview" style="height: 500px; max-width: 1300px">{{$updateFooterItem['content']}}</textarea>
                 </div>
             </div>
 
-            <hr class="my-5">
+{{--            <hr class="my-5">--}}
 
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Autres champs
-            </h2>
+{{--            <h2 class="font-semibold text-xl text-gray-800 leading-tight">--}}
+{{--                Autres champs--}}
+{{--            </h2>--}}
 
-            <div class="row g-3">
+{{--            <div class="row g-3">--}}
 
-                @for($i = 1; $i <= 12; $i++)
-                    <div class="col-sm-3">
-                        <h3>Champs n°{{ $i }}</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateFooterItem['champs_'.$i] }}</p>
-                    </div>
-                @endfor
+{{--                @for($i = 1; $i <= 12; $i++)--}}
+{{--                    <div class="col-sm-3">--}}
+{{--                        <h3>Champs n°{{ $i }}</h3>--}}
+{{--                        <p class="up rounded-md shadow-md">{{ $updateFooterItem['champs_'.$i] }}</p>--}}
+{{--                    </div>--}}
+{{--                @endfor--}}
 
-            </div>
+{{--            </div>--}}
 
             <hr class="my-5">
 

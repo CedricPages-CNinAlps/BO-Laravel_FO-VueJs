@@ -21,7 +21,7 @@
                     <th>DELETE</th>
                     <th>NOM DE L'item</th>
                     <th>Contenu</th>
-                    <th>Autre contenu</th>
+{{--                    <th>Autre contenu</th>--}}
                     <th>Logo(s) <a class="btn btn-primary add" role="button" type="button"
                                    href="/bo-groupe-mo/footer-logo/add">+</a></th>
                     <th>Réseau(x) <a class="btn btn-primary add" role="button" type="button"
@@ -48,21 +48,26 @@
                             </form>
                         </td>
                         <td>{{$item['item']}}</td>
-                        <td>{{$item['content']}}</td>
                         <td>
-                            <ol>
-                                <li>{{$item['champs_1']}}</li>
-                                <li>{{$item['champs_2']}}</li>
-                                <li>{{$item['champs_3']}}</li>
-                                <li>{{$item['champs_4']}}</li>
-                                <li>{{$item['champs_5']}}</li>
-                                <li>{{$item['champs_6']}}</li>
-                                <li>{{$item['champs_7']}}</li>
-                                <li>{{$item['champs_8']}}</li>
-                                <li>{{$item['champs_9']}}</li>
-                                <li>{{$item['champs_10']}}</li>
-                            </ol>
+                            {{ str_limit(strip_tags($item['content']), 150) }}
+                            @if (strlen(strip_tags($item['content'])) > 150)
+                                <br><a href="/bo-groupe-mo/footer/edit/{{$item['id']}}" class="btn btn-link btn-sm">Voir plus</a>
+                            @endif
                         </td>
+{{--                        <td>--}}
+{{--                            <ol>--}}
+{{--                                <li>{{$item['champs_1']}}</li>--}}
+{{--                                <li>{{$item['champs_2']}}</li>--}}
+{{--                                <li>{{$item['champs_3']}}</li>--}}
+{{--                                <li>{{$item['champs_4']}}</li>--}}
+{{--                                <li>{{$item['champs_5']}}</li>--}}
+{{--                                <li>{{$item['champs_6']}}</li>--}}
+{{--                                <li>{{$item['champs_7']}}</li>--}}
+{{--                                <li>{{$item['champs_8']}}</li>--}}
+{{--                                <li>{{$item['champs_9']}}</li>--}}
+{{--                                <li>{{$item['champs_10']}}</li>--}}
+{{--                            </ol>--}}
+{{--                        </td>--}}
                         <td>
                             <table class="table  table-hover table-sm align-middle">
                                 @foreach($footerLogosList as $logo)

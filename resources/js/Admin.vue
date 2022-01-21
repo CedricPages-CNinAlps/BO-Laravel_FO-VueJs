@@ -74,4 +74,9 @@ ul {
     border-color: white !important;
 }
 
+a{
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
 </style>

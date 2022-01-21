@@ -24,36 +24,36 @@
                 </h2>
 
                 <div class="row g-3">
-                    <div class="col-sm-6">
+                    <div class="col-sm-12">
                         <h3>Nom de l'item</h3>
                         <x-input type="text" class="form-control" name="item" placeholder="Nom de l'item"
                                  value="{{$editFooterItem['item']}}" required></x-input>
                     </div>
 
-                    <div class="col-sm-6">
+                    <div class="col-sm-12">
                         <h3>Contenu de l'item <i style="font-size: xx-small">(Facultatif)</i></h3>
-                        <x-input type="text" class="form-control" name="content" placeholder="Contenu de l'item"
-                                 value="{{$editFooterItem['content']}}"></x-input>
+                        <x-input type="text" id="editorFooter" class="form-control" name="content" placeholder="Contenu de l'item"
+                                 value="{{$editFooterItem['content']}}" style="height: 500px; max-width: 1300px"></x-input>
                     </div>
 
                 </div>
 
-                <hr class="my-4">
+{{--                <hr class="my-4">--}}
 
-                <h2 class="font-semibold text-l text-gray-800 leading-tight">
-                    Pour l'adresse
-                </h2>
+{{--                <h2 class="font-semibold text-l text-gray-800 leading-tight">--}}
+{{--                    Pour l'adresse--}}
+{{--                </h2>--}}
 
-                <div class="row g-3">
+{{--                <div class="row g-3">--}}
 
-                    @for($i = 1; $i <= 12; $i++)
-                    <div class="col-sm-3">
-                        <h3>Champs {{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h3>
-                        <x-input type="text" class="form-control" name="champs_{{ $i }}" placeholder="Champs n° {{ $i }}" value="{{$editFooterItem['champs_'.$i]}}"></x-input>
-                    </div>
-                    @endfor
+{{--                    @for($i = 1; $i <= 12; $i++)--}}
+{{--                    <div class="col-sm-3">--}}
+{{--                        <h3>Champs {{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h3>--}}
+{{--                        <x-input type="text" class="form-control" name="champs_{{ $i }}" placeholder="Champs n° {{ $i }}" value="{{$editFooterItem['champs_'.$i]}}"></x-input>--}}
+{{--                    </div>--}}
+{{--                    @endfor--}}
 
-                </div>
+{{--                </div>--}}
 
                 <hr class="my-4">
 
