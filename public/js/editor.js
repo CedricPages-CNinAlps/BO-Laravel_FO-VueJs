@@ -13,7 +13,7 @@ if (window.tinyMCE) {
             { title: 'French', code: 'fr' },
             { title: 'German', code: 'de' },
         ],
-        plugins: 'image paste a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print',
+        plugins: 'image a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print',
         toolbar: 'language visualblocks toc preview print table media image bullist link charmap emoticons hr insertdatetime searchreplace',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',

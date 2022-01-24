@@ -33,6 +33,7 @@
 
                 <div class="form-group">
                     <h5>Editer/corriger le contenu de l'article</h5>
+                    <p style="color: red"><i>Attention pour l'ajout de medias video, seul le lien fournis dans l'onglet "Video" est utilisable, import extérieur bloqué</i></p>
                     <textarea style="height: 1500px"
                               data-id="{{ $editPost->id }}"
                               data-type="{{ get_class($editPost) }}"

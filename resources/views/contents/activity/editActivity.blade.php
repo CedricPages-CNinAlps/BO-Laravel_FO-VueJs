@@ -32,7 +32,7 @@
 
                     <div class="col-sm-12">
                         <h5>Description</h5>
-                        <p style="color: red"><i>Attention pour l'ajout de medias et/ou images, seul le lien fournie dans les onglets "Images" et "Video" et utilisable, import extérieur bloqué</i></p>
+                        <p style="color: red"><i>Attention pour l'ajout de medias video, seul le lien fournis dans l'onglet "Video" est utilisable, import extérieur bloqué</i></p>
                         <textarea type="text"
                                   data-id="{{ $editActivity->id }}"
                                   data-type="{{ get_class($editActivity) }}"

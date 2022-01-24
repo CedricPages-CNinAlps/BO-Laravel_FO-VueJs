@@ -36,7 +36,7 @@ class TeamController extends Controller
         $deleteEmployee = Employee::find($id);
         $deleteEmployee->delete();
 
-        return redirect()->route('team-manage');
+        return redirect()->route('teams-manage');
     }
 
     // Méthode pour appeler la page d'édition

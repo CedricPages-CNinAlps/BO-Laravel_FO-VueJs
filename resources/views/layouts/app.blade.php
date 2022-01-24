@@ -128,10 +128,11 @@
 </html>
 
 {{--<script src="//cloud.tinymce.com/stable/tinymce.min.js"></script>--}}
-<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/4.9.11-104/tinymce.min.js"></script>
+{{--<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/4.9.11-104/tinymce.min.js"></script>--}}
+<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js"></script>
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-{{--<script src="/js/tinymce.js"></script>--}}
-{{--<script src="/js/axios.js"></script>--}}
+{{--<script src="/js/tinymce/tinymce.js"></script>--}}
+{{--<script src="/js/tinymce/axios.js"></script>--}}
 <script src="/js/editor.js"></script>
 
 

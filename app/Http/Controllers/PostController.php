@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-//use App\Models\Image;
 use App\Models\Picture;
 use App\Models\Post;
 use Illuminate\Http\Request;
