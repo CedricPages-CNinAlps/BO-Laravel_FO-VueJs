@@ -17,7 +17,7 @@ class PostController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
         $postAdd     = Post::draft();
 
-        return view('contents.posts.addPost', ['postAdd' => $postAdd, 'directories' => $directories, 'images' => $images]);
+        return view('contents.posts.addPost', compact('postAdd', 'directories', 'images'));
     }
 
     //----------------------------------------------------------------------------------------------------//
@@ -46,7 +46,7 @@ class PostController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editPost    = Post::find($id);
 
-        return view('contents.posts.editPost', ['editPost' => $editPost, 'directories' => $directories, 'images' => $images]);
+        return view('contents.posts.editPost', compact('editPost', 'directories', 'images'));
     }
 
     public function editTest(Post $post)
@@ -101,7 +101,7 @@ class PostController extends Controller
         $newPost->alt      = $request->input('alt');
         $newPost->save();
 
-        return view('contents.posts.addedPost', ['newPost' => $newPost]);
+        return view('contents.posts.addedPost', compact('newPost'));
     }
 
     // Méthode montrant la mise à jour

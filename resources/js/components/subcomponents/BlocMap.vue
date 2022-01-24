@@ -15,8 +15,9 @@
                             <br />
                             <br />
                             Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{ agency.phone }}</span></a
-                        ><br />
-                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>
+                        >
+<!--                            <br />-->
+<!--                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>-->
                         </address>
                         <br />
                         <div class="logos">

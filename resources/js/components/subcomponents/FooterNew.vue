@@ -118,11 +118,6 @@ export default {
         /* height: 300px;*/
     }
 
-    #app > div > div:nth-child(3) > footer.v-footer.footer.v-sheet.theme--light.v-footer--padless > div:nth-child(6) > div > div > div.col > div:nth-child(2) > a {
-        color: white !important;
-        text-decoration: none !important;
-    }
-
     .img-footer {
         /*max-height: 250px;
         max-width: 250px;*/

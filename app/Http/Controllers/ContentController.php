@@ -12,8 +12,10 @@ class ContentController extends Controller
     public function create()
     {
         $onglets = HeaderOnglet::all();
+//        $contentAdd = Content::draft();
 
         return view('contents.content.addContent', compact('onglets'));
+//        return view('contents.content.addContent', compact('onglets', 'contentAdd'));
     }
 
     // Méthode de confirmation de suppression

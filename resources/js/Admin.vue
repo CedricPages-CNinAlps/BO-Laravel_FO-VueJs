@@ -75,7 +75,6 @@ ul {
 }
 
 a{
-    text-decoration: none !important;
     color: inherit !important;
 }
 

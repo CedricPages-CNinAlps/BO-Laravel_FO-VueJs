@@ -1,6 +1,6 @@
 <template>
     <v-container class="slider">
-        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background>
+        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background interval="2500">
             <v-carousel-item v-for="product in products" :key="product.id" itemscope itemtype="https://schema.org/Product">
                 <div class="display-2" align="center" v-html="product.name" itemprop="name"></div>
 
@@ -26,7 +26,7 @@
                     <v-col class="slider-content" align="center">
                         <div class="display-1">
                             <div class="title-slider" v-html="product.brand" itemprop="brand"></div>
-                            <div itemprop="award">{{ product.price }} €</div>
+                            <div itemprop="award" v-show="product.price !== null">{{ product.price }} €</div>
                             <v-rating :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>
                         </div>
 

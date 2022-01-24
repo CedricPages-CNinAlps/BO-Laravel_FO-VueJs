@@ -10,8 +10,8 @@
             <span>{{ agencyCountry }}</span>
             <br />
             <address>
-                Tél. <a :href="'tel:' + agencyTel"><span itemprop="telephone">{{ agencyTel }}</span></a><br>
-                Mail. <a :href="'mailto:' + agencyMail"><span itemprop="email">{{ agencyMail }}</span></a>
+                Tél. <a :href="'tel:' + agencyTel"><span itemprop="telephone">{{ agencyTel }}</span></a>
+<!--                <br>Mail. <a :href="'mailto:' + agencyMail"><span itemprop="email">{{ agencyMail }}</span></a>-->
             </address>
         </v-card-text>
 
