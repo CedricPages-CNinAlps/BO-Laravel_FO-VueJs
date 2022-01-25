@@ -5,23 +5,29 @@ if (window.tinyMCE) {
     tinymce.init({
         selector: '#editor',
         language: 'fr_FR',
-        language_url : '/js/tinymce/langs/fr_FR.js',
-        directionality :'ltr',
+        language_url: '/js/tinymce/langs/fr_FR.js',
+        directionality: 'ltr',
         content_langs: [
-            { title: 'English', code: 'en' },
-            { title: 'Spanish', code: 'es' },
-            { title: 'French', code: 'fr' },
-            { title: 'German', code: 'de' },
+            {title: 'English', code: 'en'},
+            {title: 'Spanish', code: 'es'},
+            {title: 'French', code: 'fr'},
+            {title: 'German', code: 'de'},
         ],
-        plugins: 'image a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print',
-        toolbar: 'language visualblocks toc preview print table media image bullist link charmap emoticons hr insertdatetime searchreplace',
+        plugins: 'image imagetools a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
+        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',
+        tinycomments_author_name: 'Name of the commenter',
         advlist_bullet_styles: 'default',
         paste_data_images: true,
         automatic_uploads: true,
         visualblocks_default_state: true,
+        default_link_target: '_blank',
+        link_default_protocol: 'https',
+        quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
+        quickbars_selection_toolbar: 'bold italic | formatselect | quicklink h2 h3 blockquote',
+        spellchecker_language: 'fr_FR',
         images_upload_handler: function (blobinfo, success, failure) {
             var data = new FormData()
             data.append('attachable_id', textarea.dataset.id)
@@ -36,85 +42,109 @@ if (window.tinyMCE) {
                     success('http://placehold.it/350x150')
                     // failure(err.response.statusText)
                 })
-        }
+        },
+        setup: function (editor) {
+            editor.on('SkinLoaded', function () {
+                editor.execCommand("ToggleSidebar", false, "showcomments");
+            })
+        },
     })
 
     tinymce.init({
         selector: '#editor2',
         language: 'fr_FR',
-        language_url : '/js/tinymce/langs/fr_FR.js',
-        directionality :'ltr',
+        language_url: '/js/tinymce/langs/fr_FR.js',
+        directionality: 'ltr',
         content_langs: [
-            { title: 'English', code: 'en' },
-            { title: 'Spanish', code: 'es' },
-            { title: 'French', code: 'fr' },
-            { title: 'German', code: 'de' },
+            {title: 'English', code: 'en'},
+            {title: 'Spanish', code: 'es'},
+            {title: 'French', code: 'fr'},
+            {title: 'German', code: 'de'},
         ],
-        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print',
-        toolbar: 'language visualblocks preview print table bullist link charmap hr emoticons searchreplace',
+        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
+        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',
+        tinycomments_author_name: 'Name of the commenter',
         advlist_bullet_styles: 'default',
         visualblocks_default_state: true,
+        spellchecker_language: 'fr_FR',
+        default_link_target: '_blank',
+        link_default_protocol: 'https',
+        setup: function (editor) {
+            editor.on('SkinLoaded', function () {
+                editor.execCommand("ToggleSidebar", false, "showcomments");
+            })
+        },
     })
 
     tinymce.init({
         selector: '#editor3',
         language: 'fr_FR',
-        language_url : '/js/tinymce/langs/fr_FR.js',
-        directionality :'ltr',
+        language_url: '/js/tinymce/langs/fr_FR.js',
+        directionality: 'ltr',
         content_langs: [
-            { title: 'English', code: 'en' },
-            { title: 'Spanish', code: 'es' },
-            { title: 'French', code: 'fr' },
-            { title: 'German', code: 'de' },
+            {title: 'English', code: 'en'},
+            {title: 'Spanish', code: 'es'},
+            {title: 'French', code: 'fr'},
+            {title: 'German', code: 'de'},
         ],
-        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print',
-        toolbar: 'language visualblocks preview print table bullist link charmap hr emoticons searchreplace',
+        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
+        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',
+        tinycomments_author_name: 'Name of the commenter',
         advlist_bullet_styles: 'default',
         visualblocks_default_state: true,
+        spellchecker_language: 'fr_FR',
+        default_link_target: '_blank',
+        link_default_protocol: 'https',
+        setup: function (editor) {
+            editor.on('SkinLoaded', function () {
+                editor.execCommand("ToggleSidebar", false, "showcomments");
+            })
+        },
     })
 
     tinymce.init({
         selector: '#editorFooter',
         language: 'fr_FR',
-        language_url : '/js/tinymce/langs/fr_FR.js',
-        directionality :'ltr',
+        language_url: '/js/tinymce/langs/fr_FR.js',
+        directionality: 'ltr',
         content_langs: [
-            { title: 'English', code: 'en' },
-            { title: 'Spanish', code: 'es' },
-            { title: 'French', code: 'fr' },
-            { title: 'German', code: 'de' },
+            {title: 'English', code: 'en'},
+            {title: 'Spanish', code: 'es'},
+            {title: 'French', code: 'fr'},
+            {title: 'German', code: 'de'},
         ],
-        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable advlist link insertdatetime charmap hr searchreplace toc visualblocks preview print nonbreaking',
-        toolbar: 'language visualblocks preview print bullist link charmap hr searchreplace nonbreaking',
+        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable advlist link insertdatetime charmap hr searchreplace toc visualblocks preview print nonbreaking wordcount',
+        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
+        tinycomments_mode: 'embedded',
+        tinycomments_author: 'Author name',
+        tinycomments_author_name: 'Name of the commenter',
         advlist_bullet_styles: 'none',
         visualblocks_default_state: true,
+        spellchecker_language: 'fr_FR',
+        default_link_target: '_blank',
+        link_default_protocol: 'https',
+        setup: function (editor) {
+            editor.on('SkinLoaded', function () {
+                editor.execCommand("ToggleSidebar", false, "showcomments");
+            })
+        },
     })
 
     tinymce.init({
         selector: '#preview',
-        language: 'fr_FR',
-        language_url : '/js/tinymce/langs/fr_FR.js',
-        directionality :'ltr',
-        plugins: 'preview print',
-        toolbar: 'preview print',
-        menubar: 'file',
+        readonly: true,
     })
 
     tinymce.init({
         selector: '#preview2',
-        language: 'fr_FR',
-        language_url : '/js/tinymce/langs/fr_FR.js',
-        directionality :'ltr',
-        plugins: 'preview print',
-        toolbar: 'preview print',
-        menubar: 'file',
+        readonly: true,
     })
 }
 

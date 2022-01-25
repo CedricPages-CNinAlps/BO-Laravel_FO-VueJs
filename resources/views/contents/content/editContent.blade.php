@@ -63,7 +63,7 @@
 
                 <div class="col-sm-12">
                     <h5>Contenu</h5>
-                    <p style="color: red"><i>Attention pour l'ajout de medias video, seul le lien fournis dans l'onglet "Video" est utilisable, import extérieur bloqué</i></p>
+                    <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                     <textarea type="textarea" id="editor" class="form-control" name="content" placeholder="Contenu"
                               data-id="{{ $editContent->id }}"
                               data-type="{{ get_class($editContent) }}"
