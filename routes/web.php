@@ -132,13 +132,17 @@ Route::prefix('bo-groupe-mo')
                     ->name('activity-manage');
                 Route::get('add', [ActivityController::class, 'create'])
                     ->name('add-activity');
-                Route::post('add', [ActivityController::class, 'show'])
+                Route::post('add/{activity}', [ActivityController::class, 'show'])
                     ->name('added-activity');
                 Route::get('edit/{id}', [ActivityController::class, 'edit'])
                     ->name('edit-activity');
                 Route::put('update/{id}', [ActivityController::class, 'update']);
                 Route::delete('delete/{id}', [ActivityController::class, 'destroy'])
                     ->name('delete-activity');
+
+                //------------------------//
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes TEAMS */
@@ -234,13 +238,17 @@ Route::prefix('bo-groupe-mo')
                     ->name('contents-manage');
                 Route::get('add', [ContentController::class, 'create'])
                     ->name('add-content');
-                Route::post('add', [ContentController::class, 'show'])
+                Route::post('add/{content}', [ContentController::class, 'show'])
                     ->name('added-content');
                 Route::get('edit/{id}', [ContentController::class, 'edit'])
                     ->name('edit-content');
                 Route::put('update/{id}', [ContentController::class, 'update']);
                 Route::delete('delete/{id}', [ContentController::class, 'destroy'])
                     ->name('delete-content');
+//
+                //------------------------//
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes PRODUCT */

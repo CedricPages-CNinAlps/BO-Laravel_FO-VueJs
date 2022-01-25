@@ -13,7 +13,8 @@
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau contenu</h1>
 
-        <form class="newcontent" method="POST" action="{{ route('added-content') }}">
+        <form class="newcontent" method="POST" action="{{ route('added-content', [$contentAdd]) }}">
+            @method('POST')
             @csrf
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -48,12 +49,12 @@
 
                     <div class="col-sm-12">
                         <x-label for="content" class="form-label">Contenu</x-label>
-                        <p style="color: red"><i>Attention pour l'ajout d'images et/ou medias, seul le lien fourni dans les onglets "Images" et "Vidéos" sont utilisables, import extérieur bloqué</i></p>
+                        <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                         <textarea type="textarea" id="editor" class="form-control" name="content" placeholder="Contenu"
                                  style="height: 1000px; max-width: 1300px"
-{{--                                  data-id="{{ $contentAdd->id }}"--}}
-{{--                                  data-type="{{ get_class($contentAdd) }}"--}}
-{{--                                  data-url="{{ route('attachments.store') }}"--}}
+                                  data-id="{{ $contentAdd->id }}"
+                                  data-type="{{ get_class($contentAdd) }}"
+                                  data-url="{{ route('attachments.store') }}"
                         ></textarea>
                     </div>
 

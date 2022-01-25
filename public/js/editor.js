@@ -28,19 +28,26 @@ if (window.tinyMCE) {
         quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
         quickbars_selection_toolbar: 'bold italic | formatselect | quicklink h2 h3 blockquote',
         spellchecker_language: 'fr_FR',
+        relative_urls: false,
         images_upload_handler: function (blobinfo, success, failure) {
             var data = new FormData()
             data.append('attachable_id', textarea.dataset.id)
             data.append('attachable_type', textarea.dataset.type)
             data.append('image', blobinfo.blob(), blobinfo.filename())
-            axios.post(textarea.dataset.url, data)
+            axios.post(textarea.dataset.url, data,
+                {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                })
                 .then(function (res) {
+                    console.log(res.data.url)
                     success(res.data.url)
                 })
                 .catch(function (err) {
                     alert(err.response.statusText)
-                    success('http://placehold.it/350x150')
-                    // failure(err.response.statusText)
+                    success('Error')
+                    failure(err.response.statusText)
                 })
         },
         setup: function (editor) {
@@ -62,7 +69,7 @@ if (window.tinyMCE) {
             {title: 'German', code: 'de'},
         ],
         plugins: 'a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
-        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',

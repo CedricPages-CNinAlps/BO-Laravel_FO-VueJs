@@ -11,11 +11,16 @@ class Content extends Model
     use HasFactory;
     use AttachableConcern;
 
-    public $fillable = ['titre_h2', 'content'];
+    public $fillable = ['header_onglets_id', 'titre_h2', 'content', 'position'];
 
     public static function draft()
     {
-        return self::firstOrNew(['titre_h2' => null], ['content' => '']);
+        return self::firstOrCreate([
+            'header_onglets_id' => 1,
+            'titre_h2' => null,
+            'content' => '',
+            'position' => 'top',
+        ]);
     }
 
     public function scopeNotDraft($query)

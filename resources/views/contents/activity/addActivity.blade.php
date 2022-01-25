@@ -13,7 +13,7 @@
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle activité</h1>
 
-        <form class="newActivity" method="POST" action="{{ route('added-activity') }}">
+        <form class="newActivity" method="POST" action="{{ route('added-activity', [$activityAdd]) }}">
             @csrf
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -22,15 +22,17 @@
                 <div class="row g-3">
                     <div class="col-sm-12">
                         <x-label for="name" class="form-label">Nom de l'activité</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'activité"
-                                 required></x-input>
+                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'activité"></x-input>
                     </div>
 
                     <div class="col-sm-12">
                         <x-label for="description" class="form-label">Description</x-label>
-                        <p style="color: red"><i>Attention pour l'ajout d'images et/ou medias, seul le lien fourni dans les onglets "Images" et "Vidéos" sont utilisables, import extérieur bloqué</i></p>
+                        <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                         <textarea type="textarea" id="editor" class="form-control" name="description" placeholder="Description"
-                                  style="height: 1000px; max-width: 1300px"></textarea>
+                                  style="height: 1000px; max-width: 1300px"
+                                  data-id="{{ $activityAdd->id }}"
+                                  data-type="{{ get_class($activityAdd) }}"
+                                  data-url="{{ route('attachments.store') }}"></textarea>
                     </div>
 
                 </div>
