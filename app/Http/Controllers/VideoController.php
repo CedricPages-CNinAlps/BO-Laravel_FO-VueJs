@@ -38,7 +38,7 @@ class VideoController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'video' => 'required|mimetypes:video/mp3,video/mp4,video/webm',
+            'video' => 'required|mimetypes:video/mp4,video/webm,video/ogv,video/ogg,video/ogc',
         ]);
 
         $input = $request->all();
@@ -92,7 +92,7 @@ class VideoController extends Controller
 
     public function destroy(Video $video)
     {
-            $video_path = public_path("{$video->video}");
+            $video_path = public_path("videos/{$video->video}");
 
             if (File::exists($video_path)) {
                 File::delete($video_path);

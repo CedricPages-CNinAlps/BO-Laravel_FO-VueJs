@@ -171,9 +171,10 @@
 
                                         <x-dropdown-link :href="route('logout')"
                                                          onclick="event.preventDefault();
-                                                             this.closest('form').submit();">
+                                                             this.closest('form').submit();"
+                                        >
                                             @svg('images/pictos/exit-to-app.svg', '')
-                                            {{ __('Déconnexion') }} {{ Auth::user()->name }}
+                                            {{ __('Déconnexion') }} <p id="user">{{ Auth::user()->name }}</p>
                                         </x-dropdown-link>
                                     </form>
                                 </li>

@@ -1,6 +1,9 @@
 var textarea = document.querySelector('#editor')
+const p = document.querySelector('#user')
 
 if (window.tinyMCE) {
+
+    const author = p.innerText;
 
     tinymce.init({
         selector: '#editor',
@@ -14,11 +17,17 @@ if (window.tinyMCE) {
             {title: 'German', code: 'de'},
         ],
         plugins: 'image imagetools a11ychecker advcode casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
-        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment showcomments| wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
-        tinycomments_author: 'Author name',
-        tinycomments_author_name: 'Name of the commenter',
+        tinycomments_author: author,
+        tinycomments_author_name: author,
+        menu: {
+            tc: {
+                title: 'Comments',
+                items: 'addcomment showcomments deleteallconversations'
+            }
+        },
         advlist_bullet_styles: 'default',
         paste_data_images: true,
         automatic_uploads: true,
@@ -52,8 +61,15 @@ if (window.tinyMCE) {
         },
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", false, "showcomments");
+                editor.execCommand("ToggleSidebar", false, "showcomments", { skip_focus: true });
             })
+        },
+        video_template_callback: function(data) {
+            return '<video width="' + data.width + '" height="' + data.height + '"' + (data.poster ? ' poster="' + data.poster + '"' : '') + ' controls="controls" style="display: block; margin-left: auto; margin-right: auto">' +
+                '\n' +
+                '<source src="' + data.source + '"' + (data.sourcemime ? ' type="' + data.sourcemime + '"' : '') + ' />' +
+                '\n' + (data.altsource ? '<source src="' + data.altsource + '"' + (data.altsourcemime ? ' type="' + data.altsourcemime + '"' : '') + ' />' +
+                    '\n' : '') + '</video>';
         },
     })
 
