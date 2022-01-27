@@ -40,7 +40,7 @@
 
                     <div class="col-sm-12">
                         <x-label for="urlNetwork" class="form-label">Lien vers la page ...</x-label>
-                        <x-input type="text" class="form-control" name="urlNetwork" placeholder="Lien vers la page "></x-input>
+                        <x-input type="text" class="form-control" name="urlNetwork" placeholder="Lien vers la page " value="https://"></x-input>
                     </div>
 
                     <div class="col-sm-6">

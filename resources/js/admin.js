@@ -5,12 +5,26 @@ Vue.config.productionTip = false
 
 import axios from 'axios'
 import VueRouter from 'vue-router'
-import Vuex, { mapState } from 'vuex'
+import Vuex, {mapState} from 'vuex'
 import vuetify from '../../src/plugins/vuetify'
 import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
 import '@mdi/font/css/materialdesignicons.css'
 import 'leaflet/dist/leaflet.css'
+// import StoreJumbotronsList from "./stores/storeJumbotronsList";
+// import StoreArticlesList from "./stores/storeArticlesList";
+// import StoreContentsList from "./stores/storeContentsList";
+// import StoreEmployeesList from "./stores/storeEmployeesList";
+// import StoreChantiersList from "./stores/storeChantiersList";
+// import StoreFooterItemsList from "./stores/storeFooterItemsList";
+// import StoreFooterLogosList from "./stores/storeFooterLogosList";
+// import StoreFooterNetworksList from "./stores/storeFooterNetworksList";
+// import StoreProductsList from "./stores/storeProductsList";
+// import StoreServicesContactsList from "./stores/storeServicesContactsList";
+// import StoreTeamsList from "./stores/storeTeamsList";
+// import StoreActivitiesList from "./stores/storeActivitiesList";
+// import StoreAgencesList from "./stores/storeAgencesList";
+// import StoreOngletsList from "./stores/storeOngletsList";
 
 window.Vue = require('vue').default
 Vue.use(VueRouter)
@@ -35,6 +49,22 @@ const router = new VueRouter({
 })
 
 const store = new Vuex.Store({
+    // modules: {
+    //     StoreJumbotronsList,
+    //     StoreArticlesList,
+    //     StoreContentsList,
+    //     StoreEmployeesList,
+    //     StoreChantiersList,
+    //     StoreFooterItemsList,
+    //     StoreFooterLogosList,
+    //     StoreFooterNetworksList,
+    //     StoreProductsList,
+    //     StoreServicesContactsList,
+    //     StoreTeamsList,
+    //     StoreActivitiesList,
+    //     StoreAgencesList,
+    //     StoreOngletsList,
+    // },
     state: {
         ongletsList: [],
         jumbotronsList: [],
@@ -184,8 +214,9 @@ const store = new Vuex.Store({
 })
 
 import VueMatomo from 'vue-matomo'
+
 require("vue-matomo")
-Vue.use(VueMatomo,{
+Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL + '/*',
     siteId: 1,
@@ -224,14 +255,14 @@ const app = new Vue({
         this.$store.dispatch('loadChantiersList')
         this.$store.dispatch('loadServicesContactsList')
     },
-    computed: {
-        ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList', 'servicesContactsList']),
-        sliderProductsLimit() {
-            return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
-        },
-        sliderArticlesLimit() {
-            return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
-        },
-    },
+    // computed: {
+    //     ...mapState(['contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList', 'servicesContactsList']),
+    //     sliderProductsLimit() {
+    //         return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
+    //     },
+    //     sliderArticlesLimit() {
+    //         return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
+    //     },
+    // },
     render: h => h(require('./Admin.vue').default),
 });
