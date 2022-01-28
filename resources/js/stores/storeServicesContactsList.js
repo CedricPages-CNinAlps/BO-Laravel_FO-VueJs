@@ -10,7 +10,7 @@ export default {
         },
     },
     actions: {
-        loadservicesContactsList({ commit }) {
+        loadServicesContactsList({ commit }) {
             axios.get(process.env.MIX_APP_URL + '/servicesContactsList').then(servicesContactsListResponse => {
                 let servicesContactsList = servicesContactsListResponse.data
                 commit('SET_SERVICES_CONTACTS_LIST', servicesContactsList)

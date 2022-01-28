@@ -10,7 +10,7 @@ export default {
         },
     },
     actions: {
-        loadproductsList({ commit }) {
+        loadProductsList({ commit }) {
             axios.get(process.env.MIX_APP_URL + '/productsList').then(productsListResponse => {
                 let productsList = productsListResponse.data
                 commit('SET_PRODUCTS_LIST', productsList)

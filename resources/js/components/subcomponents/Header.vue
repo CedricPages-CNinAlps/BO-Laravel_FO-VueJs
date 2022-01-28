@@ -111,33 +111,9 @@ export default {
             iconfont: 'mdi', // default - only for display purposes
         },
     }),
-    mounted() {
-        this.$store.dispatch('loadOngletsList')
-    },
     computed: {
         ...mapState(['ongletsList']),
     },
-    // created() {
-    //     ongletsList.forEach(item => {
-    //         let $onglet = item['onglet']
-    //         return $onglet
-    //     })
-    //
-    //     document.title = this.$onglet
-    //     document.querySelector('meta[name="title"]').setAttribute('content', this.$onglet)
-    //     document.querySelector('meta[name="description"]').setAttribute('content', 'description ' + this.$onglet)
-    //     document.querySelector('meta[name="keywords"]').setAttribute('content', '')
-    // }
-    // created() {
-    //     axios.all([
-    //         axios.get('http://127.0.0.1:8000/ongletsList')
-    //     ])
-    //         .then(
-    //             axios.spread((ongletsListResponse) => {
-    //                 this.ongletsList = ongletsListResponse.data;
-    //             })
-    //         )
-    // },
 }
 </script>
 

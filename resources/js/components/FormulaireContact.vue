@@ -286,9 +286,6 @@ export default {
         selectServices() {
             return this.servicesContactsList.map(service => service.name)
         },
-        // selectAffirmations() {
-        //     return this.servicesContactsList.map(affirm => affirm.affirmation)
-        // },
         selectAffirmationsBis() {
             let affirmationsList = this.servicesContactsList.filter(affirm =>
                 affirm.name === this.fields.service

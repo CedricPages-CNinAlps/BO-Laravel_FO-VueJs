@@ -74,20 +74,14 @@ export default {
         limitSlider: 6,
         limitArticle: 3,
     }),
-    // created: async function () {
-    //     await axios.get(this.api_uri + 'trans').then(response => this.store.dispatch('general/updateI18n', i18n))
-
-    //     this.$store.dispatch('loadJumbotronsList');
-    //     this.$store.dispatch('loadContentsList');
-    //     this.$store.dispatch('loadArticlesList');
-    //     this.$store.dispatch('loadProductsList');
-    // },
     computed: {
         ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList']),
         sliderProductsLimit() {
+            // return this.productsList
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
         },
         sliderArticlesLimit() {
+            // return this.articlesList
             return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
         },
     },
@@ -96,6 +90,10 @@ export default {
         document.querySelector('meta[name="title"]').setAttribute('content', 'Accueil Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe MO, retouvez notre histoire, nos meilleurs produits et offres, notre actualité, nous agences sur la région Auvergne-Rhône-Aples et comment nous contacter pour prendre un café avec nous.')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Accueil, Groupe MO')
+        //     this.$store.dispatch('loadJumbotronsList');
+        //     this.$store.dispatch('loadContentsList');
+        //     this.$store.dispatch('loadArticlesList');
+        //     this.$store.dispatch('loadProductsList');
     }
 }
 </script>

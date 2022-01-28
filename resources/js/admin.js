@@ -218,7 +218,7 @@ import VueMatomo from 'vue-matomo'
 require("vue-matomo")
 Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
-    host: process.env.MIX_APP_URL + '/*',
+    host: process.env.MIX_APP_URL,
     siteId: 1,
     trackerFileName: 'matomo',
     trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
@@ -254,15 +254,10 @@ const app = new Vue({
         this.$store.dispatch('loadEmployeesList')
         this.$store.dispatch('loadChantiersList')
         this.$store.dispatch('loadServicesContactsList')
+        this.$store.dispatch('loadOngletsList')
+        this.$store.dispatch('loadFooterItemsList')
+        this.$store.dispatch('loadFooterLogosList')
+        this.$store.dispatch('loadFooterNetworksList')
     },
-    // computed: {
-    //     ...mapState(['contentsList', 'articlesList', 'productsList', 'agencesList', 'chantiersList', 'activitiesList', 'teamsList', 'employeesList', 'servicesContactsList']),
-    //     sliderProductsLimit() {
-    //         return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
-    //     },
-    //     sliderArticlesLimit() {
-    //         return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
-    //     },
-    // },
     render: h => h(require('./Admin.vue').default),
 });

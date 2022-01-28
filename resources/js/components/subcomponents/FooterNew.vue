@@ -94,9 +94,6 @@ export default {
         show: false,
         showRGPD: false,
     }),
-    mounted() {
-        this.$store.dispatch('loadFooterItemsList'), this.$store.dispatch('loadFooterLogosList'), this.$store.dispatch('loadFooterNetworksList')
-    },
     computed: {
         ...mapState(['footerItemsList', 'footerLogosList', 'footerNetworksList']),
     },

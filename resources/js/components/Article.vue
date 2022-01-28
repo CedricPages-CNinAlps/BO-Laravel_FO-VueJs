@@ -36,9 +36,6 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.title + ' : ' + this.abstract)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.title)
     },
-    mounted() {
-        this.$store.dispatch('loadArticlesList')
-    },
     computed: {
         ...mapState(['articlesList']),
     },
