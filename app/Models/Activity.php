@@ -2,10 +2,27 @@
 
 namespace App\Models;
 
+use App\Concerns\AttachableConcern;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Activity extends Model
 {
     use HasFactory;
+    use AttachableConcern;
+
+    public $fillable = ['name', 'description'];
+
+    public static function draft()
+    {
+        return self::firstOrCreate([
+            'name' => '',
+            'description' => '',
+        ]);
+    }
+
+    public function scopeNotDraft($query)
+    {
+        return $query->whereNotNull('name');
+    }
 }

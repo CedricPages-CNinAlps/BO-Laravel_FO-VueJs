@@ -93,7 +93,7 @@
                         <x-input type="file" name="image" class="form-control" placeholder="image"/>
                     </div>
                     <div class="form-group flex justify-content-center">
-                        <img id="preview" class="img-fluid" src="#" alt="" width="400 px">
+                        <img id="previewImage" class="img-fluid" src="#" alt="" width="400 px">
                     </div>
                 </div>
                 <hr class="my-5">
@@ -158,7 +158,7 @@
                         $(that).next('.custom-file-label').html(that.files[0].name)
                         let reader = new FileReader()
                         reader.onload = (e) => {
-                            $('#preview').attr('src', e.target.result)
+                            $('#previewImage').attr('src', e.target.result)
                         }
                         reader.readAsDataURL(that.files[0])
                     }

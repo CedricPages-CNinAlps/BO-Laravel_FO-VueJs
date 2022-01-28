@@ -12,8 +12,11 @@ class ContentController extends Controller
     public function create()
     {
         $onglets = HeaderOnglet::all();
+        $contentAdd = Content::draft();
+//        dd($contentAdd);
 
-        return view('contents.content.addContent', ['onglets' => $onglets]);
+//        return view('contents.content.addContent', compact('onglets'));
+        return view('contents.content.addContent', compact('onglets', 'contentAdd'));
     }
 
     // Méthode de confirmation de suppression
@@ -31,7 +34,7 @@ class ContentController extends Controller
         $editContent = Content::find($id);
         $onglets     = HeaderOnglet::all();
 
-        return view('contents.content.editContent', ['editContent' => $editContent, 'onglets' => $onglets]);
+        return view('contents.content.editContent', compact('editContent', 'onglets'));
     }
 
     public function index()
@@ -103,18 +106,20 @@ class ContentController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function show(Request $request, Content $content)
     {
-        $newContent                    = new Content();
-        $newContent->header_onglets_id = $request->input('header_onglets_id');
-        $newContent->titre_h2          = $request->input('titre_h2');
-        $newContent->content           = $request->input('content');
-        $newContent->position          = $request->input('position');
-        $newContent->save();
+//        $newContent                    = new Content();
+//        $newContent->header_onglets_id = $request->input('header_onglets_id');
+//        $newContent->titre_h2          = $request->input('titre_h2');
+//        $newContent->content           = $request->input('content');
+//        $newContent->position          = $request->input('position');
+//        $newContent->save();
 
-        $onglets = HeaderOnglet::all();
+        $content->update($request->except(['_token']));
+//        $onglets = HeaderOnglet::all();
 
-        return view('contents.content.addedContent', ['newContent' => $newContent, 'onglets' => $onglets]);
+//        return view('contents.content.addedContent', compact('newContent', 'onglets'));
+        return redirect()->route('contents-manage');
     }
 
     // Méthode montrant la mise à jour
@@ -129,6 +134,6 @@ class ContentController extends Controller
 
         $onglets = HeaderOnglet::all();
 
-        return view('contents.content.editedContent', ['updateContent' => $updateContent, 'onglets' => $onglets]);
+        return view('contents.content.editedContent', compact('updateContent', 'onglets'));
     }
 }

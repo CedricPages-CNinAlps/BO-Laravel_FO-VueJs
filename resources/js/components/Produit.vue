@@ -9,7 +9,7 @@
                 <span itemprop="brand">Marque : {{ product.brand }}</span>
             </h3>
 
-            <v-rating itemprop="review" align="center" :value="product.rating" color="#FED332"
+            <v-rating v-show="product.rating !== null" itemprop="review" align="center" :value="product.rating" color="#FED332"
                       background-color="#F04923" dense
                       half-increments readonly size="30"></v-rating>
 
@@ -42,7 +42,7 @@
                     <v-row align="center" class="pa-2 ma-6" style="flex-wrap: nowrap; justify-content: center">
                         <div v-for="(item,i) in items"
                              :key="i"
-                             v-show="item.src != null"
+                             v-show="item.src !== null"
                              style="width: 140px"
                         >
                             <v-img itemprop="image" contain height="125" width="125"
@@ -58,28 +58,28 @@
 
                         <v-row align="center" class="my-4">
                             <p class="grey--text mx-4">
-                                <span itemprop="review">Note de notre clientèle : {{ product.rating }} / 5</span>
+                                <span itemprop="review" v-show="product.rating !== null">Note de notre clientèle : {{ product.rating }} / 5</span>
                             </p>
                         </v-row>
 
-                        <v-chip class="white--text">
-                            <span itemprop="potentialAction"><a :href="product.pdf"
-                                                                target="_blank">Fiche fournisseur</a></span>
+                        <v-chip class="white--text" v-show="product.pdf !== null">
+                            <span itemprop="potentialAction">
+                                <a :href="product.pdf" target="_blank">Fiche fournisseur</a></span>
                         </v-chip>
 
-                        <span itemprop="description"><p class="my-4" v-html="product.description"></p></span>
+                        <span itemprop="description" v-show="product.description !== null"><p class="my-4" v-html="product.description"></p></span>
 
-                        <v-card-title> Certifications, normes et agréments</v-card-title>
-                        <p v-html="product.certification"></p>
+                        <v-card-title v-show="product.certication !== null"> Certifications, normes et agréments</v-card-title>
+                        <p v-html="product.certification" v-show="product.certification !== null"></p>
 
-                        <h4 class="my-3"><span itemprop="award">A partir de {{ product.price }} €ht</span></h4>
+                        <h4 class="my-3"><span itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €ht</span></h4>
                     </v-card-text>
 
                     <v-divider class="mx-4"></v-divider>
 
                     <v-card-text>
                         <v-card-title>Informations complémentaires</v-card-title>
-                        <span itemprop="disambiguatingDescription"><p class="my-4" v-html="product.detail"></p></span>
+                        <span itemprop="disambiguatingDescription" v-show="product.detail !== null"><p class="my-4" v-html="product.detail" v-show="product.detail !== null"></p></span>
                     </v-card-text>
                 </v-col>
             </v-row>

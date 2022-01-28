@@ -44,12 +44,12 @@
 
                 <div class="col-sm-5">
                     <h3>Description de l'image principale</h3>
-                    <p  class="up rounded-md shadow-md">{{ $newProduct['alt'] }}</p>
+                    <p  class="up rounded-md shadow-md">{{ $newProduct['alt'] }}</p >
                 </div>
 
                 <div class="col-sm-12">
                     <h3>Description du produit</h3>
-                    <p  class="up rounded-md shadow-md">{{ $newProduct['description'] }}</p>
+                    <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $newProduct['description'] }}</textarea>
                 </div>
 
             </div>
@@ -84,7 +84,7 @@
 
                 <div class="col-sm-12">
                     <h3>Informations complémentaires</h3>
-                    <p  class="up rounded-md shadow-md">{{ $newProduct['detail'] }}</p>
+                    <textarea class="up rounded-md shadow-md" id="preview2" style="height: 300px; max-width: 1300px">{{ $newProduct['detail'] }}</textarea>
                 </div>
 
             </div>

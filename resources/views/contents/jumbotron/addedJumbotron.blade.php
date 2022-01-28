@@ -22,14 +22,14 @@
                 <p class="up rounded-md shadow-md">{{ $newJumbotron['header_onglets_id'] }}</p>
             </div>
 
-            <div class="col-sm-6">
+            <div class="col-sm-9">
                 <h3>Titre</h3>
                 <p class="up rounded-md shadow-md">{{ $newJumbotron['title'] }}</p>
             </div>
 
             <div class="col-sm-12">
                 <h3>Contenu</h3>
-                <p class="up rounded-md shadow-md">{{ $newJumbotron['content'] }}</p>
+                <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $newJumbotron['content'] }}</textarea>
             </div>
 
 

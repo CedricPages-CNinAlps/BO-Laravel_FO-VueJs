@@ -61,52 +61,15 @@
                              value="{{$editContent['titre_h2']}}"></x-input>
                 </div>
 
-                <div class="col-sm-9">
-                    <h5>Contenu</h5>
-                    <textarea type="textarea" class="form-control" name="content" placeholder="Contenu"
-                              value="{{$editContent['content']}}" style="height: 350px; max-width: 1300px">
-                        {{$editContent['content']}}</textarea>
-                </div>
-
-                <div class="col-sm-3">
-                    <x-label class="form-label">Utilisation du bloc</x-label>
-                    <div style="text-align: left; font-size: 14px">Vous pouvez utiliser dans cette partie des
-                        balises de mise en forme HTML, en y entourant le texte voulu. <br><br>
-                        <ul>
-                            <li><u>Texte en gras :</u> &lt;strong&gt; <strong>Gras</strong> &lt;/strong&gt;</li>
-                            <li><u>Texte en italique :</u> &lt;i&gt; <i>Italique</i> &lt;/i&gt;</li>
-                            <li><u>Texte en souligné :</u> &lt;u&gt; <u>Souligné</u> &lt;/u&gt;</li>
-                            <li><u>Faire une liste :</u>
-                                <blockquote>&lt;ul&gt;
-                                    <ul>
-                                        <li>&lt;li&gt; Point 1 &lt;/li&gt;</li>
-                                        <li>&lt;li&gt; Point ... &lt;/li&gt;</li>
-                                    </ul> &lt;/ul&gt;
-                                </blockquote>
-                            </li>
-                            <li><u>Mettre un lien :</u><br> &lt;a href="https://fr.wikipedia.org/"&gt; <a
-                                    href="https://fr.wikipedia.org/">Wikipedia</a> &lt;/a&gt;
-                            </li>
-                        </ul>
-                    </div>
-                </div>
                 <div class="col-sm-12">
-                    <ul style="text-align: left; font-size: 14px">
-                        <li><u>Afficher une image :</u><br>
-                            &lt;div class="image"&gt;
-                            &lt;img width="500" height="500" src="<i><u><strong>...LIEN DE L'IMAGE...</strong></u></i>"
-                            alt="<i><u><strong>...DESCRIPTION DE L'IMAGE...</strong></u></i>" &gt;
-                            &lt;/div&gt;
-                        </li>
-                        <li><u>Afficher une vidéo Youtube :</u><br>
-                            <img height="10" src="/assets/other/id-video-youtube.png">
-                            &lt;div class="video"&gt;
-                            &lt;iframe width="560" height="315" src="https://www.youtube.com/embed/<i><u><strong>...ID DANS LIEN DE LA VIDEO...</strong></u></i>"
-                            title="YouTube video player" frameborder="0" allow="accelerometer; autoplay;
-                            clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen&gt;&lt;/iframe&gt;
-                            &lt;/div&gt;
-                    </li>
-                    </ul>
+                    <h5>Contenu</h5>
+                    <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
+                    <textarea type="textarea" id="editor" class="form-control" name="content" placeholder="Contenu"
+                              data-id="{{ $editContent->id }}"
+                              data-type="{{ get_class($editContent) }}"
+                              data-url="{{ route('attachments.store') }}"
+                              value="{{$editContent['content']}}" style="height: 1000px; max-width: 1300px">
+                        {{$editContent['content']}}</textarea>
                 </div>
 
             </div>

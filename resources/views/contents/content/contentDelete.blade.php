@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="container text-center">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
-            Le jumbotron a été supprimé
+            Le contenu a été supprimé
         </h2>
         <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/content/manage">Retour à la synthèse</a>
     </section>

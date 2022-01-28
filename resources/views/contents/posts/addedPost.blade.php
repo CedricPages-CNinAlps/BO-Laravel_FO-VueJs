@@ -16,7 +16,7 @@
 
             <div class="col-sm-12">
                 <h3>Résumé de l'article</h3>
-                <p class="up rounded-md shadow-md">{{ $newPost['abstract'] }}</p>
+                <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $newPost['abstract'] }}</textarea>
             </div>
 
             <div class="col-sm-12">

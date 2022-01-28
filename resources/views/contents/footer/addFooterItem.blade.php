@@ -26,25 +26,25 @@
 
                     <div class="col-sm-12">
                         <x-label for="content" class="form-label">Contenu de l'item <i style="font-size: xx-small">(Facultatif)</i></x-label>
-                        <x-input type="text" class="form-control" name="content" placeholder="Contenu texte de l'item" />
+                        <x-input type="text" id="editorFooter" class="form-control" name="content" placeholder="Contenu texte de l'item" style="height: 500px; max-width: 1300px"/>
                     </div>
 
                 </div>
 
-                <hr class="my-5">
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Autres champs
-                </h2>
-                <div class="row g-3">
+{{--                <hr class="my-5">--}}
+{{--                <h2 class="font-semibold text-xl text-gray-800 leading-tight">--}}
+{{--                    Autres champs--}}
+{{--                </h2>--}}
+{{--                <div class="row g-3">--}}
 
-                    @for($i = 1; $i <= 12; $i++)
-                    <div class="col-sm-3">
-                        <x-label for="champs_{{ $i }}" class="form-label">Champs n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></x-label>
-                        <x-input type="text" class="form-control" name="champs_{{ $i }}" placeholder="Champs n° {{ $i }}" />
-                    </div>
-                    @endfor
+{{--                    @for($i = 1; $i <= 12; $i++)--}}
+{{--                    <div class="col-sm-3">--}}
+{{--                        <x-label for="champs_{{ $i }}" class="form-label">Champs n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></x-label>--}}
+{{--                        <x-input type="text" class="form-control" name="champs_{{ $i }}" placeholder="Champs n° {{ $i }}" />--}}
+{{--                    </div>--}}
+{{--                    @endfor--}}
 
-                </div>
+{{--                </div>--}}
 
                 <hr class="my-5">
                 <p class="validation"><strong>Pour confirmer le nouvel onglet, cliquez sur "Ajouter".</strong></p>

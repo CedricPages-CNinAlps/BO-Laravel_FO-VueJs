@@ -47,7 +47,9 @@
 
             <div class="col-sm-12">
                 <h3>Contenu</h3>
-                <p class="up rounded-md shadow-md">{{ $newContent['content'] }}</p>
+                <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications
+                        faites ici ne seront pas sauvegardées.</i></p>
+                <textarea class="up rounded-md shadow-md" id="preview" style="height: 1000px; max-width: 1300px">{{ $newContent['content'] }}</textarea>
             </div>
 
         </div>

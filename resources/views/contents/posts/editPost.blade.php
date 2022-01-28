@@ -33,6 +33,7 @@
 
                 <div class="form-group">
                     <h5>Editer/corriger le contenu de l'article</h5>
+                    <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                     <textarea style="height: 1500px"
                               data-id="{{ $editPost->id }}"
                               data-type="{{ get_class($editPost) }}"
@@ -46,7 +47,9 @@
 
                 <div class="col-sm-9">
                     <h5>Editer/corriger le résumé de l'article</h5>
-                    <textarea type="textarea" class="form-control" name="abstract" placeholder="Résumé de l'article"
+                    <textarea type="textarea"
+                              id="editor2"
+                              class="form-control" name="abstract" placeholder="Résumé de l'article"
                              required value="{{ $editPost->abstract }}" required style="height: 350px; max-width: 1300px">{{ $editPost->abstract }}</textarea>
                 </div>
 
@@ -125,10 +128,6 @@
                 <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
             </form>
         </div>
-
-        <script src="//cloud.tinymce.com/stable/tinymce.min.js"></script>
-        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-        <script src="/js/editor.js"></script>
 
     </section>
 

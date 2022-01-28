@@ -57,10 +57,13 @@ ul {
     margin-bottom: 10px;
 }
 
-.video {
-    display: flex;
+video {
+    /*display: flex;
     justify-content: center;
-    padding: 20px;
+    padding: 20px;*/
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .image {
@@ -72,6 +75,10 @@ ul {
 .top-button {
     border: solid 0.2rem;
     border-color: white !important;
+}
+
+a{
+    color: inherit !important;
 }
 
 </style>

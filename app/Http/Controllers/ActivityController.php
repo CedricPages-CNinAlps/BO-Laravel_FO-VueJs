@@ -10,7 +10,8 @@ class ActivityController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        return view('contents.activity.addActivity');
+        $activityAdd = Activity::draft();
+        return view('contents.activity.addActivity', compact( 'activityAdd'));
     }
 
     // Méthode de confirmation de suppression
@@ -59,14 +60,17 @@ class ActivityController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function show(Request $request, Activity $activity)
     {
-        $newActivity              = new Activity();
-        $newActivity->name        = $request->input('name');
-        $newActivity->description = $request->input('description');
-        $newActivity->save();
+//        $newActivity              = new Activity();
+//        $newActivity->name        = $request->input('name');
+//        $newActivity->description = $request->input('description');
+//        $newActivity->save();
+//
+//        return view('contents.activity.addedActivity',  compact('newActivity'));
+        $activity->update($request->except(['_token']));
+        return redirect()->route('activity-manage');
 
-        return view('contents.activity.addedActivity', ['newActivity' => $newActivity]);
     }
 
     // Méthode montrant la mise à jour
@@ -77,6 +81,6 @@ class ActivityController extends Controller
         $updateActivity->description = $request->input('description');
         $updateActivity->save();
 
-        return view('contents.activity.editedActivity', ['updateActivity' => $updateActivity]);
+        return view('contents.activity.editedActivity',  compact('updateActivity'));
     }
 }

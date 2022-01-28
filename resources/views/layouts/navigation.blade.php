@@ -54,6 +54,16 @@
                                     </a>
                                 </li>
 
+                                <!-- Nav Videos -->
+                                <li class="nav-item bg-lg">
+                                    <a class="nav-link" aria-current="page" href="{{ route('videos.index') }}">
+                                        @svg('images/pictos/videos-manage.svg', '')
+                                        {{ __('Videos') }}
+                                    </a>
+                                </li>
+
+                                <div class="vr"></div>
+
                                 <!-- Nav Contenus -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('contents-manage') }}">
@@ -161,9 +171,10 @@
 
                                         <x-dropdown-link :href="route('logout')"
                                                          onclick="event.preventDefault();
-                                                             this.closest('form').submit();">
+                                                             this.closest('form').submit();"
+                                        >
                                             @svg('images/pictos/exit-to-app.svg', '')
-                                            {{ __('Déconnexion') }} {{ Auth::user()->name }}
+                                            {{ __('Déconnexion') }} <p id="user">{{ Auth::user()->name }}</p>
                                         </x-dropdown-link>
                                     </form>
                                 </li>

@@ -30,6 +30,14 @@
                 :id="article.id"
                 :url-s-e-o="article.urlSEO"
             />
+
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
         </v-container>
     </div>
 </template>

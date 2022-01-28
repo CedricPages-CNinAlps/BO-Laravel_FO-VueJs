@@ -51,6 +51,7 @@ if (true === mix.inProduction() || true === process.env.MIX_VERSIONING) {
 mix.copy('resources/images', 'public/images')
     .copy('node_modules/roboto-font/fonts/Roboto', 'public/fonts/Roboto')
     .copy('node_modules/@mdi/font/fonts', 'public/fonts')
+    .copy('resources/videos', 'public/videos')
 
 // Front-end
 // mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js')

@@ -1,5 +1,5 @@
 <template>
-    <v-card class="mx-auto team-bloc" max-width="260">
+    <v-card class="mx-auto my-12  team-bloc" max-width="374">
         <v-img class="white--text align-end" height="250px" :src="img" :alt="alt"> </v-img>
 
         <v-list>
@@ -38,26 +38,26 @@ export default {
 .team-bloc {
     margin-top: 20px;
     margin-bottom: 20px;
-}
 
-.title-team {
-    display: flex;
-    justify-content: center;
-    padding-bottom: 10px;
-    padding-top: 10px;
-}
-
-.name-list-team {
-    padding-left: 10px;
-}
-
-@media only screen and (min-width: 800px) {
-    .list-team {
-        padding-left: 20px;
+    .title-team {
+        display: flex;
+        justify-content: center;
+        padding-bottom: 10px;
+        padding-top: 10px;
     }
 
-    .team-bloc {
-        max-width: 350px !important;
+    .name-list-team {
+        padding-left: 10px;
+    }
+
+    @media only screen and (min-width: 800px) {
+        .list-team {
+            padding-left: 20px;
+        }
+
+        .team-bloc {
+            max-width: 350px !important;
+        }
     }
 }
 </style>
