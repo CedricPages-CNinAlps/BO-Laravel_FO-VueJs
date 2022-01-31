@@ -87,6 +87,7 @@
 
 <script>
 import {mapState} from 'vuex'
+import store from "../../stores/app";
 
 export default {
     name: 'FooterNew',
@@ -95,7 +96,16 @@ export default {
         showRGPD: false,
     }),
     computed: {
-        ...mapState(['footerItemsList', 'footerLogosList', 'footerNetworksList']),
+        // ...mapState(['footerItemsList', 'footerLogosList', 'footerNetworksList']),
+        footerItemsList() {
+            return store.getters['general/footerItemsList']
+        },
+        footerLogosList() {
+            return store.getters['general/footerLogosList']
+        },
+        footerNetworksList() {
+            return store.getters['general/footerNetworksList']
+        },
     },
 }
 </script>

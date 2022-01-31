@@ -22,6 +22,7 @@
 
 <script>
 import Vuex from 'vuex'
+import axios from "axios";
 import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
@@ -38,7 +39,20 @@ export default {
             total: 0,
         },
         ready: {
+            ongletsList: false,
+            jumbotronsList: false,
+            footerItemsList: false,
+            footerLogosList: false,
+            footerNetworksList: false,
             activitiesList: false,
+            agencesList: false,
+            teamsList: false,
+            employeesList: false,
+            chantiersList: false,
+            articlesList: false,
+            contentsList: false,
+            productsList: false,
+            servicesContactsList: false,
         },
     }),
     components: {
@@ -52,9 +66,61 @@ export default {
         },
     },
     methods: {
+        storeOngletsList(ongletsList) {
+            store.dispatch('general/storeOngletsList', ongletsList)
+            this.ready.ongletsList = true
+        },
+        storeJumbotronsList(jumbotronsList) {
+            store.dispatch('general/storeJumbotronsList', jumbotronsList)
+            this.ready.jumbotronsList = true
+        },
+        storeFooterItemsList(footerItemsList) {
+            store.dispatch('general/storeFooterItemsList', footerItemsList)
+            this.ready.footerItemsList = true
+        },
+        storeFooterLogosList(footerLogosList) {
+            store.dispatch('general/storeFooterLogosList', footerLogosList)
+            this.ready.footerLogosList = true
+        },
+        storeFooterNetworksList(footerNetworksList) {
+            store.dispatch('general/storeFooterNetworksList', footerNetworksList)
+            this.ready.footerNetworksList = true
+        },
         storeActivitiesList(activitiesList) {
             store.dispatch('content/storeActivitiesList', activitiesList)
             this.ready.activitiesList = true
+        },
+        storeAgencesList(agencesList) {
+            store.dispatch('content/storeAgencesList', agencesList)
+            this.ready.agencesList = true
+        },
+        storeTeamsList(teamsList) {
+            store.dispatch('content/storeTeamsList', teamsList)
+            this.ready.teamsList = true
+        },
+        storeEmployeesList(employeesList) {
+            store.dispatch('content/storeEmployeesList', employeesList)
+            this.ready.employeesList = true
+        },
+        storeChantiersList(chantiersList) {
+            store.dispatch('content/storeChantiersList', chantiersList)
+            this.ready.chantiersList = true
+        },
+        storeArticlesList(articlesList) {
+            store.dispatch('content/storeArticlesList', articlesList)
+            this.ready.articlesList = true
+        },
+        storeContentsList(contentsList) {
+            store.dispatch('content/storeContentsList', contentsList)
+            this.ready.contentsList = true
+        },
+        storeProductsList(productsList) {
+            store.dispatch('content/storeProductsList', productsList)
+            this.ready.productsList = true
+        },
+        storeServicesContactsList(servicesContactsList) {
+            store.dispatch('content/storeServicesContactsList', servicesContactsList)
+            this.ready.servicesContactsList = true
         },
         isFullLoaded() {
             this.nbr.loaded = Object.values(this.ready).reduce((a, item) => a + item, 0)
@@ -80,8 +146,25 @@ export default {
     created: async function () {
         this.nbr.total = Object.keys(this.ready).length
 
+        axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
+        axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
+        axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
+        axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
+        axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
+        axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
+
+        await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
+        await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+
+        await axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
+        await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
         await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
-    }
+
+        await axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
+        await axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
+
+        await axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+    },
 }
 </script>
 

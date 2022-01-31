@@ -1,3 +1,7 @@
 export default {
-
+    ongletsList: state => state.ongletsList,
+    jumbotronsList: state => state.jumbotronsList,
+    footerItemsList: state => state.footerItemsList,
+    footerLogosList: state => state.footerLogosList,
+    footerNetworksList: state => state.footerNetworksList,
 }

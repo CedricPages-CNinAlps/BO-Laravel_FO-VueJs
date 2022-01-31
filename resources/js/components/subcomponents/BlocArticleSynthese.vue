@@ -1,9 +1,9 @@
 <template>
     <v-card class="mx-auto article-bloc" max-width="360" itemscope itemtype="https://schema.org/Article">
-        <v-img :src="img" :alt="alt" height="200px" itemprop="image"></v-img>
+        <v-img :src="article.img" :alt="article.alt" height="200px" itemprop="image"></v-img>
 
         <v-card-title>
-            <span itemprop="name">{{ title }}</span>
+            <span itemprop="name">{{ article.title }}</span>
         </v-card-title>
 
         <v-card-actions>
@@ -13,13 +13,13 @@
                 :to="{
                     name: 'article',
                     params: {
-                        id: id,
-                        title: title,
-                        content: content,
-                        abstract: abstract,
-                        img: img,
-                        alt: alt,
-                        urlSEO: urlSEO,
+                        id: article.id,
+                        title: article.title,
+                        content: article.content,
+                        abstract: article.abstract,
+                        img: article.img,
+                        alt: article.alt,
+                        urlSEO: article.urlSEO,
                     },
                 }"
             >
@@ -38,7 +38,7 @@
                 <v-divider></v-divider>
 
                 <v-card-text class="scroller" id="style">
-                    <span itemprop="abstract" v-html="abstract"></span>
+                    <span itemprop="abstract" v-html="article.abstract"></span>
                 </v-card-text>
             </div>
         </v-expand-transition>
@@ -49,13 +49,14 @@
 export default {
     name: 'BlocArticleSynthese',
     props: {
-        id: Number,
-        title: String,
-        abstract: String,
-        content: [String, Number, Symbol],
-        img: String,
-        alt: String,
-        urlSEO: String,
+        article: Object,
+        // id: Number,
+        // title: String,
+        // abstract: String,
+        // content: [String, Number, Symbol],
+        // img: String,
+        // alt: String,
+        // urlSEO: String,
     },
     data: () => ({
         show: false,

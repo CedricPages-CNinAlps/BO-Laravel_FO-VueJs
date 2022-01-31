@@ -53,10 +53,17 @@
 </template>
 
 <script>
+import store from "../../stores/app";
+
 export default {
     name: 'Slider',
     props: {
         products: Array,
+    },
+    computed: {
+        productsList() {
+            return store.getters['content/productsList']
+        },
     },
 }
 </script>

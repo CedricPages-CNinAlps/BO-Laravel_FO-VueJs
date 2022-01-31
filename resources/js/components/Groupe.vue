@@ -67,6 +67,7 @@ import BlocTeam from './subcomponents/BlocTeam'
 import LightJumbotron from './subcomponents/LightJumbotron'
 import { mapState } from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
+import store from "../stores/app";
 
 export default {
     name: 'Groupe',
@@ -75,7 +76,25 @@ export default {
         idPage: 2,
     }),
     computed: {
-        ...mapState(['jumbotronsList', 'agencesList', 'activitiesList', 'teamsList', 'employeesList', 'contentsList']),
+        // ...mapState(['jumbotronsList', 'agencesList', 'activitiesList', 'teamsList', 'employeesList', 'contentsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        agencesList() {
+            return store.getters['content/agencesList']
+        },
+        activitiesList() {
+            return store.getters['content/activitiesList']
+        },
+        teamsList() {
+            return store.getters['content/teamsList']
+        },
+        employeesList() {
+            return store.getters['content/employeesList']
+        },
     },
     created() {
         document.title = 'Groupe MO - Le Groupe MO'

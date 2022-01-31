@@ -19,16 +19,21 @@
                 :title="content.titre_h2"
             />
 
+<!--            <BlocArticleSynthese-->
+<!--                v-for="article in articlesList"-->
+<!--                :key="article.id"-->
+<!--                :title="article.name"-->
+<!--                :abstract="article.abstract"-->
+<!--                :content="article.content"-->
+<!--                :img="article.img"-->
+<!--                :alt="article.alt"-->
+<!--                :id="article.id"-->
+<!--                :urlSEO="article.urlSEO"-->
+<!--            />-->
             <BlocArticleSynthese
                 v-for="article in articlesList"
                 :key="article.id"
-                :title="article.name"
-                :abstract="article.abstract"
-                :content="article.content"
-                :img="article.img"
-                :alt="article.alt"
-                :id="article.id"
-                :url-s-e-o="article.urlSEO"
+                :article="article"
             />
 
             <BlocContent
@@ -47,6 +52,7 @@ import Jumbotron from './subcomponents/Jumbotron'
 import { mapState } from 'vuex'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 import BlocContent from './subcomponents/BlocContent'
+import store from "../stores/app";
 
 export default {
     name: 'Actualite',
@@ -55,7 +61,16 @@ export default {
         idPage: 4,
     }),
     computed: {
-        ...mapState(['jumbotronsList', 'articlesList', 'contentsList']),
+        // ...mapState(['jumbotronsList', 'articlesList', 'contentsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        articlesList() {
+            return store.getters['content/articlesList']
+        },
     },
     created() {
         document.title = 'Groupe MO - Notre actualité'

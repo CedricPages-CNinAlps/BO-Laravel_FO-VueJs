@@ -19,6 +19,7 @@
 <script>
 import JumbotronArticle from './subcomponents/JumbotronArticle'
 import { mapState } from 'vuex'
+import store from "../stores/app";
 
 export default {
     name: 'Article',
@@ -37,7 +38,10 @@ export default {
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.title)
     },
     computed: {
-        ...mapState(['articlesList']),
+        // ...mapState(['articlesList']),
+        articlesList() {
+            return store.getters['content/articlesList']
+        },
     },
 }
 </script>

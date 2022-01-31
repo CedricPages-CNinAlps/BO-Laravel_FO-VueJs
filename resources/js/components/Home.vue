@@ -25,16 +25,21 @@
         <LightJumbotron sub-title="Nos derniers actualité"/>
 
         <v-container class="section-articles">
+<!--            <BlocArticleSynthese-->
+<!--                v-for="article in sliderArticlesLimit"-->
+<!--                :key="article.id"-->
+<!--                :title="article.name"-->
+<!--                :abstract="article.abstract"-->
+<!--                :content="article.content"-->
+<!--                :img="article.img"-->
+<!--                :alt="article.alt"-->
+<!--                :id="article.id"-->
+<!--                :urlSEO="article.urlSEO"-->
+<!--            />-->
             <BlocArticleSynthese
                 v-for="article in sliderArticlesLimit"
                 :key="article.id"
-                :title="article.name"
-                :abstract="article.abstract"
-                :content="article.content"
-                :img="article.img"
-                :alt="article.alt"
-                :id="article.id"
-                :url-s-e-o="article.urlSEO"
+                :article="article"
             />
         </v-container>
 
@@ -65,6 +70,7 @@ import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 import Slider from './subcomponents/Slider'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
+import store from "../stores/app";
 
 export default {
     name: 'Home',
@@ -75,7 +81,19 @@ export default {
         limitArticle: 3,
     }),
     computed: {
-        ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList']),
+        // ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        productsList() {
+            return store.getters['content/productsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        articlesList() {
+            return store.getters['content/articlesList']
+        },
         sliderProductsLimit() {
             // return this.productsList
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
