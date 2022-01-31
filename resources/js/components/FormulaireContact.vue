@@ -250,9 +250,9 @@
 
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
-import {mapState} from 'vuex'
 import FormMixin from '../FormMixin'
 import BlocContent from './subcomponents/BlocContent'
+import store from "../stores/app";
 
 export default {
     name: 'FormulaireContact',
@@ -277,7 +277,15 @@ export default {
         selectRules: [v => !!v || 'Merci de selectionner une valeur'],
     }),
     computed: {
-        ...mapState(['jumbotronsList', 'servicesContactsList', 'contentsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        servicesContactsList() {
+            return store.getters['content/servicesContactsList']
+        },
     },
     methods: {
         reset() {
@@ -286,14 +294,10 @@ export default {
         selectServices() {
             return this.servicesContactsList.map(service => service.name)
         },
-        // selectAffirmations() {
-        //     return this.servicesContactsList.map(affirm => affirm.affirmation)
-        // },
         selectAffirmationsBis() {
             let affirmationsList = this.servicesContactsList.filter(affirm =>
                 affirm.name === this.fields.service
             )
-
             return affirmationsList.map(element => element.affirmation)
         }
     },

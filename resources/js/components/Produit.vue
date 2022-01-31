@@ -1,10 +1,8 @@
 <template>
     <div class="product-pages">
-        <v-container class="mx-auto my-12 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
-            <h1 class="text-center title-product">
-                <span itemprop="name">{{ product.name }}</span>
-            </h1>
+        <JumbotronProduct class="title-article" :productName="product.name" :productBrand="product.brand"/>
 
+        <v-container class="mx-auto my-12 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
             <h3 class="my-4 text-center title-brand">
                 <span itemprop="brand">Marque : {{ product.brand }}</span>
             </h3>
@@ -93,10 +91,11 @@
 
 <script>
 import LightJumbotron from './subcomponents/LightJumbotron'
+import JumbotronProduct from "./subcomponents/JumbotronProduct";
 
 export default {
     name: 'Produit',
-    components: {LightJumbotron},
+    components: {JumbotronProduct, LightJumbotron},
     created() {
         this.product = this.$route.params.product
         this.items = [

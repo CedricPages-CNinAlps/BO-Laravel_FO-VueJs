@@ -22,13 +22,7 @@
             <BlocArticleSynthese
                 v-for="article in articlesList"
                 :key="article.id"
-                :title="article.name"
-                :abstract="article.abstract"
-                :content="article.content"
-                :img="article.img"
-                :alt="article.alt"
-                :id="article.id"
-                :url-s-e-o="article.urlSEO"
+                :article="article"
             />
 
             <BlocContent
@@ -44,9 +38,9 @@
 
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
-import { mapState } from 'vuex'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 import BlocContent from './subcomponents/BlocContent'
+import store from "../stores/app";
 
 export default {
     name: 'Actualite',
@@ -54,14 +48,16 @@ export default {
     data: () => ({
         idPage: 4,
     }),
-    // beforeCreate() {
-    //     this.$store.dispatch('loadJumbotronsList');
-    //         this.$store.dispatch('loadArticlesList');
-    //     this.$store.dispatch('loadContentsList');
-    //
-    // },
     computed: {
-        ...mapState(['jumbotronsList', 'articlesList', 'contentsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        articlesList() {
+            return store.getters['content/articlesList']
+        },
     },
     created() {
         document.title = 'Groupe MO - Notre actualité'

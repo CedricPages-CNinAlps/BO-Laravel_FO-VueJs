@@ -45,10 +45,10 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 import Jumbotron from './subcomponents/Jumbotron'
 import BlocProduit from './subcomponents/BlocProduit'
+import store from "../stores/app";
 
 export default {
     name: 'Catalogue',
@@ -57,7 +57,15 @@ export default {
         idPage: 3,
     }),
     computed: {
-        ...mapState(['jumbotronsList', 'contentsList', 'productsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        productsList() {
+            return store.getters['content/productsList']
+        },
     },
     created() {
         document.title = 'Groupe MO - Catalogue'

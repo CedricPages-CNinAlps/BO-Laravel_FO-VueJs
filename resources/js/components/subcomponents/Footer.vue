@@ -47,16 +47,21 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import store from "../../stores/app";
 
 export default {
     name: 'Footer',
-    mounted() {
-        this.$store.dispatch('loadFooterItemsList'), this.$store.dispatch('loadFooterLogosList'), this.$store.dispatch('loadFooterNetworksList')
-    },
     computed: {
-        ...mapState(['footerItemsList', 'footerLogosList', 'footerNetworksList']),
-    },
+            footerItemsList() {
+                return store.getters['general/footerItemsList']
+            },
+            footerLogosList() {
+                return store.getters['general/footerLogosList']
+            },
+            footerNetworksList() {
+                return store.getters['general/footerNetworksList']
+            },
+        },
 }
 </script>
 

@@ -25,16 +25,21 @@
         <LightJumbotron sub-title="Nos derniers actualité"/>
 
         <v-container class="section-articles">
+<!--            <BlocArticleSynthese-->
+<!--                v-for="article in sliderArticlesLimit"-->
+<!--                :key="article.id"-->
+<!--                :title="article.name"-->
+<!--                :abstract="article.abstract"-->
+<!--                :content="article.content"-->
+<!--                :img="article.img"-->
+<!--                :alt="article.alt"-->
+<!--                :id="article.id"-->
+<!--                :urlSEO="article.urlSEO"-->
+<!--            />-->
             <BlocArticleSynthese
                 v-for="article in sliderArticlesLimit"
                 :key="article.id"
-                :title="article.name"
-                :abstract="article.abstract"
-                :content="article.content"
-                :img="article.img"
-                :alt="article.alt"
-                :id="article.id"
-                :url-s-e-o="article.urlSEO"
+                :article="article"
             />
         </v-container>
 
@@ -61,10 +66,10 @@
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
 import LightJumbotron from './subcomponents/LightJumbotron'
-import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 import Slider from './subcomponents/Slider'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
+import store from "../stores/app";
 
 export default {
     name: 'Home',
@@ -74,16 +79,19 @@ export default {
         limitSlider: 6,
         limitArticle: 3,
     }),
-    // created: async function () {
-    //     await axios.get(this.api_uri + 'trans').then(response => this.store.dispatch('general/updateI18n', i18n))
-
-    //     this.$store.dispatch('loadJumbotronsList');
-    //     this.$store.dispatch('loadContentsList');
-    //     this.$store.dispatch('loadArticlesList');
-    //     this.$store.dispatch('loadProductsList');
-    // },
     computed: {
-        ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        productsList() {
+            return store.getters['content/productsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        articlesList() {
+            return store.getters['content/articlesList']
+        },
         sliderProductsLimit() {
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
         },

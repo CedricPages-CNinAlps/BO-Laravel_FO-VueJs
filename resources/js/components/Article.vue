@@ -1,13 +1,13 @@
 <template>
     <div class="article" itemscope itemtype="https://schema.org/Article">
-        <JumbotronArticle :article-title="title" :img="img" :alt="alt" itemprop="image"/>
+        <JumbotronArticle class="title-article" :article-title="article.name" :img="article.img" :alt="article.alt" itemprop="image"/>
 
         <v-container class="article">
             <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
                 <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité </v-btn>
             </router-link>
 
-            <section class="content-article" v-html="content" itemprop="text"></section>
+            <section class="content-article" v-html="article.content" itemprop="text"></section>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
                 <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité </v-btn>
@@ -18,35 +18,30 @@
 
 <script>
 import JumbotronArticle from './subcomponents/JumbotronArticle'
-import { mapState } from 'vuex'
+import store from "../stores/app";
 
 export default {
     name: 'Article',
     components: { JumbotronArticle },
     created() {
-        this.id = this.$route.params.id
-        this.title = this.$route.params.title
-        this.abstract = this.$route.params.abstract
-        this.content = this.$route.params.content
-        this.img = this.$route.params.img
-        this.alt = this.$route.params.alt
-        this.urlSEO = this.$route.params.urlSEO
-        document.title = 'Groupe MO - ' + this.title
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.title )
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.title + ' : ' + this.abstract)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.title)
-    },
-    mounted() {
-        this.$store.dispatch('loadArticlesList')
+        this.article = this.$route.params.article
+
+        document.title = 'Groupe MO - ' + this.article.title
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.article.title )
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.article.title + ' : ' + this.article.abstract)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.article.title)
     },
     computed: {
-        ...mapState(['articlesList']),
+        articlesList() {
+            return store.getters['content/articlesList']
+        },
     },
 }
 </script>
 
 <style lang="scss" scoped>
 .article {
+
     H2 {
         padding-top: 20px;
         padding-bottom: 20px;
@@ -67,5 +62,13 @@ export default {
     .detail {
         text-decoration: none;
     }
+
+    @media (max-width: 768px) {
+        .title-article {
+            font-size: 2rem !important;
+            line-height: 2.5rem !important;
+        }
+    }
+
 }
 </style>

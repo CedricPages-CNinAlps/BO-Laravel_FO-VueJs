@@ -11,7 +11,7 @@ class ActivityController extends Controller
     public function create()
     {
         $activityAdd = Activity::draft();
-        return view('contents.activity.addActivity', compact( 'activityAdd'));
+        return view('contents.activity.addActivity', compact('activityAdd'));
     }
 
     // Méthode de confirmation de suppression
@@ -43,12 +43,12 @@ class ActivityController extends Controller
     {
         $query = $request->all();
 
-        $activities = Activity::orderBy('id','asc')
+        $activities = Activity::orderBy('id', 'asc')
             ->when($request->queryName, function ($query, $queryName) {
-                return $query->where('name', 'like', '%'.$queryName.'%');
+                return $query->where('name', 'like', '%' . $queryName . '%');
             })
             ->when($request->queryDescription, function ($query, $queryDescription) {
-                return $query->where('description', 'like', '%'.$queryDescription.'%');
+                return $query->where('description', 'like', '%' . $queryDescription . '%');
             })
             ->paginate(5);
 
@@ -76,11 +76,12 @@ class ActivityController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateActivity              = Activity::find($id);
-        $updateActivity->name        = $request->input('name');
+        $updateActivity = Activity::find($id);
+        $updateActivity->name = $request->input('name');
         $updateActivity->description = $request->input('description');
         $updateActivity->save();
 
-        return view('contents.activity.editedActivity',  compact('updateActivity'));
+        return view('contents.activity.editedActivity', compact('updateActivity'));
     }
+
 }

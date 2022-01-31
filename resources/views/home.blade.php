@@ -42,7 +42,7 @@
     <!-- FIN DU CODE CNIL -->
         /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
     _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
-    _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr/*"]);
+    // _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr"]);
     (function () {
         var u = "//matomo.groupe-mo.fr/";
         var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];

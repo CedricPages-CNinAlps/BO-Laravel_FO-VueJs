@@ -67,8 +67,8 @@ import BlocAgenceDetail from './subcomponents/BlocAgenceDetail'
 import BlocMap from './subcomponents/BlocMap'
 import Jumbotron from './subcomponents/Jumbotron'
 import LightJumbotron from './subcomponents/LightJumbotron'
-import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
+import store from "../stores/app";
 
 export default {
     name: 'Agences',
@@ -76,14 +76,19 @@ export default {
     data: () => ({
         idPage: 5,
     }),
-    beforeCreate() {
-        this.$store.dispatch('loadJumbotronsList');
-            this.$store.dispatch('loadAgencesList');
-            this.$store.dispatch('loadChantiersList');
-        this.$store.dispatch('loadContentsList');
-    },
     computed: {
-        ...mapState(['jumbotronsList', 'agencesList', 'chantiersList', 'contentsList']),
+        jumbotronsList() {
+            return store.getters['general/jumbotronsList']
+        },
+        contentsList() {
+            return store.getters['content/contentsList']
+        },
+        agencesList() {
+            return store.getters['content/agencesList']
+        },
+        chantiersList() {
+            return store.getters['content/chantiersList']
+        },
     },
     created() {
         document.title = 'Groupe MO - Nos agences'

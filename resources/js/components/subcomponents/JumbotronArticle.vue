@@ -31,6 +31,8 @@ export default {
 
     .title {
         padding-bottom: 20px;
+        font-size: 4rem;
+        line-height: 5rem;
     }
 
     .img {
@@ -47,15 +49,14 @@ export default {
 
     @media (max-width: 768px) {
         h1 {
-            font-size: 3rem !important;
-            line-height: 3rem !important;
+            font-size: 2rem !important;
+            line-height: 2.5rem !important;
         }
 
         .img {
             height: 200px;
         }
     }
-
 
 }
 </style>

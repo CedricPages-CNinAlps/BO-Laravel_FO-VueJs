@@ -1,9 +1,9 @@
 <template>
     <v-card class="mx-auto article-bloc" max-width="360" itemscope itemtype="https://schema.org/Article">
-        <v-img :src="img" :alt="alt" height="200px" itemprop="image"></v-img>
+        <v-img :src="article.img" :alt="article.alt" height="200px" itemprop="image"></v-img>
 
         <v-card-title>
-            <span itemprop="name">{{ title }}</span>
+            <span itemprop="name">{{ article.name }}</span>
         </v-card-title>
 
         <v-card-actions>
@@ -13,23 +13,20 @@
                 :to="{
                     name: 'article',
                     params: {
-                        id: id,
-                        title: title,
-                        content: content,
-                        abstract: abstract,
-                        img: img,
-                        alt: alt,
-                        urlSEO: urlSEO,
+                        id: article.id,
+                        urlSEO: article.urlSEO,
+                        article: article
                     },
                 }"
             >
-                <v-btn class="btn-lire" color="#079e39" text> Lire </v-btn>
+                <v-btn class="btn-lire" color="#079e39" text> Lire</v-btn>
             </router-link>
 
             <v-spacer></v-spacer>
 
             <v-btn text color="orange lighten-2" @click="show = !show"
-                >Résumé<v-icon>{{ show ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+            >Résumé
+                <v-icon>{{ show ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
             </v-btn>
         </v-card-actions>
 
@@ -38,7 +35,7 @@
                 <v-divider></v-divider>
 
                 <v-card-text class="scroller" id="style">
-                    <span itemprop="abstract" v-html="abstract"></span>
+                    <span itemprop="abstract" v-html="article.abstract"></span>
                 </v-card-text>
             </div>
         </v-expand-transition>
@@ -49,13 +46,7 @@
 export default {
     name: 'BlocArticleSynthese',
     props: {
-        id: Number,
-        title: String,
-        abstract: String,
-        content: [String, Number, Symbol],
-        img: String,
-        alt: String,
-        urlSEO: String,
+        article: Object,
     },
     data: () => ({
         show: false,

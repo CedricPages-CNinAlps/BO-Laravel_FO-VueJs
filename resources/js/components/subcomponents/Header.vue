@@ -5,7 +5,8 @@
             <v-row no-gutters itemscope itemtype="https://schema.org/Brand">
                 <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                 <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
-                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain src="/assets/logos/Groupe_MO.png"
+                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
+                           src="/assets/logos/Groupe_MO.png"
                            transition="scale-transition"/>
                 </router-link>
                 <!--                </v-col>-->
@@ -50,94 +51,72 @@
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-            <v-dialog class="dial-menu" v-model="drawer" transition="dialog-bottom-transition center" style="width: 370px !important;">
-                <v-card v-on="scope" style="width: 370px !important">
+        <v-dialog class="dial-menu" v-model="drawer" transition="dialog-bottom-transition center"
+                  style="width: 370px !important;">
+            <v-card v-on="scope" style="width: 370px !important">
 
-                    <v-row
-                        class="pa-6"
-                    >
-                        <v-spacer></v-spacer>
-                        <router-link to="/" class="logo-mobile">
-                            <v-img
-                                @click.native="drawer = !drawer"
-                                alt="Groupe MO Logo" class="shrink"
-                                contain src="/assets/logos/Groupe_MO.png"
-                                transition="scale-transition" width="100"></v-img>
-                        </router-link>
-                        <v-spacer></v-spacer>
-                    </v-row>
+                <v-row
+                    class="pa-6"
+                >
+                    <v-spacer></v-spacer>
+                    <router-link to="/" class="logo-mobile">
+                        <v-img
+                            @click.native="drawer = !drawer"
+                            alt="Groupe MO Logo" class="shrink"
+                            contain src="/assets/logos/Groupe_MO.png"
+                            transition="scale-transition" width="100"></v-img>
+                    </router-link>
+                    <v-spacer></v-spacer>
+                </v-row>
 
-                    <v-list style="display: grid; justify-content: center">
-                        <v-list-item-title style="width: 320px !important">
-                            <v-list-item-content>
-                                <v-btn style="margin-bottom: 20px"
-                                    color="light"
-                                       @click.native="drawer = !drawer"
-                                       v-for="tab in ongletsList"
-                                       :key="tab.id"
-                                       :to="tab.route">
-                                    <v-icon
-                                        right
-                                        color="#079e39"
-                                        class="pr-5"
-                                    >
-                                        {{ tab.icon }}
-                                    </v-icon>
-                                    {{ tab.onglet }}
-                                    <!--                    <span>Sign Out</span>-->
-                                </v-btn>
-                            </v-list-item-content>
-                        </v-list-item-title>
-                    </v-list>
-                </v-card>
-            </v-dialog>
+                <v-list style="display: grid; justify-content: center">
+                    <v-list-item-title style="width: 320px !important">
+                        <v-list-item-content>
+                            <v-btn style="margin-bottom: 20px"
+                                   color="light"
+                                   @click.native="drawer = !drawer"
+                                   v-for="tab in ongletsList"
+                                   :key="tab.id"
+                                   :to="tab.route">
+                                <v-icon
+                                    right
+                                    color="#079e39"
+                                    class="pr-5"
+                                >
+                                    {{ tab.icon }}
+                                </v-icon>
+                                {{ tab.onglet }}
+                                <!--                    <span>Sign Out</span>-->
+                            </v-btn>
+                        </v-list-item-content>
+                    </v-list-item-title>
+                </v-list>
+            </v-card>
+        </v-dialog>
 
-<!--        </v-toolbar>-->
+        <!--        </v-toolbar>-->
 
     </div>
 </template>
 
 <script>
-import {mapState} from 'vuex'
 import '@mdi/font/css/materialdesignicons.css'
+import store from "../../stores/app";
 
 export default {
     name: 'Header',
     data: () => ({
-        // ongletsList: {},
         drawer: false,
         scope: '',
         icons: {
             iconfont: 'mdi', // default - only for display purposes
         },
     }),
-    mounted() {
-        this.$store.dispatch('loadOngletsList')
-    },
     computed: {
-        ...mapState(['ongletsList']),
+        ongletsList() {
+            return store.getters['general/ongletsList']
+        },
     },
-    // created() {
-    //     ongletsList.forEach(item => {
-    //         let $onglet = item['onglet']
-    //         return $onglet
-    //     })
-    //
-    //     document.title = this.$onglet
-    //     document.querySelector('meta[name="title"]').setAttribute('content', this.$onglet)
-    //     document.querySelector('meta[name="description"]').setAttribute('content', 'description ' + this.$onglet)
-    //     document.querySelector('meta[name="keywords"]').setAttribute('content', '')
-    // }
-    // created() {
-    //     axios.all([
-    //         axios.get('http://127.0.0.1:8000/ongletsList')
-    //     ])
-    //         .then(
-    //             axios.spread((ongletsListResponse) => {
-    //                 this.ongletsList = ongletsListResponse.data;
-    //             })
-    //         )
-    // },
 }
 </script>
 
@@ -184,7 +163,7 @@ export default {
     display: none;
 }
 
-#app > div.v-dialog__content.v-dialog__content--active > div{
+#app > div.v-dialog__content.v-dialog__content--active > div {
     display: contents !important;
 }
 

@@ -53,6 +53,8 @@
 </template>
 
 <script>
+import store from "../../stores/app";
+
 export default {
     name: 'Slider',
     props: {
