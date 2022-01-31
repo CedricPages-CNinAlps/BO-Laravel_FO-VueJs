@@ -45,7 +45,6 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 import Jumbotron from './subcomponents/Jumbotron'
 import BlocProduit from './subcomponents/BlocProduit'
@@ -58,7 +57,6 @@ export default {
         idPage: 3,
     }),
     computed: {
-        // ...mapState(['jumbotronsList', 'contentsList', 'productsList']),
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
         },

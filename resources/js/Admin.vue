@@ -21,7 +21,6 @@
 </template>
 
 <script>
-import Vuex from 'vuex'
 import axios from "axios";
 import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
@@ -148,13 +147,14 @@ export default {
 
         axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
         axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-        axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
-        axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
-        axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
         axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
 
         await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
         await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+
+        await axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
+        await axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
+        await axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
 
         await axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
         await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))

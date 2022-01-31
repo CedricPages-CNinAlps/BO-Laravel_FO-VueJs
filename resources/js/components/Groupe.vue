@@ -65,7 +65,6 @@ import BlocAgence from './subcomponents/BlocAgence'
 import BlocActivity from './subcomponents/BlocActivity'
 import BlocTeam from './subcomponents/BlocTeam'
 import LightJumbotron from './subcomponents/LightJumbotron'
-import { mapState } from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
 
@@ -76,7 +75,6 @@ export default {
         idPage: 2,
     }),
     computed: {
-        // ...mapState(['jumbotronsList', 'agencesList', 'activitiesList', 'teamsList', 'employeesList', 'contentsList']),
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
         },

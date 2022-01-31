@@ -100,14 +100,12 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
 import '@mdi/font/css/materialdesignicons.css'
 import store from "../../stores/app";
 
 export default {
     name: 'Header',
     data: () => ({
-        // ongletsList: {},
         drawer: false,
         scope: '',
         icons: {
@@ -115,7 +113,6 @@ export default {
         },
     }),
     computed: {
-        // ...mapState(['ongletsList']),
         ongletsList() {
             return store.getters['general/ongletsList']
         },

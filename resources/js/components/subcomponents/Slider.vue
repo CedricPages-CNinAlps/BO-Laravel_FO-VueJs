@@ -60,11 +60,6 @@ export default {
     props: {
         products: Array,
     },
-    computed: {
-        productsList() {
-            return store.getters['content/productsList']
-        },
-    },
 }
 </script>
 

@@ -19,17 +19,6 @@
                 :title="content.titre_h2"
             />
 
-<!--            <BlocArticleSynthese-->
-<!--                v-for="article in articlesList"-->
-<!--                :key="article.id"-->
-<!--                :title="article.name"-->
-<!--                :abstract="article.abstract"-->
-<!--                :content="article.content"-->
-<!--                :img="article.img"-->
-<!--                :alt="article.alt"-->
-<!--                :id="article.id"-->
-<!--                :urlSEO="article.urlSEO"-->
-<!--            />-->
             <BlocArticleSynthese
                 v-for="article in articlesList"
                 :key="article.id"
@@ -49,7 +38,6 @@
 
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
-import { mapState } from 'vuex'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
@@ -61,7 +49,6 @@ export default {
         idPage: 4,
     }),
     computed: {
-        // ...mapState(['jumbotronsList', 'articlesList', 'contentsList']),
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
         },

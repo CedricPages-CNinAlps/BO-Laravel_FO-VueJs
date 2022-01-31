@@ -3,7 +3,7 @@
         <v-img :src="article.img" :alt="article.alt" height="200px" itemprop="image"></v-img>
 
         <v-card-title>
-            <span itemprop="name">{{ article.title }}</span>
+            <span itemprop="name">{{ article.name }}</span>
         </v-card-title>
 
         <v-card-actions>
@@ -14,22 +14,19 @@
                     name: 'article',
                     params: {
                         id: article.id,
-                        title: article.title,
-                        content: article.content,
-                        abstract: article.abstract,
-                        img: article.img,
-                        alt: article.alt,
                         urlSEO: article.urlSEO,
+                        article: article
                     },
                 }"
             >
-                <v-btn class="btn-lire" color="#079e39" text> Lire </v-btn>
+                <v-btn class="btn-lire" color="#079e39" text> Lire</v-btn>
             </router-link>
 
             <v-spacer></v-spacer>
 
             <v-btn text color="orange lighten-2" @click="show = !show"
-                >Résumé<v-icon>{{ show ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+            >Résumé
+                <v-icon>{{ show ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
             </v-btn>
         </v-card-actions>
 
@@ -50,13 +47,6 @@ export default {
     name: 'BlocArticleSynthese',
     props: {
         article: Object,
-        // id: Number,
-        // title: String,
-        // abstract: String,
-        // content: [String, Number, Symbol],
-        // img: String,
-        // alt: String,
-        // urlSEO: String,
     },
     data: () => ({
         show: false,

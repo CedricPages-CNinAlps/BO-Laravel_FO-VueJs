@@ -66,7 +66,6 @@
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
 import LightJumbotron from './subcomponents/LightJumbotron'
-import {mapState} from 'vuex'
 import BlocContent from './subcomponents/BlocContent'
 import Slider from './subcomponents/Slider'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
@@ -81,7 +80,6 @@ export default {
         limitArticle: 3,
     }),
     computed: {
-        // ...mapState(['jumbotronsList', 'contentsList', 'articlesList', 'productsList']),
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
         },
@@ -95,11 +93,9 @@ export default {
             return store.getters['content/articlesList']
         },
         sliderProductsLimit() {
-            // return this.productsList
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
         },
         sliderArticlesLimit() {
-            // return this.articlesList
             return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
         },
     },

@@ -86,7 +86,6 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
 import store from "../../stores/app";
 
 export default {
@@ -96,7 +95,6 @@ export default {
         showRGPD: false,
     }),
     computed: {
-        // ...mapState(['footerItemsList', 'footerLogosList', 'footerNetworksList']),
         footerItemsList() {
             return store.getters['general/footerItemsList']
         },
