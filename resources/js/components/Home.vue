@@ -90,10 +90,6 @@ export default {
         document.querySelector('meta[name="title"]').setAttribute('content', 'Accueil Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe MO, retouvez notre histoire, nos meilleurs produits et offres, notre actualité, nous agences sur la région Auvergne-Rhône-Aples et comment nous contacter pour prendre un café avec nous.')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Accueil, Groupe MO')
-        //     this.$store.dispatch('loadJumbotronsList');
-        //     this.$store.dispatch('loadContentsList');
-        //     this.$store.dispatch('loadArticlesList');
-        //     this.$store.dispatch('loadProductsList');
     }
 }
 </script>

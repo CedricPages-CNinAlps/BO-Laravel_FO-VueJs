@@ -3,7 +3,57 @@ import Vue from 'vue'
 Vue.config.devtools = 'production' !== process.env.MIX_APP_ENV
 Vue.config.productionTip = false
 
-import axios from 'axios'
+// import axios from 'axios'
+window.axios = require('axios')
+window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
+/**
+ * Next we will register the request interceptor and response interceptor.
+ */
+// Set a getter/setter and listerner to the window.
+window.ajaxRunning = {
+    nbrInternal: 0,
+    nbrListener: function (val) {},
+    set nbr(val) {
+        if (val < 0) {
+            val = 0
+        }
+        this.nbrInternal = val
+        this.nbrListener(val)
+    },
+    get nbr() {
+        return this.nbrInternal
+    },
+    registerListener: function (listener) {
+        this.nbrListener = listener
+    },
+}
+
+// Add a request interceptor
+axios.interceptors.request.use(
+    function (config) {
+        window.ajaxRunning.nbr++
+
+        return config
+    },
+    function (error) {
+        return Promise.reject(error)
+    }
+)
+
+// Add a response interceptor
+axios.interceptors.response.use(
+    function (response) {
+        window.ajaxRunning.nbr--
+
+        return response
+    },
+    function (error) {
+        window.ajaxRunning.nbr--
+
+        return Promise.reject(error)
+    }
+)
+
 import VueRouter from 'vue-router'
 import Vuex, {mapState} from 'vuex'
 import vuetify from '../../src/plugins/vuetify'
@@ -11,20 +61,6 @@ import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
 import '@mdi/font/css/materialdesignicons.css'
 import 'leaflet/dist/leaflet.css'
-// import StoreJumbotronsList from "./stores/storeJumbotronsList";
-// import StoreArticlesList from "./stores/storeArticlesList";
-// import StoreContentsList from "./stores/storeContentsList";
-// import StoreEmployeesList from "./stores/storeEmployeesList";
-// import StoreChantiersList from "./stores/storeChantiersList";
-// import StoreFooterItemsList from "./stores/storeFooterItemsList";
-// import StoreFooterLogosList from "./stores/storeFooterLogosList";
-// import StoreFooterNetworksList from "./stores/storeFooterNetworksList";
-// import StoreProductsList from "./stores/storeProductsList";
-// import StoreServicesContactsList from "./stores/storeServicesContactsList";
-// import StoreTeamsList from "./stores/storeTeamsList";
-// import StoreActivitiesList from "./stores/storeActivitiesList";
-// import StoreAgencesList from "./stores/storeAgencesList";
-// import StoreOngletsList from "./stores/storeOngletsList";
 
 window.Vue = require('vue').default
 Vue.use(VueRouter)
@@ -49,27 +85,11 @@ const router = new VueRouter({
 })
 
 const store = new Vuex.Store({
-    // modules: {
-    //     StoreJumbotronsList,
-    //     StoreArticlesList,
-    //     StoreContentsList,
-    //     StoreEmployeesList,
-    //     StoreChantiersList,
-    //     StoreFooterItemsList,
-    //     StoreFooterLogosList,
-    //     StoreFooterNetworksList,
-    //     StoreProductsList,
-    //     StoreServicesContactsList,
-    //     StoreTeamsList,
-    //     StoreActivitiesList,
-    //     StoreAgencesList,
-    //     StoreOngletsList,
-    // },
     state: {
         ongletsList: [],
         jumbotronsList: [],
         agencesList: [],
-        activitiesList: [],
+        // activitiesList: [],
         teamsList: [],
         employeesList: [],
         chantiersList: [],
@@ -91,9 +111,9 @@ const store = new Vuex.Store({
         SET_AGENCES_LIST(state, agencesList) {
             this.state.agencesList = agencesList
         },
-        SET_ACTIVITIES_LIST(state, activitiesList) {
-            this.state.activitiesList = activitiesList
-        },
+        // SET_ACTIVITIES_LIST(state, activitiesList) {
+        //     this.state.activitiesList = activitiesList
+        // },
         SET_TEAMS_LIST(state, teamsList) {
             this.state.teamsList = teamsList
         },
@@ -144,12 +164,12 @@ const store = new Vuex.Store({
                 commit('SET_AGENCES_LIST', agencesList)
             })
         },
-        loadActivitiesList({ commit }) {
-            axios.get(process.env.MIX_APP_URL + '/activitiesList').then(activitiesListResponse => {
-                let activitiesList = activitiesListResponse.data
-                commit('SET_ACTIVITIES_LIST', activitiesList)
-            })
-        },
+        // loadActivitiesList({ commit }) {
+        //     axios.get(process.env.MIX_APP_URL + '/activitiesList').then(activitiesListResponse => {
+        //         let activitiesList = activitiesListResponse.data
+        //         commit('SET_ACTIVITIES_LIST', activitiesList)
+        //     })
+        // },
         loadTeamsList({ commit }) {
             axios.get(process.env.MIX_APP_URL + '/teamsList').then(teamsListResponse => {
                 let teamsList = teamsListResponse.data
@@ -241,23 +261,25 @@ const app = new Vue({
     el: '#app',
     vuetify,
     router,
-    store,
-    created() {
+    // store,
+    mounted() {
         this.$matomo
-        this.$store.dispatch('loadJumbotronsList')
-        this.$store.dispatch('loadContentsList')
-        this.$store.dispatch('loadArticlesList')
-        this.$store.dispatch('loadProductsList')
-        this.$store.dispatch('loadAgencesList')
-        this.$store.dispatch('loadActivitiesList')
-        this.$store.dispatch('loadTeamsList')
-        this.$store.dispatch('loadEmployeesList')
-        this.$store.dispatch('loadChantiersList')
-        this.$store.dispatch('loadServicesContactsList')
-        this.$store.dispatch('loadOngletsList')
-        this.$store.dispatch('loadFooterItemsList')
-        this.$store.dispatch('loadFooterLogosList')
-        this.$store.dispatch('loadFooterNetworksList')
     },
+    // created(){
+    //     this.$store.dispatch('loadJumbotronsList')
+    //     this.$store.dispatch('loadContentsList')
+    //     this.$store.dispatch('loadArticlesList')
+    //     this.$store.dispatch('loadProductsList')
+    //     this.$store.dispatch('loadAgencesList')
+    //     this.$store.dispatch('loadActivitiesList')
+    //     this.$store.dispatch('loadTeamsList')
+    //     this.$store.dispatch('loadEmployeesList')
+    //     this.$store.dispatch('loadChantiersList')
+    //     this.$store.dispatch('loadServicesContactsList')
+    //     this.$store.dispatch('loadOngletsList')
+    //     this.$store.dispatch('loadFooterItemsList')
+    //     this.$store.dispatch('loadFooterLogosList')
+    //     this.$store.dispatch('loadFooterNetworksList')
+    // },
     render: h => h(require('./Admin.vue').default),
 });

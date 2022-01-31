@@ -21,19 +21,50 @@
 </template>
 
 <script>
+import Vuex from 'vuex'
+import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
 import '@mdi/font/css/materialdesignicons.css'
 
 export default {
+    store,
     data: () => ({
-        fab: false
+        fab: false,
+        api_uri: process.env.MIX_APP_URL + '/',
+        loaded: false,
+        nbr: {
+            loaded: 0,
+            total: 0,
+        },
+        ready: {
+            activitiesList: false,
+        },
     }),
     components: {
         MenuHeader,
         FooterNew,
     },
+    watch: {
+        ready: {
+            deep: true,
+            handler: 'isFullLoaded',
+        },
+    },
     methods: {
+        storeActivitiesList(activitiesList) {
+            store.dispatch('content/storeActivitiesList', activitiesList)
+            this.ready.activitiesList = true
+        },
+        isFullLoaded() {
+            this.nbr.loaded = Object.values(this.ready).reduce((a, item) => a + item, 0)
+
+            if (this.nbr.loaded === this.nbr.total) {
+                this.loaded = true
+            } else {
+                this.loaded = false
+            }
+        },
         onScroll(e) {
             if (typeof window === 'undefined') return
             const top = window.pageYOffset || e.target.scrollTop || 0
@@ -45,6 +76,11 @@ export default {
     },
     mounted() {
         window._paq.push(['trackPageView'])
+    },
+    created: async function () {
+        this.nbr.total = Object.keys(this.ready).length
+
+        await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
     }
 }
 </script>
