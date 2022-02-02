@@ -48,31 +48,31 @@ class ContactController extends Controller
                     $message->subject($request->subject);
                 }
 
-                if (('Agence CMO' === $request->agences) && ($request->service === 'Commercial')) {
+                if (('Agence CMO - Grenoble' === $request->agences) && ($request->service === 'Commercial')) {
                     $message->bcc('magasin@cmo38.fr', 'Service commercial CMO');
                 }
-                elseif (('Agence CMO' === $request->agences) && ($request->service === 'SAV')) {
+                elseif (('Agence CMO - Grenoble' === $request->agences) && ($request->service === 'SAV')) {
                     $message->bcc('sav@cmo38.fr', 'Service SAV CMO');
                 }
-                elseif (('Agence CMO' === $request->agences) && ($request->service === 'Administration')) {
+                elseif (('Agence CMO - Grenoble' === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc('client@groupe-mo.fr', 'Service administratif CMO');
                 }
-                elseif (('Agence DMO' === $request->agences) && ($request->service === 'Commercial')) {
+                elseif (('Agence DMO - Chambéry' === $request->agences) && ($request->service === 'Commercial')) {
                     $message->bcc('magasin@dmo73.fr', 'Service commercial DMO');
                 }
-                elseif (('Agence DMO' === $request->agences) && ($request->service === 'SAV')) {
+                elseif (('Agence DMO - Chambéry' === $request->agences) && ($request->service === 'SAV')) {
                     $message->bcc('sav@dmo73.fr', 'Service SAV DMO');
                 }
-                elseif (('Agence DMO' === $request->agences) && ($request->service === 'Administration')) {
+                elseif (('Agence DMO - Chambéry' === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc('client@groupe-mo.fr', 'Service administratif DMO');
                 }
-                elseif (('Agence EMO' === $request->agences) && ($request->service === 'Commercial')) {
+                elseif (('Agence EMO - Nord Isère' === $request->agences) && ($request->service === 'Commercial')) {
                     $message->bcc('magasin@emo38.fr', 'Service commercial EMO');
                 }
-                elseif (('Agence EMO' === $request->agences) && ($request->service === 'SAV')) {
+                elseif (('Agence EMO - Nord Isère' === $request->agences) && ($request->service === 'SAV')) {
                     $message->bcc('sav@cmo38.fr', 'Service SAV EMO');
                 }
-                elseif (('Agence EMO' === $request->agences) && ($request->service === 'Administration')) {
+                elseif (('Agence EMO - Nord Isère' === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc('client@groupe-mo.fr', 'Service administratif EMO');
                 }
                 else {

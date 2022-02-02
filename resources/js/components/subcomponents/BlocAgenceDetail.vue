@@ -1,6 +1,8 @@
 <template>
     <v-card itemscope itemtype="https://schema.org/Organization" class="mx-auto agency-bloc-detail" max-width="360">
-        <v-img class="white--text align-end" max-height="250px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"> </v-img>
+        <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}">
+            <a></a><v-img class="white--text align-end" height="190px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img></a>
+        </router-link>
 
         <v-card-title class="name-agency-detail"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
 
@@ -24,6 +26,14 @@
             <div>Samedi : {{ agencyHourWeekEnd }}</div>
             <div>Dimanche : Fermé</div>
         </v-card-text>
+
+        <v-card-actions class="button-contact">
+            <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}" @click.native="$scrollToTop">
+                <v-btn class="btn-contact" color="#079e39"
+                       elevation="2" large dark outlined rounded
+                >Nous contacter</v-btn>
+            </router-link>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -43,6 +53,7 @@ export default {
         agencyHourWeekEnd: String,
         agencyTel: String,
         agencyMail: String,
+        agenc: String,
     },
 }
 </script>
@@ -67,6 +78,17 @@ export default {
 
     .agency-hours {
         padding-bottom: 10px;
+    }
+
+    .button-contact {
+        display: flex;
+        justify-content: center;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .detail {
+        text-decoration: none;
     }
 
     @media only screen and (min-width: 800px) {

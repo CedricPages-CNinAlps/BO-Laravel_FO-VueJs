@@ -10,15 +10,15 @@
                 <tr>
                     <td>
                         <a href="{{ config('app.url') }}" style="display:block; height:100px; margin:0 auto 30px;">
-                            @if( $agences == 'Agence CMO')
+                            @if( $agences == 'Agence CMO - Grenoble')
                                 <img src="{{ config('app.url') }}/assets/logos/CMO.jpg" height="100" alt="Agence CMO"
                                      style="display:block; border:0; margin:0;">
 
-                            @elseif ($agences == 'Agence DMO')
+                            @elseif ($agences == 'Agence DMO - Chambéry')
                                 <img src="{{ config('app.url') }}/assets/logos/DMO.jpg" height="100" alt="Agence DMO"
                                      style="display:block; border:0; margin:0;">
 
-                            @elseif ($agences == 'Agence EMO')
+                            @elseif ($agences == 'Agence EMO - Nord Isère')
                                 <img src="{{ config('app.url') }}/assets/logos/EMO.jpg" height="100" alt="Agence EMO"
                                      style="display:block; border:0; margin:0;">
 
@@ -101,15 +101,15 @@
                 </tr>
                 <tr>
                     <td>
-                        @if($agences == 'Agence CMO')
+                        @if($agences == 'Agence CMO - Grenoble')
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence CMO - 94
                                 rue des Moutonnées - 38120 Saint-Egrève - France</p>
 
-                        @elseif ($agences == 'Agence DMO')
+                        @elseif ($agences == 'Agence DMO - Chambéry')
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence DMO - 130
                                 Rue François Pollet - 73000 Chambéry - France</p>
 
-                        @elseif ($agences == 'Agence EMO')
+                        @elseif ($agences == 'Agence EMO - Nord Isère')
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence EMO - ZA
                                 Bel-air - 38110 Sainte-Blandine - France</p>
 

@@ -50,6 +50,10 @@ export default {
         color: black;
     }
 
+    .content{
+        padding-right: 10px;
+    }
+
     @media (max-width: 768px) {
         h1 {
             font-size: 3rem !important;
