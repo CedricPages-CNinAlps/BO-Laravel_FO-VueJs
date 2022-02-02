@@ -48,35 +48,35 @@ class ContactController extends Controller
                     $message->subject($request->subject);
                 }
 
-                if (('Agence CMO - Grenoble' === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc('magasin@cmo38.fr', 'Service commercial CMO');
+                if ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Commercial')) {
+                    $message->bcc('magasin@cmo38.fr', 'Service commercial '.env('VAR_GLOB_GRENOBLE'));
                 }
-                elseif (('Agence CMO - Grenoble' === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc('sav@cmo38.fr', 'Service SAV CMO');
+                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'SAV')) {
+                    $message->bcc('sav@cmo38.fr', 'Service SAV '.env('VAR_GLOB_GRENOBLE'));
                 }
-                elseif (('Agence CMO - Grenoble' === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc('client@groupe-mo.fr', 'Service administratif CMO');
+                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Administration')) {
+                    $message->bcc('client@groupe-mo.fr', 'Service administratif '.env('VAR_GLOB_GRENOBLE'));
                 }
-                elseif (('Agence DMO - Chambéry' === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc('magasin@dmo73.fr', 'Service commercial DMO');
+                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Commercial')) {
+                    $message->bcc('magasin@dmo73.fr', 'Service commercial '.env('VAR_GLOB_CHAMBERY'));
                 }
-                elseif (('Agence DMO - Chambéry' === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc('sav@dmo73.fr', 'Service SAV DMO');
+                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'SAV')) {
+                    $message->bcc('sav@dmo73.fr', 'Service SAV '.env('VAR_GLOB_CHAMBERY'));
                 }
-                elseif (('Agence DMO - Chambéry' === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc('client@groupe-mo.fr', 'Service administratif DMO');
+                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Administration')) {
+                    $message->bcc('client@groupe-mo.fr', 'Service administratif '.env('VAR_GLOB_CHAMBERY'));
                 }
-                elseif (('Agence EMO - Nord Isère' === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc('magasin@emo38.fr', 'Service commercial EMO');
+                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Commercial')) {
+                    $message->bcc('magasin@emo38.fr', 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
                 }
-                elseif (('Agence EMO - Nord Isère' === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc('sav@cmo38.fr', 'Service SAV EMO');
+                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'SAV')) {
+                    $message->bcc('sav@cmo38.fr', 'Service SAV '.env('VAR_GLOB_NORD_ISERE'));
                 }
-                elseif (('Agence EMO - Nord Isère' === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc('client@groupe-mo.fr', 'Service administratif EMO');
+                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Administration')) {
+                    $message->bcc('client@groupe-mo.fr', 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
                 }
                 else {
-                    $message->bcc('web@groupe-mo.fr', 'Service Web');
+                    $message->bcc('web@groupe-mo.fr', env('VAR_GLOB_WEB'));
                 }
 
             });

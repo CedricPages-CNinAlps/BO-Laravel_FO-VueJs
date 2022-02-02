@@ -101,20 +101,21 @@
                 </tr>
                 <tr>
                     <td>
-                        @if($agences == 'Agence CMO - Grenoble')
+                        @if($agences == env('VAR_GLOB_GRENOBLE'))
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence CMO - 94
                                 rue des Moutonnées - 38120 Saint-Egrève - France</p>
 
-                        @elseif ($agences == 'Agence DMO - Chambéry')
+                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence DMO - 130
                                 Rue François Pollet - 73000 Chambéry - France</p>
 
-                        @elseif ($agences == 'Agence EMO - Nord Isère')
+                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence EMO - ZA
                                 Bel-air - 38110 Sainte-Blandine - France</p>
 
                         @else
-                            <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Groupe MO - 94
+                            <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">
+                                Groupe MO {{env('VAR_GLOB_WEB')}} - 94
                                 rue des Moutonnées - 381120 Saint-Egrève - France</p>
 
                         @endif

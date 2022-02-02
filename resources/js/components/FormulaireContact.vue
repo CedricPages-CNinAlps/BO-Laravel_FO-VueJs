@@ -138,7 +138,7 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="8" v-show="fields.agences!='Service Web'">
+                    <v-col cols="12" md="8" v-show="fields.agences!=serviceWeb">
                         <div class="form-group">
                             <label for="service">Quel service ?</label>
                             <v-select name="service" id="service"
@@ -163,7 +163,7 @@
                     </v-col>
 
                     <v-col cols="12" md="12"
-                           v-show="(fields.affirmations==='Autres demandes')||(fields.agences==='Service Web')">
+                           v-show="(fields.affirmations==='Autres demandes')||(fields.agences===serviceWeb)">
                         <div class="form-group">
                             <label for="subject">Objet de la demande</label>
                             <v-text-field
@@ -180,18 +180,8 @@
                     </v-col>
                 </v-row>
 
-                <div class="form-group" v-show="(fields.affirmations!=null)||(fields.agences==='Service Web')">
+                <div class="form-group" v-show="(fields.affirmations!=null)||(fields.agences===serviceWeb)">
                     <label for="message">Message</label>
-                    <!--                    <v-textarea-->
-                    <!--                        id="message"-->
-                    <!--                        name="message"-->
-                    <!--                        rows="5"-->
-                    <!--                        v-model="fields.message"-->
-                    <!--                        :counter="4000"-->
-                    <!--                        maxlength="4000"-->
-                    <!--                        clearable-->
-                    <!--                        required-->
-                    <!--                    >-->
                     <v-textarea
                         id="message"
                         name="message"
@@ -278,13 +268,13 @@ export default {
     components: {Jumbotron, BlocContent},
     mixins: [FormMixin],
     data: () => ({
+        serviceWeb: process.env.MIX_WEB,
         action: '/submit',
         idPage: 6,
         valid: true,
         checkbox: false,
         gender: ['Mme', 'M.'],
-        agences: ['Agence CMO - Grenoble', 'Agence DMO - Chambéry', 'Agence EMO - Nord Isère', 'Service Web'],
-        // agences: [process.env.GRENOBLE, process.env.CHAMBERY, process.env.NORD_ISERE, process.env.WEB],
+        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
         ],
@@ -323,13 +313,13 @@ export default {
         },
         autocompleteAgency() {
             if (this.agenc === 'CMO'){
-                return this.fields.agences = 'Agence CMO - Grenoble'
+                return this.fields.agences = process.env.MIX_GRENOBLE
             }
             else if (this.agenc === 'DMO'){
-                return this.fields.agences = 'Agence DMO - Chambéry'
+                return this.fields.agences = process.env.MIX_CHAMBERY
             }
             else if (this.agenc === 'EMO'){
-                return this.fields.agences = 'Agence EMO - Nord Isère'
+                return this.fields.agences = process.env.MIX_NORD_ISERE
             } else {
                 return this.fields.agences
             }
