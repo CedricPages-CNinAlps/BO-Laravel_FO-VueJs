@@ -262,6 +262,7 @@ import Jumbotron from './subcomponents/Jumbotron'
 import FormMixin from '../FormMixin'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
+import {isArray} from "lodash";
 
 export default {
     name: 'FormulaireContact',

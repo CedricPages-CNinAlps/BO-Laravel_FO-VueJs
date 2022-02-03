@@ -30,8 +30,7 @@
             </v-card-text>
         </router-link>
 
-
-        <v-card-actions class="button-product" style="max-width: 344px !important;">
+        <v-card-actions class="button-product">
             <router-link
                 @click.native="$scrollToTop"
                 class="detail"

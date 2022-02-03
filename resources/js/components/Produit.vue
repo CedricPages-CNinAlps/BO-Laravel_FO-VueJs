@@ -98,8 +98,8 @@
                         <router-link class="detail" :to="{
                     name: 'contact',
                     params: {
-                        serv: 'Commercial',
-                        obj: 'Demande de devis pour le produit ' + product.name + ' de la marque ' + product.brand + '.',
+                        serv: ['Commercial'],
+                        obj: ['Demande de devis pour le produit ' + product.name + ' de la marque ' + product.brand + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + product.name + ' de la marque ' + product.brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39"
@@ -127,7 +127,7 @@ export default {
     props: {
         serv: String,
         obj: Array,
-        msg:String
+        msg: String,
     },
     created() {
         this.product = this.$route.params.product
