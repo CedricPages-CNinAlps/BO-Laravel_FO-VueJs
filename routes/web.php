@@ -5,6 +5,7 @@ use App\Http\Controllers\AgenceController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactSaveController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\FooterController;
@@ -297,6 +298,16 @@ Route::prefix('bo-groupe-mo')
                 Route::put('update/{id}', [ServicesContactsController::class, 'update']);
                 Route::delete('delete/{id}', [ServicesContactsController::class, 'destroy'])
                     ->name('delete-servicescontacts');
+            });
+
+        Route::prefix('contactsaved')
+            ->group(function () {
+                Route::get('manage', [ContactSaveController::class, 'manageContactsSaved'])
+                    ->name('archives-manage');
+                Route::get('show/{id}', [ContactSaveController::class, 'show'])
+                    ->name('show-archive');
+                Route::delete('delete/{id}', [ContactSaveController::class, 'destroy'])
+                    ->name('delete-archive');
             });
     });
 

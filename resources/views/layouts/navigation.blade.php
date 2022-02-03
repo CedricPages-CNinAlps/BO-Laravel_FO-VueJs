@@ -128,6 +128,14 @@
                                     </a>
                                 </li>
 
+                            <!-- Nav Archive Mail Formulaire de Contacts -->
+                                <li class="nav-item bg-lg">
+                                    <a class="nav-link" aria-current="page" href="{{ route('archives-manage') }}">
+                                        @svg('images/pictos/archive.svg', '')
+                                        {{ __('Archive mail') }}
+                                    </a>
+                                </li>
+
                                 <div class="vr"></div>
 
                                 <!-- Nav Jumbotrons -->
