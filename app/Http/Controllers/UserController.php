@@ -18,6 +18,6 @@ class UserController extends Controller
     {
         $users = User::all();
 
-        return view('contents.user.manageUsers', ['users' => $users]);
+        return view('contents.user.manageUsers', compact('users'));
     }
 }

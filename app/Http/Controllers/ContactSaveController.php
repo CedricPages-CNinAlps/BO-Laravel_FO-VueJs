@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactSave;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class ContactSaveController extends Controller
@@ -15,6 +16,7 @@ class ContactSaveController extends Controller
 
     public function manageContactsSaved(Request $request)
     {
+        $users = User::all();
         $archives = ContactSave::orderBy('id','asc')
             ->when($request->queryCompany, function ($query, $queryCompany) {
                 return $query->where('company', 'like', '%'.$queryCompany.'%');
@@ -31,7 +33,7 @@ class ContactSaveController extends Controller
             ->paginate(5);
 
         $countArchive = ContactSave::count();
-        return view('contents.contactsSave.manageContactsSaved', compact('archives', 'countArchive'))
+        return view('contents.contactsSave.manageContactsSaved', compact('archives', 'countArchive','users'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
@@ -68,13 +70,13 @@ class ContactSaveController extends Controller
                 'comeback' => 'Form is saved'
             ]
         );
-//        return redirect()->route('contactsSaved-manage', compact('newContactSave'));
     }
 
     public function show($id)
     {
+        $users = User::all();
         $showArchive = ContactSave::find($id);
-        return view('contents.contactsSave.showContactSave', compact('showArchive'));
+        return view('contents.contactsSave.showContactSave', compact('showArchive','users'));
     }
 
     public function destroy($id)

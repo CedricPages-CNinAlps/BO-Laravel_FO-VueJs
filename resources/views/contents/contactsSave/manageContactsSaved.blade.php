@@ -54,45 +54,47 @@
                             </a>
                         </td>
                         <td style="width: 60px">
-                            <form class="delete-activity"
-                                  action="/bo-groupe-mo/contactsaved/delete/{{$contact['id']}}"
-                                  method="post">
-                                @method('DELETE')
-                                @csrf
-                                <button class="btn btn-lg" type="submit">
-                                    @svg('images/pictos/delete.svg', '')
-                                </button>
-                            </form>
-                        </td>
-                        <td>{{$contact['company']}}</td>
-                        <td>{{$contact['gender']}}</td>
-                        <td>{{$contact['firstname']}}</td>
-                        <td>{{$contact['lastname']}}</td>
-                        <td>{{$contact['email']}}</td>
-                        <td>{{$contact['mobilePhone']}}</td>
-                        <td>{{$contact['created_at']}}</td>
-                        <td>{{$contact['agences']}}</td>
-                        <td>{{$contact['service']}}</td>
-                        <td>@if($contact['affirmation'] !== null)
-                                {{ str_limit(strip_tags($contact['affirmation']), 50) }}
-                                @if (strlen(strip_tags($contact['affirmation'])) > 50)
+                                @if( Auth::user()->role === "admin")
+                                    <form class="delete-activity"
+                                          action="/bo-groupe-mo/contactsaved/delete/{{$contact['id']}}"
+                                          method="post">
+                                        @method('DELETE')
+                                        @csrf
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/delete.svg', '')
+                                        </button>
+                                    </form>
+                            @endif
+                            </td>
+                            <td>{{$contact['company']}}</td>
+                            <td>{{$contact['gender']}}</td>
+                            <td>{{$contact['firstname']}}</td>
+                            <td>{{$contact['lastname']}}</td>
+                            <td>{{$contact['email']}}</td>
+                            <td>{{$contact['mobilePhone']}}</td>
+                            <td>{{$contact['created_at']}}</td>
+                            <td>{{$contact['agences']}}</td>
+                            <td>{{$contact['service']}}</td>
+                            <td>@if($contact['affirmation'] !== null)
+                                    {{ str_limit(strip_tags($contact['affirmation']), 20) }}
+                                    @if (strlen(strip_tags($contact['affirmation'])) > 20)
+                                        <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                               class="btn btn-link btn-sm">Voir plus</a>
+                                    @endif
+                                @else
+                                    {{ str_limit(strip_tags($contact['subject']), 20) }}
+                                    @if (strlen(strip_tags($contact['subject'])) > 20)
+                                        <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                               class="btn btn-link btn-sm">Voir plus</a>
+                                    @endif
+                                @endif
+                            </td>
+                            <td>{{ str_limit(strip_tags($contact['message']), 1) }}
+                                @if (strlen(strip_tags($contact['message'])) > 0)
                                     <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
                                            class="btn btn-link btn-sm">Voir plus</a>
                                 @endif
-                            @else
-                                {{ str_limit(strip_tags($contact['subject']), 50) }}
-                                @if (strlen(strip_tags($contact['subject'])) > 50)
-                                    <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
-                                           class="btn btn-link btn-sm">Voir plus</a>
-                                @endif
-                            @endif
-                        </td>
-                        <td>{{ str_limit(strip_tags($contact['message']), 1) }}
-                            @if (strlen(strip_tags($contact['message'])) > 0)
-                                <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
-                                       class="btn btn-link btn-sm">Voir plus</a>
-                            @endif
-                        </td>
+                            </td>
                     </tr>
                 @endforeach
 

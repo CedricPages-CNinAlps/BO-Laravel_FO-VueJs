@@ -13,39 +13,42 @@
         <div class="table-manage">
             <table class="table table-light table-striped table-hover table-sm align-middle">
                 <tr class="align-middle table-secondary text-center">
-                <th>ID</th>
-                <th>DELETE</th>
-                <th>NOM</th>
-                <th>email</th>
-                <th>rôle</th>
+                    <th>ID</th>
+                    <th>DELETE</th>
+                    <th>NOM</th>
+                    <th>email</th>
+                    <th>rôle</th>
                     <th>mail confirmé</th>
-                <th>date de création</th>
-                <th>mise à jour</th>
+                    <th>date de création</th>
+                    <th>mise à jour</th>
                 </tr>
 
                 @foreach ($users as $user)
                     <tr>
-                    <td class="text-center" style="width: 60px">{{$user['id']}}</td>
-                    @if( $user['role'] !== "admin")
-                    <td style="width: 60px">
-                        <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
-                              method="post">
-                            @method('DELETE')
-                            @csrf
-                            <button class="btn btn-lg" type="submit">
-                                @svg('images/pictos/delete.svg', '')
-                            </button>
-                        </form>
-                    </td>
-                    @else
-                        <td></td>
-                    @endif
-                    <td>{{$user['name']}}</td>
-                    <td>{{$user['email']}}</td>
-                    <td>{{$user['role']}}</td>
-                    <td>{{$user['email_verified_at']}}</td>
-                    <td>{{$user['created_at']}}</td>
-                    <td>{{$user['updated_at']}}</td>
+                        <td class="text-center" style="width: 60px">{{$user['id']}}</td>
+
+                        <td style="width: 60px">
+                            @if( Auth::user()->role === "admin" || Auth::user()->role === "superAdmin")
+                                @if( $user['role'] !== "superAdmin" && $user['email'] !== "web@groupe-mo.fr")
+                                    <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
+                                          method="post">
+                                        @method('DELETE')
+                                        @csrf
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/delete.svg', '')
+                                        </button>
+                                    </form>
+                                @endif
+                            @endif
+                        </td>
+                        {{--                    @else--}}
+                        {{--                        <td></td>--}}
+                        <td>{{$user['name']}}</td>
+                        <td>{{$user['email']}}</td>
+                        <td>{{$user['role']}}</td>
+                        <td>{{$user['email_verified_at']}}</td>
+                        <td>{{$user['created_at']}}</td>
+                        <td>{{$user['updated_at']}}</td>
                     </tr>
                 @endforeach
 

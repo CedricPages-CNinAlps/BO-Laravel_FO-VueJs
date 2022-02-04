@@ -11,7 +11,7 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 //use Spatie\Honeypot\ProtectAgainstSpam;
-
+//
 //Route::get('mocdeedcom/register', [RegisteredUserController::class, 'create'])
 //    ->middleware('guest')
 //    ->name('register');
