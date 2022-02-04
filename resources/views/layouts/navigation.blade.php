@@ -120,6 +120,8 @@
                                     </a>
                                 </li>
 
+                                <div class="vr"></div>
+
                             <!-- Nav Affirmations Contacts -->
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('servicescontacts-manage') }}">
@@ -132,7 +134,7 @@
                                 <li class="nav-item bg-lg">
                                     <a class="nav-link" aria-current="page" href="{{ route('archives-manage') }}">
                                         @svg('images/pictos/archive.svg', '')
-                                        {{ __('Archive mail') }}
+                                        {{ __('Archive') }}
                                     </a>
                                 </li>
 

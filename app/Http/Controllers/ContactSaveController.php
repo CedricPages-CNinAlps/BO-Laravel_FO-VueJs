@@ -37,6 +37,17 @@ class ContactSaveController extends Controller
 
     public function create(Request $request)
     {
+        $this->validate($request, [
+            'company' => 'required',
+            'gender' => 'required',
+            'firstname' => 'required',
+            'lastname' => 'required',
+            'email' => 'required|email:rfc,dns',
+            'mobilePhone' => 'required',
+            'agences' => 'required',
+            'message' => 'required',
+        ]);
+
         $newContactSave = new ContactSave();
         $newContactSave->company = $request->input('company');
         $newContactSave->gender = $request->input('gender');
@@ -49,9 +60,15 @@ class ContactSaveController extends Controller
         $newContactSave->affirmation = $request->input('affirmation');
         $newContactSave->subject = $request->input('subject');
         $newContactSave->message = $request->input('message');
-        $newContactSave->checkbox = $request->input('checkbox');
         $newContactSave-> save();
-        return redirect()->route('contactsSaved-manage', compact('newContactSave'));
+
+        return response()->json(
+            [
+                'success' => true,
+                'comeback' => 'Form is saved'
+            ]
+        );
+//        return redirect()->route('contactsSaved-manage', compact('newContactSave'));
     }
 
     public function show($id)

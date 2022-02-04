@@ -44,9 +44,9 @@
             </div>
 
             <div class="col-sm-8">
-                <h3>Message :</h3>
+                <h3>Object :</h3>
                 <p class="up rounded-md shadow-md">
-                    @if($showArchive['affirmation'] !== null)
+                    @if($showArchive['affirmation'] !== null  || $showArchive['affirmation'] !== 'undefined')
                         {{ $showArchive['affirmation'] }}
                     @else
                         {{ $showArchive['subject'] }}
@@ -55,7 +55,7 @@
             </div>
 
             <div class="col-sm-12">
-                <h3>Object :</h3>
+                <h3>Message :</h3>
                 <textarea class="up rounded-md shadow-md" id="preview" style="height: 500px; max-width: 1300px">{{ $showArchive['message'] }}</textarea>
             </div>
 

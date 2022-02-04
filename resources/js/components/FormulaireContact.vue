@@ -150,11 +150,11 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="12" v-show="fields.service!=null">
+                    <v-col cols="12" md="12" v-show="fields.service != null">
                         <div class="form-group">
                             <label for="affirmation">Vous êtes intéresser par ...</label>
                             <v-select name="affirmation" id="affirmation"
-                                      v-model="fields.affirmations" :items="autocompleteAffirm()"
+                                      v-model="fields.affirmation" :items="selectAffirmations()"
                                       :rules="selectRules" clearable required
                                       :value="autocompleteAffirm()"
                             ></v-select>
@@ -163,7 +163,7 @@
                     </v-col>
 
                     <v-col cols="12" md="12"
-                           v-show="(fields.affirmations==='Autres demandes')||(fields.agences===serviceWeb)">
+                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)">
                         <div class="form-group">
                             <label for="subject">Objet de la demande</label>
                             <v-text-field
@@ -180,7 +180,7 @@
                     </v-col>
                 </v-row>
 
-                <div class="form-group" v-show="(fields.affirmations!=null)||(fields.agences===serviceWeb)">
+                <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)">
                     <label for="message">Message</label>
                     <v-textarea
                         id="message"
@@ -262,7 +262,6 @@ import Jumbotron from './subcomponents/Jumbotron'
 import FormMixin from '../FormMixin'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
-import {isArray} from "lodash";
 
 export default {
     name: 'FormulaireContact',
@@ -307,10 +306,14 @@ export default {
 
         },
         selectAffirmations() {
-            let affirmationsList = this.servicesContactsList.filter(affirm =>
-                affirm.name === this.fields.service
-            )
-            return affirmationsList.map(element => element.affirmation)
+            if (this.obj != null){
+                return this.fields.affirmation = this.obj
+            } else {
+                let affirmationsList = this.servicesContactsList.filter(affirm =>
+                    affirm.name === this.fields.service
+                )
+                return affirmationsList.map(element => element.affirmation)
+            }
         },
         autocompleteAgency() {
             if (this.agenc === 'CMO'){
@@ -329,7 +332,7 @@ export default {
             return this.serv != null ? this.fields.service = this.serv : this.fields.service
         },
         autocompleteAffirm() {
-            return this.obj != null ? this.fields.affirmations = this.obj : this.fields.affirmations = this.selectAffirmations()
+            return this.obj != null ? this.fields.affirmation = this.obj : this.fields.affirmation
         },
         autocompleteMessage() {
             return this.msg != null ? this.fields.message = this.msg : this.fields.message

@@ -49,34 +49,34 @@ class ContactController extends Controller
                 }
 
                 if ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc('magasin@cmo38.fr', 'Service commercial '.env('VAR_GLOB_GRENOBLE'));
+                    $message->bcc(env('VAR_MAIL_COMMERCE_GRENOBLE'), 'Service commercial '.env('VAR_GLOB_GRENOBLE'));
                 }
                 elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc('sav@cmo38.fr', 'Service SAV '.env('VAR_GLOB_GRENOBLE'));
+                    $message->bcc(env('VAR_MAIL_SAV_GRENOBLE'), 'Service SAV '.env('VAR_GLOB_GRENOBLE'));
                 }
                 elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc('client@groupe-mo.fr', 'Service administratif '.env('VAR_GLOB_GRENOBLE'));
+                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_GRENOBLE'));
                 }
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc('magasin@dmo73.fr', 'Service commercial '.env('VAR_GLOB_CHAMBERY'));
+                    $message->bcc(env('VAR_MAIL_COMMERCE_CHAMBERY'), 'Service commercial '.env('VAR_GLOB_CHAMBERY'));
                 }
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc('sav@dmo73.fr', 'Service SAV '.env('VAR_GLOB_CHAMBERY'));
+                    $message->bcc(env('VAR_MAIL_SAV_CHAMBERY'), 'Service SAV '.env('VAR_GLOB_CHAMBERY'));
                 }
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc('client@groupe-mo.fr', 'Service administratif '.env('VAR_GLOB_CHAMBERY'));
+                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_CHAMBERY'));
                 }
                 elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc('magasin@emo38.fr', 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
+                    $message->bcc(env('VAR_MAIL_COMMERCE_NORD_ISERE'), 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
                 }
                 elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc('sav@cmo38.fr', 'Service SAV '.env('VAR_GLOB_NORD_ISERE'));
+                    $message->bcc(env('VAR_MAIL_SAV_GRENOBLE'), 'Service SAV '.env('VAR_GLOB_NORD_ISERE'));
                 }
                 elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc('client@groupe-mo.fr', 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
+                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
                 }
                 else {
-                    $message->bcc('web@groupe-mo.fr', env('VAR_GLOB_WEB'));
+                    $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
                 }
 
             });

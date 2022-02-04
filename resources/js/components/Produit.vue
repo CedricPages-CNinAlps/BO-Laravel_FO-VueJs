@@ -98,9 +98,9 @@
                         <router-link class="detail" :to="{
                     name: 'contact',
                     params: {
-                        serv: ['Commercial'],
-                        obj: ['Demande de devis pour le produit ' + product.name + ' de la marque ' + product.brand + '.'],
-                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + product.name + ' de la marque ' + product.brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
+                        serv: 'Commercial',
+                        obj: 'Demande de devis pour le produit ' + product.name + ' de la marque ' + product.brand + '.',
+                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + product.name + ' de la marque ' + product.brand + 'pour une quantité de _ _ _ _ _ _. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39"
                                    elevation="2" large dark outlined rounded

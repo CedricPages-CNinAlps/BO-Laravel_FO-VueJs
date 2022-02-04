@@ -308,6 +308,8 @@ Route::prefix('bo-groupe-mo')
                     ->name('show-archive');
                 Route::delete('delete/{id}', [ContactSaveController::class, 'destroy'])
                     ->name('delete-archive');
+                Route::post('save-form', [ContactSaveController::class, 'create'])
+                    ->name('save-form-contact');
             });
     });
 

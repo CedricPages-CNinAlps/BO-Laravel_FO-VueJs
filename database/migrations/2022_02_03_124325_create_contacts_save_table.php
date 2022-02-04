@@ -26,7 +26,6 @@ class CreateContactsSaveTable extends Migration
             $table->mediumText('affirmation')->nullable();
             $table->mediumText('subject')->nullable();
             $table->longText('message');
-            $table->boolean('checkbox');
             $table->timestamps();
         });
     }
