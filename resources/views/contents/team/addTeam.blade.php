@@ -7,64 +7,79 @@
 
     <!-- Espace code -->
     <section class="container text-center">
+        @if(Auth::user()->role !== 'reader')
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/team/manage"
-           style="margin-bottom: 40px">Retour à la synthèse</a>
+            <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('teams-manage') }}"
+               style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle équipe</h1>
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle équipe</h1>
 
-        <form class="newTeam" method="POST" action="{{ route('added-team') }}">
-            @csrf
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Informations générales
-                </h2>
-                <div class="row g-3">
-                    <div class="col-sm-12">
-                        <x-label for="name" class="form-label">Nom de l'équipe</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom de l'équipe" required></x-input>
-                    </div>
+            <form class="newTeam" method="POST" action="{{ route('added-team') }}">
+                @csrf
+                <div>
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Informations générales
+                    </h2>
+                    <div class="row g-3">
+                        <div class="col-sm-12">
+                            <x-label for="name" class="form-label">Nom de l'équipe</x-label>
+                            <x-input type="text" class="form-control" name="name" placeholder="Nom de l'équipe"
+                                     required></x-input>
+                        </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="alt" class="form-label">Description de l'image
-                        </x-label>
-                        <x-input type="text" class="form-control" name="alt" placeholder="Description"
-                                 required></x-input>
-                    </div>
+                        <div class="col-sm-6">
+                            <x-label for="alt" class="form-label">Description de l'image
+                            </x-label>
+                            <x-input type="text" class="form-control" name="alt" placeholder="Description"
+                                     required></x-input>
+                        </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="img" class="form-label">Lien de l'image
-                        </x-label>
-{{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
-{{--                                 required></x-input>--}}
-                        <x-input type="text" class="form-control" name="img" placeholder="URL image extérieure au site"
-                                 list="imageList" required></x-input>
-                        <datalist id="imageList" class="up rounded-md shadow-md">
-                            @foreach($directories as $directory)
-                                @foreach($images as $image)
-                                    @if (str_contains($image['path'], $directory) && $directory == "teams")
-                                        <option
-                                            value="{{$image['path']}}">
-                                            {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
-                                            Nom : {{$image['name']}}
-                                        </option>
-                                    @endif
+                        <div class="col-sm-6">
+                            <x-label for="img" class="form-label">Lien de l'image
+                            </x-label>
+                            {{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
+                            {{--                                 required></x-input>--}}
+                            <x-input type="text" class="form-control" name="img"
+                                     placeholder="URL image extérieure au site"
+                                     list="imageList" required></x-input>
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && $directory == "teams")
+                                            <option
+                                                value="{{$image['path']}}">
+                                                {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
+                                    @endforeach
                                 @endforeach
-                            @endforeach
-                        </datalist>
+                            </datalist>
+                        </div>
+
                     </div>
 
+                    <hr class="my-5">
+
+                    <p class="validation"><strong>Pour confirmer la nouvelle équipe, cliquez sur "Ajouter".</strong></p>
+                    <x-button class="ml-3 btn-success" style="color: white">
+                        {{ __('Ajouter') }}
+                    </x-button>
+                </div>
+            </form>
+
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('teams-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
                 </div>
 
-                <hr class="my-5">
-
-                <p class="validation"><strong>Pour confirmer la nouvelle équipe, cliquez sur "Ajouter".</strong></p>
-                <x-button class="ml-3 btn-success" style="color: white">
-                    {{ __('Ajouter') }}
-                </x-button>
             </div>
-        </form>
 
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
     </section>
 
 </x-app-layout>

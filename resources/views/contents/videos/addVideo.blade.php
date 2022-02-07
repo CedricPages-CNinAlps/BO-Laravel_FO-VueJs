@@ -7,79 +7,77 @@
 
     <!-- Espace code -->
     <section class="container text-center">
+        @if(Auth::user()->role !== 'reader')
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('videos.index') }}"
-           style="margin-bottom: 40px">Retour à la synthèse</a>
+            <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('videos.index') }}"
+               style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle video</h1>
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle video</h1>
 
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <strong>Whoops!</strong> There were some problems with your input.<br><br>
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <strong>Whoops!</strong> There were some problems with your input.<br><br>
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('videos.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <strong>Nom :</strong>
+                            <x-input type="text" name="name" class="form-control" placeholder="Name"/>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <strong>Détail :</strong>
+                            <textarea class="form-control" style="height:150px" name="detail"
+                                      placeholder="Detail"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <strong>Video :</strong>
+                            <x-input type="file" name="video" class="form-control"
+                                     accept=".mp4, .webm, .ogv, .ogg, .ogc"
+                                     placeholder="Video"/>
+                        </div>
+                        <div class="form-group flex justify-content-center">
+                            {{--                        <video controls width="560" controlsList="nodownload">--}}
+                            {{--                            <source id="preview" src="#" type="video/mp4">--}}
+                            {{--                        </video>--}}
+                        </div>
+                    </div>
+                    <hr class="my-5">
+                    <div class="col-xs-12 col-sm-12 col-md-12 text-center">
+                        <p class="validation"><strong>Pour confirmer l'ajout d'une video, cliquez sur
+                                "Ajouter".</strong>
+                        </p>
+                        <x-button type="submit" class="btn ml-3 btn-success" style="color: white">Ajouter</x-button>
+                    </div>
+                </div>
+
+            </form>
+
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('videos.index') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
+
             </div>
+
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
         @endif
-
-        <form action="{{ route('videos.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="form-group">
-                        <strong>Nom :</strong>
-                        <x-input type="text" name="name" class="form-control" placeholder="Name"/>
-                    </div>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="form-group">
-                        <strong>Détail :</strong>
-                        <textarea class="form-control" style="height:150px" name="detail"
-                                  placeholder="Detail"></textarea>
-                    </div>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="form-group">
-                        <strong>Video :</strong>
-                        <x-input type="file" name="video" class="form-control"
-                                 accept=".mp4, .webm, .ogv, .ogg, .ogc"
-                                 placeholder="Video"/>
-                    </div>
-                    <div class="form-group flex justify-content-center">
-{{--                        <video controls width="560" controlsList="nodownload">--}}
-{{--                            <source id="preview" src="#" type="video/mp4">--}}
-{{--                        </video>--}}
-                    </div>
-                </div>
-                <hr class="my-5">
-                <div class="col-xs-12 col-sm-12 col-md-12 text-center">
-                    <p class="validation"><strong>Pour confirmer l'ajout d'une video, cliquez sur "Ajouter".</strong>
-                    </p>
-                    <x-button type="submit" class="btn ml-3 btn-success" style="color: white">Ajouter</x-button>
-                </div>
-            </div>
-
-        </form>
-
-{{--        <script>--}}
-{{--            $(() => {--}}
-{{--                $('input[type="file"]').on('change', (e) => {--}}
-{{--                    let that = e.currentTarget--}}
-{{--                    if (that.files && that.files[0]) {--}}
-{{--                        $(that).next('.custom-file-label').html(that.files[0].name)--}}
-{{--                        let reader = new FileReader()--}}
-{{--                        reader.onload = (e) => {--}}
-{{--                            $('#preview').attr('src', e.target.result)--}}
-{{--                        }--}}
-{{--                        reader.readAsDataURL(that.files[0])--}}
-{{--                    }--}}
-{{--                })--}}
-{{--            })--}}
-{{--        </script>--}}
-
     </section>
 
 </x-app-layout>
