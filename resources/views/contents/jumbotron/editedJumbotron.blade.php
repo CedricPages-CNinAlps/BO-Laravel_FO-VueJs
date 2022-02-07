@@ -10,7 +10,7 @@
 
         <div class="row g-3">
             <div class="col-sm-6">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/jumbotron/manage"
+                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jumbotrons-manage') }}"
                    style="margin-bottom: 40px">Retour à la synthèse</a>
             </div>
             <div class="col-sm-6">
@@ -42,7 +42,7 @@
                 <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $updateJumbotron['content'] }}</textarea>
             </div>
 
-            <div class="col-sm-6">
+            <div class="col-sm-12">
                 <h3>Lien de l'image</h3>
                 <p class="up rounded-md shadow-md">{{ $updateJumbotron['img'] }}</p>
             </div>

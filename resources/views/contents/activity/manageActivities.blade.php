@@ -10,7 +10,10 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('add-activity') }}">Nouvelle activité</a>
+        @if(Auth::user()->role !== 'reader')
+        <a class="btn btn-success add" role="button" type="button" href="{{ route('add-activity') }}">Nouvelle
+            activité</a>
+        @endif
 
         <div class="table-manage">
 
@@ -30,40 +33,60 @@
 
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
-                <th>ID</th>
-                <th>EDIT</th>
-                <th>DELETE</th>
-                <th>NOM</th>
-                <th>Description</th>
-
+                    <th>ID</th>
+                    @if(Auth::user()->role !== 'reader')
+                        <th>EDITER</th>
+                    @else
+                        <th>VOIR</th>
+                    @endif
+                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        <th>SUPPRIMER</th>
+                    @endif
+                    <th>NOM</th>
+                    <th>Description</th>
                 </tr>
 
                 @foreach ($activities as $activity)
                     <tr class="align-top">
-                    <td class="text-center" style="width: 60px">{{$activity['id']}}</td>
-                    <td style="width: 60px">
-                        <a class="btn edit-header" role="button" type="button"
-                           href="/bo-groupe-mo/activity/edit/{{$activity['id']}}">
-                            @svg('images/pictos/edit.svg', '')
-                        </a>
-                    </td>
-                    <td style="width: 60px">
-                        <form class="delete-activity" action="/bo-groupe-mo/activity/delete/{{$activity['id']}}"
-                              method="post">
-                            @method('DELETE')
-                            @csrf
-                            <button class="btn btn-lg" type="submit">
-                                @svg('images/pictos/delete.svg', '')
-                            </button>
-                        </form>
-                    </td>
-                    <td>{{$activity['name']}}</td>
-                    <td>
-                        {{ str_limit(strip_tags($activity['description']), 300) }}
-                        @if (strlen(strip_tags($activity['description'])) > 300)
-                            <br><a href="/bo-groupe-mo/activity/edit/{{$activity['id']}}" class="btn btn-link btn-sm">Voir plus</a>
+                        <td class="text-center" style="width: 60px">{{$activity['id']}}</td>
+                        <td style="width: 60px">
+                            @if(Auth::user()->role !== 'reader')
+                                <a class="btn edit-header" role="button" type="button"
+                                   href="/bo-groupe-mo/activity/edit/{{$activity['id']}}">
+                                    @svg('images/pictos/edit.svg', '')
+                                </a>
+                            @else
+                                <a class="btn show-archive" role="button" type="button"
+                                   href="/bo-groupe-mo/activity/show/{{$activity['id']}}">
+                                    @svg('images/pictos/eye.svg', '')
+                                </a>
+                            @endif
+                        </td>
+                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                            <td style="width: 60px">
+                                <form class="delete-activity" action="/bo-groupe-mo/activity/delete/{{$activity['id']}}"
+                                      method="post">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button class="btn btn-lg" type="submit">
+                                        @svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            </td>
                         @endif
-                    </td>
+                        <td>{{$activity['name']}}</td>
+                        <td>
+                            {{ str_limit(strip_tags($activity['description']), 150) }}
+                            @if (strlen(strip_tags($activity['description'])) > 150)
+                                @if(Auth::user()->role !== 'reader')
+                                    <br><a href="/bo-groupe-mo/activity/edit/{{$activity['id']}}"
+                                           class="btn btn-link btn-sm">Voir plus</a>
+                                @else
+                                    <br><a href="/bo-groupe-mo/activity/show/{{$activity['id']}}"
+                                           class="btn btn-link btn-sm">Voir plus</a>
+                                @endif
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
 

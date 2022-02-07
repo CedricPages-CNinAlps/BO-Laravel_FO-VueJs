@@ -19,8 +19,8 @@
             </div>
         </div>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Produit {{$updateProduct['name']}} mis à
-                jour</h1>
+        <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Produit {{$updateProduct['name']}} mis à
+            jour</h1>
 
         <div>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -29,37 +29,38 @@
             <div class="row g-3">
                 <div class="col-sm-6">
                     <h3>Nom du produit</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['name'] }}</p>
+                    <p class="up rounded-md shadow-md">{{ $updateProduct['name'] }}</p>
                 </div>
 
                 <div class="col-sm-6">
                     <h3>Marque</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['brand'] }}</p>
+                    <p class="up rounded-md shadow-md">{{ $updateProduct['brand'] }}</p>
                 </div>
 
                 <div class="col-sm-12">
                     <h3>URL de la page produit</h3>
-                    <p  class="up rounded-md shadow-md">/catalogue-produit/{{ $updateProduct['urlProduct'] }}</p>
+                    <p class="up rounded-md shadow-md">/catalogue-produit/{{ $updateProduct['urlProduct'] }}</p>
                 </div>
 
-                <div class="col-sm-6">
+                <div class="col-sm-12">
                     <h3>Lien image principale</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['src'] }}</p>
+                    <p class="up rounded-md shadow-md">{{ $updateProduct['src'] }}</p>
                 </div>
 
                 <div class="col-sm-6">
                     <h3>Description de l'image principale</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['alt'] }}</p>
+                    <p class="up rounded-md shadow-md">{{ $updateProduct['alt'] }}</p>
                 </div>
 
-                <div class="col-sm-12">
+                <div class="col-sm-6">
                     <h3>Visuel image principale</h3>
                     <img class="up rounded-md shadow-md" src="{{ $updateProduct['src'] }}">
                 </div>
 
                 <div class="col-sm-12">
                     <h3>Description du produit</h3>
-                    <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $updateProduct['description'] }}</textarea>
+                    <textarea class="up rounded-md shadow-md" id="preview"
+                              style="height: 300px; max-width: 1300px">{{ $updateProduct['description'] }}</textarea>
                 </div>
 
             </div>
@@ -72,31 +73,41 @@
 
             <div class="row g-3">
 
-                <div class="col-sm-6">
-                    <h3>Tarif en €HT</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['price'] }}</p>
-                </div>
+                @if($updateProduct['price'] !== null)
+                    <div class="col-sm-6">
+                        <h3>Tarif en €HT</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateProduct['price'] }}</p>
+                    </div>
+                @endif
 
-                <div class="col-sm-6">
-                    <h3>Evaluation client /5</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['rating'] }} / 5</p>
-                </div>
+                @if($updateProduct['rating'] !== null)
+                    <div class="col-sm-6">
+                        <h3>Evaluation client /5</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateProduct['rating'] }} / 5</p>
+                    </div>
+                @endif
 
-                <div class="col-sm-12">
-                    <h3>Lien vers PDF fornisseur</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['pdf'] }}</p>
-                </div>
+                @if($updateProduct['pdf'] !== null)
+                    <div class="col-sm-12">
+                        <h3>Lien vers PDF fornisseur</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateProduct['pdf'] }}</p>
+                    </div>
+                @endif
 
-                <div class="col-sm-12">
-                    <h3>Certifications / Normes / Agréments</h3>
-                    <p  class="up rounded-md shadow-md">{{ $updateProduct['certification'] }}</p>
-                </div>
+                @if($updateProduct['certification'] !== null)
+                    <div class="col-sm-12">
+                        <h3>Certifications / Normes / Agréments</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateProduct['certification'] }}</p>
+                    </div>
+                @endif
 
-                <div class="col-sm-12">
-                    <h3>Informations complémentaires</h3>
-                    <textarea class="up rounded-md shadow-md" id="preview2" style="height: 300px; max-width: 1300px">{{ $updateProduct['detail'] }}</textarea>
-                </div>
-
+                @if($updateProduct['detail'] !== null)
+                    <div class="col-sm-12">
+                        <h3>Informations complémentaires</h3>
+                        <textarea class="up rounded-md shadow-md" id="preview2"
+                                  style="height: 300px; max-width: 1300px">{{ $updateProduct['detail'] }}</textarea>
+                    </div>
+                @endif
             </div>
 
             <hr class="my-5">
@@ -107,34 +118,41 @@
             <div class="row g-3">
 
                 @for($i = 1; $i <= 4; $i++)
-                    <div class="col-sm-2">
-                        <h5>Visuel image n°{{ $i }}</h5>
-                        <img class="up rounded-md shadow-md" src="{{ $updateProduct['src'.$i] }}">
-                    </div>
+                    @if($updateProduct['src'.$i] !== null)
+                        <div class="col-sm-2">
+                            <h5>Visuel image n°{{ $i }}</h5>
+                            <img class="up rounded-md shadow-md" src="{{ $updateProduct['src'.$i] }}">
+                        </div>
 
-                    <div class="col-sm-5">
-                        <h3>Lien image n°{{ $i }}</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateProduct['src'.$i] }}</p>
-                    </div>
+                        <div class="col-sm-5">
+                            <h3>Lien image n°{{ $i }}</h3>
+                            <p class="up rounded-md shadow-md">{{ $updateProduct['src'.$i] }}</p>
+                        </div>
 
-                    <div class="col-sm-5">
-                        <h3>Description de image n°{{ $i }}</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateProduct['alt'.$i] }}</p>
-                    </div>
+                        <div class="col-sm-5">
+                            <h3>Description de image n°{{ $i }}</h3>
+                            <p class="up rounded-md shadow-md">{{ $updateProduct['alt'.$i] }}</p>
+                        </div>
+                    @endif
                 @endfor
 
             </div>
 
-                <hr class="my-5">
+            <hr class="my-5">
+
+            <div class="container text-center">
+                <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
+                <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$updateProduct['id']}}"
+                      method="post">
+                    @method('DELETE')
+                    @csrf
+                    <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
+                </form>
+            </div>
+
+        </div>
+
     </section>
 
-    <div class="container text-center">
-        <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-        <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$updateProduct['id']}}"
-              method="post">
-            @method('DELETE')
-            @csrf
-            <x-button class="ml-3 btn btn-danger" type="submit"  style="color: white">{{ __('Supprimer') }}</x-button>
-        </form>
-    </div>
+
 </x-app-layout>

@@ -28,8 +28,16 @@
                         <td class="text-center" style="width: 60px">{{$user['id']}}</td>
 
                         <td style="width: 60px">
-                            @if( Auth::user()->role === "admin" || Auth::user()->role === "superAdmin")
-                                @if( $user['role'] !== "superAdmin" && $user['email'] !== "web@groupe-mo.fr")
+                            @if(Auth::user()->role === "superAdmin" && $user['role'] !== "superAdmin")
+                                <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
+                                      method="post">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button class="btn btn-lg" type="submit">
+                                        @svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            @elseif( Auth::user()->role === "admin" && $user['role'] !== "superAdmin" && $user['role'] !== "admin")
                                     <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
                                           method="post">
                                         @method('DELETE')
@@ -38,11 +46,8 @@
                                             @svg('images/pictos/delete.svg', '')
                                         </button>
                                     </form>
-                                @endif
                             @endif
                         </td>
-                        {{--                    @else--}}
-                        {{--                        <td></td>--}}
                         <td>{{$user['name']}}</td>
                         <td>{{$user['email']}}</td>
                         <td>{{$user['role']}}</td>

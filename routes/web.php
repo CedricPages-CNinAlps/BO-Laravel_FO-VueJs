@@ -46,13 +46,11 @@ Route::get('/icons', IconsController::class);
 |--------------------------------------------------------------------------
 */
 Route::prefix('bo-groupe-mo')
-    //->name('admin.')
     ->middleware(['auth'])
     ->group(function () {
         Route::get('/', function () {
             return view('welcome');
         });
-
         Route::get('dashboard', function () {
             return view('dashboard');
         })->name('dashboard');
@@ -138,6 +136,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [ActivityController::class, 'edit'])
                     ->name('edit-activity');
                 Route::put('update/{id}', [ActivityController::class, 'update']);
+                Route::get('show/{id}', [ActivityController::class, 'view']);
                 Route::delete('delete/{id}', [ActivityController::class, 'destroy'])
                     ->name('delete-activity');
 
@@ -206,6 +205,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [JumbotronController::class, 'edit'])
                     ->name('edit-jumbotron');
                 Route::put('update/{id}', [JumbotronController::class, 'update']);
+                Route::get('show/{id}', [JumbotronController::class, 'view']);
                 Route::delete('delete/{id}', [JumbotronController::class, 'destroy'])
                     ->name('delete-jumbotron');
             });
@@ -215,14 +215,15 @@ Route::prefix('bo-groupe-mo')
             ->group(function () {
                 Route::get('manage', [PostController::class, 'managePosts'])
                     ->name('posts-manage');
-                Route::get('add', [PostController::class, 'createPost'])
+                Route::get('add', [PostController::class, 'create'])
                     ->name('add-post');
-                Route::post('add', [PostController::class, 'showPost'])
+                Route::post('add', [PostController::class, 'show'])
                     ->name('added-article');
-                Route::get('edit/{id}', [PostController::class, 'editPost'])
+                Route::get('edit/{id}', [PostController::class, 'edit'])
                     ->name('edit-post');
-                Route::put('update/{id}', [PostController::class, 'updatePost']);
-                Route::delete('delete/{id}', [PostController::class, 'destroyPost'])
+                Route::put('update/{id}', [PostController::class, 'update']);
+                Route::get('show/{id}', [PostController::class, 'view']);
+                Route::delete('delete/{id}', [PostController::class, 'destroy'])
                     ->name('delete-post');
 
                 //------------------------//
@@ -244,6 +245,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [ContentController::class, 'edit'])
                     ->name('edit-content');
                 Route::put('update/{id}', [ContentController::class, 'update']);
+                Route::get('show/{id}', [ContentController::class, 'view']);
                 Route::delete('delete/{id}', [ContentController::class, 'destroy'])
                     ->name('delete-content');
 //
@@ -264,6 +266,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [ProductController::class, 'edit'])
                     ->name('edit-product');
                 Route::put('update/{id}', [ProductController::class, 'update']);
+                Route::get('show/{id}', [ProductController::class, 'view']);
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
             });

@@ -28,21 +28,24 @@
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                                 <!-- Nav FrontOffice -->
                                 <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="https://preprod.groupe-mo.fr/" target="_blank">
+                                    <a class="nav-link" aria-current="page" href="https://preprod.groupe-mo.fr/"
+                                       target="_blank">
                                         @svg('images/pictos/web.svg', '')
                                         {{ __('SITEWEB') }}
                                     </a>
                                 </li>
 
-                                <div class="vr"></div>
+                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin")
+                                    <div class="vr"></div>
 
-                                <!-- Nav Users -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('users-manage') }}">
-                                        @svg('images/pictos/user-manage.svg', '')
-                                        {{ __('Users') }}
-                                    </a>
-                                </li>
+                                    <!-- Nav Users -->
+                                    <li class="nav-item bg-lg">
+                                        <a class="nav-link" aria-current="page" href="{{ route('users-manage') }}">
+                                            @svg('images/pictos/user-manage.svg', '')
+                                            {{ __('Users') }}
+                                        </a>
+                                    </li>
+                                @endif
 
                                 <div class="vr"></div>
 
@@ -63,6 +66,14 @@
                                 </li>
 
                                 <div class="vr"></div>
+
+                                <!-- Nav Jumbotrons -->
+                                <li class="nav-item bg-lg">
+                                    <a class="nav-link" aria-current="page" href="{{ route('jumbotrons-manage') }}">
+                                        @svg('images/pictos/jumbotrons-manage.svg', '')
+                                        {{ __('Jumbotrons') }}
+                                    </a>
+                                </li>
 
                                 <!-- Nav Contenus -->
                                 <li class="nav-item bg-lg">
@@ -120,49 +131,44 @@
                                     </a>
                                 </li>
 
-                                <div class="vr"></div>
+                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin")
+                                    <div class="vr"></div>
 
-                            <!-- Nav Affirmations Contacts -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('servicescontacts-manage') }}">
-                                        @svg('images/pictos/affirmation.svg', '')
-                                        {{ __('Contact') }}
-                                    </a>
-                                </li>
+                                    <!-- Nav Affirmations Contacts -->
+                                    <li class="nav-item bg-lg">
+                                        <a class="nav-link" aria-current="page"
+                                           href="{{ route('servicescontacts-manage') }}">
+                                            @svg('images/pictos/affirmation.svg', '')
+                                            {{ __('Contact') }}
+                                        </a>
+                                    </li>
 
-                            <!-- Nav Archive Mail Formulaire de Contacts -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('archives-manage') }}">
-                                        @svg('images/pictos/archive.svg', '')
-                                        {{ __('Archive') }}
-                                    </a>
-                                </li>
+                                    <!-- Nav Archive Mail Formulaire de Contacts -->
+                                    <li class="nav-item bg-lg">
+                                        <a class="nav-link" aria-current="page" href="{{ route('archives-manage') }}">
+                                            @svg('images/pictos/archive.svg', '')
+                                            {{ __('Archive') }}
+                                        </a>
+                                    </li>
 
-                                <div class="vr"></div>
+                                    <div class="vr"></div>
 
-                                <!-- Nav Jumbotrons -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('jumbotrons-manage') }}">
-                                        @svg('images/pictos/jumbotrons-manage.svg', '')
-                                        {{ __('Jumbotrons') }}
-                                    </a>
-                                </li>
+                                    <!-- Nav Header -->
+                                    <li class="nav-item bg-lg">
+                                        <a class="nav-link" aria-current="page" href="{{ route('header-manage') }}">
+                                            @svg('images/pictos/header-manage.svg', '')
+                                            {{ __('Header') }}
+                                        </a>
+                                    </li>
 
-                                <!-- Nav Header -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('header-manage') }}">
-                                        @svg('images/pictos/header-manage.svg', '')
-                                        {{ __('Header') }}
-                                    </a>
-                                </li>
-
-                                <!-- Nav Footer -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('footer-manage') }}">
-                                        @svg('images/pictos/footer-manage.svg', '')
-                                        {{ __('Footer') }}
-                                    </a>
-                                </li>
+                                    <!-- Nav Footer -->
+                                    <li class="nav-item bg-lg">
+                                        <a class="nav-link" aria-current="page" href="{{ route('footer-manage') }}">
+                                            @svg('images/pictos/footer-manage.svg', '')
+                                            {{ __('Footer') }}
+                                        </a>
+                                    </li>
+                                @endif
 
                                 <div class="vr"></div>
 

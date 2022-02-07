@@ -10,9 +10,10 @@
         <p class="intro text-justify">Interface permettant la gestion des videos, ajouter, éditer ou
             supprimer.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('videos.create') }}">Nouvelle
-            video</a>
-        {{--        <a class="btn btn-warning" role="button" type="button" href="https://compressjpeg.com/">Outil de compression d'video</a>--}}
+        @if(Auth::user()->role !== 'reader')
+            <a class="btn btn-success add" role="button" type="button" href="{{ route('videos.create') }}">Nouvelle
+                video</a>
+        @endif
 
         @if ($message = Session::get('success'))
             <div class="alert alert-success">
@@ -39,8 +40,12 @@
             <table class="table table-light  table-striped table-hover table-sm align-middle" id="videoTable">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    <th>DELETE</th>
-                    <th>EDIT</th>
+                    @if(Auth::user()->role !== 'reader')
+                        <th>EDITER</th>
+                    @endif
+                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        <th>SUPPRIMER</th>
+                    @endif
                     <th>Date d'import</th>
                     <th>video</th>
                     <th>Name</th>
@@ -49,22 +54,26 @@
                 @foreach ($videos as $video)
                     <tr>
                         <td>{{ $video->id }}</td>
-                        <td>
-                            <form action="{{ route('videos.destroy',$video->id) }}" method="POST">
+                        @if(Auth::user()->role !== 'reader')
+                            <td>
+                                <form action="{{ route('videos.edit',$video->id) }}">
+                                    @csrf
+                                    <button type="submit" class="btn btn-lg">@svg('images/pictos/edit.svg', '')</button>
+                                </form>
+                            </td>
+                        @endif
+                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                            <td>
+                                <form action="{{ route('videos.destroy',$video->id) }}" method="POST">
 
-                                @csrf
-                                @method('DELETE')
+                                    @csrf
+                                    @method('DELETE')
 
-                                <button type="submit" class="btn btn-lg">@svg('images/pictos/delete.svg', '')</button>
-                            </form>
-                        </td>
-                        <td>
-                            <form action="{{ route('videos.edit',$video->id) }}">
-                                @csrf
-                                <button type="submit" class="btn btn-lg">@svg('images/pictos/edit.svg', '')</button>
-                            </form>
-                        </td>
-                        {{--                        <td>{{ ++$i }}<br>{{ $video->created_at }}</td>--}}
+                                    <button type="submit" class="btn btn-lg">@svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            </td>
+                        @endif
                         <td>{{ $video->created_at }}</td>
                         <td>
                             <div>Lien : {{$video->path}}</div>
@@ -72,8 +81,6 @@
                                 <source src="{{$video->path}}" type="video/mp4">
                                 <source src="{{$video->path}}" type=video/webm>
                             </video>
-                            {{--                            <div><img src="{{$video->path}}" width="100px"></div>--}}
-                            {{--                            <div><img src="/videos/import/{{ $video->video }}" width="100px"></div>--}}
                         </td>
                         <td>{{ $video->name }}</td>
                         <td>{{ $video->detail }}</td>

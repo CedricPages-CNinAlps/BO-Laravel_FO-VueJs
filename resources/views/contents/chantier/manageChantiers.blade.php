@@ -10,7 +10,10 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('add-chantier') }}">Nouveau chantier</a>
+        @if(Auth::user()->role !== 'reader')
+            <a class="btn btn-success add" role="button" type="button" href="{{ route('add-chantier') }}">Nouveau
+                chantier</a>
+        @endif
 
         <div class="table-manage">
 
@@ -31,39 +34,47 @@
 
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
-                <th>ID</th>
-                <th>EDIT</th>
-                <th>DELETE</th>
-                <th>Agence distributrice</th>
-                <th>Ville chantier</th>
-                <th>Latitude</th>
-                <th>Longitude</th>
+                    <th>ID</th>
+                    @if(Auth::user()->role !== 'reader')
+                        <th>EDITER</th>
+                    @endif
+                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        <th>SUPPRIMER</th>
+                    @endif
+                    <th>Agence distributrice</th>
+                    <th>Ville chantier</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
 
                 </tr>
 
                 @foreach ($chantiers as $chantier)
                     <tr>
-                    <td class="text-center" style="width: 60px">{{$chantier['id']}}</td>
-                    <td style="width: 60px">
-                        <a class="btn edit-header" role="button" type="button"
-                           href="/bo-groupe-mo/chantier/edit/{{$chantier['id']}}">
-                            @svg('images/pictos/edit.svg', '')
-                        </a>
-                    </td>
-                    <td style="width: 60px">
-                        <form class="delete-chantier" action="/bo-groupe-mo/chantier/delete/{{$chantier['id']}}"
-                              method="post">
-                            @method('DELETE')
-                            @csrf
-                            <button class="btn btn-lg" type="submit">
-                                @svg('images/pictos/delete.svg', '')
-                            </button>
-                        </form>
-                    </td>
-                    <td>{{$chantier['agence']}}</td>
-                    <td>{{$chantier['localisation']}}</td>
-                    <td>{{$chantier['latitude']}}</td>
-                    <td>{{$chantier['longitude']}}</td>
+                        <td class="text-center" style="width: 60px">{{$chantier['id']}}</td>
+                        @if(Auth::user()->role !== 'reader')
+                            <td style="width: 60px">
+                                <a class="btn edit-header" role="button" type="button"
+                                   href="/bo-groupe-mo/chantier/edit/{{$chantier['id']}}">
+                                    @svg('images/pictos/edit.svg', '')
+                                </a>
+                        </td>
+                        @endif
+                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                            <td style="width: 60px">
+                                <form class="delete-chantier" action="/bo-groupe-mo/chantier/delete/{{$chantier['id']}}"
+                                      method="post">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button class="btn btn-lg" type="submit">
+                                        @svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            </td>
+                        @endif
+                        <td>{{$chantier['agence']}}</td>
+                        <td>{{$chantier['localisation']}}</td>
+                        <td>{{$chantier['latitude']}}</td>
+                        <td>{{$chantier['longitude']}}</td>
                     </tr>
                 @endforeach
 

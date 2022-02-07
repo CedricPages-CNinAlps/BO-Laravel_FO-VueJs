@@ -33,7 +33,7 @@
             </div>
 
 
-            <div class="col-sm-6">
+            <div class="col-sm-12">
                 <h3>Lien de l'image</h3>
                 <p class="up rounded-md shadow-md">{{ $newJumbotron['img'] }}</p>
             </div>
@@ -55,7 +55,7 @@
 
         <div class="row g-3">
             <div class="col-sm-6">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/jumbotron/manage"
+                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jumbotrons-manage') }}"
                    style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
             </div>
             <div class="col-sm-6">

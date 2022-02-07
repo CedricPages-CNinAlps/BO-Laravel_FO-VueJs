@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
+        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('posts-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Editer l'article {{ $post['name'] }}</h1>

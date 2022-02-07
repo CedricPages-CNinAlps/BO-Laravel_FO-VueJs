@@ -17,7 +17,7 @@ class AgenceController extends Controller
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
 
-        return view('contents.agence.addAgence', ['directories' => $directories, 'images' => $images]);
+        return view('contents.agence.addAgence', compact('directories', 'images'));
     }
 
     // Méthode de confirmation de suppression
@@ -26,7 +26,7 @@ class AgenceController extends Controller
         $deleteAgence = Agence::find($id);
         $deleteAgence->delete();
 
-        return view('contents.agence.agenceDelete', ['id' => $id]);
+        return view('contents.agence.agenceDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
@@ -37,7 +37,7 @@ class AgenceController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editAgence  = Agence::find($id);
 
-        return view('contents.agence.editAgence', ['editAgence' => $editAgence, 'directories' => $directories, 'images' => $images]);
+        return view('contents.agence.editAgence', compact('editAgence', 'directories', 'images'));
     }
 
     // Méthode pour le front-office
@@ -53,7 +53,7 @@ class AgenceController extends Controller
     {
         $agences = Agence::all();
 
-        return view('contents.agence.manageAgences', ['agences' => $agences]);
+        return view('contents.agence.manageAgences', compact('agences'));
     }
 
     // Méthode montrant l'ajout
@@ -77,7 +77,7 @@ class AgenceController extends Controller
         $newAgence->mail           = $request->input('mail');
         $newAgence->save();
 
-        return view('contents.agence.addedAgence', ['newAgence' => $newAgence]);
+        return view('contents.agence.addedAgence', compact('newAgence'));
     }
 
     // Méthode montrant la mise à jour
@@ -101,6 +101,6 @@ class AgenceController extends Controller
         $updateAgence->mail           = $request->input('mail');
         $updateAgence->save();
 
-        return view('contents.agence.editedAgence', ['updateAgence' => $updateAgence]);
+        return view('contents.agence.editedAgence', compact('updateAgence'));
     }
 }

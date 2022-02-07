@@ -10,7 +10,7 @@
 
         <div class="row g-3">
             <div class="col-sm-6">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
+                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('posts-manage') }}"
                    style="margin-bottom: 40px">Retour à la synthèse</a>
             </div>
             <div class="col-sm-6">
@@ -78,7 +78,7 @@
     <div class="container text-center">
         <div class="row g-3">
             <div class="col-sm-6">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
+                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('posts-manage') }}"
                    style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
             </div>
             <div class="col-sm-6">

@@ -42,7 +42,7 @@ class EmployeeController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
         $teams       = Team::all();
 
-        return view('contents.employee.addEmployee', ['teams' => $teams, 'directories' => $directories, 'images' => $images]);
+        return view('contents.employee.addEmployee', compact('teams', 'directories', 'images'));
     }
 
     // Méthode pour appeler la page d'édition
@@ -54,7 +54,7 @@ class EmployeeController extends Controller
         $editEmployee = Employee::find($id);
         $teams        = Team::all();
 
-        return view('contents.employee.editEmployee', ['editEmployee' => $editEmployee, 'teams' => $teams, 'directories' => $directories, 'images' => $images]);
+        return view('contents.employee.editEmployee', compact('editEmployee', 'teams', 'directories', 'images'));
     }
 
     public function index()

@@ -10,8 +10,12 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('add-employee') }}">Nouveau collaborateur</a>
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('teams-manage') }}">Retour aux équipes</a>
+        @if(Auth::user()->role !== 'reader')
+            <a class="btn btn-success add" role="button" type="button" href="{{ route('add-employee') }}">Nouveau
+                collaborateur</a>
+        @endif
+        <a class="btn btn-primary add" role="button" type="button" href="{{ route('teams-manage') }}">Retour aux
+            équipes</a>
 
         <div class="table-manage">
 
@@ -34,45 +38,53 @@
 
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
-                <th>ID</th>
-                <th>EDIT</th>
-                <th>DELETE</th>
-                <th>Team ID</th>
-                <th>Prénom</th>
-                <th>Nom</th>
-                <th>Fonction</th>
-                <th>Lien portrait</th>
-                <th>Description portrait</th>
-                <th>Visuel</th>
+                    <th>ID</th>
+                    @if(Auth::user()->role !== 'reader')
+                        <th>EDITER</th>
+                    @endif
+                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        <th>SUPPRIMER</th>
+                    @endif
+                    <th>Team ID</th>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Fonction</th>
+                    <th>Lien portrait</th>
+                    <th>Description portrait</th>
+                    <th>Visuel</th>
 
                 </tr>
 
                 @foreach ($employees as $employee)
                     <tr>
-                    <td class="text-center" style="width: 60px">{{$employee['id']}}</td>
-                    <td style="width: 60px">
-                        <a class="btn edit-header" role="button" type="button"
-                           href="/bo-groupe-mo/employee/edit/{{$employee['id']}}">
-                            @svg('images/pictos/edit.svg', '')
-                        </a>
-                    </td>
-                    <td style="width: 60px">
-                        <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$employee['id']}}"
-                              method="post">
-                            @method('DELETE')
-                            @csrf
-                            <button class="btn btn-lg" type="submit">
-                                @svg('images/pictos/delete.svg', '')
-                            </button>
-                        </form>
-                    </td>
-                    <td>{{$employee['teams_id']}}</td>
-                    <td>{{$employee['first_name']}}</td>
-                    <td>{{$employee['last_name']}}</td>
-                    <td>{{$employee['function']}}</td>
-                    <td>{{$employee['alt']}}</td>
-                    <td>{{$employee['img']}}</td>
-                    <td><img src="{{$employee['img']}}" width="100px"></td>
+                        <td class="text-center" style="width: 60px">{{$employee['id']}}</td>
+                        @if(Auth::user()->role !== 'reader')
+                            <td style="width: 60px">
+                                <a class="btn edit-header" role="button" type="button"
+                                   href="/bo-groupe-mo/employee/edit/{{$employee['id']}}">
+                                    @svg('images/pictos/edit.svg', '')
+                                </a>
+                        </td>
+                        @endif
+                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                            <td style="width: 60px">
+                                <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$employee['id']}}"
+                                      method="post">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button class="btn btn-lg" type="submit">
+                                        @svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            </td>
+                        @endif
+                        <td>{{$employee['teams_id']}}</td>
+                        <td>{{$employee['first_name']}}</td>
+                        <td>{{$employee['last_name']}}</td>
+                        <td>{{$employee['function']}}</td>
+                        <td>{{$employee['alt']}}</td>
+                        <td>{{$employee['img']}}</td>
+                        <td><img src="{{$employee['img']}}" width="100px"></td>
                     </tr>
                 @endforeach
 

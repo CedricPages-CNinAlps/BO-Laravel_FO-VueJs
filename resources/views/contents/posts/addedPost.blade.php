@@ -72,7 +72,7 @@
 
         <section class="container text-center">
             <a class="comeback btn btn-primary" role="button" type="button"
-               href="/bo-groupe-mo/posts/manage" style="margin-bottom: 40px"> Retour à la synthèse</a>
+               href="{{ route('posts-manage') }}" style="margin-bottom: 40px"> Retour à la synthèse</a>
         </section>
 
     </section>

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 class PostController extends Controller
 {
     // Méthode pour appeler la page d'ajout
-    public function createPost()
+    public function create()
     {
         $images      = Picture::all();
         $directoriesList = Storage::directories('public/assets');
@@ -20,26 +20,17 @@ class PostController extends Controller
         return view('contents.posts.addPost', compact('postAdd', 'directories', 'images'));
     }
 
-    //----------------------------------------------------------------------------------------------------//
-
-    public function createTest()
-    {
-        $post = Post::draft();
-
-        return $this->edit($post);
-    }
-
     // Méthode de confirmation de suppression
-    public function destroyPost($id)
+    public function destroy($id)
     {
         $deletePost = Post::find($id);
         $deletePost->delete();
 
-        return view('contents.posts.postDelete', ['id' => $id]);
+        return view('contents.posts.postDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
-    public function editPost($id)
+    public function edit($id)
     {
         $images      = Picture::all();
         $directoriesList = Storage::directories('public/assets');
@@ -49,21 +40,18 @@ class PostController extends Controller
         return view('contents.posts.editPost', compact('editPost', 'directories', 'images'));
     }
 
-    public function editTest(Post $post)
+    public function view($id)
     {
-        return view('contents.posts.edit', ['postEdit' => $post, 'editor' => 'tinymce']);
+        $showPost = Post::find($id);
+
+        return view('contents.posts.showPost', compact('showPost'));
     }
 
-    public function indexPost()
+    public function index()
     {
         $posts = Post::all();
 
         return response()->json($posts);
-    }
-
-    public function indexTest()
-    {
-        return Post::notDraft()->get();
     }
 
     // Méthode pour le back-office
@@ -90,7 +78,7 @@ class PostController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function showPost(Request $request)
+    public function show(Request $request)
     {
         $newPost           = new Post();
         $newPost->name     = $request->input('name');
@@ -105,11 +93,10 @@ class PostController extends Controller
     }
 
     // Méthode montrant la mise à jour
-    public function updatePost(Request $request, $id)
+    public function update(Request $request, $id)
     {
         $updatePost       = Post::find($id);
         $updatePost->name = $request->input('name');
-//        $updatePost->urlSEO = $this->Url_Rewriting($updatePost->name);
         $updatePost->abstract = $request->input('abstract');
         $updatePost->content  = $request->input('content');
         $updatePost->img      = $request->input('img');
@@ -117,13 +104,6 @@ class PostController extends Controller
         $updatePost->save();
 
         return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
-    }
-
-    public function updateTest(Request $request, Post $post)
-    {
-        $post->update($request->all());
-
-        return redirect()->route('posts.edit', ['id' => $post->id])->with('success', 'Article modifié');
     }
 
     public function Url_Rewriting($name)

@@ -104,11 +104,6 @@ class PictureController extends Controller
 
     }
 
-//    public function show(Picture $picture)
-//    {
-//        return view('contents.images.show', compact('picture'));
-//    }
-
     public function edit(Picture $picture)
     {
         $directoriesList = Storage::directories('public/assets');

@@ -13,9 +13,7 @@ class ContentController extends Controller
     {
         $onglets = HeaderOnglet::all();
         $contentAdd = Content::draft();
-//        dd($contentAdd);
 
-//        return view('contents.content.addContent', compact('onglets'));
         return view('contents.content.addContent', compact('onglets', 'contentAdd'));
     }
 
@@ -25,7 +23,7 @@ class ContentController extends Controller
         $deleteContent = Content::find($id);
         $deleteContent->delete();
 
-        return view('contents.content.contentDelete', ['id' => $id]);
+        return view('contents.content.contentDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
@@ -35,6 +33,14 @@ class ContentController extends Controller
         $onglets     = HeaderOnglet::all();
 
         return view('contents.content.editContent', compact('editContent', 'onglets'));
+    }
+
+    public function view($id)
+    {
+        $showContent = Content::find($id);
+        $onglets     = HeaderOnglet::all();
+
+        return view('contents.content.showContent', compact('showContent', 'onglets'));
     }
 
     public function index()
@@ -108,17 +114,8 @@ class ContentController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request, Content $content)
     {
-//        $newContent                    = new Content();
-//        $newContent->header_onglets_id = $request->input('header_onglets_id');
-//        $newContent->titre_h2          = $request->input('titre_h2');
-//        $newContent->content           = $request->input('content');
-//        $newContent->position          = $request->input('position');
-//        $newContent->save();
-
         $content->update($request->except(['_token']));
-//        $onglets = HeaderOnglet::all();
 
-//        return view('contents.content.addedContent', compact('newContent', 'onglets'));
         return redirect()->route('contents-manage');
     }
 

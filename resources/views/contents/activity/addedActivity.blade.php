@@ -8,6 +8,8 @@
     <!-- Espace code -->
     <section class="container text-center">
 
+        @if(Auth::user()->role !== 'reader')
+
         <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
             Nouvelle activité : {{ $newActivity['name'] }}
         </h1>
@@ -24,8 +26,6 @@
 
             <div class="col-sm-12">
                 <h3>Description de l'activité</h3>
-                <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications
-                        faites ici ne seront pas sauvegardées.</i></p>
                 <textarea class="up rounded-md shadow-md" id="preview" style="height: 1000px; max-width: 1300px">{{ $newActivity['description'] }}</textarea>
             </div>
 
@@ -35,7 +35,7 @@
 
         <div class="row g-3">
             <div class="col-sm-12">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/activity/manage"
+                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"
                    style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
             </div>
             <div class="col-sm-12">
@@ -52,6 +52,17 @@
             </div>
         </div>
 
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
+
+            </div>
+
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
 
     </section>
 
