@@ -7,11 +7,13 @@
 
     <!-- Espace code -->
     <section class="container text-center">
+        @if(Auth::user()->role !== 'reader')
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/employee/manage"
-           style="margin-bottom: 40px">Retour à la synthèse</a>
+            <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('employees-manage') }}"
+               style="margin-bottom: 40px">Retour à la synthèse</a>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Collaborateur {{$updateEmployee['name']}} mis à
+            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Collaborateur {{$updateEmployee['name']}}
+                mis à
                 jour</h1>
 
             <h2 class="font-semibold text-l text-gray-800 leading-tight">
@@ -58,16 +60,30 @@
             </div>
 
             <hr class="my-5">
+            @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                <div class="container text-center">
+                    <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
+                    <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$updateEmployee['id']}}"
+                          method="post">
+                        @method('DELETE')
+                        @csrf
+                        <x-button class="ml-3 btn btn-danger" type="submit"
+                                  style="color: white">{{ __('Supprimer') }}</x-button>
+                    </form>
+                </div>
+            @endif
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('employees-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
 
+            </div>
+
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
     </section>
 
-    <div class="container text-center">
-        <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-        <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$updateEmployee['id']}}"
-              method="post">
-            @method('DELETE')
-            @csrf
-            <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
-        </form>
-    </div>
 </x-app-layout>
