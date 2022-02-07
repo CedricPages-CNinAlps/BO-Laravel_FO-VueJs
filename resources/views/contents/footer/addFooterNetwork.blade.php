@@ -7,82 +7,97 @@
 
     <!-- Espace code -->
     <section class="container text-center">
+        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
 
-        <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/footer/manage"
-           style="margin-bottom: 40px">Retour à la synthèse</a>
+            <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/footer/manage"
+               style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau Network</h1>
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau Network</h1>
 
-        <form class="newEmployee" method="POST" action="{{ route('added-network') }}">
-            @csrf
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Informations générales
-                </h2>
-                <div class="row g-3">
+            <form class="newEmployee" method="POST" action="{{ route('added-network') }}">
+                @csrf
+                <div>
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Informations générales
+                    </h2>
+                    <div class="row g-3">
 
-                    <div class="col-sm-12">
-                        <x-label for="footers_id" class="form-label">Item de rattachement dans le footer</x-label>
-                        <select name="footers_id" id="footers_id" class="up rounded-md shadow-md" required>
-                            <option value="">Choisir l'item de rattachement .....</option>
-                            @foreach($footers as $footer)
-                            <option value="{{$footer['id']}}">{{$footer['id']}} - {{$footer['item']}}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <hr class="my-4">
-
-                    <div class="col-sm-12">
-                        <x-label for="nameNetwork" class="form-label">Nom du Network</x-label>
-                        <x-input type="text" class="form-control" name="nameNetwork" placeholder="Nom du Network" required></x-input>
-                    </div>
-
-                    <div class="col-sm-12">
-                        <x-label for="urlNetwork" class="form-label">Lien vers la page ...</x-label>
-                        <x-input type="text" class="form-control" name="urlNetwork" placeholder="Lien vers la page " value="https://"></x-input>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <x-label for="srcNetwork" class="form-label">Lien de l'image Network
-                        </x-label>
-{{--                        <x-input type="text" class="form-control" name="srcNetwork" placeholder="Lien"--}}
-{{--                                 required></x-input>--}}
-                        <x-input type="text" class="form-control" name="srcNetwork" placeholder="URL image extérieure au site"
-                                 list="imageList" required></x-input>
-                        <datalist id="imageList" class="up rounded-md shadow-md">
-                            @foreach($directories as $directory)
-                                @foreach($images as $image)
-                                    @if (str_contains($image['path'], $directory) && $directory == "networks")
-                                        <option
-                                            value="{{$image['path']}}">
-                                            {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
-                                            Nom : {{$image['name']}}
-                                        </option>
-                                    @endif
+                        <div class="col-sm-12">
+                            <x-label for="footers_id" class="form-label">Item de rattachement dans le footer</x-label>
+                            <select name="footers_id" id="footers_id" class="up rounded-md shadow-md" required>
+                                <option value="">Choisir l'item de rattachement .....</option>
+                                @foreach($footers as $footer)
+                                    <option value="{{$footer['id']}}">{{$footer['id']}} - {{$footer['item']}}</option>
                                 @endforeach
-                            @endforeach
-                        </datalist>
+                            </select>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="col-sm-12">
+                            <x-label for="nameNetwork" class="form-label">Nom du Network</x-label>
+                            <x-input type="text" class="form-control" name="nameNetwork" placeholder="Nom du Network"
+                                     required></x-input>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <x-label for="urlNetwork" class="form-label">Lien vers la page ...</x-label>
+                            <x-input type="text" class="form-control" name="urlNetwork" placeholder="Lien vers la page "
+                                     value="https://"></x-input>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <x-label for="srcNetwork" class="form-label">Lien de l'image Network
+                            </x-label>
+                            {{--                        <x-input type="text" class="form-control" name="srcNetwork" placeholder="Lien"--}}
+                            {{--                                 required></x-input>--}}
+                            <x-input type="text" class="form-control" name="srcNetwork"
+                                     placeholder="URL image extérieure au site"
+                                     list="imageList" required></x-input>
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && $directory == "networks")
+                                            <option
+                                                value="{{$image['path']}}">
+                                                {{--{{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <x-label for="altNetwork" class="form-label">Description du Network
+                            </x-label>
+                            <x-input type="text" class="form-control" name="altNetwork" placeholder="Description"
+                                     required></x-input>
+                        </div>
+
                     </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="altNetwork" class="form-label">Description du Network
-                        </x-label>
-                        <x-input type="text" class="form-control" name="altNetwork" placeholder="Description"
-                                 required></x-input>
-                    </div>
+                    <hr class="my-5">
 
+                    <p class="validation"><strong>Pour confirmer le nouveau réseau, cliquez sur "Ajouter".</strong></p>
+                    <x-button class="ml-3 btn-success" style="color: white">
+                        {{ __('Ajouter') }}
+                    </x-button>
+                </div>
+            </form>
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('dashboard') }}"
+                       style="margin-bottom: 40px; color: white">Retour au dashboard</a>
                 </div>
 
-                <hr class="my-5">
-
-                <p class="validation"><strong>Pour confirmer le nouveau réseau, cliquez sur "Ajouter".</strong></p>
-                <x-button class="ml-3 btn-success" style="color: white">
-                    {{ __('Ajouter') }}
-                </x-button>
             </div>
-        </form>
 
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
     </section>
 
 </x-app-layout>

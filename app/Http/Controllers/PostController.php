@@ -96,7 +96,6 @@ class PostController extends Controller
     public function update(Request $request, $id)
     {
         $updatePost       = Post::find($id);
-        $updatePost->name = $request->input('name');
         $updatePost->abstract = $request->input('abstract');
         $updatePost->content  = $request->input('content');
         $updatePost->img      = $request->input('img');
