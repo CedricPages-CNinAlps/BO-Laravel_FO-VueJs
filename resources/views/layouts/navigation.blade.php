@@ -35,7 +35,7 @@
                                     </a>
                                 </li>
 
-                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin")
+                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin" || Auth::user()->role === 'topAdmin')
                                     <div class="vr"></div>
 
                                     <!-- Nav Users -->
@@ -131,7 +131,7 @@
                                     </a>
                                 </li>
 
-                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin")
+                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin" || Auth::user()->role === 'topAdmin')
                                     <div class="vr"></div>
 
                                     <!-- Nav Affirmations Contacts -->

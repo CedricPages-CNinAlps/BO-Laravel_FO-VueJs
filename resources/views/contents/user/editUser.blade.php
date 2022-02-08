@@ -26,46 +26,6 @@
                 </h2>
 
                 <div class="row g-3">
-                    <div class="col-sm-3">
-                        <h5>Rôle</h5>
-                        <select name="role" id="role" class="up rounded-md shadow-md" style="width: 200px !important;">
-                            <option value="{{$editUser['role']}}" style="width: 200px !important;">
-                                @switch($editUser['role'])
-                                    @case('admin')
-                                    Administrateur
-                                    @break
-                                    @case('editor')
-                                    Editeur
-                                    @break
-                                    @case('reader')
-                                    Lecteur
-                                    @break
-                                    @case('superAdmin')
-                                    Super administrateur
-                                    @break
-                                @endswitch
-                            </option>
-                            @foreach($userRoles as $role)
-                                <option value="{{$role}}" style="width: 200px !important;">
-                                    @switch($role)
-                                        @case('admin')
-                                        Administrateur
-                                        @break
-                                        @case('editor')
-                                        Editeur
-                                        @break
-                                        @case('reader')
-                                        Lecteur
-                                        @break
-                                    @endswitch
-                                </option>
-                            @endforeach
-                            @if(Auth::user()->role === 'superAdmin')
-                                <option value="superAdmin" style="width: 200px !important;">Super administrateur</option>
-                            @endif
-                        </select>
-                    </div>
-
                     <div class="col-sm-4">
                         <h5>Nom d'utilisateur</h5>
                         <x-input type="text" class="form-control" name="name" placeholder="Nom"
@@ -73,7 +33,7 @@
                     </div>
 
 
-                    <div class="col-sm-5">
+                    <div class="col-sm-8">
                         <h5>Email</h5>
                         <x-input type="email" class="form-control" name="email" placeholder="Email"
                                  value="{{$editUser['email']}}"></x-input>

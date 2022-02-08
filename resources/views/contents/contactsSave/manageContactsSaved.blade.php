@@ -56,7 +56,7 @@
                                 </a>
                             </td>
                             <td style="width: 60px">
-                                @if( Auth::user()->role === "admin")
+                                @if( Auth::user()->role === "admin" || Auth::user()->role === 'topAdmin' || Auth::user()->role === 'superAdmin')
                                     <form class="delete-activity"
                                           action="/bo-groupe-mo/contactsaved/delete/{{$contact['id']}}"
                                           method="post">

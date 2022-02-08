@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AgenceController;
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactSaveController;
@@ -24,6 +25,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Spatie\Honeypot\ProtectAgainstSpam;
 
 /*
 |--------------------------------------------------------------------------
@@ -279,6 +281,11 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [UserController::class, 'edit'])
                     ->name('edit-user');
                 Route::put('update/{id}', [UserController::class, 'update']);
+                Route::put('manage-update/{id}', [UserController::class, 'manageUpdate']);
+                Route::get('{user}/register', [UserController::class, 'create'])
+                    ->name('user-register');
+                Route::post('{user}/register', [UserController::class, 'store'])
+                    ->middleware(['auth', ProtectAgainstSpam::class]);
                 Route::delete('delete/{id}', [UserController::class, 'destroy'])
                     ->name('delete-user');
             });
