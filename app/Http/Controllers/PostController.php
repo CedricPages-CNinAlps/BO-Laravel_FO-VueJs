@@ -47,7 +47,7 @@ class PostController extends Controller
         return view('contents.posts.showPost', compact('showPost'));
     }
 
-    public function index()
+    public function indexPost()
     {
         $posts = Post::all();
 

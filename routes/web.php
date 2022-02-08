@@ -3,7 +3,6 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AgenceController;
 use App\Http\Controllers\AttachmentController;
-use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactSaveController;
