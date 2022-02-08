@@ -276,7 +276,9 @@ Route::prefix('bo-groupe-mo')
             ->group(function () {
                 Route::get('manage', [UserController::class, 'manageUsers'])
                     ->name('users-manage');
-
+                Route::get('edit/{id}', [UserController::class, 'edit'])
+                    ->name('edit-user');
+                Route::put('update/{id}', [UserController::class, 'update']);
                 Route::delete('delete/{id}', [UserController::class, 'destroy'])
                     ->name('delete-user');
             });
