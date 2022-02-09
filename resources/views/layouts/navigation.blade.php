@@ -6,20 +6,23 @@
                 {{ __('Backoffice Groupe MO') }}
             </h1>
             Utilisateur : {{ Auth::user()->name }} -
-                @switch(Auth::user()->role)
-                    @case(env('USER_SUPER'))
-                    Super administrateur <div style="color: #079e39; font-size: smaller; font-weight: bold">Tous les droits sans restriction</div>
-                    @break
-                    @case(env('USER_ADMIN'))
-                    Administrateur <div style="color: #FFD51A; font-size: smaller; font-weight: bold">Tous les droits, unique restriction sur la gestion des administrateurs existants</div>
-                    @break
-                    @case(env('USER_EDITOR'))
-                    Editeur <div style="color: #DC9F2A; font-size: smaller; font-weight: bold">Droit uniquement d'écriture</div>
-                    @break
-                    @case(env('USER_READER'))
-                    Lecteur <div style="color: #E63B11; font-size: smaller; font-weight: bold">Droit uniquement de consultation</div>
-                    @break
-                @endswitch
+            @switch(Auth::user()->role)
+                @case(env('USER_SUPER'))
+                Super administrateur <div style="color: #079e39; font-size: smaller; font-weight: bold">Tous les droits sans restriction</div>
+                @break
+                @case(env('USER_ADMIN'))
+                Administrateur <div style="color: #FFD51A; font-size: smaller; font-weight: bold">Tous les droits, unique restriction sur la gestion des administrateurs existants</div>
+                @break
+                @case(env('USER_EDITOR'))
+                Editeur <div style="color: #DC9F2A; font-size: smaller; font-weight: bold">Droit uniquement d'écriture</div>
+                @break
+                @case(env('USER_READER'))
+                Lecteur <div style="color: #E63B11; font-size: smaller; font-weight: bold">Droit uniquement de consultation</div>
+                @break
+                @case(env('USER_COMMERCE'))
+                Commercial <div style="color: #E63B11; font-size: smaller; font-weight: bold">Droit uniquement de consultation</div>
+                @break
+            @endswitch
 
         </div>
         <div class="flex justify-between h-16 bg-white">
@@ -67,6 +70,7 @@
 
                                 <div class="vr"></div>
 
+                                @if(Auth::user()->role !== env('USER_COMMERCE'))
                                 <!-- Nav Images -->
                                 <li class="nav-item bg-lg PositionNav">
                                     <a class="nav-link menuPosition" aria-current="page"
@@ -104,6 +108,7 @@
                                         <div class="Account" style="padding: 4px">{{ __('Contenus') }}</div>
                                     </a>
                                 </li>
+                                @endif
 
                                 <!-- Nav Articles -->
                                 <li class="nav-item bg-lg PositionNav">
@@ -159,7 +164,7 @@
                                     </a>
                                 </li>
 
-                                @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
+                                @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_COMMERCE'))
                                     <div class="vr"></div>
 
                                     <!-- Nav Affirmations Contacts -->
@@ -179,8 +184,10 @@
                                             <div class="Account" style="padding: 4px">{{ __('Archive') }}</div>
                                         </a>
                                     </li>
+                                @endif
 
-                                    <div class="vr"></div>
+                                @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
+                                <div class="vr"></div>
 
                                     <!-- Nav Header -->
                                     <li class="nav-item bg-lg PositionNav">

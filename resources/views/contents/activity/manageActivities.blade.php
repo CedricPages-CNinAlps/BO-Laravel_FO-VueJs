@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== env('USER_READER'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
         <a class="btn btn-success add" role="button" type="button" href="{{ route('add-activity') }}">Nouvelle
             activité</a>
         @endif
@@ -34,12 +34,12 @@
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== env('USER_READER'))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>EDITER</th>
                     @else
                         <th>VOIR</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>NOM</th>
@@ -50,7 +50,7 @@
                     <tr class="align-top">
                         <td class="text-center" style="width: 60px">{{$activity['id']}}</td>
                         <td style="width: 60px">
-                            @if(Auth::user()->role !== env('USER_READER'))
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/activity/edit/{{$activity['id']}}">
                                     @svg('images/pictos/edit.svg', '')
@@ -62,7 +62,7 @@
                                 </a>
                             @endif
                         </td>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                             <td style="width: 60px">
                                 <form class="delete-activity" action="/bo-groupe-mo/activity/delete/{{$activity['id']}}"
                                       method="post">
@@ -78,7 +78,7 @@
                         <td>
                             {{ str_limit(strip_tags($activity['description']), 150) }}
                             @if (strlen(strip_tags($activity['description'])) > 150)
-                                @if(Auth::user()->role !== env('USER_READER'))
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
                                     <br><a href="/bo-groupe-mo/activity/edit/{{$activity['id']}}"
                                            class="btn btn-link btn-sm">Voir plus</a>
                                 @else

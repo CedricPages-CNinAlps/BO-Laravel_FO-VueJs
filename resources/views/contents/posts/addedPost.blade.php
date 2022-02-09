@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== env('USER_READER'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouvel article : {{ $newPost['name'] }}
@@ -38,7 +38,7 @@
                 <a class="comeback btn btn-success" role="button" type="button"
                    href="/bo-groupe-mo/posts/edit/{{$newPost['id']}}" style="margin-bottom: 40px"> Continuer l'édition
                     de l'article</a>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                     <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$newPost['id']}}"
                           method="post">
                         @method('DELETE')

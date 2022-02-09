@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        @if(Auth::user()->role !== env('USER_READER'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouvelle activité : {{ $newActivity['name'] }}
@@ -45,7 +45,7 @@
                        href="/bo-groupe-mo/activity/edit/{{$newActivity['id']}}" style="color: white">Modifier le nouvel
                         ajout</a>
                 </div>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                     <div class="col-sm-12">
                         <form class="delete-activity" action="/bo-groupe-mo/activity/delete/{{$newActivity['id']}}"
                               method="post">

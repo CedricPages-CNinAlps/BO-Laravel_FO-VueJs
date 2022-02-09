@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="container text-center">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
@@ -89,6 +89,9 @@
                                                             @case(env('USER_EDITOR'))
                                                             Act : Editeur
                                                             @break
+                                                            @case(env('USER_COMMERCE'))
+                                                            Act : Commercial
+                                                            @break
                                                             @case(env('USER_READER'))
                                                             Act : Lecteur
                                                             @break
@@ -102,6 +105,9 @@
                                                                 @break
                                                                 @case(env('USER_EDITOR'))
                                                                 Editeur
+                                                                @break
+                                                                @case(env('USER_COMMERCE'))
+                                                                Commercial
                                                                 @break
                                                                 @case(env('USER_READER'))
                                                                 Lecteur

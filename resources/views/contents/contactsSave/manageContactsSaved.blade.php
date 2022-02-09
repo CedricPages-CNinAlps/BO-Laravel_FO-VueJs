@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="container text-center">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
 
             <p class="intro text-justify">Interface permettant la gestion des contacts reçu via le formulaire web.</p>
             <br>
@@ -20,6 +20,8 @@
                 {{ Form::text('queryFirstName', (isset($query) && isset($query['queryFirstName']) ? $query['queryFirstName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom' ]) }}
                 {{ Form::text('queryLastName', (isset($query) && isset($query['queryLastName']) ? $query['queryLastName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom' ]) }}
                 {{ Form::text('queryMail', (isset($query) && isset($query['queryMail']) ? $query['queryMail'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Mail' ]) }}
+                {{ Form::text('queryDestinataire', (isset($query) && isset($query['queryDestinataire']) ? $query['queryDestinataire'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Destinataire' ]) }}
+                {{ Form::text('queryMessage', (isset($query) && isset($query['queryMessage']) ? $query['queryMessage'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Message' ]) }}
 
                 {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
 
@@ -32,7 +34,9 @@
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         <th>Lire</th>
-                        <th>DELETE</th>
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                            <th>DELETE</th>
+                        @endif
                         <th>Société</th>
                         <th>Genre</th>
                         <th>Prénom</th>
@@ -55,8 +59,9 @@
                                     @svg('images/pictos/eye.svg', '')
                                 </a>
                             </td>
-                            <td style="width: 60px">
-                                @if( Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                            @if( Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                                <td style="width: 60px">
+
                                     <form class="delete-activity"
                                           action="/bo-groupe-mo/contactsaved/delete/{{$contact['id']}}"
                                           method="post">
@@ -66,8 +71,8 @@
                                             @svg('images/pictos/delete.svg', '')
                                         </button>
                                     </form>
-                                @endif
-                            </td>
+                                </td>
+                            @endif
                             <td>{{$contact['company']}}</td>
                             <td>{{$contact['gender']}}</td>
                             <td>{{$contact['firstname']}}</td>

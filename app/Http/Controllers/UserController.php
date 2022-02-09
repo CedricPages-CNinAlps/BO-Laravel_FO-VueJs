@@ -23,7 +23,7 @@ class UserController extends Controller
     public function manageUsers()
     {
         $users = User::all();
-        $userRoles = ['reader','editor','admin'];
+        $userRoles = [env('USER_READER'),env('USER_EDITOR'),env('USER_ADMIN'),env('USER_COMMERCE')];
 
         return view('contents.user.manageUsers', compact('users','userRoles'));
     }
@@ -32,7 +32,7 @@ class UserController extends Controller
     public function edit($id)
     {
         $editUser = User::find($id);
-        $userRoles = ['reader','editor','admin'];
+        $userRoles = [env('USER_READER'),env('USER_EDITOR'),env('USER_ADMIN'),env('USER_COMMERCE')];
 
         return view('contents.user.editUser', compact('editUser','userRoles'));
     }
@@ -41,7 +41,6 @@ class UserController extends Controller
     public function editPersonnal($id)
     {
         $editMyInfoUser = User::find($id);
-//        var_dump($editMyInfoUser);
         return view('contents.user.editMyInformationUser', compact('editMyInfoUser'));
     }
 

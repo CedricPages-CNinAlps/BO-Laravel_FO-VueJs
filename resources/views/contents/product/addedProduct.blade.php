@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== env('USER_READER'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouveau produit : {{ $newProduct['name'] }}
@@ -142,7 +142,7 @@
                         <a class="btn comeback btn-success" role="button" type="button" style="color: white"
                            href="/bo-groupe-mo/product/edit/{{$newProduct['id']}}">Modifier l'édition</a>
                     </div>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <div class="col-sm-12">
                             <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}"
                                   method="post">

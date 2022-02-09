@@ -16,6 +16,8 @@ class ContactSaveController extends Controller
 
     public function manageContactsSaved(Request $request)
     {
+        $query = $request->all();
+
         $users = User::all();
         $archives = ContactSave::orderBy('id','asc')
             ->when($request->queryCompany, function ($query, $queryCompany) {
@@ -30,10 +32,16 @@ class ContactSaveController extends Controller
             ->when($request->queryMail, function ($query, $queryMail) {
                 return $query->where('email', 'like', '%'.$queryMail.'%');
             })
+            ->when($request->queryDestinataire, function ($query, $queryDestinataire) {
+                return $query->where('agences', 'like', '%'.$queryDestinataire.'%');
+            })
+            ->when($request->queryMessage, function ($query, $queryMessage) {
+                return $query->where('message', 'like', '%'.$queryMessage.'%');
+            })
             ->paginate(5);
 
         $countArchive = ContactSave::count();
-        return view('contents.contactsSave.manageContactsSaved', compact('archives', 'countArchive','users'))
+        return view('contents.contactsSave.manageContactsSaved', compact('archives', 'countArchive','users', 'query'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
