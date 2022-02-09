@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('posts-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -96,7 +96,7 @@
                     {{ __('Mettre à jour') }}
                 </x-button>
             </form>
-            @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                 <div class="container text-center">
                     <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
                     <form class="delete-agence" action="/bo-groupe-mo/posts/delete/{{$editPost['id']}}"

@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
 
             <div class="row g-3">
                 <div class="col-sm-6">

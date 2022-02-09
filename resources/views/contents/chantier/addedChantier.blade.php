@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouveau chantier : {{ $newChantier['name'] }}
             </h1>
@@ -52,7 +52,7 @@
                        href="/bo-groupe-mo/chantier/edit/{{$newChantier['id']}}" style="color: white">Modifier le nouvel
                         ajout</a>
                 </div>
-                @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                     <div class="col-sm-12">
                         <form class="delete-chantier" action="/bo-groupe-mo/chantier/delete/{{$newChantier['id']}}"
                               method="post">

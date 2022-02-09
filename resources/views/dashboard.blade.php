@@ -11,7 +11,7 @@
                 <h3>Bonjour {{ Auth::user()->name }},</h3>
                 <div class="p-6 bg-white">
                     Vous êtes connecté, bienvenue sur votre backoffice !<br>
-                    @if(Auth::user()->role === 'superAdmin' || Auth::user()->role === 'topAdmin')
+                    @if(Auth::user()->role === 'superAdmin')
                         Vous pouvez des à présent naviguer dans les onglets pour mettre à jour le site car vous avec un
                         rôle de <br><br><br>
                         <div class="p-6 bg-white text-xl font-semibold"><strong><u>Super administrateur</u></strong>

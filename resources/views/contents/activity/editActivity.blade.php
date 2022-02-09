@@ -11,7 +11,7 @@
         <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
 
             <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Activité {{$editActivity['name']}}
                 édition</h1>
@@ -61,7 +61,7 @@
                 </div>
             </form>
 
-            @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
             <div class="container text-center">
                 <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
                 <form class="delete-Activity" action="/bo-groupe-mo/activity/delete/{{$editActivity['id']}}"

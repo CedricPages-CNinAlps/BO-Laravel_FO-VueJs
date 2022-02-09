@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('videos.index') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -60,7 +60,7 @@
                 </div>
 
             </form>
-            @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                 <form action="{{ route('videos.destroy',$video->id) }}" method="POST">
                     @csrf
                     @method('DELETE')

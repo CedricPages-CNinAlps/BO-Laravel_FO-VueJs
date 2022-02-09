@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>

@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouvel agence : {{ $newAgence['name'] }}
@@ -138,7 +138,7 @@
                            href="/bo-groupe-mo/agence/edit/{{$newAgence['id']}}" style="color: white">Modifier le nouvel
                             ajout</a>
                     </div>
-                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                         <div class="col-sm-12">
                             <form class="delete-agence" action="/bo-groupe-mo/agence/delete/{{$newAgence['id']}}"
                                   method="post">

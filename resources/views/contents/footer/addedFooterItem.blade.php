@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouvel item : {{ $newFooterItem['item'] }}

@@ -277,14 +277,22 @@ Route::prefix('bo-groupe-mo')
             ->group(function () {
                 Route::get('manage', [UserController::class, 'manageUsers'])
                     ->name('users-manage');
+
                 Route::get('edit/{id}', [UserController::class, 'edit'])
                     ->name('edit-user');
                 Route::put('update/{id}', [UserController::class, 'update']);
+
                 Route::put('manage-update/{id}', [UserController::class, 'manageUpdate']);
+
                 Route::get('{user}/register', [UserController::class, 'create'])
                     ->name('user-register');
                 Route::post('{user}/register', [UserController::class, 'store'])
                     ->middleware(['auth', ProtectAgainstSpam::class]);
+
+                Route::get('edit-my-information/{id}', [UserController::class, 'editPersonnal'])
+                    ->name('edit-my-information');
+                Route::put('update-my-information/{id}', [UserController::class, 'updatePersonnal']);
+
                 Route::delete('delete/{id}', [UserController::class, 'destroy'])
                     ->name('delete-user');
             });

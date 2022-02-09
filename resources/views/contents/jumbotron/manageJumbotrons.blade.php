@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-jumbotron') }}">Nouveau
                 jumbotron</a>
         @endif
@@ -35,12 +35,12 @@
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== 'reader')
+                    @if(Auth::user()->role !== env('USER_READER'))
                         <th>EDITER</th>
                     @else
                         <th>VOIR</th>
                     @endif
-                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>Page</th>
@@ -56,7 +56,7 @@
                     <tr class="align-top">
                         <td class="text-center" style="width: 60px">{{$jumbotron['id']}}</td>
                         <td style="width: 60px">
-                            @if(Auth::user()->role !== 'reader')
+                            @if(Auth::user()->role !== env('USER_READER'))
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/jumbotron/edit/{{$jumbotron['id']}}">
                                     @svg('images/pictos/edit.svg', '')
@@ -68,7 +68,7 @@
                                 </a>
                             @endif
                         </td>
-                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                             <td style="width: 60px">
                                 <form class="delete-jumbotron"
                                       action="/bo-groupe-mo/jumbotron/delete/{{$jumbotron['id']}}"
@@ -90,7 +90,7 @@
                         <td>
                             {{ str_limit(strip_tags($jumbotron['content']), 150) }}
                             @if (strlen(strip_tags($jumbotron['content'])) > 150)
-                                @if(Auth::user()->role !== 'reader')
+                                @if(Auth::user()->role !== env('USER_READER'))
 
                                     <br><a href="/bo-groupe-mo/jumbotron/edit/{{$jumbotron['id']}}"
                                            class="btn btn-link btn-sm">Voir plus</a>

@@ -1,7 +1,7 @@
 <div x-data="{ open: false }" class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white">
-        <div class="text-center">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 bg-white" style="max-width: fit-content !important;">
+        <div class="text-center pb-4">
             <h1 class="h1 align-center mt-3">
                 {{ __('Backoffice Groupe MO') }}
             </h1>
@@ -16,7 +16,7 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <nav class="navbar navbar-expand-lg navbar-light mt-10 bg-white">
+                <nav class="navbar navbar-expand-lg navbar-light my-9 bg-white">
                     <div class="container-fluid bg-white">
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -27,22 +27,24 @@
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                                 <!-- Nav FrontOffice -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="https://preprod.groupe-mo.fr/"
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="https://preprod.groupe-mo.fr/"
                                        target="_blank">
-                                        @svg('images/pictos/web.svg', '')
-                                        {{ __('SITEWEB') }}
+                                        <div style="height: 48px; width: 48px">@svg('images/pictos/web.svg', '')</div>
+                                        <div class="Account" style="padding: 4px">{{ __('Site public') }}</div>
                                     </a>
                                 </li>
 
-                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin" || Auth::user()->role === 'topAdmin')
+                                @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
                                     <div class="vr"></div>
 
                                     <!-- Nav Users -->
-                                    <li class="nav-item bg-lg">
-                                        <a class="nav-link" aria-current="page" href="{{ route('users-manage') }}">
+                                    <li class="nav-item bg-lg PositionNav">
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="{{ route('users-manage') }}">
                                             @svg('images/pictos/user-manage.svg', '')
-                                            {{ __('Users') }}
+                                            <div class="Account" style="padding: 4px">{{ __('Users') }}</div>
                                         </a>
                                     </li>
                                 @endif
@@ -50,122 +52,135 @@
                                 <div class="vr"></div>
 
                                 <!-- Nav Images -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('pictures.index') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('pictures.index') }}">
                                         @svg('images/pictos/images-manage.svg', '')
-                                        {{ __('Images') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Images') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Videos -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('videos.index') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('videos.index') }}">
                                         @svg('images/pictos/videos-manage.svg', '')
-                                        {{ __('Videos') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Videos') }}</div>
                                     </a>
                                 </li>
 
                                 <div class="vr"></div>
 
                                 <!-- Nav Jumbotrons -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('jumbotrons-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('jumbotrons-manage') }}">
                                         @svg('images/pictos/jumbotrons-manage.svg', '')
-                                        {{ __('Jumbotrons') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Jumbotrons') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Contenus -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('contents-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('contents-manage') }}">
                                         @svg('images/pictos/contents-manage.svg', '')
-                                        {{ __('Contenus') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Contenus') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Articles -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('posts-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('posts-manage') }}">
                                         @svg('images/pictos/articles-manage.svg', '')
-                                        {{ __('Articles') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Articles') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Products -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('products-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('products-manage') }}">
                                         @svg('images/pictos/products-manage.svg', '')
-                                        {{ __('Produits') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Produits') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Agencies -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('agence-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('agence-manage') }}">
                                         @svg('images/pictos/agencies-manage.svg', '')
-                                        {{ __('Agences') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Agences') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Chantiers -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('chantiers-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('chantiers-manage') }}">
                                         @svg('images/pictos/construction-sites-manage.svg', '')
-                                        {{ __('Chantiers') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Chantiers') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Activity -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('activity-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('activity-manage') }}">
                                         @svg('images/pictos/activities-manage.svg', '')
-                                        {{ __('Activités') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Activités') }}</div>
                                     </a>
                                 </li>
 
                                 <!-- Nav Teams -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('teams-manage') }}">
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('teams-manage') }}">
                                         @svg('images/pictos/teams-manage.svg', '')
-                                        {{ __('Equipes') }}
+                                        <div class="Account" style="padding: 4px">{{ __('Equipes') }}</div>
                                     </a>
                                 </li>
 
-                                @if(Auth::user()->role === "superAdmin" || Auth::user()->role === "admin" || Auth::user()->role === 'topAdmin')
+                                @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
                                     <div class="vr"></div>
 
                                     <!-- Nav Affirmations Contacts -->
-                                    <li class="nav-item bg-lg">
-                                        <a class="nav-link" aria-current="page"
+                                    <li class="nav-item bg-lg PositionNav">
+                                        <a class="nav-link menuPosition" aria-current="page"
                                            href="{{ route('servicescontacts-manage') }}">
                                             @svg('images/pictos/affirmation.svg', '')
-                                            {{ __('Contact') }}
+                                            <div class="Account" style="padding: 4px">{{ __('Contact') }}</div>
                                         </a>
                                     </li>
 
                                     <!-- Nav Archive Mail Formulaire de Contacts -->
-                                    <li class="nav-item bg-lg">
-                                        <a class="nav-link" aria-current="page" href="{{ route('archives-manage') }}">
+                                    <li class="nav-item bg-lg PositionNav">
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="{{ route('archives-manage') }}">
                                             @svg('images/pictos/archive.svg', '')
-                                            {{ __('Archive') }}
+                                            <div class="Account" style="padding: 4px">{{ __('Archive') }}</div>
                                         </a>
                                     </li>
 
                                     <div class="vr"></div>
 
                                     <!-- Nav Header -->
-                                    <li class="nav-item bg-lg">
-                                        <a class="nav-link" aria-current="page" href="{{ route('header-manage') }}">
+                                    <li class="nav-item bg-lg PositionNav">
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="{{ route('header-manage') }}">
                                             @svg('images/pictos/header-manage.svg', '')
-                                            {{ __('Header') }}
+                                            <div class="Account" style="padding: 4px">{{ __('Header') }}</div>
                                         </a>
                                     </li>
 
                                     <!-- Nav Footer -->
-                                    <li class="nav-item bg-lg">
-                                        <a class="nav-link" aria-current="page" href="{{ route('footer-manage') }}">
+                                    <li class="nav-item bg-lg PositionNav">
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="{{ route('footer-manage') }}">
                                             @svg('images/pictos/footer-manage.svg', '')
-                                            {{ __('Footer') }}
+                                            <div class="Account" style="padding: 4px">{{ __('Footer') }}</div>
                                         </a>
                                     </li>
                                 @endif
@@ -173,25 +188,34 @@
                                 <div class="vr"></div>
 
                                 <!-- Nav Gestion User -->
-                                <li class="nav-item bg-lg">
-                                    <a class="nav-link" aria-current="page" href="{{ route('changePassword') }}">
-                                        @svg('images/pictos/user-settings.svg', '')
-                                        Setting
-                                    </a>
+                                <li class="nav-item bg-lg PositionNav2">
+                                    @svg('images/pictos/user-settings.svg', '')
+                                    <div class="menuPosition2">
+                                        <a class="nav-link Account" aria-current="page" style="height: 32px"
+                                           href="{{ route('edit-my-information', Auth::user()->id) }}">
+                                            Compte
+                                        </a>
+                                        <div class="vr2"></div>
+                                        <a class="nav-link Account" aria-current="page" style="height: 32px"
+                                           href="{{ route('changePassword') }}">
+                                            Sécurité
+                                        </a>
+                                    </div>
                                 </li>
 
                                 <li class="nav-item bg-lg">
                                     <!-- Authentication -->
                                     <form method="POST" action="{{ route('logout') }}">
                                         @csrf
-
-                                        <x-dropdown-link :href="route('logout')"
-                                                         onclick="event.preventDefault();
-                                                             this.closest('form').submit();"
-                                        >
+                                        <a class="deco" :href="route('logout')"
+                                           onclick="event.preventDefault();
+                                                             this.closest('form').submit();">
                                             @svg('images/pictos/exit-to-app.svg', '')
-                                            {{ __('Déconnexion') }} <p id="user">{{ Auth::user()->name }}</p>
-                                        </x-dropdown-link>
+                                            <div class="deconnexion">
+                                                <p id="user">{{ Auth::user()->name }}</p>
+                                                {{ __('Déconnexion') }}
+                                            </div>
+                                        </a>
                                     </form>
                                 </li>
                             </ul>

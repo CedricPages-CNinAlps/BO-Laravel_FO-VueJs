@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
@@ -17,7 +17,7 @@
                 <table class="table  table-light table-striped table-hover table-sm  align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
-                        @if(Auth::user()->role === 'topAdmin' || Auth::user()->role === 'superAdmin')
+                        @if(Auth::user()->role === env('USER_SUPER'))
                             <th>EDITER</th>
                             <th>SUPPRIMER</th>
                         @endif
@@ -29,7 +29,7 @@
                     @foreach ($tabs as $tab)
                         <tr>
                             <td class="text-center" style="width: 60px">{{$tab['id']}}</td>
-                            @if(Auth::user()->role === 'topAdmin' || Auth::user()->role === 'superAdmin')
+                            @if(Auth::user()->role === env('USER_SUPER'))
                             <td style="width: 60px">
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/header/edit/{{$tab['id']}}">

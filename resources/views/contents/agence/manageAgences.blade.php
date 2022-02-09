@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-agence') }}">Nouvelle
                 agence</a>
         @endif
@@ -19,10 +19,10 @@
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== 'reader')
+                    @if(Auth::user()->role !== env('USER_READER'))
                         <th>EDITER</th>
                     @endif
-                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>NOM</th>
@@ -45,7 +45,7 @@
                 @foreach ($agences as $agence)
                     <tr>
                         <td class="text-center" style="width: 60px">{{$agence['id']}}</td>
-                        @if(Auth::user()->role !== 'reader')
+                        @if(Auth::user()->role !== env('USER_READER'))
                             <td style="width: 60px">
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/agence/edit/{{$agence['id']}}">
@@ -53,7 +53,7 @@
                                 </a>
                         </td>
                         @endif
-                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                             <td style="width: 60px">
                                 <form class="delete-agence" action="/bo-groupe-mo/agence/delete/{{$agence['id']}}"
                                       method="post">

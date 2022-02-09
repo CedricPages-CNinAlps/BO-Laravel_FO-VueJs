@@ -6,12 +6,12 @@
     </x-slot>
 
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
-                supprimer des informations.</p> <br>
+                supprimer des informations.</p>
 
-            @if(Auth::user()->role === 'superAdmin' || Auth::user()->role === 'topAdmin')
+            @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
                 <a class="btn btn-success add" role="button" type="button"
                    href="{{ route('user-register', Auth::user()->role) }}">Ajout d'utilisateur</a>
             @endif
@@ -20,7 +20,7 @@
                 <table class="table table-light table-striped table-hover table-sm align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
-                        @if(Auth::user()->role === 'admin' || Auth::user()->role === 'superAdmin' || Auth::user()->role === 'topAdmin')
+                        @if(Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
                             <th>EDITER</th>
                         @endif
                         <th>DELETE</th>
@@ -36,12 +36,12 @@
                         <tr>
                             <td class="text-center" style="width: 60px">{{$user['id']}}</td>
                             <td style="width: 60px">
-                                @if((Auth::user()->role === "superAdmin" || Auth::user()->role === 'topAdmin') && $user['role'] !== "superAdmin")
+                                @if(Auth::user()->role === env('USER_SUPER') && $user['role'] !== env('USER_SUPER'))
                                     <a class="btn edit-header" role="button" type="button"
                                        href="/bo-groupe-mo/user/edit/{{$user['id']}}">
                                         @svg('images/pictos/edit.svg', '')
                                     </a>
-                                @elseif( Auth::user()->role === "admin" && $user['role'] !== "superAdmin")
+                                @elseif( Auth::user()->role === env('USER_ADMIN') && $user['role'] !== env('USER_SUPER'))
                                     <a class="btn edit-header" role="button" type="button"
                                        href="/bo-groupe-mo/user/edit/{{$user['id']}}">
                                         @svg('images/pictos/edit.svg', '')
@@ -49,7 +49,7 @@
                                 @endif
                             </td>
                             <td style="width: 60px">
-                                @if((Auth::user()->role === "superAdmin" || Auth::user()->role === 'topAdmin') && $user['role'] !== "superAdmin")
+                                @if($user['role'] !== env('USER_SUPER'))
                                     <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
                                           method="post">
                                         @method('DELETE')
@@ -58,7 +58,7 @@
                                             @svg('images/pictos/delete.svg', '')
                                         </button>
                                     </form>
-                                @elseif( Auth::user()->role === "admin" && $user['role'] !== "superAdmin" && $user['role'] !== "admin" && $user['role'] !== "topAdmin")
+                                @elseif( Auth::user()->role === env('USER_ADMIN') && $user['role'] !== env('USER_SUPER') && $user['role'] !== env('USER_ADMIN'))
                                     <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
                                           method="post">
                                         @method('DELETE')
@@ -72,7 +72,7 @@
                             <td>{{$user['name']}}</td>
                             <td>{{$user['email']}}</td>
                             <td>
-                                @if((Auth::user()->role === 'admin' && $user['role'] !== 'admin' && $user['role'] !== 'superAdmin' && $user['role'] !== 'topAdmin') || (Auth::user()->role === 'superAdmin' && $user['role'] !== 'superAdmin') || (Auth::user()->role === 'topAdmin' && $user['role'] !== 'superAdmin' && $user['role'] !== 'topAdmin'))
+                                @if((Auth::user()->role === env('USER_ADMIN') && $user['role'] !== env('USER_ADMIN') && $user['role'] !== env('USER_SUPER')) || (Auth::user()->role === env('USER_SUPER') && $user['role'] !== env('USER_SUPER')))
                                     <form class="manage-user" action="/bo-groupe-mo/user/manage-update/{{$user['id']}}"
                                           method="post">
                                         {{ method_field('PUT') }}
@@ -83,40 +83,32 @@
                                                         style="width: 230px !important; height: 42px !important;">
                                                     <option value="{{$user['role']}}">
                                                         @switch($user['role'])
-                                                            @case('admin')
+                                                            @case(env('USER_ADMIN'))
                                                             Act : Administrateur
                                                             @break
-                                                            @case('editor')
+                                                            @case(env('USER_EDITOR'))
                                                             Act : Editeur
                                                             @break
-                                                            @case('reader')
+                                                            @case(env('USER_READER'))
                                                             Act : Lecteur
-                                                            @break
-                                                            @case('topAdmin')
-                                                            Act : Super administrateur
                                                             @break
                                                         @endswitch
                                                     </option>
                                                     @foreach($userRoles as $role)
                                                         <option value="{{$role}}" style="width: 230px !important;">
                                                             @switch($role)
-                                                                @case('admin')
+                                                                @case(env('USER_ADMIN'))
                                                                 Administrateur
                                                                 @break
-                                                                @case('editor')
+                                                                @case(env('USER_EDITOR'))
                                                                 Editeur
                                                                 @break
-                                                                @case('reader')
+                                                                @case(env('USER_READER'))
                                                                 Lecteur
                                                                 @break
                                                             @endswitch
                                                         </option>
                                                     @endforeach
-                                                    @if(Auth::user()->role === 'superAdmin')
-                                                        <option value="topAdmin" style="width: 230px !important;">
-                                                            Super administrateur
-                                                        </option>
-                                                    @endif
                                                 </select>
                                             </div>
                                             <div class="col-sm-4">
@@ -128,13 +120,10 @@
                                     </form>
                                 @else
                                     @switch($user['role'])
-                                        @case('superAdmin')
+                                        @case(env('USER_SUPER'))
                                         Super administrateur
                                         @break
-                                        @case('topAdmin')
-                                        Super administrateur
-                                        @break
-                                        @case('admin')
+                                        @case(env('USER_ADMIN'))
                                         Administrateur
                                         @break
                                     @endswitch

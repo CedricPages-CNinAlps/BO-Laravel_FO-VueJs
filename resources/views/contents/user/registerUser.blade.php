@@ -6,7 +6,7 @@
             </a>
         </x-slot>
 
-    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
 
         <!-- Validation Errors -->
             <x-auth-validation-errors class="mb-4" :errors="$errors"/>

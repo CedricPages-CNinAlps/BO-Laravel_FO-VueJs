@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
 
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('agence-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>

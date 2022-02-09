@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/footer/manage"
                style="margin-bottom: 40px">Retour à la synthèse</a>

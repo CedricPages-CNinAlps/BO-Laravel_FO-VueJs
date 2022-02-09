@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
             supprimer.</p>
 
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
                 image</a>
             <a class="btn btn-warning" role="button" type="button" href="https://compressjpeg.com/">Outil de compression
@@ -43,10 +43,10 @@
             <table class="table table-light  table-striped table-hover table-sm align-middle" id="imageTable">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== 'reader')
+                    @if(Auth::user()->role !== env('USER_READER'))
                         <th>EDITER</th>
                     @endif
-                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>Date d'import</th>
@@ -57,7 +57,7 @@
                 @foreach ($pictures as $pic)
                     <tr>
                         <td>{{ $pic->id }}</td>
-                        @if(Auth::user()->role !== 'reader')
+                        @if(Auth::user()->role !== env('USER_READER'))
                             <td>
                                 <form action="{{ route('pictures.edit',$pic->id) }}">
                                     @csrf
@@ -65,7 +65,7 @@
                                 </form>
                             </td>
                         @endif
-                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                             <td>
                                 <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
                                     @csrf

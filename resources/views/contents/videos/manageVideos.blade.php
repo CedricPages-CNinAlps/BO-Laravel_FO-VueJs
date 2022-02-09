@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des videos, ajouter, éditer ou
             supprimer.</p>
 
-        @if(Auth::user()->role !== 'reader')
+        @if(Auth::user()->role !== env('USER_READER'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('videos.create') }}">Nouvelle
                 video</a>
         @endif
@@ -40,10 +40,10 @@
             <table class="table table-light  table-striped table-hover table-sm align-middle" id="videoTable">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== 'reader')
+                    @if(Auth::user()->role !== env('USER_READER'))
                         <th>EDITER</th>
                     @endif
-                    @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>Date d'import</th>
@@ -54,7 +54,7 @@
                 @foreach ($videos as $video)
                     <tr>
                         <td>{{ $video->id }}</td>
-                        @if(Auth::user()->role !== 'reader')
+                        @if(Auth::user()->role !== env('USER_READER'))
                             <td>
                                 <form action="{{ route('videos.edit',$video->id) }}">
                                     @csrf
@@ -62,7 +62,7 @@
                                 </form>
                             </td>
                         @endif
-                        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
                             <td>
                                 <form action="{{ route('videos.destroy',$video->id) }}" method="POST">
 

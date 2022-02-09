@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="container text-center">
-        @if(Auth::user()->role !== 'reader' && Auth::user()->role!== 'editor')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
 
             <p class="intro text-justify">Interface permettant la gestion des contacts reçu via le formulaire web.</p>
             <br>
@@ -56,7 +56,7 @@
                                 </a>
                             </td>
                             <td style="width: 60px">
-                                @if( Auth::user()->role === "admin" || Auth::user()->role === 'topAdmin' || Auth::user()->role === 'superAdmin')
+                                @if( Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
                                     <form class="delete-activity"
                                           action="/bo-groupe-mo/contactsaved/delete/{{$contact['id']}}"
                                           method="post">

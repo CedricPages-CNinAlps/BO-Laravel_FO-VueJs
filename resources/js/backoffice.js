@@ -4,7 +4,7 @@
 //     components: {Selectable}
 // }
 
-require('./bootstrap')
+require('./bootstrap.js')
 require('alpinejs')
 
 require("./resources/popper.js")

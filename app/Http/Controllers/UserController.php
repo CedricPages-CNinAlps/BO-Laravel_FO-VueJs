@@ -37,6 +37,14 @@ class UserController extends Controller
         return view('contents.user.editUser', compact('editUser','userRoles'));
     }
 
+    // Méthode pour appeler la page d'édition
+    public function editPersonnal($id)
+    {
+        $editMyInfoUser = User::find($id);
+//        var_dump($editMyInfoUser);
+        return view('contents.user.editMyInformationUser', compact('editMyInfoUser'));
+    }
+
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
@@ -44,6 +52,16 @@ class UserController extends Controller
         $updateUser->name = $request->get('name');
         $updateUser->email = $request->get('email');
         $updateUser->save();
+
+        return redirect()->route('users-manage');
+    }
+
+    public function updatePersonnal(Request $request, $id)
+    {
+        $updateMyInfoUser = User::find($id);
+        $updateMyInfoUser->name = $request->get('name');
+        $updateMyInfoUser->email = $request->get('email');
+        $updateMyInfoUser->save();
 
         return redirect()->route('users-manage');
     }
