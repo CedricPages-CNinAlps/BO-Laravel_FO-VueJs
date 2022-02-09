@@ -19,7 +19,7 @@ class TeamController extends Controller
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
 
-        return view('contents.team.addTeam', ['directories' => $directories, 'images' => $images]);
+        return view('contents.team.addTeam', compact('directories', 'images'));
     }
 
     // Méthode de confirmation de suppression
@@ -28,7 +28,7 @@ class TeamController extends Controller
         $deleteTeam = Team::find($id);
         $deleteTeam->delete();
 
-        return view('contents.team.teamDelete', ['id' => $id]);
+        return view('contents.team.teamDelete', compact('id'));
     }
 
     public function destroyEmployee($id)
@@ -47,7 +47,7 @@ class TeamController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editTeam = Team::find($id);
 
-        return view('contents.team.editTeam', ['editTeam' => $editTeam, 'directories' => $directories, 'images' => $images]);
+        return view('contents.team.editTeam', compact('editTeam', 'directories', 'images'));
     }
 
     public function index()
@@ -70,16 +70,6 @@ class TeamController extends Controller
 
         $employees = Employee::all();
 
-//        $employees = Employee::orderBy('first_name', 'asc')
-//            ->join('teams', 'employees.teams_id', '=', 'teams.id')
-//            ->select('employees.*', 'teams.name')
-//            ->when($request->queryFirstName, function ($query, $queryFirstName) {
-//                return $query->where('first_name', 'like', '%' . $queryFirstName . '%');
-//            })
-//            ->when($request->queryLastName, function ($query, $queryLastName) {
-//                return $query->where('last_name', 'like', '%' . $queryLastName . '%');
-//            })->paginate(100);
-
         $countTeams = Team::count();
         $countEmployees = Employee::count();
 
@@ -96,7 +86,7 @@ class TeamController extends Controller
         $newTeam->alt = $request->input('alt');
         $newTeam->save();
 
-        return view('contents.team.addedTeam', ['newTeam' => $newTeam]);
+        return view('contents.team.addedTeam', compact('newTeam'));
     }
 
     // Méthode montrant la mise à jour
@@ -108,6 +98,6 @@ class TeamController extends Controller
         $updateTeam->alt = $request->input('alt');
         $updateTeam->save();
 
-        return view('contents.team.editedTeam', ['updateTeam' => $updateTeam]);
+        return view('contents.team.editedTeam', compact('updateTeam'));
     }
 }

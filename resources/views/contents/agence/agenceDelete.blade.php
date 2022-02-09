@@ -10,7 +10,7 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
             L'agence a été supprimée
         </h2>
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/agence/manage">Retour à la synthèse</a>
+        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('agence-manage') }}">Retour à la synthèse</a>
     </section>
 
 </x-app-layout>

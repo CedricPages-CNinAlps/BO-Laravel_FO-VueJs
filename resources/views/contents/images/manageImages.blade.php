@@ -10,9 +10,12 @@
         <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
             supprimer.</p>
 
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
-            image</a>
-        <a class="btn btn-warning" role="button" type="button" href="https://compressjpeg.com/">Outil de compression d'image</a>
+        @if(Auth::user()->role !== env('USER_READER'))
+            <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
+                image</a>
+            <a class="btn btn-warning" role="button" type="button" href="https://compressjpeg.com/">Outil de compression
+                d'image</a>
+        @endif
 
         @if ($message = Session::get('success'))
             <div class="alert alert-success">
@@ -40,8 +43,12 @@
             <table class="table table-light  table-striped table-hover table-sm align-middle" id="imageTable">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    <th>DELETE</th>
-                    <th>EDIT</th>
+                    @if(Auth::user()->role !== env('USER_READER'))
+                        <th>EDITER</th>
+                    @endif
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                        <th>SUPPRIMER</th>
+                    @endif
                     <th>Date d'import</th>
                     <th>Image</th>
                     <th>Name</th>
@@ -50,29 +57,28 @@
                 @foreach ($pictures as $pic)
                     <tr>
                         <td>{{ $pic->id }}</td>
-                        <td>
-                            <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit" class="btn btn-lg">@svg('images/pictos/delete.svg', '')</button>
-                            </form>
-                        </td>
-                        <td>
-                            <form action="{{ route('pictures.edit',$pic->id) }}">
-
-                                @csrf
-
-                                <button type="submit" class="btn btn-lg">@svg('images/pictos/edit.svg', '')</button>
-                            </form>
-                        </td>
-                        {{--                        <td>{{ ++$i }}<br>{{ $pic->created_at }}</td>--}}
+                        @if(Auth::user()->role !== env('USER_READER'))
+                            <td>
+                                <form action="{{ route('pictures.edit',$pic->id) }}">
+                                    @csrf
+                                    <button type="submit" class="btn btn-lg">@svg('images/pictos/edit.svg', '')</button>
+                                </form>
+                            </td>
+                        @endif
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                            <td>
+                                <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-lg">@svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            </td>
+                        @endif
                         <td>{{ $pic->created_at }}</td>
                         <td>
                             <div>Lien : {{$pic->path}}</div>
                             <div><img src="{{$pic->path}}" width="100px"></div>
-                            {{--                            <div><img src="/images/import/{{ $pic->image }}" width="100px"></div>--}}
                         </td>
                         <td>{{ $pic->name }}</td>
                         <td>{{ $pic->detail }}</td>
@@ -81,7 +87,6 @@
                 @endforeach
             </table>
 
-            {{--            {!! $pictures->links() !!}--}}
             @if(!empty($query))
                 {!!$pictures->appends($query)->links()!!}
             @else

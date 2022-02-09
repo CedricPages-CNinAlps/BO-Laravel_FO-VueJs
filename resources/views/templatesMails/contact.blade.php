@@ -10,15 +10,15 @@
                 <tr>
                     <td>
                         <a href="{{ config('app.url') }}" style="display:block; height:100px; margin:0 auto 30px;">
-                            @if( $agences == 'Agence CMO')
+                            @if( $agences == env('VAR_GLOB_GRENOBLE'))
                                 <img src="{{ config('app.url') }}/assets/logos/CMO.jpg" height="100" alt="Agence CMO"
                                      style="display:block; border:0; margin:0;">
 
-                            @elseif ($agences == 'Agence DMO')
+                            @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
                                 <img src="{{ config('app.url') }}/assets/logos/DMO.jpg" height="100" alt="Agence DMO"
                                      style="display:block; border:0; margin:0;">
 
-                            @elseif ($agences == 'Agence EMO')
+                            @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
                                 <img src="{{ config('app.url') }}/assets/logos/EMO.jpg" height="100" alt="Agence EMO"
                                      style="display:block; border:0; margin:0;">
 
@@ -41,9 +41,7 @@
                                     <p style="margin:30px; text-align:center; text-transform:uppercase; font-size:24px; line-height:30px; font-weight:bold; color:#484a42;">
                                         {{ $subject }}
                                     </p>
-{{--                                    <p style="margin:30px; text-align:center; text-transform:uppercase; font-size:24px; line-height:30px; font-weight:bold; color:#484a42;">--}}
-{{--                                        {{ $subjectBis }}--}}
-{{--                                    </p>--}}
+
                                     <table cellpadding="0" cellspacing="0" border="0" width="100%">
                                         <tbody>
 
@@ -56,7 +54,7 @@
                                                 <p style="font-size:16px; line-height:22px; font-weight:bold; color:#079e39; margin:0 0 5px;">
                                                     Merci pour votre message, ci-dessous, nous avons transmis celui-ci à
                                                     notre {{ $agences }}
-                                                    @if($agences != "Service Web")
+                                                    @if($agences != env('VAR_GLOB_WEB'))
                                                         pour le service {{ $service }}
                                                     @endif
                                                 </p>
@@ -80,8 +78,7 @@
                                                     {{ $company }}</p>
                                                 <p style="margin:0 0 4px; font-weight:bold; color:#333333; font-size:14px; line-height:22px;">
                                                     {{ $gender }} {{ $firstname }} {{ $lastname }}</p>
-                                                {{--                                                <p style="margin:0 0 4px; font-weight:bold; color:#333333; font-size:14px; line-height:22px;">--}}
-                                                {{--                                                    {{ $name }}</p>--}}
+
                                                 <p style="margin:0; color:#333333; font-size:11px; line-height:18px;">
                                                     Tel : {{ $mobilePhone }}<br>
                                                     Mail : <a href="mailto:{{ $email }}" target="_blank"
@@ -101,20 +98,21 @@
                 </tr>
                 <tr>
                     <td>
-                        @if($agences == 'Agence CMO')
+                        @if($agences == env('VAR_GLOB_GRENOBLE'))
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence CMO - 94
                                 rue des Moutonnées - 38120 Saint-Egrève - France</p>
 
-                        @elseif ($agences == 'Agence DMO')
+                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence DMO - 130
                                 Rue François Pollet - 73000 Chambéry - France</p>
 
-                        @elseif ($agences == 'Agence EMO')
+                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
                             <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Agence EMO - ZA
                                 Bel-air - 38110 Sainte-Blandine - France</p>
 
                         @else
-                            <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">Groupe MO - 94
+                            <p style="margin:40 10px; color:#333333; font-size:11px; line-height:18px;">
+                                Groupe MO {{env('VAR_GLOB_WEB')}} - 94
                                 rue des Moutonnées - 381120 Saint-Egrève - France</p>
 
                         @endif

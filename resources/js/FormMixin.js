@@ -28,6 +28,13 @@ export default {
                             this.errors = error.response.data.errors || {}
                         }
                     })
+                axios
+                    .post('bo-groupe-mo/contactsaved/save-form', this.fields)
+                    .then(responseBis =>{
+                        this.fields = {}
+                        let attr = document.getElementById("text");
+                        attr.innerHTML = responseBis.fields.comeback;
+                    })
             }
         },
     },

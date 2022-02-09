@@ -1,0 +1,125 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Interface récapitulative des données des contacts utilisateurs') }}
+        </h2>
+    </x-slot>
+
+    <section class="container text-center">
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+
+            <p class="intro text-justify">Interface permettant la gestion des contacts reçu via le formulaire web.</p>
+            <br>
+
+            <div class="table-manage">
+
+                {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
+                {{ Form::close() }}
+
+                {{ Form::text('queryCompany', (isset($query) && isset($query['queryCompany']) ? $query['queryCompany'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Société' ]) }}
+                {{ Form::text('queryFirstName', (isset($query) && isset($query['queryFirstName']) ? $query['queryFirstName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom' ]) }}
+                {{ Form::text('queryLastName', (isset($query) && isset($query['queryLastName']) ? $query['queryLastName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom' ]) }}
+                {{ Form::text('queryMail', (isset($query) && isset($query['queryMail']) ? $query['queryMail'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Mail' ]) }}
+
+                {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
+
+                <a href="{{ route('archives-manage') }}" class="btn btn-outline-secondary btn-sm">
+                    <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
+                </a>
+
+                <h4 class="py-3">Nombre total de contenus de page : {{ $countArchive }}</h4>
+                <table class="table table-light table-striped table-hover table-sm align-middle">
+                    <tr class="align-middle table-secondary text-center">
+                        <th>ID</th>
+                        <th>Lire</th>
+                        <th>DELETE</th>
+                        <th>Société</th>
+                        <th>Genre</th>
+                        <th>Prénom</th>
+                        <th>NOM</th>
+                        <th>email</th>
+                        <th>téléphone</th>
+                        <th>date</th>
+                        <th>Destinataire</th>
+                        <th>Service</th>
+                        <th>Objet</th>
+                        <th>Message</th>
+                    </tr>
+
+                    @foreach ($archives as $contact)
+                        <tr>
+                            <td class="text-center" style="width: 60px">{{$contact['id']}}</td>
+                            <td style="width: 60px">
+                                <a class="btn show-archive" role="button" type="button"
+                                   href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}">
+                                    @svg('images/pictos/eye.svg', '')
+                                </a>
+                            </td>
+                            <td style="width: 60px">
+                                @if( Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                                    <form class="delete-activity"
+                                          action="/bo-groupe-mo/contactsaved/delete/{{$contact['id']}}"
+                                          method="post">
+                                        @method('DELETE')
+                                        @csrf
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/delete.svg', '')
+                                        </button>
+                                    </form>
+                                @endif
+                            </td>
+                            <td>{{$contact['company']}}</td>
+                            <td>{{$contact['gender']}}</td>
+                            <td>{{$contact['firstname']}}</td>
+                            <td>{{$contact['lastname']}}</td>
+                            <td>{{$contact['email']}}</td>
+                            <td>{{$contact['mobilePhone']}}</td>
+                            <td>{{$contact['created_at']}}</td>
+                            <td>{{$contact['agences']}}</td>
+                            <td>{{$contact['service']}}</td>
+                            <td>@if($contact['affirmation'] !== null)
+                                    {{ str_limit(strip_tags($contact['affirmation']), 20) }}
+                                    @if (strlen(strip_tags($contact['affirmation'])) > 20)
+                                        <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                               class="btn btn-link btn-sm">Voir plus</a>
+                                    @endif
+                                @else
+                                    {{ str_limit(strip_tags($contact['subject']), 20) }}
+                                    @if (strlen(strip_tags($contact['subject'])) > 20)
+                                        <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                               class="btn btn-link btn-sm">Voir plus</a>
+                                    @endif
+                                @endif
+                            </td>
+                            <td>{{ str_limit(strip_tags($contact['message']), 1) }}
+                                @if (strlen(strip_tags($contact['message'])) > 0)
+                                    <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                           class="btn btn-link btn-sm">Voir plus</a>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+
+                </table>
+
+                @if(!empty($query))
+                    {!!$archives->appends($query)->links()!!}
+                @else
+                    {!!$archives->links()!!}
+                @endif
+            </div>
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('dashboard') }}"
+                       style="margin-bottom: 40px; color: white">Retour au dashboard</a>
+                </div>
+
+            </div>
+
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
+    </section>
+
+</x-app-layout>

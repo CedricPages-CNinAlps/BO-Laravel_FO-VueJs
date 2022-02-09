@@ -12,6 +12,12 @@ import '@mdi/font/css/materialdesignicons.css'
 import 'leaflet/dist/leaflet.css'
 
 window.Vue = require('vue').default
+window.axios = require('axios');
+window.axios.defaults.headers.common = {
+    'X-Requested-With': 'XMLHttpRequest',
+    'X-CSRF-TOKEN' : document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+};
+
 Vue.use(VueRouter)
 Vue.use(Vuex)
 Vue.use(Vuetify)
@@ -24,7 +30,7 @@ const router = new VueRouter({
         {path: '/le-groupe', component: require('./components/Groupe.vue').default, name: 'le-groupe'},
         {path: '/actualite', component: require('./components/Actualite.vue').default, name: 'actualite'},
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
-        {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact'},
+        {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact', props: true},
         {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
         {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},

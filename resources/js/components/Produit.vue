@@ -60,9 +60,9 @@
                             </p>
                         </v-row>
 
-                        <v-chip class="white--text" v-show="product.pdf !== null">
+                        <v-chip color="#079e39" outlined v-show="product.pdf !== null">
                             <span itemprop="potentialAction">
-                                <a :href="product.pdf" target="_blank">Fiche fournisseur</a></span>
+                                <a :href="product.pdf" target="_blank" style="color:#079e39 !important;">Fiche fournisseur</a></span>
                         </v-chip>
 
                         <span itemprop="description" v-show="product.description !== null"><p class="my-4" v-html="product.description"></p></span>
@@ -70,8 +70,22 @@
                         <v-card-title v-show="product.certication !== null"> Certifications, normes et agréments</v-card-title>
                         <p v-html="product.certification" v-show="product.certification !== null"></p>
 
-                        <h4 class="my-3"><span itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €ht</span></h4>
+<!--                        <h4 class="my-3"><span itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €ht</span></h4>-->
                     </v-card-text>
+
+                    <v-card-actions class="button-contact" style="max-width: 344px !important;">
+                        <router-link class="detail" :to="{
+                    name: 'contact',
+                    params: {
+                        serv: 'Commercial',
+                        obj: 'Demande de devis pour le produit ' + product.name + ' de la marque ' + product.brand + '.',
+                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + product.name + ' de la marque ' + product.brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
+                    },}" @click.native="$scrollToTop">
+                            <v-btn class="btn-contact" color="#079e39"
+                                elevation="2" large dark outlined rounded
+                            >Demande de devis</v-btn>
+                        </router-link>
+                    </v-card-actions>
 
                     <v-divider class="mx-4"></v-divider>
 
@@ -79,6 +93,20 @@
                         <v-card-title>Informations complémentaires</v-card-title>
                         <span itemprop="disambiguatingDescription" v-show="product.detail !== null"><p class="my-4" v-html="product.detail" v-show="product.detail !== null"></p></span>
                     </v-card-text>
+
+                    <v-card-actions class="button-contact" style="max-width: 344px !important;">
+                        <router-link class="detail" :to="{
+                    name: 'contact',
+                    params: {
+                        serv: 'Commercial',
+                        obj: 'Demande de devis pour le produit ' + product.name + ' de la marque ' + product.brand + '.',
+                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + product.name + ' de la marque ' + product.brand + 'pour une quantité de _ _ _ _ _ _. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
+                    },}" @click.native="$scrollToTop">
+                            <v-btn class="btn-contact" color="#079e39"
+                                   elevation="2" large dark outlined rounded
+                            >Demande de devis</v-btn>
+                        </router-link>
+                    </v-card-actions>
                 </v-col>
             </v-row>
 
@@ -91,11 +119,16 @@
 
 <script>
 import LightJumbotron from './subcomponents/LightJumbotron'
-import JumbotronProduct from "./subcomponents/JumbotronProduct";
+import JumbotronProduct from './subcomponents/JumbotronProduct'
 
 export default {
     name: 'Produit',
     components: {JumbotronProduct, LightJumbotron},
+    props: {
+        serv: String,
+        obj: Array,
+        msg: String,
+    },
     created() {
         this.product = this.$route.params.product
         this.items = [
@@ -167,6 +200,19 @@ export default {
         color: #11a84b;
         background-color: #00a12c2a;
     }
+
+    .button-contact {
+        /*display: flex;
+        justify-content: center;*/
+        padding-bottom: 20px;
+    }
+
+    /*.btn-contact:hover {
+        border-radius: 30% 40% 50% 70%;
+        border: solid 0.5px;
+        color: #11a84b;
+        background-color: #00a12c2a;
+    }*/
 
     .detail {
         text-decoration: none;

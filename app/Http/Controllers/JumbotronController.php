@@ -20,7 +20,7 @@ class JumbotronController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
         $onglets = HeaderOnglet::all();
 
-        return view('contents.jumbotron.addJumbotron', ['onglets' => $onglets, 'directories' => $directories, 'images' => $images]);
+        return view('contents.jumbotron.addJumbotron', compact('onglets', 'directories', 'images'));
     }
 
     // Méthode de confirmation de suppression
@@ -29,7 +29,7 @@ class JumbotronController extends Controller
         $deleteJumbotron = Jumbotron::find($id);
         $deleteJumbotron->delete();
 
-        return view('contents.jumbotron.jumbotronDelete', ['id' => $id]);
+        return view('contents.jumbotron.jumbotronDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
@@ -41,7 +41,14 @@ class JumbotronController extends Controller
         $editJumbotron = Jumbotron::find($id);
         $onglets = HeaderOnglet::all();
 
-        return view('contents.jumbotron.editJumbotron', ['editJumbotron' => $editJumbotron, 'onglets' => $onglets, 'directories' => $directories, 'images' => $images]);
+        return view('contents.jumbotron.editJumbotron', compact('editJumbotron', 'onglets', 'directories', 'images'));
+    }
+
+    public function view($id)
+    {
+        $showJumbotron = Jumbotron::find($id);
+
+        return view('contents.jumbotron.showJumbotron', compact('showJumbotron'));
     }
 
     public function index()
@@ -114,7 +121,7 @@ class JumbotronController extends Controller
         $newJumbotron->alt = $request->input('alt');
         $newJumbotron->save();
 
-        return view('contents.jumbotron.addedJumbotron', ['newJumbotron' => $newJumbotron]);
+        return view('contents.jumbotron.addedJumbotron', compact('newJumbotron'));
     }
 
     // Méthode montrant la mise à jour
@@ -128,6 +135,6 @@ class JumbotronController extends Controller
         $updateJumbotron->alt = $request->input('alt');
         $updateJumbotron->save();
 
-        return view('contents.jumbotron.editedJumbotron', ['updateJumbotron' => $updateJumbotron]);
+        return view('contents.jumbotron.editedJumbotron', compact('updateJumbotron'));
     }
 }

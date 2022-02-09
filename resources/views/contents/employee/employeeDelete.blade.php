@@ -10,7 +10,7 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
             Le collaborateur a été supprimé
         </h2>
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/employee/manage">Retour à la synthèse</a>
+        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('employees-manage') }}">Retour à la synthèse</a>
     </section>
 
 </x-app-layout>

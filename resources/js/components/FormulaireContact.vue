@@ -118,13 +118,13 @@
                     </v-col>
                 </v-row>
 
-                <BlocContent
-                    v-for="content in contentsList"
-                    :key="content.titre_h2"
-                    v-if="content.header_onglets_id === idPage && content.position === 'center'"
-                    :content="content.content"
-                    :title="content.titre_h2"
-                />
+                <!--                <BlocContent-->
+                <!--                    v-for="content in contentsList"-->
+                <!--                    :key="content.titre_h2"-->
+                <!--                    v-if="content.header_onglets_id === idPage && content.position === 'center'"-->
+                <!--                    :content="content.content"-->
+                <!--                    :title="content.titre_h2"-->
+                <!--                />-->
 
                 <p class="display-1 sous-titre">Votre message</p>
 
@@ -133,33 +133,37 @@
                         <div class="form-group">
                             <label for="agences">Qui voulez-vous contacter ?</label>
                             <v-select name="agences" id="agences" v-model="fields.agences" :items="agences"
-                                      :rules="selectRules" item-value="" clearable required></v-select>
+                                      :rules="selectRules" :value="autocompleteAgency()" clearable required></v-select>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="8" v-show="fields.agences!='Service Web'">
+                    <v-col cols="12" md="8" v-show="fields.agences!=serviceWeb">
                         <div class="form-group">
                             <label for="service">Quel service ?</label>
                             <v-select name="service" id="service"
                                       v-model="fields.service" :items="selectServices()"
-                                      :rules="selectRules" clearable required></v-select>
+                                      :rules="selectRules" clearable required
+                                      :value="autocompleteService()"
+                            ></v-select>
                             <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="12" v-show="fields.service!=null">
+                    <v-col cols="12" md="12" v-show="fields.service != null">
                         <div class="form-group">
                             <label for="affirmation">Vous êtes intéresser par ...</label>
                             <v-select name="affirmation" id="affirmation"
-                                      v-model="fields.affirmation" :items="selectAffirmationsBis()"
-                                      :rules="selectRules" clearable required></v-select>
+                                      v-model="fields.affirmation" :items="selectAffirmations()"
+                                      :rules="selectRules" clearable required
+                                      :value="autocompleteAffirm()"
+                            ></v-select>
                             <div v-if="errors && errors.affirmation" class="red--text">{{ errors.affirmation[0] }}</div>
                         </div>
                     </v-col>
 
                     <v-col cols="12" md="12"
-                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences==='Service Web')">
+                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)">
                         <div class="form-group">
                             <label for="subject">Objet de la demande</label>
                             <v-text-field
@@ -176,18 +180,18 @@
                     </v-col>
                 </v-row>
 
-                <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences==='Service Web')">
+                <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)">
                     <label for="message">Message</label>
                     <v-textarea
                         id="message"
                         name="message"
                         rows="5"
                         v-model="fields.message"
+                        :value="autocompleteMessage()"
                         :counter="4000"
                         maxlength="4000"
                         clearable
-                        required
-                    >
+                        required>
                     </v-textarea>
                     <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
                 </div>
@@ -204,7 +208,9 @@
                     ></v-checkbox>
                     <div style='font-size: x-small; font-style: italic;'>
                         <p>
-                            <sup>*</sup><a href='/conditions-generales-utilisation' style="text-decoration:none;color: black">CGU</a>: Conditions Générales d'Utilisation
+                            <sup>*</sup><a href='/conditions-generales-utilisation'
+                                           style="text-decoration:none;color: black">CGU</a>: Conditions Générales
+                            d'Utilisation
                             Les informations recueillies sur ce formulaire sont transmisses et enregistrées dans un
                             fichier mail informatisé par Microsoft Mail pour contacter le Groupe MO.
 
@@ -213,14 +219,17 @@
                             Les données collectées seront communiquées aux seuls destinataires suivants : <u>
                             {{ fields.agences }} {{ fields.service }}.</u>
 
-                            Les données sont conservées pendant une durée indeterminée de conservation des données prévue par les
-                            CGU. Vous pouvez accéder aux données vous concernant, les rectifier, demander leur effacement ou
+                            Les données sont conservées pendant une durée indeterminée de conservation des données
+                            prévue par les
+                            CGU. Vous pouvez accéder aux données vous concernant, les rectifier, demander leur
+                            effacement ou
                             exercer votre droit à la limitation du traitement de vos données.
 
                             Consultez le site cnil.fr pour plus d’informations sur vos droits.
 
                             Pour exercer ces droits ou pour toute question sur le traitement de vos données dans ce
-                            dispositif, vous pouvez contacter le service chargé de l’exercice de ces droits dans les CGU.
+                            dispositif, vous pouvez contacter le service chargé de l’exercice de ces droits dans les
+                            CGU.
 
                             Si vous estimez, après nous avoir contactés, que vos droits « Informatique et Libertés » ne
                             sont pas respectés, vous pouvez adresser une réclamation à la CNIL.
@@ -237,13 +246,13 @@
                 <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer</v-btn>
             </v-form>
 
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <!--            <BlocContent-->
+            <!--                v-for="content in contentsList"-->
+            <!--                :key="content.titre_h2"-->
+            <!--                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"-->
+            <!--                :content="content.content"-->
+            <!--                :title="content.titre_h2"-->
+            <!--            />-->
         </v-container>
     </div>
 </template>
@@ -259,12 +268,13 @@ export default {
     components: {Jumbotron, BlocContent},
     mixins: [FormMixin],
     data: () => ({
+        serviceWeb: process.env.MIX_WEB,
         action: '/submit',
         idPage: 6,
         valid: true,
         checkbox: false,
         gender: ['Mme', 'M.'],
-        agences: ['Agence CMO', 'Agence DMO', 'Agence EMO', 'Service Web'],
+        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
         ],
@@ -293,15 +303,46 @@ export default {
         },
         selectServices() {
             return this.servicesContactsList.map(service => service.name)
+
         },
-        selectAffirmationsBis() {
-            let affirmationsList = this.servicesContactsList.filter(affirm =>
-                affirm.name === this.fields.service
-            )
-            return affirmationsList.map(element => element.affirmation)
+        selectAffirmations() {
+            if (this.obj != null){
+                return this.fields.affirmation = this.obj
+            } else {
+                let affirmationsList = this.servicesContactsList.filter(affirm =>
+                    affirm.name === this.fields.service
+                )
+                return affirmationsList.map(element => element.affirmation)
+            }
+        },
+        autocompleteAgency() {
+            if (this.agenc === 'CMO'){
+                return this.fields.agences = process.env.MIX_GRENOBLE
+            }
+            else if (this.agenc === 'DMO'){
+                return this.fields.agences = process.env.MIX_CHAMBERY
+            }
+            else if (this.agenc === 'EMO'){
+                return this.fields.agences = process.env.MIX_NORD_ISERE
+            } else {
+                return this.fields.agences
+            }
+        },
+        autocompleteService() {
+            return this.serv != null ? this.fields.service = this.serv : this.fields.service
+        },
+        autocompleteAffirm() {
+            return this.obj != null ? this.fields.affirmation = this.obj : this.fields.affirmation
+        },
+        autocompleteMessage() {
+            return this.msg != null ? this.fields.message = this.msg : this.fields.message
         }
     },
     created() {
+        this.agenc = this.$route.params.agenc
+        this.serv = this.$route.params.serv
+        this.obj = this.$route.params.obj
+        this.msg = this.$route.params.msg
         document.title = 'Groupe MO - Nous contacter'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences et nous vous aiderons à répondre à vos besoin')

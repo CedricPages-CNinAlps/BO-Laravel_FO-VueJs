@@ -17,14 +17,21 @@
     @guest
     @endguest
     <script src="{{ mix('js/backoffice.js') }}"></script>
-    @stack('js')
 
     <style>
         .vr {
-            margin-left: 10px;
-            border-left: 1px solid grey;
+            margin-top: 8px;
+            margin-left: 4px;
+            margin-right: 4px;
+            border-left: 2px solid dimgrey;
             border-left: thick double lightgrey;
             height: 80px;
+        }
+
+        .vr2 {
+            margin-top: 10px;
+            border-left: 1px solid lightgrey;
+            height: 22px;
         }
 
         .table-manage {
@@ -83,21 +90,122 @@
             border-color: red
         }
 
+        .PositionNav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .PositionNav2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 8px;
+        }
+
+        .menuPosition {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .Account:hover {
+            background-color: #079e39;
+            border-radius: 50% 20% / 10% 40%;
+            color: white !important;
+        }
+
+        .Account2:hover {
+            background-color: #FFD51A;
+            border-radius: 50% 20% / 10% 40%;
+            color: #079e39 !important;
+        }
+
+        .menuPosition2 {
+            display: flex;
+        }
+
+        .deco {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none !important;
+        }
+
+        .deconnexion {
+            color: gray;
+            cursor: pointer;
+            font-size: small;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .deconnexion p {
+            margin-bottom: unset !important;
+        }
+
+        .deconnexion:hover {
+            background-color: #E63B11;
+            border-radius: 50% 20% / 10% 40%;
+            color: white !important;
+        }
+
         @media (max-width: 990px) {
-            a.nav-link svg {
+            a.nav-link svg, .nav-item svg, x-dropdown-link svg {
                 display: none
+            }
+
+            .PositionNav {
+                align-items: unset;
+            }
+
+            .PositionNav2 {
+                align-items: flex-start;
+            }
+
+            .menuPosition {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: center;
+            }
+
+            .menuPosition2 {
+                margin-left: 5px
             }
 
             .nav-item {
                 background-color: white !important
             }
 
-            .vr{
+            .vr {
                 margin-left: 1px;
                 border-left: 1px solid grey;
                 border-left: thick double lightgrey;
                 height: 0.5px;
                 width: 150px;
+            }
+
+            .vr2 {
+                margin-top: 10px;
+                margin-left: 15px;
+                margin-right: 15px;
+                border-left: 1px solid lightgrey;
+                height: 22px;
+            }
+
+            .deco {
+                display: flex;
+                flex-direction: row;
+                margin-top: 10px;
+            }
+
+            .deconnexion {
+                display: flex;
+                font-size: initial;
+            }
+
+            .deconnexion p {
+                margin-right: 5px !important;
             }
         }
 
@@ -127,9 +235,8 @@
 </body>
 </html>
 
-{{--<script src="//cloud.tinymce.com/stable/tinymce.min.js"></script>--}}
-{{--<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/4.9.11-104/tinymce.min.js"></script>--}}
-<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js"></script>
+<script
+    src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js"></script>
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 {{--<script src="/js/tinymce/tinymce.js"></script>--}}
 {{--<script src="/js/tinymce/axios.js"></script>--}}
@@ -167,7 +274,7 @@
         _paq.push(['setTrackerUrl', u + 'matomo.php']);
         _paq.push(['setSiteId', '1']);
         var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
-        g.type='text/javascript';
+        g.type = 'text/javascript';
         g.async = true;
         g.src = u + 'matomo.js';
         s.parentNode.insertBefore(g, s);

@@ -1,5 +1,5 @@
 <template>
-    <v-card class="mx-auto my-12 product-bloc" max-width="374">
+    <v-card class="product-bloc" height="700" max-width="374">
         <router-link
             @click.native="$scrollToTop"
             class="detail"
@@ -12,24 +12,23 @@
                 },
             }"
         >
-            <v-img contain height="250" :src="product.src" :alt="product.alt"></v-img>
+            <v-img center contain height="250" :src="product.src" :alt="product.alt" style="max-width: 374px !important;"></v-img>
 
             <v-card-title center class="title-product" v-html="product.name"/>
 
             <v-card-text>
-                <v-row align="center" class="mx-0 rating">
-                    <v-rating class="rating" :value="product.rating" color="#FED332" background-color="#F04923" dense
+                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">
+                    <v-rating align="center" class="rating" v-show="product.rating !== null"  :value="product.rating" color="#FED332" background-color="#F04923" dense
                               half-increments readonly size="30"></v-rating>
 
-                    <div class="grey--text ms-4 rating">{{ product.rating }} / 5</div>
+                    <div align="center" class="grey--text ms-4 rating" v-show="product.rating !== null">{{ product.rating }} / 5</div>
                 </v-row>
 
-                <div class="my-4 text-subtitle-1 brand">Marque : {{ product.brand }}</div>
+                <div class="my-4 text-subtitle-1 brand" style="max-width: 344px">Marque : {{ product.brand }}</div>
 
-                <div class="description scroller" id="style" v-html="product.description"></div>
+                <div class="description scroller" id="style" v-html="product.description" style="max-width: 344px"></div>
             </v-card-text>
         </router-link>
-
 
         <v-card-actions class="button-product">
             <router-link
@@ -63,6 +62,10 @@ export default {
 .product-bloc {
     margin-top: 20px;
     margin-bottom: 20px;
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    padding-top: 20px;
 
     .title-product {
         height: 150px;
@@ -83,13 +86,13 @@ export default {
         justify-content: center;
         text-align: justify;
         height: 155px;
+        padding-right: 10px;
     }
 
     .button-product {
         display: flex;
         justify-content: center;
-        padding-bottom: 10px;
-        padding-top: 10px;
+        padding-bottom: 20px;
     }
 
     .btn-product:hover {
@@ -102,6 +105,7 @@ export default {
     .detail {
         text-decoration: none;
         color: #1a1e21;
+        height: -webkit-fill-available;
     }
 
     @media only screen and (min-width: 800px) {

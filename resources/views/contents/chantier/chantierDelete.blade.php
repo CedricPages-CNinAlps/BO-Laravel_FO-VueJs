@@ -10,7 +10,7 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
             Le chantier a été supprimé
         </h2>
-        <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/chantier/manage">Retour à la synthèse</a>
+        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('chantiers-manage') }}">Retour à la synthèse</a>
     </section>
 
 </x-app-layout>

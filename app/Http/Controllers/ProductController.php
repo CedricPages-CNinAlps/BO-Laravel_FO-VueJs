@@ -18,7 +18,7 @@ class ProductController extends Controller
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
 
-        return view('contents.product.addProduct', ['directories' => $directories, 'images' => $images]);
+        return view('contents.product.addProduct', compact('directories', 'images'));
     }
 
     // Méthode de confirmation de suppression
@@ -27,7 +27,7 @@ class ProductController extends Controller
         $deleteProduct = Product::find($id);
         $deleteProduct->delete();
 
-        return view('contents.product.productDelete', ['id' => $id]);
+        return view('contents.product.productDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
@@ -38,7 +38,14 @@ class ProductController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editProduct = Product::find($id);
 
-        return view('contents.product.editProduct', ['editProduct' => $editProduct, 'directories' => $directories, 'images' => $images]);
+        return view('contents.product.editProduct', compact('editProduct', 'directories', 'images'));
+    }
+
+    public function view($id)
+    {
+        $showProduct = Product::find($id);
+
+        return view('contents.product.showProduct', compact('showProduct'));
     }
 
     public function index()
@@ -49,11 +56,8 @@ class ProductController extends Controller
     }
 
     // Méthode pour le back-office
-//    public function manageProducts()
     public function manageProducts(Request $request)
     {
-//        $products = Product::all();
-
         $query = $request->all();
 
         $products = Product::orderBy('id','asc')
@@ -73,7 +77,6 @@ class ProductController extends Controller
 
         $countProducts = Product::count();
 
-//        return view('contents.product.manageProducts', ['products' => $products]);
         return view('contents.product.manageProducts', compact('products','query', 'countProducts'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
@@ -86,6 +89,8 @@ class ProductController extends Controller
         $newProduct->brand         = $request->input('brand');
         $newProduct->urlProduct    = $this->Url_Rewriting($newProduct->name);
         $newProduct->description   = $request->input('description');
+        $newProduct->category   = $request->input('category');
+        $newProduct->trade   = $request->input('trade');
         $newProduct->src           = $request->input('src');
         $newProduct->alt           = $request->input('alt');
         $newProduct->pdf           = $request->input('pdf');
@@ -103,7 +108,7 @@ class ProductController extends Controller
         $newProduct->alt4          = $request->input('alt4');
         $newProduct->save();
 
-        return view('contents.product.addedProduct', ['newProduct' => $newProduct]);
+        return view('contents.product.addedProduct', compact('newProduct'));
     }
 
     // Méthode montrant la mise à jour
@@ -112,8 +117,9 @@ class ProductController extends Controller
         $updateProduct        = Product::find($id);
         $updateProduct->name  = $request->input('name');
         $updateProduct->brand = $request->input('brand');
-//        $updateProduct->urlProduct = $this->Url_Rewriting($updateProduct->name);
         $updateProduct->description   = $request->input('description');
+        $updateProduct->category   = $request->input('category');
+        $updateProduct->trade   = $request->input('trade');
         $updateProduct->src           = $request->input('src');
         $updateProduct->alt           = $request->input('alt');
         $updateProduct->pdf           = $request->input('pdf');
@@ -131,7 +137,7 @@ class ProductController extends Controller
         $updateProduct->alt4          = $request->input('alt4');
         $updateProduct->save();
 
-        return view('contents.product.editedProduct', ['updateProduct' => $updateProduct]);
+        return view('contents.product.editedProduct', compact('updateProduct'));
     }
 
     public function Url_Rewriting($name)

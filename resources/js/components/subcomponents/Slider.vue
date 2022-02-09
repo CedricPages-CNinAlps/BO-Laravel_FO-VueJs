@@ -26,8 +26,8 @@
                     <v-col class="slider-content" align="center">
                         <div class="display-1">
                             <div class="title-slider" v-html="product.brand" itemprop="brand"></div>
-                            <div itemprop="award" v-show="product.price !== null">{{ product.price }} €</div>
-                            <v-rating :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>
+<!--                            <div itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €</div>-->
+                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>
                         </div>
 
                         <router-link

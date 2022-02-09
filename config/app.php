@@ -80,7 +80,7 @@ return [
     |
     */
 
-    'locale' => 'en',
+    'locale' => 'fr',
 
     /*
     |--------------------------------------------------------------------------
@@ -123,6 +123,10 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
+    'GRENOBLE' => env('GRENOBLE'),
+    'CHAMBERY' => env('CHAMBERY'),
+    'NORD_ISERE' => env('NORD_ISERE'),
+    'WEB' => env('WEB'),
     /*
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers

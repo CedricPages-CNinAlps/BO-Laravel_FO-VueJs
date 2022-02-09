@@ -8,50 +8,68 @@
     <!-- Espace code -->
     <section class="container text-center">
 
-        <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
-            Nouvelle activité : {{ $newActivity['name'] }}
-        </h1>
+        @if(Auth::user()->role !== env('USER_READER'))
 
-        <h2 class="font-semibold text-l text-gray-800 leading-tight">
-            Informations générales
-        </h2>
+            <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
+                Nouvelle activité : {{ $newActivity['name'] }}
+            </h1>
 
-        <div class="row g-3">
-            <div class="col-sm-12">
-                <h3>Nom de l'activité</h3>
-                <p class="up rounded-md shadow-md">{{ $newActivity['name'] }}</p>
+            <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                Informations générales
+            </h2>
+
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <h3>Nom de l'activité</h3>
+                    <p class="up rounded-md shadow-md">{{ $newActivity['name'] }}</p>
+                </div>
+
+                <div class="col-sm-12">
+                    <h3>Description de l'activité</h3>
+                    <textarea class="up rounded-md shadow-md" id="preview"
+                              style="height: 1000px; max-width: 1300px">{{ $newActivity['description'] }}</textarea>
+                </div>
+
             </div>
 
-            <div class="col-sm-12">
-                <h3>Description de l'activité</h3>
-                <p style="color: red"><i>Attention contenu non-modifiable dans cette interface, toutes les modifications
-                        faites ici ne seront pas sauvegardées.</i></p>
-                <textarea class="up rounded-md shadow-md" id="preview" style="height: 1000px; max-width: 1300px">{{ $newActivity['description'] }}</textarea>
+            <hr class="my-5">
+
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('activity-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
+                <div class="col-sm-12">
+                    <a class="btn comeback btn-success" role="button" type="button"
+                       href="/bo-groupe-mo/activity/edit/{{$newActivity['id']}}" style="color: white">Modifier le nouvel
+                        ajout</a>
+                </div>
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                    <div class="col-sm-12">
+                        <form class="delete-activity" action="/bo-groupe-mo/activity/delete/{{$newActivity['id']}}"
+                              method="post">
+                            @method('DELETE')
+                            @csrf
+                            <x-button class="btn btn-danger" type="submit"
+                                      style="color: white">{{ __('Supprimer') }}</x-button>
+                        </form>
+                    </div>
+                @endif
             </div>
 
-        </div>
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('activity-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
 
-        <hr class="my-5">
+            </div>
 
-        <div class="row g-3">
-            <div class="col-sm-12">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/activity/manage"
-                   style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
-            </div>
-            <div class="col-sm-12">
-                <a class="btn comeback btn-success" role="button" type="button"
-                   href="/bo-groupe-mo/activity/edit/{{$newActivity['id']}}" style="color: white">Modifier le nouvel ajout</a>
-            </div>
-            <div class="col-sm-12">
-                <form class="delete-activity" action="/bo-groupe-mo/activity/delete/{{$newActivity['id']}}"
-                      method="post">
-                    @method('DELETE')
-                    @csrf
-                    <x-button class="btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
-                </form>
-            </div>
-        </div>
-
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
 
     </section>
 

@@ -6,24 +6,34 @@
             <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]">
                 <LTooltip>{{ agency.name }}</LTooltip>
                 <LPopup>
-                    <div>
+                    <div class="adresse">
                         <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
-                        <address>
+                        <address >
                             <span itemprop="streetAddress">{{ agency.address }}, </span>
                             <span itemprop="postalCode">{{ agency.postal_code }}</span>
                             <span itemprop="addressLocality">{{ agency.city }}, {{ agency.country }}</span>
-                            <br />
-                            <br />
-                            Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{ agency.phone }}</span></a
-                        >
-<!--                            <br />-->
-<!--                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>-->
+                            <br/>
+                            <br/>
+                            Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{
+                                agency.phone
+                            }}</span></a><br>
+                            <v-card-actions class="button-contact">
+                                <router-link class="detail" :to="{name: 'contact', params: {agenc: agency.name}}" @click.native="$scrollToTop">
+                                    <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined
+                                           rounded>Nous contacter
+                                    </v-btn>
+                                </router-link>
+                            </v-card-actions>
+                            <!--                            <br />-->
+                            <!--                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>-->
                         </address>
-                        <br />
+                        <br/>
                         <div class="logos">
                             <v-row style="height: 80px;">
-                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png" alt="Groupe MO Logo"> </v-img>
-                                <v-img class="white--text align-end" max-width="150px" :src="agency.logo" :alt="agency.alt"> </v-img>
+                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png"
+                                       alt="Groupe MO Logo"></v-img>
+                                    <v-img class="white--text align-end" max-width="150px" :src="agency.logo"
+                                       :alt="agency.alt"></v-img>
                             </v-row>
                         </div>
                     </div>
@@ -47,7 +57,7 @@
 </template>
 
 <script>
-import { LMap, LTileLayer, LMarker, LPopup, LTooltip, LCircleMarker, LControlScale } from 'vue2-leaflet'
+import {LMap, LTileLayer, LMarker, LPopup, LTooltip, LCircleMarker, LControlScale} from 'vue2-leaflet'
 
 export default {
     name: 'BlocMap',
@@ -86,5 +96,24 @@ export default {
 <style scoped>
 .vue2leaflet-map {
     cursor: zoom-in;
+}
+.adresse{
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+}
+.button-contact{
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+}
+
+.detail {
+    text-decoration: none;
+}
+
+.logos{
+    padding-bottom: 20px;
 }
 </style>

@@ -20,7 +20,7 @@ class ActivityController extends Controller
         $deleteActivity = Activity::find($id);
         $deleteActivity->delete();
 
-        return view('contents.activity.activityDelete', ['id' => $id]);
+        return view('contents.activity.activityDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
@@ -28,7 +28,15 @@ class ActivityController extends Controller
     {
         $editActivity = Activity::find($id);
 
-        return view('contents.activity.editActivity', ['editActivity' => $editActivity]);
+        return view('contents.activity.editActivity', compact('editActivity'));
+    }
+
+    // Méthode pour appeler la page de vue du lecteur
+    public function view($id)
+    {
+        $showActivity = Activity::find($id);
+
+        return view('contents.activity.showActivity', compact('showActivity'));
     }
 
     public function index()
@@ -62,15 +70,8 @@ class ActivityController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request, Activity $activity)
     {
-//        $newActivity              = new Activity();
-//        $newActivity->name        = $request->input('name');
-//        $newActivity->description = $request->input('description');
-//        $newActivity->save();
-//
-//        return view('contents.activity.addedActivity',  compact('newActivity'));
         $activity->update($request->except(['_token']));
         return redirect()->route('activity-manage');
-
     }
 
     // Méthode montrant la mise à jour

@@ -13,7 +13,7 @@ class ConstructionController extends Controller
     {
         $agences = Agence::all();
 
-        return view('contents.chantier.addChantier', ['agences' => $agences]);
+        return view('contents.chantier.addChantier', compact('agences'));
     }
 
     // Méthode de confirmation de suppression
@@ -22,7 +22,7 @@ class ConstructionController extends Controller
         $deleteChantier = Construction::find($id);
         $deleteChantier->delete();
 
-        return view('contents.chantier.chantierDelete', ['id' => $id]);
+        return view('contents.chantier.chantierDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
@@ -31,7 +31,7 @@ class ConstructionController extends Controller
         $editChantier = Construction::find($id);
         $agences      = Agence::all();
 
-        return view('contents.chantier.editChantier', ['editChantier' => $editChantier, 'agences' => $agences]);
+        return view('contents.chantier.editChantier', compact('editChantier', 'agences'));
     }
 
     public function index()
@@ -53,7 +53,7 @@ class ConstructionController extends Controller
             ->when($request->queryLocalisation, function ($query, $queryLocalisation) {
                 return $query->where('localisation', 'like', '%'.$queryLocalisation.'%');
             })
-            ->paginate(8);
+            ->paginate(25);
 
         $directoriesListAgences = ['CMO','DMO','EMO', 'Groupe MO'];
         $directoriesAgences = [];
@@ -64,7 +64,7 @@ class ConstructionController extends Controller
         $countConstructions = Construction::count();
 
         return view('contents.chantier.manageChantiers', compact('chantiers', 'directoriesAgences', 'query', 'countConstructions'))
-            ->with('i', (request()->input('page', 1) - 1) * 8);
+            ->with('i', (request()->input('page', 1) - 1) * 25);
     }
 
     // Méthode montrant l'ajout
@@ -77,7 +77,7 @@ class ConstructionController extends Controller
         $newChantier->longitude    = $request->input('longitude');
         $newChantier->save();
 
-        return view('contents.chantier.addedChantier', ['newChantier' => $newChantier]);
+        return view('contents.chantier.addedChantier', compact('newChantier'));
     }
 
     // Méthode montrant la mise à jour
@@ -90,6 +90,6 @@ class ConstructionController extends Controller
         $updateChantier->longitude    = $request->input('longitude');
         $updateChantier->save();
 
-        return view('contents.chantier.editedChantier', ['updateChantier' => $updateChantier]);
+        return view('contents.chantier.editedChantier', compact('updateChantier'));
     }
 }

@@ -7,94 +7,115 @@
 
     <!-- Espace code -->
     <section class="container text-center">
+        @if(Auth::user()->role !== env('USER_READER'))
 
-        <div class="row g-3">
-            <div class="col-sm-6">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
-                   style="margin-bottom: 40px">Retour à la synthèse</a>
-            </div>
-            <div class="col-sm-6">
-                <a class="btn comeback btn-success" role="button" type="button"
-                   href="/bo-groupe-mo/posts/edit/{{$updatePost['id']}}">Modifier l'édition</a>
-            </div>
-        </div>
-
-        <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Article :<br>{{$updatePost['name']}}</h1>
-
-        <hr class="my-5">
-
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Informations générales de l'article
-        </h2>
-
-        <div class="row g-3">
-
-            <div class="col-sm-12">
-                <h3>URL de l'article</h3>
-                <p class="up rounded-md shadow-md">/{{ $updatePost['urlSEO'] }}</p>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('posts-manage') }}"
+                       style="margin-bottom: 40px">Retour à la synthèse</a>
+                </div>
+                <div class="col-sm-6">
+                    <a class="btn comeback btn-success" role="button" type="button"
+                       href="/bo-groupe-mo/posts/edit/{{$updatePost['id']}}">Modifier l'édition</a>
+                </div>
             </div>
 
-            <div class="col-sm-12">
-                <h3>Résumé de l'article</h3>
-                <textarea class="up rounded-md shadow-md" id="preview" style="height: 150px; max-width: 1300px">{{ $updatePost['abstract'] }}</textarea>
+            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Article :<br>{{$updatePost['name']}}</h1>
+
+            <hr class="my-5">
+
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Informations générales de l'article
+            </h2>
+
+            <div class="row g-3">
+
+                <div class="col-sm-12">
+                    <h3>URL de l'article</h3>
+                    <p class="up rounded-md shadow-md">/{{ $updatePost['urlSEO'] }}</p>
+                </div>
+
+                <div class="col-sm-12">
+                    <h3>Résumé de l'article</h3>
+                    <textarea class="up rounded-md shadow-md" id="preview"
+                              style="height: 150px; max-width: 1300px">{{ $updatePost['abstract'] }}</textarea>
+                </div>
+
+                <div class="col-sm-12">
+                    <h3>Contenu de l'article</h3>
+                    <textarea class="up rounded-md shadow-md" id="preview2"
+                              style="height: 1500px; max-width: 1300px">{{ $updatePost['content'] }}</textarea>
+                </div>
+
             </div>
 
-            <div class="col-sm-12">
-                <h3>Contenu de l'article</h3>
-                <textarea class="up rounded-md shadow-md"  id="preview2" style="height: 1500px; max-width: 1300px">{{ $updatePost['content'] }}</textarea>
+            <hr class="my-5">
+
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Image et description pour la carte de l'article
+            </h2>
+
+            <div class="row g-3">
+
+                <div class="col-sm-6">
+                    <h3>Description</h3>
+                    <p class="up rounded-md shadow-md">{{ $updatePost['alt'] }}</p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h3>Lien du logo</h3>
+                    <p class="up rounded-md shadow-md">{{ $updatePost['img'] }}</p>
+                </div>
+
+                <div class="col-sm-12">
+                    <h3>Visuel</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $updatePost['img'] }}">
+                </div>
+
             </div>
 
-        </div>
+            <hr class="my-5">
 
-        <hr class="my-5">
-
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Image et description pour la carte de l'article
-        </h2>
-
-        <div class="row g-3">
-
-            <div class="col-sm-6">
-                <h3>Description</h3>
-                <p class="up rounded-md shadow-md">{{ $updatePost['alt'] }}</p>
+            <div class="container text-center">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <a class="comeback btn btn-primary" role="button" type="button"
+                           href="{{ route('posts-manage') }}"
+                           style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                    </div>
+                    <div class="col-sm-6">
+                        <a class="btn comeback btn-success" role="button" type="button"
+                           href="/bo-groupe-mo/posts/edit/{{$updatePost['id']}}">Modifier l'édition</a>
+                    </div>
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
+                        <div class="col-sm-12">
+                            <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur
+                                    "Supprimer".</strong>
+                            </p>
+                            <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$updatePost['id']}}"
+                                  method="post">
+                                @method('DELETE')
+                                @csrf
+                                <x-button class="ml-3 btn btn-danger" type="submit"
+                                          style="color: white">{{ __('Supprimer') }}</x-button>
+                            </form>
+                        </div>
+                    @endif
+                </div>
             </div>
 
-            <div class="col-sm-6">
-                <h3>Lien du logo</h3>
-                <p class="up rounded-md shadow-md">{{ $updatePost['img'] }}</p>
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('posts-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
+
             </div>
 
-            <div class="col-sm-12">
-                <h3>Visuel</h3>
-                <img class="up rounded-md shadow-md" src="{{ $updatePost['img'] }}">
-            </div>
-
-        </div>
-
-        <hr class="my-5">
-
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
     </section>
-
-    <div class="container text-center">
-        <div class="row g-3">
-            <div class="col-sm-6">
-                <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/posts/manage"
-                   style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
-            </div>
-            <div class="col-sm-6">
-                <a class="btn comeback btn-success" role="button" type="button"
-                   href="/bo-groupe-mo/posts/edit/{{$updatePost['id']}}">Modifier l'édition</a>
-            </div>
-            <div class="col-sm-12">
-                <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-                <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$updatePost['id']}}"
-                      method="post">
-                    @method('DELETE')
-                    @csrf
-                    <x-button class="ml-3 btn btn-danger" type="submit"  style="color: white">{{ __('Supprimer') }}</x-button>
-                </form>
-            </div>
-        </div>
-    </div>
 
 </x-app-layout>
