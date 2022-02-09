@@ -115,6 +115,12 @@
             color: white !important;
         }
 
+        .Account2:hover {
+            background-color: #FFD51A;
+            border-radius: 50% 20% / 10% 40%;
+            color: #079e39 !important;
+        }
+
         .menuPosition2 {
             display: flex;
         }
@@ -139,7 +145,7 @@
         }
 
         .deconnexion:hover {
-            background-color: #079e39;
+            background-color: #E63B11;
             border-radius: 50% 20% / 10% 40%;
             color: white !important;
         }

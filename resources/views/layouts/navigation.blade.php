@@ -207,12 +207,12 @@
                                 <li class="nav-item bg-lg PositionNav2">
                                     @svg('images/pictos/user-settings.svg', '')
                                     <div class="menuPosition2">
-                                        <a class="nav-link Account" aria-current="page" style="height: 32px"
+                                        <a class="nav-link Account2" aria-current="page" style="height: 32px"
                                            href="{{ route('edit-my-information', Auth::user()->id) }}">
                                             Compte
                                         </a>
                                         <div class="vr2"></div>
-                                        <a class="nav-link Account" aria-current="page" style="height: 32px"
+                                        <a class="nav-link Account2" aria-current="page" style="height: 32px"
                                            href="{{ route('changePassword') }}">
                                             Sécurité
                                         </a>
