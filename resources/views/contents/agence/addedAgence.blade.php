@@ -138,7 +138,7 @@
                            href="/bo-groupe-mo/agence/edit/{{$newAgence['id']}}" style="color: white">Modifier le nouvel
                             ajout</a>
                     </div>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                         <div class="col-sm-12">
                             <form class="delete-agence" action="/bo-groupe-mo/agence/delete/{{$newAgence['id']}}"
                                   method="post">

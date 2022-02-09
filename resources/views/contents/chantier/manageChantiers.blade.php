@@ -38,7 +38,7 @@
                     @if(Auth::user()->role !== env('USER_READER'))
                         <th>EDITER</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>Agence distributrice</th>
@@ -59,7 +59,7 @@
                                 </a>
                         </td>
                         @endif
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                             <td style="width: 60px">
                                 <form class="delete-chantier" action="/bo-groupe-mo/chantier/delete/{{$chantier['id']}}"
                                       method="post">

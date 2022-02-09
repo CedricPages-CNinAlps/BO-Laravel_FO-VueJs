@@ -41,7 +41,7 @@
                     @else
                         <th>VOIR</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>Page</th>
@@ -66,7 +66,7 @@
                                 </a>
                             @endif
                         </td>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                             <td style="width: 60px">
                                 <form class="delete-content" action="/bo-groupe-mo/content/delete/{{$content['id']}}"
                                       method="post">

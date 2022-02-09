@@ -46,7 +46,7 @@
                     @if(Auth::user()->role !== env('USER_READER'))
                         <th>EDITER</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>NOM</th>
@@ -73,7 +73,7 @@
                                 </a>
                         </td>
                         @endif
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                             <td style="width: 60px">
                                 <form class="delete-team" action="/bo-groupe-mo/team/delete/{{$team['id']}}"
                                       method="post">
@@ -101,7 +101,7 @@
                                                     </a>
                                                 </td>
                                             @endif
-                                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                                                 <td style="width: 60px">
                                                     <form class="delete-logo"
                                                           action="/bo-groupe-mo/employee/delete/{{$employee['id']}}"

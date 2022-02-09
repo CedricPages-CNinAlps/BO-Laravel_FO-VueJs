@@ -66,7 +66,7 @@
                        href="/bo-groupe-mo/jumbotron/edit/{{$newJumbotron['id']}}" style="color: white">Modifier le
                         nouvel ajout</a>
                 </div>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                     <div class="col-sm-12">
                         <form class="delete-jumbotron" action="/bo-groupe-mo/jumbotron/delete/{{$newJumbotron['id']}}"
                               method="post">

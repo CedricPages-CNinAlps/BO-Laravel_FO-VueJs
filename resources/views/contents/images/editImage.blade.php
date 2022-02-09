@@ -57,7 +57,7 @@
                 </div>
 
             </form>
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                 <form action="{{ route('pictures.destroy',$picture->id) }}" method="POST">
                     @csrf
                     @method('DELETE')

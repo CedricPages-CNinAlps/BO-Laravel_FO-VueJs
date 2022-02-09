@@ -71,7 +71,7 @@
                         nouvel
                         ajout</a>
                 </div>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                     <div class="col-sm-12">
                         <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$newEmployee['id']}}"
                               method="post">

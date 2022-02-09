@@ -102,7 +102,7 @@
                     </x-button>
                 </div>
             </form>
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                 <div class="container text-center">
                     <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
                     <form class="delete-employee" action="/bo-groupe-mo/employee/delete/{{$editEmployee['id']}}"

@@ -70,7 +70,7 @@
                         ajout</a>
                 </div>
 
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                     <div class="col-sm-12">
                         <form class="delete-content" action="/bo-groupe-mo/content/delete/{{$newContent['id']}}"
                               method="post">

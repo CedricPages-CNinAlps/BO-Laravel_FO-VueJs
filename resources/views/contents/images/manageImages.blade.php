@@ -46,7 +46,7 @@
                     @if(Auth::user()->role !== env('USER_READER'))
                         <th>EDITER</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>Date d'import</th>
@@ -65,7 +65,7 @@
                                 </form>
                             </td>
                         @endif
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                             <td>
                                 <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
                                     @csrf

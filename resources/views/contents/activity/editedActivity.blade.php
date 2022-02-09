@@ -41,7 +41,7 @@
 
             </div>
 
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
             <hr class="my-5">
 
             <div class="container text-center">

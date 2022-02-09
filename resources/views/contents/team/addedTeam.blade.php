@@ -52,7 +52,7 @@
                        href="/bo-groupe-mo/team/edit/{{$newTeam['id']}}" style="color: white">Modifier le nouvel
                         ajout</a>
                 </div>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR')))
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role!== env('USER_EDITOR'))
                     <div class="col-sm-12">
                         <form class="delete-team" action="/bo-groupe-mo/team/delete/{{$newTeam['id']}}"
                               method="post">
