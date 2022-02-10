@@ -17,10 +17,10 @@
                 {{ Form::close() }}
 
                 {{ Form::text('queryCompany', (isset($query) && isset($query['queryCompany']) ? $query['queryCompany'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Société' ]) }}
-                {{ Form::text('queryFirstName', (isset($query) && isset($query['queryFirstName']) ? $query['queryFirstName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom' ]) }}
-                {{ Form::text('queryLastName', (isset($query) && isset($query['queryLastName']) ? $query['queryLastName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom' ]) }}
+                {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom ou Nom' ]) }}
                 {{ Form::text('queryMail', (isset($query) && isset($query['queryMail']) ? $query['queryMail'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Mail' ]) }}
                 {{ Form::text('queryDestinataire', (isset($query) && isset($query['queryDestinataire']) ? $query['queryDestinataire'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Destinataire' ]) }}
+                {{ Form::text('queryObjet', (isset($query) && isset($query['queryObjet']) ? $query['queryObjet'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Objet' ]) }}
                 {{ Form::text('queryMessage', (isset($query) && isset($query['queryMessage']) ? $query['queryMessage'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Message' ]) }}
 
                 {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}

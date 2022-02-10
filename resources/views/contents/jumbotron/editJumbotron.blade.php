@@ -31,9 +31,10 @@
                             <h5>Pages de rattachement</h5>
                             <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md"
                                     required>
-                                <option
-                                    value="{{$editJumbotron['header_onglets_id']}}">{{$editJumbotron['header_onglets_id']}}</option>
                                 @foreach($onglets as $onglet)
+                                    @if($editJumbotron['header_onglets_id'] === $onglet['id'])
+                                        <option selected="{{$editJumbotron['header_onglets_id']}}" value="{{$editJumbotron['header_onglets_id']}}">Act : {{$editJumbotron['header_onglets_id']}} - {{$onglet['onglet']}}</option>
+                                    @endif
                                     <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
                                 @endforeach
                             </select>

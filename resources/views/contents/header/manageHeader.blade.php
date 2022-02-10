@@ -48,7 +48,10 @@
                             </td>
                             @endif
                             <td>{{$tab['onglet']}}</td>
-                            <td>{{$tab['route']}}</td>
+                            <td>
+                                <a href="{{env('APP_URL')}}{{$tab['route']}}" target="_blank">{{$tab['route']}}</a>
+{{--                                {{$tab['route']}}--}}
+                            </td>
                             <td>{{$tab['icon']}}</td>
                         </tr>
                     @endforeach

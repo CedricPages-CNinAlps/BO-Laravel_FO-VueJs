@@ -15,6 +15,7 @@ class EmployeeController extends Controller
     public function manageEmployees(Request $request)
     {
         $query = $request->all();
+        $teams        = Team::all();
 
         $employees = Employee::orderBy('first_name', 'asc')
             ->when($request->queryFirstName, function ($query, $queryFirstName) {
@@ -30,7 +31,7 @@ class EmployeeController extends Controller
 
         $countEmployees = Employee::count();
 
-        return view('contents.employee.manageEmployees', compact('employees', 'query', 'countEmployees'))
+        return view('contents.employee.manageEmployees', compact('employees', 'query', 'countEmployees', 'teams'))
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 

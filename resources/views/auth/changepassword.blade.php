@@ -6,7 +6,7 @@
             </a>
         </x-slot>
 
-        <div class="panel-heading flex items-center justify-center mt-4">Change password</div>
+        <div class="panel-heading flex items-center justify-center mt-4">Modification du password</div>
 
         <div class="panel-body mt-4">
             @if (session('error'))
@@ -25,7 +25,7 @@
             @csrf
 
             <div class="block mt-4{{ $errors->has('current-password') ? ' has-error' : '' }}">
-                <x-label for="new-password">Current Password</x-label>
+                <x-label for="new-password">Password actuel</x-label>
 
                 <div class="col-md-12">
                     <x-input id="current-password" type="password" class="block mt-1 w-full" name="current-password"
@@ -40,7 +40,7 @@
             </div>
 
             <div class="block mt-4{{ $errors->has('new-password') ? ' has-error' : '' }}">
-                <x-label for="new-password">New Password</x-label>
+                <x-label for="new-password">Nouveau Password</x-label>
 
                 <div class="col-md-12">
                     <x-input id="new-password" type="password" class="block mt-1 w-full" name="new-password" required
@@ -55,7 +55,7 @@
             </div>
 
             <div class="block mt-4">
-                <x-label for="new-password-confirm">Confirm New Password</x-label>
+                <x-label for="new-password-confirm">Confirmer nouveau Password</x-label>
 
                 <div class="col-md-12">
                     <x-input id="new-password-confirm" type="password" class="block mt-1 w-full"
@@ -66,11 +66,11 @@
             <div class="flex items-center justify-end mt-4">
                 @if (Route::has('dashboard'))
                     <a class="underline text-sm text-gray-600 hover:text-gray-900" href="{{ route('dashboard') }}">
-                        {{ __('Back to dashboard') }}
+                        {{ __('Retour au dashboard') }}
                     </a>
                 @endif
                     <x-button class="ml-3">
-                        {{ __('Change Password') }}
+                        {{ __('Changer le Password') }}
                     </x-button>
             </div>
 

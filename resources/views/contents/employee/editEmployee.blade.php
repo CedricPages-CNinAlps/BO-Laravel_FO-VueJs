@@ -29,8 +29,10 @@
                         <div class="col-sm-12">
                             <h5>Equipe</h5>
                             <select name="teams_id" id="teams_id" class="up rounded-md shadow-md">
-                                <option value="{{$editEmployee['teams_id']}}">{{$editEmployee['teams_id']}}</option>
                                 @foreach($teams as $team)
+                                    @if($editEmployee['teams_id'] === $team['id'])
+                                        <option selected="{{$editEmployee['teams_id']}}" value="{{$editEmployee['teams_id']}}">Act : {{$editEmployee['teams_id']}} - {{$team['name']}}</option>
+                                    @endif
                                     <option value="{{$team['id']}}">{{$team['id']}} - {{$team['name']}}</option>
                                 @endforeach
                             </select>

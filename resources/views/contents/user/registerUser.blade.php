@@ -15,12 +15,12 @@
                 @csrf
                 <div>
                     <h2 class="font-semibold text-xl text-gray-800 leading-tight">Création d'un utilisateur
-                        par {{Auth::user()->name}}.</h2>
+                        par {{Auth::user()->name}}</h2><br>
                 </div>
 
                 <!-- Name -->
                 <div>
-                    <x-label for="name" :value="__('Name')"/>
+                    <x-label for="name" :value="__('Nom')"/>
 
                     <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required
                              autofocus/>
@@ -46,7 +46,7 @@
 
                 <!-- Confirm Password -->
                 <div class="mt-4">
-                    <x-label for="password_confirmation" :value="__('Confirm Password')"/>
+                    <x-label for="password_confirmation" :value="__('Confirmer le Password')"/>
 
                     <x-input id="password_confirmation" class="block mt-1 w-full"
                              type="password"
@@ -54,8 +54,11 @@
                 </div>
 
                 <div class="flex items-center justify-end mt-4">
+                        <a class="underline text-sm text-gray-600 hover:text-gray-900" href="{{ route('users-manage') }}">
+                            {{ __('Retour gestion utilisateurs') }}
+                        </a>
                     <x-button class="ml-4">
-                        {{ __('Register') }}
+                        {{ __('Créer l\'utilisateur') }}
                     </x-button>
                 </div>
             </form>

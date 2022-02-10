@@ -79,7 +79,7 @@
                             </td>
                         @endif
                         <td>{{$post['name']}}</td>
-                        <td>/{{$post['urlSEO']}}</td>
+                        <td><a href="{{env('APP_URL')}}/actualite/{{$post->urlSEO}}" target="_blank">/{{$post['urlSEO']}}</a></td>
                         <td>
                             {{ str_limit(strip_tags($post['abstract']), 150) }}
                             @if (strlen(strip_tags($post['abstract'])) > 150)

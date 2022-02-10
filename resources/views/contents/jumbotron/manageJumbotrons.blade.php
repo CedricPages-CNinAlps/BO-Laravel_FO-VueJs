@@ -84,7 +84,7 @@
                             @endif
                             @foreach($onglets as $onglet)
                                 @if($jumbotron['header_onglets_id'] == $onglet['id'])
-                                    <td>{{$jumbotron['header_onglets_id']}} - {{$onglet['onglet']}}</td>
+                                    <td>{{$onglet['onglet']}}</td>
                                 @endif
                             @endforeach
                             <td>{{$jumbotron['title']}}</td>

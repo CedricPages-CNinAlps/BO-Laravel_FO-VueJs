@@ -22,8 +22,7 @@
 
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom produit' ]) }}
             {{ Form::text('queryMarque', (isset($query) && isset($query['queryMarque']) ? $query['queryMarque'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Marque produit' ]) }}
-            {{ Form::text('queryDesciption', (isset($query) && isset($query['queryDesciption']) ? $query['queryDesciption'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Description produit' ]) }}
-            {{ Form::text('queryDetail', (isset($query) && isset($query['queryDetail']) ? $query['queryDetail'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Détail produit' ]) }}
+            {{ Form::text('queryDesciption', (isset($query) && isset($query['queryDesciption']) ? $query['queryDesciption'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Descriptions produit' ]) }}
 
             {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
 
@@ -92,7 +91,10 @@
                         @endif
                         <td>{{$product['name']}}</td>
                         <td>{{$product['brand']}}</td>
-                        <td>{{$product['urlProduct']}}</td>
+                        <td>
+                            <a href="{{env('APP_URL')}}/catalogue/produit/{{$product['urlProduct']}}" target="_blank">/{{$product['urlProduct']}}</a>
+{{--                            {{$product['urlProduct']}}--}}
+                        </td>
                         <td>
                             {{ str_limit(strip_tags($product['description']), 150) }}
                             @if (strlen(strip_tags($product['description'])) > 150)

@@ -23,11 +23,9 @@ class ContactSaveController extends Controller
             ->when($request->queryCompany, function ($query, $queryCompany) {
                 return $query->where('company', 'like', '%'.$queryCompany.'%');
             })
-            ->when($request->queryFirstName, function ($query, $queryFirstName) {
-                return $query->where('firstname', 'like', '%'.$queryFirstName.'%');
-            })
-            ->when($request->queryLastName, function ($query, $queryLastName) {
-                return $query->where('lastname', 'like', '%'.$queryLastName.'%');
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('firstname', 'like', '%'.$queryName.'%')
+                    ->orWhere('lastname', 'like', '%'.$queryName.'%');
             })
             ->when($request->queryMail, function ($query, $queryMail) {
                 return $query->where('email', 'like', '%'.$queryMail.'%');
@@ -38,7 +36,11 @@ class ContactSaveController extends Controller
             ->when($request->queryMessage, function ($query, $queryMessage) {
                 return $query->where('message', 'like', '%'.$queryMessage.'%');
             })
-            ->paginate(5);
+            ->when($request->queryObjet, function ($query, $queryObjet) {
+                return $query
+                    ->where('affirmation','like', '%'.$queryObjet.'%')
+                    ->orWhere('subject','like', '%'.$queryObjet.'%');
+            })->paginate(5);
 
         $countArchive = ContactSave::count();
         return view('contents.contactsSave.manageContactsSaved', compact('archives', 'countArchive','users', 'query'))

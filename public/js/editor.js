@@ -37,6 +37,7 @@ if (window.tinyMCE) {
         quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
         quickbars_selection_toolbar: 'bold italic | formatselect | quicklink h2 h3 blockquote',
         spellchecker_language: 'fr_FR',
+        entity_encoding : 'raw',
         relative_urls: false,
         images_upload_handler: function (blobinfo, success, failure) {
             var data = new FormData()
@@ -93,6 +94,7 @@ if (window.tinyMCE) {
         advlist_bullet_styles: 'default',
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
+        entity_encoding : 'raw',
         default_link_target: '_blank',
         link_default_protocol: 'https',
         setup: function (editor) {
@@ -122,6 +124,7 @@ if (window.tinyMCE) {
         advlist_bullet_styles: 'default',
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
+        entity_encoding : 'raw',
         default_link_target: '_blank',
         link_default_protocol: 'https',
         setup: function (editor) {
@@ -151,6 +154,7 @@ if (window.tinyMCE) {
         advlist_bullet_styles: 'none',
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
+        entity_encoding : 'raw',
         default_link_target: '_blank',
         link_default_protocol: 'https',
         setup: function (editor) {

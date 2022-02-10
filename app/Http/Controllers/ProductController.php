@@ -68,10 +68,8 @@ class ProductController extends Controller
                 return $query->where('brand', 'like', '%'.$queryMarque.'%');
             })
             ->when($request->queryDesciption, function ($query, $queryDesciption) {
-                return $query->where('description', 'like', '%'.$queryDesciption.'%');
-            })
-            ->when($request->queryDetail, function ($query, $queryDetail) {
-                return $query->where('detail', 'like', '%'.$queryDetail.'%');
+                return $query->where('description', 'like', '%'.$queryDesciption.'%')
+                    ->orWhere('detail', 'like', '%'.$queryDesciption.'%');
             })
             ->paginate(5);
 

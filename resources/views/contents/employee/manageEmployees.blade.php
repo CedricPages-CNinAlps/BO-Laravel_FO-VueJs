@@ -45,7 +45,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
-                    <th>Team ID</th>
+                    <th>Equipe</th>
                     <th>Prénom</th>
                     <th>Nom</th>
                     <th>Fonction</th>
@@ -78,7 +78,12 @@
                                 </form>
                             </td>
                         @endif
-                        <td>{{$employee['teams_id']}}</td>
+                        <td>
+                            @foreach($teams as $team)
+                                @if($employee['teams_id'] === $team['id'])
+                                    {{$team['name']}}
+                                @endif
+                            @endforeach</td>
                         <td>{{$employee['first_name']}}</td>
                         <td>{{$employee['last_name']}}</td>
                         <td>{{$employee['function']}}</td>

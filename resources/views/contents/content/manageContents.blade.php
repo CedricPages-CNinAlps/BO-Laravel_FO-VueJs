@@ -82,10 +82,19 @@
                             @endif
                             @foreach($onglets as $onglet)
                                 @if($content['header_onglets_id'] == $onglet['id'])
-                                    <td>{{$content['header_onglets_id']}} - {{$onglet['onglet']}}</td>
+                                    <td>{{$onglet['onglet']}}</td>
                                 @endif
                             @endforeach
-                            <td>{{$content['position']}}</td>
+                            <td>@if( $content['position'] == 'top')
+                                    Haut de page
+                                @endif
+                                @if( $content['position'] == 'center')
+                                    Centre de page (après grand titre)
+                                @endif
+                                @if($content['position'] == 'bottom')
+                                    Bas de page (après grand titre ou avant footer)
+                                @endif
+                            </td>
                             <td>{{$content['titre_h2']}}</td>
                             <td>
                                 {{ str_limit(strip_tags($content['content']), 150) }}
