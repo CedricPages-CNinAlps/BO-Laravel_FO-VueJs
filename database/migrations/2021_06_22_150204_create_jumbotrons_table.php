@@ -26,7 +26,7 @@ class CreateJumbotronsTable extends Migration
         Schema::create('jumbotrons', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('header_onglets_id')->unsigned();
-            $table->foreign('header_onglets_id')->references('id')->on('header_onglets');
+            $table->foreign('header_onglets_id')->references('id')->on('header_onglets')->onDelete('cascade')->onUpdate('cascade');
             $table->string('title', 90);
             $table->text('content');
             $table->string('img', 255);

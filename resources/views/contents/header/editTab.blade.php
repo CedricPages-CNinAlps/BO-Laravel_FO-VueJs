@@ -42,7 +42,7 @@
                             <x-input type="text" class="form-control" name="icon" placeholder="mdi-name"
                                      value="{{$editTab['icon']}}" required></x-input>
                             <p><i>Lien pour chercher le nom (mdi-...) : <br><a
-                                        href="https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons">https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons</a></i>
+                                        href="https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons" target="_blank">https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons</a></i>
                             </p>
                         </div>
 
