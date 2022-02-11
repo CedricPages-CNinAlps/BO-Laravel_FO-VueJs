@@ -66,10 +66,10 @@ class BrandController extends Controller
                 return $query->where('description', 'like', '%'.$queryDescription.'%');
             })
             ->when($request->queryMetiers, function ($query, $queryMetiers) {
-                return $query->where('metiers', 'like', '%'.$queryMetiers.'%');
+                return $query->where('trade', 'like', '%'.$queryMetiers.'%');
             })
             ->when($request->queryCategorie, function ($query, $queryCategorie) {
-                return $query->where('categorie', 'like', '%'.$queryCategorie.'%');
+                return $query->where('category', 'like', '%'.$queryCategorie.'%');
             })
             ->paginate(5);
 
@@ -86,8 +86,8 @@ class BrandController extends Controller
         $newBrand->name         = $request->input('name');
         $newBrand->urlBrand    = $this->Url_Rewriting($newBrand->name);
         $newBrand->description   = $request->input('description');
-        $newBrand->metiers   = $request->input('category');
-        $newBrand->categorie   = $request->input('trade');
+        $newBrand->category   = $request->input('category');
+        $newBrand->trade   = $request->input('trade');
         $newBrand->src           = $request->input('src');
         $newBrand->alt           = $request->input('alt');
         $newBrand->save();
@@ -101,8 +101,8 @@ class BrandController extends Controller
         $updateBrand        = Brand::find($id);
         $updateBrand->name         = $request->input('name');
         $updateBrand->description   = $request->input('description');
-        $updateBrand->metiers   = $request->input('category');
-        $updateBrand->categorie   = $request->input('trade');
+        $updateBrand->category   = $request->input('category');
+        $updateBrand->trade   = $request->input('trade');
         $updateBrand->src           = $request->input('src');
         $updateBrand->alt           = $request->input('alt');
         $updateBrand->save();

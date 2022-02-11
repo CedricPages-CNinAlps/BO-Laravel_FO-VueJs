@@ -270,7 +270,7 @@ export default {
     data: () => ({
         serviceWeb: process.env.MIX_WEB,
         action: '/submit',
-        idPage: 6,
+        idPage: 7,
         valid: true,
         checkbox: false,
         gender: ['Mme', 'M.'],

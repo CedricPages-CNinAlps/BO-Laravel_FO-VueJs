@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Confirmation de modification de du produit') }}
+            {{ __('Confirmation de modification d\'une marque') }}
         </h2>
     </x-slot>
 
@@ -12,16 +12,16 @@
             <div class="row g-3">
                 <div class="col-sm-6">
                     <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('products-manage') }}"
+                       href="{{ route('brands-manage') }}"
                        style="margin-bottom: 40px">Retour à la synthèse</a>
                 </div>
                 <div class="col-sm-6">
                     <a class="btn comeback btn-success" role="button" type="button"
-                       href="/bo-groupe-mo/product/edit/{{$updateProduct['id']}}">Modifier l'édition</a>
+                       href="/bo-groupe-mo/brand/edit/{{$updateBrand['id']}}">Modifier l'édition</a>
                 </div>
             </div>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Produit {{$updateProduct['name']}} mis à
+            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Marque {{$updateBrand['name']}} mis à
                 jour</h1>
 
             <div>
@@ -30,122 +30,69 @@
                 </h2>
                 <div class="row g-3">
                     <div class="col-sm-6">
-                        <h3>Nom du produit</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateProduct['name'] }}</p>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <h3>Marque</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateProduct['brand'] }}</p>
+                        <h3>Nom du marque</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateBrand['name'] }}</p>
                     </div>
 
                     <div class="col-sm-12">
-                        <h3>URL de la page produit</h3>
-                        <p class="up rounded-md shadow-md">/catalogue-produit/{{ $updateProduct['urlProduct'] }}</p>
+                        <h3>URL de la page marque</h3>
+                        <p class="up rounded-md shadow-md">/nos-marques/{{ $updateBrand['urlbrand'] }}</p>
                     </div>
 
                     <div class="col-sm-12">
                         <h3>Lien image principale</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateProduct['src'] }}</p>
+                        <p class="up rounded-md shadow-md">{{ $updateBrand['src'] }}</p>
                     </div>
 
                     <div class="col-sm-6">
                         <h3>Description de l'image principale</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateProduct['alt'] }}</p>
+                        <p class="up rounded-md shadow-md">{{ $updateBrand['alt'] }}</p>
                     </div>
 
                     <div class="col-sm-6">
                         <h3>Visuel image principale</h3>
-                        <img class="up rounded-md shadow-md" src="{{ $updateProduct['src'] }}">
+                        <img class="up rounded-md shadow-md" src="{{ $updateBrand['src'] }}">
                     </div>
 
                     <div class="col-sm-12">
-                        <h3>Description du produit</h3>
+                        <h3>Description du marque</h3>
                         <textarea class="up rounded-md shadow-md" id="preview"
-                                  style="height: 300px; max-width: 1300px">{{ $updateProduct['description'] }}</textarea>
+                                  style="height: 300px; max-width: 1300px">{{ $updateBrand['description'] }}</textarea>
                     </div>
 
                 </div>
 
-                <hr class="my-5">
+                @if($updateBrand['category'] !== null || $updateBrand['trade'] !== null)
+                    <hr class="my-5">
 
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Données produit complémentaire
-                </h2>
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Données marque complémentaire
+                    </h2>
 
-                <div class="row g-3">
-
-                    @if($updateProduct['price'] !== null)
-                        <div class="col-sm-6">
-                            <h3>Tarif en €HT</h3>
-                            <p class="up rounded-md shadow-md">{{ $updateProduct['price'] }}</p>
-                        </div>
-                    @endif
-
-                    @if($updateProduct['rating'] !== null)
-                        <div class="col-sm-6">
-                            <h3>Evaluation client /5</h3>
-                            <p class="up rounded-md shadow-md">{{ $updateProduct['rating'] }} / 5</p>
-                        </div>
-                    @endif
-
-                    @if($updateProduct['pdf'] !== null)
-                        <div class="col-sm-12">
-                            <h3>Lien vers PDF fornisseur</h3>
-                            <p class="up rounded-md shadow-md">{{ $updateProduct['pdf'] }}</p>
-                        </div>
-                    @endif
-
-                    @if($updateProduct['certification'] !== null)
-                        <div class="col-sm-12">
-                            <h3>Certifications / Normes / Agréments</h3>
-                            <p class="up rounded-md shadow-md">{{ $updateProduct['certification'] }}</p>
-                        </div>
-                    @endif
-
-                    @if($updateProduct['detail'] !== null)
-                        <div class="col-sm-12">
-                            <h3>Informations complémentaires</h3>
-                            <textarea class="up rounded-md shadow-md" id="preview2"
-                                      style="height: 300px; max-width: 1300px">{{ $updateProduct['detail'] }}</textarea>
-                        </div>
-                    @endif
-                </div>
-
-                <hr class="my-5">
-
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Images complémentaires pour la fiche produit
-                </h2>
-                <div class="row g-3">
-
-                    @for($i = 1; $i <= 4; $i++)
-                        @if($updateProduct['src'.$i] !== null)
-                            <div class="col-sm-2">
-                                <h5>Visuel image n°{{ $i }}</h5>
-                                <img class="up rounded-md shadow-md" src="{{ $updateProduct['src'.$i] }}">
-                            </div>
-
-                            <div class="col-sm-5">
-                                <h3>Lien image n°{{ $i }}</h3>
-                                <p class="up rounded-md shadow-md">{{ $updateProduct['src'.$i] }}</p>
-                            </div>
-
-                            <div class="col-sm-5">
-                                <h3>Description de image n°{{ $i }}</h3>
-                                <p class="up rounded-md shadow-md">{{ $updateProduct['alt'.$i] }}</p>
+                    <div class="row g-3">
+                        @if($updateBrand['category'] !== null)
+                            <div class="col-sm-6">
+                                <h3>Catégorie</h3>
+                                <p class="up rounded-md shadow-md">{{ $updateBrand['category'] }}</p>
                             </div>
                         @endif
-                    @endfor
 
-                </div>
+                        @if($updateBrand['trade'] !== null)
+                            <div class="col-sm-6">
+                                <h3>Métiers</h3>
+                                <p class="up rounded-md shadow-md">{{ $updateBrand['trade'] }} / 5</p>
+                            </div>
+                        @endif
+                    </div>
+                @endif
 
                 <hr class="my-5">
+
                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                     <div class="container text-center">
                         <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong>
                         </p>
-                        <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$updateProduct['id']}}"
+                        <form class="delete-brand" action="/bo-groupe-mo/brand/delete/{{$updateBrand['id']}}"
                               method="post">
                             @method('DELETE')
                             @csrf
@@ -160,7 +107,7 @@
             <div class="row g-3">
                 <div class="col-sm-12">
                     <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('products-manage') }}"
+                       href="{{ route('brands-manage') }}"
                        style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
                 </div>
 

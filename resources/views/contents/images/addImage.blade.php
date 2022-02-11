@@ -63,6 +63,9 @@
                                         @case('Teams')
                                         Equipes
                                         @break
+                                        @case('Brands')
+                                        Marques
+                                        @break
                                     @endswitch
                                 </option>
                             @endforeach

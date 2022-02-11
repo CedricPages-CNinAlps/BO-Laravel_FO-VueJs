@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations d\'un produit') }}
+            {{ __('Editer les informations d\'une marque') }}
         </h2>
     </x-slot>
 
@@ -9,13 +9,13 @@
     <section class="container text-center">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
-            <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('products-manage') }}"
+            <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('brands-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Produit {{$editProduct['onglet']}}
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Marque {{$editBrand['name']}}
                 édition</h1>
 
-            <form class="manage-activity" action="/bo-groupe-mo/product/update/{{$editProduct['id']}}" method="post">
+            <form class="manage-activity" action="/bo-groupe-mo/brand/update/{{$editBrand['id']}}" method="post">
                 {{ method_field('PUT') }}
                 @csrf
 
@@ -26,42 +26,32 @@
                     </h2>
 
                     <div class="row g-3">
-                        <div class="col-sm-6">
-                            <h5>Nom du produit</h5>
-                            <x-input type="text" class="form-control attention" name="name" placeholder="Nom du produit"
-                                     value="{{$editProduct['name']}}" required></x-input>
-                            <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le nom du produit défini
-                                        l'URL d'accès à celui-ci, &uarr; &uarr; &uarr; <br>celle-ci est <u>définitive
-                                            lors
-                                            de l'ajout et ne peut-être modifié après</u></strong></i></p>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <h5>Marque</h5>
-                            <x-input type="text" class="form-control" name="brand" placeholder="Marque"
-                                     value="{{$editProduct['brand']}}" required></x-input>
+                        <div class="col-sm-12">
+                            <h5>Nom du marque</h5>
+                            <x-input type="text" class="form-control attention" name="name" placeholder="Nom du marque"
+                                     value="{{$editBrand['name']}}" required></x-input>
+                            <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le nom du marque a défini
+                                        l'URL d'accès à celle-ci, &uarr; &uarr; &uarr; <br>lors de l'enregistrement celle-ci est <u>définitive
+                                            lors de l'ajout et ne peut-être modifié après.</u></strong></i></p>
                         </div>
 
                         <div class="col-sm-2">
                             <h5>Visuel image principale</h5>
-                            <img class="up rounded-md shadow-md" src="{{$editProduct['src']}}" width="100px">
+                            <img class="up rounded-md shadow-md" src="{{$editBrand['src']}}" width="100px">
                         </div>
 
                         <div class="col-sm-5">
                             <h5>Lien image principale</h5>
-                            {{--                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"--}}
-                            {{--                                 value="{{$editProduct['src']}}" required></x-input>--}}
                             <x-input type="text" class="form-control" name="src"
                                      placeholder="URL image extérieure au site"
-                                     list="imageList" value="{{$editProduct['src']}}"
-                                     required>{{$editProduct['src']}}</x-input>
+                                     list="imageList" value="{{$editBrand['src']}}"
+                                     required>{{$editBrand['src']}}</x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
                                 @foreach($directories as $directory)
                                     @foreach($images as $image)
-                                        @if (str_contains($image['path'], $directory) && $directory == "products")
+                                        @if (str_contains($image['path'], $directory) && $directory == "brands")
                                             <option
                                                 value="{{$image['path']}}">
-                                                {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
                                                 Nom : {{$image['name']}}
                                             </option>
                                         @endif
@@ -74,15 +64,15 @@
                             <h5>Description de l'image principale</h5>
                             <x-input type="text" class="form-control" name="alt"
                                      placeholder="Description de l'image principale"
-                                     value="{{$editProduct['alt']}}" required></x-input>
+                                     value="{{$editBrand['alt']}}" required></x-input>
                         </div>
 
                         <div class="col-sm-12">
-                            <h5>Description du produit</h5>
+                            <h5>Description du marque</h5>
                             <textarea type="textarea" class="form-control" name="description" id="editor2"
-                                      placeholder="Description du produit"
+                                      placeholder="Description du marque"
                                       required
-                                      style="height: 350px; max-width: 1300px">{{$editProduct['description']}}</textarea>
+                                      style="height: 350px; max-width: 1300px">{{$editBrand['description']}}</textarea>
                         </div>
 
                     </div>
@@ -90,97 +80,25 @@
                     <hr class="my-5">
 
                     <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                        Données produit complémentaire
+                        Données marque complémentaire
                     </h2>
 
                     <div class="row g-3">
 
                         <div class="col-sm-6">
-                            <h5>Tarif en €HT <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <x-input type="number" step=".01" min="0" class="form-control" name="price"
-                                     placeholder="Tarif en €HT"
-                                     value="{{$editProduct['price']}}"></x-input>
+                            <h5>Catégorie <i style="font-size: xx-small">(Facultatif)</i></h5>
+                            <x-input type="test" class="form-control" name="category"
+                                     placeholder="Catégorie"
+                                     value="{{$editBrand['category']}}"></x-input>
                         </div>
 
                         <div class="col-sm-6">
-                            <h5>Evaluation client /5 <i style="font-size: xx-small">(Facultatif, valeur de base 2,5 /
-                                    5)</i>
+                            <h5>Mériers <i style="font-size: xx-small">(Facultatif)</i>
                             </h5>
-                            <x-input type="number" step=".5" min="0" max="5" class="form-control" name="rating"
-                                     placeholder=" /5"
-                                     value="{{$editProduct['rating']}}"></x-input>
+                            <x-input type="text" class="form-control" name="trade"
+                                     placeholder="Mériers"
+                                     value="{{$editBrand['trade']}}"></x-input>
                         </div>
-
-
-                        <div class="col-sm-12">
-                            <h5>Lien vers PDF fornisseur <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <x-input type="text" class="form-control" name="pdf" placeholder="http(s)://......"
-                                     value="{{$editProduct['pdf']}}"></x-input>
-                        </div>
-
-                        <div class="col-sm-12">
-                            <h5>Certifications / Normes / Agréments <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <x-input type="text" class="form-control" name="certification"
-                                     placeholder="Certifications / Normes / Agréments"
-                                     value="{{$editProduct['certification']}}"></x-input>
-                        </div>
-
-                        <div class="col-sm-12">
-                            <h5>Informations complémentaires <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <textarea type="textarea" class="form-control" name="detail" id="editor3"
-                                      placeholder="Informations complémentaires"
-                                      style="height: 350px; max-width: 1300px">{{$editProduct['detail']}}</textarea>
-                        </div>
-
-                    </div>
-
-                    <hr class="my-5">
-
-                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                        Images complémentaires pour la fiche produit
-                    </h2>
-
-                    <div class="row g-3">
-
-                        @for($i = 1; $i <= 4; $i++)
-                            <div class="col-sm-2">
-                                <h5>Visuel image n°{{ $i }}</h5>
-                                <img class="up rounded-md shadow-md" src="{{$editProduct['src'.$i]}}" width="100px">
-                            </div>
-
-                            <div class="col-sm-5">
-                                <h5>Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
-                                {{--                            <x-input type="text" class="form-control" name="src{{ $i }}"--}}
-                                {{--                                     placeholder="Image n°{{ $i }}"--}}
-                                {{--                                     value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>--}}
-                                <x-input type="text" class="form-control" name="src{{ $i }}"
-                                         placeholder="URL image extérieure au site"
-                                         list="imageList{{ $i }}"
-                                         value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
-                                <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
-                                    @foreach($directories as $directory)
-                                        @foreach($images as $image)
-                                            @if (str_contains($image['path'], $directory) && $directory == "products")
-                                                <option
-                                                    value="{{$image['path']}}">
-                                                    {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
-                                                    Nom : {{$image['name']}}
-                                                </option>
-                                            @endif
-                                        @endforeach
-                                    @endforeach
-                                </datalist>
-                            </div>
-
-                            <div class="col-sm-12">
-                                <h5>Description image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
-                                <x-input type="text" class="form-control" name="alt{{ $i }}"
-                                         placeholder="Description image n°{{ $i }}"
-                                         value="{{$editProduct['alt'.$i]}}"></x-input>
-                            </div>
-                        @endfor
-
-                    </div>
 
                     <hr class="my-5">
 
@@ -196,7 +114,7 @@
             @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                 <div class="container text-center">
                     <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-                    <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$editProduct['id']}}"
+                    <form class="delete-brand" action="/bo-groupe-mo/brand/delete/{{$editBrand['id']}}"
                           method="post">
                         @method('DELETE')
                         @csrf
@@ -209,7 +127,7 @@
             <div class="row g-3">
                 <div class="col-sm-12">
                     <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('products-manage') }}"
+                       href="{{ route('brands-manage') }}"
                        style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
                 </div>
 

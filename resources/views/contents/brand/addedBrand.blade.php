@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Confirmation d\'ajout d\'un produit') }}
+            {{ __('Confirmation d\'ajout d\'une marque') }}
         </h2>
     </x-slot>
 
@@ -10,7 +10,7 @@
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
-                Nouveau produit : {{ $newProduct['name'] }}
+                Nouvelle marque : {{ $newBrand['name'] }}
             </h1>
 
             <div>
@@ -18,133 +18,83 @@
                     Informations générales
                 </h2>
                 <div class="row g-3">
-                    <div class="col-sm-6">
-                        <h3>Nom du produit</h3>
-                        <p class="up rounded-md shadow-md">{{ $newProduct['name'] }}</p>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <h3>Marque</h3>
-                        <p class="up rounded-md shadow-md">{{ $newProduct['brand'] }}</p>
+                    <div class="col-sm-12">
+                        <h3>Nom du marque</h3>
+                        <p class="up rounded-md shadow-md">{{ $newBrand['name'] }}</p>
                     </div>
 
                     <div class="col-sm-12">
-                        <h3>URL de la page produit</h3>
-                        <p class="up rounded-md shadow-md">/catalogue-produit/{{ $newProduct['urlProduct'] }}</p>
+                        <h3>URL de la page marque</h3>
+                        <p class="up rounded-md shadow-md">/nos-marques/{{ $newBrand['urlBrand'] }}</p>
                     </div>
 
                     <div class="col-sm-12">
                         <h3>Lien image principale</h3>
-                        <p class="up rounded-md shadow-md">{{ $newProduct['src'] }}</p>
+                        <p class="up rounded-md shadow-md">{{ $newBrand['src'] }}</p>
                     </div>
 
                     <div class="col-sm-6">
                         <h3>Description de l'image principale</h3>
-                        <p class="up rounded-md shadow-md">{{ $newProduct['alt'] }}</p>
+                        <p class="up rounded-md shadow-md">{{ $newBrand['alt'] }}</p>
                     </div>
 
                     <div class="col-sm-6">
                         <h3>Visuel image principale</h3>
-                        <img class="up rounded-md shadow-md" src="{{ $newProduct['src'] }}">
+                        <img class="up rounded-md shadow-md" src="{{ $newBrand['src'] }}">
                     </div>
 
                     <div class="col-sm-12">
-                        <h3>Description du produit</h3>
+                        <h3>Description du marque</h3>
                         <textarea class="up rounded-md shadow-md" id="preview"
-                                  style="height: 300px; max-width: 1300px">{{ $newProduct['description'] }}</textarea>
+                                  style="height: 300px; max-width: 1300px">{{ $newBrand['description'] }}</textarea>
                     </div>
 
                 </div>
 
-                <hr class="my-5">
+                @if($newBrand['category'] !== null || $newBrand['trade'] !== null)
 
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Données produit complémentaire
-                </h2>
+                    <hr class="my-5">
 
-                <div class="row g-3">
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Données marque complémentaire
+                    </h2>
 
-                    @if($newProduct['price'] !== null)
+                    <div class="row g-3">
 
-                        <div class="col-sm-6">
-                            <h3>Tarif en €HT</h3>
-                            <p class="up rounded-md shadow-md">{{ $newProduct['price'] }}</p>
-                        </div>
-                    @endif
+                        @if($newBrand['category'] !== null)
 
-                    @if($newProduct['rating'] !== null)
-                        <div class="col-sm-6">
-                            <h3>Evaluation client /5</h3>
-                            <p class="up rounded-md shadow-md">{{ $newProduct['rating'] }} / 5</p>
-                        </div>
-                    @endif
-
-                    @if($newProduct['pdf'] !== null)
-                        <div class="col-sm-12">
-                            <h3>Lien vers PDF fornisseur</h3>
-                            <p class="up rounded-md shadow-md">{{ $newProduct['pdf'] }}</p>
-                        </div>
-                    @endif
-
-                    @if($newProduct['certification'] !== null)
-                        <div class="col-sm-12">
-                            <h3>Certifications / Normes / Agréments</h3>
-                            <p class="up rounded-md shadow-md">{{ $newProduct['certification'] }}</p>
-                        </div>
-                    @endif
-
-                    @if($newProduct['detail'] !== null)
-                        <div class="col-sm-12">
-                            <h3>Informations complémentaires</h3>
-                            <textarea class="up rounded-md shadow-md" id="preview2"
-                                      style="height: 300px; max-width: 1300px">{{ $newProduct['detail'] }}</textarea>
-                        </div>
-                    @endif
-                </div>
-
-                <hr class="my-5">
-
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Images complémentaires pour la fiche produit
-                </h2>
-                <div class="row g-3">
-
-                    @for($i = 1; $i <= 4; $i++)
-                        @if($newProduct['src'.$i] !== null)
-                            <div class="col-sm-2">
-                                <h3>Visuel image n°{{ $i }}</h3>
-                                <img class="up rounded-md shadow-md" src="{{ $newProduct['src'.$i] }}">
-                            </div>
-
-                            <div class="col-sm-5">
-                                <h3>Lien image n°{{ $i }}</h3>
-                                <p class="up rounded-md shadow-md">{{ $newProduct['src'.$i] }}</p>
-                            </div>
-
-                            <div class="col-sm-5">
-                                <h3>Description de image n°{{ $i }}</h3>
-                                <p class="up rounded-md shadow-md">{{ $newProduct['alt'.$i] }}</p>
+                            <div class="col-sm-6">
+                                <h3>Catégorie</h3>
+                                <p class="up rounded-md shadow-md">{{ $newBrand['category'] }}</p>
                             </div>
                         @endif
-                    @endfor
 
-                </div>
+                        @if($newBrand['trade'] !== null)
+                            <div class="col-sm-6">
+                                <h3>Métiers</h3>
+                                <p class="up rounded-md shadow-md">{{ $newBrand['trade'] }} / 5</p>
+                            </div>
+                        @endif
+
+                    </div>
+
+                @endif
 
                 <hr class="my-5">
 
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <a class="comeback btn btn-primary" role="button" type="button"
-                           href="{{ route('products-manage') }}"
+                           href="{{ route('brands-manage') }}"
                            style="margin-bottom: 40px">Retour à la synthèse</a>
                     </div>
                     <div class="col-sm-6">
                         <a class="btn comeback btn-success" role="button" type="button" style="color: white"
-                           href="/bo-groupe-mo/product/edit/{{$newProduct['id']}}">Modifier l'édition</a>
+                           href="/bo-groupe-mo/brand/edit/{{$newBrand['id']}}">Modifier l'édition</a>
                     </div>
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <div class="col-sm-12">
-                            <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}"
+                            <form class="delete-brand" action="/bo-groupe-mo/brand/delete/{{$newBrand['id']}}"
                                   method="post">
                                 @method('DELETE')
                                 @csrf
@@ -159,7 +109,7 @@
             <div class="row g-3">
                 <div class="col-sm-12">
                     <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('products-manage') }}"
+                       href="{{ route('brands-manage') }}"
                        style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
                 </div>
 

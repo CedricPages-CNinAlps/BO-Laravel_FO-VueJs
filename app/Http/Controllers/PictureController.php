@@ -53,6 +53,9 @@ class PictureController extends Controller
                 case 'Teams':
                     $directories[$v] = 'Equipes';
                     break;
+                case 'Brands':
+                    $directories[$v] = 'Marques';
+                    break;
             }
         }
 

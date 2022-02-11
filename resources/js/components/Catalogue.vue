@@ -54,7 +54,7 @@ export default {
     name: 'Catalogue',
     components: {BlocProduit, BlocContent, Jumbotron},
     data: () => ({
-        idPage: 3,
+        idPage: 4,
     }),
     computed: {
         jumbotronsList() {

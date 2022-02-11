@@ -74,7 +74,7 @@ export default {
     name: 'Agences',
     components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
     data: () => ({
-        idPage: 5,
+        idPage: 6,
     }),
     computed: {
         jumbotronsList() {

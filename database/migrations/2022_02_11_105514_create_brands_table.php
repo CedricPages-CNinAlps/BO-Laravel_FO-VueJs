@@ -18,8 +18,8 @@ class CreateBrandsTable extends Migration
             $table->string('name');
             $table->string('urlBrand');
             $table->mediumText('description');
-            $table->string('metiers')->nullable();
-            $table->string('categorie')->nullable();
+            $table->string('trade')->nullable();
+            $table->string('category')->nullable();
             $table->string('src');
             $table->string('alt');
             $table->timestamps();
