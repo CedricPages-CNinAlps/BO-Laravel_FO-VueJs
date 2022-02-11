@@ -17,12 +17,10 @@ class EmployeeController extends Controller
         $query = $request->all();
         $teams        = Team::all();
 
-        $employees = Employee::orderBy('first_name', 'asc')
-            ->when($request->queryFirstName, function ($query, $queryFirstName) {
-                return $query->where('first_name', 'like', '%' . $queryFirstName . '%');
-            })
-            ->when($request->queryLastName, function ($query, $queryLastName) {
-                return $query->where('last_name', 'like', '%' . $queryLastName . '%');
+        $employees = Employee::orderBy('id', 'asc')
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('first_name', 'like', '%' . $queryName . '%')
+                    ->orWhere('last_name', 'like', '%' . $queryName . '%');
             })
             ->when($request->queryFunction, function ($query, $queryFunction) {
                 return $query->where('function', 'like', '%' . $queryFunction . '%');

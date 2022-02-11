@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="container text-center">
-        @if(Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_READER'))
 
             <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
                 supprimer.</p>
