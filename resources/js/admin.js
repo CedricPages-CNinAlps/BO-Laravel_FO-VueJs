@@ -32,9 +32,11 @@ const router = new VueRouter({
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
         {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact', props: true},
         {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
-        {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
+        {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
+        {path: '/nos-marques', component: require('./components/Catalogue.vue').default, name: 'nos-marques'},
+        {path: '/nos-marques/:urlMarque', component: require('./components/Produit.vue').default, name: 'marque', props: true},
         {path: '*', redirect: '/'},
     ],
 })

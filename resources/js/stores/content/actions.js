@@ -26,4 +26,7 @@ export default {
     storeServicesContactsList(store, servicesContactsList) {
         store.commit('SET_SERVICES_CONTACTS_LIST', servicesContactsList)
     },
+    storeBrandsList(store, brandsList) {
+        store.commit('SET_BRANDS_LIST', brandsList)
+    },
 }

@@ -149,6 +149,8 @@ export default {
         axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
         axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
 
+        await axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
+
         await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
         await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
 

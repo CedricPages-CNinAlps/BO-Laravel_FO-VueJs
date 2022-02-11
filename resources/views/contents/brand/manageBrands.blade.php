@@ -1,0 +1,154 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Interface récapitulative des données produits') }}
+        </h2>
+    </x-slot>
+
+    <section class="container text-center">
+
+        <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
+            supprimer des informations.</p>
+
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+            <a class="btn btn-success add" role="button" type="button" href="{{ route('add-product') }}">Nouveau
+                produit</a>
+        @endif
+
+        <div class="table-manage">
+
+            {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
+            {{ Form::close() }}
+
+            {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom produit' ]) }}
+            {{ Form::text('queryMarque', (isset($query) && isset($query['queryMarque']) ? $query['queryMarque'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Marque produit' ]) }}
+            {{ Form::text('queryDesciption', (isset($query) && isset($query['queryDesciption']) ? $query['queryDesciption'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Descriptions produit' ]) }}
+
+            {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
+
+            <a href="{{ route('products-manage') }}" class="btn btn-outline-secondary btn-sm">
+                <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
+            </a>
+
+            <h4 class="py-3">Nombre total de produits : {{ $countProducts }}</h4>
+
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-secondary text-center">
+                    <th>ID</th>
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                        <th>EDITER</th>
+                    @else
+                        <th>VOIR</th>
+                    @endif
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        <th>SUPPRIMER</th>
+                    @endif
+                    <th>NOM</th>
+                    <th>Marque</th>
+                    <th>Url produit</th>
+                    <th>Description</th>
+                    <th>Informations complémentaires</th>
+                    <th>Image principale</th>
+                    <th>Description image principale</th>
+                    <th>Lien fiche technique</th>
+                    <th>Retour client</th>
+                    <th>Tarif</th>
+                    <th>Normes / Certifications / Agréments</th>
+
+                    @for($i = 1; $i <= 4; $i++)
+                        <th>Image {{ $i }}</th>
+                        <th>Description image {{ $i }}</th>
+                    @endfor
+                </tr>
+
+                @foreach ($products as $product)
+                    <tr class="align-top">
+                        <td class="text-center" style="width: 60px">{{$product['id']}}</td>
+                        <td style="width: 60px">
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <a class="btn edit-header" role="button" type="button"
+                                   href="/bo-groupe-mo/product/edit/{{$product['id']}}">
+                                    @svg('images/pictos/edit.svg', '')
+                                </a>
+                            @else
+                                <a class="btn show-archive" role="button" type="button"
+                                   href="/bo-groupe-mo/product/show/{{$product['id']}}">
+                                    @svg('images/pictos/eye.svg', '')
+                                </a>
+                            @endif
+                        </td>
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                            <td style="width: 60px">
+                                <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$product['id']}}"
+                                      method="post">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button class="btn btn-lg" type="submit">
+                                        @svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            </td>
+                        @endif
+                        <td>{{$product['name']}}</td>
+                        <td>{{$product['brand']}}</td>
+                        <td>
+                            <a href="{{env('APP_URL')}}/catalogue/produit/{{$product['urlProduct']}}" target="_blank">/{{$product['urlProduct']}}</a>
+{{--                            {{$product['urlProduct']}}--}}
+                        </td>
+                        <td>
+                            {{ str_limit(strip_tags($product['description']), 150) }}
+                            @if (strlen(strip_tags($product['description'])) > 150)
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    <br><a href="/bo-groupe-mo/product/edit/{{$product['id']}}"
+                                           class="btn btn-link btn-sm">Voir
+                                        plus</a>
+                                @else
+                                    <br><a href="/bo-groupe-mo/product/show/{{$product['id']}}"
+                                           class="btn btn-link btn-sm">Voir plus</a>
+                                @endif
+                            @endif
+                        </td>
+                        <td>
+                            {{ str_limit(strip_tags($product['detail']), 150) }}
+                            @if (strlen(strip_tags($product['detail'])) > 150)
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    <br><a href="/bo-groupe-mo/product/edit/{{$product['id']}}"
+                                           class="btn btn-link btn-sm">Voir
+                                        plus</a>
+                                @else
+                                    <br><a href="/bo-groupe-mo/product/show/{{$product['id']}}"
+                                           class="btn btn-link btn-sm">Voir plus</a>
+                                @endif
+                            @endif
+                        </td>
+                        <td>{{$product['src']}}
+                            <img src="{{$product['src']}}" width="100px">
+                        </td>
+                        <td>{{$product['alt']}}</td>
+                        <td>{{$product['pdf']}}</td>
+                        <td>{{$product['rating']}} / 5</td>
+                        <td>{{$product['price']}} €HT</td>
+                        <td>{{$product['certification']}}</td>
+
+                        @for($i = 1; $i <= 4; $i++)
+                            <td>{{$product['src'.$i]}}
+                                <img src="{{$product['src'.$i]}}" width="100px">
+                            </td>
+                            <td>{{$product['alt'.$i]}}</td>
+                        @endfor
+                    </tr>
+                @endforeach
+
+            </table>
+
+            @if(!empty($query))
+                {!!$products->appends($query)->links()!!}
+            @else
+                {!! $products->links() !!}
+            @endif
+
+        </div>
+
+    </section>
+
+</x-app-layout>
