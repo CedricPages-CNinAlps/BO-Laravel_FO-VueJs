@@ -1,9 +1,8 @@
 <template>
-    <v-card class="brand-bloc" height="180" width="200">
-        <router-link
-            @click.native="$scrollToTop"
-            class="detail"
-            :to="{
+    <router-link
+        @click.native="$scrollToTop"
+        class="detail btn-brand"
+        :to="{
                 name: 'marque',
                 params: {
                     id: brand.id,
@@ -11,27 +10,20 @@
                     brand: brand,
                 },
             }"
-        >
-            <v-img center contain :src="brand.src" :alt="brand.alt" style="width: 150px !important;"></v-img>
-        </router-link>
+    >
+        <v-card class="brand-bloc" height="180" width="200">
 
-<!--        <v-card-actions class="button-brand">-->
-<!--            <router-link-->
-<!--                @click.native="$scrollToTop"-->
-<!--                class="detail"-->
-<!--                :to="{-->
-<!--                    name: 'marque',-->
-<!--                    params: {-->
-<!--                        id: brand.id,-->
-<!--                        urlBrand: brand.urlBrand,-->
-<!--                        brand: brand,-->
-<!--                    },-->
-<!--                }"-->
-<!--            >-->
-<!--                <v-btn class="btn-brand" color="#079e39" text> Plus d'information</v-btn>-->
-<!--            </router-link>-->
-<!--        </v-card-actions>-->
-    </v-card>
+            <v-img contain :src="brand.src" :alt="brand.alt" style="width: 150px !important;"></v-img>
+            <!--        </router-link>-->
+
+            <!--        <v-card-actions class="button-brand">-->
+            <!--            <v-btn class="btn-brand" color="#079e39" text>Nos produits</v-btn>-->
+            <!--        </v-card-actions>-->
+
+
+        </v-card>
+    </router-link>
+
 </template>
 
 <script>
@@ -44,6 +36,19 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+/*.btn-brand:hover {
+    border-radius: 30% 40% 50% 70%;
+    border: solid 1px;
+    color: #079e39;
+    background-color: #079e39;
+}
+
+.detail {
+    text-decoration: none;
+    color: #1a1e21;
+    height: -webkit-fill-available;
+}*/
+
 .brand-bloc {
     margin-top: 20px;
     margin-bottom: 20px;
@@ -52,7 +57,10 @@ export default {
     justify-items: center;
     align-content: center;
     justify-content: center;
-    padding-top: 20px;
+
+    .brand-bloc:hover{
+        background-color: #079e39;
+    }
 
     .title-brand {
         height: 150px;
@@ -82,18 +90,6 @@ export default {
         padding-bottom: 20px;
     }
 
-    .btn-brand:hover {
-        border-radius: 30% 40% 50% 70%;
-        border: solid 0.5px;
-        color: #11a84b;
-        background-color: #00a12c2a;
-    }
-
-    .detail {
-        text-decoration: none;
-        color: #1a1e21;
-        height: -webkit-fill-available;
-    }
 
     @media only screen and (min-width: 800px) {
         .brand-bloc {
