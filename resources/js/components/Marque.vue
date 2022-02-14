@@ -1,28 +1,44 @@
 <template>
     <div class="brand-pages">
-        <JumbotronBrand class="title-article" :brandName="brand.name"/>
+        <JumbotronBrand class="title-article"
+                        :brandSrc="brand.src"
+                        :brandAlt="brand.alt"
+        />
 
-        <v-container class="mx-auto my-12 brandID" max-width="1200" itemscope itemtype="https://schema.org/brand">
-            <h3 class="my-4 text-center title-brand">
-                <span itemprop="brand">Marque : {{ brand.name }}</span>
-            </h3>
+        <v-container class="mx-auto my-12 brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
 
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
                 <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
             </router-link>
 
-            <v-card-text>
-                <v-card-title>Informations générales</v-card-title>
+            <v-row>
+                <v-col
+                    cols="6"
+                >
+                    <v-card-title v-show="brand.category !== null" class="text-center">Catégorie :</v-card-title>
+                    <p v-html="brand.category" v-show="brand.category !== null" class="text-center"></p>
+                </v-col>
+
+                <v-col
+                    cols="6"
+                >
+                    <v-card-title v-show="brand.trade !== null" class="text-center">Métiers l'utilisant beaucoup :
+                    </v-card-title>
+                    <p v-html="brand.trade" v-show="brand.trade !== null" class="text-center"></p>
+                </v-col>
+            </v-row>
+
+            <v-card-text class="text-center">
+                <v-card-title class="text-center">Informations générales</v-card-title>
+
+                <h3 class="my-4 text-center title-brand">
+                    <span itemprop="brand">{{ brand.name }}</span>
+                </h3>
 
                 <span itemprop="description" v-show="brand.description !== null">
                     <p class="my-4" v-html="brand.description"></p>
                 </span>
 
-                <v-card-title v-show="brand.category !== null">Catégorie de marque</v-card-title>
-                <p v-html="brand.category" v-show="brand.category !== null"></p>
-
-                <v-card-title v-show="brand.trade !== null">Métiers utilisant beaucoup cette marque</v-card-title>
-                <p v-html="brand.trade" v-show="brand.trade !== null"></p>
             </v-card-text>
 
             <v-card-actions class="button-contact" style="max-width: 344px !important;">
@@ -30,16 +46,26 @@
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
-                        obj: 'Demande de devis pour le Marque ' + brand.name + '.',
-                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour des produits de la Marque ' + brand.name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
+                        obj: 'Demande d\'information pour la marque ' + brand.name + '.',
+                        msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + brand.name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
+                    <v-img contain :src="brand.src" :alt="brand.alt" style="width: 250px !important;"></v-img>
                     <v-btn class="btn-contact" color="#079e39"
                            elevation="2" large dark outlined rounded
-                    >Demande de devis
+                    >Demande d'information
                     </v-btn>
                 </router-link>
             </v-card-actions>
+        </v-container>
 
+        <LightJumbotron :sub-title="'Nos produits '+ brand.name"/>
+
+        <v-container class="section-produits">
+            <BlocProduitFromMarque class="products" v-for="product in productsList" :key="product.id"  :urlBrand=brand.urlBrand v-show="product.brand === brand.name" :product="product"
+                         />
+        </v-container>
+
+        <v-container>
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
                 <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
             </router-link>
@@ -50,14 +76,17 @@
 <script>
 import LightJumbotron from './subcomponents/LightJumbotron'
 import JumbotronBrand from './subcomponents/JumbotronBrand'
+import BlocProduitFromMarque from './subcomponents/BlocProduitFromMarque'
+import store from "../stores/app";
 
 export default {
     name: 'Marque',
-    components: {JumbotronBrand, LightJumbotron},
+    components: {JumbotronBrand, LightJumbotron, BlocProduitFromMarque},
     props: {
         serv: String,
         obj: Array,
         msg: String,
+        urlBrand : String
     },
     created() {
         this.brand = this.$route.params.brand
@@ -73,24 +102,11 @@ export default {
                     src: this.brand.src || '/images/import/other/20220105155433.png',
                     alt: this.brand.alt || 'no more picture',
                 },
-                {
-                    src: this.brand.src1 || '/images/import/other/20220105155433.png',
-                    alt: this.brand.alt1 || 'no more picture',
-                },
-                {
-                    src: this.brand.src2 || '/images/import/other/20220105155433.png',
-                    alt: this.brand.alt2 || 'no more picture',
-                },
-                {
-                    src: this.brand.src3 || '/images/import/other/20220105155433.png',
-                    alt: this.brand.alt3 || 'no more picture',
-                },
-                {
-                    src: this.brand.src4 || '/images/import/other/20220105155433.png',
-                    alt: this.brand.alt4 || 'no more picture',
-                },
             ]
-        }
+        },
+        productsList() {
+            return store.getters['content/productsList']
+        },
     }
 }
 </script>
@@ -121,6 +137,14 @@ export default {
         color: #11a84b;
         background-color: #00a12c2a;
     }*/
+
+    .section-produits {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
 
     .detail {
         text-decoration: none;

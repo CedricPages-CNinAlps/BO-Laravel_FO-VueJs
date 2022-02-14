@@ -14,12 +14,6 @@
         <v-card class="brand-bloc" height="180" width="200">
 
             <v-img contain :src="brand.src" :alt="brand.alt" style="width: 150px !important;"></v-img>
-            <!--        </router-link>-->
-
-            <!--        <v-card-actions class="button-brand">-->
-            <!--            <v-btn class="btn-brand" color="#079e39" text>Nos produits</v-btn>-->
-            <!--        </v-card-actions>-->
-
 
         </v-card>
     </router-link>

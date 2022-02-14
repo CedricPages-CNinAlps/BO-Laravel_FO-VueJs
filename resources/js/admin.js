@@ -37,6 +37,7 @@ const router = new VueRouter({
         {path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
         {path: '/nos-marques', component: require('./components/NosMarques.vue').default, name: 'nos-marques'},
         {path: '/nos-marques/:urlBrand', component: require('./components/Marque.vue').default, name: 'marque', props: true},
+        {path: '/nos-marques/:urlBrand/:urlProduct', component: require('./components/ProduitFromMarque.vue').default, name: 'produitMarque', props: true},
         {path: '*', redirect: '/'},
     ],
 })

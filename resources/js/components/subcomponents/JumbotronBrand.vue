@@ -1,13 +1,15 @@
 <template>
-    <div class="jumbotron-brand" itemscope itemtype="https://schema.org/product">
+    <div class="jumbotron-brand" itemscope itemtype="https://schema.org/Product">
         <v-row dense>
             <v-col>
-                <v-img src="https://picsum.photos/id/284/2048/1365.jpg" alt="Tools on a workshop wall from Ariana Prestes" class="img white--text align-end"
+                <v-img src="https://picsum.photos/id/284/2048/1365.jpg"
+                       alt="Tools on a workshop wall from Ariana Prestes" class="img align-center"
                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
                     <v-container class="contentJumbotron">
-                        <h1 class="text-h1 text-center title">
-                            <span itemprop="brand">{{ brandName }}</span>
-                        </h1>
+                        <span itemprop="logo">
+                        <v-img contain :src="brandSrc" :alt="brandAlt" style="width: 400px !important;">
+                        </v-img>
+                            </span>
                     </v-container>
                 </v-img>
             </v-col>
@@ -19,7 +21,8 @@
 export default {
     name: 'JumbotronBrand',
     props: {
-        brandName: String,
+        brandSrc: String,
+        brandAlt: String,
     },
 }
 </script>
@@ -44,7 +47,9 @@ export default {
         border-radius: 10px;
         padding: 10px;
         margin-bottom: 25px;
-        color: black;
+        display: grid;
+        justify-content: center;
+        align-content: center;
     }
 
     @media (max-width: 768px) {
