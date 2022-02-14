@@ -26,6 +26,7 @@ import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
 import '@mdi/font/css/materialdesignicons.css'
+import {EventBus} from "./admin";
 
 export default {
     store,

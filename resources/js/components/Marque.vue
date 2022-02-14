@@ -61,8 +61,7 @@
         <LightJumbotron :sub-title="'Nos produits '+ brand.name"/>
 
         <v-container class="section-produits">
-            <BlocProduitFromMarque class="products" v-for="product in productsList" :key="product.id"  :urlBrand=brand.urlBrand v-show="product.brand === brand.name" :product="product"
-                         />
+            <BlocProduitFromMarque class="products" v-for="product in productsList" :key="product.id" v-show="product.brand === brand.name" :urlBrand=brand.urlBrand :product="product"/>
         </v-container>
 
         <v-container>
