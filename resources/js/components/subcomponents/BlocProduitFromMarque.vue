@@ -9,6 +9,7 @@
                     id: product.id,
                     urlProduct: product.urlProduct,
                     product: product,
+                    brand: brand
                 },
             }"
         >
@@ -35,11 +36,12 @@
                 @click.native="$scrollToTop"
                 class="detail"
                 :to="{
-                    name: 'produit',
+                    name: 'produitMarque',
                     params: {
                         id: product.id,
                         urlProduct: product.urlProduct,
                         product: product,
+                        brand: brand
                     },
                 }"
             >
@@ -54,6 +56,7 @@ export default {
     name: 'BlocProduitFromMarque',
     props: {
         product: Object,
+        brand: Object
     },
 }
 </script>

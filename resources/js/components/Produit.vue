@@ -124,6 +124,11 @@ import JumbotronProduct from './subcomponents/JumbotronProduct'
 export default {
     name: 'Produit',
     components: {JumbotronProduct, LightJumbotron},
+    data() {
+        return {
+            product: this.product,
+        }
+    },
     props: {
         serv: String,
         obj: Array,

@@ -7,7 +7,7 @@
 
         <v-container class="mx-auto my-12 brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
 
-            <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
+            <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques" >
                 <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
             </router-link>
 
@@ -28,7 +28,7 @@
                 </v-col>
             </v-row>
 
-            <v-card-text class="text-center">
+            <v-card-text >
                 <v-card-title class="text-center">Informations générales</v-card-title>
 
                 <h3 class="my-4 text-center title-brand">
@@ -61,7 +61,13 @@
         <LightJumbotron :sub-title="'Nos produits '+ brand.name"/>
 
         <v-container class="section-produits">
-            <BlocProduitFromMarque class="products" v-for="product in productsList" :key="product.id" v-show="product.brand === brand.name" :urlBrand=brand.urlBrand :product="product"/>
+            <BlocProduitFromMarque class="products"
+                                   v-for="product in productsList"
+                                   :key="product.id"
+                                   v-show="product.brand === brand.name"
+                                   :urlBrand=brand.urlBrand
+                                   :brand="brand"
+                                   :product="product"/>
         </v-container>
 
         <v-container>
@@ -81,11 +87,15 @@ import store from "../stores/app";
 export default {
     name: 'Marque',
     components: {JumbotronBrand, LightJumbotron, BlocProduitFromMarque},
+    data() {
+        return {
+            brand: this.brand,
+        }
+    },
     props: {
         serv: String,
         obj: Array,
         msg: String,
-        urlBrand : String
     },
     created() {
         this.brand = this.$route.params.brand
@@ -106,7 +116,17 @@ export default {
         productsList() {
             return store.getters['content/productsList']
         },
-    }
+    },
+    // mounted() {
+    //     if (localStorage.brands) {
+    //         this.brands = localStorage.brands;
+    //     }
+    // },
+    // watch: {
+    //     brands(newBrands) {
+    //         localStorage.brands = newBrands;
+    //     }
+    // }
 }
 </script>
 

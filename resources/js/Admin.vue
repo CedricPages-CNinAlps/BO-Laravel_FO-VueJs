@@ -26,7 +26,7 @@ import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
 import '@mdi/font/css/materialdesignicons.css'
-import {EventBus} from "./admin";
+// import {EventBus} from "./admin";
 
 export default {
     store,
@@ -38,6 +38,8 @@ export default {
             loaded: 0,
             total: 0,
         },
+        // brands: [],
+        // products: [],
         ready: {
             ongletsList: false,
             jumbotronsList: false,
@@ -52,6 +54,7 @@ export default {
             articlesList: false,
             contentsList: false,
             productsList: false,
+            brandsList : false,
             servicesContactsList: false,
         },
     }),
@@ -64,6 +67,9 @@ export default {
             deep: true,
             handler: 'isFullLoaded',
         },
+        // brands : function () {
+        //     localStorage.setItem("brands", JSON.stringify(this.brands))
+        // }
     },
     methods: {
         storeOngletsList(ongletsList) {
@@ -147,7 +153,8 @@ export default {
     mounted() {
         window._paq.push(['trackPageView'])
     },
-    created: async function () {
+    created:
+        async function () {
         this.nbr.total = Object.keys(this.ready).length
 
         axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))

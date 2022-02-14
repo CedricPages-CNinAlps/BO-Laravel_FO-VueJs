@@ -11,9 +11,24 @@
                       background-color="#F04923" dense
                       half-increments readonly size="30"></v-rating>
 
-            <router-link @click.native="$scrollToTop" class="detail" :to="'/nos-marques/'+ urlBrand">
+            <router-link
+                @click.native="$scrollToTop"
+                class="detail btn-brand"
+                :to="{
+                name: 'marque',
+                params: {
+                    id: brand.id,
+                    urlBrand: brand.urlBrand,
+                    brand: brand,
+                },
+            }"
+            >
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour à la marque {{ product.brand }}</v-btn>
             </router-link>
+
+<!--            <router-link @click.native="$scrollToTop" class="detail" :to="'/nos-marques/'+ urlBrand" :urlBrand="urlBrand">-->
+<!--                <v-btn class="btn-product" type="button" color="#079e39" text> Retour à la marque {{ product.brand }}</v-btn>-->
+<!--            </router-link>-->
 
             <v-row>
                 <v-col class="my-4">
@@ -110,9 +125,21 @@
                 </v-col>
             </v-row>
 
-            <router-link @click.native="$scrollToTop" class="detail" :to="'/nos-marques/'+product.brand">
+            <router-link
+                @click.native="$scrollToTop"
+                class="detail btn-brand"
+                :to="{
+                name: 'marque',
+                params: {
+                    id: brand.id,
+                    urlBrand: brand.urlBrand,
+                    brand: brand,
+                },
+            }"
+            >
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour à la marque {{ product.brand }}</v-btn>
             </router-link>
+
         </v-container>
     </div>
 </template>
@@ -124,6 +151,12 @@ import JumbotronProduct from './subcomponents/JumbotronProduct'
 export default {
     name: 'ProduitFromMarque',
     components: {JumbotronProduct, LightJumbotron},
+    data() {
+        return {
+            product: this.product,
+            brand: this.brand,
+        }
+    },
     props: {
         serv: String,
         obj: Array,
@@ -132,6 +165,7 @@ export default {
     },
     created() {
         this.product = this.$route.params.product
+        this.brand = this.$route.params.brand
         this.items = [
             {
                 src: this.product.src,
