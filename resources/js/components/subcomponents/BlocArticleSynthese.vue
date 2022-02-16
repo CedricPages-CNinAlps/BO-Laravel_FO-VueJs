@@ -15,7 +15,6 @@
                     params: {
                         id: article.id,
                         urlSEO: article.urlSEO,
-                        article: article
                     },
                 }"
             >

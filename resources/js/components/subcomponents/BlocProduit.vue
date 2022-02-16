@@ -8,7 +8,6 @@
                 params: {
                     id: product.id,
                     urlProduct: product.urlProduct,
-                    product: product,
                 },
             }"
         >
@@ -39,7 +38,6 @@
                     params: {
                         id: product.id,
                         urlProduct: product.urlProduct,
-                        product: product,
                     },
                 }"
             >

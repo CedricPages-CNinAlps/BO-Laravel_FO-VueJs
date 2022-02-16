@@ -8,7 +8,6 @@
                 params: {
                     id: brand.id,
                     urlBrand: brand.urlBrand,
-                    brand: brand,
                 },
             }"
              >
@@ -33,18 +32,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-/*.btn-brand:hover {
-    border-radius: 30% 40% 50% 70%;
-    border: solid 1px;
-    color: #079e39;
-    background-color: #079e39;
-}
-
-.detail {
-    text-decoration: none;
-    color: #1a1e21;
-    height: -webkit-fill-available;
-}*/
 
 .brand-bloc {
     margin-top: 20px;
