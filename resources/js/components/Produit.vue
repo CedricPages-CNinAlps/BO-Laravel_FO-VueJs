@@ -31,8 +31,6 @@
                                 :src="item.src || '/images/import/other/20220105161852.png'"
                                 :alt="item.alt || 'no more picture'"
                                 contain
-                                reverse-transition="fade-transition"
-                                transition="fade-transition"
                                 style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
                             ></v-carousel-item>
                         </v-carousel>

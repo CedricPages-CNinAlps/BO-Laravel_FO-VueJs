@@ -7,7 +7,7 @@
                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
                     <v-container class="contentJumbotron">
                         <span itemprop="logo">
-                        <v-img contain :src="brandSrc" :alt="brandAlt" style="width: 400px !important;">
+                        <v-img contain :src="brandSrc" :alt="brandAlt" style="width: 400px; max-height: 180px !important;">
                         </v-img>
                             </span>
                     </v-container>

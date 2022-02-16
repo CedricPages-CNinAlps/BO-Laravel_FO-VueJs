@@ -11,6 +11,7 @@
         />
 
         <v-container>
+<!--            <Slider class="slider" :products="brandsList"/>-->
             <Slider class="slider" :products="sliderProductsLimit"/>
 
             <BlocContent
@@ -85,6 +86,9 @@ export default {
         },
         productsList() {
             return store.getters['content/productsList']
+        },
+        brandsList() {
+            return store.getters['content/brandsList']
         },
         contentsList() {
             return store.getters['content/contentsList']

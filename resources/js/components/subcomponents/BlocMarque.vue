@@ -1,8 +1,9 @@
 <template>
-    <router-link
-        @click.native="$scrollToTop"
-        class="detail btn-brand"
-        :to="{
+    <div>
+        <router-link
+            @click.native="$scrollToTop"
+            class="detail btn-brand"
+            :to="{
                 name: 'marque',
                 params: {
                     id: brand.id,
@@ -10,14 +11,12 @@
                     brand: brand,
                 },
             }"
-    >
-        <v-card class="brand-bloc" height="180" width="200">
-
-            <v-img contain :src="brand.src" :alt="brand.alt" style="width: 150px !important;"></v-img>
-
-        </v-card>
-    </router-link>
-
+             >
+            <v-card class="brand-bloc" height="180" width="200">
+                <v-img contain :src="brand.src" :alt="brand.alt" style="width: 150px !important;"></v-img>
+            </v-card>
+        </router-link>
+    </div>
 </template>
 
 <script>
@@ -27,6 +26,9 @@ export default {
     props: {
         brand: Object,
     },
+    data: () => ({
+        name: ''
+    }),
 }
 </script>
 
@@ -53,7 +55,7 @@ export default {
     align-content: center;
     justify-content: center;
 
-    .brand-bloc:hover{
+    .brand-bloc:hover {
         background-color: #079e39;
     }
 
