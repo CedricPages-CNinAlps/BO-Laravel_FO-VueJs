@@ -26,6 +26,11 @@ export default {
     data() {
         return {
             urlSEO: this.$attrs.urlSEO,
+            // title: this.selectArticle[0].name,
+            // abstract: this.selectArticle[0].abstract,
+            // content: this.selectArticle[0].content,
+            // image: this.selectArticle[0].img,
+            // altImage : this.selectArticle[0].alt
         }
     },
     created() {
