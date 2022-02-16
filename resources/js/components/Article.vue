@@ -29,10 +29,10 @@ export default {
         }
     },
     created() {
-        document.title = 'Groupe MO - ' + this.title
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].title )
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].title + ' : ' + this.selectArticle[0].abstract)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.selectArticle[0].title)
+        document.title = 'Groupe MO - ' + this.selectArticle[0].name
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name )
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
     },
     computed: {
         articlesList() {
