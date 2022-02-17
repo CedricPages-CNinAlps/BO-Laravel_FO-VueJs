@@ -120,6 +120,7 @@
 import LightJumbotron from './subcomponents/LightJumbotron'
 import JumbotronProduct from './subcomponents/JumbotronProduct'
 import store from "../stores/app";
+import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     name: 'ProduitFromMarque',
@@ -164,31 +165,35 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,Prix de ' + this.selectProduct[0].price + '€ ,description : ' + this.selectProduct[0].description)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' ,Marque ' + this.selectProduct[0].brand + ' ,Prix ' + this.selectProduct[0].price + '€ ,Evaluation client ' + this.selectProduct[0].rating + '/5')
     },
+    beforeUpdate() {
+        this.items = [
+            {
+                src: this.selectProduct[0].src,
+                alt: this.selectProduct[0].alt,
+            },
+            {
+                src: this.selectProduct[0].src1,
+                alt: this.selectProduct[0].alt1,
+            },
+            {
+                src: this.selectProduct[0].src2,
+                alt: this.selectProduct[0].alt2,
+            },
+            {
+                src: this.selectProduct[0].src3,
+                alt: this.selectProduct[0].alt3,
+            },
+            {
+                src: this.selectProduct[0].src4,
+                alt: this.selectProduct[0].alt4,
+            },
+        ]
+        document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,Prix de ' + this.selectProduct[0].price + '€ ,description : ' + this.selectProduct[0].description)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' ,Marque ' + this.selectProduct[0].brand + ' ,Prix ' + this.selectProduct[0].price + '€ ,Evaluation client ' + this.selectProduct[0].rating + '/5')
+    },
     computed: {
-        source() {
-            return this.items = [
-                {
-                    src: this.selectProduct[0].src || '/images/import/other/20220105155433.png',
-                    alt: this.selectProduct[0].alt || 'no more picture',
-                },
-                {
-                    src: this.selectProduct[0].src1 || '/images/import/other/20220105155433.png',
-                    alt: this.selectProduct[0].alt1 || 'no more picture',
-                },
-                {
-                    src: this.selectProduct[0].src2 || '/images/import/other/20220105155433.png',
-                    alt: this.selectProduct[0].alt2 || 'no more picture',
-                },
-                {
-                    src: this.selectProduct[0].src3 || '/images/import/other/20220105155433.png',
-                    alt: this.selectProduct[0].alt3 || 'no more picture',
-                },
-                {
-                    src: this.selectProduct[0].src4 || '/images/import/other/20220105155433.png',
-                    alt: this.selectProduct[0].alt4 || 'no more picture',
-                },
-            ]
-        },
         productsList() {
             return store.getters['content/productsList']
         },

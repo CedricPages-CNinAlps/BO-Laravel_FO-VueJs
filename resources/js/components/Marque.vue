@@ -1,5 +1,5 @@
 <template>
-    <div class="brand-pages">
+    <div class="brand-pages" v-if="selectBrand[0]">
         <JumbotronBrand class="title-article"
                         :brandSrc="selectBrand[0].src"
                         :brandAlt="selectBrand[0].alt"
@@ -88,7 +88,7 @@ export default {
     components: {JumbotronBrand, LightJumbotron, BlocProduitFromMarque},
     data() {
         return {
-            brandUrl: this.$attrs.urlBrand
+            brandUrl: this.$attrs.urlBrand,
         }
     },
     props: {
@@ -96,21 +96,19 @@ export default {
         obj: Array,
         msg: String,
     },
-    created: function () {
+    created() {
+        document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name)
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque ' + this.selectBrand[0].name)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name + ',' + this.selectBrand[0].name)
+    },
+    beforeUpdate() {
         document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
         document.querySelector('meta[name="title"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque ' + this.selectBrand[0].name)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name + ',' + this.selectBrand[0].name)
     },
     computed: {
-        source() {
-            return this.items = [
-                {
-                    src: this.selectBrand[0].src || '/images/import/other/20220105155433.png',
-                    alt: this.selectBrand[0].alt || 'no more picture',
-                },
-            ]
-        },
         productsList() {
             return store.getters['content/productsList']
         },
@@ -119,7 +117,7 @@ export default {
         },
         selectBrand () {
             return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
-        }
+        },
     },
 }
 </script>
@@ -154,7 +152,7 @@ export default {
         display: flex;
         flex-wrap: wrap;
         flex-direction: row;
-        justify-content: space-between;
+        justify-content: space-evenly;
         align-items: flex-end;
     }
 

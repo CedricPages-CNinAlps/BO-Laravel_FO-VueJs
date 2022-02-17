@@ -60,7 +60,7 @@ export default {
 .product-bloc {
     margin-top: 20px;
     margin-bottom: 20px;
-    display: grid;
+    display: block;
     align-items: end;
     justify-items: center;
     padding-top: 20px;
