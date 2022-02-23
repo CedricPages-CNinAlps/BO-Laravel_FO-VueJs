@@ -19,10 +19,31 @@
                 :title="content.titre_h2"
             />
 
-            <label for="genre-select">Filtrer nos marques : </label>
-            <select v-model="selectedBrand" name="genre" id="genre-select">
-                <option v-for="brand in uniqueBrands" :key="brand" :value="brand">{{ brand | capitalize }}</option>
-            </select>
+<!--            <v-row>-->
+<!--                <v-col>-->
+                    <label for="brand-select">Filtrer par marques : </label>
+                    <select v-model="selectedBrand" name="genre" id="brand-select">
+                        <option v-for="brand in selectBrand" :key="brand" :value="brand">{{ brand | capitalize }}
+                        </option>
+                    </select>
+<!--                </v-col>-->
+
+<!--                <v-col>-->
+<!--                    <label for="category-select">Filtrer par catégorie : </label>-->
+<!--                    <select v-model="selectedBrand" name="genre" id="category-select">-->
+<!--                        <option v-for="brand in selectBrand" :key="brand" :value="brand">{{ brand | capitalize }}-->
+<!--                        </option>-->
+<!--                    </select>-->
+<!--                </v-col>-->
+
+<!--                <v-col>-->
+<!--                    <label for="trade-select">Filtrer par métier : </label>-->
+<!--                    <select v-model="selectedBrand" name="genre" id="trade-select">-->
+<!--                        <option v-for="brand in selectBrand" :key="brand" :value="brand">{{ brand | capitalize }}-->
+<!--                        </option>-->
+<!--                    </select>-->
+<!--                </v-col>-->
+<!--            </v-row>-->
 
         </v-container>
 
@@ -76,10 +97,10 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
-        uniqueBrands() {
+        selectBrand() {
             let brandFiltre = ["all"]
             this.brandsList.forEach(brand => {
-                        brandFiltre.push(brand.name)
+                brandFiltre.push(brand.name)
             })
             return brandFiltre
         },
@@ -91,7 +112,7 @@ export default {
         }
     },
     filters: {
-        capitalize: function(value) {
+        capitalize: function (value) {
             if (!value) {
                 return "";
             } else {
