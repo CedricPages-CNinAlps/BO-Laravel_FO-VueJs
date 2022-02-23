@@ -18,10 +18,16 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
+
+            <label for="genre-select">Filtrer nos marques : </label>
+            <select v-model="selectedBrand" name="genre" id="genre-select">
+                <option v-for="brand in uniqueBrands" :key="brand" :value="brand">{{ brand | capitalize }}</option>
+            </select>
+
         </v-container>
 
         <v-container class="section-produits">
-            <BlocProduit class="products" v-for="product in productsList" :key="product.id" :product="product"/>
+            <BlocProduit class="products" v-for="product in filteredProducts" :key="product.id" :product="product"/>
         </v-container>
 
         <v-container>
@@ -54,6 +60,7 @@ export default {
     name: 'Catalogue',
     components: {BlocProduit, BlocContent, Jumbotron},
     data: () => ({
+        selectedBrand: 'all',
         idPage: 4,
     }),
     computed: {
@@ -65,6 +72,32 @@ export default {
         },
         productsList() {
             return store.getters['content/productsList']
+        },
+        brandsList() {
+            return store.getters['content/brandsList']
+        },
+        uniqueBrands() {
+            let brandFiltre = ["all"]
+            this.brandsList.forEach(brand => {
+                        brandFiltre.push(brand.name)
+            })
+            return brandFiltre
+        },
+        filteredProducts() {
+            if (this.selectedBrand === 'all') return this.productsList
+            return this.productsList.filter(
+                productBrand => productBrand.brand.includes(this.selectedBrand)
+            )
+        }
+    },
+    filters: {
+        capitalize: function(value) {
+            if (!value) {
+                return "";
+            } else {
+                value = value.toString();
+                return value.toUpperCase();
+            }
         },
     },
     created() {
