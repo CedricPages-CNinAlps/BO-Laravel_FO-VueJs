@@ -48,8 +48,9 @@ export default {
 
     .title-brand {
         height: 150px;
-        justify-content: center;
         text-align: center;
+        display: flex;
+        justify-content: center;
     }
 
     .rating {

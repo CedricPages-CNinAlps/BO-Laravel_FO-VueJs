@@ -2,14 +2,19 @@
     <div class="product-pages">
         <JumbotronProduct class="title-article" :productName="selectProduct[0].name" :productBrand="selectProduct[0].brand"/>
 
-        <v-container class="mx-auto my-12 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
-            <h3 class="my-4 text-center title-brand">
-                <span itemprop="brand">Marque : {{ selectProduct[0].brand }}</span>
+        <v-container class="mx-auto my-6 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
+            <h3 class="text-center title-brand">
+                <span itemprop="brand" hidden>Marque : {{ selectProduct[0].brand }}</span>
+                <v-img
+                    v-for="brand in brandsList"
+                    :key="brand.id"
+                    v-if="brand.name === selectProduct[0].brand"
+                    center contain height="200" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
             </h3>
 
-            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"
-                      background-color="#F04923" dense
-                      half-increments readonly size="30"></v-rating>
+<!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
+<!--                      background-color="#F04923" dense-->
+<!--                      half-increments readonly size="30"></v-rating>-->
 
             <router-link @click.native="$scrollToTop" class="detail" :to="'/nos-marques/'+urlBrand">
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour à la marque {{ selectProduct[0].brand }}</v-btn>
@@ -18,6 +23,7 @@
             <v-row>
                 <v-col class="my-4">
                         <v-carousel
+                            class="sliderImg"
                             cycle
                             hide-delimiters
                             show-arrows-on-hover
@@ -52,11 +58,11 @@
                     <v-card-text>
                         <v-card-title>Informations générales</v-card-title>
 
-                        <v-row align="center" class="my-4">
-                            <p class="grey--text mx-4">
-                                <span itemprop="review" v-show="selectProduct[0].rating !== null">Note de notre clientèle : {{ selectProduct[0].rating }} / 5</span>
-                            </p>
-                        </v-row>
+<!--                        <v-row align="center" class="my-4">-->
+<!--                            <p class="grey&#45;&#45;text mx-4">-->
+<!--                                <span itemprop="review" v-show="selectProduct[0].rating !== null">Note de notre clientèle : {{ selectProduct[0].rating }} / 5</span>-->
+<!--                            </p>-->
+<!--                        </v-row>-->
 
                         <v-chip color="#079e39" outlined v-show="selectProduct[0].pdf !== null">
                             <span itemprop="potentialAction">
@@ -200,15 +206,23 @@ export default {
         selectProduct () {
             return this.productsList.filter(product => this.urlProduct === product.urlProduct)
         },
+        brandsList() {
+            return store.getters['content/brandsList']
+        },
     }
 }
 </script>
 
 <style lang="scss" scoped>
 .product-pages {
+    .sliderImg{
+        display: flex;
+        justify-content: center;
+    }
+
     .btn-product {
-        margin-top: 20px;
-        margin-bottom: 20px;
+        margin-top: 5px;
+        margin-bottom: 5px;
     }
 
     .btn-product:hover {

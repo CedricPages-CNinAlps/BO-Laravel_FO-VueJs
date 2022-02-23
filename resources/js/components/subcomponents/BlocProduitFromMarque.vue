@@ -1,5 +1,5 @@
 <template>
-    <v-card class="product-bloc" height="700" max-width="374">
+    <v-card class="product-bloc" max-width="374">
         <router-link
             @click.native="$scrollToTop"
             class="detail"
@@ -13,17 +13,24 @@
         >
             <v-img center contain height="250" :src="product.src" :alt="product.alt" style="max-width: 374px !important;"></v-img>
 
-            <v-card-title center class="title-product" v-html="product.name"/>
+<!--            <v-card-title center class="title-product" v-html="product.name"/>-->
 
             <v-card-text>
-                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">
-                    <v-rating align="center" class="rating" v-show="product.rating !== null"  :value="product.rating" color="#FED332" background-color="#F04923" dense
-                              half-increments readonly size="30"></v-rating>
+<!--                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">-->
+<!--                    <v-rating align="center" class="rating" v-show="product.rating !== null"  :value="product.rating" color="#FED332" background-color="#F04923" dense-->
+<!--                              half-increments readonly size="30"></v-rating>-->
 
-                    <div align="center" class="grey--text ms-4 rating" v-show="product.rating !== null">{{ product.rating }} / 5</div>
-                </v-row>
+<!--                    <div align="center" class="grey&#45;&#45;text ms-4 rating" v-show="product.rating !== null">{{ product.rating }} / 5</div>-->
+<!--                </v-row>-->
+                <v-img class="my-6"
+                       v-for="brand in brandsList"
+                       :key="brand.id"
+                       v-show="brand.name === product.brand"
+                       center contain height="50" :src="brand.src" :alt="'Logo marque ' + brand.alt" style="max-width: 374px !important;"></v-img>
 
-                <div class="my-4 text-subtitle-1 brand" style="max-width: 344px">Marque : {{ product.brand }}</div>
+                <v-card-title center class="title-product" v-html="product.name"/>
+
+                <!--                <div class="my-4 text-subtitle-1 brand" style="max-width: 344px">Marque : {{ product.brand }}</div>-->
 
                 <div class="description scroller" id="style" v-html="product.description" style="max-width: 344px"></div>
             </v-card-text>
@@ -48,10 +55,17 @@
 </template>
 
 <script>
+import store from "../../stores/app";
+
 export default {
     name: 'BlocProduitFromMarque',
     props: {
         product: Object,
+    },
+    computed: {
+        brandsList() {
+            return store.getters['content/brandsList']
+        },
     },
 }
 </script>
@@ -66,7 +80,7 @@ export default {
     padding-top: 20px;
 
     .title-product {
-        height: 150px;
+        height: 100px;
         justify-content: center;
         text-align: center;
     }
@@ -113,7 +127,7 @@ export default {
     }
 
     .scroller {
-        height: 100px;
+        height: 200px;
         overflow-y: auto;
         scroll-behavior: auto;
     }
