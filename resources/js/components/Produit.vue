@@ -1,20 +1,21 @@
 <template>
     <div class="product-pages">
-        <JumbotronProduct class="title-article" :productName="selectProduct[0].name" :productBrand="selectProduct[0].brand"/>
+        <JumbotronProduct class="title-article" :productName="selectProduct[0].name"
+                          :productBrand="selectProduct[0].brand"/>
 
         <v-container class="mx-auto my-6 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
             <h3 class="text-center title-brand">
                 <span itemprop="brand" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <v-img
-                       v-for="brand in brandsList"
-                       :key="brand.id"
-                       v-if="brand.name === selectProduct[0].brand"
-                       center contain height="200" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
+                    v-for="brand in brandsList"
+                    :key="brand.id"
+                    v-if="brand.name === selectProduct[0].brand"
+                    center contain height="200" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
             </h3>
 
-<!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
-<!--                      background-color="#F04923" dense-->
-<!--                      half-increments readonly size="30"></v-rating>-->
+            <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
+            <!--                      background-color="#F04923" dense-->
+            <!--                      half-increments readonly size="30"></v-rating>-->
 
             <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
@@ -22,24 +23,27 @@
 
             <v-row>
                 <v-col class="my-4">
-                        <v-carousel
-                            class="sliderImg"
-                            cycle
-                            hide-delimiters
-                            show-arrows-on-hover
-                            interval="2000"
+                    <v-carousel
+                        class="sliderImg"
+                        cycle
+                        hide-delimiters
+                        show-arrows-on-hover
+                        interval="2000"
+                    >
+                        <div v-for="(item,i) in items"
+                             :key="i"
                         >
                             <v-carousel-item
                                 class="product-image-slide"
                                 itemprop="image"
-                                v-for="(item,i) in items"
-                                :key="i"
-                                :src="item.src || '/images/import/other/20220105161852.png'"
-                                :alt="item.alt || 'no more picture'"
+                                v-if="item.src !== null"
+                                :src="item.src"
+                                :alt="item.alt"
                                 contain
                                 style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
                             ></v-carousel-item>
-                        </v-carousel>
+                        </div>
+                    </v-carousel>
 
                     <v-row align="center" class="pa-2 ma-6" style="flex-wrap: nowrap; justify-content: center">
                         <div v-for="(item,i) in items"
@@ -58,23 +62,26 @@
                     <v-card-text>
                         <v-card-title>Informations générales</v-card-title>
 
-<!--                        <v-row align="center" class="my-4">-->
-<!--                            <p class="grey&#45;&#45;text mx-4">-->
-<!--                                <span itemprop="review" v-show="selectProduct[0].rating !== null">Note de notre clientèle : {{ selectProduct[0].rating }} / 5</span>-->
-<!--                            </p>-->
-<!--                        </v-row>-->
+                        <!--                        <v-row align="center" class="my-4">-->
+                        <!--                            <p class="grey&#45;&#45;text mx-4">-->
+                        <!--                                <span itemprop="review" v-show="selectProduct[0].rating !== null">Note de notre clientèle : {{ selectProduct[0].rating }} / 5</span>-->
+                        <!--                            </p>-->
+                        <!--                        </v-row>-->
 
                         <v-chip color="#079e39" outlined v-show="selectProduct[0].pdf !== null">
                             <span itemprop="potentialAction">
                                 <a :href="selectProduct[0].pdf" target="_blank" style="color:#079e39 !important;">Fiche fournisseur</a></span>
                         </v-chip>
 
-                        <span itemprop="description" v-show="selectProduct[0].description !== null"><p class="my-4" v-html="selectProduct[0].description"></p></span>
+                        <span itemprop="description" v-show="selectProduct[0].description !== null"><p class="my-4"
+                                                                                                       v-html="selectProduct[0].description"></p></span>
 
-                        <v-card-title v-show="selectProduct[0].certication !== null"> Certifications, normes et agréments</v-card-title>
+                        <v-card-title v-show="selectProduct[0].certication !== null"> Certifications, normes et
+                            agréments
+                        </v-card-title>
                         <p v-html="selectProduct[0].certification" v-show="selectProduct[0].certification !== null"></p>
 
-<!--                        <h4 class="my-3"><span itemprop="award" v-show="selectProduct[0].price !== null">A partir de {{ selectProduct[0].price }} €ht</span></h4>-->
+                        <!--                        <h4 class="my-3"><span itemprop="award" v-show="selectProduct[0].price !== null">A partir de {{ selectProduct[0].price }} €ht</span></h4>-->
                     </v-card-text>
 
                     <v-card-actions class="button-contact" style="max-width: 344px !important;">
@@ -86,8 +93,9 @@
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39"
-                                elevation="2" large dark outlined rounded
-                            >Demande de devis</v-btn>
+                                   elevation="2" large dark outlined rounded
+                            >Demande de devis
+                            </v-btn>
                         </router-link>
                     </v-card-actions>
 
@@ -95,7 +103,8 @@
 
                     <v-card-text>
                         <v-card-title>Informations complémentaires</v-card-title>
-                        <span itemprop="disambiguatingDescription" v-show="selectProduct[0].detail !== null"><p class="my-4" v-html="selectProduct[0].detail" v-show="selectProduct[0].detail !== null"></p></span>
+                        <span itemprop="disambiguatingDescription" v-show="selectProduct[0].detail !== null"><p
+                            class="my-4" v-html="selectProduct[0].detail" v-show="selectProduct[0].detail !== null"></p></span>
                     </v-card-text>
 
                     <v-card-actions class="button-contact" style="max-width: 344px !important;">
@@ -108,7 +117,8 @@
                     },}" @click.native="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39"
                                    elevation="2" large dark outlined rounded
-                            >Demande de devis</v-btn>
+                            >Demande de devis
+                            </v-btn>
                         </router-link>
                     </v-card-actions>
                 </v-col>
@@ -202,7 +212,7 @@ export default {
         productsList() {
             return store.getters['content/productsList']
         },
-        selectProduct () {
+        selectProduct() {
             return this.productsList.filter(product => this.urlProduct === product.urlProduct)
         },
         brandsList() {
@@ -214,7 +224,7 @@ export default {
 
 <style lang="scss" scoped>
 .product-pages {
-    .sliderImg{
+    .sliderImg {
         display: flex;
         justify-content: center;
     }
@@ -261,7 +271,7 @@ export default {
 
     @media (max-width: 530px) {
         .product-image-slide {
-           max-width: 400px !important;
+            max-width: 400px !important;
         }
     }
 }

@@ -29,16 +29,19 @@
                             show-arrows-on-hover
                             interval="2000"
                         >
-                            <v-carousel-item
-                                class="product-image-slide"
-                                itemprop="image"
-                                v-for="(item,i) in items"
-                                :key="i"
-                                :src="item.src || '/images/import/other/20220105161852.png'"
-                                :alt="item.alt || 'no more picture'"
-                                contain
-                                style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
-                            ></v-carousel-item>
+                            <div v-for="(item,i) in items"
+                                 :key="i"
+                            >
+                                <v-carousel-item
+                                    class="product-image-slide"
+                                    itemprop="image"
+                                    v-if="item.src !== null"
+                                    :src="item.src"
+                                    :alt="item.alt"
+                                    contain
+                                    style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
+                                ></v-carousel-item>
+                            </div>
                         </v-carousel>
 
                     <v-row align="center" class="pa-2 ma-6" style="flex-wrap: nowrap; justify-content: center">
