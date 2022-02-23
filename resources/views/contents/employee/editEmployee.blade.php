@@ -40,19 +40,19 @@
 
                         <div class="col-sm-4">
                             <h5>Prénom</h5>
-                            <x-input type="text" class="form-control" name="first_name" placeholder="Description"
+                            <x-input type="text" class="form-control" name="first_name" placeholder="Prénom"
                                      value="{{$editEmployee['first_name']}}" required></x-input>
                         </div>
 
                         <div class="col-sm-4">
                             <h5>Nom</h5>
-                            <x-input type="text" class="form-control" name="last_name" placeholder="Lien"
+                            <x-input type="text" class="form-control" name="last_name" placeholder="Nom"
                                      value="{{$editEmployee['last_name']}}" required></x-input>
                         </div>
 
                         <div class="col-sm-4">
                             <h5>Fonction <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <x-input type="text" class="form-control" name="function" placeholder="Lien"
+                            <x-input type="text" class="form-control" name="function" placeholder="Fonction"
                                      value="{{$editEmployee['function']}}" required></x-input>
                         </div>
 

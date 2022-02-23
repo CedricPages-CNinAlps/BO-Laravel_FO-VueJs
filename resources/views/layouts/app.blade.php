@@ -218,7 +218,26 @@
 <!-- Page Heading -->
     <header class="bg-gray-100 shadow">
         <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 mt-10">
-            {{ $header }}
+            <div class="row" style="align-items: center !important;">
+                <div class="feature col" style="display: flex;justify-content: flex-start;">
+                    {{ $header }}
+                </div>
+                <div class="feature col" style="display: flex;justify-content: flex-end;">
+                    <div class="row" style="align-items: center !important;">
+                        <div class="feature col" style="display: flex;justify-content: flex-end;">
+                            <p style="padding-top: 12px"><i>Statistiques du site :</i></p>
+                        </div>
+                        <div class="feature col" style="display: flex;justify-content: center;">
+                            <a href="https://matomo.groupe-mo.fr/" class="icon-link" target="_blank">
+                                <button type="button" class="btn btn-sm btn-outline-info">
+                                    @svg('images/pictos/matomo.svg', '')
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </header>
 

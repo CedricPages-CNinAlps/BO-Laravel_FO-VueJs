@@ -33,13 +33,13 @@
 
                         <div class="col-sm-4">
                             <x-label for="first_name" class="form-label">Prénom</x-label>
-                            <x-input type="text" class="form-control" name="first_name" placeholder="Nom de l'équipe"
+                            <x-input type="text" class="form-control" name="first_name" placeholder="Prénom"
                                      required></x-input>
                         </div>
 
                         <div class="col-sm-4">
                             <x-label for="last_name" class="form-label">Nom</x-label>
-                            <x-input type="text" class="form-control" name="last_name" placeholder="Nom de l'équipe"
+                            <x-input type="text" class="form-control" name="last_name" placeholder="Nom"
                                      required></x-input>
                         </div>
 
