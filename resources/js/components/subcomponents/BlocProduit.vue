@@ -33,6 +33,8 @@
                 <!--                <div class="my-4 text-subtitle-1 brand" style="max-width: 344px">Marque : {{ product.brand }}</div>-->
 
                 <v-card-title center class="title-product" v-html="product.name"/>
+<!--                <p v-show="product.category !== null" v-html="'Catégorie : ' + product.category"></p>-->
+<!--                <p v-show="product.trade !== null" v-html="'Métier : ' + product.trade"></p>-->
 
 
                 <div class="description scroller" id="style" v-html="product.description"

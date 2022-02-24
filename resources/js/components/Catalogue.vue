@@ -19,36 +19,43 @@
                 :title="content.titre_h2"
             />
 
-<!--            <v-row>-->
-<!--                <v-col>-->
-                    <label for="brand-select">Filtrer par marques : </label>
-                    <select v-model="selectedBrand" name="genre" id="brand-select">
-                        <option v-for="brand in selectBrand" :key="brand" :value="brand">{{ brand | capitalize }}
-                        </option>
-                    </select>
-<!--                </v-col>-->
+            <v-row align="center" justify="center">
+                <v-col cols="2">
+                    <label><i>Filtrer par marques :</i></label>
+                    <v-select
+                        v-model="selectedBrand"
+                        :items="selectBrand"
+                        dense
+                        solo
+                    ></v-select>
+                </v-col>
 
-<!--                <v-col>-->
-<!--                    <label for="category-select">Filtrer par catégorie : </label>-->
-<!--                    <select v-model="selectedBrand" name="genre" id="category-select">-->
-<!--                        <option v-for="brand in selectBrand" :key="brand" :value="brand">{{ brand | capitalize }}-->
-<!--                        </option>-->
-<!--                    </select>-->
-<!--                </v-col>-->
+                <v-col cols="2">
+                    <label><i>Filtrer par catégories :</i></label>
+                    <v-select
+                        v-model="selectedCategory"
+                        :items="selectCategory"
+                        dense
+                        solo
+                    ></v-select>
+                </v-col>
 
-<!--                <v-col>-->
-<!--                    <label for="trade-select">Filtrer par métier : </label>-->
-<!--                    <select v-model="selectedBrand" name="genre" id="trade-select">-->
-<!--                        <option v-for="brand in selectBrand" :key="brand" :value="brand">{{ brand | capitalize }}-->
-<!--                        </option>-->
-<!--                    </select>-->
-<!--                </v-col>-->
-<!--            </v-row>-->
+                <v-col cols="2">
+                    <label><i>Filtrer par métiers :</i></label>
+                    <v-select
+                        v-model="selectedTrade"
+                        :items="selectTrade"
+                        dense
+                        solo
+                    ></v-select>
+                </v-col>
+            </v-row>
 
         </v-container>
 
         <v-container class="section-produits">
-            <BlocProduit class="products" v-for="product in filteredProducts" :key="product.id" :product="product"/>
+            <BlocProduit class="products" v-for="product in productsFilter" :key="product.id" :product="product"/>
+            <!--            <BlocProduit class="products" v-for="product in filteredProductsTest" :key="product.id" :product="product"/>-->
         </v-container>
 
         <v-container>
@@ -81,7 +88,9 @@ export default {
     name: 'Catalogue',
     components: {BlocProduit, BlocContent, Jumbotron},
     data: () => ({
-        selectedBrand: 'all',
+        selectedBrand: 'Toutes',
+        selectedCategory: 'Toutes',
+        selectedTrade: 'Tous',
         idPage: 4,
     }),
     computed: {
@@ -98,34 +107,142 @@ export default {
             return store.getters['content/brandsList']
         },
         selectBrand() {
-            let brandFiltre = ["all"]
-            this.brandsList.forEach(brand => {
-                brandFiltre.push(brand.name)
+            let brandFiltre = ['Toutes']
+            this.productsList.filter(product => {
+                brandFiltre.push(product.brand)
             })
             return brandFiltre
         },
-        filteredProducts() {
-            if (this.selectedBrand === 'all') return this.productsList
-            return this.productsList.filter(
-                productBrand => productBrand.brand.includes(this.selectedBrand)
-            )
-        }
-    },
-    filters: {
-        capitalize: function (value) {
-            if (!value) {
-                return "";
-            } else {
-                value = value.toString();
-                return value.toUpperCase();
-            }
+        selectCategory() {
+            let categoryFiltre = ['Toutes']
+            this.productsList.filter(product => {
+                categoryFiltre.push(product.category)
+            })
+            return categoryFiltre
         },
-    },
-    created() {
-        document.title = 'Groupe MO - Catalogue'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez nos produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, catalogue, produits, catalogue produits, promotions, catalogue promotion')
+        selectTrade() {
+            let tradeFiltre = ['Tous']
+            this.productsList.filter(product => {
+                tradeFiltre.push(product.trade)
+            })
+            return tradeFiltre
+        },
+        filteredProductsTest() {
+            if (this.selectedBrand !== 'Toutes') {
+
+                if (this.selectedCategory !== 'Toutes') {
+
+                    if (this.selectedTrade !== 'Tous') {
+                        return this.productsList
+                            .filter(
+                                productBrand => [productBrand.brand].includes(this.selectedBrand))
+                            .filter(
+                                productCategory => [productCategory.category].includes(this.selectedCategory)
+                            )
+                            .filter(
+                                productTrade => [productTrade.trade].includes(this.selectedTrade)
+                            )
+                    }
+
+                    return this.productsList
+                        .filter(
+                            productBrand => [productBrand.brand].includes(this.selectedBrand))
+                        .filter(
+                            productCategory => [productCategory.category].includes(this.selectedCategory)
+                        )
+                } else if (this.selectedTrade !== 'Tous') {
+                    return this.productsList
+                        .filter(
+                            productBrand => [productBrand.brand].includes(this.selectedBrand))
+                        .filter(
+                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                        )
+                }
+
+                return this.productsList.filter(
+                    productBrand => [productBrand.brand].includes(this.selectedBrand)
+                )
+            } else if (this.selectedCategory !== 'Toutes') {
+
+                if (this.selectedTrade !== 'Tous') {
+                    return this.productsList
+                        .filter(
+                            productCategory => [productCategory.category].includes(this.selectedCategory))
+                        .filter(
+                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                        )
+                }
+
+                return this.productsList.filter(
+                    productCategory => [productCategory.category].includes(this.selectedCategory)
+                )
+            } else if (this.selectedTrade !== 'Tous') {
+                return this.productsList.filter(
+                    productTrade => [productTrade.trade].includes(this.selectedTrade)
+                )
+            } else return this.productsList
+        },
+        productsFilter() {
+            if (this.selectedBrand !== 'Toutes') {
+
+                if (this.selectedCategory !== 'Toutes') {
+
+                    if (this.selectedTrade !== 'Tous') {
+                        return this.productsList
+                            .filter(
+                                productBrand => [productBrand.brand].includes(this.selectedBrand))
+                            .filter(
+                                productCategory => [productCategory.category].includes(this.selectedCategory)
+                            )
+                            .filter(
+                                productTrade => [productTrade.trade].includes(this.selectedTrade)
+                            )
+                    }
+
+                    return this.productsList
+                        .filter(
+                            productBrand => [productBrand.brand].includes(this.selectedBrand))
+                        .filter(
+                            productCategory => [productCategory.category].includes(this.selectedCategory)
+                        )
+                } else if (this.selectedTrade !== 'Tous') {
+                    return this.productsList
+                        .filter(
+                            productBrand => [productBrand.brand].includes(this.selectedBrand))
+                        .filter(
+                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                        )
+                }
+
+                return this.productsList.filter(
+                    productBrand => [productBrand.brand].includes(this.selectedBrand)
+                )
+            } else if (this.selectedCategory !== 'Toutes') {
+
+                if (this.selectedTrade !== 'Tous') {
+                    return this.productsList
+                        .filter(
+                            productCategory => [productCategory.category].includes(this.selectedCategory))
+                        .filter(
+                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                        )
+                }
+
+                return this.productsList.filter(
+                    productCategory => [productCategory.category].includes(this.selectedCategory)
+                )
+            } else if (this.selectedTrade !== 'Tous') {
+                return this.productsList.filter(
+                    productTrade => [productTrade.trade].includes(this.selectedTrade)
+                )
+            } else return this.productsList
+        },
+        created() {
+            document.title = 'Groupe MO - Catalogue'
+            document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')
+            document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez nos produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences du Groupe MO')
+            document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, catalogue, produits, catalogue produits, promotions, catalogue promotion')
+        }
     }
 }
 </script>
