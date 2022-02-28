@@ -20,40 +20,51 @@
             />
 
             <v-row align="center" justify="center">
-<!--                <v-col cols="4">-->
-<!--                    <label><i>Filtrer par catégories :</i></label>-->
-<!--                    <v-select-->
-<!--                        v-model="bisSelectedCateg"-->
-<!--                        :items="uniqueCategory"-->
-<!--                        dense-->
-<!--                        solo-->
-<!--                    ></v-select>-->
-<!--                </v-col>-->
-
                 <v-col cols="4">
-                    <label><i>Filtrer par catégories :</i></label>
+                    <label><i>Filtrer par catégories TEST :</i></label>
                     <v-select
-                        v-model="selectedCategory"
-                        :items="selectCategory"
+                        v-model="bisSelectedCateg"
+                        :items="uniqueCategory"
                         dense
                         solo
                     ></v-select>
                 </v-col>
 
                 <v-col cols="4">
-                    <label><i>Filtrer par métiers :</i></label>
+                    <label><i>Filtrer par métiers TEST :</i></label>
                     <v-select
-                        v-model="selectedTrade"
-                        :items="selectTrade"
+                        v-model="bisSelectedTrad"
+                        :items="uniqueTrade"
                         dense
                         solo
                     ></v-select>
                 </v-col>
+
+                <!--                <v-col cols="4">-->
+                <!--                    <label><i>Filtrer par catégories :</i></label>-->
+                <!--                    <v-select-->
+                <!--                        v-model="selectedCategory"-->
+                <!--                        :items="selectCategory"-->
+                <!--                        dense-->
+                <!--                        solo-->
+                <!--                    ></v-select>-->
+                <!--                </v-col>-->
+
+                <!--                <v-col cols="4">-->
+                <!--                    <label><i>Filtrer par métiers :</i></label>-->
+                <!--                    <v-select-->
+                <!--                        v-model="selectedTrade"-->
+                <!--                        :items="selectTrade"-->
+                <!--                        dense-->
+                <!--                        solo-->
+                <!--                    ></v-select>-->
+                <!--                </v-col>-->
             </v-row>
         </v-container>
 
         <v-container class="section-marques">
-            <BlocMarque class="marques" v-for="brand in brandsFilter" :key="brand.id" :brand="brand"/>
+            <BlocMarque class="marques" v-for="brand in testBrandsFilter" :key="brand.id" :brand="brand"/>
+            <!--            <BlocMarque class="marques" v-for="brand in brandsFilter" :key="brand.id" :brand="brand"/>-->
         </v-container>
 
         <v-container>
@@ -88,9 +99,11 @@ export default {
     data: () => ({
         idPage: 3,
         bisSelectedCategory: 'Toutes',
-        bisSelectedCateg: 'Toutes',
         selectedCategory: 'Toutes',
         selectedTrade: 'Tous',
+        // Valeurs TEST
+        bisSelectedCateg: 'Toutes',
+        bisSelectedTrad: 'Tous',
     }),
     computed: {
         jumbotronsList() {
@@ -116,11 +129,11 @@ export default {
         selectTrade() {
             let tradeFiltre = ['Tous']
             this.brandsList.filter(brand => {
-                    if (brand.trade !== null) {
-                        tradeFiltre.push(
-                            [brand.trade].toString().split(',')
-                        )
-                    }
+                if (brand.trade !== null) {
+                    tradeFiltre.push(
+                        [brand.trade].toString().split(',')
+                    )
+                }
             })
             return tradeFiltre.flat()
         },
@@ -147,37 +160,60 @@ export default {
         },
         uniqueCategory() {
             let categUnique = ["Toutes"]
+            let tradeValue = this.bisSelectedTrad
 
             this.brandsList.filter(brand => {
-                if (brand.category !== null) {
+
+                if (brand.category !== null && tradeValue === 'Tous') {
                     return categUnique.push(
                         [brand.category].toString().split(',')
                     )
+                } else {
+                    [brand].map(categoryTrade => {
+                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
+                            return categUnique.push([categoryTrade.category].toString().split(','))
+                    })
                 }
             })
 
             return categUnique.flat()
+
+        },
+        uniqueTrade() {
+            let tradeUnique = ["Tous"]
+
+            this.brandsList.filter(brand => {
+                if (brand.trade !== null) {
+                    return tradeUnique.push(
+                        [brand.trade].toString().split(',')
+                    )
+                }
+            })
+
+            return tradeUnique.flat()
         },
         testBrandsFilter() {
-            if (this.selectedCategory !== 'Toutes') {
+            if (this.bisSelectedCateg !== 'Toutes') {
 
-                if (this.selectedTrade !== 'Tous') {
+                if (this.bisSelectedTrad !== 'Tous') {
                     return this.brandsList
                         .filter(
-                            brandCategory => [brandCategory.category].includes(this.selectedCategory))
+                            brandCategory => [brandCategory.category].toString().split(',').includes(this.bisSelectedCateg))
                         .filter(
-                            brandTrade => [brandTrade.trade].includes(this.selectedTrade)
+                            brandTrade => [brandTrade.trade].toString().split(',').includes(this.bisSelectedTrad)
                         )
                 }
 
                 return this.brandsList.filter(
                     brandCategory =>
-                            [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+                        [brandCategory.category].toString().split(',').includes(this.bisSelectedCateg)
                 )
-            } else if (this.selectedTrade !== 'Tous') {
+
+            } else if (this.bisSelectedTrad !== 'Tous') {
                 return this.brandsList.filter(
-                    brandTrade => [brandTrade.trade].includes(this.selectedTrade)
+                    brandTrade => [brandTrade.trade].toString().split(',').includes(this.bisSelectedTrad)
                 )
+
             } else return this.brandsList
         },
     },
