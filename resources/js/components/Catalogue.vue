@@ -116,71 +116,24 @@ export default {
         selectCategory() {
             let categoryFiltre = ['Toutes']
             this.productsList.filter(product => {
-                categoryFiltre.push(product.category)
+                    if (product.category !== null) {
+                        categoryFiltre.push(
+                            [product.category].toString().split(',')
+                        )
+                    }
             })
-            return categoryFiltre
+            return categoryFiltre.flat()
         },
         selectTrade() {
             let tradeFiltre = ['Tous']
             this.productsList.filter(product => {
-                tradeFiltre.push(product.trade)
-            })
-            return tradeFiltre
-        },
-        filteredProductsTest() {
-            if (this.selectedBrand !== 'Toutes') {
-
-                if (this.selectedCategory !== 'Toutes') {
-
-                    if (this.selectedTrade !== 'Tous') {
-                        return this.productsList
-                            .filter(
-                                productBrand => [productBrand.brand].includes(this.selectedBrand))
-                            .filter(
-                                productCategory => [productCategory.category].includes(this.selectedCategory)
-                            )
-                            .filter(
-                                productTrade => [productTrade.trade].includes(this.selectedTrade)
-                            )
+                    if (product.trade !== null) {
+                        tradeFiltre.push(
+                            [product.trade].toString().split(',')
+                        )
                     }
-
-                    return this.productsList
-                        .filter(
-                            productBrand => [productBrand.brand].includes(this.selectedBrand))
-                        .filter(
-                            productCategory => [productCategory.category].includes(this.selectedCategory)
-                        )
-                } else if (this.selectedTrade !== 'Tous') {
-                    return this.productsList
-                        .filter(
-                            productBrand => [productBrand.brand].includes(this.selectedBrand))
-                        .filter(
-                            productTrade => [productTrade.trade].includes(this.selectedTrade)
-                        )
-                }
-
-                return this.productsList.filter(
-                    productBrand => [productBrand.brand].includes(this.selectedBrand)
-                )
-            } else if (this.selectedCategory !== 'Toutes') {
-
-                if (this.selectedTrade !== 'Tous') {
-                    return this.productsList
-                        .filter(
-                            productCategory => [productCategory.category].includes(this.selectedCategory))
-                        .filter(
-                            productTrade => [productTrade.trade].includes(this.selectedTrade)
-                        )
-                }
-
-                return this.productsList.filter(
-                    productCategory => [productCategory.category].includes(this.selectedCategory)
-                )
-            } else if (this.selectedTrade !== 'Tous') {
-                return this.productsList.filter(
-                    productTrade => [productTrade.trade].includes(this.selectedTrade)
-                )
-            } else return this.productsList
+            })
+            return tradeFiltre.flat()
         },
         productsFilter() {
             if (this.selectedBrand !== 'Toutes') {
@@ -192,10 +145,10 @@ export default {
                             .filter(
                                 productBrand => [productBrand.brand].includes(this.selectedBrand))
                             .filter(
-                                productCategory => [productCategory.category].includes(this.selectedCategory)
+                                productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
                             )
                             .filter(
-                                productTrade => [productTrade.trade].includes(this.selectedTrade)
+                                productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
                             )
                     }
 
@@ -203,14 +156,14 @@ export default {
                         .filter(
                             productBrand => [productBrand.brand].includes(this.selectedBrand))
                         .filter(
-                            productCategory => [productCategory.category].includes(this.selectedCategory)
+                            productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
                         )
                 } else if (this.selectedTrade !== 'Tous') {
                     return this.productsList
                         .filter(
                             productBrand => [productBrand.brand].includes(this.selectedBrand))
                         .filter(
-                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                            productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
                         )
                 }
 
@@ -222,18 +175,18 @@ export default {
                 if (this.selectedTrade !== 'Tous') {
                     return this.productsList
                         .filter(
-                            productCategory => [productCategory.category].includes(this.selectedCategory))
+                            productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory))
                         .filter(
-                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                            productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
                         )
                 }
 
                 return this.productsList.filter(
-                    productCategory => [productCategory.category].includes(this.selectedCategory)
+                    productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
                 )
             } else if (this.selectedTrade !== 'Tous') {
                 return this.productsList.filter(
-                    productTrade => [productTrade.trade].includes(this.selectedTrade)
+                    productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
                 )
             } else return this.productsList
         },

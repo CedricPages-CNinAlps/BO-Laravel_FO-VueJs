@@ -110,16 +110,17 @@ export default {
                         [brand.category].toString().split(',')
                     )
                 }
-                // return categoryFiltre.push(brand.category)
             })
             return categoryFiltre.flat()
         },
         selectTrade() {
             let tradeFiltre = ['Tous']
             this.brandsList.filter(brand => {
-                tradeFiltre.push(
-                    [brand.trade].toString().split(',')
-                )
+                    if (brand.trade !== null) {
+                        tradeFiltre.push(
+                            [brand.trade].toString().split(',')
+                        )
+                    }
             })
             return tradeFiltre.flat()
         },
