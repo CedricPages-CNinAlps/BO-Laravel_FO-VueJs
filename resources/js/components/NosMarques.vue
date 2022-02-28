@@ -98,7 +98,6 @@ export default {
     components: {BlocMarque, BlocContent, Jumbotron},
     data: () => ({
         idPage: 3,
-        bisSelectedCategory: 'Toutes',
         selectedCategory: 'Toutes',
         selectedTrade: 'Tous',
         // Valeurs TEST
@@ -170,7 +169,7 @@ export default {
                     )
                 } else {
                     [brand].map(categoryTrade => {
-                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
+                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue) && categoryTrade.category !== null)
                             return categUnique.push([categoryTrade.category].toString().split(','))
                     })
                 }
@@ -181,12 +180,19 @@ export default {
         },
         uniqueTrade() {
             let tradeUnique = ["Tous"]
+            let categoryValue = this.bisSelectedCateg
 
             this.brandsList.filter(brand => {
-                if (brand.trade !== null) {
+                if (brand.trade !== null && categoryValue === 'Toutes') {
                     return tradeUnique.push(
                         [brand.trade].toString().split(',')
                     )
+                }
+                else {
+                    [brand].map(tradeCategory => {
+                        if ([tradeCategory.category].toString().split(',').includes(categoryValue) && tradeCategory.trade !== null)
+                            return tradeUnique.push([tradeCategory.trade].toString().split(','))
+                    })
                 }
             })
 
