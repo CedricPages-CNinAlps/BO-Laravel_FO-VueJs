@@ -18,10 +18,42 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
+
+            <v-row align="center" justify="center">
+<!--                <v-col cols="4">-->
+<!--                    <label><i>Filtrer par catégories :</i></label>-->
+<!--                    <v-select-->
+<!--                        v-model="bisSelectedCateg"-->
+<!--                        :items="uniqueCategory"-->
+<!--                        dense-->
+<!--                        solo-->
+<!--                    ></v-select>-->
+<!--                </v-col>-->
+
+                <v-col cols="4">
+                    <label><i>Filtrer par catégories :</i></label>
+                    <v-select
+                        v-model="selectedCategory"
+                        :items="selectCategory"
+                        dense
+                        solo
+                    ></v-select>
+                </v-col>
+
+                <v-col cols="4">
+                    <label><i>Filtrer par métiers :</i></label>
+                    <v-select
+                        v-model="selectedTrade"
+                        :items="selectTrade"
+                        dense
+                        solo
+                    ></v-select>
+                </v-col>
+            </v-row>
         </v-container>
 
         <v-container class="section-marques">
-            <BlocMarque class="marques" v-for="brand in brandsList" :key="brand.id" :brand="brand"/>
+            <BlocMarque class="marques" v-for="brand in brandsFilter" :key="brand.id" :brand="brand"/>
         </v-container>
 
         <v-container>
@@ -55,6 +87,10 @@ export default {
     components: {BlocMarque, BlocContent, Jumbotron},
     data: () => ({
         idPage: 3,
+        bisSelectedCategory: 'Toutes',
+        bisSelectedCateg: 'Toutes',
+        selectedCategory: 'Toutes',
+        selectedTrade: 'Tous',
     }),
     computed: {
         jumbotronsList() {
@@ -65,6 +101,83 @@ export default {
         },
         brandsList() {
             return store.getters['content/brandsList']
+        },
+        selectCategory() {
+            let categoryFiltre = ['Toutes']
+            this.brandsList.filter(brand => {
+                if (brand.category !== null) {
+                    return categoryFiltre.push(
+                        [brand.category].toString().split(',')
+                    )
+                }
+                // return categoryFiltre.push(brand.category)
+            })
+            return categoryFiltre.flat()
+        },
+        selectTrade() {
+            let tradeFiltre = ['Tous']
+            this.brandsList.filter(brand => {
+                tradeFiltre.push(
+                    [brand.trade].toString().split(',')
+                )
+            })
+            return tradeFiltre.flat()
+        },
+        brandsFilter() {
+            if (this.selectedCategory !== 'Toutes') {
+
+                if (this.selectedTrade !== 'Tous') {
+                    return this.brandsList
+                        .filter(
+                            brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory))
+                        .filter(
+                            brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+                        )
+                }
+
+                return this.brandsList.filter(
+                    brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+                )
+            } else if (this.selectedTrade !== 'Tous') {
+                return this.brandsList.filter(
+                    brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+                )
+            } else return this.brandsList
+        },
+        uniqueCategory() {
+            let categUnique = ["Toutes"]
+
+            this.brandsList.filter(brand => {
+                if (brand.category !== null) {
+                    return categUnique.push(
+                        [brand.category].toString().split(',')
+                    )
+                }
+            })
+
+            return categUnique.flat()
+        },
+        testBrandsFilter() {
+            if (this.selectedCategory !== 'Toutes') {
+
+                if (this.selectedTrade !== 'Tous') {
+                    return this.brandsList
+                        .filter(
+                            brandCategory => [brandCategory.category].includes(this.selectedCategory))
+                        .filter(
+                            brandTrade => [brandTrade.trade].includes(this.selectedTrade)
+                        )
+                }
+
+                return this.brandsList.filter(
+                    brandCategory =>
+                            [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+                )
+            } else if (this.selectedTrade !== 'Tous') {
+                return this.brandsList.filter(
+                    brandTrade => [brandTrade.trade].includes(this.selectedTrade)
+                )
+            } else return this.brandsList
         },
     },
     created() {

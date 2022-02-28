@@ -20,7 +20,7 @@
             />
 
             <v-row align="center" justify="center">
-                <v-col cols="2">
+                <v-col cols="4">
                     <label><i>Filtrer par marques :</i></label>
                     <v-select
                         v-model="selectedBrand"
@@ -30,7 +30,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="2">
+                <v-col cols="4">
                     <label><i>Filtrer par catégories :</i></label>
                     <v-select
                         v-model="selectedCategory"
@@ -40,7 +40,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="2">
+                <v-col cols="4">
                     <label><i>Filtrer par métiers :</i></label>
                     <v-select
                         v-model="selectedTrade"
@@ -88,10 +88,10 @@ export default {
     name: 'Catalogue',
     components: {BlocProduit, BlocContent, Jumbotron},
     data: () => ({
+        idPage: 4,
         selectedBrand: 'Toutes',
         selectedCategory: 'Toutes',
         selectedTrade: 'Tous',
-        idPage: 4,
     }),
     computed: {
         jumbotronsList() {

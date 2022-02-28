@@ -42,7 +42,8 @@
                         obj: 'Demande d\'information pour la marque ' + selectBrand[0].name + '.',
                         msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + selectBrand[0].name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
-                    <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt" style="width: 250px !important;"></v-img>
+                    <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
+                           style="width: 250px !important;"></v-img>
                     <br>
                     <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
                         Demande d'information
@@ -58,10 +59,31 @@
         </v-container>
 
         <LightJumbotron :sub-title="'Nos produits '+ selectBrand[0].name"/>
+        <v-row align="center" justify="center">
+            <v-col cols="4">
+                <label><i>Filtrer par catégories :</i></label>
+                <v-select
+                    v-model="selectedCategory"
+                    :items="selectCategory"
+                    dense
+                    solo
+                ></v-select>
+            </v-col>
+
+            <v-col cols="4">
+                <label><i>Filtrer par métiers :</i></label>
+                <v-select
+                    v-model="selectedTrade"
+                    :items="selectTrade"
+                    dense
+                    solo
+                ></v-select>
+            </v-col>
+        </v-row>
 
         <v-container class="section-produits">
             <BlocProduitFromMarque class="products"
-                                   v-for="product in productsList"
+                                   v-for="product in productsFilter"
                                    :key="product.id"
                                    v-show="product.brand === selectBrand[0].name"
                                    :urlBrand=selectBrand[0].urlBrand
@@ -88,6 +110,8 @@ export default {
     components: {JumbotronBrand, LightJumbotron, BlocProduitFromMarque},
     data() {
         return {
+            selectedCategory: 'Toutes',
+            selectedTrade: 'Tous',
             brandUrl: this.$attrs.urlBrand,
         }
     },
@@ -115,8 +139,47 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
-        selectBrand () {
+        selectBrand() {
             return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
+        },
+        selectCategory() {
+            let categoryFiltre = ['Toutes']
+            this.productsList.filter(product => {
+                if (product.brand === this.selectBrand[0].name) {
+                    return categoryFiltre.push(product.category)
+                }
+            })
+            return categoryFiltre
+        },
+        selectTrade() {
+            let tradeFiltre = ['Tous']
+            this.productsList.filter(product => {
+                if (product.brand === this.selectBrand[0].name) {
+                    tradeFiltre.push(product.trade)
+                }
+            })
+            return tradeFiltre
+        },
+        productsFilter() {
+            if (this.selectedCategory !== 'Toutes') {
+
+                if (this.selectedTrade !== 'Tous') {
+                    return this.productsList
+                        .filter(
+                            productCategory => [productCategory.category].includes(this.selectedCategory))
+                        .filter(
+                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                        )
+                }
+
+                return this.productsList.filter(
+                    productCategory => [productCategory.category].includes(this.selectedCategory)
+                )
+            } else if (this.selectedTrade !== 'Tous') {
+                return this.productsList.filter(
+                    productTrade => [productTrade.trade].includes(this.selectedTrade)
+                )
+            } else return this.productsList
         },
     },
 }
