@@ -108,33 +108,71 @@ export default {
         },
         selectBrand() {
             let brandFiltre = ['Toutes']
+            let categoryFiltre = ['Toutes']
+            let tradeFiltre = ['Tous']
+            let categoryValue = this.selectedCategory
+            let tradeValue = this.selectedTrade
             this.productsList.filter(product => {
-                brandFiltre.push(product.brand)
+                if (categoryValue === 'Toutes' && tradeValue === 'Tous') {
+                    brandFiltre.push(product.brand)
+                } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
+                    [product].map(categoryTrade => {
+                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
+                            return brandFiltre.push([categoryTrade.brand].toString().split(','))
+                    })
+                } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
+                    [product].map(tradeCategory => {
+                        if ([tradeCategory.category].toString().split(',').includes(categoryValue))
+                            return brandFiltre.push([tradeCategory.brand].toString().split(','))
+                    })
+                }
+                else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
+                    [product].map(all => {
+                        if ([all.category].toString().split(',').includes(categoryValue)
+                            && [all.trade].toString().split(',').includes(tradeValue)
+                            && all.category !== null && all.trade !== null)
+                            return brandFiltre.push([all.brand].toString().split(','))
+                    })
+                }
             })
-            return brandFiltre
+            return brandFiltre.flat()
         },
         selectCategory() {
             let categoryFiltre = ['Toutes']
+            let tradeValue = this.selectedTrade
             this.productsList.filter(product => {
-                    if (product.category !== null) {
-                        categoryFiltre.push(
-                            [product.category].toString().split(',')
-                        )
-                    }
+                if (product.category !== null && tradeValue === 'Tous') {
+                    categoryFiltre.push(
+                        [product.category].toString().split(',')
+                    )
+                } else {
+                    [product].map(categoryTrade => {
+                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue) && categoryTrade.category !== null)
+                            return categoryFiltre.push([categoryTrade.category].toString().split(','))
+                    })
+                }
             })
             return categoryFiltre.flat()
-        },
+        }
+        ,
         selectTrade() {
             let tradeFiltre = ['Tous']
+            let categoryValue = this.selectedCategory
             this.productsList.filter(product => {
-                    if (product.trade !== null) {
-                        tradeFiltre.push(
-                            [product.trade].toString().split(',')
-                        )
-                    }
+                if (product.trade !== null && categoryValue === 'Toutes') {
+                    tradeFiltre.push(
+                        [product.trade].toString().split(',')
+                    )
+                } else {
+                    [product].map(tradeCategory => {
+                        if ([tradeCategory.category].toString().split(',').includes(categoryValue) && tradeCategory.trade !== null)
+                            return tradeFiltre.push([tradeCategory.trade].toString().split(','))
+                    })
+                }
             })
             return tradeFiltre.flat()
-        },
+        }
+        ,
         productsFilter() {
             if (this.selectedBrand !== 'Toutes') {
 
@@ -189,7 +227,8 @@ export default {
                     productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
                 )
             } else return this.productsList
-        },
+        }
+        ,
         created() {
             document.title = 'Groupe MO - Catalogue'
             document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')

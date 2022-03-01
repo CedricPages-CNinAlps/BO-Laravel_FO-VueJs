@@ -94,38 +94,38 @@ export default {
             return store.getters['content/brandsList']
         },
         selectCategory() {
-            let categUnique = ["Toutes"]
+            let categoryFiltre = ["Toutes"]
             let tradeValue = this.selectedTrade
             this.brandsList.filter(brand => {
                 if (brand.category !== null && tradeValue === 'Tous') {
-                    return categUnique.push(
+                    return categoryFiltre.push(
                         [brand.category].toString().split(',')
                     )
                 } else {
                     [brand].map(categoryTrade => {
                         if ([categoryTrade.trade].toString().split(',').includes(tradeValue) && categoryTrade.category !== null)
-                            return categUnique.push([categoryTrade.category].toString().split(','))
+                            return categoryFiltre.push([categoryTrade.category].toString().split(','))
                     })
                 }
             })
-            return categUnique.flat()
+            return categoryFiltre.flat()
         },
         selectTrade() {
-            let tradeUnique = ["Tous"]
+            let tradeFiltre = ["Tous"]
             let categoryValue = this.selectedCategory
             this.brandsList.filter(brand => {
                 if (brand.trade !== null && categoryValue === 'Toutes') {
-                    return tradeUnique.push(
+                    return tradeFiltre.push(
                         [brand.trade].toString().split(',')
                     )
                 } else {
                     [brand].map(tradeCategory => {
                         if ([tradeCategory.category].toString().split(',').includes(categoryValue) && tradeCategory.trade !== null)
-                            return tradeUnique.push([tradeCategory.trade].toString().split(','))
+                            return tradeFiltre.push([tradeCategory.trade].toString().split(','))
                     })
                 }
             })
-            return tradeUnique.flat()
+            return tradeFiltre.flat()
         },
         brandsFilter() {
             if (this.selectedCategory !== 'Toutes') {
