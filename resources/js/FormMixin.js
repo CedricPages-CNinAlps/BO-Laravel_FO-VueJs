@@ -32,8 +32,8 @@ export default {
                     .post('bo-groupe-mo/contactsaved/save-form', this.fields)
                     .then(responseBis =>{
                         this.fields = {}
-                        let attr = document.getElementById("text");
-                        attr.innerHTML = responseBis.fields.comeback;
+                        // let attr = document.getElementById("text");
+                        // attr.innerHTML = responseBis.fields.comeback;
                     })
             }
         },

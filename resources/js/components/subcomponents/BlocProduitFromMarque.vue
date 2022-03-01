@@ -1,5 +1,5 @@
 <template>
-    <v-card class="product-bloc" max-width="374">
+    <v-card class="product-bloc" max-width="374" height="745">
         <router-link
             @click.native="$scrollToTop"
             class="detail"

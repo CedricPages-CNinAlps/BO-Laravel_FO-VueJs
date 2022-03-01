@@ -21,16 +21,6 @@
 
             <v-row align="center" justify="center">
                 <v-col cols="4">
-                    <label><i>Filtrer par marques :</i></label>
-                    <v-select
-                        v-model="selectedBrand"
-                        :items="selectBrand"
-                        dense
-                        solo
-                    ></v-select>
-                </v-col>
-
-                <v-col cols="4">
                     <label><i>Filtrer par catégories :</i></label>
                     <v-select
                         v-model="selectedCategory"
@@ -51,11 +41,31 @@
                 </v-col>
             </v-row>
 
+            <v-row align="center" justify="center" v-show="selectedCategory !== 'Toutes' || selectedTrade !== 'Tous'">
+                <v-col cols="4">
+                    <label><i>Filtrer par marques :</i></label>
+                    <v-select
+                        v-model="selectedBrand"
+                        :items="selectBrand"
+                        dense
+                        solo
+                    ></v-select>
+                </v-col>
+
+                <!--                <v-col cols="4">-->
+                <!--                    <label><i>Filtrer par marques :</i></label>-->
+                <!--                    <v-select-->
+                <!--                        v-model="selectedBrand"-->
+                <!--                        :items="testSelectBrand"-->
+                <!--                        dense-->
+                <!--                        solo-->
+                <!--                    ></v-select>-->
+                <!--                </v-col>-->
+            </v-row>
         </v-container>
 
         <v-container class="section-produits">
             <BlocProduit class="products" v-for="product in productsFilter" :key="product.id" :product="product"/>
-            <!--            <BlocProduit class="products" v-for="product in filteredProductsTest" :key="product.id" :product="product"/>-->
         </v-container>
 
         <v-container>
@@ -106,15 +116,53 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
+        // testSelectBrand() {
+        //     let brandFiltre = ['Toutes']
+        //     let categoryFiltre = ['Toutes']
+        //     let tradeFiltre = ['Tous']
+        //     let categoryValue = this.selectedCategory
+        //     let tradeValue = this.selectedTrade
+        //     this.productsList.filter(product => {
+        //         if (product.brand !== null) {
+        //             if (categoryValue === 'Toutes' && tradeValue === 'Tous') {
+        //                 [product].map(all => {
+        //                     return categoryFiltre.push([all.category].toString().split(','))
+        //                         // && tradeFiltre.push([all.trade].toString().split(','))
+        //                         && brandFiltre.push([all.brand].toString().split(','))
+        //                 })
+        //             } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
+        //                 [product].map(categoryTrade => {
+        //                     if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
+        //                         return brandFiltre.push([categoryTrade.brand].toString().split(','))
+        //                 })
+        //             } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
+        //                 [product].map(tradeCategory => {
+        //                     if ([tradeCategory.category].toString().split(',').includes(categoryValue))
+        //                         return brandFiltre.push([tradeCategory.brand].toString().split(','))
+        //                 })
+        //             } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
+        //                 [product].map(all => {
+        //                     if ([all.category].toString().split(',').includes(categoryValue)
+        //                         && [all.trade].toString().split(',').includes(tradeValue)
+        //                         && all.category !== null && all.trade !== null)
+        //                         return brandFiltre.push([all.brand].toString().split(','))
+        //                 })
+        //             }
+        //         } else {
+        //             return brandFiltre.push(product.brand)
+        //         }
+        //     })
+        //     return brandFiltre.flat()
+        //     // && categoryFiltre.flat()
+        //     // && tradeFiltre.flat()
+        // },
         selectBrand() {
             let brandFiltre = ['Toutes']
-            let categoryFiltre = ['Toutes']
-            let tradeFiltre = ['Tous']
             let categoryValue = this.selectedCategory
             let tradeValue = this.selectedTrade
             this.productsList.filter(product => {
-                if (categoryValue === 'Toutes' && tradeValue === 'Tous') {
-                    brandFiltre.push(product.brand)
+                if (product.brand !== null && categoryValue === 'Toutes' && tradeValue === 'Tous') {
+                    return brandFiltre.push(product.brand)
                 } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
                     [product].map(categoryTrade => {
                         if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
@@ -125,8 +173,7 @@ export default {
                         if ([tradeCategory.category].toString().split(',').includes(categoryValue))
                             return brandFiltre.push([tradeCategory.brand].toString().split(','))
                     })
-                }
-                else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
+                } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
                     [product].map(all => {
                         if ([all.category].toString().split(',').includes(categoryValue)
                             && [all.trade].toString().split(',').includes(tradeValue)
@@ -228,13 +275,12 @@ export default {
                 )
             } else return this.productsList
         }
-        ,
-        created() {
-            document.title = 'Groupe MO - Catalogue'
-            document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')
-            document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez nos produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences du Groupe MO')
-            document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, catalogue, produits, catalogue produits, promotions, catalogue promotion')
-        }
+    },
+    created() {
+        document.title = 'Groupe MO - Catalogue'
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez nos produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences du Groupe MO')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, catalogue, produits, catalogue produits, promotions, catalogue promotion')
     }
 }
 </script>

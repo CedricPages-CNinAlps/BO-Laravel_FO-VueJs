@@ -138,7 +138,7 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="8" v-show="fields.agences!=serviceWeb">
+                    <v-col cols="12" md="8" v-show="fields.agences !== serviceWeb">
                         <div class="form-group">
                             <label for="service">Quel service ?</label>
                             <v-select name="service" id="service"
