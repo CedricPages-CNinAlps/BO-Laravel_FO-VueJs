@@ -58,7 +58,7 @@ class BrandController extends Controller
     {
         $query = $request->all();
 
-        $brands = Brand::orderBy('id','asc')
+        $brands = Brand::orderBy('name','asc')
             ->when($request->queryName, function ($query, $queryName) {
                 return $query->where('name', 'like', '%'.$queryName.'%');
             })
