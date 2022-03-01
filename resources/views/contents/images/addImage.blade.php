@@ -100,6 +100,7 @@
                             <img id="previewImage" class="img-fluid" src="#" alt="" width="400 px">
                         </div>
                     </div>
+
                     <hr class="my-5">
                     <div class="col-xs-12 col-sm-12 col-md-12 text-center">
                         <p class="validation"><strong>Pour confirmer l'ajout d'une image, cliquez sur
