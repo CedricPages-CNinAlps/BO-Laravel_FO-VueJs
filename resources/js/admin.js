@@ -50,9 +50,9 @@ require("vue-matomo")
 Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL,
-    siteId: 1,
-    trackerFileName: 'matomo',
-    trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
+    // siteId: 1,
+    // trackerFileName: 'matomo',
+    // trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
     router: router,
     enableLinkTracking: true,
     requireConsent: false,

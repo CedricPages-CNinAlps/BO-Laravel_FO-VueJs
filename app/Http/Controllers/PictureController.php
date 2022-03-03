@@ -57,6 +57,9 @@ class PictureController extends Controller
                 case 'Brands':
                     $directories[$v] = 'Marques';
                     break;
+                case 'Qrcode':
+                    $directories[$v] = 'QR-Codes';
+                    break;
             }
         }
 

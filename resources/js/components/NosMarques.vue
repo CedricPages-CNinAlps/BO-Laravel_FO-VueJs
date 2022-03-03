@@ -21,24 +21,64 @@
 
             <v-row align="center" justify="center">
                 <v-col cols="4">
-                    <label><i>Filtrer par catégories :</i></label>
-                    <v-select
-                        v-model="selectedCategory"
-                        :items="selectCategory"
+                    <label><i>Rechercher une marque :</i></label>
+                    <v-autocomplete
+                        id="brand-our-brands"
+                        v-model="selectedBrand"
+                        :items="selectBrand  || 'Toutes'"
+                        auto-select-first
                         dense
-                        solo
-                    ></v-select>
+                        eager
+                        color="green darken-3"
+                    ></v-autocomplete>
                 </v-col>
 
                 <v-col cols="4">
-                    <label><i>Filtrer par métiers :</i></label>
-                    <v-select
+                    <label><i>Rechercher une catégories :</i></label>
+                    <v-autocomplete
+                        id="category-our-brands"
+                        v-model="selectedCategory"
+                        :items="selectCategory"
+                        auto-select-first
+                        dense
+                        eager
+                        color="green darken-3"
+                    ></v-autocomplete>
+                </v-col>
+
+                <v-col cols="4">
+                    <label><i>Rechercher un métier :</i></label>
+                    <v-autocomplete
+                        id="trade-our-brands"
                         v-model="selectedTrade"
                         :items="selectTrade"
+                        auto-select-first
                         dense
-                        solo
-                    ></v-select>
+                        eager
+                        color="green darken-3"
+                    ></v-autocomplete>
                 </v-col>
+
+                <!--                <v-col cols="4">-->
+                <!--                    <label><i>Filtrer par catégories :</i></label>-->
+                <!--                    <v-select-->
+                <!--                        v-model="selectedCategory"-->
+                <!--                        :items="selectCategory"-->
+                <!--                        dense-->
+                <!--                        eager-->
+                <!--                    ></v-select>-->
+                <!--                </v-col>-->
+
+                <!--                <v-col cols="4">-->
+                <!--                    <label><i>Filtrer par métiers :</i></label>-->
+                <!--                    <v-select-->
+                <!--                        id="trade"-->
+                <!--                        v-model="selectedTrade"-->
+                <!--                        :items="selectTrade"-->
+                <!--                        dense-->
+                <!--                        eager-->
+                <!--                    ></v-select>-->
+                <!--                </v-col>-->
             </v-row>
         </v-container>
 
@@ -77,12 +117,24 @@ export default {
     components: {BlocMarque, BlocContent, Jumbotron},
     data: () => ({
         idPage: 3,
+        selectedBrand: 'Toutes',
         selectedCategory: 'Toutes',
         selectedTrade: 'Tous',
         // Valeurs TEST
         // selectedCategory: 'Toutes',
         // bisSelectedTrad: 'Tous',
     }),
+    watch: {
+        selectedBrand: function (newVal, oldVal) {
+            console.log(oldVal, '--> ',newVal)
+        },
+        selectedCategory: function (newVal, oldVal) {
+            console.log(oldVal, '--> ',newVal)
+        },
+        selectedTrade: function (newVal, oldVal) {
+            console.log(oldVal, '--> ',val)
+        },
+    },
     computed: {
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
@@ -92,6 +144,43 @@ export default {
         },
         brandsList() {
             return store.getters['content/brandsList']
+        },
+        // selectBrand() {
+        //     let brandFiltre = ['Toutes']
+        //     this.brandsList.filter(brand => {
+        //         if (brand.name !== 'Toutes') {
+        //             return brandFiltre.push(brand.name)
+        //         }
+        //     })
+        //     return brandFiltre.flat()
+        // },
+        selectBrand() {
+            let brandFiltre = ['Toutes']
+            let categoryValue = this.selectedCategory
+            let tradeValue = this.selectedTrade
+            this.brandsList.filter(brand => {
+                if (brand.name !== null && categoryValue === 'Toutes' && tradeValue === 'Tous') {
+                    return brandFiltre.push(brand.name)
+                } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
+                    [brand].map(categoryTrade => {
+                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
+                            return brandFiltre.push([categoryTrade.name].toString().split(','))
+                    })
+                } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
+                    [brand].map(tradeCategory => {
+                        if ([tradeCategory.category].toString().split(',').includes(categoryValue))
+                            return brandFiltre.push([tradeCategory.name].toString().split(','))
+                    })
+                } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
+                    [brand].map(all => {
+                        if ([all.category].toString().split(',').includes(categoryValue)
+                            && [all.trade].toString().split(',').includes(tradeValue)
+                            && all.category !== null && all.trade !== null)
+                            return brandFiltre.push([all.name].toString().split(','))
+                    })
+                }
+            })
+            return brandFiltre.flat()
         },
         selectCategory() {
             let categoryFiltre = ["Toutes"]
@@ -128,7 +217,42 @@ export default {
             return tradeFiltre.flat()
         },
         brandsFilter() {
-            if (this.selectedCategory !== 'Toutes') {
+            if (this.selectedBrand !== 'Toutes') {
+
+                if (this.selectedCategory !== 'Toutes') {
+
+                    if (this.selectedTrade !== 'Tous') {
+                        return this.brandsList
+                            .filter(
+                                brandBrand => [brandBrand.name].includes(this.selectedBrand))
+                            .filter(
+                                brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+                            )
+                            .filter(
+                                brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+                            )
+                    }
+
+                    return this.brandsList
+                        .filter(
+                            brandBrand => [brandBrand.name].includes(this.selectedBrand))
+                        .filter(
+                            brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+                        )
+                } else if (this.selectedTrade !== 'Tous') {
+                    return this.brandsList
+                        .filter(
+                            brandBrand => [brandBrand.name].includes(this.selectedBrand))
+                        .filter(
+                            brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+                        )
+                }
+
+                return this.brandsList.filter(
+                    brandBrand => [brandBrand.name].includes(this.selectedBrand)
+                )
+            } else if (this.selectedCategory !== 'Toutes') {
+
                 if (this.selectedTrade !== 'Tous') {
                     return this.brandsList
                         .filter(
@@ -137,6 +261,7 @@ export default {
                             brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
                         )
                 }
+
                 return this.brandsList.filter(
                     brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
                 )
@@ -145,7 +270,7 @@ export default {
                     brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
                 )
             } else return this.brandsList
-        },
+        }
         // uniqueCategory() {
         //     let categUnique = ["Toutes"]
         //     let tradeValue = this.bisSelectedTrad
@@ -229,4 +354,10 @@ export default {
     justify-content: space-evenly;
     align-items: center;
 }
+
+#category, #trade {
+    --tw-ring-color: white !important;
+    --tw-ring-shadow: white !important;
+}
+
 </style>

@@ -63,25 +63,25 @@
                 {{ new Date().getFullYear() }} <br/>
             </v-col>
         </div>
-        <v-footer class="footer" color="#079e39">
-            <v-row justify="center" no-gutters>
-                <v-btn color="white" text rounded class="my-2 consentTall" @click="showRGPD = !showRGPD"> Gestion de l'accord de
-                    suivi de navigation
-                </v-btn>
+<!--        <v-footer class="footer" color="#079e39">-->
+<!--            <v-row justify="center" no-gutters>-->
+<!--                <v-btn color="white" text rounded class="my-2 consentTall" @click="showRGPD = !showRGPD"> Gestion de l'accord de-->
+<!--                    suivi de navigation-->
+<!--                </v-btn>-->
 
-                <v-col class="text-center white--text details" cols="12">
-                    <v-expand-transition>
-                        <div v-show="showRGPD" class="consentTracking">
-                            <iframe
-                                class="matomoConsent"
-                                style="border: 0;"
-                                src="https://matomo.groupe-mo.fr/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=&fontColor=ffffff&fontSize=&fontFamily="
-                            ></iframe>
-                        </div>
-                    </v-expand-transition>
-                </v-col>
-            </v-row>
-        </v-footer>
+<!--                <v-col class="text-center white&#45;&#45;text details" cols="12">-->
+<!--                    <v-expand-transition>-->
+<!--                        <div v-show="showRGPD" class="consentTracking">-->
+<!--                            <iframe-->
+<!--                                class="matomoConsent"-->
+<!--                                style="border: 0;"-->
+<!--                                src="https://matomo.groupe-mo.fr/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=&fontColor=ffffff&fontSize=&fontFamily="-->
+<!--                            ></iframe>-->
+<!--                        </div>-->
+<!--                    </v-expand-transition>-->
+<!--                </v-col>-->
+<!--            </v-row>-->
+<!--        </v-footer>-->
     </div>
 </template>
 

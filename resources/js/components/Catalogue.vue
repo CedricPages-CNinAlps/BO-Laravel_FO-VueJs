@@ -21,12 +21,24 @@
 
             <v-row align="center" justify="center">
                 <v-col cols="4">
+                    <label><i>Filtrer par marques :</i></label>
+                    <v-select
+                        v-model="selectedBrand"
+                        :items="testSelectBrand"
+                        dense
+                        solo
+                        eager
+                    ></v-select>
+                </v-col>
+
+                <v-col cols="4">
                     <label><i>Filtrer par catégories :</i></label>
                     <v-select
                         v-model="selectedCategory"
                         :items="selectCategory"
                         dense
                         solo
+                        eager
                     ></v-select>
                 </v-col>
 
@@ -37,31 +49,23 @@
                         :items="selectTrade"
                         dense
                         solo
+                        eager
                     ></v-select>
                 </v-col>
             </v-row>
 
-            <v-row align="center" justify="center" v-show="selectedCategory !== 'Toutes' || selectedTrade !== 'Tous'">
-                <v-col cols="4">
-                    <label><i>Filtrer par marques :</i></label>
-                    <v-select
-                        v-model="selectedBrand"
-                        :items="selectBrand"
-                        dense
-                        solo
-                    ></v-select>
-                </v-col>
-
-                <!--                <v-col cols="4">-->
-                <!--                    <label><i>Filtrer par marques :</i></label>-->
-                <!--                    <v-select-->
-                <!--                        v-model="selectedBrand"-->
-                <!--                        :items="testSelectBrand"-->
-                <!--                        dense-->
-                <!--                        solo-->
-                <!--                    ></v-select>-->
-                <!--                </v-col>-->
-            </v-row>
+<!--            <v-row align="center" justify="center" v-show="selectedCategory !== 'Toutes' || selectedTrade !== 'Tous'">-->
+<!--                <v-col cols="4">-->
+<!--                    <label><i>Filtrer par marques :</i></label>-->
+<!--                    <v-select-->
+<!--                        v-model="selectedBrand"-->
+<!--                        :items="selectBrand"-->
+<!--                        dense-->
+<!--                        solo-->
+<!--                        eager-->
+<!--                    ></v-select>-->
+<!--                </v-col>-->
+<!--            </v-row>-->
         </v-container>
 
         <v-container class="section-produits">
@@ -103,6 +107,17 @@ export default {
         selectedCategory: 'Toutes',
         selectedTrade: 'Tous',
     }),
+    watch: {
+        selectedBrand: function (newVal, oldVal) {
+            console.log(oldVal, '--> ',newVal)
+        },
+        selectedCategory: function (newVal, oldVal) {
+            console.log(oldVal, '--> ',newVal)
+        },
+        selectedTrade: function (newVal, oldVal) {
+            console.log(oldVal, '--> ',val)
+        },
+    },
     computed: {
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
@@ -116,46 +131,46 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
-        // testSelectBrand() {
-        //     let brandFiltre = ['Toutes']
-        //     let categoryFiltre = ['Toutes']
-        //     let tradeFiltre = ['Tous']
-        //     let categoryValue = this.selectedCategory
-        //     let tradeValue = this.selectedTrade
-        //     this.productsList.filter(product => {
-        //         if (product.brand !== null) {
-        //             if (categoryValue === 'Toutes' && tradeValue === 'Tous') {
-        //                 [product].map(all => {
-        //                     return categoryFiltre.push([all.category].toString().split(','))
-        //                         // && tradeFiltre.push([all.trade].toString().split(','))
-        //                         && brandFiltre.push([all.brand].toString().split(','))
-        //                 })
-        //             } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
-        //                 [product].map(categoryTrade => {
-        //                     if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
-        //                         return brandFiltre.push([categoryTrade.brand].toString().split(','))
-        //                 })
-        //             } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
-        //                 [product].map(tradeCategory => {
-        //                     if ([tradeCategory.category].toString().split(',').includes(categoryValue))
-        //                         return brandFiltre.push([tradeCategory.brand].toString().split(','))
-        //                 })
-        //             } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
-        //                 [product].map(all => {
-        //                     if ([all.category].toString().split(',').includes(categoryValue)
-        //                         && [all.trade].toString().split(',').includes(tradeValue)
-        //                         && all.category !== null && all.trade !== null)
-        //                         return brandFiltre.push([all.brand].toString().split(','))
-        //                 })
-        //             }
-        //         } else {
-        //             return brandFiltre.push(product.brand)
-        //         }
-        //     })
-        //     return brandFiltre.flat()
-        //     // && categoryFiltre.flat()
-        //     // && tradeFiltre.flat()
-        // },
+        testSelectBrand() {
+            let brandFiltre = ['Toutes', this.selectedBrand]
+            let categoryFiltre = ['Toutes']
+            let tradeFiltre = ['Tous']
+            let categoryValue = this.selectedCategory
+            let tradeValue = this.selectedTrade
+            this.productsList.filter(product => {
+                if (product.brand !== null) {
+                    if (categoryValue === 'Toutes' && tradeValue === 'Tous') {
+                        [product].map(all => {
+                            return categoryFiltre.push([all.category].toString().split(','))
+                                && tradeFiltre.push([all.trade].toString().split(','))
+                                && brandFiltre.push([all.brand].toString().split(','))
+                        })
+                    } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
+                        [product].map(categoryTrade => {
+                            if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
+                                return brandFiltre.push([categoryTrade.brand].toString().split(','))
+                        })
+                    } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
+                        [product].map(tradeCategory => {
+                            if ([tradeCategory.category].toString().split(',').includes(categoryValue))
+                                return brandFiltre.push([tradeCategory.brand].toString().split(','))
+                        })
+                    } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
+                        [product].map(all => {
+                            if ([all.category].toString().split(',').includes(categoryValue)
+                                && [all.trade].toString().split(',').includes(tradeValue)
+                                && all.category !== null && all.trade !== null)
+                                return brandFiltre.push([all.brand].toString().split(','))
+                        })
+                    }
+                } else {
+                    return brandFiltre.push(product.brand)
+                }
+            })
+            return brandFiltre.flat()
+            // && categoryFiltre.flat()
+            // && tradeFiltre.flat()
+        },
         selectBrand() {
             let brandFiltre = ['Toutes']
             let categoryValue = this.selectedCategory

@@ -66,6 +66,9 @@
                                         @case('Brands')
                                         Marques
                                         @break
+                                        @case('Qrcode')
+                                        QR-Codes
+                                        @break
                                     @endswitch
                                 </option>
                             @endforeach
