@@ -22,35 +22,38 @@
             <v-row align="center" justify="center">
                 <v-col cols="4">
                     <label><i>Filtrer par marques :</i></label>
-                    <v-select
+                    <v-autocomplete
                         v-model="selectedBrand"
                         :items="testSelectBrand"
+                        color="green darken-3"
+                        auto-select-first
                         dense
-                        solo
                         eager
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
 
                 <v-col cols="4">
                     <label><i>Filtrer par catégories :</i></label>
-                    <v-select
+                    <v-autocomplete
                         v-model="selectedCategory"
                         :items="selectCategory"
+                        color="green darken-3"
+                        auto-select-first
                         dense
-                        solo
                         eager
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
 
                 <v-col cols="4">
                     <label><i>Filtrer par métiers :</i></label>
-                    <v-select
+                    <v-autocomplete
                         v-model="selectedTrade"
                         :items="selectTrade"
+                        color="green darken-3"
+                        auto-select-first
                         dense
-                        solo
                         eager
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
             </v-row>
 
