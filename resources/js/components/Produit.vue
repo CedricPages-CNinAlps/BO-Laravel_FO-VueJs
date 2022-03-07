@@ -124,6 +124,8 @@
                 </v-col>
             </v-row>
 
+            <SliderRecoProducts></SliderRecoProducts>
+
             <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
             </router-link>
@@ -136,10 +138,11 @@ import LightJumbotron from './subcomponents/LightJumbotron'
 import JumbotronProduct from './subcomponents/JumbotronProduct'
 import store from "../stores/app";
 import '@mdi/font/css/materialdesignicons.css'
+import SliderRecoProducts from "./subcomponents/SliderRecoProducts";
 
 export default {
     name: 'Produit',
-    components: {JumbotronProduct, LightJumbotron},
+    components: {SliderRecoProducts, JumbotronProduct, LightJumbotron},
     data() {
         return {
             urlProduct: this.$attrs.urlProduct,

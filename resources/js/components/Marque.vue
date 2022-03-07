@@ -62,22 +62,20 @@
         <v-row align="center" justify="center">
             <v-col cols="4">
                 <label><i>Filtrer par catégories :</i></label>
-                <v-select
+                <v-autocomplete
                     v-model="selectedCategory"
                     :items="selectCategory"
                     dense
-                    solo
-                ></v-select>
+                ></v-autocomplete>
             </v-col>
 
             <v-col cols="4">
                 <label><i>Filtrer par métiers :</i></label>
-                <v-select
+                <v-autocomplete
                     v-model="selectedTrade"
                     :items="selectTrade"
                     dense
-                    solo
-                ></v-select>
+                ></v-autocomplete>
             </v-col>
         </v-row>
 

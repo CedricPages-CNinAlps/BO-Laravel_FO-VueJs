@@ -1,5 +1,5 @@
 <template>
-    <v-card class="mx-auto article-bloc" max-width="360" itemscope itemtype="https://schema.org/Article">
+    <v-card class="mx-auto article-bloc" max-width="360" itemscope itemtype="https://schema.org/Article" elevation="8">
         <v-img :src="article.img" :alt="article.alt" height="200px" itemprop="image"></v-img>
 
         <v-card-title>

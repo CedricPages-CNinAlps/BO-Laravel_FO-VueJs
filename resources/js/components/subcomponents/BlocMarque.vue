@@ -11,7 +11,7 @@
                 },
             }"
              >
-            <v-card class="brand-bloc" height="180" width="200">
+            <v-card class="brand-bloc" height="180" width="200" elevation="8">
                 <v-img contain :src="brand.src" :alt="brand.alt" style="width: 150px !important;"></v-img>
             </v-card>
         </router-link>
