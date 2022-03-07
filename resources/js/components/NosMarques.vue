@@ -14,24 +14,12 @@
             <h1 STYLE="font-weight: bolder; color: red; margin-bottom: 20px"><u>PARTIE TEST FILTRE</u></h1>
             <v-row align="center" justify="center">
                 <v-col cols="4">
-                    <label><i>Rechercher une marque :</i></label>
-                    <v-autocomplete
-                        id="brand-our-brands"
-                        v-model="brandSelectValue"
-                        :items="optionsBrands"
-                        auto-select-first
-                        dense
-                        eager
-                        color="green darken-3"
-                    ></v-autocomplete>
-                </v-col>
-
-                <v-col cols="4">
                     <label><i>Rechercher une catégories :</i></label>
                     <v-autocomplete
                         id="category-our-brands"
                         v-model="categorySelectValue"
                         :items="optionsCategories"
+                        :placeholder="'Ne contient pas \''+ categorySelectValue + '\' avec \'' + tradeSelectValue + '\''"
                         auto-select-first
                         dense
                         eager
@@ -45,6 +33,20 @@
                         id="trade-our-brands"
                         v-model="tradeSelectValue"
                         :items="optionsTrades"
+                        :placeholder="'Ne contient pas \''+ tradeSelectValue + '\' avec \'' + categorySelectValue + '\''"
+                        auto-select-first
+                        dense
+                        eager
+                        color="green darken-3"
+                    ></v-autocomplete>
+                </v-col>
+
+                <v-col cols="4">
+                    <label><i>Rechercher une marque :</i></label>
+                    <v-autocomplete
+                        id="brand-our-brands"
+                        v-model="brandSelectValue"
+                        :items="optionsBrands"
                         auto-select-first
                         dense
                         eager
@@ -146,21 +148,12 @@ export default {
     store,
     data: () => ({
         idPage: 3,
-        selectedBrand: 'Toutes',
-        selectedCategory: 'Toutes',
-        selectedTrade: 'Tous',
-        // Valeurs TEST
-        // selectedCategory: 'Toutes',
-        // bisSelectedTrad: 'Tous',
-
         brandSelectValue: 'Toutes',
         categorySelectValue: 'Toutes',
         tradeSelectValue: 'Tous',
-
         optionsBrands: ['Toutes'],
         optionsCategories: ['Toutes'],
         optionsTrades: ['Tous'],
-
         filterBrands: [],
     }),
     watch: {
@@ -170,6 +163,7 @@ export default {
                 this.generateCategoriesOptions()
                 this.generateTradesOptions()
                 this.hydrateBrandsFilter()
+                // this.BisHydrateBrandsFilter()
             }
         },
         categorySelectValue: function (newVal, oldVal) {
@@ -178,6 +172,7 @@ export default {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
                 this.hydrateBrandsFilter()
+                // this.BisHydrateBrandsFilter()
             }
         },
         tradeSelectValue: function (newVal, oldVal) {
@@ -186,6 +181,7 @@ export default {
                 this.generateBrandsOptions()
                 this.generateCategoriesOptions()
                 this.hydrateBrandsFilter()
+                // this.BisHydrateBrandsFilter()
             }
         },
         brandsList: function (newVal, oldVal) {
@@ -194,59 +190,55 @@ export default {
             this.generateCategoriesOptions()
             this.generateTradesOptions()
             this.hydrateBrandsFilter()
+            // this.BisHydrateBrandsFilter()
         }
     },
     methods: {
         generateBrandsOptions() {
             this.optionsBrands = ['Toutes']
             this.brandsList.filter(brand => {
-                if ([brand.category].toString().includes(this.categorySelectValue)) {
+                if ([brand.category].toString().includes(this.categorySelectValue) && [brand.trade].toString().includes(this.tradeSelectValue)) {
                     this.optionsBrands.push(brand.name)
-                }
-                else if ([brand.trade].toString().includes(this.tradeSelectValue)) {
+                } else if ([brand.trade].toString().includes(this.tradeSelectValue) && (this.categorySelectValue === 'Toutes' || this.categorySelectValue === null)) {
                     this.optionsBrands.push(brand.name)
-                }
-                else if ([brand.category].toString().includes(this.categorySelectValue) && brand.trade === this.tradeSelectValue) {
+                } else if ([brand.category].toString().includes(this.categorySelectValue) && (this.tradeSelectValue === 'Tous' || this.tradeSelectValue === null)) {
                     this.optionsBrands.push(brand.name)
-                }
-                else if (this.categorySelectValue === 'Toutes' && this.tradeSelectValue === 'Tous') {
+                } else if (this.categorySelectValue === 'Toutes' && this.tradeSelectValue === 'Tous') {
                     this.optionsBrands.push(brand.name)
                 }
             })
         },
         generateCategoriesOptions() {
-            this.optionsCategories = ['Toutes']
+            this.optionsCategories = []
+            let categories = ['Toutes']
             this.brandsList.filter(brand => {
-                if ([brand.name].toString().includes(this.brandSelectValue)) {
-                    this.optionsCategories.push(brand.category)
-                }
-                else if ([brand.trade].toString().includes(this.tradeSelectValue)) {
-                    this.optionsCategories.push(brand.category)
-                }
-                else if ([brand.name].toString().includes(this.brandSelectValue) && brand.trade === this.tradeSelectValue) {
-                    this.optionsCategories.push(brand.category)
-                }
-                else if (brand.category !== null && this.brandSelectValue === 'Toutes' && this.tradeSelectValue === 'Tous') {
-                    this.optionsCategories.push(brand.category)
+                if ([brand.name].toString().includes(this.brandSelectValue) && [brand.trade].toString().includes(this.tradeSelectValue)) {
+                    return categories.push([brand.category].toString().split(','))
+                } else if ([brand.trade].toString().includes(this.tradeSelectValue) && (this.brandSelectValue === 'Toutes' || this.brandSelectValue === null)) {
+                    return categories.push([brand.category].toString().split(','))
+                } else if ([brand.name].toString().includes(this.brandSelectValue) && (this.tradeSelectValue === 'Tous' || this.tradeSelectValue === null)) {
+                    return categories.push([brand.category].toString().split(','))
+                } else if (brand.category !== null && (this.brandSelectValue === 'Toutes' || this.brandSelectValue === null) && (this.tradeSelectValue === 'Tous' || this.tradeSelectValue === null)) {
+                    return categories.push([brand.category].toString().split(','))
                 }
             })
+            this.optionsCategories = categories.flat()
         },
         generateTradesOptions() {
-            this.optionsTrades = ['Tous']
+            this.optionsTrades = []
+            let trades = ['Tous']
             this.brandsList.filter(brand => {
-                if ([brand.name].toString().includes(this.brandSelectValue)) {
-                    this.optionsTrades.push(brand.trade)
-                }
-                else if ([brand.category].toString().includes(this.categorySelectValue)) {
-                    this.optionsTrades.push(brand.trade)
-                }
-                else if ([brand.name].toString().includes(this.brandSelectValue) && brand.trade === this.categorySelectValue) {
-                    this.optionsTrades.push(brand.trade)
-                }
-                else if (brand.trade !== null && this.brandSelectValue === 'Toutes' && this.categorySelectValue === 'Toutes') {
-                    this.optionsTrades.push(brand.trade)
+                if ([brand.name].toString().includes(this.brandSelectValue) && [brand.category].toString().includes(this.categorySelectValue)) {
+                    return trades.push([brand.trade].toString().split(','))
+                } else if ([brand.category].toString().includes(this.categorySelectValue) && (this.brandSelectValue === 'Toutes' || this.brandSelectValue === null)) {
+                    return trades.push([brand.trade].toString().split(','))
+                } else if ([brand.name].toString().includes(this.brandSelectValue) && (this.categorySelectValue === 'Toutes' || this.categorySelectValue === null)) {
+                    return trades.push([brand.trade].toString().split(','))
+                } else if (brand.trade !== null && (this.brandSelectValue === 'Toutes' || this.brandSelectValue === null) && (this.categorySelectValue === 'Toutes' || this.categorySelectValue === null)) {
+                    return trades.push([brand.trade].toString().split(','))
                 }
             })
+            this.optionsTrades = trades.flat()
         },
         hydrateBrandsFilter() {
             this.filterBrands = []
@@ -257,45 +249,60 @@ export default {
                     if (this.tradeSelectValue === 'Tous' || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList
 
-                    } else if (this.tradeSelectValue !== 'Tous') {
+                    } else if (this.tradeSelectValue !== 'Tous' || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList.filter(brand => [brand.trade].toString().includes(this.tradeSelectValue))
                     }
 
-                } else if (this.categorySelectValue !== 'Toutes') {
+                } else if (this.categorySelectValue !== 'Toutes' || this.categorySelectValue === null) {
 
                     if (this.tradeSelectValue === 'Tous' || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList
                             .filter(brand => [brand.category].toString().includes(this.categorySelectValue))
-                    } else if (this.tradeSelectValue !== 'Tous') {
+                    } else if (this.tradeSelectValue !== 'Tous' || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList
                             .filter(brand => [brand.category].toString().includes(this.categorySelectValue))
                             .filter(brand => [brand.trade].toString().includes(this.tradeSelectValue))
                     }
                 }
 
-            } else if (this.brandSelectValue !== 'Toutes') {
+            } else if (this.brandSelectValue !== 'Toutes' || this.brandSelectValue === null) {
                 if (this.categorySelectValue === 'Toutes' || this.categorySelectValue === null) {
 
                     if (this.tradeSelectValue === 'Tous' || this.tradeSelectValue === null) {
-                        this.filterBrands = this.brandsList.filter(brand => [brand.name].includes(this.brandSelectValue))
+                        this.filterBrands = this.brandsList.filter(brand => [brand.name].toString().includes(this.brandSelectValue))
 
-                    } else if (this.tradeSelectValue !== 'Tous') {
+                    } else if (this.tradeSelectValue !== 'Tous'  || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList
-                            .filter(brand => [brand.name].includes(this.brandSelectValue))
+                            .filter(brand => [brand.name].toString().includes(this.brandSelectValue))
                             .filter(brand => [brand.trade].toString().includes(this.tradeSelectValue))
                     }
 
-                } else if (this.categorySelectValue !== 'Toutes') {
+                } else if (this.categorySelectValue !== 'Toutes'  || this.categorySelectValue === null) {
 
                     if (this.tradeSelectValue === 'Tous' || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList
-                            .filter(brand => [brand.name].includes(this.brandSelectValue))
+                            .filter(brand => [brand.name].toString().includes(this.brandSelectValue))
                             .filter(brand => [brand.category].toString().includes(this.categorySelectValue))
-                    } else if (this.tradeSelectValue !== 'Tous') {
+                    } else if (this.tradeSelectValue !== 'Tous' || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList
-                            .filter(brand => [brand.name].includes(this.brandSelectValue))
-                            .filter(brand => [brand.category].toString().includes(this.categorySelectValue))
-                            .filter(brand => [brand.trade].toString().includes(this.tradeSelectValue))
+                            .filter(brand => {
+                                if ([brand.name].toString().includes(this.brandSelectValue) || this.brandSelectValue === null){
+                                    if ([brand.category].toString().includes(this.categorySelectValue) || this.categorySelectValue === null){
+                                        return [brand.name].toString().includes(this.brandSelectValue)
+                                            && [brand.category].toString().includes(this.categorySelectValue)
+                                    }
+                                    else if ([brand.trade].toString().includes(this.tradeSelectValue) || this.tradeSelectValue === null){
+                                        return [brand.name].toString().includes(this.brandSelectValue)
+                                            && [brand.trade].toString().includes(this.tradeSelectValue)
+                                    } else return [brand.name].toString().includes(this.brandSelectValue)
+                                }
+                                else if ([brand.category].toString().includes(this.categorySelectValue) || this.categorySelectValue === null){
+                                    if ([brand.trade].toString().includes(this.tradeSelectValue) || this.tradeSelectValue === null){
+                                        return [brand.trade].toString().includes(this.tradeSelectValue)
+                                            && [brand.category].toString().includes(this.categorySelectValue)
+                                    } else [brand.category].toString().includes(this.categorySelectValue)
+                                }
+                            })
                     }
                 }
             }
@@ -320,123 +327,123 @@ export default {
         //     })
         //     return brandFiltre.flat()
         // },
-        selectBrand() {
-            let brandFiltre = ['Toutes']
-            let categoryValue = this.selectedCategory
-            let tradeValue = this.selectedTrade
-            this.brandsList.filter(brand => {
-                if (brand.name !== null && categoryValue === 'Toutes' && tradeValue === 'Tous') {
-                    return brandFiltre.push(brand.name)
-                } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
-                    [brand].map(categoryTrade => {
-                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
-                            return brandFiltre.push([categoryTrade.name].toString().split(','))
-                    })
-                } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
-                    [brand].map(tradeCategory => {
-                        if ([tradeCategory.category].toString().split(',').includes(categoryValue))
-                            return brandFiltre.push([tradeCategory.name].toString().split(','))
-                    })
-                } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
-                    [brand].map(all => {
-                        if ([all.category].toString().split(',').includes(categoryValue)
-                            && [all.trade].toString().split(',').includes(tradeValue)
-                            && all.category !== null && all.trade !== null)
-                            return brandFiltre.push([all.name].toString().split(','))
-                    })
-                }
-            })
-            return brandFiltre.flat()
-        },
-        selectCategory() {
-            let categoryFiltre = ["Toutes"]
-            let tradeValue = this.selectedTrade
-            this.brandsList.filter(brand => {
-                if (brand.category !== null && tradeValue === 'Tous') {
-                    return categoryFiltre.push(
-                        [brand.category].toString().split(',')
-                    )
-                } else {
-                    [brand].map(categoryTrade => {
-                        if ([categoryTrade.trade].toString().split(',').includes(tradeValue) && categoryTrade.category !== null)
-                            return categoryFiltre.push([categoryTrade.category].toString().split(','))
-                    })
-                }
-            })
-            return categoryFiltre.flat()
-        },
-        selectTrade() {
-            let tradeFiltre = ["Tous"]
-            let categoryValue = this.selectedCategory
-            this.brandsList.filter(brand => {
-                if (brand.trade !== null && categoryValue === 'Toutes') {
-                    return tradeFiltre.push(
-                        [brand.trade].toString().split(',')
-                    )
-                } else {
-                    [brand].map(tradeCategory => {
-                        if ([tradeCategory.category].toString().split(',').includes(categoryValue) && tradeCategory.trade !== null)
-                            return tradeFiltre.push([tradeCategory.trade].toString().split(','))
-                    })
-                }
-            })
-            return tradeFiltre.flat()
-        },
-        brandsFilter() {
-            if (this.selectedBrand !== 'Toutes') {
-
-                if (this.selectedCategory !== 'Toutes') {
-
-                    if (this.selectedTrade !== 'Tous') {
-                        return this.brandsList
-                            .filter(
-                                brandBrand => [brandBrand.name].includes(this.selectedBrand))
-                            .filter(
-                                brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
-                            )
-                            .filter(
-                                brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
-                            )
-                    }
-
-                    return this.brandsList
-                        .filter(
-                            brandBrand => [brandBrand.name].includes(this.selectedBrand))
-                        .filter(
-                            brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
-                        )
-                } else if (this.selectedTrade !== 'Tous') {
-                    return this.brandsList
-                        .filter(
-                            brandBrand => [brandBrand.name].includes(this.selectedBrand))
-                        .filter(
-                            brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
-                        )
-                }
-
-                return this.brandsList.filter(
-                    brandBrand => [brandBrand.name].includes(this.selectedBrand)
-                )
-            } else if (this.selectedCategory !== 'Toutes') {
-
-                if (this.selectedTrade !== 'Tous') {
-                    return this.brandsList
-                        .filter(
-                            brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory))
-                        .filter(
-                            brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
-                        )
-                }
-
-                return this.brandsList.filter(
-                    brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
-                )
-            } else if (this.selectedTrade !== 'Tous') {
-                return this.brandsList.filter(
-                    brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
-                )
-            } else return this.brandsList
-        }
+    //     selectBrand() {
+    //         let brandFiltre = ['Toutes']
+    //         let categoryValue = this.selectedCategory
+    //         let tradeValue = this.selectedTrade
+    //         this.brandsList.filter(brand => {
+    //             if (brand.name !== null && categoryValue === 'Toutes' && tradeValue === 'Tous') {
+    //                 return brandFiltre.push(brand.name)
+    //             } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
+    //                 [brand].map(categoryTrade => {
+    //                     if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
+    //                         return brandFiltre.push([categoryTrade.name].toString().split(','))
+    //                 })
+    //             } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
+    //                 [brand].map(tradeCategory => {
+    //                     if ([tradeCategory.category].toString().split(',').includes(categoryValue))
+    //                         return brandFiltre.push([tradeCategory.name].toString().split(','))
+    //                 })
+    //             } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
+    //                 [brand].map(all => {
+    //                     if ([all.category].toString().split(',').includes(categoryValue)
+    //                         && [all.trade].toString().split(',').includes(tradeValue)
+    //                         && all.category !== null && all.trade !== null)
+    //                         return brandFiltre.push([all.name].toString().split(','))
+    //                 })
+    //             }
+    //         })
+    //         return brandFiltre.flat()
+    //     },
+    //     selectCategory() {
+    //         let categoryFiltre = ["Toutes"]
+    //         let tradeValue = this.selectedTrade
+    //         this.brandsList.filter(brand => {
+    //             if (brand.category !== null && tradeValue === 'Tous') {
+    //                 return categoryFiltre.push(
+    //                     [brand.category].toString().split(',')
+    //                 )
+    //             } else {
+    //                 [brand].map(categoryTrade => {
+    //                     if ([categoryTrade.trade].toString().split(',').includes(tradeValue) && categoryTrade.category !== null)
+    //                         return categoryFiltre.push([categoryTrade.category].toString().split(','))
+    //                 })
+    //             }
+    //         })
+    //         return categoryFiltre.flat()
+    //     },
+    //     selectTrade() {
+    //         let tradeFiltre = ["Tous"]
+    //         let categoryValue = this.selectedCategory
+    //         this.brandsList.filter(brand => {
+    //             if (brand.trade !== null && categoryValue === 'Toutes') {
+    //                 return tradeFiltre.push(
+    //                     [brand.trade].toString().split(',')
+    //                 )
+    //             } else {
+    //                 [brand].map(tradeCategory => {
+    //                     if ([tradeCategory.category].toString().split(',').includes(categoryValue) && tradeCategory.trade !== null)
+    //                         return tradeFiltre.push([tradeCategory.trade].toString().split(','))
+    //                 })
+    //             }
+    //         })
+    //         return tradeFiltre.flat()
+    //     },
+    //     brandsFilter() {
+    //         if (this.selectedBrand !== 'Toutes') {
+    //
+    //             if (this.selectedCategory !== 'Toutes') {
+    //
+    //                 if (this.selectedTrade !== 'Tous') {
+    //                     return this.brandsList
+    //                         .filter(
+    //                             brandBrand => [brandBrand.name].includes(this.selectedBrand))
+    //                         .filter(
+    //                             brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+    //                         )
+    //                         .filter(
+    //                             brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+    //                         )
+    //                 }
+    //
+    //                 return this.brandsList
+    //                     .filter(
+    //                         brandBrand => [brandBrand.name].includes(this.selectedBrand))
+    //                     .filter(
+    //                         brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+    //                     )
+    //             } else if (this.selectedTrade !== 'Tous') {
+    //                 return this.brandsList
+    //                     .filter(
+    //                         brandBrand => [brandBrand.name].includes(this.selectedBrand))
+    //                     .filter(
+    //                         brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+    //                     )
+    //             }
+    //
+    //             return this.brandsList.filter(
+    //                 brandBrand => [brandBrand.name].includes(this.selectedBrand)
+    //             )
+    //         } else if (this.selectedCategory !== 'Toutes') {
+    //
+    //             if (this.selectedTrade !== 'Tous') {
+    //                 return this.brandsList
+    //                     .filter(
+    //                         brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory))
+    //                     .filter(
+    //                         brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+    //                     )
+    //             }
+    //
+    //             return this.brandsList.filter(
+    //                 brandCategory => [brandCategory.category].toString().split(',').includes(this.selectedCategory)
+    //             )
+    //         } else if (this.selectedTrade !== 'Tous') {
+    //             return this.brandsList.filter(
+    //                 brandTrade => [brandTrade.trade].toString().split(',').includes(this.selectedTrade)
+    //             )
+    //         } else return this.brandsList
+    //     }
     },
     created() {
         // console.log('created')
