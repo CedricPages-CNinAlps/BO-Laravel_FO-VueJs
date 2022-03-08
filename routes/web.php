@@ -355,11 +355,13 @@ Route::prefix('bo-groupe-mo')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
+//Route::post('/submit', [ContactController::class, 'submit']);
+
 Route::prefix('/')
     //->name('admin.')
     ->middleware(['auth'])
     ->group(function () {
-        Route::get('/', HomeController::class)->middleware(['auth'])->name('home');
+        Route::get('/', HomeController::class)->name('home');
 
         /* Routes d'appel des Controllers et de leurs fonctions */
         Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
