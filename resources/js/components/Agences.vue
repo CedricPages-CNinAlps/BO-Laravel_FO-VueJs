@@ -19,10 +19,10 @@
                 :title="content.titre_h2"
             />
 
-            <BlocMap :agencies="agencesList" :chantiers="chantiersList"/>
+            <BlocMap :agencies="agencesList" :chantiers="chantiersList" elevation="8"/>
         </v-container>
 
-        <LightJumbotron sub-title="Où nous trouver"/>
+<!--        <LightJumbotron sub-title="Où nous trouver"/>-->
 
         <v-container class="section-agency">
             <BlocContent

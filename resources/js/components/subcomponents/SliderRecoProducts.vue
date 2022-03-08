@@ -13,8 +13,8 @@
                 show-arrows
             >
                 <v-slide-item
-                    v-for="n in 15"
-                    :key="n"
+                    v-for="products in productsList"
+                    :key="products.id"
                     v-slot="{ active, toggle }"
                 >
                     <v-card
@@ -30,11 +30,17 @@
                             justify="center"
                         >
                             <v-scale-transition>
+<!--                                <v-icon-->
+<!--                                    v-if="active"-->
+<!--                                    color="white"-->
+<!--                                    size="48"-->
+<!--                                    v-text="'mdi-close-circle-outline'"-->
+<!--                                ></v-icon>-->
                                 <v-icon
                                     v-if="active"
                                     color="white"
-                                    size="48"
-                                    v-text="'mdi-close-circle-outline'"
+                                    size="12"
+                                    v-text="products.brand + ' ' + products.name"
                                 ></v-icon>
                             </v-scale-transition>
                         </v-row>
@@ -53,9 +59,18 @@
                         align="center"
                         justify="center"
                     >
+<!--                        <h3 class="text-h6 mx-6" align="center">-->
+<!--                            Selected {{ model }}-->
+<!--                        </h3>-->
+<!--                        <p>-->
+<!--                            Présentation-->
+<!--                        </p>-->
                         <h3 class="text-h6 mx-6" align="center">
-                            Selected {{ model }}
+                            {{ products.brand }} {{ products.name }}
                         </h3>
+                        <p>
+                            {{ products.description }}
+                        </p>
                     </v-row>
                 </v-sheet>
             </v-expand-transition>
@@ -64,11 +79,23 @@
 </template>
 
 <script>
+import store from "../../stores/app";
+
 export default {
     name: "SliderRecoProducts",
     data: () => ({
         model: null,
+        products: this.productsList
     }),
+    props: {
+        // category : Array,
+        productURL : String,
+    },
+    computed: {
+        productsList() {
+            return store.getters['content/productsList']
+        },
+    }
 }
 </script>
 

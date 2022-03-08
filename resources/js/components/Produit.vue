@@ -124,8 +124,6 @@
                 </v-col>
             </v-row>
 
-            <SliderRecoProducts></SliderRecoProducts>
-
             <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
             </router-link>
