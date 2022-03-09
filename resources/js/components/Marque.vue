@@ -144,19 +144,19 @@ export default {
             let categoryFiltre = ['Toutes']
             this.productsList.filter(product => {
                 if (product.brand === this.selectBrand[0].name) {
-                    return categoryFiltre.push(product.category)
+                    return categoryFiltre.push([product.category].toString().split(','))
                 }
             })
-            return categoryFiltre
+            return categoryFiltre.flat()
         },
         selectTrade() {
             let tradeFiltre = ['Tous']
             this.productsList.filter(product => {
                 if (product.brand === this.selectBrand[0].name) {
-                    tradeFiltre.push(product.trade)
+                    tradeFiltre.push([product.trade].toString().split(','))
                 }
             })
-            return tradeFiltre
+            return tradeFiltre.flat()
         },
         productsFilter() {
             if (this.selectedCategory !== 'Toutes') {
@@ -164,18 +164,18 @@ export default {
                 if (this.selectedTrade !== 'Tous') {
                     return this.productsList
                         .filter(
-                            productCategory => [productCategory.category].includes(this.selectedCategory))
+                            productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory))
                         .filter(
-                            productTrade => [productTrade.trade].includes(this.selectedTrade)
+                            productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
                         )
                 }
 
                 return this.productsList.filter(
-                    productCategory => [productCategory.category].includes(this.selectedCategory)
+                    productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
                 )
             } else if (this.selectedTrade !== 'Tous') {
                 return this.productsList.filter(
-                    productTrade => [productTrade.trade].includes(this.selectedTrade)
+                    productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
                 )
             } else return this.productsList
         },

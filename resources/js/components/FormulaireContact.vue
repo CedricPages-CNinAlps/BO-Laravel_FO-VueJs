@@ -104,8 +104,8 @@
                                 id="mobilePhone"
                                 v-model="fields.mobilePhone"
                                 :rules="phoneRules"
-                                :counter="15"
-                                maxlength="15"
+                                :counter="20"
+                                maxlength="20"
                                 clearable
                                 required
                             />
