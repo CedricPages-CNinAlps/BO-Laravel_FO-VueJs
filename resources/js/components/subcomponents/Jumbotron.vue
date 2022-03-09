@@ -1,6 +1,6 @@
 <template>
     <div class="jumbotron-style">
-        <v-row dense>
+        <v-row dense elevation="8">
             <v-col>
                 <v-img :src="img" :alt="alt" class="img white--text align-end"
                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">

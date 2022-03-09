@@ -1,0 +1,139 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Editer les informations d\'une marque') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+
+            <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('brands-manage') }}"
+               style="margin-bottom: 40px">Retour à la synthèse</a>
+
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Marque {{$editBrand['name']}}
+                édition</h1>
+
+            <form class="manage-activity" action="/bo-groupe-mo/brand/update/{{$editBrand['id']}}" method="post">
+                {{ method_field('PUT') }}
+                @csrf
+
+                <div>
+
+                    <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                        Informations générales
+                    </h2>
+
+                    <div class="row g-3">
+                        <div class="col-sm-12">
+                            <h5>Nom du marque</h5>
+                            <x-input type="text" class="form-control attention" name="name" placeholder="Nom du marque"
+                                     value="{{$editBrand['name']}}" required></x-input>
+                            <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le nom du marque a défini
+                                        l'URL d'accès à celle-ci, &uarr; &uarr; &uarr; <br>lors de l'enregistrement celle-ci est <u>définitive
+                                            lors de l'ajout et ne peut-être modifié après.</u></strong></i></p>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <h5>Visuel image principale</h5>
+                            <img class="up rounded-md shadow-md" src="{{$editBrand['src']}}" width="100px">
+                        </div>
+
+                        <div class="col-sm-5">
+                            <h5>Lien image principale</h5>
+                            <x-input type="text" class="form-control" name="src"
+                                     placeholder="URL image extérieure au site"
+                                     list="imageList" value="{{$editBrand['src']}}"
+                                     required>{{$editBrand['src']}}</x-input>
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && $directory == "brands")
+                                            <option
+                                                value="{{$image['path']}}">
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
+                        </div>
+
+                        <div class="col-sm-5">
+                            <h5>Description de l'image principale</h5>
+                            <x-input type="text" class="form-control" name="alt"
+                                     placeholder="Description de l'image principale"
+                                     value="{{$editBrand['alt']}}" required></x-input>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <h5>Description du marque</h5>
+                            <textarea type="textarea" class="form-control" name="description" id="editor2"
+                                      placeholder="Description du marque"
+                                      required
+                                      style="height: 350px; max-width: 1300px">{{$editBrand['description']}}</textarea>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-5">
+
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Données marque complémentaire
+                    </h2>
+
+                    <div class="row g-3">
+
+                        <div class="col-sm-6">
+                            <h5>Catégorie <i style="font-size: xx-small">(Facultatif)</i></h5>
+                            <x-input type="test" class="form-control" name="category"
+                                     placeholder="Catégorie"
+                                     value="{{$editBrand['category']}}"></x-input>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h5>Mériers <i style="font-size: xx-small">(Facultatif)</i>
+                            </h5>
+                            <x-input type="text" class="form-control" name="trade"
+                                     placeholder="Mériers"
+                                     value="{{$editBrand['trade']}}"></x-input>
+                        </div>
+
+                    <hr class="my-5">
+
+                    <p class="validation"><strong>Après tous changements</strong> dans les champs
+                        d'informations,<strong>cliquez
+                            sur
+                            "Mettre à jour"</strong>.</p>
+                    <x-button class="ml-3 btn-success" style="color: white">
+                        {{ __('Mettre à jour') }}
+                    </x-button>
+                </div>
+            </form>
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                <div class="container text-center">
+                    <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
+                    <form class="delete-brand" action="/bo-groupe-mo/brand/delete/{{$editBrand['id']}}"
+                          method="post">
+                        @method('DELETE')
+                        @csrf
+                        <x-button class="ml-3 btn btn-danger" type="submit"
+                                  style="color: white">{{ __('Supprimer') }}</x-button>
+                    </form>
+                </div>
+            @endif
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('brands-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
+
+            </div>
+
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
+    </section>
+</x-app-layout>

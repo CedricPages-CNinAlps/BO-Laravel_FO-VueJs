@@ -51,6 +51,7 @@ export default {
             articlesList: false,
             contentsList: false,
             productsList: false,
+            brandsList: false,
             servicesContactsList: false,
         },
     }),
@@ -117,6 +118,10 @@ export default {
             store.dispatch('content/storeProductsList', productsList)
             this.ready.productsList = true
         },
+        storeBrandsList(brandsList) {
+            store.dispatch('content/storeBrandsList', brandsList)
+            this.ready.brandsList = true
+        },
         storeServicesContactsList(servicesContactsList) {
             store.dispatch('content/storeServicesContactsList', servicesContactsList)
             this.ready.servicesContactsList = true
@@ -142,29 +147,31 @@ export default {
     mounted() {
         window._paq.push(['trackPageView'])
     },
-    created: async function () {
-        this.nbr.total = Object.keys(this.ready).length
+    created:
+        async function () {
+            this.nbr.total = Object.keys(this.ready).length
 
-        axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
-        axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-        axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
+            axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
+            axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
+            axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
 
-        await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
-        await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
+            axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
+            axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
 
-        await axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
-        await axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
-        await axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
+            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
+            await axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
+            await axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
 
-        await axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
-        await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
-        await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
+            await axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
+            await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
+            await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
 
-        await axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
-        await axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
+            await axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
+            await axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
 
-        await axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
-    },
+            await axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+        },
 }
 </script>
 
@@ -194,9 +201,10 @@ video {
 .top-button {
     border: solid 0.2rem;
     border-color: white !important;
+    margin-bottom: 50px;
 }
 
-a{
+a {
     color: inherit !important;
 }
 

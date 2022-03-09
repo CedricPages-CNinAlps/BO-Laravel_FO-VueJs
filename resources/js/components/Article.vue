@@ -1,16 +1,17 @@
 <template>
     <div class="article" itemscope itemtype="https://schema.org/Article">
-        <JumbotronArticle class="title-article" :article-title="article.name" :img="article.img" :alt="article.alt" itemprop="image"/>
+        <JumbotronArticle class="title-article" :article-title="selectArticle[0].name" :img="selectArticle[0].img"
+                          :alt="selectArticle[0].alt" itemprop="image"/>
 
         <v-container class="article">
             <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
-                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité </v-btn>
+                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité</v-btn>
             </router-link>
 
-            <section class="content-article" v-html="article.content" itemprop="text"></section>
+            <section class="content-article" v-html="selectArticle[0].content" itemprop="text"></section>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
-                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité </v-btn>
+                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité</v-btn>
             </router-link>
         </v-container>
     </div>
@@ -22,19 +23,31 @@ import store from "../stores/app";
 
 export default {
     name: 'Article',
-    components: { JumbotronArticle },
+    components: {JumbotronArticle},
+    data() {
+        return {
+            urlSEO: this.$attrs.urlSEO,
+        }
+    },
     created() {
-        this.article = this.$route.params.article
-
-        document.title = 'Groupe MO - ' + this.article.title
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.article.title )
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.article.title + ' : ' + this.article.abstract)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.article.title)
+        document.title = 'Groupe MO - ' + this.selectArticle[0].name
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
+    },
+    beforeUpdate() {
+            document.title = 'Groupe MO - ' + this.selectArticle[0].name
+            document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
+            document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
+            document.querySelector('meta[name="keywords"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
     },
     computed: {
         articlesList() {
             return store.getters['content/articlesList']
         },
+        selectArticle() {
+            return this.articlesList.filter(article => this.urlSEO === article.urlSEO)
+        }
     },
 }
 </script>

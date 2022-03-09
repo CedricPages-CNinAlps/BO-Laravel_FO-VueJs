@@ -1,0 +1,113 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Ajouter un nouveau marque') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="container text-center">
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+            <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('brands-manage') }}"
+               style="margin-bottom: 40px">Retour à la synthèse</a>
+
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle marque</h1>
+
+            <form class="newBrand" method="POST" action="{{ route('added-brand') }}">
+                @csrf
+                <div>
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Informations générales
+                    </h2>
+                    <div class="row g-3">
+                        <div class="col-sm-12">
+                            <x-label for="name" class="form-label">Nom de la marque</x-label>
+                            <x-input type="text" class="form-control attention" name="name" placeholder="Nom de la marque"
+                                     required></x-input>
+                            <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le nom de la marque défini
+                                        l'URL d'accès à celle-ci, &uarr; &uarr; &uarr; <br>elle est définitive une
+                                        fois l'enregistrement effectué</strong></i></p>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>
+                            <x-input type="text" class="form-control" name="src"
+                                     placeholder="URL image extérieure au site"
+                                     list="imageList" required></x-input>
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && $directory == "brands")
+                                            <option
+                                                value="{{$image['path']}}">
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <x-label for="alt" class="form-label">Description de l'image principale</x-label>
+                            <x-input type="text" class="form-control" name="alt"
+                                     placeholder="Description de l'image principale" required></x-input>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <x-label for="description" class="form-label">Description de la marque</x-label>
+                            <textarea type="textarea" id="editor2" class="form-control" name="description"
+                                      placeholder="Description de la marque" required
+                                      style="height: 350px; max-width: 1300px">
+                        </textarea>
+                        </div>
+                    </div>
+
+                    <hr class="my-5">
+
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Données marque complémentaire
+                    </h2>
+
+                    <div class="row g-3">
+
+                        <div class="col-sm-6">
+                            <x-label for="category" class="form-label">Catégorie <i
+                                    style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-input type="text" class="form-control" name="category"
+                                     placeholder="Catégorie"></x-input>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <x-label for="trade" class="form-label">Métiers <i
+                                    style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-input type="text" class="form-control" name="trade"
+                                     placeholder="Métiers"></x-input>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-5">
+
+                    <p class="validation"><strong>Pour confirmer la nouvelle marque, cliquez sur "Ajouter".</strong>
+                    </p>
+                    <x-button class="ml-3 btn-success" style="color: white">
+                        {{ __('Ajouter') }}
+                    </x-button>
+                </div>
+            </form>
+        @else
+            <div class="row g-3">
+                <div class="col-sm-12">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('brands-manage') }}"
+                       style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
+                </div>
+
+            </div>
+
+            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+        @endif
+    </section>
+
+</x-app-layout>

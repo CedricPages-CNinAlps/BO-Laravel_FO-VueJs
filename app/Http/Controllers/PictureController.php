@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -14,22 +15,22 @@ class PictureController extends Controller
     {
         $query = $request->all();
 
-        $pictures = Picture::orderBy('name','asc')
+        $pictures = Picture::orderBy('name', 'asc')
             ->when($request->queryDirectory, function ($query, $queryDirectory) {
-                return $query->where('path', 'like', '%/'.$queryDirectory.'/%');
+                return $query->where('path', 'like', '%/' . $queryDirectory . '/%');
             })
             ->when($request->queryName, function ($query, $queryName) {
-                return $query->where('name', 'like', '%'.$queryName.'%');
+                return $query->where('name', 'like', '%' . $queryName . '%');
             })
             ->when($request->queryDetail, function ($query, $queryDetail) {
-                return $query->where('detail', 'like', '%'.$queryDetail.'%');
+                return $query->where('detail', 'like', '%' . $queryDetail . '%');
             })
             ->paginate(5);
 
         $directoriesList = str_replace("public/assets/", "", Storage::directories('public/assets'));
         $directories = [];
 
-        foreach ($directoriesList as $v){
+        foreach ($directoriesList as $v) {
             $directories[$v] = ucfirst($v);
             switch ($directories[$v]) {
                 case 'Agencies':
@@ -53,6 +54,12 @@ class PictureController extends Controller
                 case 'Teams':
                     $directories[$v] = 'Equipes';
                     break;
+                case 'Brands':
+                    $directories[$v] = 'Marques';
+                    break;
+                case 'Qrcode':
+                    $directories[$v] = 'QR-Codes';
+                    break;
             }
         }
 
@@ -75,7 +82,7 @@ class PictureController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:2048',
         ]);
 
         $input = $request->all();
@@ -95,8 +102,18 @@ class PictureController extends Controller
             $image->name = $input['name'];
             $image->detail = $input['detail'];
             $image->image = $profileImage;
-            $image->path = "/"."$destinationPath" . "/" . "$profileImage";
+            $image->path = "/" . "$destinationPath" . "/" . "$profileImage";
             $image->save();
+
+            if ($directory === 'brands') {
+                $newBrand = new Brand();
+                $newBrand->name = $request->input('name');
+                $newBrand->urlBrand = $this->Url_Rewriting($newBrand->name);
+                $newBrand->description = $request->input('detail');
+                $newBrand->src = "/" . "$destinationPath" . "/" . "$profileImage";
+                $newBrand->alt = $request->input('detail');
+                $newBrand->save();
+            }
         }
 
         return redirect()->route('pictures.index')
@@ -151,5 +168,26 @@ class PictureController extends Controller
 
         return redirect()->route('pictures.index')
             ->with('success', 'Image supprimée avec succès');
+    }
+
+    public function Url_Rewriting($name)
+    {
+        // On supprime tous les caractères spéciaux en ne gardant que les alphanumériques :
+        $name = preg_replace('#[^0-9a-z]+#i', '-', $name);
+
+        // On supprime les accents
+        str_replace(
+            'ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ' . 'ìíîïÙÚÛÜùúûüÿÑñ',
+            'AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn',
+            $name
+        );
+
+        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
+        $name = strtolower(preg_replace('#[[:space:]]+#', '-', $name));
+
+        // On remplace les tirets multiples qui se suivent par un seul tiret
+        $name = preg_replace('#-{2,3}#', '-', $name);
+
+        return $name;
     }
 }

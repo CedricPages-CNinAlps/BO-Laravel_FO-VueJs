@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AgenceController;
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\BrandController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactSaveController;
@@ -272,6 +273,23 @@ Route::prefix('bo-groupe-mo')
                     ->name('delete-product');
             });
 
+        /* Routes BRAND */
+        Route::prefix('brand')
+            ->group(function () {
+                Route::get('manage', [BrandController::class, 'manageBrands'])
+                    ->name('brands-manage');
+                Route::get('add', [BrandController::class, 'create'])
+                    ->name('add-brand');
+                Route::post('add', [BrandController::class, 'show'])
+                    ->name('added-brand');
+                Route::get('edit/{id}', [BrandController::class, 'edit'])
+                    ->name('edit-brand');
+                Route::put('update/{id}', [BrandController::class, 'update']);
+                Route::get('show/{id}', [BrandController::class, 'view']);
+                Route::delete('delete/{id}', [BrandController::class, 'destroy'])
+                    ->name('delete-brand');
+            });
+
         /* Routes USERS */
         Route::prefix('user')
             ->group(function () {
@@ -337,11 +355,13 @@ Route::prefix('bo-groupe-mo')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
+//Route::post('/submit', [ContactController::class, 'submit']);
+
 Route::prefix('/')
     //->name('admin.')
     ->middleware(['auth'])
     ->group(function () {
-        Route::get('/', HomeController::class)->middleware(['auth'])->name('home');
+        Route::get('/', HomeController::class)->name('home');
 
         /* Routes d'appel des Controllers et de leurs fonctions */
         Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
@@ -357,14 +377,19 @@ Route::prefix('/')
         Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
         Route::get('/contentsList', [ContentController::class, 'index']);
         Route::get('/productsList', [ProductController::class, 'index']);
+        Route::get('/brandsList', [BrandController::class, 'index']);
         Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);
 
-//Route::get('/mail', function () {
-//    return view('templatesMails.contact');
-//});*
+//        Route::get('/mail-v1', function () {
+//            return view('templatesMails.contactMailV1');
+//        });
+//        Route::get('/mail-v2', function () {
+//            return view('templatesMails.contactMailV2');
+//        });
+
 
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');

@@ -1,0 +1,122 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Interface récapitulative des données marques') }}
+        </h2>
+    </x-slot>
+
+    <section class="container text-center">
+
+        <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
+            supprimer des informations.</p>
+
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+            <a class="btn btn-success add" role="button" type="button" href="{{ route('add-brand') }}">Nouvelle
+                marque</a>
+        @endif
+
+        <div class="table-manage">
+
+            {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
+            {{ Form::close() }}
+
+            {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Marque' ]) }}
+            {{ Form::text('queryDesciption', (isset($query) && isset($query['queryDesciption']) ? $query['queryDesciption'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Descriptions marque' ]) }}
+            {{ Form::text('queryCategorie', (isset($query) && isset($query['queryCategorie']) ? $query['queryCategorie'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Catégorie' ]) }}
+            {{ Form::text('queryMetiers', (isset($query) && isset($query['queryMetiers']) ? $query['queryMetiers'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Métiers' ]) }}
+
+            {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
+
+            <a href="{{ route('brands-manage') }}" class="btn btn-outline-secondary btn-sm">
+                <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
+            </a>
+
+            <h4 class="py-3">Nombre total de marques : {{ $countBrands }}</h4>
+
+            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <tr class="align-middle table-secondary text-center">
+                    <th>ID</th>
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                        <th>EDITER</th>
+                    @else
+                        <th>VOIR</th>
+                    @endif
+                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        <th>SUPPRIMER</th>
+                    @endif
+                    <th>Marque</th>
+                    <th>Url marque</th>
+                    <th>Description</th>
+                    <th>Image principale</th>
+                    <th>Description image principale</th>
+                    <th>Catégorie</th>
+                    <th>Métiers</th>
+                </tr>
+
+                @foreach ($brands as $brand)
+                    <tr class="align-top">
+                        <td class="text-center" style="width: 60px">{{$brand['id']}}</td>
+                        <td style="width: 60px">
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <a class="btn edit-header" role="button" type="button"
+                                   href="/bo-groupe-mo/brand/edit/{{$brand['id']}}">
+                                    @svg('images/pictos/edit.svg', '')
+                                </a>
+                            @else
+                                <a class="btn show-archive" role="button" type="button"
+                                   href="/bo-groupe-mo/brand/show/{{$brand['id']}}">
+                                    @svg('images/pictos/eye.svg', '')
+                                </a>
+                            @endif
+                        </td>
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                            <td style="width: 60px">
+                                <form class="delete-brand" action="/bo-groupe-mo/brand/delete/{{$brand['id']}}"
+                                      method="post">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button class="btn btn-lg" type="submit">
+                                        @svg('images/pictos/delete.svg', '')
+                                    </button>
+                                </form>
+                            </td>
+                        @endif
+                        <td>{{$brand['name']}}</td>
+                        <td>
+                            <a href="{{env('APP_URL')}}/nos-marques/{{$brand['urlBrand']}}" target="_blank">/{{$brand['urlBrand']}}</a>
+                        </td>
+                        <td>
+                            {{ str_limit(strip_tags($brand['description']), 150) }}
+                            @if (strlen(strip_tags($brand['description'])) > 150)
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    <br><a href="/bo-groupe-mo/brand/edit/{{$brand['id']}}"
+                                           class="btn btn-link btn-sm">Voir
+                                        plus</a>
+                                @else
+                                    <br><a href="/bo-groupe-mo/brand/show/{{$brand['id']}}"
+                                           class="btn btn-link btn-sm">Voir plus</a>
+                                @endif
+                            @endif
+                        </td>
+                        <td>{{$brand['src']}}
+                            <img src="{{$brand['src']}}" width="100px">
+                        </td>
+                        <td>{{$brand['alt']}}</td>
+                        <td>{{$brand['category']}}</td>
+                        <td>{{$brand['trade']}}</td>
+                    </tr>
+                @endforeach
+
+            </table>
+
+            @if(!empty($query))
+                {!!$brands->appends($query)->links()!!}
+            @else
+                {!! $brands->links() !!}
+            @endif
+
+        </div>
+
+    </section>
+
+</x-app-layout>

@@ -1,10 +1,10 @@
 <template>
     <v-container class="slider">
-        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background interval="2500">
+        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background interval="2500" elevation="8">
             <v-carousel-item v-for="product in products" :key="product.id" itemscope itemtype="https://schema.org/Product">
                 <div class="display-2" align="center" v-html="product.name" itemprop="name"></div>
 
-                <v-row>
+                <v-row style="align-content: center; align-items: center">
                     <v-col class="slider-image">
                         <router-link
                             itemprop="url"
@@ -19,15 +19,21 @@
                                 }
                             }"
                         >
-                            <v-img itemprop="image" contain :src="product.src" :alt="product.alt" max-height="300" align="center" />
+                            <v-img itemprop="image" contain :src="product.src" :alt="product.alt" max-height="280" align="center" />
                         </router-link>
                     </v-col>
 
                     <v-col class="slider-content" align="center">
                         <div class="display-1">
-                            <div class="title-slider" v-html="product.brand" itemprop="brand"></div>
+                            <div class="title-slider" v-html="product.brand" itemprop="brand" hidden></div>
+                            <v-img
+                                class="title-slider"
+                                v-for="brand in brandsList"
+                                :key="brand.id"
+                                v-if="brand.name === product.brand"
+                                center contain height="100" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
 <!--                            <div itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €</div>-->
-                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>
+<!--                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>-->
                         </div>
 
                         <router-link
@@ -60,6 +66,11 @@ export default {
     props: {
         products: Array,
     },
+    computed: {
+        brandsList() {
+            return store.getters['content/brandsList']
+        },
+    }
 }
 </script>
 

@@ -1,6 +1,6 @@
 <template>
     <div class="activity-bloc">
-        <v-card class="mx-auto" max-width="1200">
+        <v-card class="mx-auto" max-width="1200" elevation="8">
             <v-card-title>{{ titleActivity }}</v-card-title>
 
             <v-card-text class="body-1 grey--text text--darken-1" v-html="contentActivity"> </v-card-text>

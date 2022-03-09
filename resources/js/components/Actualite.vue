@@ -46,7 +46,7 @@ export default {
     name: 'Actualite',
     components: { BlocContent, BlocArticleSynthese, Jumbotron },
     data: () => ({
-        idPage: 4,
+        idPage: 5,
     }),
     computed: {
         jumbotronsList() {

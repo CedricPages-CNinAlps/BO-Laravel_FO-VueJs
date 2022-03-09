@@ -218,7 +218,26 @@
 <!-- Page Heading -->
     <header class="bg-gray-100 shadow">
         <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 mt-10">
-            {{ $header }}
+            <div class="row" style="align-items: center !important;">
+                <div class="feature col" style="display: flex;justify-content: flex-start;">
+                    {{ $header }}
+                </div>
+                <div class="feature col" style="display: flex;justify-content: flex-end;">
+                    <div class="row" style="align-items: center !important;">
+                        <div class="feature col" style="display: flex;justify-content: flex-end;">
+                            <p style="padding-top: 12px"><i>Statistiques du site :</i></p>
+                        </div>
+                        <div class="feature col" style="display: flex;justify-content: center;">
+                            <a href="https://matomo.groupe-mo.fr/" class="icon-link" target="_blank">
+                                <button type="button" class="btn btn-sm btn-outline-info">
+                                    @svg('images/pictos/matomo.svg', '')
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </header>
 
@@ -235,10 +254,10 @@
 </body>
 </html>
 
-<script
-    src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js"></script>
+{{--<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js"></script>--}}
+{{--<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js"></script>--}}
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-{{--<script src="/js/tinymce/tinymce.js"></script>--}}
+<script src="/js/tinymce/tinymce.js"></script>
 {{--<script src="/js/tinymce/axios.js"></script>--}}
 <script src="/js/editor.js"></script>
 
@@ -265,14 +284,14 @@
     <!-- FIN DU CODE CNIL -->
     /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
     _paq.push(["setDocumentTitle", "/" + document.title]);
-    _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr/*"]);
-    _paq.push(["setDoNotTrack", true]);
+    // _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr/*"]);
+    // _paq.push(["setDoNotTrack", true]);
     _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);
     (function () {
         var u = "//matomo.groupe-mo.fr/";
         _paq.push(['setTrackerUrl', u + 'matomo.php']);
-        _paq.push(['setSiteId', '1']);
+        _paq.push(['setSiteId', '4']);
         var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
         g.type = 'text/javascript';
         g.async = true;
@@ -280,5 +299,5 @@
         s.parentNode.insertBefore(g, s);
     })();
 </script>
-<noscript><p><img src="//matomo.groupe-mo.fr/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt=""/></p></noscript>
+<noscript><p><img src="//matomo.groupe-mo.fr/matomo.php?idsite=4&amp;rec=1" style="border:0;" alt=""/></p></noscript>
 <!-- End Matomo Code -->

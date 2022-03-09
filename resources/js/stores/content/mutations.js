@@ -26,5 +26,7 @@ export default {
     SET_SERVICES_CONTACTS_LIST: (state, servicesContactsList) => {
         state.servicesContactsList = servicesContactsList
     },
-
+    SET_BRANDS_LIST: (state, brandsList) => {
+        state.brandsList = brandsList
+    },
 }

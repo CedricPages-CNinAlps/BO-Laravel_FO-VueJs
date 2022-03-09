@@ -38,7 +38,7 @@
                             <x-label for="icon" class="form-label">Nom icon MDI</x-label>
                             <x-input type="text" class="form-control" name="icon" value="mdi-" required/>
                             <p><i>Lien pour chercher le nom (mdi-...) : <br><a
-                                        href="https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons">https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons</a></i>
+                                        href="https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons" target="_blank">https://vuetifyjs.com/en/features/icon-fonts/#material-design-icons</a></i>
                             </p>
                         </div>
 

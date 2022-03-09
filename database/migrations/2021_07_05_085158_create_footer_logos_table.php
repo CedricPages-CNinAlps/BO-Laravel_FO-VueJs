@@ -26,7 +26,7 @@ class CreateFooterLogosTable extends Migration
         Schema::create('footer_logos', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('footers_id')->unsigned();
-            $table->foreign('footers_id')->references('id')->on('footers')->onDelete('cascade');
+            $table->foreign('footers_id')->references('id')->on('footers')->onDelete('cascade')->onUpdate('cascade');
             $table->string('nameLogo')->nullable();
             $table->string('srcLogo')->nullable();
             $table->string('altLogo')->nullable();

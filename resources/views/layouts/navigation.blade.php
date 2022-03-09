@@ -61,7 +61,7 @@
                                        href="https://preprod.groupe-mo.fr/"
                                        target="_blank">
                                         <div style="height: 48px; width: 48px">@svg('images/pictos/web.svg', '')</div>
-                                        <div class="Account" style="padding: 4px">{{ __('Site public') }}</div>
+                                        <div class="Account" style="padding: 4px">{{ __('Site') }}</div>
                                     </a>
                                 </li>
 
@@ -128,6 +128,15 @@
                                        href="{{ route('posts-manage') }}">
                                         @svg('images/pictos/articles-manage.svg', '')
                                         <div class="Account" style="padding: 4px">{{ __('Articles') }}</div>
+                                    </a>
+                                </li>
+
+                                <!-- Nav Brands -->
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('brands-manage') }}">
+                                        @svg('images/pictos/brands-manage.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Marques') }}</div>
                                     </a>
                                 </li>
 

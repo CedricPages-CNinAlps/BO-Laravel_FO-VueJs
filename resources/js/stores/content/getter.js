@@ -7,5 +7,6 @@ export default {
     articlesList: state => state.articlesList,
     contentsList: state => state.contentsList,
     productsList: state => state.productsList,
+    brandsList: state => state.brandsList,
     servicesContactsList: state => state.servicesContactsList,
 }

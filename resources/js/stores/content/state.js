@@ -7,5 +7,6 @@ export default {
     articlesList: [],
     contentsList: [],
     productsList: [],
+    brandsList: [],
     servicesContactsList: []
 }

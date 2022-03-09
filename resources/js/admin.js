@@ -18,6 +18,8 @@ window.axios.defaults.headers.common = {
     'X-CSRF-TOKEN' : document.querySelector('meta[name="csrf-token"]').getAttribute('content')
 };
 
+// export const EventBus = new Vue();
+
 Vue.use(VueRouter)
 Vue.use(Vuex)
 Vue.use(Vuetify)
@@ -32,9 +34,12 @@ const router = new VueRouter({
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
         {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact', props: true},
         {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
-        {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/actualite/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
+        {path: '/catalogue', component: require('./components/Catalogue.vue').default, name: 'catalogue'},
         {path: '/catalogue/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
+        {path: '/nos-marques', component: require('./components/NosMarques.vue').default, name: 'nos-marques'},
+        {path: '/nos-marques/:urlBrand', component: require('./components/Marque.vue').default, name: 'marque', props: true},
+        {path: '/nos-marques/:urlBrand/:urlProduct', component: require('./components/ProduitFromMarque.vue').default, name: 'produitMarque', props: true},
         {path: '*', redirect: '/'},
     ],
 })
@@ -45,9 +50,9 @@ require("vue-matomo")
 Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL,
-    siteId: 1,
-    trackerFileName: 'matomo',
-    trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
+    // siteId: 1,
+    // trackerFileName: 'matomo',
+    // trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
     router: router,
     enableLinkTracking: true,
     requireConsent: false,

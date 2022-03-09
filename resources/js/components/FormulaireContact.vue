@@ -26,7 +26,6 @@
                     <label for="company">Société</label>
                     <v-text-field
                         type="text"
-
                         name="company"
                         id="company"
                         v-model="fields.company"
@@ -54,7 +53,6 @@
                             <label for="firstname">Prénom</label>
                             <v-text-field
                                 type="text"
-
                                 name="firstname"
                                 id="firstname"
                                 v-model="fields.firstname"
@@ -72,7 +70,6 @@
                             <label for="lastname">Nom</label>
                             <v-text-field
                                 type="text"
-
                                 name="lastname"
                                 id="lastname"
                                 v-model="fields.lastname"
@@ -103,13 +100,12 @@
                             <label for="mobilePhone">Téléphone</label>
                             <v-text-field
                                 type="text"
-
                                 name="mobilePhone"
                                 id="mobilePhone"
                                 v-model="fields.mobilePhone"
                                 :rules="phoneRules"
-                                :counter="10"
-                                maxlength="10"
+                                :counter="20"
+                                maxlength="20"
                                 clearable
                                 required
                             />
@@ -138,7 +134,7 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="8" v-show="fields.agences!=serviceWeb">
+                    <v-col cols="12" md="8" v-show="fields.agences != serviceWeb">
                         <div class="form-group">
                             <label for="service">Quel service ?</label>
                             <v-select name="service" id="service"
@@ -270,7 +266,7 @@ export default {
     data: () => ({
         serviceWeb: process.env.MIX_WEB,
         action: '/submit',
-        idPage: 6,
+        idPage: 7,
         valid: true,
         checkbox: false,
         gender: ['Mme', 'M.'],
