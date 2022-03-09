@@ -59,29 +59,64 @@
         </v-container>
 
         <LightJumbotron :sub-title="'Nos produits '+ selectBrand[0].name"/>
+<!--        <v-row align="center" justify="center">-->
+<!--            <v-col cols="4">-->
+<!--                <label><i>Filtrer par catégories :</i></label>-->
+<!--                <v-autocomplete-->
+<!--                    v-model="selectedCategory"-->
+<!--                    :items="selectCategory"-->
+<!--                    dense-->
+<!--                ></v-autocomplete>-->
+<!--            </v-col>-->
+
+<!--            <v-col cols="4">-->
+<!--                <label><i>Filtrer par métiers :</i></label>-->
+<!--                <v-autocomplete-->
+<!--                    v-model="selectedTrade"-->
+<!--                    :items="selectTrade"-->
+<!--                    dense-->
+<!--                ></v-autocomplete>-->
+<!--            </v-col>-->
+<!--        </v-row>-->
         <v-row align="center" justify="center">
             <v-col cols="4">
                 <label><i>Filtrer par catégories :</i></label>
                 <v-autocomplete
-                    v-model="selectedCategory"
-                    :items="selectCategory"
-                    dense
+                    v-model="categorySelectValue"
+                    :items="optionsCategories"
+                    placeholder="Écrivez ou sélectionnez une catégorie"
+                        auto-select-first
+                        dense
+                        eager
+                        color="green darken-3"
+                        clearable
                 ></v-autocomplete>
             </v-col>
 
             <v-col cols="4">
                 <label><i>Filtrer par métiers :</i></label>
                 <v-autocomplete
-                    v-model="selectedTrade"
-                    :items="selectTrade"
-                    dense
+                    v-model="tradeSelectValue"
+                    :items="optionsTrades"
+                    placeholder="Écrivez ou sélectionnez un métier"
+                        auto-select-first
+                        dense
+                        eager
+                        color="green darken-3"
+                        clearable
                 ></v-autocomplete>
             </v-col>
         </v-row>
 
         <v-container class="section-produits">
+<!--            <BlocProduitFromMarque class="products"-->
+<!--                                   v-for="product in productsFilter"-->
+<!--                                   :key="product.id"-->
+<!--                                   v-show="product.brand === selectBrand[0].name"-->
+<!--                                   :urlBrand=selectBrand[0].urlBrand-->
+<!--                                   :product="product"/>-->
             <BlocProduitFromMarque class="products"
-                                   v-for="product in productsFilter"
+                                   v-for="product in filterProducts"
                                    :key="product.id"
                                    v-show="product.brand === selectBrand[0].name"
                                    :urlBrand=selectBrand[0].urlBrand
@@ -108,15 +143,137 @@ export default {
     components: {JumbotronBrand, LightJumbotron, BlocProduitFromMarque},
     data() {
         return {
-            selectedCategory: 'Toutes',
-            selectedTrade: 'Tous',
+            // selectedCategory: 'Toutes',
+            // selectedTrade: 'Tous',
             brandUrl: this.$attrs.urlBrand,
+            categorySelectValue: null,
+            tradeSelectValue: null,
+            optionsCategories: [],
+            defaultCategories: 'Pas de catégories disponible',
+            optionsTrades: [],
+            defaultTrades: 'Pas de métiers disponible',
+            filterProducts: [],
         }
     },
     props: {
         serv: String,
         obj: Array,
         msg: String,
+    },
+    watch: {
+        categorySelectValue: function (newVal, oldVal) {
+            if (newVal !== oldVal) {
+                this.generateTradesOptions()
+                this.hydrateProductsFilter()
+            }
+        },
+        tradeSelectValue: function (newVal, oldVal) {
+            if (newVal !== oldVal) {
+                this.generateCategoriesOptions()
+                this.hydrateProductsFilter()
+            }
+        },
+        productsList: function (newVal, oldVal) {
+            this.generateCategoriesOptions()
+            this.generateTradesOptions()
+            this.hydrateProductsFilter()
+        }
+    },
+    methods: {
+        generateCategoriesOptions() {
+            this.optionsCategories = []
+            let categories = []
+            this.productsList.filter(product => {
+                if (product.category !== null && ([product.trade].toString().includes(this.tradeSelectValue) || this.tradeSelectValue === this.defaultTrades) && product.brand === this.selectBrand[0].name) {
+                    return categories.push([product.category].toString().split(','))
+                } else if (product.category !== null && this.tradeSelectValue === null && product.brand === this.selectBrand[0].name) {
+                    return categories.push([product.category].toString().split(','))
+                }
+            })
+            if (categories.length > 0) {
+                this.optionsCategories = categories.flat()
+            } else this.optionsCategories = this.defaultCategories
+        },
+        generateTradesOptions() {
+            this.optionsTrades = []
+            let trades = []
+            this.productsList.filter(product => {
+                if (product.trade !== null && ([product.category].toString().includes(this.categorySelectValue) || this.categorySelectValue === this.defaultCategories) && product.brand === this.selectBrand[0].name) {
+                    return trades.push([product.trade].toString().split(','))
+                } else if (product.trade !== null && this.categorySelectValue === null && product.brand === this.selectBrand[0].name) {
+                    return trades.push([product.trade].toString().split(','))
+                }
+            })
+            if (trades.length > 0) {
+                this.optionsTrades = trades.flat()
+            } else this.optionsTrades = this.defaultTrades
+        },
+        hydrateProductsFilter() {
+            this.filterProducts = []
+                if (this.categorySelectValue === null || this.categorySelectValue === this.defaultCategories) {  // this.categorySelectValue === 'Toutes'
+                    if (this.tradeSelectValue === null || this.tradeSelectValue === this.defaultTrades) { // this.tradeSelectValue === 'Tous'
+                        this.filterProducts = this.productsList
+                    } else this.filterProducts = this.productsList
+                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
+                } else {
+                    if (this.tradeSelectValue === null || this.tradeSelectValue === this.defaultTrades) { // this.tradeSelectValue === 'Tous'
+                        this.filterProducts = this.productsList
+                            .filter(product => [product.category].toString().includes(this.categorySelectValue))
+                    } else this.filterProducts = this.productsList
+                        .filter(product => [product.category].toString().includes(this.categorySelectValue))
+                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
+                }
+            }
+        },
+    computed: {
+        productsList() {
+            return store.getters['content/productsList']
+        },
+        brandsList() {
+            return store.getters['content/brandsList']
+        },
+        selectBrand() {
+            return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
+        },
+        // selectCategory() {
+        //     let categoryFiltre = ['Toutes']
+        //     this.productsList.filter(product => {
+        //         if (product.brand === this.selectBrand[0].name && product.category !== null) {
+        //             return categoryFiltre.push([product.category].toString().split(','))
+        //         }
+        //     })
+        //     return categoryFiltre.flat()
+        // },
+        // selectTrade() {
+        //     let tradeFiltre = ['Tous']
+        //     this.productsList.filter(product => {
+        //         if (product.brand === this.selectBrand[0].name && product.trade !== null) {
+        //             tradeFiltre.push([product.trade].toString().split(','))
+        //         }
+        //     })
+        //     return tradeFiltre.flat()
+        // },
+        // productsFilter() {
+        //     if (this.selectedCategory !== 'Toutes') {
+        //
+        //         if (this.selectedTrade !== 'Tous') {
+        //             return this.productsList
+        //                 .filter(
+        //                     productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory))
+        //                 .filter(
+        //                     productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
+        //                 )
+        //         }
+        //
+        //         return this.productsList.filter(
+        //             productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
+        //         )
+        //     } else if (this.selectedTrade !== 'Tous') {
+        //         return this.productsList.filter(
+        //             productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
+        //         )
+        //     } else return this.productsList
+        // },
     },
     created() {
         document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
@@ -130,55 +287,12 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque ' + this.selectBrand[0].name)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name + ',' + this.selectBrand[0].name)
     },
-    computed: {
-        productsList() {
-            return store.getters['content/productsList']
-        },
-        brandsList() {
-            return store.getters['content/brandsList']
-        },
-        selectBrand() {
-            return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
-        },
-        selectCategory() {
-            let categoryFiltre = ['Toutes']
-            this.productsList.filter(product => {
-                if (product.brand === this.selectBrand[0].name) {
-                    return categoryFiltre.push([product.category].toString().split(','))
-                }
-            })
-            return categoryFiltre.flat()
-        },
-        selectTrade() {
-            let tradeFiltre = ['Tous']
-            this.productsList.filter(product => {
-                if (product.brand === this.selectBrand[0].name) {
-                    tradeFiltre.push([product.trade].toString().split(','))
-                }
-            })
-            return tradeFiltre.flat()
-        },
-        productsFilter() {
-            if (this.selectedCategory !== 'Toutes') {
-
-                if (this.selectedTrade !== 'Tous') {
-                    return this.productsList
-                        .filter(
-                            productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory))
-                        .filter(
-                            productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
-                        )
-                }
-
-                return this.productsList.filter(
-                    productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
-                )
-            } else if (this.selectedTrade !== 'Tous') {
-                return this.productsList.filter(
-                    productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
-                )
-            } else return this.productsList
-        },
+    mounted() {
+        if (0 !== this.productsList.length) {
+            this.generateCategoriesOptions()
+            this.generateTradesOptions()
+            this.hydrateProductsFilter()
+        }
     },
 }
 </script>

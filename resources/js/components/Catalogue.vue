@@ -145,8 +145,11 @@ export default {
         categorySelectValue: null,
         tradeSelectValue: null,
         optionsBrands: ['Toutes'],
+        defaultBrands: 'Pas de marques disponible',
         optionsCategories: ['Toutes'],
+        defaultCategories: 'Pas de catégories disponible',
         optionsTrades: ['Tous'],
+        defaultTrades: 'Pas de métiers disponible',
         filterProducts: [],
     }),
     watch: {
