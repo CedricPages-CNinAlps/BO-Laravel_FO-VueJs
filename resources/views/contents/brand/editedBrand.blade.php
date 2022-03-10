@@ -34,22 +34,22 @@
                         <p class="up rounded-md shadow-md">{{ $updateBrand['name'] }}</p>
                     </div>
 
-                    <div class="col-sm-12">
-                        <h3>URL de la page marque</h3>
-                        <p class="up rounded-md shadow-md">/nos-marques/{{ $updateBrand['urlbrand'] }}</p>
-                    </div>
-
-                    <div class="col-sm-12">
-                        <h3>Lien image principale</h3>
-                        <p class="up rounded-md shadow-md">{{ $updateBrand['src'] }}</p>
-                    </div>
-
                     <div class="col-sm-6">
+                        <h3>URL de la page marque</h3>
+                        <p class="up rounded-md shadow-md">/nos-marques/{{ $updateBrand['urlBrand'] }}</p>
+                    </div>
+
+                    <div class="col-sm-12">
                         <h3>Description de l'image principale</h3>
                         <p class="up rounded-md shadow-md">{{ $updateBrand['alt'] }}</p>
                     </div>
 
                     <div class="col-sm-6">
+                        <h3>Lien image principale</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateBrand['src'] }}</p>
+                    </div>
+
+                    <div class="col-sm-6" align="center">
                         <h3>Visuel image principale</h3>
                         <img class="up rounded-md shadow-md" src="{{ $updateBrand['src'] }}">
                     </div>

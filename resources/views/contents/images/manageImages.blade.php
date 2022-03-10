@@ -13,11 +13,13 @@
 
             @if(Auth::user()->role !== env('USER_READER'))
                 <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
-                    image</a>
-                <a class="btn btn-warning" role="button" type="button" href="https://compressjpeg.com/">Outil de
+                    image (Max 1 Mo)</a>
+                <a class="btn btn-warning add" role="button" type="button" href="https://compressjpeg.com/" target="_blank">Outil de
                     compression
-                    d'image</a>
-
+                    d'image (1)</a>
+                <a class="btn btn-warning add" role="button" type="button" href="https://www.websiteplanet.com/fr/webtools/imagecompressor/#:~:text=Le%20Compresseur%20PNG%2FJPG%20est,cela%20affecte%20%C3%A9galement%20la%20qualit%C3%A9." target="_blank">Outil de
+                    compression
+                    d'image (2)</a>
                 @if ($message = Session::get('success'))
                     <div class="alert alert-success">
                         <p>{{ $message }}</p>
@@ -79,7 +81,7 @@
                                 </td>
                             @endif
                             <td>{{ $pic->created_at }}</td>
-                            <td>
+                            <td align="center">
                                 <div>Lien : {{$pic->path}}</div>
                                 <div><img src="{{$pic->path}}" width="100px"></div>
                             </td>

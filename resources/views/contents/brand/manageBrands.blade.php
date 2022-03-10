@@ -98,7 +98,7 @@
                                 @endif
                             @endif
                         </td>
-                        <td>{{$brand['src']}}
+                        <td align="center">{{$brand['src']}}
                             <img src="{{$brand['src']}}" width="100px">
                         </td>
                         <td>{{$brand['alt']}}</td>

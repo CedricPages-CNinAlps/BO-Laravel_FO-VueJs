@@ -82,7 +82,7 @@ class PictureController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg|max:2048',
         ]);
 
         $input = $request->all();
@@ -105,7 +105,7 @@ class PictureController extends Controller
             $image->path = "/" . "$destinationPath" . "/" . "$profileImage";
             $image->save();
 
-            if ($directory === 'brands') {
+            if ($directory === 'brands' && !Brand::where('name',$input['name'])->exists()) {
                 $newBrand = new Brand();
                 $newBrand->name = $request->input('name');
                 $newBrand->urlBrand = $this->Url_Rewriting($newBrand->name);

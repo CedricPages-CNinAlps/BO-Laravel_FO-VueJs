@@ -121,7 +121,7 @@
                                 @endif
                             @endif
                         </td>
-                        <td>{{$product['src']}}
+                        <td align="center">{{$product['src']}}
                             <img src="{{$product['src']}}" width="100px">
                         </td>
                         <td>{{$product['alt']}}</td>
@@ -131,7 +131,7 @@
                         <td>{{$product['certification']}}</td>
 
                         @for($i = 1; $i <= 4; $i++)
-                            <td>{{$product['src'.$i]}}
+                            <td align="center">{{$product['src'.$i]}}
                                 <img src="{{$product['src'.$i]}}" width="100px">
                             </td>
                             <td>{{$product['alt'.$i]}}</td>

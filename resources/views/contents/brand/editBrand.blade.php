@@ -31,7 +31,8 @@
                             <x-input type="text" class="form-control attention" name="name" placeholder="Nom du marque"
                                      value="{{$editBrand['name']}}" required></x-input>
                             <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le nom du marque a défini
-                                        l'URL d'accès à celle-ci, &uarr; &uarr; &uarr; <br>lors de l'enregistrement celle-ci est <u>définitive
+                                        l'URL d'accès à celle-ci, &uarr; &uarr; &uarr; <br>lors de l'enregistrement
+                                        celle-ci est <u>définitive
                                             lors de l'ajout et ne peut-être modifié après.</u></strong></i></p>
                         </div>
 
@@ -86,29 +87,32 @@
                     <div class="row g-3">
 
                         <div class="col-sm-6">
-                            <h5>Catégorie <i style="font-size: xx-small">(Facultatif)</i></h5>
+                            <h5>Catégories, <u style="font-size: small">séparer par des ',' et sans espace</u><i style="font-size: xx-small"> (Facultatif)</i></h5>
                             <x-input type="test" class="form-control" name="category"
                                      placeholder="Catégorie"
                                      value="{{$editBrand['category']}}"></x-input>
                         </div>
 
                         <div class="col-sm-6">
-                            <h5>Mériers <i style="font-size: xx-small">(Facultatif)</i>
+                            <h5>Mériers, <u style="font-size: small">séparer par des ',' et sans espace</u><i style="font-size: xx-small"> (Facultatif)</i>
                             </h5>
                             <x-input type="text" class="form-control" name="trade"
                                      placeholder="Mériers"
                                      value="{{$editBrand['trade']}}"></x-input>
                         </div>
 
-                    <hr class="my-5">
+                        <hr class="my-5">
 
-                    <p class="validation"><strong>Après tous changements</strong> dans les champs
-                        d'informations,<strong>cliquez
-                            sur
-                            "Mettre à jour"</strong>.</p>
-                    <x-button class="ml-3 btn-success" style="color: white">
-                        {{ __('Mettre à jour') }}
-                    </x-button>
+                        <div class="container text-center">
+                        <p class="validation"><strong>Après tous changements</strong> dans les champs
+                            d'informations,<strong>cliquez
+                                sur
+                                "Mettre à jour"</strong>.</p>
+                        <x-button class="ml-3 btn-success" style="color: white">
+                            {{ __('Mettre à jour') }}
+                        </x-button>
+                        </div>
+                    </div>
                 </div>
             </form>
             @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))

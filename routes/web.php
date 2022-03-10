@@ -390,7 +390,6 @@ Route::prefix('/')
 //            return view('templatesMails.contactMailV2');
 //        });
 
-
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');
     });

@@ -222,20 +222,29 @@
                 <div class="feature col" style="display: flex;justify-content: flex-start;">
                     {{ $header }}
                 </div>
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
                 <div class="feature col" style="display: flex;justify-content: flex-end;">
                     <div class="row" style="align-items: center !important;">
                         <div class="feature col" style="display: flex;justify-content: flex-end;">
                             <p style="padding-top: 12px"><i>Statistiques du site :</i></p>
                         </div>
-                        <div class="feature col" style="display: flex;justify-content: center;">
-                            <a href="https://matomo.groupe-mo.fr/" class="icon-link" target="_blank">
+                        <div class="feature col" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <a href="https://matomo.groupe-mo.fr/" class="icon-link" target="_blank" style="margin-bottom: 5px">
                                 <button type="button" class="btn btn-sm btn-outline-info">
                                     @svg('images/pictos/matomo.svg', '')
                                 </button>
                             </a>
+                            @if(Auth::user()->role !== env('USER_COMMERCE'))
+                            <a href="https://login.qr-code-generator.com/?lang=fr" class="icon-link" target="_blank">
+                                <button type="button" class="btn btn-sm btn-outline-info">
+                                    @svg('images/pictos/qr-code-generator.svg', '')
+                                </button>
+                            </a>
+                            @endif
                         </div>
                     </div>
                 </div>
+                @endif
             </div>
 
         </div>

@@ -72,15 +72,15 @@
                     <div class="row g-3">
 
                         <div class="col-sm-6">
-                            <x-label for="category" class="form-label">Catégorie <i
-                                    style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-label for="category" class="form-label">Catégories, <u style="font-size: small">séparer par des ',' et sans espace</u><i
+                                    style="font-size: xx-small"> (Facultatif)</i></x-label>
                             <x-input type="text" class="form-control" name="category"
                                      placeholder="Catégorie"></x-input>
                         </div>
 
                         <div class="col-sm-6">
-                            <x-label for="trade" class="form-label">Métiers <i
-                                    style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-label for="trade" class="form-label">Métiers, <u style="font-size: small">séparer par des ',' et sans espace</u><i
+                                    style="font-size: xx-small"> (Facultatif)</i></x-label>
                             <x-input type="text" class="form-control" name="trade"
                                      placeholder="Métiers"></x-input>
                         </div>

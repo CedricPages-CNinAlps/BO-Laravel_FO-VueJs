@@ -77,7 +77,7 @@
                                 </td>
                             @endif
                             <td>{{ $video->created_at }}</td>
-                            <td>
+                            <td align="center">
                                 <div>Lien : {{$video->path}}</div>
                                 <video controls width="150px" controlsList="nodownload">
                                     <source src="{{$video->path}}" type="video/mp4">
