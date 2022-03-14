@@ -12,7 +12,7 @@
             }"
              >
             <v-card class="brand-bloc" height="180" width="200" elevation="8">
-                <v-img contain :src="brand.src" :alt="brand.alt" style="width: 150px !important;"></v-img>
+                <v-img contain :src="brand.src" :alt="brand.alt" style="width: 150px !important; max-height: 150px" ></v-img>
             </v-card>
         </router-link>
     </div>
@@ -25,9 +25,6 @@ export default {
     props: {
         brand: Object,
     },
-    data: () => ({
-        name: ''
-    }),
 }
 </script>
 
@@ -46,62 +43,10 @@ export default {
         background-color: #079e39;
     }
 
-    .title-brand {
-        height: 150px;
-        text-align: center;
-        display: flex;
-        justify-content: center;
-    }
-
-    .rating {
-        justify-content: center;
-    }
-
-    .brand {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .description {
-        justify-content: center;
-        text-align: justify;
-        height: 155px;
-        padding-right: 10px;
-    }
-
-    .button-brand {
-        display: flex;
-        justify-content: center;
-        padding-bottom: 20px;
-    }
-
-
     @media only screen and (min-width: 800px) {
         .brand-bloc {
             max-width: 350px !important;
         }
-    }
-
-    .scroller {
-        height: 100px;
-        overflow-y: auto;
-        scroll-behavior: auto;
-    }
-
-    #style::-webkit-scrollbar-track {
-        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
-        border-radius: 10px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar {
-        width: 3px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        background-color: #079e39;
     }
 }
 </style>

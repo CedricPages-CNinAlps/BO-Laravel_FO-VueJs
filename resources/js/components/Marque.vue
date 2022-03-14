@@ -34,22 +34,37 @@
         </v-container>
 
         <div class="demandeInformation">
-            <v-card-actions class="button-contact" style="max-width: 344px !important;">
-                <router-link class="detail" :to="{
+                <v-card-actions class="button-contact" style="max-width: 600px !important;">
+                <v-row align="center" justify="center">
+                    <v-col cols="12" align="center">
+                        <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
+                               style="width: 250px !important;"></v-img>
+                    </v-col>
+                    <br>
+                    <v-col cols="6" align="center">
+                        <router-link class="detail" :to="{
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
                         obj: 'Demande d\'information pour la marque ' + selectBrand[0].name + '.',
                         msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + selectBrand[0].name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
-                    <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
-                           style="width: 250px !important;"></v-img>
-                    <br>
-                    <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
-                        Demande d'information
-                    </v-btn>
-                </router-link>
-            </v-card-actions>
+                            <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
+                                Demande d'information
+                            </v-btn>
+                        </router-link>
+                    </v-col>
+                    <v-col cols="6" align="center">
+                        <router-link class="detail"
+                                     :to="{name: 'catalogue', params: {brandParamSelectValue: selectBrand[0].name}}"
+                                     @click.native="$scrollToTop">
+                            <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
+                                Voir les produits
+                            </v-btn>
+                        </router-link>
+                    </v-col>
+            </v-row>
+                            </v-card-actions>
         </div>
 
         <v-container>
@@ -58,76 +73,52 @@
             </router-link>
         </v-container>
 
-        <LightJumbotron :sub-title="'Nos produits '+ selectBrand[0].name"/>
-<!--        <v-row align="center" justify="center">-->
-<!--            <v-col cols="4">-->
-<!--                <label><i>Filtrer par catégories :</i></label>-->
-<!--                <v-autocomplete-->
-<!--                    v-model="selectedCategory"-->
-<!--                    :items="selectCategory"-->
-<!--                    dense-->
-<!--                ></v-autocomplete>-->
-<!--            </v-col>-->
+        <!--            <LightJumbotron :sub-title="'Nos produits '+ selectBrand[0].name"/>-->
 
-<!--            <v-col cols="4">-->
-<!--                <label><i>Filtrer par métiers :</i></label>-->
-<!--                <v-autocomplete-->
-<!--                    v-model="selectedTrade"-->
-<!--                    :items="selectTrade"-->
-<!--                    dense-->
-<!--                ></v-autocomplete>-->
-<!--            </v-col>-->
-<!--        </v-row>-->
-        <v-row align="center" justify="center">
-            <v-col cols="4">
-                <label><i>Filtrer par catégories :</i></label>
-                <v-autocomplete
-                    v-model="categorySelectValue"
-                    :items="optionsCategories"
-                    placeholder="Écrivez ou sélectionnez une catégorie"
-                        auto-select-first
-                        dense
-                        eager
-                        color="green darken-3"
-                        clearable
-                ></v-autocomplete>
-            </v-col>
+        <!--            <v-row align="center" justify="center">-->
+        <!--                <v-col cols="4">-->
+        <!--                    <label><i>Filtrer par catégories :</i></label>-->
+        <!--                    <v-autocomplete-->
+        <!--                        v-model="categorySelectValue"-->
+        <!--                        :items="optionsCategories"-->
+        <!--                        placeholder="Écrivez ou sélectionnez une catégorie"-->
+        <!--                        auto-select-first-->
+        <!--                        dense-->
+        <!--                        eager-->
+        <!--                        color="green darken-3"-->
+        <!--                        clearable-->
+        <!--                    ></v-autocomplete>-->
+        <!--                </v-col>-->
 
-            <v-col cols="4">
-                <label><i>Filtrer par métiers :</i></label>
-                <v-autocomplete
-                    v-model="tradeSelectValue"
-                    :items="optionsTrades"
-                    placeholder="Écrivez ou sélectionnez un métier"
-                        auto-select-first
-                        dense
-                        eager
-                        color="green darken-3"
-                        clearable
-                ></v-autocomplete>
-            </v-col>
-        </v-row>
+        <!--                <v-col cols="4">-->
+        <!--                    <label><i>Filtrer par métiers :</i></label>-->
+        <!--                    <v-autocomplete-->
+        <!--                        v-model="tradeSelectValue"-->
+        <!--                        :items="optionsTrades"-->
+        <!--                        placeholder="Écrivez ou sélectionnez un métier"-->
+        <!--                        auto-select-first-->
+        <!--                        dense-->
+        <!--                        eager-->
+        <!--                        color="green darken-3"-->
+        <!--                        clearable-->
+        <!--                    ></v-autocomplete>-->
+        <!--                </v-col>-->
+        <!--            </v-row>-->
 
-        <v-container class="section-produits">
-<!--            <BlocProduitFromMarque class="products"-->
-<!--                                   v-for="product in productsFilter"-->
-<!--                                   :key="product.id"-->
-<!--                                   v-show="product.brand === selectBrand[0].name"-->
-<!--                                   :urlBrand=selectBrand[0].urlBrand-->
-<!--                                   :product="product"/>-->
-            <BlocProduitFromMarque class="products"
-                                   v-for="product in filterProducts"
-                                   :key="product.id"
-                                   v-show="product.brand === selectBrand[0].name"
-                                   :urlBrand=selectBrand[0].urlBrand
-                                   :product="product"/>
-        </v-container>
+        <!--            <v-container class="section-produits">-->
+        <!--                <BlocProduitFromMarque class="products"-->
+        <!--                                       v-for="product in filterProducts"-->
+        <!--                                       :key="product.id"-->
+        <!--                                       v-show="product.brand === selectBrand[0].name"-->
+        <!--                                       :urlBrand=selectBrand[0].urlBrand-->
+        <!--                                       :product="product"/>-->
+        <!--            </v-container>-->
 
-        <v-container>
-            <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
-                <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
-            </router-link>
-        </v-container>
+        <!--            <v-container>-->
+        <!--                <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">-->
+        <!--                    <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>-->
+        <!--                </router-link>-->
+        <!--            </v-container>-->
 
     </div>
 </template>
@@ -143,11 +134,10 @@ export default {
     components: {JumbotronBrand, LightJumbotron, BlocProduitFromMarque},
     data() {
         return {
-            // selectedCategory: 'Toutes',
-            // selectedTrade: 'Tous',
             brandUrl: this.$attrs.urlBrand,
             categorySelectValue: null,
             tradeSelectValue: null,
+            brandParamSelectValue: null,
             optionsCategories: [],
             defaultCategories: 'Pas de catégories disponible',
             optionsTrades: [],
@@ -192,7 +182,7 @@ export default {
             })
             if (categories.length > 0) {
                 this.optionsCategories = categories.flat()
-            } else this.optionsCategories = this.defaultCategories
+            } else this.optionsCategories = [this.defaultCategories]
         },
         generateTradesOptions() {
             this.optionsTrades = []
@@ -206,25 +196,25 @@ export default {
             })
             if (trades.length > 0) {
                 this.optionsTrades = trades.flat()
-            } else this.optionsTrades = this.defaultTrades
+            } else this.optionsTrades = [this.defaultTrades]
         },
         hydrateProductsFilter() {
             this.filterProducts = []
-                if (this.categorySelectValue === null || this.categorySelectValue === this.defaultCategories) {  // this.categorySelectValue === 'Toutes'
-                    if (this.tradeSelectValue === null || this.tradeSelectValue === this.defaultTrades) { // this.tradeSelectValue === 'Tous'
-                        this.filterProducts = this.productsList
-                    } else this.filterProducts = this.productsList
-                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
-                } else {
-                    if (this.tradeSelectValue === null || this.tradeSelectValue === this.defaultTrades) { // this.tradeSelectValue === 'Tous'
-                        this.filterProducts = this.productsList
-                            .filter(product => [product.category].toString().includes(this.categorySelectValue))
-                    } else this.filterProducts = this.productsList
+            if (this.categorySelectValue === null || this.categorySelectValue === this.defaultCategories) {  // this.categorySelectValue === 'Toutes'
+                if (this.tradeSelectValue === null || this.tradeSelectValue === this.defaultTrades) { // this.tradeSelectValue === 'Tous'
+                    this.filterProducts = this.productsList
+                } else this.filterProducts = this.productsList
+                    .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
+            } else {
+                if (this.tradeSelectValue === null || this.tradeSelectValue === this.defaultTrades) { // this.tradeSelectValue === 'Tous'
+                    this.filterProducts = this.productsList
                         .filter(product => [product.category].toString().includes(this.categorySelectValue))
-                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
-                }
+                } else this.filterProducts = this.productsList
+                    .filter(product => [product.category].toString().includes(this.categorySelectValue))
+                    .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
             }
-        },
+        }
+    },
     computed: {
         productsList() {
             return store.getters['content/productsList']

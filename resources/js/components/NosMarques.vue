@@ -98,7 +98,7 @@ import BlocMarque from './subcomponents/BlocMarque'
 import store from "../stores/app";
 
 export default {
-    name: 'Marques',
+    name: 'NosMarques',
     components: {BlocMarque, BlocContent, Jumbotron},
     store,
     data: () => ({
@@ -113,10 +113,10 @@ export default {
         optionsTrades: [],
         defaultTrades: 'Pas de métiers disponible',
         filterBrands: [],
+        // brandsListSortByName: []
     }),
     watch: {
         brandSelectValue: function (newVal, oldVal) {
-            // console.log('brandSelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateCategoriesOptions()
                 this.generateTradesOptions()
@@ -124,7 +124,6 @@ export default {
             }
         },
         categorySelectValue: function (newVal, oldVal) {
-            // console.log('categorySelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
@@ -132,7 +131,6 @@ export default {
             }
         },
         tradeSelectValue: function (newVal, oldVal) {
-            // console.log('tradeSelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateCategoriesOptions()
@@ -140,7 +138,6 @@ export default {
             }
         },
         brandsList: function (newVal, oldVal) {
-            // console.log('brandsList : ', oldVal, ' --> ', newVal)
             this.generateBrandsOptions()
             this.generateCategoriesOptions()
             this.generateTradesOptions()
@@ -161,6 +158,7 @@ export default {
                     this.optionsBrands.push(brand.name)
                 }
             })
+            this.optionsBrands.sort()
         },
         generateCategoriesOptions() {
             this.optionsCategories = []
@@ -176,7 +174,7 @@ export default {
                     return categories.push([brand.category].toString().split(','))
                 }
             })
-            this.optionsCategories = categories.flat()
+            this.optionsCategories = categories.flat().sort()
         },
         generateTradesOptions() {
             this.optionsTrades = []
@@ -192,7 +190,7 @@ export default {
                     return trades.push([brand.trade].toString().split(','))
                 }
             })
-            this.optionsTrades = trades.flat()
+            this.optionsTrades = trades.flat().sort()
         },
         hydrateBrandsFilter() {
             this.filterBrands = []
@@ -202,6 +200,7 @@ export default {
                         this.filterBrands = this.brandsList
                     } else this.filterBrands = this.brandsList
                         .filter(brand => [brand.trade].toString().includes(this.tradeSelectValue))
+
                 } else {
                     if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
                         this.filterBrands = this.brandsList
@@ -241,9 +240,11 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
+        // sortAlphabeticBrandList() {
+        //     this.brandsListSortByName = this.filterBrands.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+        // },
     },
     created() {
-        // console.log('created')
         document.title = 'Groupe MO - Nos marques'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Nos marques vendu au sein du Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez nos marques de produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences du Groupe MO')

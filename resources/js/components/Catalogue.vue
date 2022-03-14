@@ -145,13 +145,16 @@ export default {
         categorySelectValue: null,
         tradeSelectValue: null,
         optionsBrands: [],
-        defaultBrands: 'Pas de marques disponible',
+        defaultBrands: ['Pas de marques disponible'],
         optionsCategories: [],
-        defaultCategories: 'Pas de catégories disponible',
+        defaultCategories: ['Pas de catégories disponible'],
         optionsTrades: [],
-        defaultTrades: 'Pas de métiers disponible',
+        defaultTrades: ['Pas de métiers disponible'],
         filterProducts: [],
     }),
+    props: {
+        brandParamSelectValue: {type: String, default: null}
+    },
     watch: {
         brandSelectValue: function (newVal, oldVal) {
             // console.log('brandSelectValue : ', oldVal, ' --> ', newVal)
@@ -272,6 +275,9 @@ export default {
                 }
             }
         },
+        valueFromBrand() {
+            this.brandParamSelectValue !== null ? this.brandSelectValue = this.brandParamSelectValue : this.brandSelectValue
+        }
     },
     computed: {
         jumbotronsList() {
@@ -417,7 +423,9 @@ export default {
             this.generateCategoriesOptions()
             this.generateTradesOptions()
             this.hydrateProductsFilter()
+            this.valueFromBrand()
         }
+        // this.brandParamSelectValue !== null ? this.brandSelectValue = this.brandParamSelectValue : this.brandSelectValue
     },
 }
 </script>
