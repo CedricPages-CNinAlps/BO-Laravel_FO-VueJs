@@ -104,6 +104,18 @@
 
         <v-container class="section-produits">
             <BlocProduit class="products" v-for="product in filterProducts" :key="product.id" :product="product"/>
+            <v-alert
+                v-if="filterProducts.length === 0"
+                dismissible
+                shaped
+                prominent
+                border="bottom"
+                type="warning">
+                Nous sommes désolé, nous n'avons pas de produits de la marque {{ brandParamSelectValue }} à vous
+                présenter sur le site.
+                Mais nous en avons en magasin, venez prendre un café et trouver votre produit.
+                Vous pouvez aussi sélectionner d'autres marques grâce aux filtres ci-dessus.
+            </v-alert>
             <!--            <BlocProduit class="products" v-for="product in productsFilter" :key="product.id" :product="product"/>-->
         </v-container>
 
@@ -151,6 +163,7 @@ export default {
         optionsTrades: [],
         defaultTrades: ['Pas de métiers disponible'],
         filterProducts: [],
+        alert : true,
     }),
     props: {
         brandParamSelectValue: {type: String, default: null}
