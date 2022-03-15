@@ -103,19 +103,30 @@
         </v-container>
 
         <v-container class="section-produits">
-            <BlocProduit class="products" v-for="product in productsListSortByName" :key="product.id" :product="product"/>
             <v-alert
-                v-if="filterProducts.length === 0"
+                v-if="brandParamSelectValue !== null && brandSelectValue === null"
+                align="center"
                 dismissible
                 shaped
                 prominent
-                border="bottom"
                 type="warning">
-                Nous sommes désolé, nous n'avons pas de produits de la marque {{ brandParamSelectValue }} à vous
-                présenter sur le site.
-                Mais nous en avons en magasin, venez prendre un café et trouver votre produit.
-                Vous pouvez aussi sélectionner d'autres marques grâce aux filtres ci-dessus.
+                Nous sommes désolé, nous n'avons pas de produits de la marque <strong
+                style="font-size: x-large; text-transform: uppercase;">"{{ brandParamSelectValue }}"</strong> à vous
+                présenter sur le site.<br><strong style="font-size: x-large">Mais nous en avons dans nos magasin, venez
+                prendre un café et trouver vos produits.</strong>
+                <v-card-actions style="justify-content: center">
+                    <router-link to="/agences" itemprop="targetUrl" @click.native="$scrollToTop" target="_blank">
+                        <v-btn style="color: #fb8c00; text-decoration: none"
+                               elevation="2"
+                               small
+                               color="grey lighten-5"
+                               rounded> Nos agences
+                        </v-btn>
+                    </router-link>
+                </v-card-actions>
             </v-alert>
+            <BlocProduit class="products" v-for="product in filterProducts" :key="product.id" :product="product"/>
+
             <!--            <BlocProduit class="products" v-for="product in productsFilter" :key="product.id" :product="product"/>-->
         </v-container>
 
@@ -164,7 +175,7 @@ export default {
         defaultTrades: ['Pas de métiers disponible'],
         filterProducts: [],
         productsListSortByName: [],
-        alert : true,
+        alert: true,
     }),
     props: {
         brandParamSelectValue: {type: String, default: null}
@@ -290,7 +301,13 @@ export default {
             }
         },
         valueFromBrand() {
-            this.brandParamSelectValue !== null ? this.brandSelectValue = this.brandParamSelectValue : this.brandSelectValue
+            this.brandParamSelectValue !== null ? this.brandSelectValue = null : this.filterProducts.length < 1 ? this.brandSelectValue = null : this.brandSelectValue = this.brandParamSelectValue
+            // if (this.brandParamSelectValue !== null) {
+            //     if (this.filterProducts.length > 0){
+            //         this.brandSelectValue = this.brandParamSelectValue
+            //     }
+            //     this.brandSelectValue = null
+            // }
         }
     },
     computed: {
@@ -308,6 +325,7 @@ export default {
         },
         sortAlphabeticBrandList() {
             this.productsListSortByName = this.filterProducts.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+            this.filterProducts = this.productsListSortByName
         },
         // selectBrand() {
         //     let brandFiltre = ['Toutes']
@@ -442,7 +460,9 @@ export default {
             this.hydrateProductsFilter()
             this.valueFromBrand()
         }
-        // this.brandParamSelectValue !== null ? this.brandSelectValue = this.brandParamSelectValue : this.brandSelectValue
+        // this.brandParamSelectValue !== null ? this.brandSelectValue = this.brandParamSelectValue : this.brandSelectValue = null
+        this.productsListSortByName = this.filterProducts.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+        this.filterProducts = this.productsListSortByName
     },
 }
 </script>

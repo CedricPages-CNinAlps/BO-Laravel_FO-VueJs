@@ -68,7 +68,7 @@
         </v-container>
 
         <v-container class="section-marques">
-            <BlocMarque class="marques" v-for="brand in brandsListSortByName" :key="brand.id" :brand="brand"/>
+            <BlocMarque class="marques" v-for="brand in filterBrands" :key="brand.id" :brand="brand"/>
         </v-container>
 
         <v-container>
@@ -242,6 +242,7 @@ export default {
         },
         sortAlphabeticBrandList() {
             this.brandsListSortByName = this.filterBrands.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+            this.filterBrands = this.brandsListSortByName
         },
     },
     created() {
@@ -258,6 +259,8 @@ export default {
             this.generateTradesOptions()
             this.hydrateBrandsFilter()
         }
+        this.brandsListSortByName = this.filterBrands.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+        this.filterBrands = this.brandsListSortByName
     },
 }
 </script>
