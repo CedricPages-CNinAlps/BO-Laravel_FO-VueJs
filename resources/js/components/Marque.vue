@@ -34,8 +34,8 @@
         </v-container>
 
         <div class="demandeInformation">
-                <v-card-actions class="button-contact" style="max-width: 600px !important;">
-                <v-row align="center" justify="center">
+            <v-card-actions class="button-contact" style="max-width: 600px !important;">
+                <v-row align="center" justify="center" class="mobil-btn">
                     <v-col cols="12" align="center">
                         <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
                                style="width: 250px !important;"></v-img>
@@ -63,8 +63,8 @@
                             </v-btn>
                         </router-link>
                     </v-col>
-            </v-row>
-                            </v-card-actions>
+                </v-row>
+            </v-card-actions>
         </div>
 
         <v-container>
@@ -339,6 +339,15 @@ export default {
     @media (max-width: 530px) {
         .brand-image-slide {
             max-width: 400px !important;
+        }
+
+        .mobil-btn {
+            flex-direction: column;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: center;
         }
     }
 }
