@@ -104,8 +104,10 @@
 
         <v-container class="section-produits">
             <v-alert
-                v-if="brandParamSelectValue !== null && brandSelectValue === null"
+                v-if="(brandParamSelectValue !== null && brandSelectValue === null) || !alert"
+                v-model="alert"
                 align="center"
+                @click="alert = false"
                 dismissible
                 shaped
                 prominent
