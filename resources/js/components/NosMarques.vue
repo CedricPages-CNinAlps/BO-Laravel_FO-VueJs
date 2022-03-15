@@ -68,7 +68,7 @@
         </v-container>
 
         <v-container class="section-marques">
-            <BlocMarque class="marques" v-for="brand in filterBrands" :key="brand.id" :brand="brand"/>
+            <BlocMarque class="marques" v-for="brand in brandsListSortByName" :key="brand.id" :brand="brand"/>
         </v-container>
 
         <v-container>
@@ -113,7 +113,7 @@ export default {
         optionsTrades: [],
         defaultTrades: 'Pas de métiers disponible',
         filterBrands: [],
-        // brandsListSortByName: []
+        brandsListSortByName: []
     }),
     watch: {
         brandSelectValue: function (newVal, oldVal) {
@@ -228,7 +228,7 @@ export default {
                         .filter(brand => [brand.trade].toString().includes(this.tradeSelectValue))
                 }
             }
-        },
+        }
     },
     computed: {
         jumbotronsList() {
@@ -240,9 +240,9 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
-        // sortAlphabeticBrandList() {
-        //     this.brandsListSortByName = this.filterBrands.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
-        // },
+        sortAlphabeticBrandList() {
+            this.brandsListSortByName = this.filterBrands.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+        },
     },
     created() {
         document.title = 'Groupe MO - Nos marques'

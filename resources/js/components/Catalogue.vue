@@ -103,7 +103,7 @@
         </v-container>
 
         <v-container class="section-produits">
-            <BlocProduit class="products" v-for="product in filterProducts" :key="product.id" :product="product"/>
+            <BlocProduit class="products" v-for="product in productsListSortByName" :key="product.id" :product="product"/>
             <v-alert
                 v-if="filterProducts.length === 0"
                 dismissible
@@ -163,6 +163,7 @@ export default {
         optionsTrades: [],
         defaultTrades: ['Pas de métiers disponible'],
         filterProducts: [],
+        productsListSortByName: [],
         alert : true,
     }),
     props: {
@@ -304,6 +305,9 @@ export default {
         },
         brandsList() {
             return store.getters['content/brandsList']
+        },
+        sortAlphabeticBrandList() {
+            this.productsListSortByName = this.filterProducts.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
         },
         // selectBrand() {
         //     let brandFiltre = ['Toutes']
