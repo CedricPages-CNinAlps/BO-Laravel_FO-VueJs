@@ -60,7 +60,7 @@ class ProductController extends Controller
     {
         $query = $request->all();
 
-        $products = Product::orderBy('id','asc')
+        $products = Product::orderBy('name','asc')
             ->when($request->queryName, function ($query, $queryName) {
                 return $query->where('name', 'like', '%'.$queryName.'%');
             })
@@ -83,6 +83,7 @@ class ProductController extends Controller
     public function show(Request $request)
     {
         $newProduct                = new Product();
+        $newProduct->priority         = $request->input('priority');
         $newProduct->name          = $request->input('name');
         $newProduct->brand         = $request->input('brand');
         $newProduct->urlProduct    = $this->Url_Rewriting($newProduct->name);
@@ -113,6 +114,7 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $updateProduct        = Product::find($id);
+        $updateProduct->priority         = $request->input('priority');
         $updateProduct->name  = $request->input('name');
         $updateProduct->brand = $request->input('brand');
         $updateProduct->description   = $request->input('description');

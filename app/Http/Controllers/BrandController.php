@@ -83,6 +83,7 @@ class BrandController extends Controller
     public function show(Request $request)
     {
         $newBrand                = new Brand();
+        $newBrand->priority         = $request->input('priority');
         $newBrand->name         = $request->input('name');
         $newBrand->urlBrand    = $this->Url_Rewriting($newBrand->name);
         $newBrand->description   = $request->input('description');
@@ -99,6 +100,7 @@ class BrandController extends Controller
     public function update(Request $request, $id)
     {
         $updateBrand        = Brand::find($id);
+        $updateBrand->priority         = $request->input('priority');
         $updateBrand->name         = $request->input('name');
         $updateBrand->description   = $request->input('description');
         $updateBrand->category   = $request->input('category');
