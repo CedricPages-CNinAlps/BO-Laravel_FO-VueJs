@@ -6,11 +6,18 @@
         <v-container class="mx-auto my-6 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
             <h3 class="text-center title-brand">
                 <span itemprop="brand" hidden>Marque : {{ selectProduct[0].brand }}</span>
-                <v-img
+                <router-link
                     v-for="brand in brandsList"
                     :key="brand.id"
                     v-if="brand.name === selectProduct[0].brand"
-                    center contain height="200" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
+                    @click.native="$scrollToTop"
+                    class="detail btn-brand"
+                    :to="'/nos-marques/'+brand.urlBrand"
+                >
+                    <v-img
+                        v-if="brand.name === selectProduct[0].brand"
+                        center contain height="200" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
+                </router-link>
             </h3>
 
             <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
