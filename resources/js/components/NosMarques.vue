@@ -229,7 +229,13 @@ export default {
                         .filter(brand => [brand.trade].toString().includes(this.tradeSelectValue))
                 }
             }
-        }
+        },
+        updateSortAlphabeticBrandList() {
+            this.brandsListSortByPriorityAndName = this.filterBrands.sort((a, b) =>
+                (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
+            ).sort((a, b) => {return a.priority-b.priority})
+            this.filterBrands = this.brandsListSortByPriorityAndName
+        },
     },
     computed: {
         jumbotronsList() {
