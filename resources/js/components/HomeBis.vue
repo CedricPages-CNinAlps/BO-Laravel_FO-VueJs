@@ -18,9 +18,10 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-
             <h2 align="center">3 agences à votre service</h2>
+        </v-container>
 
+        <v-container class="section-agency">
             <BlocAgence
                 v-for="agence in agencesList"
                 :key="agence.id"
@@ -29,14 +30,16 @@
                 :agencyImg="agence.logo"
                 :agencyAlt="agence.alt"
             />
+        </v-container>
 
-                <BlocContent
-                    v-for="content in contentsList"
-                    :key="content.titre_h2"
-                    v-if="content.header_onglets_id === idPage && content.position === 'center'"
-                    :content="content.content"
-                    :title="content.titre_h2"
-                />
+        <v-container>
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'center'"
+                :content="content.content"
+                :title="content.titre_h2"
+            />
         </v-container>
 
         <LightJumbotron sub-title="Les produits du moment"/>
@@ -127,6 +130,13 @@ export default {
     flex-wrap: wrap;
     flex-direction: row;
     justify-content: space-between;
+}
+
+.section-agency {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-around;
 }
 
 .slider {
