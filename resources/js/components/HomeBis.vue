@@ -75,11 +75,12 @@ import LightJumbotron from './subcomponents/LightJumbotron'
 import BlocContent from './subcomponents/BlocContent'
 import Slider from './subcomponents/Slider'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
+import BlocAgence from './subcomponents/BlocAgence'
 import store from "../stores/app";
 
 export default {
     name: 'Home',
-    components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese},
+    components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese, BlocAgence},
     data: () => ({
         idPage: 1,
         limitSlider: 6,
