@@ -43,6 +43,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
+                    <th>Position</th>
                     <th>NOM</th>
                     <th>Marque</th>
                     <th>Url produit</th>
@@ -89,6 +90,13 @@
                                 </form>
                             </td>
                         @endif
+                        <td>
+                            @if($product['priority'] === 1000)
+                                Non
+                            @else
+                                Place<br><strong>{{$product['priority']}}</strong>
+                            @endif
+                        </td>
                         <td>{{$product['name']}}</td>
                         <td>{{$product['brand']}}</td>
                         <td>

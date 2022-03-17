@@ -46,6 +46,7 @@
                     @endif
                     <th>Marque</th>
                     <th>Url marque</th>
+                    <th>Position</th>
                     <th>Description</th>
                     <th>Image principale</th>
                     <th>Description image principale</th>
@@ -84,6 +85,13 @@
                         <td>{{$brand['name']}}</td>
                         <td>
                             <a href="{{env('APP_URL')}}/nos-marques/{{$brand['urlBrand']}}" target="_blank">/{{$brand['urlBrand']}}</a>
+                        </td>
+                        <td>
+                            @if($brand['priority'] === 1000)
+                                Non
+                            @else
+                                Place<br><strong>{{$brand['priority']}}</strong>
+                            @endif
                         </td>
                         <td>
                             {{ str_limit(strip_tags($brand['description']), 150) }}
