@@ -24,7 +24,7 @@
                 <!--                    </router-link>-->
                 <!--                </v-col>-->
             </v-row>
-            <h1 style="color: #079e39"><i>Bâtisseurs, bienvenue chez vous !</i></h1>
+            <h1 style="color: #079e39" align="center"><i>Bâtisseurs, bienvenue chez vous !</i></h1>
         </v-container>
 
         <v-toolbar flat class="nav-toolbar">

@@ -96,9 +96,6 @@ export default {
         articlesList() {
             return store.getters['content/articlesList']
         },
-        agencesList() {
-            return store.getters['content/agencesList']
-        },
         sliderProductsLimit() {
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
         },
