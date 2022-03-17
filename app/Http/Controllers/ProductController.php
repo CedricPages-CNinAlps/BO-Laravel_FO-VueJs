@@ -83,7 +83,7 @@ class ProductController extends Controller
     public function show(Request $request)
     {
         $newProduct                = new Product();
-        $newProduct->priority         = $request->input('priority');
+        ($request->input('priority') !== null) ? $newProduct->priority = $request->input('priority') : $newProduct->priority = 1000;
         $newProduct->name          = $request->input('name');
         $newProduct->brand         = $request->input('brand');
         $newProduct->urlProduct    = $this->Url_Rewriting($newProduct->name);
@@ -114,7 +114,7 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $updateProduct        = Product::find($id);
-        $updateProduct->priority         = $request->input('priority');
+        ($request->input('priority') !== null) ? $updateProduct->priority = $request->input('priority') : $updateProduct->priority = 1000;
         $updateProduct->name  = $request->input('name');
         $updateProduct->brand = $request->input('brand');
         $updateProduct->description   = $request->input('description');

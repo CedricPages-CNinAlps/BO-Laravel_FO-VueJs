@@ -23,17 +23,17 @@
                 Informations générales
             </h2>
             <div class="row g-3">
-                <div class="col-sm-6">
+                <div class="col-sm-5">
                     <h3>Nom du marque</h3>
                     <p class="up rounded-md shadow-md">{{ $showBrand['name'] }}</p>
                 </div>
 
-                <div class="col-sm-6">
-                    <h3>Marque</h3>
-                    <p class="up rounded-md shadow-md">{{ $showBrand['brand'] }}</p>
+                <div class="col-sm-2">
+                    <h3>Position</h3>
+                    <p class="up rounded-md shadow-md">{{ $showBrand['priority'] }}</p>
                 </div>
 
-                <div class="col-sm-12">
+                <div class="col-sm-5">
                     <h3>URL de la page marque</h3>
                     <p class="up rounded-md shadow-md">/nos-marque/{{ $showBrand['urlBrand'] }}</p>
                 </div>

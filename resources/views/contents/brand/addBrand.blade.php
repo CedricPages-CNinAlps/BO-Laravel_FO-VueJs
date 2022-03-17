@@ -20,13 +20,20 @@
                         Informations générales
                     </h2>
                     <div class="row g-3">
-                        <div class="col-sm-12">
+                        <div class="col-sm-10">
                             <x-label for="name" class="form-label">Nom de la marque</x-label>
                             <x-input type="text" class="form-control attention" name="name" placeholder="Nom de la marque"
                                      required></x-input>
                             <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le nom de la marque défini
                                         l'URL d'accès à celle-ci, &uarr; &uarr; &uarr; <br>elle est définitive une
                                         fois l'enregistrement effectué</strong></i></p>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <x-label for="priority" class="form-label">Position d'affichage</x-label>
+                            <x-input type="text" class="form-control" name="priority" placeholder="Position"
+                                     style="text-align:center;"></x-input>
+                            <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien écrire &uarr; &uarr; &uarr;</strong></i></p>
                         </div>
 
                         <div class="col-sm-12">
