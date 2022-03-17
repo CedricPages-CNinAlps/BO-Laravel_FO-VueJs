@@ -28,7 +28,8 @@ Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 const router = new VueRouter({
     mode: 'history',
     routes: [
-        {path: '/', component: require('./components/Home.vue').default, name: 'home'},
+        // {path: '/', component: require('./components/Home.vue').default, name: 'home'},
+        {path: '/', component: require('./components/HomeBis.vue').default, name: 'home'},
         {path: '/le-groupe', component: require('./components/Groupe.vue').default, name: 'le-groupe'},
         {path: '/actualite', component: require('./components/Actualite.vue').default, name: 'actualite'},
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
