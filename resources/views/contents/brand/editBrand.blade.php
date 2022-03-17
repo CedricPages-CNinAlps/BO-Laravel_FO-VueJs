@@ -40,7 +40,7 @@
                             <h5>Position d'affichage</h5>
                             <x-input type="text" class="form-control" name="priority" placeholder="Position"
                                      value="{{$editBrand['priority']}}" style="text-align:center;"></x-input>
-                            <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien mettre &uarr; &uarr; &uarr;</strong></i></p>
+                            <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien mettre ou 1000 &uarr; &uarr; &uarr;</strong></i></p>
                         </div>
 
                         <div class="col-sm-2">

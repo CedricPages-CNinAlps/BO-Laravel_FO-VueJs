@@ -30,7 +30,12 @@
 
                 <div class="col-sm-2">
                     <h3>Position</h3>
-                    <p class="up rounded-md shadow-md">{{ $showBrand['priority'] }}</p>
+                    <p class="up rounded-md shadow-md">
+                        @if($showBrand['priority'] === 1000)
+                            Non
+                        @else
+                            Place <strong>{{$showBrand['priority']}}</strong>
+                        @endif</p>
                 </div>
 
                 <div class="col-sm-5">

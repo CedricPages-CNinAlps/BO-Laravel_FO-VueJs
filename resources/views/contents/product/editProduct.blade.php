@@ -26,7 +26,15 @@
                     </h2>
 
                     <div class="row g-3">
-                        <div class="col-sm-6">
+                        <div class="col-sm-2">
+                            <h5>Position d'affichage</h5>
+                            <x-input type="text" class="form-control" name="priority" placeholder="Position"
+                                     value="{{$editProduct['priority']}}" style="text-align:center;">
+                            </x-input>
+                            <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien mettre ou 1000 &uarr; &uarr; &uarr;</strong></i></p>
+                        </div>
+
+                        <div class="col-sm-5">
                             <h5>Nom du produit</h5>
                             <x-input type="text" class="form-control attention" name="name" placeholder="Nom du produit"
                                      value="{{$editProduct['name']}}" required></x-input>
@@ -36,7 +44,7 @@
                                             de l'ajout et ne peut-être modifié après</u></strong></i></p>
                         </div>
 
-                        <div class="col-sm-6">
+                        <div class="col-sm-5">
                             <h5>Marque</h5>
                             <x-input type="text" class="form-control" name="brand" placeholder="Marque"
                                      value="{{$editProduct['brand']}}" required></x-input>

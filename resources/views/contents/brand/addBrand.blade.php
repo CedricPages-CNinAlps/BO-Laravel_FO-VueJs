@@ -33,7 +33,7 @@
                             <x-label for="priority" class="form-label">Position d'affichage</x-label>
                             <x-input type="text" class="form-control" name="priority" placeholder="Position"
                                      style="text-align:center;"></x-input>
-                            <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien écrire &uarr; &uarr; &uarr;</strong></i></p>
+                            <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien écrire ou 1000 &uarr; &uarr; &uarr;</strong></i></p>
                         </div>
 
                         <div class="col-sm-12">

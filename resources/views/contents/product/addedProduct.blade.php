@@ -18,12 +18,23 @@
                     Informations générales
                 </h2>
                 <div class="row g-3">
-                    <div class="col-sm-6">
+                    <div class="col-sm-2">
+                        <h3>Position</h3>
+                        <p class="up rounded-md shadow-md">
+                            @if($newProduct['priority'] === 1000)
+                                Non
+                            @else
+                                Place <strong>{{$newProduct['priority']}}</strong>
+                            @endif
+                        </p>
+                    </div>
+
+                    <div class="col-sm-5">
                         <h3>Nom du produit</h3>
                         <p class="up rounded-md shadow-md">{{ $newProduct['name'] }}</p>
                     </div>
 
-                    <div class="col-sm-6">
+                    <div class="col-sm-5">
                         <h3>Marque</h3>
                         <p class="up rounded-md shadow-md">{{ $newProduct['brand'] }}</p>
                     </div>

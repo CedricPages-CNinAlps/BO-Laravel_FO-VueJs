@@ -20,7 +20,13 @@
                         Informations générales
                     </h2>
                     <div class="row g-3">
-                        <div class="col-sm-6">
+                        <div class="col-sm-2">
+                            <x-label for="priority" class="form-label">Position d'affichage</x-label>
+                            <x-input type="text" class="form-control" name="priority" placeholder="Position" style="text-align:center;"></x-input>
+                            <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien mettre ou 1000 &uarr; &uarr; &uarr;</strong></i></p>
+                        </div>
+
+                        <div class="col-sm-5">
                             <x-label for="name" class="form-label">Nom du produit</x-label>
                             <x-input type="text" class="form-control attention" name="name" placeholder="Nom du produit"
                                      required></x-input>
@@ -29,7 +35,7 @@
                                         fois l'enregistrement effectué</strong></i></p>
                         </div>
 
-                        <div class="col-sm-6">
+                        <div class="col-sm-5">
                             <x-label for="brand" class="form-label">Marque</x-label>
                             <x-input type="text" class="form-control" name="brand" placeholder="Marque"
                                      required></x-input>
