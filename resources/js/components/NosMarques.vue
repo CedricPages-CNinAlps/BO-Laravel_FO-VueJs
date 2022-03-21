@@ -68,7 +68,7 @@
         </v-container>
 
         <v-container class="section-marques">
-            <BlocMarque class="marques" v-for="brand in filterBrands" :key="brand.id" :brand="brand"/>
+            <BlocMarque class="marques" v-for="brand in filterBrands" :key="brand.id" :brand="brand" v-if="brand.src !== '/images/import/other/20220105161852.png'"/>
         </v-container>
 
         <v-container>
@@ -149,13 +149,13 @@ export default {
             this.optionsBrands = []
             let brands = []
             this.brandsList.filter(brand => {
-                if ([brand.category].toString().includes(this.categorySelectValue) && [brand.trade].toString().includes(this.tradeSelectValue)) {
+                if ([brand.category].toString().includes(this.categorySelectValue) && [brand.trade].toString().includes(this.tradeSelectValue) && brand.src !== '/images/import/other/20220105161852.png') {
                     brands.push(brand.name)
-                } else if ([brand.trade].toString().includes(this.tradeSelectValue) && (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null)) {
+                } else if ([brand.trade].toString().includes(this.tradeSelectValue) && (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) && brand.src !== '/images/import/other/20220105161852.png') {
                     brands.push(brand.name)
-                } else if ([brand.category].toString().includes(this.categorySelectValue) && (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null)) {
+                } else if ([brand.category].toString().includes(this.categorySelectValue) && (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) && brand.src !== '/images/import/other/20220105161852.png') {
                     brands.push(brand.name)
-                } else if ((this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) && (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null)) {
+                } else if ((this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) && (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) && brand.src !== '/images/import/other/20220105161852.png') {
                     brands.push(brand.name)
                 }
             })
