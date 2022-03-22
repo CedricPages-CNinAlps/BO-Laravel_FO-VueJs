@@ -3,7 +3,7 @@
         <SectionJumbotron :idPage="idPage"/>
         <v-container>
             <SectionContent :idPage="idPage" position="top"/>
-            <SectionProduits />
+            <SectionProduits :brandParamSelectValue="brandParamSelectValue"/>
             <SectionContent :idPage="idPage" position="center"/>
             <SectionContent :idPage="idPage" position="bottom"/>
         </v-container>
@@ -21,6 +21,9 @@ export default {
     data: () => ({
         idPage: 4,
     }),
+    props: {
+        brandParamSelectValue: {type: String, default: null}
+    },
     created() {
         document.title = 'Groupe MO - Catalogue'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')

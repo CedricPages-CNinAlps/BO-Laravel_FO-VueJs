@@ -93,10 +93,9 @@
                 shaped
                 prominent
                 type="warning">
-                Nous sommes désolé, nous n'avons pas de produits de la marque <strong
-                style="font-size: x-large; text-transform: uppercase;">"{{ brandParamSelectValue }}"</strong> à vous
-                présenter sur le site.<br><strong style="font-size: x-large">Mais nous en avons dans nos magasin, venez
-                prendre un café et trouver vos produits.</strong>
+                Nous sommes désolé,  les produits de la marque <strong
+                style="font-size: x-large; text-transform: uppercase;">"{{ brandParamSelectValue }}"</strong> ne sont pas encore disponibles sur le site.
+                <br><strong style="font-size: x-large">Retrouvez toutes nos références dès aujourd’hui en magasin !<br>Nous serons ravis de vous conseiller autour d’un bon café.</strong>
                 <v-card-actions style="justify-content: center">
                     <router-link to="/agences" itemprop="targetUrl" @click.native="$scrollToTop" target="_blank">
                         <v-btn style="color: #fb8c00; text-decoration: none"
