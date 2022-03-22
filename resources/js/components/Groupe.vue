@@ -2,31 +2,13 @@
     <div id="groupe">
         <SectionJumbotron :idPage="idPage"/>
         <v-container>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'top'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <SectionContent :idPage="idPage" position="top"/>
             <SectionTeam/>
             <LightJumbotron sub-title="Nos activités"/>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'center'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <SectionContent :idPage="idPage" position="center"/>
             <SectionActivity/>
             <LightJumbotron sub-title="Nos agences"/>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <SectionContent :idPage="idPage" position="bottom"/>
             <SectionAgency/>
         </v-container>
     </div>
@@ -34,31 +16,25 @@
 
 <script>
 import LightJumbotron from './subcomponents/LightJumbotron'
-import BlocContent from './subcomponents/BlocContent'
-import store from "../stores/app";
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionTeam from "./sections/SectionTeam";
 import SectionActivity from "./sections/SectionActivity";
 import SectionAgency from "./sections/SectionAgency";
+import SectionContent from "./sections/SectionContent";
 
 export default {
     name: 'Groupe',
     components: {
+        SectionContent,
         SectionAgency,
         SectionActivity,
         SectionTeam,
         SectionJumbotron,
-        BlocContent,
         LightJumbotron,
     },
     data: () => ({
         idPage: 2,
     }),
-    computed: {
-        contentsList() {
-            return store.getters['content/contentsList']
-        },
-    },
     created() {
         document.title = 'Groupe MO - Le Groupe MO'
         document.querySelector('meta[name="title"]').setAttribute('content', 'A propos du Groupe MO')

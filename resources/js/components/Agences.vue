@@ -2,53 +2,30 @@
     <div id="agency">
         <SectionJumbotron :idPage="idPage"/>
         <v-container>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'top'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <SectionContent :idPage="idPage" position="top"/>
             <SectionMapAgency />
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'center'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <SectionContent :idPage="idPage" position="center"/>
             <SectionAgencyDetail />
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <SectionContent :idPage="idPage" position="bottom"/>
         </v-container>
     </div>
 </template>
 
 <script>
-import BlocContent from './subcomponents/BlocContent'
-import store from "../stores/app";
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionMapAgency from "./sections/SectionMapAgency";
 import SectionAgencyDetail from "./sections/SectionAgencyDetail";
+import SectionContent from "./sections/SectionContent";
 
 export default {
     name: 'Agences',
     components: {
+        SectionContent,
         SectionAgencyDetail,
-        SectionMapAgency, SectionJumbotron, BlocContent},
+        SectionMapAgency, SectionJumbotron},
     data: () => ({
         idPage: 6,
     }),
-    computed: {
-        contentsList() {
-            return store.getters['content/contentsList']
-        },
-    },
     created() {
         document.title = 'Groupe MO - Nos agences'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Agences commerciales du Groupe MO')

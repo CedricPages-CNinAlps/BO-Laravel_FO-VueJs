@@ -3,13 +3,7 @@
         <SectionJumbotron :idPage="idPage" />
 
         <v-container>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'top'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
+            <SectionContent :idPage="idPage" position="top"/>
 
             <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid">
                 <p class="display-1 sous-titre">Informations générales</p>
@@ -105,14 +99,6 @@
                         </div>
                     </v-col>
                 </v-row>
-
-                <!--                <BlocContent-->
-                <!--                    v-for="content in contentsList"-->
-                <!--                    :key="content.titre_h2"-->
-                <!--                    v-if="content.header_onglets_id === idPage && content.position === 'center'"-->
-                <!--                    :content="content.content"-->
-                <!--                    :title="content.titre_h2"-->
-                <!--                />-->
 
                 <p class="display-1 sous-titre">Votre message</p>
 
@@ -234,13 +220,6 @@
                 <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer</v-btn>
             </v-form>
 
-            <!--            <BlocContent-->
-            <!--                v-for="content in contentsList"-->
-            <!--                :key="content.titre_h2"-->
-            <!--                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"-->
-            <!--                :content="content.content"-->
-            <!--                :title="content.titre_h2"-->
-            <!--            />-->
         </v-container>
     </div>
 </template>
@@ -250,10 +229,11 @@ import FormMixin from '../FormMixin'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
 import SectionJumbotron from "./sections/SectionJumbotron";
+import SectionContent from "./sections/SectionContent";
 
 export default {
     name: 'FormulaireContact',
-    components: {SectionJumbotron, BlocContent},
+    components: {SectionContent, SectionJumbotron, BlocContent},
     mixins: [FormMixin],
     data: () => ({
         serviceWeb: process.env.MIX_WEB,
