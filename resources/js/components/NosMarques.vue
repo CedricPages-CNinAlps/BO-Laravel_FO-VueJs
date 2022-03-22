@@ -1,14 +1,15 @@
 <template>
-    <div id="catalogue">
-        <Jumbotron
-            v-for="jumbo in jumbotronsList"
-            :key="jumbo.id"
-            v-if="jumbo.header_onglets_id === idPage"
-            :img="jumbo.img"
-            :alt="jumbo.alt"
-            :title="jumbo.title"
-            :content="jumbo.content"
-        />
+    <div id="nos-marques">
+        <SectionJumbotron :idPage="idPage"/>
+<!--        <Jumbotron-->
+<!--            v-for="jumbo in jumbotronsList"-->
+<!--            :key="jumbo.id"-->
+<!--            v-if="jumbo.header_onglets_id === idPage"-->
+<!--            :img="jumbo.img"-->
+<!--            :alt="jumbo.alt"-->
+<!--            :title="jumbo.title"-->
+<!--            :content="jumbo.content"-->
+<!--        />-->
 
         <v-container>
             <BlocContent
@@ -96,10 +97,11 @@ import BlocContent from './subcomponents/BlocContent'
 import Jumbotron from './subcomponents/Jumbotron'
 import BlocMarque from './subcomponents/BlocMarque'
 import store from "../stores/app";
+import SectionJumbotron from "./sections/SectionJumbotron";
 
 export default {
     name: 'NosMarques',
-    components: {BlocMarque, BlocContent, Jumbotron},
+    components: {SectionJumbotron, BlocMarque, BlocContent, Jumbotron},
     store,
     data: () => ({
         idPage: 3,

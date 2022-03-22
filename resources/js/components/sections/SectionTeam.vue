@@ -1,13 +1,40 @@
 <template>
-
+<div class="section-team">
+    <BlocTeam
+        v-for="team in teamsList"
+        :key="team.id"
+        :id="team.id"
+        :team-name="team.name"
+        :img="team.img"
+        :alt="team.alt"
+        :employees="employeesList"
+    />
+</div>
 </template>
 
 <script>
+import store from "../../stores/app"
+import BlocTeam from "../subcomponents/BlocTeam.vue"
+
 export default {
-    name: "SectionTeam"
+    name: "SectionTeam",
+    components: {BlocTeam},
+    computed: {
+        teamsList() {
+            return store.getters['content/teamsList']
+        },
+        employeesList() {
+            return store.getters['content/employeesList']
+        },
+    }
 }
 </script>
 
 <style scoped>
-
+.section-team {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-around;
+}
 </style>

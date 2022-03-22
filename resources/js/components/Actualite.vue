@@ -1,16 +1,7 @@
 <template>
     <div id="actualite">
-        <Jumbotron
-            v-for="jumbo in jumbotronsList"
-            :key="jumbo.id"
-            v-if="jumbo.header_onglets_id === idPage"
-            :img="jumbo.img"
-            :alt="jumbo.alt"
-            :title="jumbo.title"
-            :content="jumbo.content"
-        />
-
-        <v-container class="section-articles">
+        <SectionJumbotron :idPage="idPage"/>
+        <v-container>
             <BlocContent
                 v-for="content in contentsList"
                 :key="content.titre_h2"
@@ -18,13 +9,14 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-
-            <BlocArticleSynthese
-                v-for="article in articlesList"
-                :key="article.id"
-                :article="article"
+            <SectionArticles/>
+            <BlocContent
+                v-for="content in contentsList"
+                :key="content.titre_h2"
+                v-if="content.header_onglets_id === idPage && content.position === 'center'"
+                :content="content.content"
+                :title="content.titre_h2"
             />
-
             <BlocContent
                 v-for="content in contentsList"
                 :key="content.titre_h2"
@@ -37,26 +29,20 @@
 </template>
 
 <script>
-import Jumbotron from './subcomponents/Jumbotron'
-import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
+import SectionJumbotron from "./sections/SectionJumbotron";
+import SectionArticles from "./sections/SectionArticles";
 
 export default {
     name: 'Actualite',
-    components: { BlocContent, BlocArticleSynthese, Jumbotron },
+    components: {SectionArticles, SectionJumbotron, BlocContent },
     data: () => ({
         idPage: 5,
     }),
     computed: {
-        jumbotronsList() {
-            return store.getters['general/jumbotronsList']
-        },
         contentsList() {
             return store.getters['content/contentsList']
-        },
-        articlesList() {
-            return store.getters['content/articlesList']
         },
     },
     created() {
@@ -69,10 +55,4 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.section-articles {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-between;
-}
 </style>

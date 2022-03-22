@@ -1,16 +1,7 @@
 <template>
-    <div id="groupe" class="le-groupe">
-        <Jumbotron
-            v-for="jumbo in jumbotronsList"
-            :key="jumbo.id"
-            v-if="jumbo.header_onglets_id === idPage"
-            :img="jumbo.img"
-            :alt="jumbo.alt"
-            :title="jumbo.title"
-            :content="jumbo.content"
-        />
-
-        <v-container class="section-team">
+    <div id="groupe">
+        <SectionJumbotron :idPage="idPage"/>
+        <v-container>
             <BlocContent
                 v-for="content in contentsList"
                 :key="content.titre_h2"
@@ -18,13 +9,8 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-
-            <BlocTeam v-for="team in teamsList" :key="team.id" :id="team.id" :team-name="team.name" :img="team.img" :alt="team.alt" :employees="employeesList" />
-        </v-container>
-
-        <LightJumbotron sub-title="Nos activités" />
-
-        <v-container class="section-activity">
+            <SectionTeam/>
+            <LightJumbotron sub-title="Nos activités"/>
             <BlocContent
                 v-for="content in contentsList"
                 :key="content.titre_h2"
@@ -32,13 +18,8 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-
-            <BlocActivity v-for="activity in activitiesList" :key="activity.id" :titleActivity="activity.name" :contentActivity="activity.description" />
-        </v-container>
-
-        <LightJumbotron sub-title="Nos agences" />
-
-        <v-container class="section-agency">
+            <SectionActivity/>
+            <LightJumbotron sub-title="Nos agences"/>
             <BlocContent
                 v-for="content in contentsList"
                 :key="content.titre_h2"
@@ -46,52 +27,36 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-
-            <BlocAgence
-                v-for="agence in agencesList"
-                :key="agence.id"
-                :agencyName="agence.name"
-                :agencyLocalisation="agence.localisation"
-                :agencyImg="agence.logo"
-                :agencyAlt="agence.alt"
-            />
+            <SectionAgency/>
         </v-container>
     </div>
 </template>
 
 <script>
-import Jumbotron from './subcomponents/Jumbotron'
-import BlocAgence from './subcomponents/BlocAgence'
-import BlocActivity from './subcomponents/BlocActivity'
-import BlocTeam from './subcomponents/BlocTeam'
 import LightJumbotron from './subcomponents/LightJumbotron'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
+import SectionJumbotron from "./sections/SectionJumbotron";
+import SectionTeam from "./sections/SectionTeam";
+import SectionActivity from "./sections/SectionActivity";
+import SectionAgency from "./sections/SectionAgency";
 
 export default {
     name: 'Groupe',
-    components: { BlocContent, LightJumbotron, Jumbotron, BlocAgence, BlocActivity, BlocTeam },
+    components: {
+        SectionAgency,
+        SectionActivity,
+        SectionTeam,
+        SectionJumbotron,
+        BlocContent,
+        LightJumbotron,
+    },
     data: () => ({
         idPage: 2,
     }),
     computed: {
-        jumbotronsList() {
-            return store.getters['general/jumbotronsList']
-        },
         contentsList() {
             return store.getters['content/contentsList']
-        },
-        agencesList() {
-            return store.getters['content/agencesList']
-        },
-        activitiesList() {
-            return store.getters['content/activitiesList']
-        },
-        teamsList() {
-            return store.getters['content/teamsList']
-        },
-        employeesList() {
-            return store.getters['content/employeesList']
         },
     },
     created() {
@@ -104,26 +69,4 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.le-groupe {
-    .section-team {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: space-around;
-    }
-
-    .section-activity {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: space-around;
-    }
-
-    .section-agency {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: space-around;
-    }
-}
 </style>
