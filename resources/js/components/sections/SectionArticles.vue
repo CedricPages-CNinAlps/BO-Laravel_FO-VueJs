@@ -4,7 +4,7 @@
 
 <script>
 export default {
-    name: "section-map-agency"
+    name: "SectionArticles"
 }
 </script>
 

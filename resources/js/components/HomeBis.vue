@@ -18,21 +18,20 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-            <h2 align="center">3 agences à votre service</h2>
-        </v-container>
 
-        <v-container class="section-agency">
-            <BlocAgence
-                v-for="agence in agencesList"
-                :key="agence.id"
-                :agencyName="agence.name"
-                :agencyLocalisation="agence.localisation"
-                :agencyImg="agence.logo"
-                :agencyAlt="agence.alt"
-            />
-        </v-container>
+            <SectionSubTitle Title="3 agences à votre service"></SectionSubTitle>
 
-        <v-container>
+            <div class="section-agency">
+                <BlocAgence
+                    v-for="agence in agencesList"
+                    :key="agence.id"
+                    :agencyName="agence.name"
+                    :agencyLocalisation="agence.localisation"
+                    :agencyImg="agence.logo"
+                    :agencyAlt="agence.alt"
+                />
+            </div>
+
             <BlocContent
                 v-for="content in contentsList"
                 :key="content.titre_h2"
@@ -40,17 +39,13 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-        </v-container>
 
-        <LightJumbotron sub-title="Les produits du moment"/>
+            <LightJumbotronGreen sub-title="Les produits du moment"/>
 
-        <v-container>
             <Slider class="slider" :products="sliderProductsLimit"/>
-        </v-container>
 
-        <LightJumbotron sub-title="Le groupe MO"/>
+            <LightJumbotronBlue sub-title="Le groupe MO"/>
 
-        <v-container>
             <BlocContent
                 v-for="content in contentsList"
                 :key="content.titre_h2"
@@ -58,16 +53,17 @@
                 :content="content.content"
                 :title="content.titre_h2"
             />
-        </v-container>
 
-        <LightJumbotron sub-title="Nos derniers actualité"/>
+            <LightJumbotron sub-title="Nos derniers actualité"/>
 
-        <v-container class="section-articles">
-            <BlocArticleSynthese
-                v-for="article in sliderArticlesLimit"
-                :key="article.id"
-                :article="article"
-            />
+            <div class="section-articles">
+                <BlocArticleSynthese
+                    v-for="article in sliderArticlesLimit"
+                    :key="article.id"
+                    :article="article"
+                />
+            </div>
+
         </v-container>
     </div>
 </template>
@@ -80,10 +76,13 @@ import Slider from './subcomponents/Slider'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 import BlocAgence from './subcomponents/BlocAgence'
 import store from "../stores/app";
+import SectionSubTitle from "./sections/SectionSubTitle";
+import LightJumbotronGreen from './subcomponents/LightJumbotronGreen'
+import LightJumbotronBlue from './subcomponents/LightJumbotronBlue'
 
 export default {
     name: 'Home',
-    components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese, BlocAgence},
+    components: {SectionSubTitle, Slider, BlocContent, Jumbotron, LightJumbotron, LightJumbotronGreen, LightJumbotronBlue, BlocArticleSynthese, BlocAgence},
     data: () => ({
         idPage: 1,
         limitSlider: 6,

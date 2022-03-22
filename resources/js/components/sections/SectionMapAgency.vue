@@ -4,7 +4,7 @@
 
 <script>
 export default {
-    name: "section-activity"
+    name: "SectionMapAgency"
 }
 </script>
 

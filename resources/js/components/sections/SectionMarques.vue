@@ -4,7 +4,7 @@
 
 <script>
 export default {
-    name: "section-articles"
+    name: "SectionMarques"
 }
 </script>
 

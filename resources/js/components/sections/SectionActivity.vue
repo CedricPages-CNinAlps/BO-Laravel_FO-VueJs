@@ -4,7 +4,7 @@
 
 <script>
 export default {
-    name: "section-produits"
+    name: "SectionActivity"
 }
 </script>
 
