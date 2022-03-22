@@ -1,49 +1,30 @@
 <template>
     <div id="home">
-        <SectionJumbotron :idPage="idPage" />
-        <v-container>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'top'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
-            <SectionSubTitle Title="3 agences à votre service" />
-            <SectionAgency />
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'center'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
-            <LightJumbotronGreen sub-title="Les produits du moment"/>
+        <SectionJumbotron :idPage="idPage"/>
+        <SectionContent :idPage="idPage" position="top"/>
+        <SectionSubTitle Title="3 agences à votre service"/>
+        <SectionAgency/>
+        <SectionContent :idPage="idPage" position="center"/>
+        <LightJumbotronGreen sub-title="Les produits du moment"/>
+        <V-container>
             <Slider class="slider" :products="sliderProductsLimit"/>
             <LightJumbotronBlue sub-title="Le groupe MO"/>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
-            <LightJumbotron sub-title="Nos derniers actualité"/>
-            <SectionArticles />
-<!--            <div class="section-articles">-->
-<!--                <BlocArticleSynthese-->
-<!--                    v-for="article in sliderArticlesLimit"-->
-<!--                    :key="article.id"-->
-<!--                    :article="article"-->
-<!--                />-->
-<!--            </div>-->
+            <SectionContent :idPage="idPage" position="bottom"/>
+            <LightJumbotron sub-title="Nos dernières actualité"/>
+            <SectionArticles/>
+            <!--            <div class="section-articles">-->
+            <!--                <BlocArticleSynthese-->
+            <!--                    v-for="article in sliderArticlesLimit"-->
+            <!--                    :key="article.id"-->
+            <!--                    :article="article"-->
+            <!--                />-->
+            <!--            </div>-->
         </v-container>
     </div>
 </template>
 
 <script>
 import LightJumbotron from './subcomponents/LightJumbotron'
-import BlocContent from './subcomponents/BlocContent'
 import Slider from './subcomponents/Slider'
 // import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 import store from "../stores/app";
@@ -53,14 +34,17 @@ import LightJumbotronBlue from './subcomponents/LightJumbotronBlue'
 import SectionAgency from "./sections/SectionAgency";
 import SectionArticles from "./sections/SectionArticles";
 import SectionJumbotron from "./sections/SectionJumbotron";
+import SectionContent from "./sections/SectionContent";
 
 export default {
     name: 'Home',
     components: {
+        SectionContent,
         SectionJumbotron,
         SectionArticles,
         SectionAgency,
-        SectionSubTitle, Slider, BlocContent, LightJumbotron, LightJumbotronGreen, LightJumbotronBlue},
+        SectionSubTitle, Slider, LightJumbotron, LightJumbotronGreen, LightJumbotronBlue
+    },
     data: () => ({
         idPage: 1,
         limitSlider: 6,
@@ -69,9 +53,6 @@ export default {
     computed: {
         productsList() {
             return store.getters['content/productsList']
-        },
-        contentsList() {
-            return store.getters['content/contentsList']
         },
         sliderProductsLimit() {
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
@@ -84,7 +65,7 @@ export default {
         document.title = 'Groupe MO - Accueil'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Accueil Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe MO, retouvez notre histoire, nos meilleurs produits et offres, notre actualité, nous agences sur la région Auvergne-Rhône-Aples et comment nous contacter pour prendre un café avec nous.')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Accueil, Groupe MO')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Accueil, Groupe MO, Agence CMO')
     }
 }
 </script>

@@ -1,14 +1,6 @@
 <template>
     <div id="home">
-        <Jumbotron
-            v-for="jumbo in jumbotronsList"
-            :key="jumbo.id"
-            v-if="jumbo.header_onglets_id === idPage"
-            :img="jumbo.img"
-            :alt="jumbo.alt"
-            :title="jumbo.title"
-            :content="jumbo.content"
-        />
+        <SectionJumbotron :idPage="idPage"/>
 
         <v-container>
 <!--            <Slider class="slider" :products="brandsList"/>-->
@@ -65,16 +57,16 @@
 </template>
 
 <script>
-import Jumbotron from './subcomponents/Jumbotron'
 import LightJumbotron from './subcomponents/LightJumbotron'
 import BlocContent from './subcomponents/BlocContent'
 import Slider from './subcomponents/Slider'
 import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
 import store from "../stores/app";
+import SectionJumbotron from "./sections/SectionJumbotron";
 
 export default {
     name: 'Home',
-    components: {Slider, BlocContent, Jumbotron, LightJumbotron, BlocArticleSynthese},
+    components: {SectionJumbotron, Slider, BlocContent, LightJumbotron, BlocArticleSynthese},
     data: () => ({
         idPage: 1,
         limitSlider: 6,

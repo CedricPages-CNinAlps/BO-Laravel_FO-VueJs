@@ -1,14 +1,6 @@
 <template>
     <div id="contact" scoped>
-        <Jumbotron
-            v-for="jumbo in jumbotronsList"
-            :key="jumbo.id"
-            v-if="jumbo.header_onglets_id === idPage"
-            :img="jumbo.img"
-            :alt="jumbo.alt"
-            :title="jumbo.title"
-            :content="jumbo.content"
-        />
+        <SectionJumbotron :idPage="idPage" />
 
         <v-container>
             <BlocContent
@@ -254,14 +246,14 @@
 </template>
 
 <script>
-import Jumbotron from './subcomponents/Jumbotron'
 import FormMixin from '../FormMixin'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
+import SectionJumbotron from "./sections/SectionJumbotron";
 
 export default {
     name: 'FormulaireContact',
-    components: {Jumbotron, BlocContent},
+    components: {SectionJumbotron, BlocContent},
     mixins: [FormMixin],
     data: () => ({
         serviceWeb: process.env.MIX_WEB,
