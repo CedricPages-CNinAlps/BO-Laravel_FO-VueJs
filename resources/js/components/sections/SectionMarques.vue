@@ -1,5 +1,5 @@
 <template>
-    <div class="section-marques">
+    <div>
         <v-container>
             <v-row align="center" justify="center">
                 <v-col cols="4" v-show="brandSelectValue === null">
