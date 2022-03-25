@@ -16,7 +16,7 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
+        plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment showcomments| wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -93,7 +93,7 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
+        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -127,7 +127,7 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount',
+        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -161,7 +161,7 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable advlist link insertdatetime charmap hr searchreplace toc visualblocks preview print nonbreaking wordcount',
+        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable advlist link insertdatetime charmap hr searchreplace toc visualblocks preview print nonbreaking wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
