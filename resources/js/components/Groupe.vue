@@ -1,16 +1,14 @@
 <template>
     <div id="groupe">
         <SectionJumbotron :idPage="idPage"/>
-        <v-container>
-            <SectionContent :idPage="idPage" position="top"/>
-            <SectionTeam/>
-            <LightJumbotron sub-title="Nos activités"/>
-            <SectionContent :idPage="idPage" position="center"/>
-            <SectionActivity/>
-            <LightJumbotron sub-title="Nos agences"/>
-            <SectionContent :idPage="idPage" position="bottom"/>
-            <SectionAgency/>
-        </v-container>
+        <SectionContent :idPage="idPage" position="top"/>
+        <SectionTeam/>
+        <LightJumbotron sub-title="Nos activités"/>
+        <SectionContent :idPage="idPage" position="center"/>
+        <SectionActivity/>
+        <LightJumbotron sub-title="Nos agences"/>
+        <SectionContent :idPage="idPage" position="bottom"/>
+        <SectionAgency/>
     </div>
 </template>
 

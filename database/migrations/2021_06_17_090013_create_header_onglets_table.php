@@ -18,6 +18,9 @@ class CreateHeaderOngletsTable extends Migration
             $table->string('onglet');
             $table->string('route');
             $table->string('icon');
+//            $table->mediumText('metaTitle')->nullable();
+//            $table->longText('metaDescription')->nullable();
+//            $table->longText('metaKeywords')->nullable();
             $table->timestamps();
         });
     }

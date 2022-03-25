@@ -2,7 +2,6 @@
     <v-app>
         <menu-header></menu-header>
         <router-view></router-view>
-        <footer-new></footer-new>
         <v-btn
             class="top-button"
             v-scroll="onScroll"
@@ -17,6 +16,7 @@
         >
             <v-icon x-large>mdi-chevron-up</v-icon>
         </v-btn>
+        <footer-new></footer-new>
     </v-app>
 </template>
 
@@ -29,6 +29,14 @@ import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     store,
+    metaInfo: {
+        htmlAttrs: {
+            lang: 'fr-FR'
+        },
+        meta: [
+            { charset: 'utf-8' },
+        ]
+    },
     data: () => ({
         fab: false,
         api_uri: process.env.MIX_APP_URL + '/',
@@ -154,6 +162,7 @@ export default {
             axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
             axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
             axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
+            axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
 
             axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
             axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
@@ -167,7 +176,6 @@ export default {
             await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
             await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
 
-            await axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
             await axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
 
             await axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
@@ -196,6 +204,10 @@ video {
     display: flex;
     justify-content: center;
     padding: 20px;
+}
+
+table > tbody > tr > td > img {
+    display: initial !important;
 }
 
 .top-button {

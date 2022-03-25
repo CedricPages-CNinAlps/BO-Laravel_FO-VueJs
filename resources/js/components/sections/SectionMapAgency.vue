@@ -1,10 +1,10 @@
 <template>
-    <div class="section-map-agency">
+    <v-container class="section-map-agency">
         <BlocMap
             :agencies="agencesList"
             :chantiers="chantiersList"
         />
-    </div>
+    </v-container>
 </template>
 
 <script>

@@ -6,7 +6,7 @@
                 <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                 <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
-                           src="/assets/logos/Groupe_MO.png"
+                           src="/images/import/logos/20220323094635.svg"
                            transition="scale-transition"/>
                 </router-link>
                 <!--                </v-col>-->

@@ -1,15 +1,13 @@
 <template>
-    <div class="section-content">
-        <v-container>
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === position"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
-        </v-container>
-    </div>
+    <v-container class="section-content">
+        <BlocContent
+            v-for="content in contentsList"
+            :key="content.titre_h2"
+            v-if="content.header_onglets_id === idPage && content.position === position"
+            :content="content.content"
+            :title="content.titre_h2"
+        />
+    </v-container>
 </template>
 
 <script>

@@ -1,12 +1,12 @@
 <template>
-<div class="section-activity">
-    <BlocActivity
-        v-for="activity in activitiesList"
-        :key="activity.id"
-        :titleActivity="activity.name"
-        :contentActivity="activity.description"
-    />
-</div>
+    <v-container class="section-activity">
+        <BlocActivity
+            v-for="activity in activitiesList"
+            :key="activity.id"
+            :titleActivity="activity.name"
+            :contentActivity="activity.description"
+        />
+    </v-container>
 </template>
 
 <script>

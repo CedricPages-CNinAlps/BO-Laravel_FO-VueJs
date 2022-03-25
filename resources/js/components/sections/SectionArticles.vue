@@ -1,11 +1,11 @@
 <template>
-    <div class="section-articles">
+    <v-container class="section-articles">
         <BlocArticleSynthese
             v-for="article in articlesList"
             :key="article.id"
             :article="article"
         />
-    </div>
+    </v-container>
 </template>
 
 <script>

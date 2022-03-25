@@ -10,6 +10,7 @@ import Vuetify from 'vuetify'
 import 'vuetify/dist/vuetify.min.css'
 import '@mdi/font/css/materialdesignicons.css'
 import 'leaflet/dist/leaflet.css'
+import VueMeta from 'vue-meta'
 
 window.Vue = require('vue').default
 window.axios = require('axios');
@@ -23,6 +24,7 @@ window.axios.defaults.headers.common = {
 Vue.use(VueRouter)
 Vue.use(Vuex)
 Vue.use(Vuetify)
+Vue.use(VueMeta)
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 
 const router = new VueRouter({

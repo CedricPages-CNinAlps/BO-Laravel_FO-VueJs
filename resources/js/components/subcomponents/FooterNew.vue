@@ -6,27 +6,27 @@
                     {{ item.item }}
                 </v-btn>
 
-                <v-col class="text-center white--text details" cols="12">
+                <v-col v-if="item.content !== null || footerLogosList !== null || footerNetworksList !== null" class="text-center white--text details" cols="12">
                     <v-expand-transition>
                         <div v-show="show" class="showBlock">
-                            <v-col>
+                            <v-col v-if="item.content !== null">
                                 <div v-html="item.content"></div>
-                                <div v-html="item.champs_1"></div>
-                                <div v-html="item.champs_2"></div>
-                                <div v-html="item.champs_3"></div>
-                                <div v-html="item.champs_4"></div>
-                                <div v-html="item.champs_5"></div>
-                                <div v-html="item.champs_6"></div>
-                                <div v-html="item.champs_7"></div>
-                                <div v-html="item.champs_8"></div>
-                                <div v-html="item.champs_9"></div>
-                                <div v-html="item.champs_10"></div>
-                                <div v-html="item.champs_11"></div>
-                                <div v-html="item.champs_12"></div>
+                                <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>
+                                <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>
+                                <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>
+                                <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>
+                                <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>
+                                <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>
+                                <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>
+                                <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>
+                                <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>
+                                <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>
+                                <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>
+                                <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>
                             </v-col>
                             <div class="logos-line" itemscope itemtype="https://schema.org/Brand">
                                 <div align="center" v-for="logo in footerLogosList" :key="logo.id">
-                                    <a itemprop="targetUrl" :href="logo.urlLogo" target="_blank" class="logos">
+                                    <a itemprop="targetUrl" v-if="logo.urlLogo !== null" :href="logo.urlLogo" target="_blank" class="logos" style="text-decoration: none">
                                         <v-img
                                             itemprop="logo"
                                             contain
@@ -37,8 +37,8 @@
                                             :width="logo.widthLogo == null ? '200' : logo.widthLogo"
                                             :alt="logo.altLogo"
                                         />
+                                        <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'" v-html="logo.nameLogo"></p>
                                     </a>
-                                    <p v-if="logo.footers_id === item.id" v-html="logo.nameLogo"></p>
                                 </div>
                             </div>
                             <div class="networks-line" itemscope itemtype="https://schema.org/MediaSubscription">
@@ -54,7 +54,6 @@
                 </v-col>
             </v-row>
         </v-footer>
-
         <div>
             <v-col class="py-4 text-center white--text basFooter" itemscope itemtype="https://schema.org/Brand">
                 <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
@@ -63,25 +62,6 @@
                 {{ new Date().getFullYear() }} <br/>
             </v-col>
         </div>
-<!--        <v-footer class="footer" color="#079e39">-->
-<!--            <v-row justify="center" no-gutters>-->
-<!--                <v-btn color="white" text rounded class="my-2 consentTall" @click="showRGPD = !showRGPD"> Gestion de l'accord de-->
-<!--                    suivi de navigation-->
-<!--                </v-btn>-->
-
-<!--                <v-col class="text-center white&#45;&#45;text details" cols="12">-->
-<!--                    <v-expand-transition>-->
-<!--                        <div v-show="showRGPD" class="consentTracking">-->
-<!--                            <iframe-->
-<!--                                class="matomoConsent"-->
-<!--                                style="border: 0;"-->
-<!--                                src="https://matomo.groupe-mo.fr/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=&fontColor=ffffff&fontSize=&fontFamily="-->
-<!--                            ></iframe>-->
-<!--                        </div>-->
-<!--                    </v-expand-transition>-->
-<!--                </v-col>-->
-<!--            </v-row>-->
-<!--        </v-footer>-->
     </div>
 </template>
 
@@ -92,7 +72,6 @@ export default {
     name: 'FooterNew',
     data: () => ({
         show: false,
-        showRGPD: false,
     }),
     computed: {
         footerItemsList() {
@@ -127,6 +106,7 @@ export default {
         /*max-height: 250px;
         max-width: 250px;*/
         margin-top: 10px;
+        margin-bottom: 10px;
         margin-right: 40px !important;
         margin-left: 40px !important;
         justify-content: center !important;

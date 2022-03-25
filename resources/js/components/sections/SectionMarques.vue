@@ -47,13 +47,13 @@
                 </v-col>
             </v-row>
         </v-container>
-        <div class="section-marques">
+        <v-container class="section-marques">
             <BlocMarque
                 v-for="brand in filterBrands"
                 :key="brand.id"
                 :brand="brand"
                 v-if="brand.src !== '/images/import/other/20220105161852.png'"/>
-        </div>
+        </v-container>
     </div>
 </template>
 

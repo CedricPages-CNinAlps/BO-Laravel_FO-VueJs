@@ -1,12 +1,10 @@
 <template>
     <div id="nos-marques">
         <SectionJumbotron :idPage="idPage"/>
-        <v-container>
-            <SectionContent :idPage="idPage" position="top"/>
-            <SectionMarques />
-            <SectionContent :idPage="idPage" position="center"/>
-            <SectionContent :idPage="idPage" position="bottom"/>
-        </v-container>
+        <SectionContent :idPage="idPage" position="top"/>
+        <SectionMarques/>
+        <SectionContent :idPage="idPage" position="center"/>
+        <SectionContent :idPage="idPage" position="bottom"/>
     </div>
 </template>
 

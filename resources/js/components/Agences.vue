@@ -1,13 +1,11 @@
 <template>
     <div id="agency">
         <SectionJumbotron :idPage="idPage"/>
-        <v-container>
-            <SectionContent :idPage="idPage" position="top"/>
-            <SectionMapAgency />
-            <SectionContent :idPage="idPage" position="center"/>
-            <SectionAgencyDetail />
-            <SectionContent :idPage="idPage" position="bottom"/>
-        </v-container>
+        <SectionContent :idPage="idPage" position="top"/>
+        <SectionMapAgency/>
+        <SectionContent :idPage="idPage" position="center"/>
+        <SectionAgencyDetail/>
+        <SectionContent :idPage="idPage" position="bottom"/>
     </div>
 </template>
 
@@ -22,7 +20,8 @@ export default {
     components: {
         SectionContent,
         SectionAgencyDetail,
-        SectionMapAgency, SectionJumbotron},
+        SectionMapAgency, SectionJumbotron
+    },
     data: () => ({
         idPage: 6,
     }),

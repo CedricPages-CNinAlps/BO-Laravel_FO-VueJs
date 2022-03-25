@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h3 class="content-title text-h3 active mb-1 py-2 transition-swing" v-html="title"></h3>
+        <h3 v-if="title !== null" class="content-title text-h3 active mb-1 py-2 transition-swing" v-html="title"></h3>
         <p class="text-justify py-4" v-html="content"></p>
     </div>
 </template>

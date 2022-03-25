@@ -1,15 +1,15 @@
 <template>
-<div class="section-team">
-    <BlocTeam
-        v-for="team in teamsList"
-        :key="team.id"
-        :id="team.id"
-        :team-name="team.name"
-        :img="team.img"
-        :alt="team.alt"
-        :employees="employeesList"
-    />
-</div>
+    <v-container class="section-team">
+        <BlocTeam
+            v-for="team in teamsList"
+            :key="team.id"
+            :id="team.id"
+            :team-name="team.name"
+            :img="team.img"
+            :alt="team.alt"
+            :employees="employeesList"
+        />
+    </v-container>
 </template>
 
 <script>

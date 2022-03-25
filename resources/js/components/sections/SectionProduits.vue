@@ -84,7 +84,7 @@
                 <!--                </v-col>-->
             </v-row>
         </v-container>
-        <div class="section-produits">
+        <v-container class="section-produits">
             <v-alert
                 v-if="(brandParamSelectValue !== null && brandSelectValue === brandParamSelectValue && filterProducts.length === 0) || !alert"
                 v-model="alert"
@@ -93,9 +93,11 @@
                 shaped
                 prominent
                 type="warning">
-                Nous sommes désolé,  les produits de la marque <strong
-                style="font-size: x-large; text-transform: uppercase;">"{{ brandParamSelectValue }}"</strong> ne sont pas encore disponibles sur le site.
-                <br><strong style="font-size: x-large">Retrouvez toutes nos références dès aujourd’hui en magasin !<br>Nous serons ravis de vous conseiller autour d’un bon café.</strong>
+                Nous sommes désolé, les produits de la marque <strong
+                style="font-size: x-large; text-transform: uppercase;">"{{ brandParamSelectValue }}"</strong> ne sont
+                pas encore disponibles sur le site.
+                <br><strong style="font-size: x-large">Retrouvez toutes nos références dès aujourd’hui en magasin !<br>Nous
+                serons ravis de vous conseiller autour d’un bon café.</strong>
                 <v-card-actions style="justify-content: center">
                     <router-link to="/agences" itemprop="targetUrl" @click.native="$scrollToTop" target="_blank">
                         <v-btn style="color: #fb8c00; text-decoration: none"
@@ -112,7 +114,7 @@
                 :key="product.id"
                 :product="product"
             />
-        </div>
+        </v-container>
     </div>
 </template>
 

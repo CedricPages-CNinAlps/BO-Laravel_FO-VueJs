@@ -1,7 +1,9 @@
 <template>
     <v-container class="slider">
-        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background interval="2500" elevation="8">
-            <v-carousel-item v-for="product in products" :key="product.id" itemscope itemtype="https://schema.org/Product">
+        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background interval="2500"
+                    elevation="8">
+            <v-carousel-item v-for="product in products" :key="product.id" itemscope
+                             itemtype="https://schema.org/Product">
                 <div class="display-2" align="center" v-html="product.name" itemprop="name"></div>
 
                 <v-row style="align-content: center; align-items: center">
@@ -19,7 +21,8 @@
                                 }
                             }"
                         >
-                            <v-img itemprop="image" contain :src="product.src" :alt="product.alt" max-height="280" align="center" />
+                            <v-img itemprop="image" contain :src="product.src" :alt="product.alt" max-height="280"
+                                   align="center"/>
                         </router-link>
                     </v-col>
 
@@ -32,8 +35,6 @@
                                 :key="brand.id"
                                 v-if="brand.name === product.brand"
                                 center contain height="100" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
-<!--                            <div itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €</div>-->
-<!--                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>-->
                         </div>
 
                         <router-link
@@ -49,7 +50,7 @@
                                 }
                             }"
                         >
-                            <v-btn class="ma-2 button-slider" depressed elevation="6" color="#079e39"> Voir plus </v-btn>
+                            <v-btn class="ma-2 button-slider" depressed elevation="6" color="#079e39"> Voir plus</v-btn>
                         </router-link>
                     </v-col>
                 </v-row>
@@ -121,3 +122,7 @@ export default {
     }
 }
 </style>
+
+
+<!--                            <div itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €</div>-->
+<!--                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>-->

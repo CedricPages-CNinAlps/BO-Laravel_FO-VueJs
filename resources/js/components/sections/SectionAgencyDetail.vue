@@ -1,5 +1,5 @@
 <template>
-    <div class="section-agency">
+    <v-container class="section-agency">
         <BlocAgenceDetail
             v-for="agence in agencesList"
             :key="agence.id"
@@ -16,7 +16,7 @@
             :agency-tel="agence.phone"
             :agency-mail="agence.mail"
         />
-    </div>
+    </v-container>
 </template>
 
 <script>
