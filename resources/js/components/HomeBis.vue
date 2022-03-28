@@ -11,21 +11,11 @@
             <LightJumbotronBlue sub-title="Le groupe MO"/>
         </v-container>
         <SectionContent :idPage="idPage" position="bottom"/>
-        <LightJumbotron sub-title="Nos dernières actualité"/>
-        <SectionArticles/>
-        <!--            <div class="section-articles">-->
-        <!--                <BlocArticleSynthese-->
-        <!--                    v-for="article in sliderArticlesLimit"-->
-        <!--                    :key="article.id"-->
-        <!--                    :article="article"-->
-        <!--                />-->
-        <!--            </div>-->
+        <SectionArticles :limit="Date.now()"/>
     </div>
 </template>
 
 <script>
-// import BlocArticleSynthese from './subcomponents/BlocArticleSynthese'
-import LightJumbotron from './subcomponents/LightJumbotron'
 import Slider from './subcomponents/Slider'
 import store from "../stores/app";
 import SectionSubTitle from "./sections/SectionSubTitle";
@@ -35,9 +25,6 @@ import SectionArticles from "./sections/SectionArticles";
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionContent from "./sections/SectionContent";
 import SectionTitre2Separation from "./sections/SectionTitre2Separation";
-
-let title = ''
-let meta = []
 
 export default {
     name: 'Home',
@@ -49,7 +36,6 @@ export default {
         SectionAgency,
         SectionSubTitle,
         Slider,
-        LightJumbotron,
         LightJumbotronBlue
     },
     data: () => ({
@@ -71,14 +57,8 @@ export default {
         productsList() {
             return store.getters['content/productsList']
         },
-        articlesList() {
-            return store.getters['content/articlesList']
-        },
         sliderProductsLimit() {
             return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
-        },
-        sliderArticlesLimit() {
-            return this.limitArticle ? this.articlesList.slice(0, this.limitArticle) : this.articlesList
         },
     },
     created() {
