@@ -5,6 +5,9 @@ export default {
     SET_JUMBOTRONS_LIST: (state, jumbotronsList) => {
         state.jumbotronsList = jumbotronsList
     },
+    SET_LIMITS_LIST: (state, limitsList) => {
+        state.limitsList = limitsList
+    },
     SET_FOOTER_ITEMS_LIST: (state, footerItemsList) => {
         state.footerItemsList = footerItemsList
     },

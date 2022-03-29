@@ -32,6 +32,45 @@
 
             <h4 class="py-3">Nombre total de produits : {{ $countProducts }}</h4>
 
+            <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
+                <p>Slider produits, prise en compte des produits avec une position maximum :&nbsp</p>
+                <form class="manage-limit-product" action="/bo-groupe-mo/limits/product-update/1"
+                      method="post">
+                    {{ method_field('PUT') }}
+                    @csrf
+                    <div class="row g-3">
+                        <div class="col-sm-8">
+                            <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
+                                    style="width: 160px !important;">
+                                @foreach($limitProduct as $limit)
+                                    @if($limit['name'] === 'products')
+                                        <option value="{{$limit['limitvalue']}}">
+                                            @if($limit['limitvalue'] !== null)
+                                                Actuel {{$limit['limitvalue']}}
+                                            @else
+                                                Aucune données
+                                            @endif
+                                        </option>
+                                    @endif
+                                @endforeach
+                                <option value="">Aucune données</option>
+                                @foreach($allProducts as $maxPriority)
+                                    @if ($maxPriority['priority'] !== 1000)
+                                        <option
+                                            value="{{$maxPriority['priority']}}">{{$maxPriority['priority']}}</option>
+                                    @endif
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <button class="btn btn-lg" type="submit">
+                                @svg('images/pictos/editWith.svg', '')
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
@@ -100,8 +139,9 @@
                         <td>{{$product['name']}}</td>
                         <td>{{$product['brand']}}</td>
                         <td>
-                            <a href="{{env('APP_URL')}}/catalogue/produit/{{$product['urlProduct']}}" target="_blank">/{{$product['urlProduct']}}</a>
-{{--                            {{$product['urlProduct']}}--}}
+                            <a href="{{env('APP_URL')}}/catalogue/produit/{{$product['urlProduct']}}"
+                               target="_blank">/{{$product['urlProduct']}}</a>
+                            {{--                            {{$product['urlProduct']}}--}}
                         </td>
                         <td>
                             {{ str_limit(strip_tags($product['description']), 150) }}

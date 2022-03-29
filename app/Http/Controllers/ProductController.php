@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 //use App\Models\Image;
+use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -74,8 +75,10 @@ class ProductController extends Controller
             ->paginate(5);
 
         $countProducts = Product::count();
+        $allProducts = Product::all();
+        $limitProduct = Limit::all();
 
-        return view('contents.product.manageProducts', compact('products','query', 'countProducts'))
+        return view('contents.product.manageProducts', compact('products','query', 'countProducts','limitProduct', 'allProducts','limitProduct'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 

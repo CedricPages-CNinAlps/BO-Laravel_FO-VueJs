@@ -31,6 +31,43 @@
 
             <h4 class="py-3">Nombre total d'articles : {{ $countPosts }}</h4>
 
+            <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
+                <p>Affichage des articles de la page d'accueil dattant de moins :&nbsp</p>
+                <form class="manage-limit-post" action="/bo-groupe-mo/limits/post-update/3"
+                      method="post">
+                    {{ method_field('PUT') }}
+                    @csrf
+                    <div class="row g-3">
+                        <div class="col-sm-8">
+                            <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
+                                    style="width: 110px !important;">
+                                @foreach($limitProduct as $limit)
+                                    @if($limit['name'] === 'posts')
+                                        <option value="{{$limit['limitvalue']}}">
+                                            @if($limit['limitvalue'] !== null)
+                                                {{$limit['limitvalue']}} mois
+                                            @else
+                                                Aucun mois
+                                            @endif
+                                        </option>
+                                        <hr>
+                                    @endif
+                                @endforeach
+                                <option value="">Aucun mois</option>
+                                @for($i = 1; $i <= 12; $i++)
+                                    <option value="{{$i}}">{{$i}} mois</option>
+                                @endfor
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <button class="btn btn-lg" type="submit">
+                                @svg('images/pictos/editWith.svg', '')
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <table class="table  table-light table-striped table-hover table-sm  align-top">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
@@ -79,7 +116,8 @@
                             </td>
                         @endif
                         <td>{{$post['name']}}</td>
-                        <td><a href="{{env('APP_URL')}}/actualite/{{$post->urlSEO}}" target="_blank">/{{$post['urlSEO']}}</a></td>
+                        <td><a href="{{env('APP_URL')}}/actualite/{{$post->urlSEO}}"
+                               target="_blank">/{{$post['urlSEO']}}</a></td>
                         <td>
                             {{ str_limit(strip_tags($post['abstract']), 150) }}
                             @if (strlen(strip_tags($post['abstract'])) > 150)

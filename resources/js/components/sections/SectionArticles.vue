@@ -39,16 +39,15 @@ export default {
             return store.getters['content/articlesList']
         },
         articlesListLimited() {
-            let now = this.limit
+            let now =Date.now()
+            let limit = this.limit * 2628002880
             let dateArticle = []
             let dateLess3Months = []
             let selectArticle = []
             this.articlesList.filter(
                 articles => {
-                    // 3mois = 7889400000 Millisecondes
-                    // 6 Mois = 15778800000 Millisecondes
                     dateArticle = Date.parse(articles.created_at)
-                    dateLess3Months = now - 7889400000
+                    dateLess3Months = now - limit
                     if (dateArticle >= dateLess3Months) {
                         return selectArticle.push(articles)
                     }

@@ -61,6 +61,7 @@ export default {
             productsList: false,
             brandsList: false,
             servicesContactsList: false,
+            limitsList: false,
         },
     }),
     components: {
@@ -93,6 +94,10 @@ export default {
         storeFooterNetworksList(footerNetworksList) {
             store.dispatch('general/storeFooterNetworksList', footerNetworksList)
             this.ready.footerNetworksList = true
+        },
+        storeLimitsList(limitsList) {
+            store.dispatch('general/storeLimitsList', limitsList)
+            this.ready.limitsList = true
         },
         storeActivitiesList(activitiesList) {
             store.dispatch('content/storeActivitiesList', activitiesList)
@@ -163,6 +168,7 @@ export default {
             axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
             axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
             axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
+            axios.get(this.api_uri + 'limitsList').then(response => this.storeLimitsList(response.data))
 
             axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
             axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))

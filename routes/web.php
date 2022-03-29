@@ -16,6 +16,7 @@ use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
 use App\Http\Controllers\JumbotronController;
+use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
@@ -348,6 +349,15 @@ Route::prefix('bo-groupe-mo')
                 Route::post('save-form', [ContactSaveController::class, 'create'])
                     ->name('save-form-contact');
             });
+
+        Route::prefix('limits')
+            ->group(function () {
+                Route::get('manage', [LimitController::class, 'manageLimits'])
+                    ->name('limits-manage');
+                Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
+                Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
+                Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
+            });
     });
 
 /*
@@ -379,6 +389,7 @@ Route::prefix('/')
         Route::get('/productsList', [ProductController::class, 'index']);
         Route::get('/brandsList', [BrandController::class, 'index']);
         Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
+        Route::get('/limitsList', [LimitController::class, 'index']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);

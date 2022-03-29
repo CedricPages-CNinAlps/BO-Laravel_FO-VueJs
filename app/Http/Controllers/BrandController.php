@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brand;
+use App\Models\Limit;
 use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -74,8 +75,10 @@ class BrandController extends Controller
             ->paginate(5);
 
         $countBrands = Brand::count();
+        $allBrands = Brand::orderBy('priority','asc')->get();
+        $limitProduct = Limit::all();
 
-        return view('contents.brand.manageBrands', compact('brands','query', 'countBrands'))
+        return view('contents.brand.manageBrands', compact('brands','query', 'countBrands','allBrands','limitProduct'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
