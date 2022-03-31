@@ -32,7 +32,7 @@
             <h4 class="py-3">Nombre total d'articles : {{ $countPosts }}</h4>
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
-                <p>Affichage des articles de la page d'accueil dattant de moins :&nbsp</p>
+                <p>Affichage des X derniers articles sur la page d'accueil :&nbsp</p>
                 <form class="manage-limit-post" action="/bo-groupe-mo/limits/post-update/3"
                       method="post">
                     {{ method_field('PUT') }}
@@ -40,22 +40,22 @@
                     <div class="row g-3">
                         <div class="col-sm-8">
                             <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
-                                    style="width: 110px !important;">
+                                    style="width: 120px !important;font-weight: bold;">
                                 @foreach($limitProduct as $limit)
                                     @if($limit['name'] === 'posts')
-                                        <option value="{{$limit['limitvalue']}}">
+                                        <option value="{{$limit['limitvalue']}}" style="font-weight: bold;">
                                             @if($limit['limitvalue'] !== null)
-                                                {{$limit['limitvalue']}} mois
+                                                {{$limit['limitvalue']}} article(s)
                                             @else
-                                                Aucun mois
+                                                Aucun de visible
                                             @endif
                                         </option>
                                         <hr>
                                     @endif
                                 @endforeach
-                                <option value="">Aucun mois</option>
-                                @for($i = 1; $i <= 12; $i++)
-                                    <option value="{{$i}}">{{$i}} mois</option>
+                                <option value="">Aucun de visible</option>
+                                @for($i = 1; $i <= sizeof($posts) ; $i++)
+                                    <option value="{{$i}}">{{$i}} article(s)</option>
                                 @endfor
                             </select>
                         </div>

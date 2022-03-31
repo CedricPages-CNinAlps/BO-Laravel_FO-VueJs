@@ -278,11 +278,13 @@ export default {
             return store.getters['content/brandsList']
         },
         sortAlphabeticProductsList() {
-            this.productsListSortByPriorityAndName = this.filterProducts.sort((a, b) =>
-                (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
-            ).sort((a, b) => {
-                return a.priority - b.priority
-            })
+            this.productsListSortByPriorityAndName = this.filterProducts
+                .sort((a, b) => {
+                    return Math.random() - 0.5})
+                // .sort((a, b) =>
+                // (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+                .sort((a, b) => {
+                return a.priority - b.priority})
             this.filterBrands = this.productsListSortByPriorityAndName
         },
         // selectBrand() {
@@ -412,11 +414,13 @@ export default {
             this.hydrateProductsFilter()
             this.valueFromBrand()
         }
-        this.productsListSortByPriorityAndName = this.filterProducts.sort((a, b) =>
-            (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
-        ).sort((a, b) => {
-            return a.priority - b.priority
-        })
+        this.productsListSortByPriorityAndName = this.filterProducts
+            .sort((a, b) => {
+                return Math.random() - 0.5})
+            // .sort((a, b) =>
+            // (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+            .sort((a, b) => {
+            return a.priority - b.priority})
         this.filterBrands = this.productsListSortByPriorityAndName
     },
 }

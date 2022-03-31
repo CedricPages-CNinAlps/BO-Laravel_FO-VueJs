@@ -1,13 +1,19 @@
 <template>
     <div>
-        <LightJumbotron v-if="limit !== null" sub-title="Nos dernières actualité"/>
+        <LightJumbotron v-if="limit === true" sub-title="Nos dernières actualité"/>
+        <LightJumbotron v-if="limit !== true && pathname !== '/actualite'" sub-title="Notre actualité"/>
         <v-container>
-            <div v-if="limit !== null" class="section-articles">
+            <div v-if="limit === true" class="section-articles">
                 <BlocArticleSynthese
-                    v-for="article in articlesListLimited"
+                    v-for="article in numberOfArticles"
                     :key="article.id"
                     :article="article"
                 />
+<!--                <BlocArticleSynthese-->
+<!--                    v-for="article in articlesListLimitedInTime"-->
+<!--                    :key="article.id"-->
+<!--                    :article="article"-->
+<!--                />-->
             </div>
             <div v-else class="section-articles">
                 <BlocArticleSynthese
@@ -27,35 +33,55 @@ import store from "../../stores/app"
 
 export default {
     name: "SectionArticles",
-    components: {BlocArticleSynthese,LightJumbotron},
+    components: {BlocArticleSynthese, LightJumbotron},
     props: {
         limit: {
-            type: Number,
-            default: null
+            type: Boolean,
+            default: false
         }
     },
+    data: () => ({
+        limitPosts: null,
+        pathname: window.location.pathname
+    }),
     computed: {
         articlesList() {
             return store.getters['content/articlesList']
         },
-        articlesListLimited() {
-            let now =Date.now()
-            let limit = this.limit * 2628002880
-            let dateArticle = []
-            let dateLess3Months = []
-            let selectArticle = []
-            this.articlesList.filter(
-                articles => {
-                    dateArticle = Date.parse(articles.created_at)
-                    dateLess3Months = now - limit
-                    if (dateArticle >= dateLess3Months) {
-                        return selectArticle.push(articles)
-                    }
+        limitsList() {
+            return store.getters['general/limitsList']
+        },
+        limits() {
+            this.limitsList.filter(
+                elements => {
+                    elements.name === "posts" && this.limit === true ? this.limitPosts = elements.limitvalue : null
                 }
             )
-            return selectArticle
-        }
-    }
+            return this.limitPosts
+        },
+        numberOfArticles() {
+            let valueOfLimit = this.limits
+            let selectArticle = this.articlesList.sort(function (a, b) {
+                return Date.parse(b.created_at) - Date.parse(a.created_at)
+            })
+            return selectArticle.slice(0, valueOfLimit)
+        },
+        // articlesListLimitedInTime() {
+        //     let now = Date.now()
+        //     let limit = this.limits * 2628002880
+        //     let dateArticle = []
+        //     let dateLessMonths = []
+        //     let selectArticle = []
+        //     this.articlesList.filter(
+        //         articles => {
+        //             dateArticle = Date.parse(articles.created_at)
+        //             dateLessMonths = now - limit
+        //             dateArticle >= dateLessMonths ? selectArticle.push(articles) : null
+        //         }
+        //     )
+        //     return selectArticle
+        // },
+    },
 }
 </script>
 

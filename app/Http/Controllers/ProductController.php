@@ -61,7 +61,7 @@ class ProductController extends Controller
     {
         $query = $request->all();
 
-        $products = Product::orderBy('name','asc')
+        $products = Product::orderBy('priority','asc')
             ->when($request->queryName, function ($query, $queryName) {
                 return $query->where('name', 'like', '%'.$queryName.'%');
             })

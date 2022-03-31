@@ -31,7 +31,6 @@ export default {
 .jumbotron-style {
     background-size: cover;
     background-position: top;
-    margin-bottom: 40px;
     padding-bottom: 40px;
 
     .title {

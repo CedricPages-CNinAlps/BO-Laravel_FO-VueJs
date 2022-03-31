@@ -1,17 +1,18 @@
 <template>
     <div id="home">
         <SectionJumbotron :idPage="idPage"/>
+        <SectionSliderBrands :limit="true"/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionSubTitle Title="3 agences à votre service"/>
         <SectionAgency/>
         <SectionContent :idPage="idPage" position="center"/>
         <!--        <SectionTitre2Separation subTitle="Les produits du moment"/>-->
-        <SectionSlider v-show="limitSliderProducts !== null" :limit="limitSliderProducts"/>
+        <SectionSlider :limit="true"/>
         <v-container>
             <LightJumbotronBlue sub-title="Le groupe MO"/>
         </v-container>
         <SectionContent :idPage="idPage" position="bottom"/>
-        <SectionArticles v-show="limitPosts !== null" :limit="limitPosts"/>
+        <SectionArticles :limit="true"/>
     </div>
 </template>
 
@@ -25,10 +26,12 @@ import SectionContent from "./sections/SectionContent";
 import SectionTitre2Separation from "./sections/SectionTitre2Separation";
 import SectionSlider from "./sections/SectionSlider";
 import store from "../stores/app";
+import SectionSliderBrands from "./sections/SectionSliderBrands";
 
 export default {
     name: 'Home',
     components: {
+        SectionSliderBrands,
         SectionSlider,
         SectionTitre2Separation,
         SectionContent,
@@ -40,24 +43,7 @@ export default {
     },
     data: () => ({
         idPage: 1,
-        limitSliderProducts: null,
-        limitSliderBrands: null,
-        limitPosts: null
     }),
-    computed: {
-        limitsList() {
-            return store.getters['general/limitsList']
-        },
-        limits() {
-            this.limitsList.filter(
-                elements => {
-                    elements.name === "posts" ? this.limitPosts = elements.limitvalue : null
-                    elements.name === "products" ? this.limitSliderProducts = elements.limitvalue : null
-                    elements.name === "brands" ? this.limitSliderBrands = elements.limitvalue : null
-                }
-            )
-        },
-    },
     created() {
         document.title = 'Groupe MO - Accueil'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Accueil Groupe MO')

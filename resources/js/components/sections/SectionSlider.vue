@@ -1,8 +1,9 @@
 <template>
     <div>
-        <SectionTitre2Separation v-if="limit !== null" subTitle="Les produits du moment"/>
+        <SectionTitre2Separation v-if="limit === true" subTitle="Les produits du moment"/>
+        <SectionTitre2Separation v-else subTitle="Nos meilleurs produits" />
         <v-container>
-            <div v-if="limit !== null">
+            <div v-if="limit === true">
                 <Slider class="slider" :products="sliderProductsLimit"/>
             </div>
             <div v-else>
@@ -22,21 +23,32 @@ export default {
     name: "SectionSlider",
     components: {Slider,LightJumbotron,SectionTitre2Separation,},
     data: () => ({
-        limitSlider: 6,
+        limitSlider: null,
+        pathname: window.location.pathname
     }),
     props: {
         limit: {
-            type: Number,
-            default: null
+            type: Boolean,
+            default: false
         }
     },
     computed: {
         productsList() {
             return store.getters['content/productsList']
         },
+        limitsList() {
+            return store.getters['general/limitsList']
+        },
+        limits() {
+            this.limitsList.filter(
+                elements => {
+                    elements.name === "products" && this.limit === true ? this.limitSlider = elements.limitvalue : null
+                }
+            )
+            return this.limitSlider
+        },
         sliderProductsLimit() {
-            // return this.limitSlider ? this.productsList.slice(0, this.limitSlider) : this.productsList
-            return this.limit ? this.productsList.filter(product => (product.priority <= this.limit)) : this.productsList
+            return this.limits !== null ? this.productsList.filter(product => (product.priority <= this.limits)) : this.productsList
         },
     },
 }

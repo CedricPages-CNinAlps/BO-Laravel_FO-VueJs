@@ -190,9 +190,12 @@ export default {
             }
         },
         updateSortAlphabeticBrandList() {
-            this.brandsListSortByPriorityAndName = this.filterBrands.sort((a, b) =>
-                (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
-            ).sort((a, b) => {
+            this.brandsListSortByPriorityAndName = this.filterBrands
+                .sort((a, b) => {
+                    return Math.random() - 0.5})
+                // .sort((a, b) =>
+                // (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+                .sort((a, b) => {
                 return a.priority - b.priority
             })
             this.filterBrands = this.brandsListSortByPriorityAndName
@@ -203,12 +206,18 @@ export default {
             return store.getters['content/brandsList']
         },
         sortAlphabeticBrandList() {
-            this.brandsListSortByPriorityAndName = this.filterBrands.sort((a, b) =>
-                (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
-            ).sort((a, b) => {
+            // this.brandsListSortByPriorityAndName = this.filterBrands.sort((a, b) =>
+            return this.filterBrands
+                .sort((a, b) => {
+                    return Math.random() - 0.5
+                })
+                // .sort((a, b) =>
+                // (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
+            // )
+        .sort((a, b) => {
                 return a.priority - b.priority
             })
-            this.filterBrands = this.brandsListSortByPriorityAndName
+            // this.filterBrands = this.brandsListSortByPriorityAndName
         },
     },
     mounted() {
@@ -218,9 +227,13 @@ export default {
             this.generateTradesOptions()
             this.hydrateBrandsFilter()
         }
-        this.brandsListSortByPriorityAndName = this.filterBrands.sort((a, b) =>
-            (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
-        ).sort((a, b) => {
+        this.brandsListSortByPriorityAndName = this.filterBrands.sort((a, b) => {
+            return Math.random() - 0.5
+        })
+        //     .sort((a, b) =>
+        //     (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0)
+        // )
+            .sort((a, b) => {
             return a.priority - b.priority
         })
         this.filterBrands = this.brandsListSortByPriorityAndName
