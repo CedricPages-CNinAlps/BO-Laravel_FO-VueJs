@@ -5,9 +5,9 @@
         <SliderBrands :brands="shuffleBrandsList"/>
 <!--        <v-divider></v-divider>-->
 <!--        <h2>Section test dans container - liste filtrée par priorité croissante</h2>-->
-<!--        <v-container>-->
-<!--            <SliderBrands :brands="sliderBrandsLimit"/>-->
-<!--        </v-container>-->
+        <v-container>
+            <SliderBrands :brands="sliderBrandsLimit"/>
+        </v-container>
 <!--        <v-divider></v-divider>-->
     </div>
 </template>

@@ -1,81 +1,31 @@
 <template>
-    <div>
-        <v-sheet
-            class="mx-auto"
-            max-width="auto"
-        >
-            <v-slide-group
-                active-class="v-slide-item--active"
-                show-arrows
-            >
-                <v-slide-item
-                    v-for="brand in brands"
-                    :key="brand.id"
-                    v-slot="{ active, toggle }"
-
-                >
-                    <router-link
-                        target="_blank"
-                        @click.native="$scrollToTop"
-                        class="detail btn-brand"
-                        :to="{
-                name: 'marque',
-                params: {
-                    id: brand.id,
-                    urlBrand: brand.urlBrand,
-                },
-            }">
-                        <v-card
-                            v-if="brand.priority <= 100 && brand.src !== '/images/import/other/20220105161852.png'"
-                            elevation="0"
-                            class="ma-4 blocMarqueHover"
-                            height="150"
-                            width="150"
-                            @click="toggle"
-                            style="display: flex"
-                        >
-                            <v-img
-                                contain
-                                :src="brand.src"
-                                :alt="brand.alt"
-                            ></v-img>
-                        </v-card>
-                    </router-link>
-                </v-slide-item>
-            </v-slide-group>
-        </v-sheet>
         <v-carousel hide-delimiters show-arrows-on-hover cycle height="150">
-            <!--                <template v-for="(item, index) in slider">-->
             <template v-for="(item, index) in src">
-                <v-carousel-item v-if="(index + 1) % columns === 1 || columns === 1"
-                                 :key="index"
-                >
+                <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
                     <v-row class="flex-nowrap" style="height:100%">
                         <template v-for="(n,i) in columns">
-                            <!--                                <template v-if="(+index + i) < slider.length">-->
                             <template v-if="(+index + i) < src.length">
-
                                 <v-col :key="i" align="center" justify="center">
-                                    <!--                                        <v-sheet v-if="(+index + i) < slider.length"-->
-                                    <!--                                                 :color="slider[+index + i]"-->
-                                    <!--                                                 height="100%"-->
-                                    <!--                                        >-->
                                     <v-sheet v-if="(+index + i) < src.length"
                                              height="100%"
-                                    >
-                                        <v-img
-                                        v-if="(+index + i) < src.length"
-                                        contain
-                                        height="120"
-                                        width="120"
-                                        :src="src[+index + i]"
-                                    ></v-img>
-                                        <v-row class="fill-height"
-                                               align="center"
-                                               justify="center"
-                                        >
-                                            <!--                                                <div class="display-3">{{+index + i + 1}}</div>-->
-                                        </v-row>
+                                             class="blocMarqueHover">
+                                        <router-link
+                                            target="_blank"
+                                            @click.native="$scrollToTop"
+                                            class="detail btn-brand"
+                                            :to="{name: 'marque',params: {id: src[+index + i].id,urlBrand: src[+index + i].urlBrand,}}">
+                                            <v-img
+                                                contain
+                                                height="120"
+                                                width="120"
+                                                :src="src[+index + i].src"
+                                                :alt="src[+index + i].alt"
+                                            ></v-img>
+                                            <v-row class="fill-height"
+                                                   align="center"
+                                                   justify="center">
+                                            </v-row>
+                                        </router-link>
                                     </v-sheet>
                                 </v-col>
                             </template>
@@ -84,7 +34,6 @@
                 </v-carousel-item>
             </template>
         </v-carousel>
-    </div>
 </template>
 
 <script>
@@ -93,55 +42,13 @@ export default {
     props: {
         brands: Array,
     },
-    data() {
-        return {
-            slider: [
-                "red",
-                "green",
-                "orange",
-                "blue",
-                "pink",
-                "purple",
-                "indigo",
-                "cyan",
-                "deep-purple",
-                "light-green",
-                "deep-orange",
-                "blue-grey",
-                "red",
-                "green",
-                "orange",
-                "blue",
-                "pink",
-                "purple",
-                "indigo",
-                "cyan",
-                "deep-purple",
-                "light-green",
-                "deep-orange",
-                "blue-grey",
-                "red",
-                "green",
-                "orange",
-                "blue",
-                "pink",
-                "purple",
-                "indigo",
-                "cyan",
-                "deep-purple",
-                "light-green",
-                "deep-orange",
-                "blue-grey"
-            ]
-        }
-    },
     computed: {
         columns() {
             if (this.$vuetify.breakpoint.xl) {
-                return 12;
+                return 10;
             }
             if (this.$vuetify.breakpoint.lg) {
-                return 9;
+                return 8;
             }
             if (this.$vuetify.breakpoint.md) {
                 return 6;
@@ -149,12 +56,12 @@ export default {
             if (this.$vuetify.breakpoint.md) {
                 return 3;
             }
-            return 1;
+            return 2;
         },
         src() {
-            return this.brands.filter( el => {
+            return this.brands.filter(el => {
                 if (el.priority <= 100 && el.src !== '/images/import/other/20220105161852.png') {
-                    return el.src
+                    return el
                 }
             })
         },
@@ -164,6 +71,7 @@ export default {
 
 <style scoped>
 .blocMarqueHover:hover {
-    background-color: lightgrey;
+    background-color: #00a12c2a;
+    border-radius: 5%;
 }
 </style>
