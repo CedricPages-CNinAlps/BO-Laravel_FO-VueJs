@@ -42,11 +42,11 @@ export default {
     }
 
     .contentJumbotron {
-        background-color: rgba(255, 255, 255, 0.6);
-        border-radius: 10px;
+        /*background-color: rgba(255, 255, 255, 0.6);
+        border-radius: 10px;*/
         padding: 10px;
         margin-bottom: 25px;
-        color: black;
+        color: white;
     }
 
     .content{

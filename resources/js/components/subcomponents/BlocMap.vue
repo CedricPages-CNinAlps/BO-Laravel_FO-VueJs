@@ -29,10 +29,10 @@
                         </address>
                         <br/>
                         <div class="logos">
-                            <v-row style="height: 80px;">
+                            <v-row class="rowLogo" style="height: 80px;">
                                 <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png"
                                        alt="Groupe MO Logo"></v-img>
-                                    <v-img class="white--text align-end" max-width="150px" :src="agency.logo"
+                                    <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
                                        :alt="agency.alt"></v-img>
                             </v-row>
                         </div>
@@ -115,5 +115,11 @@ export default {
 
 .logos{
     padding-bottom: 20px;
+}
+
+.rowLogo{
+    height: 80px;
+    flex-direction: column;
+    align-content: center;
 }
 </style>
