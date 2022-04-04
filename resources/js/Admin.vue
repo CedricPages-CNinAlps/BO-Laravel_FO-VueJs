@@ -166,15 +166,16 @@ export default {
 
             axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
             axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
+            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
+
+            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
             axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
             axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
             axios.get(this.api_uri + 'limitsList').then(response => this.storeLimitsList(response.data))
 
-            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
-            axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
-            axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+            await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
+            await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
 
-            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
             await axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
             await axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
 
