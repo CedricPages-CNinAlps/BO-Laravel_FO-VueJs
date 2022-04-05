@@ -1,14 +1,7 @@
 <template>
     <div>
-<!--        <v-divider></v-divider>-->
-<!--        <h2>Section test écran complet - liste non filtrée affichage aléatoire</h2>-->
-        <SliderBrands :brands="shuffleBrandsList"/>
-<!--        <v-divider></v-divider>-->
-<!--        <h2>Section test dans container - liste filtrée par priorité croissante</h2>-->
-        <v-container>
-            <SliderBrands :brands="sliderBrandsLimit"/>
-        </v-container>
-<!--        <v-divider></v-divider>-->
+        <SliderBrands v-if="limit === true && sliderBrandsLimit !== null" :brands="sliderBrandsLimit"/>
+        <SliderBrands v-else :brands="shuffleBrandsList"/>
     </div>
 </template>
 
@@ -47,7 +40,7 @@ export default {
         sliderBrandsLimit() {
             return this.limits !== null ? this.brandsList.filter(brands => (brands.priority <= this.limits)).sort((a, b) => {
                 return a.priority - b.priority
-            }) : this.brandsList
+            }) : null
         },
         shuffleBrandsList(){
             return this.brandsList.sort((a, b) => {

@@ -60,7 +60,7 @@ export default {
         },
         src() {
             return this.brands.filter(el => {
-                if (el.priority <= 100 && el.src !== '/images/import/other/20220105161852.png') {
+                if (el.src !== '/images/import/other/20220105161852.png') {
                     return el
                 }
             })

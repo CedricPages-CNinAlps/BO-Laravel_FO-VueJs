@@ -25,7 +25,7 @@ import axios from "axios";
 import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
-import '@mdi/font/css/materialdesignicons.css'
+import '@mdi/font/css/materialdesignicons.css';
 
 export default {
     store,
@@ -191,6 +191,10 @@ export default {
 </script>
 
 <style>
+/*.myFont {*/
+/*    font-family: 'Fira Sans', sans-serif !important;*/
+/*}*/
+
 ul {
     list-style-type: circle;
     margin-left: 100px;

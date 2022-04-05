@@ -19,6 +19,10 @@
     <script src="{{ mix('js/backoffice.js') }}"></script>
 
     <style>
+        .myFont {
+            font-family: 'Fira Sans', sans-serif !important;
+        }
+
         .vr {
             margin-top: 8px;
             margin-left: 4px;
@@ -211,8 +215,9 @@
 
     </style>
 </head>
-<body class="font-sans antialiased">
-<div class="min-h-screen">
+{{--<body class="font-sans antialiased">--}}
+<body>
+<div class="min-h-screen myFont">
 @include('layouts.navigation')
 
 <!-- Page Heading -->

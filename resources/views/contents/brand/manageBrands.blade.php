@@ -34,40 +34,60 @@
             <h4 class="py-3">Nombre total de marques : {{ $countBrands }}</h4>
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
-                <p>Slider marques, prise en compte des marques avec une position maximum :&nbsp</p>
-                <form class="manage-limit-brand" action="/bo-groupe-mo/limits/brand-update/2"
-                      method="post">
-                    {{ method_field('PUT') }}
-                    @csrf
-                    <div class="row g-3">
-                        <div class="col-sm-8">
-                            <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md" style="width: 160px !important;">
-                                @foreach($limitProduct as $limit)
-                                    @if($limit['name'] === 'brands')
-                                        <option value="{{$limit['limitvalue']}}">
-                                            @if($limit['limitvalue'] !== null)
-                                                Actuel {{$limit['limitvalue']}}
-                                            @else
-                                                Aucune données
-                                            @endif
-                                        </option>
-                                    @endif
-                                @endforeach
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    <p>Slider marques, prise en compte des marques avec une position maximum :&nbsp</p>
+                    <form class="manage-limit-brand" action="/bo-groupe-mo/limits/brand-update/2"
+                          method="post">
+                        {{ method_field('PUT') }}
+                        @csrf
+                        <div class="row g-3">
+                            <div class="col-sm-8">
+                                <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
+                                        style="width: 160px !important;">
+                                    @foreach($limitProduct as $limit)
+                                        @if($limit['name'] === 'brands')
+                                            <option value="{{$limit['limitvalue']}}">
+                                                @if($limit['limitvalue'] !== null)
+                                                    Actuel {{$limit['limitvalue']}}
+                                                @else
+                                                    Aucune données
+                                                @endif
+                                            </option>
+                                        @endif
+                                    @endforeach
                                     <option value="">Aucune données</option>
-                                @foreach($allBrands as $maxPriority)
-                                    @if ($maxPriority['priority'] !== 1000)
-                                        <option value="{{$maxPriority['priority']}}">{{$maxPriority['priority']}}</option>
-                                    @endif
-                                @endforeach
-                            </select>
+                                    @foreach($allBrands as $maxPriority)
+                                        @if ($maxPriority['priority'] !== 1000)
+                                            <option
+                                                value="{{$maxPriority['priority']}}">{{$maxPriority['priority']}}</option>
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-4">
+                                <button class="btn btn-lg" type="submit">
+                                    @svg('images/pictos/editWith.svg', '')
+                                </button>
+                            </div>
                         </div>
-                        <div class="col-sm-4">
-                            <button class="btn btn-lg" type="submit">
-                                @svg('images/pictos/editWith.svg', '')
-                            </button>
-                        </div>
-                    </div>
-                </form>
+                    </form>
+                @else
+                    @foreach($limitProduct as $limit)
+                        @if($limit['name'] === 'brands')
+                            @switch($limit['limitvalue'])
+                                @case(null)
+                                <p>Section slider marques : prend en compte toutes les marques avec des positions aléatoires.</p>
+                                @break
+                                @case($limit['limitvalue'] > 1)
+                                <p>Section slider marques : prend en compte les {{$limit['limitvalue']}} premières positions par ordre de priorité.</p>
+                                @break
+                                @case(1)
+                                <p>Section slider marques : prend en compte la marque en position 1.</p>
+                                @break
+                            @endswitch
+                        @endif
+                    @endforeach
+                @endif
             </div>
 
             <table class="table  table-light table-striped table-hover table-sm  align-middle">
@@ -121,7 +141,8 @@
                         @endif
                         <td>{{$brand['name']}}</td>
                         <td>
-                            <a href="{{env('APP_URL')}}/nos-marques/{{$brand['urlBrand']}}" target="_blank">/{{$brand['urlBrand']}}</a>
+                            <a href="{{env('APP_URL')}}/nos-marques/{{$brand['urlBrand']}}"
+                               target="_blank">/{{$brand['urlBrand']}}</a>
                         </td>
                         <td>
                             @if($brand['priority'] === 1000)

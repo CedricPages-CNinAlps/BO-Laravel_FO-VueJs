@@ -9,7 +9,7 @@
 
             <v-card-text>
                 <h3 class="my-4 text-center title-brand">
-                    <span itemprop="brand">Présentaiton de la marque {{ selectBrand[0].name }}</span>
+                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>
                 </h3>
 
                 <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">

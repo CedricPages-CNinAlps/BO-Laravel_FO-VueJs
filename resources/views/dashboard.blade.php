@@ -30,7 +30,7 @@
                                     @endswitch
                                 </u></strong></div>
                     @else
-                        Vous pouvez des à présent naviguer dans les onglets pour consuleter les informations du site car
+                        Vous pouvez des à présent naviguer dans les onglets pour consulter les informations du site car
                         vous avec un rôle de <br><br><br>
                         <div class="p-6 bg-white text-xl font-semibold"><strong><u>Lecteur</u></strong></div>
                     @endif

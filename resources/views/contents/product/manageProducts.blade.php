@@ -33,6 +33,7 @@
             <h4 class="py-3">Nombre total de produits : {{ $countProducts }}</h4>
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                 <p>Slider produits, prise en compte des produits avec une position maximum :&nbsp</p>
                 <form class="manage-limit-product" action="/bo-groupe-mo/limits/product-update/1"
                       method="post">
@@ -69,6 +70,23 @@
                         </div>
                     </div>
                 </form>
+                @else
+                    @foreach($limitProduct as $limit)
+                        @if($limit['name'] === 'products')
+                            @switch($limit['limitvalue'])
+                                @case(null)
+                                <p>Section slider produits : "Les produits du moment" ne s'affiche plus sur la page d'accueil.</p>
+                                @break
+                                @case($limit['limitvalue'] > 1)
+                                <p>Section slider produits : affichage des {{$limit['limitvalue']}} premières positions produits par ordre de priorité.</p>
+                                @break
+                                @case(1)
+                                <p>Section slider produits : affichage un seul produit sur la page d'accueil.</p>
+                                @break
+                            @endswitch
+                        @endif
+                    @endforeach
+                @endif
             </div>
 
             <table class="table  table-light table-striped table-hover table-sm  align-middle">

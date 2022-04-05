@@ -32,6 +32,7 @@
             <h4 class="py-3">Nombre total d'articles : {{ $countPosts }}</h4>
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                 <p>Affichage des X derniers articles sur la page d'accueil :&nbsp</p>
                 <form class="manage-limit-post" action="/bo-groupe-mo/limits/post-update/3"
                       method="post">
@@ -66,6 +67,23 @@
                         </div>
                     </div>
                 </form>
+                @else
+                    @foreach($limitProduct as $limit)
+                        @if($limit['name'] === 'posts')
+                            @switch($limit['limitvalue'])
+                                @case(null)
+                                <p>La section "actualité" ne s'affiche plus sur la page d'accueil.</p>
+                                @break
+                                @case($limit['limitvalue'] > 1)
+                                <p>Section actualité : affichage des {{$limit['limitvalue']}} derniers articles sur la page d'accueil, du plus récent au plus ancien.</p>
+                                @break
+                                @case(1)
+                                <p>Section actualité : affichage du dernier article publié sur la page d'accueil.</p>
+                                @break
+                            @endswitch
+                        @endif
+                    @endforeach
+                @endif
             </div>
 
             <table class="table  table-light table-striped table-hover table-sm  align-top">

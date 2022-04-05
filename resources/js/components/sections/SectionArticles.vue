@@ -1,6 +1,6 @@
 <template>
     <div>
-        <LightJumbotron v-if="limit === true" sub-title="Nos dernières actualité"/>
+        <LightJumbotron v-if="limit === true && numberOfArticles !== null" sub-title="Nos dernières actualité"/>
         <LightJumbotron v-if="limit !== true && pathname !== '/actualite'" sub-title="Notre actualité"/>
         <v-container>
             <div v-if="limit === true" class="section-articles">
@@ -64,7 +64,7 @@ export default {
             let selectArticle = this.articlesList.sort(function (a, b) {
                 return Date.parse(b.created_at) - Date.parse(a.created_at)
             })
-            return selectArticle.slice(0, valueOfLimit)
+            return valueOfLimit !== null ? selectArticle.slice(0, valueOfLimit) : null
         },
         // articlesListLimitedInTime() {
         //     let now = Date.now()
