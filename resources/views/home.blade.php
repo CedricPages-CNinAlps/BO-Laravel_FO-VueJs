@@ -13,6 +13,14 @@
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
+    <style>
+        @import url({{asset('css/Fira-Sans-Font.css')}});
+
+        .myFont {
+            font-family: 'Fira Sans', sans-serif !important;
+        }
+    </style>
+
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>
     <script type="text/javascript">
         tarteaucitron.init({
@@ -71,7 +79,7 @@
 
 </head>
 
-<body>
+<body class="myFont">
 
 <div id="app"></div>
 <script src="{{ mix('js/admin.js') }}"></script>
