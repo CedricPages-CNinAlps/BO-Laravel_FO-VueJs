@@ -1,7 +1,10 @@
 <template>
-    <v-container class="slider">
-        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background interval="2500"
-                    elevation="8">
+    <div class="slider">
+        <v-carousel class="carousel" align="center" cycle max-height="300" interval="2500"
+                    elevation="8"
+                    hide-delimiters
+                    hide-delimiter-background
+                    show-arrows-on-hover>
             <v-carousel-item v-for="product in products" :key="product.id" itemscope
                              itemtype="https://schema.org/Product">
                 <div class="display-2" align="center" v-html="product.name" itemprop="name"></div>
@@ -56,7 +59,7 @@
                 </v-row>
             </v-carousel-item>
         </v-carousel>
-    </v-container>
+    </div>
 </template>
 
 <script>

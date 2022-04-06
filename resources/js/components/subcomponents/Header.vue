@@ -27,12 +27,13 @@
             <h1 style="color: #079e39" align="center"><i>Bâtisseurs, bienvenue chez vous !</i></h1>
         </v-container>
 
-        <v-toolbar flat class="nav-toolbar">
+        <v-toolbar flat class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
                                 class="green--text burger-icon">
             </v-app-bar-nav-icon>
-            <v-spacer></v-spacer>
+<!--            <v-spacer></v-spacer>-->
+            <div class="movingButton">
             <v-btn color="light"
                    class="navigation"
                    v-for="tab in ongletsList"
@@ -48,7 +49,8 @@
                 </v-icon>
                 {{ tab.onglet }}
             </v-btn>
-            <v-spacer></v-spacer>
+            </div>
+<!--            <v-spacer></v-spacer>-->
         </v-toolbar>
 
         <!--            MENU MOBILE-->
@@ -67,7 +69,7 @@
                             contain src="/assets/logos/Groupe_MO.png"
                             transition="scale-transition" width="100"></v-img>
                     </router-link>
-                    <v-spacer></v-spacer>
+<!--                    <v-spacer></v-spacer>-->
                 </v-row>
 
                 <v-list style="display: grid; justify-content: center">
@@ -124,9 +126,11 @@ export default {
 <style lang="scss" scoped>
 
 .navigation {
-    margin-right: 30px;
+    margin: 10px 30px 10px 30px;
+    /*margin-right: 30px;
     margin-left: 30px;
     margin-bottom: 10px;
+    margin-top: 10px;*/
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
@@ -160,6 +164,14 @@ export default {
     align-content: center;
 }
 
+.movingButton{
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    padding-bottom: 10px;
+}
+
 .burger-icon {
     display: none;
 }
@@ -168,7 +180,7 @@ export default {
     display: contents !important;
 }
 
-@media (max-width: 1315px) {
+@media (max-width: 950px) {
 
     .logo-mobile {
         display: flex;

@@ -1,18 +1,19 @@
 <template>
     <div class="jumbotron-brand" itemscope itemtype="https://schema.org/Product">
-        <v-row dense>
+<!--        <v-row dense>-->
+        <v-row>
             <v-col>
 <!--                <v-img src="https://picsum.photos/id/284/2048/1365.jpg"-->
 <!--                       alt="Tools on a workshop wall from Ariana Prestes" class="img align-center"-->
 <!--                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">-->
-                <v-divider></v-divider>
+<!--                <v-divider></v-divider>-->
                     <v-container class="contentJumbotron">
                         <span itemprop="logo">
                         <v-img contain :src="brandSrc" :alt="brandAlt" style="width: 400px; max-height: 180px !important;">
                         </v-img>
                             </span>
                     </v-container>
-                <v-divider></v-divider>
+<!--                <v-divider></v-divider>-->
 <!--                </v-img>-->
             </v-col>
         </v-row>
@@ -46,9 +47,10 @@ export default {
 
     .contentJumbotron {
         /*background-color: rgba(255, 255, 255, 0.6);
-        border-radius: 10px;*/
+        border-radius: 10px;
         padding: 10px;
-        margin-bottom: 25px;
+        margin-bottom: 25px;*/
+        margin-top: 20px;
         display: grid;
         justify-content: center;
         align-content: center;

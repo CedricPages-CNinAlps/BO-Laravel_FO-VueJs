@@ -13,13 +13,13 @@
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-    <style>
-        @import url({{asset('css/Fira-Sans-Font.css')}});
+{{--    <style>--}}
+{{--        @import url({{asset('css/Fira-Sans-Font.css')}});--}}
 
-        .myFont {
-            font-family: 'Fira Sans', sans-serif !important;
-        }
-    </style>
+{{--        .myFont {--}}
+{{--            font-family: 'Fira Sans', sans-serif !important;--}}
+{{--        }--}}
+{{--    </style>--}}
 
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>
     <script type="text/javascript">

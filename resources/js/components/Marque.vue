@@ -5,12 +5,12 @@
                         :brandAlt="selectBrand[0].alt"
         />
 
-        <v-container class="mx-auto my-12 brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
+        <v-container class="mx-auto brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
 
             <v-card-text>
-                <h3 class="my-4 text-center title-brand">
+                <h1 class="my-4 text-center title-brand">
                     <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>
-                </h3>
+                </h1>
 
                 <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
                     <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
@@ -20,16 +20,22 @@
                     <p class="my-4" v-html="selectBrand[0].description"></p>
                 </span>
 
-                <v-row>
+                <v-row  v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
                     <v-col cols="6">
-                        <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
+                        <p><u>Catégorie de produits :</u>
                             {{ selectBrand[0].category }}</p>
                     </v-col>
                     <v-col cols="6">
-                        <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
+                        <p><u>Métiers l'utilisant beaucoup :</u>
                             {{ selectBrand[0].trade }}</p>
                     </v-col>
                 </v-row>
+                <div v-else>
+                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
+                        {{ selectBrand[0].category }}</p>
+                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
+                        {{ selectBrand[0].trade }}</p>
+                </div>
             </v-card-text>
         </v-container>
 
