@@ -1,17 +1,19 @@
 <template>
-    <div>
+    <v-container>
+        <SectionSubTitle Title="Nos marques partenaires"/>
         <SliderBrands v-if="limit === true && sliderBrandsLimit !== null" :brands="sliderBrandsLimit"/>
         <SliderBrands v-else :brands="shuffleBrandsList"/>
-    </div>
+    </v-container>
 </template>
 
 <script>
 import store from "../../stores/app";
 import SliderBrands from "../subcomponents/SliderBrands";
+import SectionSubTitle from "./SectionSubTitle";
 
 export default {
     name: "SectionSliderBrands",
-    components: {SliderBrands},
+    components: {SectionSubTitle, SliderBrands},
     data: () => ({
         limitBrands: null,
         pathname: window.location.pathname

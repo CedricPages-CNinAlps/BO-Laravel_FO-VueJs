@@ -52,7 +52,7 @@
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
-                        obj: 'Demande d\'information pour la marque ' + selectBrand[0].name + '.',
+                        obj: ['Demande d\'information pour la marque ' + selectBrand[0].name + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + selectBrand[0].name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>

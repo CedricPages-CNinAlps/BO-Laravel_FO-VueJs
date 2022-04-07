@@ -116,7 +116,7 @@
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
-                        obj: 'Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.',
+                        obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39"
@@ -142,7 +142,7 @@
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
-                        obj: 'Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.',
+                        obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + 'pour une quantité de _ _ _ _ _ _. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
                         <v-btn class="btn-contact" color="#079e39"

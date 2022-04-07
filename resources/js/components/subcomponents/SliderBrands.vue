@@ -45,17 +45,17 @@ export default {
     computed: {
         columns() {
             if (this.$vuetify.breakpoint.xl) {
-                return 10;
-            }
-            if (this.$vuetify.breakpoint.lg) {
                 return 8;
             }
-            if (this.$vuetify.breakpoint.md) {
+            if (this.$vuetify.breakpoint.lg) {
                 return 6;
             }
             if (this.$vuetify.breakpoint.md) {
-                return 3;
+                return 4;
             }
+            // if (this.$vuetify.breakpoint.md) {
+            //     return 3;
+            // }
             return 2;
         },
         src() {

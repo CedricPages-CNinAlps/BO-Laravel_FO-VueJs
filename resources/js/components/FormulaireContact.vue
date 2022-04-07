@@ -1,6 +1,6 @@
 <template>
     <div id="contact" scoped>
-        <SectionJumbotron :idPage="idPage" />
+        <SectionJumbotron :idPage="idPage"/>
 
         <v-container>
             <SectionContent :idPage="idPage" position="top"/>
@@ -9,7 +9,7 @@
                 <p class="display-1 sous-titre">Informations générales</p>
 
                 <div class="form-group" itemprop="name">
-                    <label for="company">Société</label>
+                    <label for="company"><strong><i>Société</i></strong></label>
                     <v-text-field
                         type="text"
                         name="company"
@@ -20,6 +20,7 @@
                         :rules="companyRules"
                         clearable
                         required
+                        solo
                     />
                     <div v-if="errors && errors.company" class="red--text">{{ errors.company[0] }}</div>
                 </div>
@@ -27,16 +28,16 @@
                 <v-row>
                     <v-col cols="12" md="2">
                         <div class="form-group">
-                            <label for="gender">Mme./M.</label>
+                            <label for="gender"><strong><i>Mme./M.</i></strong></label>
                             <v-select name="gender" id="gender" v-model="fields.gender" :items="gender"
-                                      :rules="selectRules" clearable required></v-select>
+                                      :rules="selectRules" clearable required solo></v-select>
                             <div v-if="errors && errors.gender" class="red--text">{{ errors.gender[0] }}</div>
                         </div>
                     </v-col>
 
                     <v-col cols="12" md="5">
                         <div class="form-group">
-                            <label for="firstname">Prénom</label>
+                            <label for="firstname"><strong><i>Prénom</i></strong></label>
                             <v-text-field
                                 type="text"
                                 name="firstname"
@@ -47,13 +48,14 @@
                                 :rules="nameRules"
                                 clearable
                                 required
+                                solo
                             />
                             <div v-if="errors && errors.firstname" class="red--text">{{ errors.firstname[0] }}</div>
                         </div>
                     </v-col>
                     <v-col cols="12" md="5">
                         <div class="form-group">
-                            <label for="lastname">Nom</label>
+                            <label for="lastname"><strong><i>Nom</i></strong></label>
                             <v-text-field
                                 type="text"
                                 name="lastname"
@@ -64,6 +66,7 @@
                                 :rules="nameRules"
                                 clearable
                                 required
+                                solo
                             />
                             <div v-if="errors && errors.lastname" class="red--text">{{ errors.lastname[0] }}</div>
                         </div>
@@ -75,15 +78,15 @@
                 <v-row>
                     <v-col cols="12" md="8">
                         <div class="form-group">
-                            <label for="email">E-mail</label>
+                            <label for="email"><strong><i>E-mail</i></strong></label>
                             <v-text-field type="email" name="email" id="email" v-model="fields.email"
-                                          :rules="emailRules" clearable required/>
+                                          :rules="emailRules" clearable required solo/>
                             <div v-if="errors && errors.email" class="red--text">{{ errors.email[0] }}</div>
                         </div>
                     </v-col>
                     <v-col cols="12" md="4">
                         <div class="form-group">
-                            <label for="mobilePhone">Téléphone</label>
+                            <label for="mobilePhone"><strong><i>Téléphone</i></strong></label>
                             <v-text-field
                                 type="text"
                                 name="mobilePhone"
@@ -94,6 +97,7 @@
                                 maxlength="20"
                                 clearable
                                 required
+                                solo
                             />
                             <div v-if="errors && errors.mobilePhone" class="red--text">{{ errors.mobilePhone[0] }}</div>
                         </div>
@@ -105,32 +109,34 @@
                 <v-row>
                     <v-col cols="12" md="4">
                         <div class="form-group">
-                            <label for="agences">Qui voulez-vous contacter ?</label>
+                            <label for="agences"><strong><i>Qui voulez-vous contacter ?</i></strong></label>
                             <v-select name="agences" id="agences" v-model="fields.agences" :items="agences"
-                                      :rules="selectRules" :value="autocompleteAgency()" clearable required></v-select>
+                                      :rules="selectRules" :value="autocompleteAgency()" clearable required solo></v-select>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="8" v-show="fields.agences != serviceWeb">
+                    <v-col cols="12" md="8" v-show="fields.agences !== serviceWeb">
                         <div class="form-group">
-                            <label for="service">Quel service ?</label>
+                            <label for="service"><strong><i>Quel service ?</i></strong></label>
                             <v-select name="service" id="service"
                                       v-model="fields.service" :items="selectServices()"
                                       :rules="selectRules" clearable required
                                       :value="autocompleteService()"
+                                      solo
                             ></v-select>
                             <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="12" v-show="fields.service != null">
+                    <v-col cols="12" md="12" v-if="fields.service != null">
                         <div class="form-group">
-                            <label for="affirmation">Vous êtes intéresser par ...</label>
+                            <label for="affirmation"><strong><i>Vous êtes intéresser par ...</i></strong></label>
                             <v-select name="affirmation" id="affirmation"
                                       v-model="fields.affirmation" :items="selectAffirmations()"
-                                      :rules="selectRules" clearable required
+                                      :rules="selectRulesAffirmations" clearable required auto-select-first
                                       :value="autocompleteAffirm()"
+                                      solo
                             ></v-select>
                             <div v-if="errors && errors.affirmation" class="red--text">{{ errors.affirmation[0] }}</div>
                         </div>
@@ -139,7 +145,7 @@
                     <v-col cols="12" md="12"
                            v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)">
                         <div class="form-group">
-                            <label for="subject">Objet de la demande</label>
+                            <label for="subject"><strong><i>Objet de la demande</i></strong></label>
                             <v-text-field
                                 type="subject"
                                 name="subject"
@@ -148,6 +154,7 @@
                                 :counter="100"
                                 maxlength="100"
                                 clearable
+                                solo
                             />
                             <div v-if="errors && errors.subject" class="red--text">{{ errors.subject[0] }}</div>
                         </div>
@@ -155,7 +162,7 @@
                 </v-row>
 
                 <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)">
-                    <label for="message">Message</label>
+                    <label for="message"><strong><i></i>Message</i></strong></label>
                     <v-textarea
                         id="message"
                         name="message"
@@ -165,7 +172,9 @@
                         :counter="4000"
                         maxlength="4000"
                         clearable
-                        required>
+                        required
+                        solo
+                    >
                     </v-textarea>
                     <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
                 </div>
@@ -253,6 +262,7 @@ export default {
             v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
         ],
         selectRules: [v => !!v || 'Merci de selectionner une valeur'],
+        selectRulesAffirmations: [v => !!v || 'Merci de selectionner une valeur'],
     }),
     computed: {
         jumbotronsList() {
@@ -267,6 +277,10 @@ export default {
     },
     methods: {
         reset() {
+            this.$route.params.agenc = null
+            this.$route.params.serv = null
+            this.$route.params.obj = null
+            this.$route.params.msg = null
             this.$refs.form.reset()
         },
         selectServices() {
@@ -274,8 +288,8 @@ export default {
 
         },
         selectAffirmations() {
-            if (this.obj != null){
-                return this.fields.affirmation = this.obj
+            if (this.$route.params.obj != null) {
+                return this.fields.affirmation = this.$route.params.obj
             } else {
                 let affirmationsList = this.servicesContactsList.filter(affirm =>
                     affirm.name === this.fields.service
@@ -284,26 +298,26 @@ export default {
             }
         },
         autocompleteAgency() {
-            if (this.agenc === 'CMO'){
-                return this.fields.agences = process.env.MIX_GRENOBLE
-            }
-            else if (this.agenc === 'DMO'){
-                return this.fields.agences = process.env.MIX_CHAMBERY
-            }
-            else if (this.agenc === 'EMO'){
-                return this.fields.agences = process.env.MIX_NORD_ISERE
+            if (this.$route.params.agenc != null) {
+                if (this.agenc === 'CMO') {
+                    return this.fields.agences = process.env.MIX_GRENOBLE
+                } else if (this.agenc === 'DMO') {
+                    return this.fields.agences = process.env.MIX_CHAMBERY
+                } else if (this.agenc === 'EMO') {
+                    return this.fields.agences = process.env.MIX_NORD_ISERE
+                } else return this.fields.agences = process.env.MIX_GRENOBLE
             } else {
                 return this.fields.agences
             }
         },
         autocompleteService() {
-            return this.serv != null ? this.fields.service = this.serv : this.fields.service
+            return this.$route.params.serv != null ? this.fields.service = this.serv : this.fields.service
         },
         autocompleteAffirm() {
-            return this.obj != null ? this.fields.affirmation = this.obj : this.fields.affirmation
+            return this.$route.params.obj != null ? this.fields.affirmation = this.obj.toString() : this.fields.affirmation
         },
         autocompleteMessage() {
-            return this.msg != null ? this.fields.message = this.msg : this.fields.message
+            return this.$route.params.msg != null ? this.fields.message = this.msg : this.fields.message
         }
     },
     created() {
