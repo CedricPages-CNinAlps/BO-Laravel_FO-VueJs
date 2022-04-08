@@ -7,7 +7,7 @@
                     show-arrows-on-hover>
             <v-carousel-item v-for="product in products" :key="product.id" itemscope
                              itemtype="https://schema.org/Product">
-                <div class="display-2" align="center" v-html="product.name" itemprop="name"></div>
+                <h3 class="content-title text-h3 active mb-1 py-2 transition-swing" v-html="product.name" itemprop="name"></h3>
 
                 <v-row style="align-content: center; align-items: center">
                     <v-col class="slider-image">

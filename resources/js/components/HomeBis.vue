@@ -4,13 +4,8 @@
         <SectionContent :idPage="idPage" position="top"/>
         <SectionSliderBrands :limit="true"/>
         <SectionContent :idPage="idPage" position="center"/>
-        <!--        <SectionTitre2Separation subTitle="Les produits du moment"/>-->
-        <SectionSubTitle Title="3 agences à votre service"/>
         <SectionAgency/>
         <SectionSlider :limit="true"/>
-        <v-container>
-            <LightJumbotronBlue sub-title="Le groupe MO"/>
-        </v-container>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionArticles :limit="true"/>
     </div>

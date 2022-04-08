@@ -231,4 +231,13 @@ a {
     color: inherit !important;
 }
 
+p{
+    font-size: large !important;
+}
+
+h2 {
+    text-transform: uppercase !important;
+    text-align: center !important;
+    font-weight: bold !important;
+}
 </style>

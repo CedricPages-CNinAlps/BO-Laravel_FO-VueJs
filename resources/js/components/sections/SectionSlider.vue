@@ -1,7 +1,6 @@
 <template>
     <div v-if="limit === true  && sliderProductsLimit !== null" >
-        <SectionTitre2Separation subTitle="Les produits du moment"/>
-<!--        <SectionTitre2Separation v-else subTitle="Nos meilleurs produits" />-->
+        <SectionSubTitle Title="Les offres du moment"/>
         <v-container>
 <!--            <div v-if="limit === true">-->
                 <Slider class="slider" :products="sliderProductsLimit"/>
@@ -16,12 +15,12 @@
 <script>
 import Slider from '../subcomponents/Slider'
 import LightJumbotron from '../subcomponents/LightJumbotron'
-import SectionTitre2Separation from "../sections/SectionTitre2Separation";
 import store from "../../stores/app"
+import SectionSubTitle from "./SectionSubTitle";
 
 export default {
     name: "SectionSlider",
-    components: {Slider,LightJumbotron,SectionTitre2Separation,},
+    components: {SectionSubTitle, Slider,LightJumbotron,},
     data: () => ({
         limitSlider: null,
         pathname: window.location.pathname

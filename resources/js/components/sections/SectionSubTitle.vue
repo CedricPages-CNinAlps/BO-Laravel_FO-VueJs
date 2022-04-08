@@ -1,7 +1,7 @@
 <template>
     <v-container>
-        <h3 class="content-title text-h3 active mb-1 py-2 transition-swing "
-            align="center" v-html="Title"></h3>
+        <h2 class="content-title text-h2 active mb-1 py-2 transition-swing"
+            align="center" v-html="Title"></h2>
     </v-container>
 </template>
 

@@ -4,13 +4,13 @@
                           :alt="selectArticle[0].alt" itemprop="image"/>
 
         <v-container class="article">
-            <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
+            <router-link @click.native="$scrollToTop" class="detail" to="/actualites">
                 <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité</v-btn>
             </router-link>
 
             <section class="content-article" v-html="selectArticle[0].content" itemprop="text"></section>
 
-            <router-link @click.native="$scrollToTop" class="detail" to="/actualite">
+            <router-link @click.native="$scrollToTop" class="detail" to="/actualites">
                 <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité</v-btn>
             </router-link>
         </v-container>

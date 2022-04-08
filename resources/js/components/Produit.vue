@@ -26,7 +26,7 @@
             <!--                      background-color="#F04923" dense-->
             <!--                      half-increments readonly size="30"></v-rating>-->
 
-            <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
+            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
             </router-link>
 
@@ -153,7 +153,7 @@
                 </v-card-actions>
             </div>
 
-            <router-link @click.native="$scrollToTop" class="detail" to="/catalogue">
+            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
                 <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
             </router-link>
         </v-container>

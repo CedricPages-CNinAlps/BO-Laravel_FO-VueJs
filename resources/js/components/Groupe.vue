@@ -3,17 +3,14 @@
         <SectionJumbotron :idPage="idPage"/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionTeam/>
-        <LightJumbotron sub-title="Nos activités"/>
         <SectionContent :idPage="idPage" position="center"/>
         <SectionActivity/>
-        <LightJumbotron sub-title="Nos agences"/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionAgency/>
     </div>
 </template>
 
 <script>
-import LightJumbotron from './subcomponents/LightJumbotron'
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionTeam from "./sections/SectionTeam";
 import SectionActivity from "./sections/SectionActivity";
@@ -28,7 +25,6 @@ export default {
         SectionActivity,
         SectionTeam,
         SectionJumbotron,
-        LightJumbotron,
     },
     data: () => ({
         idPage: 2,

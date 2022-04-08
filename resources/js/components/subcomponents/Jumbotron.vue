@@ -4,10 +4,10 @@
             <v-col>
                 <v-img :src="img" :alt="alt" class="img white--text align-end"
                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
-                    <!--                    <v-container class="contentJumbotron">-->
-                    <h1 class="text-h1 title contentJumbotron" v-html="title"></h1>
+                                        <v-container class="contentJumbotron">
+                    <h1 class="text-h1 title" v-html="title"></h1>
                     <!--                        <p class="content scroller" id="style" v-html="content"></p>-->
-                    <!--                    </v-container>-->
+                                        </v-container>
                 </v-img>
             </v-col>
         </v-row>
@@ -37,6 +37,8 @@ export default {
     .title {
         padding-bottom: 20px;
         font-weight: bolder;
+        display: flex;
+        justify-content: flex-end;
     }
 
     .img {
@@ -46,10 +48,10 @@ export default {
     .contentJumbotron {
         /*background-color: rgba(255, 255, 255, 0.6);
         border-radius: 10px;*/
-        display: flex;
+        /* display: flex;
         justify-content: flex-end;
         margin-right: 60px;
-        padding: 10px;
+        padding: 10px;*/
         margin-bottom: 25px;
         color: white;
     }
@@ -61,10 +63,6 @@ export default {
     @media (max-width: 960px) {
         .jumbotron-style{
             height: 300px;
-        }
-
-        .contentJumbotron{
-            margin-right: 40px;
         }
 
         h1 {
@@ -80,10 +78,6 @@ export default {
     @media (max-width: 530px) {
         .jumbotron-style{
             height: 300px;
-        }
-
-        .contentJumbotron{
-            margin-right: 20px;
         }
 
         h1 {

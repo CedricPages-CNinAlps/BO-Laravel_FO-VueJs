@@ -1,19 +1,24 @@
 <template>
     <div>
-        <LightJumbotron v-if="limit === true && numberOfArticles !== null" sub-title="Nos dernières actualité"/>
-        <LightJumbotron v-if="limit !== true && pathname !== '/actualite'" sub-title="Notre actualité"/>
+        <SectionSubTitle v-if="limit === true && numberOfArticles !== null" Title="Dernières actualités"/>
+        <SectionSubTitle v-if="limit !== true && pathname !== '/actualites'" Title="Notre actualité"/>
         <v-container>
             <div v-if="limit === true" class="section-articles">
+                <BlocArticle
+                    v-for="article in numberOfArticles"
+                    :key="article.id"
+                    :article="article"
+                />
                 <BlocArticleSynthese
                     v-for="article in numberOfArticles"
                     :key="article.id"
                     :article="article"
                 />
-<!--                <BlocArticleSynthese-->
-<!--                    v-for="article in articlesListLimitedInTime"-->
-<!--                    :key="article.id"-->
-<!--                    :article="article"-->
-<!--                />-->
+                <!--                <BlocArticleSynthese-->
+                <!--                    v-for="article in articlesListLimitedInTime"-->
+                <!--                    :key="article.id"-->
+                <!--                    :article="article"-->
+                <!--                />-->
             </div>
             <div v-else class="section-articles">
                 <BlocArticleSynthese
@@ -28,12 +33,13 @@
 
 <script>
 import BlocArticleSynthese from '../subcomponents/BlocArticleSynthese'
-import LightJumbotron from '../subcomponents/LightJumbotron'
 import store from "../../stores/app"
+import SectionSubTitle from "./SectionSubTitle";
+import BlocArticle from "../subcomponents/BlocArticle";
 
 export default {
     name: "SectionArticles",
-    components: {BlocArticleSynthese, LightJumbotron},
+    components: {BlocArticle, SectionSubTitle, BlocArticleSynthese},
     props: {
         limit: {
             type: Boolean,
