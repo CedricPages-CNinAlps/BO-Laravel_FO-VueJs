@@ -181,6 +181,35 @@ if (window.tinyMCE) {
     })
 
     tinymce.init({
+        selector: '#editorTitre',
+        language: 'fr_FR',
+        language_url: '/js/tinymce/langs/fr_FR.js',
+        directionality: 'ltr',
+        content_langs: [
+            {title: 'English', code: 'en'},
+            {title: 'Spanish', code: 'es'},
+            {title: 'French', code: 'fr'},
+            {title: 'German', code: 'de'},
+        ],
+        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker pageembed permanentpen powerpaste charmap searchreplace visualblocks preview print nonbreaking wordcount',
+        toolbar: 'language | undo redo | bold italic |  charmap | searchreplace addcomment | wordcount code quickbars',
+        toolbar_mode: 'floating',
+        tinycomments_mode: 'embedded',
+        tinycomments_author: 'Author name',
+        tinycomments_author_name: 'Name of the commenter',
+        advlist_bullet_styles: 'none',
+        visualblocks_default_state: true,
+        spellchecker_language: 'fr_FR',
+        default_link_target: '_blank',
+        link_default_protocol: 'https',
+        setup: function (editor) {
+            editor.on('SkinLoaded', function () {
+                editor.execCommand("ToggleSidebar", false, "showcomments");
+            })
+        },
+    })
+
+    tinymce.init({
         selector: '#preview',
         readonly: true,
     })

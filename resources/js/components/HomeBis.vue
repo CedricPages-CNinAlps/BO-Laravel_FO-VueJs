@@ -1,12 +1,12 @@
 <template>
     <div id="home">
         <SectionJumbotron :idPage="idPage"/>
-        <SectionSliderBrands :limit="true"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionSubTitle Title="3 agences à votre service"/>
-        <SectionAgency/>
+        <SectionSliderBrands :limit="true"/>
         <SectionContent :idPage="idPage" position="center"/>
         <!--        <SectionTitre2Separation subTitle="Les produits du moment"/>-->
+        <SectionSubTitle Title="3 agences à votre service"/>
+        <SectionAgency/>
         <SectionSlider :limit="true"/>
         <v-container>
             <LightJumbotronBlue sub-title="Le groupe MO"/>
