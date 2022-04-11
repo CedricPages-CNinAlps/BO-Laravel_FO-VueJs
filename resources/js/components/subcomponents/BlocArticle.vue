@@ -4,35 +4,47 @@
             itemscope itemtype="https://schema.org/Article"
             class="mx-auto article-bloc"
             color="grey lighten-4"
-            max-width="360"
+            width="360"
             elevation="8"
         >
             <v-img
+                height="200px"
                 :aspect-ratio="16/9"
                 :src="article.img" :alt="article.alt" itemprop="image"
             >
-                <v-fade-transition>
-                    <v-overlay
-                        v-if="hover"
-                        absolute
-                        color="#036358"
-                    >
-                        <v-btn>See more info</v-btn>
-                    </v-overlay>
-                </v-fade-transition>
+
+
             </v-img>
+
+            <!--            <v-card-title>-->
+            <!--                <span itemprop="name">{{ article.name }}</span>-->
+            <!--            </v-card-title>-->
+
             <v-card-text
                 class="pt-6"
                 style="position: relative;"
             >
-                <h3 class="text-h4 font-weight-light orange--text mb-2">
-                    QW cooking utensils
+                <h3 class="black--text mb-2">
+                    <span itemprop="name">{{ article.name }}</span>
                 </h3>
-                <div class="font-weight-light text-h6 mb-2">
-                    Our Vintage kitchen utensils delight any chef.<br>
-                    Made of bamboo by hand
+                <div class="font-weight-light text mb-2 scroller" id="style">
+                    <span itemprop="abstract" v-html="article.abstract"></span>
                 </div>
             </v-card-text>
+            <v-fade-transition>
+                <v-overlay
+                    v-if="hover"
+                    absolute
+                    color="#036358"
+                >
+                    <router-link
+                        class="detail"
+                        @click.native="$scrollToTop"
+                        :to="{name: 'article',params: {id: article.id,urlSEO: article.urlSEO,}}">
+                        <v-btn color="#079e39">Voir plus</v-btn>
+                    </router-link>
+                </v-overlay>
+            </v-fade-transition>
         </v-card>
     </v-hover>
 </template>
@@ -53,5 +65,31 @@ export default {
 .article-bloc {
     margin-top: 30px;
     margin-bottom: 30px;
+}
+
+.detail {
+    text-decoration: none;
+}
+
+.scroller {
+    height: 100px;
+    overflow-y: auto;
+    scroll-behavior: auto;
+}
+
+#style::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    background-color: #f5f5f5;
+}
+
+#style::-webkit-scrollbar {
+    width: 3px;
+    background-color: #f5f5f5;
+}
+
+#style::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #079e39;
 }
 </style>

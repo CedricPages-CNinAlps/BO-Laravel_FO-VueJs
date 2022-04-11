@@ -103,6 +103,15 @@
                                         <div class="vr"></div>
                                     @endif
 
+                                <!-- Nav Homepage -->
+                                    <li class="nav-item bg-lg PositionNav">
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="{{ route('homepage-manage') }}">
+                                            @svg('images/pictos/home-svgrepo-com.svg', '')
+                                            <div class="Account" style="padding: 4px">{{ __('Accueil') }}</div>
+                                        </a>
+                                    </li>
+
                                 <!-- Nav Jumbotrons -->
                                     <li class="nav-item bg-lg PositionNav">
                                         <a class="nav-link menuPosition" aria-current="page"

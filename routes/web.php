@@ -352,11 +352,21 @@ Route::prefix('bo-groupe-mo')
 
         Route::prefix('limits')
             ->group(function () {
-                Route::get('manage', [LimitController::class, 'manageLimits'])
-                    ->name('limits-manage');
                 Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
                 Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
                 Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
+            });
+
+        Route::prefix('home-page')
+            ->group(function () {
+                Route::get('manage', [LimitController::class, 'manageLimits'])
+                    ->name('homepage-manage');
+                Route::put('manage-update/{id}', [LimitController::class, 'manageUpdate']);
+                Route::get('edit/{id}', [LimitController::class, 'edit'])
+                    ->name('edit-homepage');
+                Route::put('update/{id}', [LimitController::class, 'update']);
+                Route::get('show/{id}', [LimitController::class, 'show'])
+                    ->name('show-homepage');
             });
     });
 

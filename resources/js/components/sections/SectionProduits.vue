@@ -140,7 +140,8 @@ export default {
         alert: true,
     }),
     props: {
-        brandParamSelectValue: {type: String, default: null}
+        brandParamSelectValue: {type: String, default: null},
+        categoryParamSelectValue: {type: String, default: null}
     },
     watch: {
         brandSelectValue: function (newVal, oldVal) {
@@ -268,6 +269,9 @@ export default {
         },
         valueFromBrand() {
             this.brandParamSelectValue !== null ? this.brandSelectValue = this.brandParamSelectValue : this.filterProducts.length === 0 ? this.brandSelectValue = this.brandParamSelectValue : this.brandSelectValue = null
+        },
+        valueFromHome() {
+            this.categoryParamSelectValue !== null ? this.categorySelectValue = this.categoryParamSelectValue : this.filterProducts.length === 0 ? this.categorySelectValue = this.categoryParamSelectValue : this.categorySelectValue = null
         },
     },
     computed: {
@@ -413,6 +417,7 @@ export default {
             this.generateTradesOptions()
             this.hydrateProductsFilter()
             this.valueFromBrand()
+            this.valueFromHome()
         }
         this.productsListSortByPriorityAndName = this.filterProducts
             .sort((a, b) => {

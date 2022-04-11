@@ -11,7 +11,7 @@
                 />
                 <BlocArticleSynthese
                     v-for="article in numberOfArticles"
-                    :key="article.id"
+                    :key="article.name"
                     :article="article"
                 />
                 <!--                <BlocArticleSynthese-->

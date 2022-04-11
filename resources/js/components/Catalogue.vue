@@ -2,7 +2,7 @@
     <div id="catalogue">
         <SectionJumbotron :idPage="idPage"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionProduits :brandParamSelectValue="brandParamSelectValue"/>
+        <SectionProduits :brandParamSelectValue="brandParamSelectValue" :categoryParamSelectValue="categoryParamSelectValue"/>
         <SectionContent :idPage="idPage" position="center"/>
         <SectionContent :idPage="idPage" position="bottom"/>
     </div>
@@ -20,7 +20,8 @@ export default {
         idPage: 4,
     }),
     props: {
-        brandParamSelectValue: {type: String, default: null}
+        brandParamSelectValue: {type: String, default: null},
+        categoryParamSelectValue: {type: String, default: null}
     },
     created() {
         document.title = 'Groupe MO - Catalogue'

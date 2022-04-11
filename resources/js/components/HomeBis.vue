@@ -1,6 +1,7 @@
 <template>
     <div id="home">
         <SectionJumbotron :idPage="idPage"/>
+        <SectionCategoriesProducts />
         <SectionContent :idPage="idPage" position="top"/>
         <SectionSliderBrands :limit="true"/>
         <SectionContent :idPage="idPage" position="center"/>
@@ -22,10 +23,14 @@ import SectionTitre2Separation from "./sections/SectionTitre2Separation";
 import SectionSlider from "./sections/SectionSlider";
 import store from "../stores/app";
 import SectionSliderBrands from "./sections/SectionSliderBrands";
+import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
+import SectionCategoriesProducts from "./sections/SectionCategoriesProducts";
 
 export default {
     name: 'Home',
     components: {
+        SectionCategoriesProducts,
+        BlocCategoriesHome,
         SectionSliderBrands,
         SectionSlider,
         SectionTitre2Separation,
