@@ -18,8 +18,6 @@
                         {{--                        <th>ID</th>--}}
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
                             <th>EDITER</th>
-                        @else
-                            <th>VOIR</th>
                         @endif
                         <th>Condition</th>
                         <th>Valeur du filtre</th>
@@ -36,11 +34,6 @@
                                         <a class="btn edit-header" role="button" type="button"
                                            href="/bo-groupe-mo/home-page/edit/{{$limit['id']}}">
                                             @svg('images/pictos/edit.svg', '')
-                                        </a>
-                                    @else
-                                        <a class="btn show-archive" role="button" type="button"
-                                           href="/bo-groupe-mo/home-page/show/{{$limit['id']}}">
-                                            @svg('images/pictos/eye.svg', '')
                                         </a>
                                     @endif
                                 </td>

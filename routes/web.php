@@ -365,8 +365,6 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [LimitController::class, 'edit'])
                     ->name('edit-homepage');
                 Route::put('update/{id}', [LimitController::class, 'update']);
-                Route::get('show/{id}', [LimitController::class, 'show'])
-                    ->name('show-homepage');
             });
     });
 
