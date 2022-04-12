@@ -1,18 +1,7 @@
 <template>
-    <div>
-        <div style="background-color: darkred">
-            <h3 align="center" style="color: white">Espace test</h3>
-            <v-container class="section-categories">
-                <BlocCategoriesHome v-for="catego in categories" :key="catego.id" :category="catego"/>
-            </v-container>
-        </div>
-        <v-container class="section-categories">
-            <BlocCategoriesHome category="EPI"/>
-            <BlocCategoriesHome category="Electroportatif"/>
-            <BlocCategoriesHome category="Chimie"/>
-            <BlocCategoriesHome category="Gros Oeuvre"/>
-        </v-container>
-    </div>
+    <v-container class="section-categories">
+        <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
+    </v-container>
 </template>
 
 <script>
@@ -32,7 +21,7 @@ export default {
         categories() {
             this.limitsList.filter(
                 elements => {
-                    elements.name === "categorie" ? this.categoriesList.push(elements.category) : null
+                    elements.name === "categorie" ? this.categoriesList.push(elements) : null
                 }
             )
             return this.categoriesList

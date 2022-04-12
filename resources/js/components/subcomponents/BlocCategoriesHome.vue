@@ -8,14 +8,17 @@
         <router-link
             class="detail"
             @click.native="$scrollToTop"
-            :to="{name: 'catalogue', params: {categoryParamSelectValue: category}}">
-            <v-img src="/images/import/other/20220411120742.jpg"
+            :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">
+<!--            <v-img src="/images/import/other/20220411120742.jpg"-->
+<!--                   width="260"-->
+<!--                   height="400">-->
+            <v-img :src="category.img"
+                   :alt="category.alt"
                    width="260"
                    height="400">
-
                 <v-card-text style="position: absolute; bottom: 0% ">
                     <h3 class="text-h5 white--text" style="background-color: black; text-transform: uppercase;" align="center">
-                        {{ category }}
+                        {{ category.category }}
                     </h3>
                 </v-card-text>
             </v-img>
@@ -27,7 +30,7 @@
 export default {
     name: "BlocCategoriesHome",
     props: {
-        category: String,
+        category: Object,
     },
     data: () => ({}),
 }
