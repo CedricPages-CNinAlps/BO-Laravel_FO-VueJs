@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations d\'un jumbotron') }}
+            {{ __('Editer les informations d\'un bloc catégorie') }}
         </h2>
     </x-slot>
 
@@ -9,13 +9,12 @@
     <section class="container text-center">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
-            <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jumbotrons-manage') }}"
+            <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('homepage-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Jumbotron {{$editJumbotron['title']}}
-                édition</h1>
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Bloc catégorie édition</h1>
 
-            <form class="manage-jumbotron" action="/bo-groupe-mo/jumbotron/update/{{$editJumbotron['id']}}"
+            <form class="manage-homepage" action="/bo-groupe-mo/home-page/update/{{$editLimit['id']}}"
                   method="post">
                 {{ method_field('PUT') }}
                 @csrf
@@ -28,63 +27,34 @@
 
                     <div class="row g-3">
                         <div class="col-sm-3">
-                            <h5>Pages de rattachement</h5>
-                            <select name="header_onglets_id" id="header_onglets_id" class="up rounded-md shadow-md"
+                            <h5>Valeur du filtre</h5>
+                            <select name="category" id="category" class="up rounded-md shadow-md"
                                     required>
-                                @foreach($onglets as $onglet)
-                                    @if($editJumbotron['header_onglets_id'] === $onglet['id'])
-                                        <option selected="{{$editJumbotron['header_onglets_id']}}" value="{{$editJumbotron['header_onglets_id']}}">Act : {{$editJumbotron['header_onglets_id']}} - {{$onglet['onglet']}}</option>
-                                    @endif
-                                    <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
+                                <option value="{{$editLimit['category']}}">
+                                    Act : {{$editLimit['category']}}
+                                </option>
+                                @foreach($categories as $category)
+                                    <option value="{{$category}}"
+                                            style="width: 230px !important;">
+                                        {{$category}}
+                                    </option>
                                 @endforeach
                             </select>
 
                         </div>
 
-                        <div class="col-sm-9">
-                            <h5>Titre</h5>
-{{--                            <x-input type="text" class="form-control" name="title" placeholder="Titre"--}}
-{{--                                     value="{{$editJumbotron['title']}}" required></x-input>--}}
-                            <textarea id="editorTitre" style="height: 80px"
-                                      type="textarea" class="form-control" name="title" placeholder="Titre"
-                                     value="{{$editJumbotron['title']}}" required>{{$editJumbotron['title']}}</textarea>
-                        </div>
-
-                        <div class="col-sm-12">
-                            <h5>Contenu</h5>
-                            <textarea type="textarea" class="form-control" name="content" placeholder="Contenu"
-                                      id="editor2" style="height: 350px"
-                                      value="{{$editJumbotron['content']}}"
-                                      required>{{$editJumbotron['content']}}</textarea>
-                        </div>
-
                         <div class="col-sm-6">
                             <h5>Lien de l'image</h5>
-                            {{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
-                            {{--                                 value="{{$editJumbotron['img']}}" required></x-input>--}}
                             <x-input type="text" class="form-control" name="img"
-                                     placeholder="URL image extérieure au site"
-                                     list="imageList" value="{{$editJumbotron['img']}}"
-                                     required>{{$editJumbotron['img']}}</x-input>
-                            <datalist id="imageList" class="up rounded-md shadow-md">
-                                @foreach($directories as $directory)
-                                    @foreach($images as $image)
-                                        @if (str_contains($image['path'], $directory) && $directory == "jumbotrons")
-                                            <option
-                                                value="{{$image['path']}}">
-                                                {{--                                                {{ ucfirst(str_replace("/storage/assets/","",$image['path']))}}--}}
-                                                Nom : {{$image['name']}}
-                                            </option>
-                                        @endif
-                                    @endforeach
-                                @endforeach
-                            </datalist>
+                                     placeholder="URL image"
+                                     value="{{$editLimit['img']}}"
+                                     required>{{$editLimit['img']}}</x-input>
                         </div>
 
                         <div class="col-sm-6">
                             <h5>Description de l'image</h5>
                             <x-input type="text" class="form-control" name="alt" placeholder="Description"
-                                     value="{{$editJumbotron['alt']}}" required></x-input>
+                                     value="{{$editLimit['alt']}}" required></x-input>
                         </div>
 
                     </div>
@@ -100,24 +70,12 @@
                     </x-button>
                 </div>
             </form>
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
-                <div class="container text-center">
-                    <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-                    <form class="delete-jumbotron" action="/bo-groupe-mo/jumbotron/delete/{{$editJumbotron['id']}}"
-                          method="post">
-                        @method('DELETE')
-                        @csrf
-                        <x-button class="ml-3 btn btn-danger" type="submit"
-                                  style="color: white">{{ __('Supprimer') }}</x-button>
-                    </form>
-                </div>
-            @endif
 
         @else
             <div class="row g-3">
                 <div class="col-sm-12">
                     <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('jumbotrons-manage') }}"
+                       href="{{ route('homepage-manage') }}"
                        style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
                 </div>
 

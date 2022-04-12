@@ -21,11 +21,8 @@
                         @else
                             <th>VOIR</th>
                         @endif
-                        {{--                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))--}}
-                        {{--                            <th>SUPPRIMER</th>--}}
-                        {{--                        @endif--}}
                         <th>Condition</th>
-                        <th>Valeur</th>
+                        <th>Valeur du filtre</th>
                         <th>Description image</th>
                         <th>Visuel</th>
 
@@ -34,7 +31,6 @@
                     @foreach ($limits as $limit)
                         @if($limit['name'] === 'categorie')
                             <tr class="align-top">
-                                {{--                            <td class="text-center" style="width: 60px">{{$limit['id']}}</td>--}}
                                 <td style="width: 60px">
                                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
                                         <a class="btn edit-header" role="button" type="button"
@@ -48,27 +44,8 @@
                                         </a>
                                     @endif
                                 </td>
-                                {{--                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))--}}
-                                {{--                                <td style="width: 60px">--}}
-                                {{--                                    <form class="delete-home-page"--}}
-                                {{--                                          action="/bo-groupe-mo/home-page/delete/{{$limit['id']}}"--}}
-                                {{--                                          method="post">--}}
-                                {{--                                        @method('DELETE')--}}
-                                {{--                                        @csrf--}}
-                                {{--                                        <button class="btn btn-lg" type="submit">--}}
-                                {{--                                            @svg('images/pictos/delete.svg', '')--}}
-                                {{--                                        </button>--}}
-                                {{--                                    </form>--}}
-                                {{--                                </td>--}}
-                                {{--                            @endif--}}
-                                {{--                            @foreach($onglets as $onglet)--}}
-                                {{--                                @if($limit['header_onglets_id'] == $onglet['id'])--}}
-                                {{--                                    <td>{{$onglet['onglet']}}</td>--}}
-                                {{--                                @endif--}}
-                                {{--                            @endforeach--}}
-                                <td>{{$limit['name']}}</td>
+                                <td>{{ 'Bloc '.$limit['name'] }}</td>
                                 <td>
-                                    {{--                                {{ $limit['category'] }}--}}
                                     <form class="manage-user"
                                           action="/bo-groupe-mo/home-page/manage-update/{{$limit['id']}}"
                                           method="post">
@@ -98,7 +75,7 @@
                                     </form>
                                 </td>
                                 <td>{{$limit['alt']}}</td>
-                                <td><img src="{{$limit['img']}}" width="100px"></td>
+                                <td><img src="{{$limit['img']}}" width="60px"></td>
                             </tr>
                         @endif
                     @endforeach
