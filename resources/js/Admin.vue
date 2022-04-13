@@ -197,7 +197,7 @@ export default {
 
 ul {
     list-style-type: circle;
-    margin-left: 100px;
+    margin-left: 50px;
     margin-top: 10px;
     margin-bottom: 10px;
 }

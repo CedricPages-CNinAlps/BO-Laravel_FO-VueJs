@@ -83,7 +83,7 @@
 
         ul {
             list-style-type: circle;
-            margin-left: 20px;
+            /*margin-left: 20px;*/
         }
 
         blockquote {
@@ -258,7 +258,7 @@
     <!-- Page Content -->
     <main>
         <div class="py-12">
-            <section class="text-center container">
+            <section class="text-center">
                 {{ $slot }}
             </section>
         </div>

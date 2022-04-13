@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">

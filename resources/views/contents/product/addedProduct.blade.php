@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
@@ -37,6 +37,16 @@
                     <div class="col-sm-5">
                         <h3>Marque</h3>
                         <p class="up rounded-md shadow-md">{{ $newProduct['brand'] }}</p>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h3>Catégories</h3>
+                        <p class="up rounded-md shadow-md">{{ $newProduct['category'] }}</p>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h3>Métiers</h3>
+                        <p class="up rounded-md shadow-md">{{ $newProduct['trade'] }}</p>
                     </div>
 
                     <div class="col-sm-12">

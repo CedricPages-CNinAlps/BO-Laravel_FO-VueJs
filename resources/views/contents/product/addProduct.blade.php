@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('products-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -40,6 +40,18 @@
                             <x-input type="text" class="form-control" name="brand" placeholder="Marque"
                                      required></x-input>
                         </div>
+
+                        <div class="col-sm-6">
+                            <x-label for="category" class="form-label">Catégories <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-input type="text" class="form-control" name="category" placeholder="Categories"></x-input>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <x-label for="trade" class="form-label">Métiers <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-input type="text" class="form-control" name="trade" placeholder="Métiers"></x-input>
+                        </div>
+
+                        <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : écrire les catégories et métiers séparés par des virgules sans espace &uarr; &uarr; &uarr;</strong></i></p>
 
                         <div class="col-sm-3">
                             <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>

@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_COMMERCE'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
@@ -34,7 +34,7 @@
 
                 <h4 class="py-3">Nombre total de contenus de page : {{ $countContents }}</h4>
 
-                <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -96,7 +96,7 @@
                                 @endif
                             </td>
                             <td>{{$content['titre_h2']}}</td>
-                            <td>
+                            <td width="400px" class="intro text-left">
                                 {{ str_limit(strip_tags($content['content']), 150) }}
                                 @if (strlen(strip_tags($content['content'])) > 150)
                                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))

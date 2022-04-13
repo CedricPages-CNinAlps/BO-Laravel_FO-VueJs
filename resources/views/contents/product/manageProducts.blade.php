@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
@@ -34,15 +34,15 @@
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
-                <p>Slider produits, prise en compte des produits avec une position maximum :&nbsp</p>
-                <form class="manage-limit-product" action="/bo-groupe-mo/limits/product-update/1"
+                <p style="margin-top: 18px">Slider produits, prise en compte des produits avec une position maximum :&nbsp</p>
+                <form class="manage-limit-product" action="/bo-groupe-mo/product/product-update/1"
                       method="post">
                     {{ method_field('PUT') }}
                     @csrf
-                    <div class="row g-3">
+                    <div class="row" style="align-items: center">
                         <div class="col-sm-8">
                             <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
-                                    style="width: 160px !important;">
+                                    style="width: 180px !important;">
                                 @foreach($limitProduct as $limit)
                                     @if($limit['name'] === 'products')
                                         <option value="{{$limit['limitvalue']}}">
@@ -64,8 +64,9 @@
                             </select>
                         </div>
                         <div class="col-sm-4">
-                            <button class="btn btn-lg" type="submit">
-                                @svg('images/pictos/editWith.svg', '')
+                            <button class="btn btn-lg" type="submit" style="display: flex;flex-direction: column;align-items: center;">
+                                @svg('images/pictos/editWith.svg', '')<i
+                                    style="font-size: x-small; color: darkgray">Validation</i>
                             </button>
                         </div>
                     </div>
@@ -89,7 +90,7 @@
                 @endif
             </div>
 
-            <table class="table  table-light table-striped table-hover table-sm  align-middle">
+            <table class="table  table-light table-striped table-bordered table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -103,6 +104,8 @@
                     <th>Position</th>
                     <th>NOM</th>
                     <th>Marque</th>
+                    <th>Catégorie</th>
+                    <th>Métiers</th>
                     <th>Url produit</th>
                     <th>Description</th>
                     <th>Informations complémentaires</th>
@@ -156,6 +159,8 @@
                         </td>
                         <td>{{$product['name']}}</td>
                         <td>{{$product['brand']}}</td>
+                        <td>{{$product['category']}}</td>
+                        <td>{{$product['trade']}}</td>
                         <td>
                             <a href="{{env('APP_URL')}}/catalogue/produit/{{$product['urlProduct']}}"
                                target="_blank">/{{$product['urlProduct']}}</a>

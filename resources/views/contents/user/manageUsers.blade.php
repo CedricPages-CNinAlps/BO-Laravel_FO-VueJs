@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
@@ -17,7 +17,7 @@
             @endif
 
             <div class="table-manage">
-                <table class="table table-light table-striped table-hover table-sm align-middle">
+                <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         @if(Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
@@ -77,10 +77,10 @@
                                           method="post">
                                         {{ method_field('PUT') }}
                                         @csrf
-                                        <div class="row g-3">
+                                        <div  class="row" style="align-items: center">
                                             <div class="col-sm-8">
                                                 <select name="role" id="role" class="up rounded-md shadow-md"
-                                                        style="width: 230px !important; height: 42px !important;">
+                                                        style="width: 190px !important; height: 42px !important;">
                                                     <option value="{{$user['role']}}">
                                                         @switch($user['role'])
                                                             @case(env('USER_ADMIN'))
@@ -118,8 +118,9 @@
                                                 </select>
                                             </div>
                                             <div class="col-sm-4">
-                                                <button class="btn btn-lg" type="submit">
-                                                    @svg('images/pictos/editWith.svg', '')
+                                                <button class="btn btn-lg" type="submit" style="display: flex;flex-direction: column;align-items: center;">
+                                                    @svg('images/pictos/editWith.svg', '')<i
+                                                        style="font-size: x-small; color: darkgray">Validation</i>
                                                 </button>
                                             </div>
                                         </div>

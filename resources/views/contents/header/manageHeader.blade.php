@@ -5,16 +5,18 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
 
+            @if(Auth::user()->role === env('USER_SUPER'))
             <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add">Nouvel onglet</a>
+            @endif
 
             <div class="table-manage">
-                <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <table class="table  table-light table-striped table-bordered table-hover table-sm  align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         @if(Auth::user()->role === env('USER_SUPER'))

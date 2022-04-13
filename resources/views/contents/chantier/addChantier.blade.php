@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('chantiers-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>

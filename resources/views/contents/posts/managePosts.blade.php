@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
@@ -33,18 +33,18 @@
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
-                <p>Affichage des X derniers articles sur la page d'accueil :&nbsp</p>
-                <form class="manage-limit-post" action="/bo-groupe-mo/limits/post-update/3"
+                <p style="margin-top: 18px">Affichage des X derniers articles sur la page d'accueil :&nbsp</p>
+                <form class="manage-limit-post" action="/bo-groupe-mo/posts/post-update/3"
                       method="post">
                     {{ method_field('PUT') }}
                     @csrf
-                    <div class="row g-3">
+                    <div class="row" style="align-items: center">
                         <div class="col-sm-8">
                             <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
-                                    style="width: 120px !important;font-weight: bold;">
+                                    style="width: 180px !important;">
                                 @foreach($limitProduct as $limit)
                                     @if($limit['name'] === 'posts')
-                                        <option value="{{$limit['limitvalue']}}" style="font-weight: bold;">
+                                        <option value="{{$limit['limitvalue']}}">
                                             @if($limit['limitvalue'] !== null)
                                                 {{$limit['limitvalue']}} article(s)
                                             @else
@@ -61,8 +61,9 @@
                             </select>
                         </div>
                         <div class="col-sm-4">
-                            <button class="btn btn-lg" type="submit">
-                                @svg('images/pictos/editWith.svg', '')
+                            <button class="btn btn-lg" type="submit" style="display: flex;flex-direction: column;align-items: center;">
+                                @svg('images/pictos/editWith.svg', '')<i
+                                    style="font-size: x-small; color: darkgray">Validation</i>
                             </button>
                         </div>
                     </div>
@@ -86,7 +87,7 @@
                 @endif
             </div>
 
-            <table class="table  table-light table-striped table-hover table-sm  align-top">
+            <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -133,10 +134,10 @@
                                 </form>
                             </td>
                         @endif
-                        <td>{{$post['name']}}</td>
+                        <td class="intro text-left">{{$post['name']}}</td>
                         <td><a href="{{env('APP_URL')}}/actualite/{{$post->urlSEO}}"
                                target="_blank">/{{$post['urlSEO']}}</a></td>
-                        <td>
+                        <td class="intro text-left">
                             {{ str_limit(strip_tags($post['abstract']), 150) }}
                             @if (strlen(strip_tags($post['abstract'])) > 150)
                                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -148,7 +149,7 @@
                                 @endif
                             @endif
                         </td>
-                        <td>
+                        <td class="intro text-left">
                             {{ str_limit(strip_tags($post['content']), 150) }}
                             @if (strlen(strip_tags($post['content'])) > 150)
                                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))

@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
@@ -36,7 +36,7 @@
                 Informations générales de l'article
             </h2>
 
-            <section class="container text-center">
+            <section class="text-center" style="padding-right: 100px; padding-left: 100px">
                 <a class="comeback btn btn-success" role="button" type="button"
                    href="/bo-groupe-mo/posts/edit/{{$newPost['id']}}" style="margin-bottom: 40px"> Continuer l'édition
                     de l'article</a>
@@ -78,7 +78,7 @@
 
             <hr class="my-5">
 
-            <section class="container text-center">
+            <section class="text-center" style="padding-right: 100px; padding-left: 100px">
                 <a class="comeback btn btn-primary" role="button" type="button"
                    href="{{ route('posts-manage') }}" style="margin-bottom: 40px"> Retour à la synthèse</a>
             </section>

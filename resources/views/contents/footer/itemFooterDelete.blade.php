@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
             L'item a été supprimé avec ses données afférentes
         </h2>

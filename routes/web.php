@@ -228,6 +228,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [PostController::class, 'view']);
                 Route::delete('delete/{id}', [PostController::class, 'destroy'])
                     ->name('delete-post');
+                Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
 
                 //------------------------//
                 Route::post('attachments', [AttachmentController::class, 'store'])
@@ -272,6 +273,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [ProductController::class, 'view']);
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
+                Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
             });
 
         /* Routes BRAND */
@@ -289,6 +291,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [BrandController::class, 'view']);
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
+                Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
             });
 
         /* Routes USERS */
@@ -352,8 +355,6 @@ Route::prefix('bo-groupe-mo')
 
         Route::prefix('limits')
             ->group(function () {
-                Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
-                Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
                 Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
             });
 
@@ -365,6 +366,9 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [LimitController::class, 'edit'])
                     ->name('edit-homepage');
                 Route::put('update/{id}', [LimitController::class, 'update']);
+                Route::put('product-update/{id}', [LimitController::class, 'homeProductLimitUpdate']);
+                Route::put('brand-update/{id}', [LimitController::class, 'homeBrandLimitUpdate']);
+                Route::put('post-update/{id}', [LimitController::class, 'homePostLimitUpdate']);
             });
     });
 

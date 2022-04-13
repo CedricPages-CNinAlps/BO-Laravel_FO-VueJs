@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('homepage-manage') }}"
@@ -43,7 +43,7 @@
 
                         </div>
 
-                        <div class="col-sm-6">
+                        <div class="col-sm-9">
                             <h5>Lien de l'image</h5>
                             <x-input type="text" class="form-control" name="img"
                                      placeholder="URL image"
@@ -51,7 +51,7 @@
                                      required>{{$editLimit['img']}}</x-input>
                         </div>
 
-                        <div class="col-sm-6">
+                        <div class="col-sm-12">
                             <h5>Description de l'image</h5>
                             <x-input type="text" class="form-control" name="alt" placeholder="Description"
                                      value="{{$editLimit['alt']}}" required></x-input>

@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
         @if(Auth::user()->role !== env('USER_COMMERCE'))
 
             <p class="intro text-justify">Interface permettant la gestion des videos, ajouter, éditer ou
@@ -38,7 +38,7 @@
 
                 <h4 class="py-3">Nombre total de videos : {{ $countVideos }}</h4>
 
-                <table class="table table-light  table-striped table-hover table-sm align-middle" id="videoTable">
+                <table class="table table-light  table-striped table-bordered table-hover table-sm align-middle" id="videoTable">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -85,7 +85,7 @@
                                 </video>
                             </td>
                             <td>{{ $video->name }}</td>
-                            <td>{{ $video->detail }}</td>
+                            <td width="400px" class="intro text-justify">{{ $video->detail }}</td>
 
                         </tr>
                     @endforeach

@@ -1,6 +1,6 @@
 <div x-data="{ open: false }" class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 bg-white" style="max-width: fit-content !important;">
+    <div class="mx-auto px-2 sm:px-4 lg:px-6 bg-white" style="max-width: fit-content !important;">
         <div class="text-center pb-4">
             <h1 class="h1 align-center mt-3">
                 {{ __('Backoffice Groupe MO') }}
@@ -35,7 +35,7 @@
             @endswitch
 
         </div>
-        <div class="flex justify-between h-16 bg-white">
+        <div class="flex justify-between h-14 bg-white">
             <div class="flex">
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
@@ -102,36 +102,38 @@
 
                                         <div class="vr"></div>
                                     @endif
-
-                                <!-- Nav Homepage -->
-                                    <li class="nav-item bg-lg PositionNav">
-                                        <a class="nav-link menuPosition" aria-current="page"
-                                           href="{{ route('homepage-manage') }}">
-                                            @svg('images/pictos/home-svgrepo-com.svg', '')
-                                            <div class="Account" style="padding: 4px">{{ __('Accueil') }}</div>
-                                        </a>
-                                    </li>
-
-                                <!-- Nav Jumbotrons -->
-                                    <li class="nav-item bg-lg PositionNav">
-                                        <a class="nav-link menuPosition" aria-current="page"
-                                           href="{{ route('jumbotrons-manage') }}">
-                                            @svg('images/pictos/jumbotrons-manage.svg', '')
-                                            <div class="Account" style="padding: 4px">{{ __('Jumbotrons') }}</div>
-                                        </a>
-                                    </li>
-
-                                    <!-- Nav Contenus -->
-                                    <li class="nav-item bg-lg PositionNav">
-                                        <a class="nav-link menuPosition" aria-current="page"
-                                           href="{{ route('contents-manage') }}">
-                                            @svg('images/pictos/contents-manage.svg', '')
-                                            <div class="Account" style="padding: 4px">{{ __('Contenus') }}</div>
-                                        </a>
-                                    </li>
                                 @endif
 
-                            <!-- Nav Articles -->
+                            <!-- Nav Homepage -->
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('homepage-manage') }}">
+                                        @svg('images/pictos/home-svgrepo-com.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Accueil') }}</div>
+                                    </a>
+                                </li>
+
+                                @if(Auth::user()->role !== env('USER_COMMERCE'))
+                                <!-- Nav Jumbotrons -->
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('jumbotrons-manage') }}">
+                                        @svg('images/pictos/jumbotrons-manage.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Jumbotrons') }}</div>
+                                    </a>
+                                </li>
+
+                                <!-- Nav Contenus -->
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('contents-manage') }}">
+                                        @svg('images/pictos/contents-manage.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Contenus') }}</div>
+                                    </a>
+                                </li>
+                                @endif
+
+                                <!-- Nav Articles -->
                                 <li class="nav-item bg-lg PositionNav">
                                     <a class="nav-link menuPosition" aria-current="page"
                                        href="{{ route('posts-manage') }}">
