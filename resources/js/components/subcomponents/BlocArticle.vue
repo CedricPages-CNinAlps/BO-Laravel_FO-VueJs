@@ -27,23 +27,23 @@
                 <h3 class="black--text mb-2">
                     <span itemprop="name">{{ article.name }}</span>
                 </h3>
-                <div class="font-weight-light text mb-2 scroller" id="style">
+                <div class="font-weight-light text mb-2 scroller" id="style" hidden>
                     <span itemprop="abstract" v-html="article.abstract"></span>
                 </div>
             </v-card-text>
             <v-fade-transition>
-                <v-overlay
-                    v-if="hover"
-                    absolute
-                    color="#036358"
-                >
-                    <router-link
-                        class="detail"
-                        @click.native="$scrollToTop"
-                        :to="{name: 'article',params: {id: article.id,urlSEO: article.urlSEO,}}">
+                <router-link
+                    class="detail"
+                    @click.native="$scrollToTop"
+                    :to="{name: 'article',params: {id: article.id,urlSEO: article.urlSEO,}}">
+                    <v-overlay
+                        v-if="hover"
+                        absolute
+                        color="#036358"
+                    >
                         <v-btn color="#079e39">Voir plus</v-btn>
-                    </router-link>
-                </v-overlay>
+                    </v-overlay>
+                </router-link>
             </v-fade-transition>
         </v-card>
     </v-hover>

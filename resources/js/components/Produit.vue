@@ -165,11 +165,10 @@ import LightJumbotron from './subcomponents/LightJumbotron'
 import JumbotronProduct from './subcomponents/JumbotronProduct'
 import store from "../stores/app";
 import '@mdi/font/css/materialdesignicons.css'
-import SliderRecoProducts from "./subcomponents/SliderRecoProducts";
 
 export default {
     name: 'Produit',
-    components: {SliderRecoProducts, JumbotronProduct, LightJumbotron},
+    components: {JumbotronProduct, LightJumbotron},
     data() {
         return {
             urlProduct: this.$attrs.urlProduct,

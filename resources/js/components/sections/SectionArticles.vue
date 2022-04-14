@@ -9,11 +9,11 @@
                     :key="article.id"
                     :article="article"
                 />
-                <BlocArticleSynthese
-                    v-for="article in numberOfArticles"
-                    :key="article.name"
-                    :article="article"
-                />
+<!--                <BlocArticleSynthese-->
+<!--                    v-for="article in numberOfArticles"-->
+<!--                    :key="article.name"-->
+<!--                    :article="article"-->
+<!--                />-->
                 <!--                <BlocArticleSynthese-->
                 <!--                    v-for="article in articlesListLimitedInTime"-->
                 <!--                    :key="article.id"-->
@@ -21,7 +21,7 @@
                 <!--                />-->
             </div>
             <div v-else class="section-articles">
-                <BlocArticleSynthese
+                <BlocArticle
                     v-for="article in articlesList"
                     :key="article.id"
                     :article="article"
