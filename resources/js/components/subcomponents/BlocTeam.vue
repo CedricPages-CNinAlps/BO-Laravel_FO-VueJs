@@ -8,8 +8,8 @@
             </v-list-item-title>
 
             <v-list-item class="list-team" v-for="employee in employees" :key="employee.id" v-if="employee.teams_id === id">
-                <v-list-item-avatar size="40px">
-                    <v-img :alt="`${employee.alt} avatar`" :src="employee.img"></v-img>
+                <v-list-item-avatar size="50px">
+                    <v-img position="top" :alt="`${employee.alt} avatar`" :src="employee.img"></v-img>
                 </v-list-item-avatar>
 
                 <v-list-item-content class="name-list-team grey--text text--darken-1">
