@@ -1,6 +1,6 @@
 <template>
     <v-hover v-slot="{ hover }">
-        <v-card class="product-bloc" max-width="374" height="720" elevation="8">
+        <v-card class="product-bloc" max-width="374" height="680" elevation="8">
             <!--        <router-link-->
             <!--            @click.native="$scrollToTop"-->
             <!--            class="detail"-->
@@ -38,7 +38,7 @@
                 <!--                <p v-show="product.trade !== null" v-html="'Métier : ' + product.trade"></p>-->
 
 
-                <div class="description scroller" id="style" v-html="product.description"
+                <div class="description scroller text" id="style" v-html="product.description"
                      style="max-width: 344px"></div>
             </v-card-text>
             <v-fade-transition>
@@ -157,6 +157,7 @@ export default {
         }
     }
 
+    /*
     .scroller {
         height: 200px;
         overflow-y: auto;
@@ -178,5 +179,6 @@ export default {
         border-radius: 10px;
         background-color: #079e39;
     }
+     */
 }
 </style>

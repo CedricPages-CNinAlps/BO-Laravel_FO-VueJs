@@ -4,10 +4,10 @@
             <v-col>
                 <v-img :src="img" :alt="alt" class="img white--text align-end"
                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
-                                        <v-container class="contentJumbotron">
-                    <h1 class="text-h1 title" v-html="title"></h1>
-                    <!--                        <p class="content scroller" id="style" v-html="content"></p>-->
-                                        </v-container>
+                    <v-container class="contentJumbotron">
+                        <h1 v-html="title"></h1>
+                        <!--                        <p class="content scroller" id="style" v-html="content"></p>-->
+                    </v-container>
                 </v-img>
             </v-col>
         </v-row>
@@ -34,13 +34,6 @@ export default {
     padding-bottom: 40px;
     height: 450px;
 
-    .title {
-        padding-bottom: 20px;
-        font-weight: bolder;
-        display: flex;
-        justify-content: flex-end;
-    }
-
     .img {
         max-height: 450px;
     }
@@ -61,13 +54,8 @@ export default {
     }
 
     @media (max-width: 960px) {
-        .jumbotron-style{
+        .jumbotron-style {
             height: 300px;
-        }
-
-        h1 {
-            font-size: 3rem !important;
-            line-height: 3rem !important;
         }
 
         .img {
@@ -76,16 +64,11 @@ export default {
     }
 
     @media (max-width: 530px) {
-        .jumbotron-style{
+        .jumbotron-style {
             height: 300px;
         }
-
-        h1 {
-            font-size: 2rem !important;
-            line-height: 2rem !important;
-        }
     }
-
+/*
     .scroller {
         height: 100px;
         overflow-y: auto;
@@ -107,5 +90,6 @@ export default {
         border-radius: 10px;
         background-color: white;
     }
+ */
 }
 </style>

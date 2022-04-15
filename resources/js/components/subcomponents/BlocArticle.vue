@@ -71,7 +71,7 @@ export default {
     text-decoration: none;
 }
 
-.scroller {
+/*.scroller {
     height: 100px;
     overflow-y: auto;
     scroll-behavior: auto;
@@ -91,5 +91,5 @@ export default {
 #style::-webkit-scrollbar-thumb {
     border-radius: 10px;
     background-color: #079e39;
-}
+}*/
 </style>

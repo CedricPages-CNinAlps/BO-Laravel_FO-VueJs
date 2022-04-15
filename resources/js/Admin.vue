@@ -197,7 +197,7 @@ export default {
 
 ul {
     list-style-type: circle;
-    margin-left: 50px;
+    margin-left: 30px;
     margin-top: 10px;
     margin-bottom: 10px;
 }
@@ -235,20 +235,92 @@ p{
     font-size: large !important;
 }
 
+.scroller {
+    height: 100px;
+    overflow-y: auto;
+    scroll-behavior: auto;
+}
+
+#style::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    background-color: #f5f5f5;
+}
+
+#style::-webkit-scrollbar {
+    width: 3px;
+    background-color: #f5f5f5;
+}
+
+#style::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: white;
+}
+
+h1 {
+    padding-bottom: 20px !important;
+    font-weight: bolder !important;
+    font-size: 6rem !important;
+    line-height: 6rem !important;
+    letter-spacing: -.015625em !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+}
+
 h2 {
     text-transform: uppercase !important;
     text-align: center !important;
     font-weight: bold !important;
     font-size: 3.75rem !important;
     line-height: 3.75rem !important;
-    letter-spacing: -.008333rem !important;
-    transition: 0.3s cubic-bezier(.25,.8,.5,1) !important;
+    letter-spacing: -.008333em !important;
+}
+@media (max-width: 1268px) {
+    h1 {
+        font-size: 5.5rem !important;
+        line-height: 5.5rem !important;
+    }
+}
+
+@media (max-width: 960px) {
+    h1 {
+        font-size: 4.5rem !important;
+        line-height: 4.5rem !important;
+    }
 }
 
 @media (max-width: 768px) {
+    h1 {
+        font-size: 3.5rem !important;
+        line-height: 3.5rem !important;
+    }
+
     h2 {
-        font-size: 2rem !important;
+        font-size: 2.75rem !important;
+        line-height: 2.75rem !important;
+    }
+}
+
+@media (max-width: 530px) {
+    h1 {
+        font-size: 2.5rem !important;
         line-height: 2.5rem !important;
+    }
+
+    h2 {
+        font-size: 1.75rem !important;
+        line-height: 1.75rem !important;
+    }
+}
+@media (max-width: 400px) {
+    h1 {
+        font-size: 2rem !important;
+        line-height: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+        line-height: 1.5rem !important;
     }
 }
 </style>
