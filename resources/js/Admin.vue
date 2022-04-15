@@ -239,5 +239,16 @@ h2 {
     text-transform: uppercase !important;
     text-align: center !important;
     font-weight: bold !important;
+    font-size: 3.75rem !important;
+    line-height: 3.75rem !important;
+    letter-spacing: -.008333rem !important;
+    transition: 0.3s cubic-bezier(.25,.8,.5,1) !important;
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2rem !important;
+        line-height: 2.5rem !important;
+    }
 }
 </style>

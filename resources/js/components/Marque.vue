@@ -20,16 +20,22 @@
                     <p class="my-4" v-html="selectBrand[0].description"></p>
                 </span>
 
-                <v-row  v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
-                    <v-col cols="6">
-                        <p><u>Catégorie de produits :</u>
-                            {{ selectBrand[0].category }}</p>
-                    </v-col>
-                    <v-col cols="6">
-                        <p><u>Métiers l'utilisant beaucoup :</u>
-                            {{ selectBrand[0].trade }}</p>
-                    </v-col>
-                </v-row>
+                <!--                <v-row v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">-->
+                <!--                    <v-col cols="4">-->
+                <!--                        <p><u>Catégorie de produits :</u>-->
+                <!--                            {{ selectBrand[0].category }}</p>-->
+                <!--                    </v-col>-->
+                <!--                    <v-col cols="4">-->
+                <!--                        <p><u>Métiers l'utilisant beaucoup :</u>-->
+                <!--                            {{ selectBrand[0].trade }}</p>-->
+                <!--                    </v-col>-->
+                <!--                </v-row>-->
+                <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
+                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
+                        {{ selectBrand[0].category }}</p>
+                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
+                        {{ selectBrand[0].trade }}</p>
+                </div>
                 <div v-else>
                     <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
                         {{ selectBrand[0].category }}</p>

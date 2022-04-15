@@ -27,7 +27,7 @@
                 <h3 class="black--text mb-2">
                     <span itemprop="name">{{ article.name }}</span>
                 </h3>
-                <div class="font-weight-light text mb-2 scroller" id="style" hidden>
+                <div class="font-weight-light text mb-2 scroller" id="style">
                     <span itemprop="abstract" v-html="article.abstract"></span>
                 </div>
             </v-card-text>
