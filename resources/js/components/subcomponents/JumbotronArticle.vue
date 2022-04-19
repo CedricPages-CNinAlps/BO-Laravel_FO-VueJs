@@ -2,12 +2,12 @@
     <div class="jumbotron-article">
         <v-row dense>
             <v-col>
-                <v-img :src="img" :alt="alt" class="img white--text align-end"
-                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
-                    <v-container class="contentJumbotron">
-                        <h1 class="text-h1 title" v-text="articleTitle"></h1>
-                    </v-container>
-                </v-img>
+<!--                <v-img :src="img" :alt="alt" class="img white&#45;&#45;text align-end"-->
+<!--                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">-->
+<!--                    <v-container class="contentJumbotron">-->
+                        <h1 style="justify-content: center !important;" v-text="articleTitle"></h1>
+<!--                    </v-container>-->
+<!--                </v-img>-->
             </v-col>
         </v-row>
     </div>
@@ -40,19 +40,15 @@ export default {
     }
 
     .contentJumbotron {
-        background-color: rgba(255, 255, 255, 0.6);
+        /*background-color: rgba(255, 255, 255, 0.6);
         border-radius: 10px;
         padding: 10px;
-        margin-bottom: 25px;
+        margin-bottom: 25px;*/
+        margin-top: 20px;
         color: black;
     }
 
     @media (max-width: 768px) {
-        h1 {
-            font-size: 2rem !important;
-            line-height: 2.5rem !important;
-        }
-
         .img {
             height: 200px;
         }

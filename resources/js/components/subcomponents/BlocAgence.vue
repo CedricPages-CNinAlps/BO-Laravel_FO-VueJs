@@ -51,10 +51,6 @@ export default {
         padding-top: 10px;
     }
 
-    .detail {
-        text-decoration: none;
-    }
-
     @media only screen and (min-width: 800px) {
         .agency-bloc {
             max-width: 350px !important;

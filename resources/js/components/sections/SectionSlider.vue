@@ -8,6 +8,7 @@
 <!--            <div v-else>-->
 <!--                <Slider class="slider" :products="productsList"/>-->
 <!--            </div>-->
+<!--            <SliderProducts class="slider" :products="sliderProductsLimit"/>-->
         </v-container>
     </div>
 </template>
@@ -17,10 +18,11 @@ import Slider from '../subcomponents/Slider'
 import LightJumbotron from '../subcomponents/LightJumbotron'
 import store from "../../stores/app"
 import SectionSubTitle from "./SectionSubTitle";
+import SliderProducts from "../subcomponents/SliderProducs";
 
 export default {
     name: "SectionSlider",
-    components: {SectionSubTitle, Slider,LightJumbotron,},
+    components: {SliderProducts, SectionSubTitle, Slider,LightJumbotron,},
     data: () => ({
         limitSlider: null,
         pathname: window.location.pathname

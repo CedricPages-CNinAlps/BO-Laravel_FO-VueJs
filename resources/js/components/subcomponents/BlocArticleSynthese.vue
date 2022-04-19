@@ -65,10 +65,6 @@ export default {
         background-color: #00a12c2a;
     }
 
-    .detail {
-        text-decoration: none;
-    }
-
     @media only screen and (min-width: 800px) {
         .article-bloc {
             max-width: 350px !important;

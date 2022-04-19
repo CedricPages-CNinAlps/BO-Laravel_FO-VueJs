@@ -71,7 +71,28 @@ class ContentController extends Controller
             })
             ->paginate(5);
 
-        $directoriesListPages = [1,2,3,4,5,6];
+//        $directoriesListID = HeaderOnglet::select('id')->get();
+//        $directoriesID = [];
+//        for ($i = 0; $i < count($directoriesListID); $i++){
+//            if (!empty($directoriesListID[$i])) {
+//                $intermed = $directoriesID;
+//                $val = explode(',', $directoriesListID[$i]);
+//                $cat = array_merge($intermed, $val);
+//                $directoriesID = $cat;
+//            }
+//        }
+//        $directoriesID = array_unique($directoriesID);
+//        $directoriesListName = [];
+//        for ($i = 0; $i < count($onglets); $i++){
+//            if (!empty($onglets[$i]['onglet'])) {
+//                $intermed = $directoriesListName;
+//                $val = explode(',', $onglets[$i]['onglet']);
+//                $cat = array_merge($intermed, $val);
+//                $directoriesListName = $cat;
+//            }
+//        }
+//        $directoriesListName = array_unique($directoriesListName);
+        $directoriesListPages = [1,2,3,4,5,6,7];
         $directoriesListPosition = ['top','center','bottom'];
         $directoriesPages = [];
         $directoriesPosition = [];
@@ -86,15 +107,18 @@ class ContentController extends Controller
                     $directoriesPages[$v] = 'Groupe';
                     break;
                 case 3:
-                    $directoriesPages[$v] = 'Catalogue';
+                    $directoriesPages[$v] = 'Nos marques';
                     break;
                 case 4:
-                    $directoriesPages[$v] = 'Actualité';
+                    $directoriesPages[$v] = 'Nos produits';
                     break;
                 case 5:
-                    $directoriesPages[$v] = 'Agences';
+                    $directoriesPages[$v] = 'Actualité';
                     break;
                 case 6:
+                    $directoriesPages[$v] = 'Agences';
+                    break;
+                case 7:
                     $directoriesPages[$v] = 'Prenons un café';
                     break;
             }

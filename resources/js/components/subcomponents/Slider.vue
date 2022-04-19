@@ -3,34 +3,26 @@
         <v-carousel class="carousel" align="center" cycle interval="2500"
                     elevation="8"
                     hide-delimiters
-                    hide-delimiter-background
-                    show-arrows-on-hover>
-            <v-carousel-item v-for="product in products" :key="product.id" itemscope
+                    hide-delimiter-background>
+            <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id" itemscope
                              itemtype="https://schema.org/Product">
-                <!--                    <h3 class="content-title text-h3 active mb-1 py-2 transition-swing" v-html="product.name"-->
-                <!--                        itemprop="name"></h3>-->
 
                 <v-row style="align-content: center; align-items: center">
+                    <h3 class="active transition-swing" v-html="product.name" itemprop="name"></h3>
                     <v-col class="slider-image">
                         <v-img itemprop="image" contain :src="product.src" :alt="product.alt"
-                               height="280"
+                               max-height="280"
                                align="center"/>
                     </v-col>
 
                     <v-col class="slider-content" align="center">
-                        <div class="display-1">
-                            <h3 class="content-title text-h3 active mb-1 py-2 transition-swing"
-                                v-html="product.name"
-                                itemprop="name"></h3>
-                            <div class="title-slider" v-html="product.brand" itemprop="brand" hidden></div>
-                            <v-img
-                                class="title-slider"
-                                v-for="brand in brandsList"
-                                :key="brand.id"
-                                v-if="brand.name === product.brand"
-                                center contain height="100" :src="brand.src"
-                                :alt="'Logo marque ' + brand.alt"></v-img>
-                        </div>
+                        <v-img
+                            class="slider-image"
+                            v-for="brand in brandsList"
+                            :key="brand.id"
+                            v-if="brand.name === product.brand"
+                            center contain max-height="100" :src="brand.src"
+                            :alt="'Logo marque ' + brand.alt"></v-img>
                     </v-col>
                 </v-row>
                 <v-fade-transition>
@@ -84,7 +76,13 @@ export default {
     flex-direction: column;
     flex-wrap: wrap;
     align-content: center;
-    height: 300px !important;
+    height: 360px !important;
+}
+
+@media (max-width: 768px) {
+    .slider {
+        height: 200px !important;
+    }
 }
 
 .carousel {
@@ -92,21 +90,25 @@ export default {
     margin-bottom: 20px;
     /*height: 300px !important;*/
 
+    .carousel-items {
+        width: 1000px !important;
+    }
+
     .slider-content,
     .slider-image {
-        width: 50%;
+        width: 50% !important;
     }
 
-    .button-slider {
-        color: white;
+    @media (max-width: 1270px) {
+        .carousel-items {
+            width: 800px !important;
+        }
     }
 
-    .detail {
-        text-decoration: none;
-    }
-
-    .title-slider {
-        padding-top: 60px;
+    @media (max-width: 970px) {
+        .carousel-items {
+            width: 700px !important;
+        }
     }
 
     @media (max-width: 768px) {
@@ -122,6 +124,16 @@ export default {
 
         .title-slider {
             padding-top: 20px;
+        }
+
+        .carousel-items {
+            width: 500px !important;
+        }
+    }
+
+    @media (max-width: 530px) {
+        .carousel-items {
+            width: 350px !important;
         }
     }
 }

@@ -109,10 +109,6 @@ export default {
     padding-top: 20px;
 }
 
-.detail {
-    text-decoration: none;
-}
-
 .logos{
     padding-bottom: 20px;
 }

@@ -1,11 +1,11 @@
 <template>
     <div class="product-pages">
-        <JumbotronProduct class="title-article" :productName="selectProduct[0].name"
+        <JumbotronProduct :productName="selectProduct[0].name"
                           :productBrand="selectProduct[0].brand"/>
 
         <v-container class="mx-auto
         productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
-            <h3 class="text-center title-brand">
+            <h3 class="text-center">
                 <span itemprop="brand" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <router-link
                     v-for="brand in brandsList"
@@ -27,7 +27,7 @@
             <!--                      half-increments readonly size="30"></v-rating>-->
 
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
-                <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
+                <v-btn class="white--text" color="#079e39">Retour au catalogue</v-btn>
             </router-link>
 
 <!--            <v-row no-gutters>-->
@@ -154,7 +154,7 @@
             </div>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
-                <v-btn class="btn-product" type="button" color="#079e39" text> Retour au catalogue</v-btn>
+                <v-btn class="white--text" color="#079e39">Retour au catalogue</v-btn>
             </router-link>
         </v-container>
     </div>
@@ -263,18 +263,6 @@ export default {
         justify-content: center
     }
 
-    .btn-product {
-        margin-top: 5px;
-        margin-bottom: 5px;
-    }
-
-    .btn-product:hover {
-        border-radius: 30% 40% 50% 70%;
-        border: solid 0.5px;
-        color: #11a84b;
-        background-color: #00a12c2a;
-    }
-
     .button-contact {
         justify-content: center;
     }
@@ -286,9 +274,8 @@ export default {
         background-color: #00a12c2a;
     }*/
 
-    .detail {
-        text-decoration: none;
-        display: flex;
+   .detail {
+       display: flex;
         justify-content: center;
         margin: 20px;
     }
@@ -301,12 +288,12 @@ export default {
         max-width: 500px !important;
     }
 
-    @media (max-width: 768px) {
-        .title-brand .title-product {
+    /*@media (max-width: 768px) {
+        .title-product {
             font-size: 2rem !important;
             line-height: 2.5rem !important;
         }
-    }
+    }*/
 
     @media (max-width: 680px) {
         .miniatures {

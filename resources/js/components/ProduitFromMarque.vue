@@ -1,9 +1,9 @@
 <template>
     <div class="product-pages">
-        <JumbotronProduct class="title-article" :productName="selectProduct[0].name" :productBrand="selectProduct[0].brand"/>
+        <JumbotronProduct :productName="selectProduct[0].name" :productBrand="selectProduct[0].brand"/>
 
         <v-container class="mx-auto my-6 productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
-            <h3 class="text-center title-brand">
+            <h3 class="text-center">
                 <span itemprop="brand" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <v-img
                     v-for="brand in brandsList"
@@ -248,20 +248,17 @@ export default {
         background-color: #00a12c2a;
     }*/
 
-    .detail {
-        text-decoration: none;
-    }
 
     .product-image-slide {
         max-width: 500px !important;
     }
 
-    @media (max-width: 768px) {
-        .title-brand .title-product {
+    /* @media (max-width: 768px) {
+        .title-product {
             font-size: 2rem !important;
             line-height: 2.5rem !important;
         }
-    }
+    }*/
 
     @media (max-width: 530px) {
         .product-image-slide {

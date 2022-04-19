@@ -24,7 +24,7 @@
                 class="pt-6"
                 style="position: relative;"
             >
-                <h3 class="black--text mb-2">
+                <h3 class="text-center black--text">
                     <span itemprop="name">{{ article.name }}</span>
                 </h3>
                 <div class="font-weight-light text mb-2 scroller" id="style">
@@ -65,10 +65,6 @@ export default {
 .article-bloc {
     margin-top: 30px;
     margin-bottom: 30px;
-}
-
-.detail {
-    text-decoration: none;
 }
 
 /*.scroller {

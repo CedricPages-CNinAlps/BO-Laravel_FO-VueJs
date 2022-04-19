@@ -12,8 +12,7 @@
                 :alt="category.alt"
                 height="400">
                 <v-card-text style="position: absolute; bottom: 0% ">
-                    <h3 class="text-h5 white--text" style="background-color: black; text-transform: uppercase;"
-                        align="center">
+                    <h3 class="white--text text-center" style="background-color: black; text-transform: uppercase;">
                         {{ category.category }}
                     </h3>
                 </v-card-text>
@@ -53,9 +52,5 @@ export default {
 .categories-bloc {
     margin-top: 30px;
     margin-bottom: 30px;
-}
-
-.detail {
-    text-decoration: none;
 }
 </style>

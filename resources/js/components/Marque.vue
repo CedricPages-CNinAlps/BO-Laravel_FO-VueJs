@@ -8,13 +8,13 @@
         <v-container class="mx-auto brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
 
             <v-card-text>
-                <h1 class="my-4 text-center title-brand">
-                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>
-                </h1>
-
                 <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
-                    <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
+                    <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
                 </router-link>
+
+<!--                <h2 class="text-center">-->
+<!--                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>-->
+<!--                </h2>-->
 
                 <span itemprop="description" v-show="selectBrand[0].description !== null">
                     <p class="my-4" v-html="selectBrand[0].description"></p>
@@ -48,11 +48,6 @@
         <div class="demandeInformation">
             <v-card-actions class="button-contact" style="max-width: 600px !important;">
                 <v-row align="center" justify="center" class="mobil-btn">
-                    <v-col cols="12" align="center">
-                        <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
-                               style="width: 250px !important;"></v-img>
-                    </v-col>
-                    <br>
                     <v-col cols="6" align="center">
                         <router-link class="detail" :to="{
                     name: 'contact',
@@ -75,13 +70,17 @@
                             </v-btn>
                         </router-link>
                     </v-col>
+                    <v-col cols="12" align="center">
+                        <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
+                               style="width: 250px !important;"></v-img>
+                    </v-col>
                 </v-row>
             </v-card-actions>
         </div>
 
         <v-container>
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
-                <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
+                <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
             </router-link>
         </v-container>
 
@@ -301,6 +300,12 @@ export default {
 
 <style lang="scss" scoped>
 .brand-pages {
+    .detail {
+        display: flex;
+        justify-content: center;
+        margin: 20px;
+    }
+
     .btn-brand {
         margin-top: 20px;
         margin-bottom: 20px;
@@ -333,19 +338,8 @@ export default {
         align-items: flex-end;
     }
 
-    .detail {
-        text-decoration: none;
-    }
-
     .brand-image-slide {
         max-width: 500px !important;
-    }
-
-    @media (max-width: 768px) {
-        .title-brand .title-brand {
-            font-size: 2rem !important;
-            line-height: 2.5rem !important;
-        }
     }
 
     @media (max-width: 530px) {

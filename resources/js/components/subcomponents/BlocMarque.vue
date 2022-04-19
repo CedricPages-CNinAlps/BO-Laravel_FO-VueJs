@@ -67,10 +67,6 @@ export default {
     align-content: center;
     justify-content: center;
 
-    .detail {
-        text-decoration: none;
-    }
-
     /*.brand-bloc:hover {
         background-color: #079e39;
     }*/

@@ -5,13 +5,13 @@
 
         <v-container class="article">
             <router-link @click.native="$scrollToTop" class="detail" to="/actualites">
-                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité</v-btn>
+                <v-btn class="white--text" color="#079e39">Retour à notre actualité</v-btn>
             </router-link>
 
             <section class="content-article" v-html="selectArticle[0].content" itemprop="text"></section>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/actualites">
-                <v-btn class="btn-article" type="button" color="#079e39" text> Retour à notre actualité</v-btn>
+                <v-btn class="white--text" color="#079e39">Retour à notre actualité</v-btn>
             </router-link>
         </v-container>
     </div>
@@ -54,26 +54,10 @@ export default {
 
 <style lang="scss" scoped>
 .article {
-
-    H2 {
-        padding-top: 20px;
-        padding-bottom: 20px;
-    }
-
-    .btn-article {
-        margin-top: 60px;
-        margin-bottom: 60px;
-    }
-
-    .btn-article:hover {
-        border-radius: 30% 40% 50% 70%;
-        border: solid 0.5px;
-        color: #11a84b;
-        background-color: #00a12c2a;
-    }
-
     .detail {
-        text-decoration: none;
+        display: flex;
+        justify-content: center;
+        margin: 20px;
     }
 
     @media (max-width: 768px) {

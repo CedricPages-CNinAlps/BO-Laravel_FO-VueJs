@@ -52,22 +52,25 @@ export default {
     .content {
         padding-right: 10px;
     }
+}
 
     @media (max-width: 960px) {
         .jumbotron-style {
-            height: 300px;
+            height: 300px !important;
         }
 
         .img {
-            height: 280px;
+            height: 280px !important;
         }
     }
 
-    @media (max-width: 530px) {
+    /*@media (max-width: 530px) {
         .jumbotron-style {
-            height: 300px;
+            height: 0 !important;
+            padding-bottom: 0 !important
+
         }
-    }
+    }*/
 /*
     .scroller {
         height: 100px;
@@ -91,5 +94,5 @@ export default {
         background-color: white;
     }
  */
-}
+
 </style>

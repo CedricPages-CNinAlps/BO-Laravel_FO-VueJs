@@ -131,10 +131,6 @@ export default {
         padding-bottom: 20px;
     }
 
-    .detail {
-        text-decoration: none;
-    }
-
     .likeFB {
         text-decoration: none;
         display: flex;

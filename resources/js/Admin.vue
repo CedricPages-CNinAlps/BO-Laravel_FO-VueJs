@@ -191,10 +191,6 @@ export default {
 </script>
 
 <style>
-/*.myFont {*/
-/*    font-family: 'Fira Sans', sans-serif !important;*/
-/*}*/
-
 ul {
     list-style-type: circle;
     margin-left: 30px;
@@ -219,6 +215,7 @@ video {
 
 table > tbody > tr > td > img {
     display: initial !important;
+    padding: 20px;
 }
 
 .top-button {
@@ -233,6 +230,10 @@ a {
 
 p{
     font-size: large !important;
+}
+
+.detail {
+    text-decoration: none;
 }
 
 .scroller {
@@ -274,7 +275,19 @@ h2 {
     font-size: 3.75rem !important;
     line-height: 3.75rem !important;
     letter-spacing: -.008333em !important;
+    padding-top: 50px !important;
+    padding-bottom: 25px !important;
 }
+
+h3 {
+    line-height: 2rem !important;
+    font-size: 1.5rem !important;
+    font-weight: 500 !important;
+    letter-spacing: normal !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
 @media (max-width: 1268px) {
     h1 {
         font-size: 5.5rem !important;
@@ -310,6 +323,11 @@ h2 {
     h2 {
         font-size: 1.75rem !important;
         line-height: 1.75rem !important;
+    }
+
+    h3 {
+        line-height: 1.5rem !important;
+        font-size: 1rem !important;
     }
 }
 @media (max-width: 400px) {
