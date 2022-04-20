@@ -2,7 +2,7 @@
     <v-hover v-slot="{ hover }">
         <v-card
             itemscope itemtype="https://schema.org/Article"
-            class="mx-auto article-bloc"
+            class="my-8"
             color="grey lighten-4"
             width="360"
             elevation="8"
@@ -12,14 +12,8 @@
                 :aspect-ratio="16/9"
                 :src="article.img" :alt="article.alt" itemprop="image"
             >
-
-
             </v-img>
-
-            <!--            <v-card-title>-->
-            <!--                <span itemprop="name">{{ article.name }}</span>-->
-            <!--            </v-card-title>-->
-
+            <!--            <v-card-title><span itemprop="name">{{ article.name }}</span></v-card-title>-->
             <v-card-text
                 class="pt-6"
                 style="position: relative;"
@@ -62,30 +56,4 @@ export default {
 </script>
 
 <style scoped>
-.article-bloc {
-    margin-top: 30px;
-    margin-bottom: 30px;
-}
-
-/*.scroller {
-    height: 100px;
-    overflow-y: auto;
-    scroll-behavior: auto;
-}
-
-#style::-webkit-scrollbar-track {
-    -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-    background-color: #f5f5f5;
-}
-
-#style::-webkit-scrollbar {
-    width: 3px;
-    background-color: #f5f5f5;
-}
-
-#style::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    background-color: #079e39;
-}*/
 </style>

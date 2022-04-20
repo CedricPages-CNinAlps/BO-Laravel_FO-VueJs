@@ -1,7 +1,7 @@
 <template>
     <div class="catalogue-marques">
         <v-container>
-            <v-row align="center" justify="center">
+            <v-row class="filter-marques" align="center" justify="center">
                 <v-col cols="4" v-show="brandSelectValue === null">
                     <label><i>Rechercher une catégories :</i></label>
                     <v-autocomplete
@@ -246,7 +246,23 @@ export default {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    justify-content: space-evenly;
+    justify-content: space-between;
     align-items: center;
+}
+
+@media (max-width: 500px) {
+    .filter-marques {
+        flex-direction: column;
+    }
+
+    .col{
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 440px) {
+    .section-marques {
+        flex-direction: column;
+    }
 }
 </style>

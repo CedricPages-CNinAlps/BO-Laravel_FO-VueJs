@@ -30,5 +30,7 @@ export default {
 </script>
 
 <style scoped>
-
+.section-content{
+    margin-bottom: 10px !important
+}
 </style>

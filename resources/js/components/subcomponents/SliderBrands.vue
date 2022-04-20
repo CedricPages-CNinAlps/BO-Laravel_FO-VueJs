@@ -1,5 +1,5 @@
 <template>
-        <v-carousel hide-delimiters show-arrows-on-hover cycle height="150">
+        <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000">
             <template v-for="(item, index) in src">
                 <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
                     <v-row class="flex-nowrap" style="height:100%">
@@ -12,10 +12,12 @@
                                         <router-link
                                             target="_blank"
                                             @click.native="$scrollToTop"
-                                            class="detail btn-brand"
+                                            class="detail"
                                             :to="{name: 'marque',params: {id: src[+index + i].id,urlBrand: src[+index + i].urlBrand,}}">
                                             <v-img
                                                 contain
+                                                align="center"
+                                                justify="center"
                                                 height="120"
                                                 width="120"
                                                 :src="src[+index + i].src"
@@ -73,5 +75,7 @@ export default {
 .blocMarqueHover:hover {
     background-color: #00a12c2a;
     border-radius: 5%;
+    max-height: 140px;
+    max-width: 160px;
 }
 </style>

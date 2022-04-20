@@ -1,5 +1,5 @@
 <template>
-    <v-container class="section-categories">
+    <v-container class="section-categories my-6">
         <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
     </v-container>
 </template>

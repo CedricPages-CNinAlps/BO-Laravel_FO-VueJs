@@ -1,7 +1,7 @@
 <template>
     <v-hover v-slot="{ hover }">
         <v-card
-            class="mx-auto categories-bloc"
+            class="my-8"
             elevation="8"
             width="260"
             height="400"
@@ -19,17 +19,16 @@
             </v-img>
             <v-fade-transition>
                 <router-link
-                class="detail"
-                @click.native="$scrollToTop"
-                :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">
-                <v-overlay
-                    v-if="hover"
-                    absolute
-                    color="#036358"
-                >
-
+                    class="detail"
+                    @click.native="$scrollToTop"
+                    :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">
+                    <v-overlay
+                        v-if="hover"
+                        absolute
+                        color="#036358"
+                    >
                         <v-btn color="#079e39">Voir plus</v-btn>
-                </v-overlay>
+                    </v-overlay>
                 </router-link>
             </v-fade-transition>
         </v-card>
@@ -49,8 +48,4 @@ export default {
 </script>
 
 <style scoped>
-.categories-bloc {
-    margin-top: 30px;
-    margin-bottom: 30px;
-}
 </style>

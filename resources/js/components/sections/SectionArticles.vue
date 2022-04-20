@@ -9,16 +9,6 @@
                     :key="article.id"
                     :article="article"
                 />
-<!--                <BlocArticleSynthese-->
-<!--                    v-for="article in numberOfArticles"-->
-<!--                    :key="article.name"-->
-<!--                    :article="article"-->
-<!--                />-->
-                <!--                <BlocArticleSynthese-->
-                <!--                    v-for="article in articlesListLimitedInTime"-->
-                <!--                    :key="article.id"-->
-                <!--                    :article="article"-->
-                <!--                />-->
             </div>
             <div v-else class="section-articles">
                 <BlocArticle
@@ -32,14 +22,13 @@
 </template>
 
 <script>
-import BlocArticleSynthese from '../subcomponents/BlocArticleSynthese'
 import store from "../../stores/app"
 import SectionSubTitle from "./SectionSubTitle";
 import BlocArticle from "../subcomponents/BlocArticle";
 
 export default {
     name: "SectionArticles",
-    components: {BlocArticle, SectionSubTitle, BlocArticleSynthese},
+    components: {BlocArticle, SectionSubTitle},
     props: {
         limit: {
             type: Boolean,

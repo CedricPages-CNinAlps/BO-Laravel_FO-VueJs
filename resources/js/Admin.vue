@@ -191,6 +191,10 @@ export default {
 </script>
 
 <style>
+.container{
+    /*padding: unset !important;*/
+}
+
 ul {
     list-style-type: circle;
     margin-left: 30px;
@@ -226,10 +230,12 @@ table > tbody > tr > td > img {
 
 a {
     color: inherit !important;
+    text-decoration: none;
 }
 
 p{
     font-size: large !important;
+    margin: unset !important;
 }
 
 .detail {
@@ -276,7 +282,6 @@ h2 {
     line-height: 3.75rem !important;
     letter-spacing: -.008333em !important;
     padding-top: 50px !important;
-    padding-bottom: 25px !important;
 }
 
 h3 {

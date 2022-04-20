@@ -1,9 +1,8 @@
 <template>
     <v-hover v-slot="{ hover }">
-        <v-card class="mx-auto my-12 agency-bloc" elevation="8" itemscope itemtype="https://schema.org/Organization">
+        <v-card class="my-12 agency-bloc" elevation="8" itemscope itemtype="https://schema.org/Organization">
             <v-img class="white--text align-end" max-height="200px" :src="agencyImg" :alt="agencyAlt"></v-img>
-
-            <v-card-title class="localisation-agency"><span itemprop="name">Agence {{ agencyName }}</span>
+            <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
             </v-card-title>
             <v-card-text class="body-1 grey--text text--darken-1 text-center"><span
                 itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
@@ -43,8 +42,7 @@ export default {
     margin-bottom: 20px;
     width: 374px;
 
-    .localisation-agency,
-    .button-agency {
+    .localisation-agency {
         display: flex;
         justify-content: center;
         padding-bottom: 10px;

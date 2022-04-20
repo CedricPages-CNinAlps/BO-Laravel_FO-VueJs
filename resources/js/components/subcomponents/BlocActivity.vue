@@ -1,8 +1,7 @@
 <template>
-    <div class="activity-bloc">
-        <v-card class="mx-auto" max-width="1200" elevation="8">
-            <v-card-title>{{ titleActivity }}</v-card-title>
-
+    <div class="my-5" style="width: inherit;">
+        <v-card class="mx-auto" elevation="8">
+            <v-card-title><h3>{{ titleActivity }}</h3></v-card-title>
             <v-card-text class="body-1 grey--text text--darken-1" v-html="contentActivity"> </v-card-text>
         </v-card>
     </div>
@@ -19,8 +18,4 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.activity-bloc {
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
 </style>
