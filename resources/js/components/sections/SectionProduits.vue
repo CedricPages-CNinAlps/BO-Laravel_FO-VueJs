@@ -1,7 +1,7 @@
 <template>
     <div class="catalogue-produits">
         <v-container>
-            <v-row align="center" justify="center">
+            <v-row class="filter-produits" align="center" justify="center">
                 <v-col cols="4">
                     <label><i>Rechercher une catégories :</i></label>
                     <v-autocomplete
@@ -16,7 +16,6 @@
                         clearable
                     ></v-autocomplete>
                 </v-col>
-
                 <v-col cols="4">
                     <label><i>Rechercher un métier :</i></label>
                     <v-autocomplete
@@ -46,42 +45,6 @@
                         clearable
                     ></v-autocomplete>
                 </v-col>
-
-                <!--                <v-col cols="4">-->
-                <!--                    <label><i>Filtrer par marques :</i></label>-->
-                <!--                    <v-autocomplete-->
-                <!--                        v-model="selectedBrand"-->
-                <!--                        :items="selectBrand"-->
-                <!--                        color="green darken-3"-->
-                <!--                        auto-select-first-->
-                <!--                        dense-->
-                <!--                        eager-->
-                <!--                    ></v-autocomplete>-->
-                <!--                </v-col>-->
-
-                <!--                <v-col cols="4">-->
-                <!--                    <label><i>Filtrer par catégories :</i></label>-->
-                <!--                    <v-autocomplete-->
-                <!--                        v-model="selectedCategory"-->
-                <!--                        :items="selectCategory"-->
-                <!--                        color="green darken-3"-->
-                <!--                        auto-select-first-->
-                <!--                        dense-->
-                <!--                        eager-->
-                <!--                    ></v-autocomplete>-->
-                <!--                </v-col>-->
-
-                <!--                <v-col cols="4">-->
-                <!--                    <label><i>Filtrer par métiers :</i></label>-->
-                <!--                    <v-autocomplete-->
-                <!--                        v-model="selectedTrade"-->
-                <!--                        :items="selectTrade"-->
-                <!--                        color="green darken-3"-->
-                <!--                        auto-select-first-->
-                <!--                        dense-->
-                <!--                        eager-->
-                <!--                    ></v-autocomplete>-->
-                <!--                </v-col>-->
             </v-row>
         </v-container>
         <v-container class="section-produits">
@@ -284,131 +247,15 @@ export default {
         sortAlphabeticProductsList() {
             this.productsListSortByPriorityAndName = this.filterProducts
                 .sort((a, b) => {
-                    return Math.random() - 0.5})
+                    return Math.random() - 0.5
+                })
                 // .sort((a, b) =>
                 // (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
                 .sort((a, b) => {
-                return a.priority - b.priority})
+                    return a.priority - b.priority
+                })
             this.filterBrands = this.productsListSortByPriorityAndName
         },
-        // selectBrand() {
-        //     let brandFiltre = ['Toutes']
-        //     let categoryValue = this.selectedCategory
-        //     let tradeValue = this.selectedTrade
-        //     this.productsList.filter(product => {
-        //         if (product.brand !== null && categoryValue === 'Toutes' && tradeValue === 'Tous') {
-        //             return brandFiltre.push(product.brand)
-        //         } else if (categoryValue === 'Toutes' && tradeValue !== 'Tous') {
-        //             [product].map(categoryTrade => {
-        //                 if ([categoryTrade.trade].toString().split(',').includes(tradeValue))
-        //                     return brandFiltre.push([categoryTrade.brand].toString().split(','))
-        //             })
-        //         } else if (categoryValue !== 'Toutes' && tradeValue === 'Tous') {
-        //             [product].map(tradeCategory => {
-        //                 if ([tradeCategory.category].toString().split(',').includes(categoryValue))
-        //                     return brandFiltre.push([tradeCategory.brand].toString().split(','))
-        //             })
-        //         } else if (categoryValue !== 'Toutes' && tradeValue !== 'Tous') {
-        //             [product].map(all => {
-        //                 if ([all.category].toString().split(',').includes(categoryValue)
-        //                     && [all.trade].toString().split(',').includes(tradeValue)
-        //                     && all.category !== null && all.trade !== null)
-        //                     return brandFiltre.push([all.brand].toString().split(','))
-        //             })
-        //         }
-        //     })
-        //     return brandFiltre.flat()
-        // },
-        // selectCategory() {
-        //     let categoryFiltre = ['Toutes']
-        //     let tradeValue = this.selectedTrade
-        //     this.productsList.filter(product => {
-        //         if (product.category !== null && tradeValue === 'Tous') {
-        //             categoryFiltre.push(
-        //                 [product.category].toString().split(',')
-        //             )
-        //         } else {
-        //             [product].map(categoryTrade => {
-        //                 if ([categoryTrade.trade].toString().split(',').includes(tradeValue) && categoryTrade.category !== null)
-        //                     return categoryFiltre.push([categoryTrade.category].toString().split(','))
-        //             })
-        //         }
-        //     })
-        //     return categoryFiltre.flat()
-        // }
-        // ,
-        // selectTrade() {
-        //     let tradeFiltre = ['Tous']
-        //     let categoryValue = this.selectedCategory
-        //     this.productsList.filter(product => {
-        //         if (product.trade !== null && categoryValue === 'Toutes') {
-        //             tradeFiltre.push(
-        //                 [product.trade].toString().split(',')
-        //             )
-        //         } else {
-        //             [product].map(tradeCategory => {
-        //                 if ([tradeCategory.category].toString().split(',').includes(categoryValue) && tradeCategory.trade !== null)
-        //                     return tradeFiltre.push([tradeCategory.trade].toString().split(','))
-        //             })
-        //         }
-        //     })
-        //     return tradeFiltre.flat()
-        // },
-        // productsFilter() {
-        //     if (this.selectedBrand !== 'Toutes') {
-        //
-        //         if (this.selectedCategory !== 'Toutes') {
-        //
-        //             if (this.selectedTrade !== 'Tous') {
-        //                 return this.productsList
-        //                     .filter(
-        //                         productBrand => [productBrand.brand].includes(this.selectedBrand))
-        //                     .filter(
-        //                         productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
-        //                     )
-        //                     .filter(
-        //                         productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
-        //                     )
-        //             }
-        //
-        //             return this.productsList
-        //                 .filter(
-        //                     productBrand => [productBrand.brand].includes(this.selectedBrand))
-        //                 .filter(
-        //                     productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
-        //                 )
-        //         } else if (this.selectedTrade !== 'Tous') {
-        //             return this.productsList
-        //                 .filter(
-        //                     productBrand => [productBrand.brand].includes(this.selectedBrand))
-        //                 .filter(
-        //                     productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
-        //                 )
-        //         }
-        //
-        //         return this.productsList.filter(
-        //             productBrand => [productBrand.brand].includes(this.selectedBrand)
-        //         )
-        //     } else if (this.selectedCategory !== 'Toutes') {
-        //
-        //         if (this.selectedTrade !== 'Tous') {
-        //             return this.productsList
-        //                 .filter(
-        //                     productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory))
-        //                 .filter(
-        //                     productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
-        //                 )
-        //         }
-        //
-        //         return this.productsList.filter(
-        //             productCategory => [productCategory.category].toString().split(',').includes(this.selectedCategory)
-        //         )
-        //     } else if (this.selectedTrade !== 'Tous') {
-        //         return this.productsList.filter(
-        //             productTrade => [productTrade.trade].toString().split(',').includes(this.selectedTrade)
-        //         )
-        //     } else return this.productsList
-        // }
     },
     mounted() {
         if (0 !== this.productsList.length) {
@@ -421,11 +268,13 @@ export default {
         }
         this.productsListSortByPriorityAndName = this.filterProducts
             .sort((a, b) => {
-                return Math.random() - 0.5})
+                return Math.random() - 0.5
+            })
             // .sort((a, b) =>
             // (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
             .sort((a, b) => {
-            return a.priority - b.priority})
+                return a.priority - b.priority
+            })
         this.filterBrands = this.productsListSortByPriorityAndName
     },
 }
@@ -436,7 +285,23 @@ export default {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    justify-content: space-evenly;
-    align-items: flex-end;
+    justify-content: space-around;
+    align-items: center;
+}
+
+@media (max-width: 960px) {
+    .section-produits {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .filter-produits {
+        flex-direction: column;
+    }
+
+    .col {
+        max-width: 100% !important;
+    }
 }
 </style>

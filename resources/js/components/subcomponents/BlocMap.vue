@@ -1,6 +1,6 @@
 <template>
     <div class="map" style="height: 60vh" itemscope itemtype="https://schema.org/Organization">
-        <LMap :zoom="zoom" :center="center">
+        <LMap :zoom="zoom" :center="center" :options="{scrollWheelZoom: false}">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
             <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]">

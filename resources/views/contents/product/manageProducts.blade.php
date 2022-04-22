@@ -162,7 +162,7 @@
                         <td>{{$product['category']}}</td>
                         <td>{{$product['trade']}}</td>
                         <td>
-                            <a href="{{env('APP_URL')}}/catalogue/produit/{{$product['urlProduct']}}"
+                            <a href="{{env('APP_URL')}}/nos-produits/produit/{{$product['urlProduct']}}"
                                target="_blank">/{{$product['urlProduct']}}</a>
                             {{--                            {{$product['urlProduct']}}--}}
                         </td>

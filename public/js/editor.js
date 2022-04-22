@@ -16,7 +16,8 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        //     plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment showcomments| wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -93,7 +94,7 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -107,7 +108,7 @@ if (window.tinyMCE) {
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", false, "showcomments");
+                editor.execCommand("ToggleSidebar", true, "showcomments");
             })
         },
     })
@@ -127,7 +128,7 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -141,7 +142,7 @@ if (window.tinyMCE) {
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", false, "showcomments");
+                editor.execCommand("ToggleSidebar", true, "showcomments");
             })
         },
     })
@@ -161,7 +162,7 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist pageembed permanentpen powerpaste table advtable advlist link insertdatetime charmap hr searchreplace toc visualblocks preview print nonbreaking wordcount quickbars',
+        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -175,7 +176,7 @@ if (window.tinyMCE) {
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", false, "showcomments");
+                editor.execCommand("ToggleSidebar", true, "showcomments");
             })
         },
     })
@@ -191,7 +192,7 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        plugins: 'a11ychecker advcode casechange export formatpainter linkchecker pageembed permanentpen powerpaste charmap searchreplace visualblocks preview print nonbreaking wordcount',
+        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language | undo redo | bold italic |  charmap | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -201,10 +202,11 @@ if (window.tinyMCE) {
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
         default_link_target: '_blank',
+        entity_encoding : 'raw',
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", false, "showcomments");
+                editor.execCommand("ToggleSidebar", true, "showcomments");
             })
         },
     })

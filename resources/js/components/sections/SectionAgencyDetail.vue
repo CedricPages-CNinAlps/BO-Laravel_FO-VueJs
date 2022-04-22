@@ -41,4 +41,9 @@ export default {
     flex-direction: row;
     justify-content: space-between;
 }
+@media (max-width: 1264px) {
+    .section-agency {
+        justify-content: space-around
+    }
+}
 </style>

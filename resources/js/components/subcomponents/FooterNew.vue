@@ -2,7 +2,7 @@
     <div>
         <v-footer class="footer" color="#11A84B" padless>
             <v-row justify="center" no-gutters v-for="item in footerItemsList" :key="item.item">
-                <v-btn color="white" text rounded class="my-2" @click="show = !show">
+                <v-btn color="white" text rounded width="200" class="my-2 mx-6" @click="show = !show">
                     {{ item.item }}
                 </v-btn>
 

@@ -135,7 +135,7 @@
                             </td>
                         @endif
                         <td class="intro text-left">{{$post['name']}}</td>
-                        <td><a href="{{env('APP_URL')}}/actualite/{{$post->urlSEO}}"
+                        <td><a href="{{env('APP_URL')}}/actualites/{{$post->urlSEO}}"
                                target="_blank">/{{$post['urlSEO']}}</a></td>
                         <td class="intro text-left">
                             {{ str_limit(strip_tags($post['abstract']), 150) }}

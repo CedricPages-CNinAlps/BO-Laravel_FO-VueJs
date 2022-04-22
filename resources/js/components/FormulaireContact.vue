@@ -189,11 +189,10 @@
                         label="En cochant cette case, vous reconnaissez avoir pris connaissance des CGU (*), donnez votre accord sur la transmission de vos informations, ci-dessus, par mail et le stockage des données transmises au Groupe MO ?"
                         required
                     ></v-checkbox>
-                    <div style='font-size: x-small; font-style: italic;'>
-                        <p>
-                            <sup>*</sup><a href='/conditions-generales-utilisation'
-                                           style="text-decoration:none;color: black">CGU</a>: Conditions Générales
-                            d'Utilisation
+<!--                    <div>-->
+                        <p style='font-size: x-small !important; font-style: italic; text-align: justify'>
+                            <sup>*</sup><a href='/conditions-generales-utilisation'>CGU</a> (Conditions Générales
+                            d'Utilisation) :
                             Les informations recueillies sur ce formulaire sont transmisses et enregistrées dans un
                             fichier mail informatisé par Microsoft Mail pour contacter le Groupe MO.
 
@@ -217,7 +216,7 @@
                             Si vous estimez, après nous avoir contactés, que vos droits « Informatique et Libertés » ne
                             sont pas respectés, vous pouvez adresser une réclamation à la CNIL.
                         </p>
-                    </div>
+<!--                    </div>-->
                 </div>
 
                 <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été

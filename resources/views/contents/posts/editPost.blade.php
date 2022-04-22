@@ -13,7 +13,7 @@
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
             <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Article :<br>{{ $editPost->name }}</h1>
-        Lien : <a href="{{env('APP_URL')}}/actualite/{{$editPost->urlSEO}}" target="_blank">{{env('APP_URL')}}/actualite/{{$editPost->urlSEO}}</a>
+        Lien : <a href="{{env('APP_URL')}}/actualites/{{$editPost->urlSEO}}" target="_blank">{{env('APP_URL')}}/actualites/{{$editPost->urlSEO}}</a>
 
             <hr class="my-5">
 

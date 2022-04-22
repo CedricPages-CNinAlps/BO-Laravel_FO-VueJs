@@ -34,7 +34,7 @@ export default {
             lang: 'fr-FR'
         },
         meta: [
-            { charset: 'utf-8' },
+            {charset: 'utf-8'},
         ]
     },
     data: () => ({
@@ -191,7 +191,7 @@ export default {
 </script>
 
 <style>
-.container{
+.container {
     /*padding: unset !important;*/
 }
 
@@ -230,12 +230,13 @@ table > tbody > tr > td > img {
 
 a {
     color: inherit !important;
-    text-decoration: none;
+    /* text-decoration: none;*/
 }
 
-p{
+p {
     font-size: large !important;
     margin: unset !important;
+    letter-spacing: 0.02rem
 }
 
 .detail {
@@ -243,25 +244,8 @@ p{
 }
 
 .scroller {
-    height: 100px;
-    overflow-y: auto;
-    scroll-behavior: auto;
-}
-
-#style::-webkit-scrollbar-track {
-    -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-    background-color: #f5f5f5;
-}
-
-#style::-webkit-scrollbar {
-    width: 3px;
-    background-color: #f5f5f5;
-}
-
-#style::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    background-color: white;
+    overflow: hidden;
+    height: 90px
 }
 
 h1 {
@@ -334,7 +318,36 @@ h3 {
         line-height: 1.5rem !important;
         font-size: 1rem !important;
     }
+
+    p {
+        text-align: left;
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+    }
+
+    .scroller {
+        height: 100px;
+        overflow-y: auto;
+        scroll-behavior: auto;
+    }
+
+    #style::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar {
+        width: 3px;
+        background-color: #f5f5f5;
+    }
+
+    #style::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background-color: white;
+    }
 }
+
 @media (max-width: 400px) {
     h1 {
         font-size: 2rem !important;

@@ -24,7 +24,7 @@
                 <div class="col-sm-12">
                     <h3>URL de l'article</h3>
                     <p class="up rounded-md shadow-md">
-                        <a href="{{env('APP_URL')}}/actualite/{{$newPost->urlSEO}}" target="_blank">/{{ $newPost['urlSEO'] }}</a>
+                        <a href="{{env('APP_URL')}}/actualites/{{$newPost->urlSEO}}" target="_blank">{{env('APP_URL')}}/actualites/{{ $newPost['urlSEO'] }}</a>
                     </p>
                 </div>
 

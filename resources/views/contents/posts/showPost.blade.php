@@ -27,7 +27,7 @@
 
             <div class="col-sm-12">
                 <h3>URL de l'article</h3>
-                <p class="up rounded-md shadow-md">/{{ $showPost['urlSEO'] }}</p>
+                <p class="up rounded-md shadow-md">{{env('APP_URL')}}/actualites/{{ $showPost['urlSEO'] }}</p>
             </div>
 
             <div class="col-sm-12">

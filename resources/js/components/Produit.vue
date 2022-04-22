@@ -2,7 +2,6 @@
     <div class="product-pages">
         <JumbotronProduct :productName="selectProduct[0].name"
                           :productBrand="selectProduct[0].brand"/>
-
         <v-container class="mx-auto
         productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
             <h3 class="text-center">
@@ -29,16 +28,6 @@
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
                 <v-btn class="white--text" color="#079e39">Retour au catalogue</v-btn>
             </router-link>
-
-<!--            <v-row no-gutters>-->
-<!--                <v-col-->
-<!--                    v-for="n in 3"-->
-<!--                    :key="n"-->
-<!--                    cols="12"-->
-<!--                    sm="4"-->
-<!--                >-->
-<!--                </v-col>-->
-<!--            </v-row>-->
 
             <v-row no-gutters>
                 <v-col cols="12" sm="6" class="my-4" style="width: 650px">
@@ -253,6 +242,10 @@ export default {
 
 <style lang="scss" scoped>
 .product-pages {
+    .title-product{
+        text-align: center !important;
+    }
+
     .sliderImg {
         display: flex;
         justify-content: center;
@@ -266,13 +259,6 @@ export default {
     .button-contact {
         justify-content: center;
     }
-
-    /*.btn-contact:hover {
-        border-radius: 30% 40% 50% 70%;
-        border: solid 0.5px;
-        color: #11a84b;
-        background-color: #00a12c2a;
-    }*/
 
    .detail {
        display: flex;
@@ -288,13 +274,6 @@ export default {
         max-width: 500px !important;
     }
 
-    /*@media (max-width: 768px) {
-        .title-product {
-            font-size: 2rem !important;
-            line-height: 2.5rem !important;
-        }
-    }*/
-
     @media (max-width: 680px) {
         .miniatures {
             display: none;
@@ -309,10 +288,6 @@ export default {
         .sliderImg {
             justify-content: center;
         }
-
-        /*.product-image-slide {
-            max-width: 400px !important;
-        }*/
     }
 }
 </style>

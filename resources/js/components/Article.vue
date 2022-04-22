@@ -54,18 +54,14 @@ export default {
 
 <style lang="scss" scoped>
 .article {
+    .title-article{
+
+    }
+
     .detail {
         display: flex;
         justify-content: center;
         margin: 20px;
     }
-
-    @media (max-width: 768px) {
-        .title-article {
-            font-size: 2rem !important;
-            line-height: 2.5rem !important;
-        }
-    }
-
 }
 </style>

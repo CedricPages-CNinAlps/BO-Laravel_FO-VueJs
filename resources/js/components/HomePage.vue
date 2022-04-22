@@ -14,12 +14,10 @@
 
 <script>
 import SectionSubTitle from "./sections/SectionSubTitle";
-import LightJumbotronBlue from './subcomponents/LightJumbotronBlue'
 import SectionAgency from "./sections/SectionAgency";
 import SectionArticles from "./sections/SectionArticles";
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionContent from "./sections/SectionContent";
-import SectionTitre2Separation from "./sections/SectionTitre2Separation";
 import SectionSlider from "./sections/SectionSlider";
 import store from "../stores/app";
 import SectionSliderBrands from "./sections/SectionSliderBrands";
@@ -33,13 +31,11 @@ export default {
         BlocCategoriesHome,
         SectionSliderBrands,
         SectionSlider,
-        SectionTitre2Separation,
         SectionContent,
         SectionJumbotron,
         SectionArticles,
         SectionAgency,
-        SectionSubTitle,
-        LightJumbotronBlue
+        SectionSubTitle
     },
     data: () => ({
         idPage: 1,
