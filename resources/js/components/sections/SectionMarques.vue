@@ -16,20 +16,21 @@
                         clearable
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="4" v-show="brandSelectValue === null">
-                    <label><i>Rechercher un métier :</i></label>
-                    <v-autocomplete
-                        id="trade-our-brands"
-                        v-model="tradeSelectValue"
-                        :items="optionsTrades"
-                        placeholder="Écrivez ou sélectionnez un métier"
-                        auto-select-first
-                        dense
-                        eager
-                        color="green darken-3"
-                        clearable
-                    ></v-autocomplete>
-                </v-col>
+
+<!--                <v-col cols="4" v-show="brandSelectValue === null">-->
+<!--                    <label><i>Rechercher un métier :</i></label>-->
+<!--                    <v-autocomplete-->
+<!--                        id="trade-our-brands"-->
+<!--                        v-model="tradeSelectValue"-->
+<!--                        :items="optionsTrades"-->
+<!--                        placeholder="Écrivez ou sélectionnez un métier"-->
+<!--                        auto-select-first-->
+<!--                        dense-->
+<!--                        eager-->
+<!--                        color="green darken-3"-->
+<!--                        clearable-->
+<!--                    ></v-autocomplete>-->
+<!--                </v-col>-->
 
                 <v-col cols="4">
                     <label><i>Rechercher une marque :</i></label>

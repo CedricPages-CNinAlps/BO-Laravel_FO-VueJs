@@ -3,28 +3,12 @@
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important">
             <v-row no-gutters itemscope itemtype="https://schema.org/Brand">
-                <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                 <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
                            src="/images/import/logos/20220323094635.svg"
                            transition="scale-transition"/>
                 </router-link>
-                <!--                </v-col>-->
-                <!--                <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"></v-col>-->
-                <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-1">-->
-                <!--                    <router-link to="/agences">-->
-                <!--                        <v-img-->
-                <!--                            alt="Localisation agences Groupe MO"-->
-                <!--                            class="shrink"-->
-                <!--                            contain-->
-                <!--                            src="/assets/icons/meeting-point.svg"-->
-                <!--                            transition="scale-transition"-->
-                <!--                            width="130"-->
-                <!--                        />-->
-                <!--                    </router-link>-->
-                <!--                </v-col>-->
             </v-row>
-<!--            <h1 style="color: #079e39" align="center"><i>Bâtisseurs, bienvenue chez vous !</i></h1>-->
         </v-container>
 
         <v-toolbar flat class="nav-toolbar" height="auto">
@@ -32,25 +16,25 @@
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
                                 class="green--text burger-icon">
             </v-app-bar-nav-icon>
-<!--            <v-spacer></v-spacer>-->
             <div class="movingButton">
-            <v-btn color="light"
-                   class="navigation"
-                   v-for="tab in ongletsList"
-                   :key="tab.id"
-                   :to="tab.route"
-            >
-                <v-icon
-                    color="#079e39"
-                    class="pr-5"
-                    large
+                <v-btn color="light"
+                       class="navigation"
+                       v-for="tab in ongletsList"
+                       :key="tab.id"
+                       :to="tab.route | ongletRoute(numberOfProduct)"
                 >
-                    {{ tab.icon }}
-                </v-icon>
-                {{ tab.onglet }}
-            </v-btn>
+                    <v-icon
+                        color="#079e39"
+                        class="pr-5"
+                        large
+                    >
+<!--                        {{ tab.icon }}-->
+                                                    {{ tab.icon | ongletIcon(numberOfProduct) }}
+                    </v-icon>
+<!--                    {{ tab.onglet }}-->
+                                            {{ tab.onglet | ongletProduct(numberOfProduct) }}
+                </v-btn>
             </div>
-<!--            <v-spacer></v-spacer>-->
         </v-toolbar>
 
         <!--            MENU MOBILE-->
@@ -69,7 +53,6 @@
                             contain src="/assets/logos/Groupe_MO.png"
                             transition="scale-transition" width="100"></v-img>
                     </router-link>
-<!--                    <v-spacer></v-spacer>-->
                 </v-row>
 
                 <v-list style="display: grid; justify-content: center">
@@ -89,7 +72,6 @@
                                     {{ tab.icon }}
                                 </v-icon>
                                 {{ tab.onglet }}
-                                <!--                    <span>Sign Out</span>-->
                             </v-btn>
                         </v-list-item-content>
                     </v-list-item-title>
@@ -111,6 +93,7 @@ export default {
     data: () => ({
         drawer: false,
         scope: '',
+        number: '',
         icons: {
             iconfont: 'mdi', // default - only for display purposes
         },
@@ -119,7 +102,25 @@ export default {
         ongletsList() {
             return store.getters['general/ongletsList']
         },
+        productsList() {
+            return store.getters['content/productsList']
+        },
+        numberOfProduct() {
+            return this.number = this.productsList.length
+            // return null
+        }
     },
+    filters: {
+        ongletRoute: function (route, numberOfProduct) {
+            return route === '/nos-produits' && numberOfProduct === null ? null : route
+        },
+        ongletProduct: function (onglet, numberOfProduct) {
+            return onglet === 'Nos produits' && numberOfProduct === null ? null : onglet
+        },
+        ongletIcon: function (icon, numberOfProduct) {
+            return icon === 'mdi-barcode-scan' && numberOfProduct === null ? null : icon
+        }
+    }
 }
 </script>
 
@@ -164,7 +165,7 @@ export default {
     align-content: center;
 }
 
-.movingButton{
+.movingButton {
     height: auto !important;
     display: flex !important;
     flex-wrap: wrap !important;
