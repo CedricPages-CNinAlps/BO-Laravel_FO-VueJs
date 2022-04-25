@@ -93,7 +93,6 @@ export default {
     data: () => ({
         drawer: false,
         scope: '',
-        number: '',
         icons: {
             iconfont: 'mdi', // default - only for display purposes
         },
@@ -106,8 +105,13 @@ export default {
             return store.getters['content/productsList']
         },
         numberOfProduct() {
-            return this.number = this.productsList.length
+            return this.productsList.length
             // return null
+        },
+        filterOnglet(){
+            return this.ongletsList.filter(product => {
+                return this.productsList.length != null ? this.ongletsList : product
+            })
         }
     },
     filters: {

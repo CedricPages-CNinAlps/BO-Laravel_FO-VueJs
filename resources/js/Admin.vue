@@ -190,7 +190,7 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss">
 .container {
     /*padding: unset !important;*/
 }
@@ -220,6 +220,11 @@ video {
 table > tbody > tr > td > img {
     display: initial !important;
     padding: 20px;
+}
+
+.ResponsiveTableCenter, .ResponsiveTableLeft, .ResponsiveTableRight {
+    border-style: hidden !important;
+    border-width: 0px !important;
 }
 
 .top-button {
@@ -302,6 +307,70 @@ h3 {
         line-height: 2.75rem !important;
     }
 }
+
+@media (max-width: 576px) {
+    .ResponsiveTableCenter {
+        border-style: hidden !important;
+        border-width: 0px !important;
+
+        tbody {
+            display: table-row-group !important;
+        }
+
+        tr {
+            text-align: center !important;
+        }
+
+        td {
+            display: contents !important;
+
+            p {
+                text-align: center !important;
+            }
+        }
+    }
+    .ResponsiveTableLeft {
+        border-style: hidden !important;
+        border-width: 0px !important;
+
+        tbody {
+            display: table-row-group !important;
+        }
+
+        tr {
+            text-align: center !important;
+        }
+
+        td {
+            display: contents !important;
+
+            p {
+                text-align: left !important;
+            }
+        }
+    }
+    .ResponsiveTableRight {
+        border-style: hidden !important;
+        border-width: 0px !important;
+
+        tbody {
+            display: table-row-group !important;
+        }
+
+        tr {
+            text-align: center !important;
+        }
+
+        td {
+            display: contents !important;
+
+            p {
+                text-align: right !important;
+            }
+        }
+    }
+}
+
 
 @media (max-width: 530px) {
     h1 {
