@@ -28,13 +28,6 @@ if (window.tinyMCE) {
             {title: 'Texte à gauche', value: 'ResponsiveTableLeft'},
             {title: 'Texte à droite', value: 'ResponsiveTableRight'},
         ],
-        table_cell_class_list: [
-            {title: 'ResponsiveCellule', value: 'ResponsiveCell'},
-            {title: 'Aligner à gauche', value: 'LeftAlign'},
-        ],
-        table_row_class_list: [
-            {title: 'ResponsiveLigne', value: 'ResponsiveLigne'},
-        ],
         table_use_colgroups: false,
         table_style_by_css: true,
         mobile: {

@@ -222,10 +222,10 @@ table > tbody > tr > td > img {
     padding: 20px;
 }
 
-.ResponsiveTableCenter, .ResponsiveTableLeft, .ResponsiveTableRight {
+/*.ResponsiveTableCenter, .ResponsiveTableLeft, .ResponsiveTableRight {
     border-style: hidden !important;
     border-width: 0px !important;
-}
+}*/
 
 .top-button {
     border: solid 0.2rem;
@@ -310,8 +310,8 @@ h3 {
 
 @media (max-width: 576px) {
     .ResponsiveTableCenter {
-        border-style: hidden !important;
-        border-width: 0px !important;
+        /* border-style: hidden !important;
+        border-width: 0px !important;*/
 
         tbody {
             display: table-row-group !important;
@@ -329,9 +329,10 @@ h3 {
             }
         }
     }
+
     .ResponsiveTableLeft {
-        border-style: hidden !important;
-        border-width: 0px !important;
+        /* border-style: hidden !important;
+        border-width: 0px !important;*/
 
         tbody {
             display: table-row-group !important;
@@ -349,9 +350,10 @@ h3 {
             }
         }
     }
+
     .ResponsiveTableRight {
-        border-style: hidden !important;
-        border-width: 0px !important;
+        /* border-style: hidden !important;
+        border-width: 0px !important;*/
 
         tbody {
             display: table-row-group !important;

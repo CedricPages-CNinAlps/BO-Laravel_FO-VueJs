@@ -56,7 +56,7 @@
                 </v-row>
 
                 <v-list style="display: grid; justify-content: center">
-                    <v-list-item-title style="width: 320px !important">
+                    <v-list-item-title style="width: 220px !important">
                         <v-list-item-content>
                             <v-btn style="margin-bottom: 20px"
                                    color="light"

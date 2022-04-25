@@ -78,8 +78,8 @@ export default {
         return {
             url: 'https://{s}.tile.osm.org/{z}/{x}/{y}.png',
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            zoom: 7,
-            center: [45.38648711959771, 5.737524783481884],
+            zoom: 9,
+            center: [45.45511834963353, 5.6355365193666],
             bounds: null,
             circle: {
                 radius: 2,

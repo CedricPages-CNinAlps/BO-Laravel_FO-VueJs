@@ -1,6 +1,6 @@
 <template>
     <v-hover v-slot="{ hover }">
-        <v-card class="product-bloc my-6" max-width="374" height="720" elevation="8">
+        <v-card class="product-bloc my-6" width="374" height="720" elevation="8">
             <v-img class="px-3" center contain height="250" :src="product.src" :alt="product.alt"></v-img>
             <v-img class="my-6"
                    v-for="brand in brandsList"

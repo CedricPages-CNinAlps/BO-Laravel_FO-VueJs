@@ -1,5 +1,5 @@
 <template>
-    <v-card class="my-5 team-bloc" max-width="374" elevation="8">
+    <v-card class="my-5 team-bloc" width="374" elevation="8">
         <v-img class="white--text align-end" height="250px" :src="img" :alt="alt"></v-img>
         <v-list>
             <v-list-item-title :class="'title title-team team-' + id">
