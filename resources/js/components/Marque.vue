@@ -32,15 +32,15 @@
                 <!--                </v-row>-->
                 <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
                     <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
-                        {{ selectBrand[0].category }}</p>
+                        {{ brandCategories }}</p>
                     <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
-                        {{ selectBrand[0].trade }}</p>
+                        {{ brandTrades }}</p>
                 </div>
                 <div v-else>
                     <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
-                        {{ selectBrand[0].category }}</p>
+                        {{ brandCategories }}</p>
                     <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
-                        {{ selectBrand[0].trade }}</p>
+                        {{ brandTrades }}</p>
                 </div>
             </v-card-text>
         </v-container>
@@ -224,7 +224,7 @@ export default {
                     .filter(product => [product.category].toString().includes(this.categorySelectValue))
                     .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
             }
-        }
+        },
     },
     computed: {
         productsList() {
@@ -236,6 +236,12 @@ export default {
         selectBrand() {
             return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
         },
+        brandCategories() {
+            return this.selectBrand[0].category !== null ? this.selectBrand[0].category.replaceAll(',',', ') : null
+        },
+        brandTrades() {
+            return this.selectBrand[0].trade !== null ? this.selectBrand[0].trade.replaceAll(',',', ') : null
+        }
         // selectCategory() {
         //     let categoryFiltre = ['Toutes']
         //     this.productsList.filter(product => {

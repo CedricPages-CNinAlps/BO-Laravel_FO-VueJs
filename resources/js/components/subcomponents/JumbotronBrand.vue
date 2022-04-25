@@ -9,7 +9,7 @@
 <!--                <v-divider></v-divider>-->
                     <v-container class="contentJumbotron">
                         <span itemprop="logo">
-                        <v-img contain :src="brandSrc" :alt="brandAlt" style="width: 400px; max-height: 180px !important;">
+                        <v-img contain :src="brandSrc" :alt="brandAlt" style="max-width: 400px; max-height: 180px !important;">
                         </v-img>
                             </span>
                     </v-container>
