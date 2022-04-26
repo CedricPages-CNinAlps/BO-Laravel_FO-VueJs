@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_COMMERCE'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
@@ -33,7 +33,7 @@
 
                 <h4 class="py-3">Nombre total de Jumbotron : {{ $countJumbotrons }}</h4>
 
-                <table class="table  table-light table-striped table-hover table-sm  align-middle">
+                <table class="table  table-light table-striped table-bordered table-hover table-sm  align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -87,8 +87,8 @@
                                     <td>{{$onglet['onglet']}}</td>
                                 @endif
                             @endforeach
-                            <td>{{$jumbotron['title']}}</td>
-                            <td>
+                            <td class="intro text-left">{{ strip_tags($jumbotron['title']) }}</td>
+                            <td width="400px" class="intro text-left">
                                 {{ str_limit(strip_tags($jumbotron['content']), 150) }}
                                 @if (strlen(strip_tags($jumbotron['content'])) > 150)
                                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))

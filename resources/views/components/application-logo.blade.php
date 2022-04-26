@@ -1,1 +1,1 @@
-<img class="mb-6" src="/assets/logos/Groupe_MO.png" alt="Logo du Groupe MO" height="200" width="200">
+<img class="mb-6" src="/images/import/logos/20220323094635.svg" alt="Logo du Groupe MO" height="200" width="200">

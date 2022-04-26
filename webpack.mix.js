@@ -49,7 +49,8 @@ if (true === mix.inProduction() || true === process.env.MIX_VERSIONING) {
  * Copy all files.
  */
 mix.copy('resources/images', 'public/images')
-    .copy('node_modules/roboto-font/fonts/Roboto', 'public/fonts/Roboto')
+    // .copy('node_modules/roboto-font/fonts/Roboto', 'public/fonts/Roboto')
+    .copy('node_modules/@fontsource/fira-sans/files', 'public/fonts/Fira')
     .copy('node_modules/@mdi/font/fonts', 'public/fonts')
     .copy('resources/videos', 'public/videos')
 
@@ -57,7 +58,8 @@ mix.copy('resources/images', 'public/images')
 // mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js')
 mix.vue({ version: 2 }).js('resources/js/admin.js', 'public/js')
 
-mix.postCss('resources/css/app.css', 'public/css', [require('postcss-import'), require('tailwindcss'), require('autoprefixer')])
-
 // Back-end
 mix.js('resources/js/backoffice.js', 'public/js')
+
+mix.postCss('resources/css/app.css', 'public/css', [require('postcss-import'), require('tailwindcss'), require('autoprefixer')])
+

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Post;
 use Illuminate\Http\Request;
@@ -72,8 +73,9 @@ class PostController extends Controller
             ->paginate(5);
 
         $countPosts = Post::count();
+        $limitProduct = Limit::all();
 
-        return view('contents.posts.managePosts', compact('posts', 'query', 'countPosts'))
+        return view('contents.posts.managePosts', compact('posts', 'query', 'countPosts','limitProduct'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 

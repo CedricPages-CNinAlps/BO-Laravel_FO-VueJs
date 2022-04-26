@@ -5,48 +5,55 @@
                         :brandAlt="selectBrand[0].alt"
         />
 
-        <v-container class="mx-auto my-12 brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
+        <v-container class="mx-auto brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
 
             <v-card-text>
-                <h3 class="my-4 text-center title-brand">
-                    <span itemprop="brand">Présentaiton de la marque {{ selectBrand[0].name }}</span>
-                </h3>
-
                 <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
-                    <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
+                    <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
                 </router-link>
+
+<!--                <h2 class="text-center">-->
+<!--                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>-->
+<!--                </h2>-->
 
                 <span itemprop="description" v-show="selectBrand[0].description !== null">
                     <p class="my-4" v-html="selectBrand[0].description"></p>
                 </span>
 
-                <v-row>
-                    <v-col cols="6">
-                        <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
-                            {{ selectBrand[0].category }}</p>
-                    </v-col>
-                    <v-col cols="6">
-                        <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
-                            {{ selectBrand[0].trade }}</p>
-                    </v-col>
-                </v-row>
+                <!--                <v-row v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">-->
+                <!--                    <v-col cols="4">-->
+                <!--                        <p><u>Catégorie de produits :</u>-->
+                <!--                            {{ selectBrand[0].category }}</p>-->
+                <!--                    </v-col>-->
+                <!--                    <v-col cols="4">-->
+                <!--                        <p><u>Métiers l'utilisant beaucoup :</u>-->
+                <!--                            {{ selectBrand[0].trade }}</p>-->
+                <!--                    </v-col>-->
+                <!--                </v-row>-->
+                <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
+                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
+                        {{ brandCategories }}</p>
+                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
+                        {{ brandTrades }}</p>
+                </div>
+                <div v-else>
+                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
+                        {{ brandCategories }}</p>
+                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
+                        {{ brandTrades }}</p>
+                </div>
             </v-card-text>
         </v-container>
 
         <div class="demandeInformation">
             <v-card-actions class="button-contact" style="max-width: 600px !important;">
                 <v-row align="center" justify="center" class="mobil-btn">
-                    <v-col cols="12" align="center">
-                        <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
-                               style="width: 250px !important;"></v-img>
-                    </v-col>
-                    <br>
                     <v-col cols="6" align="center">
                         <router-link class="detail" :to="{
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
-                        obj: 'Demande d\'information pour la marque ' + selectBrand[0].name + '.',
+                        obj: ['Demande d\'information pour la marque ' + selectBrand[0].name + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + selectBrand[0].name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
                     },}" @click.native="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
@@ -63,13 +70,17 @@
                             </v-btn>
                         </router-link>
                     </v-col>
+                    <v-col cols="12" align="center">
+                        <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
+                               style="width: 250px !important;"></v-img>
+                    </v-col>
                 </v-row>
             </v-card-actions>
         </div>
 
         <v-container>
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
-                <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>
+                <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
             </router-link>
         </v-container>
 
@@ -213,7 +224,7 @@ export default {
                     .filter(product => [product.category].toString().includes(this.categorySelectValue))
                     .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
             }
-        }
+        },
     },
     computed: {
         productsList() {
@@ -225,6 +236,12 @@ export default {
         selectBrand() {
             return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
         },
+        brandCategories() {
+            return this.selectBrand[0].category !== null ? this.selectBrand[0].category.replaceAll(',',', ') : null
+        },
+        brandTrades() {
+            return this.selectBrand[0].trade !== null ? this.selectBrand[0].trade.replaceAll(',',', ') : null
+        }
         // selectCategory() {
         //     let categoryFiltre = ['Toutes']
         //     this.productsList.filter(product => {
@@ -289,6 +306,12 @@ export default {
 
 <style lang="scss" scoped>
 .brand-pages {
+    .detail {
+        display: flex;
+        justify-content: center;
+        margin: 20px;
+    }
+
     .btn-brand {
         margin-top: 20px;
         margin-bottom: 20px;
@@ -321,19 +344,8 @@ export default {
         align-items: flex-end;
     }
 
-    .detail {
-        text-decoration: none;
-    }
-
     .brand-image-slide {
         max-width: 500px !important;
-    }
-
-    @media (max-width: 768px) {
-        .title-brand .title-brand {
-            font-size: 2rem !important;
-            line-height: 2.5rem !important;
-        }
     }
 
     @media (max-width: 530px) {

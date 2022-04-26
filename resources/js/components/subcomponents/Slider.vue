@@ -1,46 +1,36 @@
 <template>
-    <v-container class="slider">
-        <v-carousel class="carousel" align="center" cycle max-height="300" hide-delimiter-background interval="2500" elevation="8">
-            <v-carousel-item v-for="product in products" :key="product.id" itemscope itemtype="https://schema.org/Product">
-                <div class="display-2" align="center" v-html="product.name" itemprop="name"></div>
+    <v-hover v-slot="{ hover }">
+        <v-carousel class="carousel" align="center" cycle interval="2500"
+                    elevation="8"
+                    hide-delimiters
+                    hide-delimiter-background>
+            <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id" itemscope
+                             itemtype="https://schema.org/Product">
 
                 <v-row style="align-content: center; align-items: center">
+                    <h3 class="active transition-swing" v-html="product.name" itemprop="name"></h3>
                     <v-col class="slider-image">
-                        <router-link
-                            itemprop="url"
-                            @click.native="$scrollToTop"
-                            class="detail"
-                            :to="{
-                                name: 'produit',
-                                params: {
-                                    id: product.id,
-                                    urlProduct: product.urlProduct,
-                                    product: product
-                                }
-                            }"
-                        >
-                            <v-img itemprop="image" contain :src="product.src" :alt="product.alt" max-height="280" align="center" />
-                        </router-link>
+                        <v-img itemprop="image" contain :src="product.src" :alt="product.alt"
+                               max-height="280"
+                               align="center"/>
                     </v-col>
 
                     <v-col class="slider-content" align="center">
-                        <div class="display-1">
-                            <div class="title-slider" v-html="product.brand" itemprop="brand" hidden></div>
-                            <v-img
-                                class="title-slider"
-                                v-for="brand in brandsList"
-                                :key="brand.id"
-                                v-if="brand.name === product.brand"
-                                center contain height="100" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
-<!--                            <div itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €</div>-->
-<!--                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>-->
-                        </div>
-
-                        <router-link
-                            itemprop="url"
-                            @click.native="$scrollToTop"
-                            class="detail"
-                            :to="{
+                        <v-img
+                            class="slider-image"
+                            v-for="brand in brandsList"
+                            :key="brand.id"
+                            v-if="brand.name === product.brand"
+                            center contain max-height="100" :src="brand.src"
+                            :alt="'Logo marque ' + brand.alt"></v-img>
+                    </v-col>
+                </v-row>
+                <v-fade-transition>
+                    <router-link
+                        itemprop="url"
+                        @click.native="$scrollToTop"
+                        class="detail"
+                        :to="{
                                 name: 'produit',
                                 params: {
                                     id: product.id,
@@ -48,14 +38,20 @@
                                     product: product
                                 }
                             }"
+                    >
+                        <v-overlay
+                            v-if="hover"
+                            absolute
+                            color="#036358"
                         >
-                            <v-btn class="ma-2 button-slider" depressed elevation="6" color="#079e39"> Voir plus </v-btn>
-                        </router-link>
-                    </v-col>
-                </v-row>
+
+                            <v-btn color="#079e39">Voir plus</v-btn>
+                        </v-overlay>
+                    </router-link>
+                </v-fade-transition>
             </v-carousel-item>
         </v-carousel>
-    </v-container>
+    </v-hover>
 </template>
 
 <script>
@@ -80,28 +76,39 @@ export default {
     flex-direction: column;
     flex-wrap: wrap;
     align-content: center;
+    height: 360px !important;
+}
+
+@media (max-width: 768px) {
+    .slider {
+        height: 200px !important;
+    }
 }
 
 .carousel {
     margin-top: 20px;
-    max-height: 400px;
-    max-width: 800px;
+    margin-bottom: 20px;
+    /*height: 300px !important;*/
+
+    .carousel-items {
+        width: 1000px !important;
+    }
 
     .slider-content,
     .slider-image {
-        width: 50%;
+        width: 50% !important;
     }
 
-    .button-slider {
-        color: white;
+    @media (max-width: 1270px) {
+        .carousel-items {
+            width: 800px !important;
+        }
     }
 
-    .detail {
-        text-decoration: none;
-    }
-
-    .title-slider {
-        padding-top: 60px;
+    @media (max-width: 970px) {
+        .carousel-items {
+            width: 700px !important;
+        }
     }
 
     @media (max-width: 768px) {
@@ -118,6 +125,26 @@ export default {
         .title-slider {
             padding-top: 20px;
         }
+
+        .carousel-items {
+            width: 500px !important;
+        }
+    }
+
+    @media (max-width: 530px) {
+        .carousel-items {
+            width: 350px !important;
+        }
+    }
+
+    @media (max-width: 385px) {
+        .carousel-items {
+            width: 300px !important;
+        }
     }
 }
 </style>
+
+
+<!--                            <div itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €</div>-->
+<!--                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>-->

@@ -11,8 +11,13 @@
 
         <!-- Styles -->
         <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+        <style>
+            .myFont {
+                font-family: 'Fira Sans', sans-serif !important;
+            }
+        </style>
     </head>
-    <body>
+    <body class="myFont">
         <div class="font-sans text-gray-900 antialiased">
             {{ $slot }}
         </div>

@@ -30,8 +30,8 @@ class CreateProductsTable extends Migration
             $table->string('brand');
             $table->string('urlProduct');
             $table->mediumText('description');
-            $table->string('category')->nullable();
-            $table->string('trade')->nullable();
+            $table->string('category',510)->nullable();
+            $table->string('trade',510)->nullable();
             $table->string('src');
             $table->string('alt');
             $table->string('pdf')->nullable();

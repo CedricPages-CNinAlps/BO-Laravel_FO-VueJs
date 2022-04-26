@@ -1,15 +1,10 @@
 <template>
     <div class="CGU">
-        <LightJumbotron sub-title="Conditions générales d'utilisation"/>
-        <p align="center">En vigueur au 01/03/2022</p>
-
+        <h2 style="text-align: center !important;">Conditions générales d'utilisation</h2>
+        <p style="text-align: center !important;">En vigueur au 01/03/2022</p>
         <v-container>
-            <v-card class="my-6"
-                    v-for="(article, index) in cgu"
-                    :key="index">
-                <v-card-subtitle>
-                    {{ article.subtitle }}
-                </v-card-subtitle>
+            <v-card class="my-6" v-for="(article, index) in cgu" :key="index" elevation="8">
+                <v-card-subtitle>{{ article.subtitle }}</v-card-subtitle>
                 <v-card-text v-html="article.text"/>
             </v-card>
         </v-container>
@@ -36,11 +31,11 @@ export default {
             },
             {
                 subtitle: 'Article 1 : Les mentions légales',
-                text: 'L\'édition du site <a target="_blank" href="/">'+process.env.MIX_APP_URL+'</a> est assurée par la Société SAS Groupe MO au capital de 2 702 900 euros, immatriculée au <a target="_blank" href="https://www.infogreffe.fr/entreprise-societe/878304831-groupe-mo-380119B020350000.html">RCS de GRENOBLE sous le numéro 878 304 831</a>, dont le siège social est situé au 94 rue des Moutonnées - 38120 St-Egrève - France <ul> <li>Numéro de téléphone <a target="_blank" href="tel:+33476561515">+33 (0)4 76 56 15 15</a> </li> <li>Adresse e-mail : <a target="_blank" href="mailto:web@groupe-mo.fr">web@groupe-mo.fr</a> </li> <li>Le Directeur de la publication est : Service Web du Groupe MO ;</li> <li>Numéro de TVA intracommunautaire : FR06 878 304 831 ;</li> </ul> L\'hébergeur du site <a target="_blank" href="/">'+process.env.MIX_APP_URL+'</a> est la société <a target="_blank" href="https://www.ovhcloud.com/fr/">OVHcloud</a>, dont le siège social est situé au au 2 rue Kellermann - 59100 Roubaix - France, avec le numéro de téléphone : <a target="_blank" href="tel:+338 99 70 17 61">+33 (0)8 99 70 17 61</a>.'
+                text: 'L\'édition du site <a target="_blank" href="/">' + process.env.MIX_APP_URL + '</a> est assurée par la Société SAS Groupe MO au capital de 2 702 900 euros, immatriculée au <a target="_blank" href="https://www.infogreffe.fr/entreprise-societe/878304831-groupe-mo-380119B020350000.html">RCS de GRENOBLE sous le numéro 878 304 831</a>, dont le siège social est situé au 94 rue des Moutonnées - 38120 St-Egrève - France <ul> <li>Numéro de téléphone <a target="_blank" href="tel:+33476561515">+33 (0)4 76 56 15 15</a> </li> <li>Adresse e-mail : <a target="_blank" href="mailto:web@groupe-mo.fr">web@groupe-mo.fr</a> </li> <li>Le Directeur de la publication est : Service Web du Groupe MO ;</li> <li>Numéro de TVA intracommunautaire : FR06 878 304 831 ;</li> </ul> L\'hébergeur du site <a target="_blank" href="/">' + process.env.MIX_APP_URL + '</a> est la société <a target="_blank" href="https://www.ovhcloud.com/fr/">OVHcloud</a>, dont le siège social est situé au au 2 rue Kellermann - 59100 Roubaix - France, avec le numéro de téléphone : <a target="_blank" href="tel:+338 99 70 17 61">+33 (0)8 99 70 17 61</a>.'
             },
             {
                 subtitle: 'ARTICLE 2 : Accès au site',
-                text: 'Le site <a target="_blank" href="/">'+process.env.MIX_APP_URL+'</a> permet à l\'Utilisateur un accès gratuit aux\n' +
+                text: 'Le site <a target="_blank" href="/">' + process.env.MIX_APP_URL + '</a> permet à l\'Utilisateur un accès gratuit aux\n' +
                     '                    services suivants :\n' +
                     '                    Informations sur le Groupe MO (histoire, catalogue produits, actualité, localisation) et contact.\n' +
                     '\n' +
@@ -66,7 +61,7 @@ export default {
                     '                        <li>par voie postale au Groupe MO - Service administration Web - 94 rue des Moutonnées - 38120\n' +
                     '                            St-Egrève - France ;\n' +
                     '                        </li>\n' +
-                    '                        <li>via un formulaire de <a target="_blank" href="contact-prenons-un-cafe">contact '+process.env.MIX_WEB+'</a> ;\n' +
+                    '                        <li>via un formulaire de <a target="_blank" href="contact-prenons-un-cafe">contact ' + process.env.MIX_WEB + '</a> ;\n' +
                     '                        </li>\n' +
                     '                    </ul>'
             },
@@ -98,19 +93,19 @@ export default {
             },
             {
                 subtitle: 'ARTICLE 5 : Responsabilité',
-                text: 'Les sources des informations diffusées sur le site <a target="_blank" href="/">'+process.env.MIX_APP_URL+'</a> sont\n' +
+                text: 'Les sources des informations diffusées sur le site <a target="_blank" href="/">' + process.env.MIX_APP_URL + '</a> sont\n' +
                     '                    réputées fiables mais le site\n' +
                     '                    ne garantit pas qu’il soit exempt de défauts, d’erreurs ou d’omissions.\n' +
                     '\n' +
                     '                    Les informations communiquées sont présentées à titre indicatif et général sans valeur\n' +
                     '                    contractuelle. Malgré des mises à jour régulières, le site <a target="_blank"\n' +
-                    '                                                                                  href="/">'+process.env.MIX_APP_URL+'</a> ne peut être\n' +
+                    '                                                                                  href="/">' + process.env.MIX_APP_URL + '</a> ne peut être\n' +
                     '                    tenu\n' +
                     '                    responsable de la modification des dispositions administratives et juridiques survenant après la\n' +
                     '                    publication. De même, le site ne peut être tenue responsable de l’utilisation et de l’interprétation\n' +
                     '                    de l’information contenue dans ce site.\n' +
                     '\n' +
-                    '                    Le site <a target="_blank" href="/">'+process.env.MIX_APP_URL+'</a> ne peut être tenu pour responsable d’éventuels\n' +
+                    '                    Le site <a target="_blank" href="/">' + process.env.MIX_APP_URL + '</a> ne peut être tenu pour responsable d’éventuels\n' +
                     '                    virus qui pourraient infecter\n' +
                     '                    l’ordinateur ou tout matériel informatique de l’Internaute, suite à une utilisation, à l’accès, ou\n' +
                     '                    au téléchargement provenant de ce site.\n' +
@@ -121,7 +116,7 @@ export default {
             {
                 subtitle: 'ARTICLE 6 : Liens hypertextes',
                 text: 'Des liens hypertextes peuvent être présents sur le site. L’Utilisateur est informé qu’en cliquant\n' +
-                    '                    sur ces liens, il sortira du site <a target="_blank" href="/">'+process.env.MIX_APP_URL+'</a>. Ce dernier n’a pas\n' +
+                    '                    sur ces liens, il sortira du site <a target="_blank" href="/">' + process.env.MIX_APP_URL + '</a>. Ce dernier n’a pas\n' +
                     '                    de contrôle sur les pages web sur\n' +
                     '                    lesquelles aboutissent ces liens et ne saurait, en aucun cas, être responsable de leur contenu.'
             },
@@ -132,13 +127,13 @@ export default {
                     '\n' +
                     '                    Les cookies sont de petits fichiers stockés temporairement sur le disque dur de l’ordinateur de\n' +
                     '                    l’Utilisateur par votre navigateur et qui sont nécessaires à l’utilisation du site <a\n' +
-                    '                    target="_blank" href="/">'+process.env.MIX_APP_URL+'</a>. Les\n' +
+                    '                    target="_blank" href="/">' + process.env.MIX_APP_URL + '</a>. Les\n' +
                     '                    cookies ne contiennent pas d’information personnelle et ne peuvent pas être utilisés pour identifier\n' +
                     '                    quelqu’un. Un cookie contient un identifiant unique, généré aléatoirement et donc anonyme. Certains\n' +
                     '                    cookies expirent à la fin de la visite de l’Utilisateur, d’autres restent.\n' +
                     '\n' +
                     '                    L’information contenue dans les cookies est utilisée pour améliorer le site <a target="_blank"\n' +
-                    '                                                                                                   href="/">'+process.env.MIX_APP_URL+'</a>.\n' +
+                    '                                                                                                   href="/">' + process.env.MIX_APP_URL + '</a>.\n' +
                     '\n' +
                     '                    En naviguant sur le site, L’Utilisateur les accepte.\n' +
                     '\n' +
@@ -167,11 +162,6 @@ export default {
 
 <style lang="scss" scoped>
 .CGU {
-    padding-top: 40px;
     padding-bottom: 40px;
-
-    a {
-        color: rgba(0, 0, 0, .6);
-    }
 }
 </style>

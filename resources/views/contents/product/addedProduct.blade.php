@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
@@ -39,9 +39,21 @@
                         <p class="up rounded-md shadow-md">{{ $newProduct['brand'] }}</p>
                     </div>
 
+                    <div class="col-sm-6">
+                        <h3>Catégories</h3>
+                        <p class="up rounded-md shadow-md">{{ $newProduct['category'] }}</p>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h3>Métiers</h3>
+                        <p class="up rounded-md shadow-md">{{ $newProduct['trade'] }}</p>
+                    </div>
+
                     <div class="col-sm-12">
                         <h3>URL de la page produit</h3>
-                        <p class="up rounded-md shadow-md">/catalogue-produit/{{ $newProduct['urlProduct'] }}</p>
+                        <p class="up rounded-md shadow-md">
+                            <a href="{{env('APP_URL')}}/nos-produits/produit/{{$newProduct['urlProduct']}}" target="_blank">/{{$newProduct['urlProduct']}}</a>
+                        </p>
                     </div>
 
                     <div class="col-sm-12">

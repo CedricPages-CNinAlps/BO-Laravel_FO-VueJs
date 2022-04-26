@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('products-manage') }}"
@@ -26,7 +26,7 @@
                     </h2>
 
                     <div class="row g-3">
-                        <div class="col-sm-2">
+                        <div class="col-sm-3">
                             <h5>Position d'affichage</h5>
                             <x-input type="text" class="form-control" name="priority" placeholder="Position"
                                      value="{{$editProduct['priority']}}" style="text-align:center;">
@@ -44,11 +44,26 @@
                                             de l'ajout et ne peut-être modifié après</u></strong></i></p>
                         </div>
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-4">
                             <h5>Marque</h5>
                             <x-input type="text" class="form-control" name="brand" placeholder="Marque"
                                      value="{{$editProduct['brand']}}" required></x-input>
                         </div>
+
+                        <div class="col-sm-6">
+                            <h5>Catégories <i style="font-size: xx-small">(Facultatif)</i></h5>
+                            <x-input type="text" class="form-control" name="category" placeholder="Categories"
+                                     value="{{$editProduct['category']}}"></x-input>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h5>Métiers <i style="font-size: xx-small">(Facultatif)</i></h5>
+                            <x-input type="text" class="form-control" name="trade" placeholder="Métiers"
+                                     value="{{$editProduct['trade']}}"></x-input>
+                        </div>
+
+                        <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : écrire les catégories et métiers séparés par des virgules sans espace &uarr; &uarr; &uarr;</strong></i></p>
+
 
                         <div class="col-sm-2">
                             <h5>Visuel image principale</h5>

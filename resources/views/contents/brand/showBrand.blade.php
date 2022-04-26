@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
 
         <div class="row g-3">
             <div class="col-sm-12">

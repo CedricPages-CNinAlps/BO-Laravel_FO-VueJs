@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center boGroupe">
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
@@ -31,7 +31,63 @@
 
             <h4 class="py-3">Nombre total d'articles : {{ $countPosts }}</h4>
 
-            <table class="table  table-light table-striped table-hover table-sm  align-top">
+            <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                <p style="margin-top: 18px">Affichage des X derniers articles sur la page d'accueil :&nbsp</p>
+                <form class="manage-limit-post" action="/bo-groupe-mo/posts/post-update/3"
+                      method="post">
+                    {{ method_field('PUT') }}
+                    @csrf
+                    <div class="row" style="align-items: center">
+                        <div class="col-sm-8">
+                            <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
+                                    style="width: 180px !important;">
+                                @foreach($limitProduct as $limit)
+                                    @if($limit['name'] === 'posts')
+                                        <option value="{{$limit['limitvalue']}}">
+                                            @if($limit['limitvalue'] !== null)
+                                                {{$limit['limitvalue']}} article(s)
+                                            @else
+                                                Aucun de visible
+                                            @endif
+                                        </option>
+                                        <hr>
+                                    @endif
+                                @endforeach
+                                <option value="">Aucun de visible</option>
+                                @for($i = 1; $i <= sizeof($posts) ; $i++)
+                                    <option value="{{$i}}">{{$i}} article(s)</option>
+                                @endfor
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <button class="btn btn-lg" type="submit" style="display: flex;flex-direction: column;align-items: center;">
+                                @svg('images/pictos/editWith.svg', '')<i
+                                    style="font-size: x-small; color: darkgray">Validation</i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                @else
+                    @foreach($limitProduct as $limit)
+                        @if($limit['name'] === 'posts')
+                            @switch($limit['limitvalue'])
+                                @case(null)
+                                <p>La section "actualité" ne s'affiche plus sur la page d'accueil.</p>
+                                @break
+                                @case($limit['limitvalue'] > 1)
+                                <p>Section actualité : affichage des {{$limit['limitvalue']}} derniers articles sur la page d'accueil, du plus récent au plus ancien.</p>
+                                @break
+                                @case(1)
+                                <p>Section actualité : affichage du dernier article publié sur la page d'accueil.</p>
+                                @break
+                            @endswitch
+                        @endif
+                    @endforeach
+                @endif
+            </div>
+
+            <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -78,9 +134,10 @@
                                 </form>
                             </td>
                         @endif
-                        <td>{{$post['name']}}</td>
-                        <td><a href="{{env('APP_URL')}}/actualite/{{$post->urlSEO}}" target="_blank">/{{$post['urlSEO']}}</a></td>
-                        <td>
+                        <td class="intro text-left">{{$post['name']}}</td>
+                        <td><a href="{{env('APP_URL')}}/actualites/{{$post->urlSEO}}"
+                               target="_blank">/{{$post['urlSEO']}}</a></td>
+                        <td class="intro text-left">
                             {{ str_limit(strip_tags($post['abstract']), 150) }}
                             @if (strlen(strip_tags($post['abstract'])) > 150)
                                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -92,7 +149,7 @@
                                 @endif
                             @endif
                         </td>
-                        <td>
+                        <td class="intro text-left">
                             {{ str_limit(strip_tags($post['content']), 150) }}
                             @if (strlen(strip_tags($post['content'])) > 150)
                                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))

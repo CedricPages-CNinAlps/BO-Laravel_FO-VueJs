@@ -12,6 +12,9 @@
 {{--    <link rel="stylesheet" href="{{ mix('css/app.css') }}">--}}
 
     <style>
+        .myFont {
+            font-family: 'Fira Sans', sans-serif !important;
+        }
 
         .text-center {
             text-align: center;
@@ -45,7 +48,7 @@
         }
     </style>
 </head>
-<body class="text-center">
+<body class="text-center myFont">
 
 <main class="form-signin">
     @if (Route::has('login'))

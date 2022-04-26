@@ -16,6 +16,7 @@ use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
 use App\Http\Controllers\JumbotronController;
+use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
@@ -227,6 +228,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [PostController::class, 'view']);
                 Route::delete('delete/{id}', [PostController::class, 'destroy'])
                     ->name('delete-post');
+                Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
 
                 //------------------------//
                 Route::post('attachments', [AttachmentController::class, 'store'])
@@ -271,6 +273,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [ProductController::class, 'view']);
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
+                Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
             });
 
         /* Routes BRAND */
@@ -288,6 +291,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [BrandController::class, 'view']);
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
+                Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
             });
 
         /* Routes USERS */
@@ -348,6 +352,24 @@ Route::prefix('bo-groupe-mo')
                 Route::post('save-form', [ContactSaveController::class, 'create'])
                     ->name('save-form-contact');
             });
+
+        Route::prefix('limits')
+            ->group(function () {
+                Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
+            });
+
+        Route::prefix('home-page')
+            ->group(function () {
+                Route::get('manage', [LimitController::class, 'manageLimits'])
+                    ->name('homepage-manage');
+                Route::put('manage-update/{id}', [LimitController::class, 'manageUpdate']);
+                Route::get('edit/{id}', [LimitController::class, 'edit'])
+                    ->name('edit-homepage');
+                Route::put('update/{id}', [LimitController::class, 'update']);
+                Route::put('product-update/{id}', [LimitController::class, 'homeProductLimitUpdate']);
+                Route::put('brand-update/{id}', [LimitController::class, 'homeBrandLimitUpdate']);
+                Route::put('post-update/{id}', [LimitController::class, 'homePostLimitUpdate']);
+            });
     });
 
 /*
@@ -379,6 +401,7 @@ Route::prefix('/')
         Route::get('/productsList', [ProductController::class, 'index']);
         Route::get('/brandsList', [BrandController::class, 'index']);
         Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
+        Route::get('/limitsList', [LimitController::class, 'index']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);

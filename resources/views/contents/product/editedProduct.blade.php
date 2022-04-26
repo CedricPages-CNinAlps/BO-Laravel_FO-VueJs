@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <div class="row g-3">
@@ -50,9 +50,21 @@
                         <p class="up rounded-md shadow-md">{{ $updateProduct['brand'] }}</p>
                     </div>
 
+                    <div class="col-sm-6">
+                        <h3>Catégories</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateProduct['category'] }}</p>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <h3>Métiers</h3>
+                        <p class="up rounded-md shadow-md">{{ $updateProduct['trade'] }}</p>
+                    </div>
+
                     <div class="col-sm-12">
                         <h3>URL de la page produit</h3>
-                        <p class="up rounded-md shadow-md">/catalogue-produit/{{ $updateProduct['urlProduct'] }}</p>
+                        <p class="up rounded-md shadow-md">
+                            <a href="{{env('APP_URL')}}/nos-produits/produit/{{$updateProduct['urlProduct']}}" target="_blank">/{{$updateProduct['urlProduct']}}</a>
+                        </p>
                     </div>
 
                     <div class="col-sm-12">

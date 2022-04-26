@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
 
         <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>

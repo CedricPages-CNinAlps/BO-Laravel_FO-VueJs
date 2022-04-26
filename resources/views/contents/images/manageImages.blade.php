@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_READER'))
 
             <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
@@ -44,7 +44,7 @@
 
                 <h4 class="py-3">Nombre total d'images : {{ $countPictures }}</h4>
 
-                <table class="table table-light  table-striped table-hover table-sm align-middle" id="imageTable">
+                <table class="table table-light  table-striped table-bordered table-hover table-sm align-middle" id="imageTable">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -81,12 +81,12 @@
                                 </td>
                             @endif
                             <td>{{ $pic->created_at }}</td>
-                            <td align="center">
+                            <td align="center" width="400px">
                                 <div>Lien : {{$pic->path}}</div>
                                 <div><img src="{{$pic->path}}" width="100px"></div>
                             </td>
                             <td>{{ $pic->name }}</td>
-                            <td>{{ $pic->detail }}</td>
+                            <td width="400px" class="intro text-justify">{{ $pic->detail }}</td>
 
                         </tr>
                     @endforeach

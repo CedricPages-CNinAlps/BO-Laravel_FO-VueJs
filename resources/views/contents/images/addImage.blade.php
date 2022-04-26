@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('pictures.index') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -30,7 +30,7 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <select name="folder" id="folder" class="up rounded-md shadow-md" required>
-                            <option value="">Choisir le dossier de rattachement .....</option>
+                            <option value="other">Choisir le dossier de rattachement .....</option>
                             @foreach($directories as $directory)
                                 <option
                                     value="{{$directory}}">

@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
             Le produit a été supprimé
         </h2>

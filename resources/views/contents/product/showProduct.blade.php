@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
 
         <div class="row g-3">
             <div class="col-sm-12">
@@ -41,6 +41,16 @@
                 <div class="col-sm-5">
                     <h3>Marque</h3>
                     <p class="up rounded-md shadow-md">{{ $showProduct['brand'] }}</p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h3>Catégories</h3>
+                    <p class="up rounded-md shadow-md">{{ $showProduct['category'] }}</p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h3>Métiers</h3>
+                    <p class="up rounded-md shadow-md">{{ $showProduct['trade'] }}</p>
                 </div>
 
                 <div class="col-sm-12">

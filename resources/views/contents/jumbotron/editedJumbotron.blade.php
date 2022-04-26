@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <div class="row g-3">
@@ -36,7 +36,9 @@
 
                 <div class="col-sm-9">
                     <h3>Titre</h3>
-                    <p class="up rounded-md shadow-md">{{ $updateJumbotron['title'] }}</p>
+{{--                    <p class="up rounded-md shadow-md">{{ $updateJumbotron['title'] }}</p>--}}
+                    <textarea class="up rounded-md shadow-md" id="preview2"
+                              style="height: 80px; max-width: 1300px">{{ $updateJumbotron['title'] }}</textarea>
                 </div>
 
                 <div class="col-sm-12">

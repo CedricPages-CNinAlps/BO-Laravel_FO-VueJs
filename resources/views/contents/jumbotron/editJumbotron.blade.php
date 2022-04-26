@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jumbotrons-manage') }}"
@@ -43,8 +43,11 @@
 
                         <div class="col-sm-9">
                             <h5>Titre</h5>
-                            <x-input type="text" class="form-control" name="title" placeholder="Titre"
-                                     value="{{$editJumbotron['title']}}" required></x-input>
+{{--                            <x-input type="text" class="form-control" name="title" placeholder="Titre"--}}
+{{--                                     value="{{$editJumbotron['title']}}" required></x-input>--}}
+                            <textarea id="editorTitre" style="height: 80px"
+                                      type="textarea" class="form-control" name="title" placeholder="Titre"
+                                     value="{{$editJumbotron['title']}}" required>{{$editJumbotron['title']}}</textarea>
                         </div>
 
                         <div class="col-sm-12">

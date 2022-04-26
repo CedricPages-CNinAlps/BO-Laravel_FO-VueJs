@@ -1,95 +1,30 @@
 <template>
     <div id="agency">
-        <Jumbotron
-            v-for="jumbo in jumbotronsList"
-            :key="jumbo.id"
-            v-if="jumbo.header_onglets_id === idPage"
-            :img="jumbo.img"
-            :alt="jumbo.alt"
-            :title="jumbo.title"
-            :content="jumbo.content"
-        />
-
-        <v-container class="section-map-agency">
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'top'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
-
-            <BlocMap :agencies="agencesList" :chantiers="chantiersList" elevation="8"/>
-        </v-container>
-
-<!--        <LightJumbotron sub-title="Où nous trouver"/>-->
-
-        <v-container class="section-agency">
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'center'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
-
-            <BlocAgenceDetail
-                v-for="agence in agencesList"
-                :key="agence.id"
-                :agency-name="agence.name"
-                :agency-img="agence.logo"
-                :agency-alt="agence.alt"
-                :agency-address="agence.address"
-                :agency-zip="agence.postal_code"
-                :agency-city="agence.city"
-                :agency-country="agence.country"
-                :agency-hours-week="agence.hours_week"
-                :agency-hour-end-week="agence.hours_end_week"
-                :agency-hour-week-end="agence.hours_weekend"
-                :agency-tel="agence.phone"
-                :agency-mail="agence.mail"
-            />
-
-            <BlocContent
-                v-for="content in contentsList"
-                :key="content.titre_h2"
-                v-if="content.header_onglets_id === idPage && content.position === 'bottom'"
-                :content="content.content"
-                :title="content.titre_h2"
-            />
-
-        </v-container>
+        <SectionJumbotron :idPage="idPage"/>
+        <SectionContent :idPage="idPage" position="top"/>
+        <SectionMapAgency/>
+        <SectionContent :idPage="idPage" position="center"/>
+        <SectionAgencyDetail/>
+        <SectionContent :idPage="idPage" position="bottom"/>
     </div>
 </template>
 
 <script>
-import BlocAgenceDetail from './subcomponents/BlocAgenceDetail'
-import BlocMap from './subcomponents/BlocMap'
-import Jumbotron from './subcomponents/Jumbotron'
-import LightJumbotron from './subcomponents/LightJumbotron'
-import BlocContent from './subcomponents/BlocContent'
-import store from "../stores/app";
+import SectionJumbotron from "./sections/SectionJumbotron";
+import SectionMapAgency from "./sections/SectionMapAgency";
+import SectionAgencyDetail from "./sections/SectionAgencyDetail";
+import SectionContent from "./sections/SectionContent";
 
 export default {
     name: 'Agences',
-    components: {BlocContent, Jumbotron, BlocAgenceDetail, BlocMap, LightJumbotron},
+    components: {
+        SectionContent,
+        SectionAgencyDetail,
+        SectionMapAgency, SectionJumbotron
+    },
     data: () => ({
         idPage: 6,
     }),
-    computed: {
-        jumbotronsList() {
-            return store.getters['general/jumbotronsList']
-        },
-        contentsList() {
-            return store.getters['content/contentsList']
-        },
-        agencesList() {
-            return store.getters['content/agencesList']
-        },
-        chantiersList() {
-            return store.getters['content/chantiersList']
-        },
-    },
     created() {
         document.title = 'Groupe MO - Nos agences'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Agences commerciales du Groupe MO')
@@ -100,10 +35,4 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.section-agency {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-between;
-}
 </style>

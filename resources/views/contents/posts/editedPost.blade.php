@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <div class="row g-3">
@@ -33,7 +33,7 @@
                 <div class="col-sm-12">
                     <h3>URL de l'article</h3>
                     <p class="up rounded-md shadow-md">
-                        <a href="{{env('APP_URL')}}/actualite/{{$updatePost->urlSEO}}" target="_blank">/{{ $updatePost['urlSEO'] }}</a>
+                        <a href="{{env('APP_URL')}}/actualites/{{$updatePost->urlSEO}}" target="_blank">{{env('APP_URL')}}/actualites/{{ $updatePost['urlSEO'] }}</a>
                         </p>
                 </div>
 

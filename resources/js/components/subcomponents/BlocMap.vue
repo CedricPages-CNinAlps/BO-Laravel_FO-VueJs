@@ -1,6 +1,6 @@
 <template>
     <div class="map" style="height: 60vh" itemscope itemtype="https://schema.org/Organization">
-        <LMap :zoom="zoom" :center="center">
+        <LMap :zoom="zoom" :center="center" :options="{scrollWheelZoom: false}">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
             <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]">
@@ -29,10 +29,10 @@
                         </address>
                         <br/>
                         <div class="logos">
-                            <v-row style="height: 80px;">
+                            <v-row class="rowLogo" style="height: 80px;">
                                 <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png"
                                        alt="Groupe MO Logo"></v-img>
-                                    <v-img class="white--text align-end" max-width="150px" :src="agency.logo"
+                                    <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
                                        :alt="agency.alt"></v-img>
                             </v-row>
                         </div>
@@ -78,8 +78,8 @@ export default {
         return {
             url: 'https://{s}.tile.osm.org/{z}/{x}/{y}.png',
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            zoom: 7,
-            center: [45.38648711959771, 5.737524783481884],
+            zoom: 9,
+            center: [45.45511834963353, 5.6355365193666],
             bounds: null,
             circle: {
                 radius: 2,
@@ -109,11 +109,13 @@ export default {
     padding-top: 20px;
 }
 
-.detail {
-    text-decoration: none;
-}
-
 .logos{
     padding-bottom: 20px;
+}
+
+.rowLogo{
+    height: 80px;
+    flex-direction: column;
+    align-content: center;
 }
 </style>

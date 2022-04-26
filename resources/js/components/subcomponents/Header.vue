@@ -3,75 +3,57 @@
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important">
             <v-row no-gutters itemscope itemtype="https://schema.org/Brand">
-                <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-0">-->
                 <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
-                           src="/assets/logos/Groupe_MO.png"
-                           transition="scale-transition"/>
+                           src="/images/import/logos/20220323094635.svg"/>
+<!--                    transition="scale-transition"-->
                 </router-link>
-                <!--                </v-col>-->
-                <!--                <v-col cols="1" style="min-width: 100px; max-width: 100%" class="flex-grow-1 flex-shrink-0"></v-col>-->
-                <!--                <v-col style="min-width: 120px" class="flex-grow-0 flex-shrink-1">-->
-                <!--                    <router-link to="/agences">-->
-                <!--                        <v-img-->
-                <!--                            alt="Localisation agences Groupe MO"-->
-                <!--                            class="shrink"-->
-                <!--                            contain-->
-                <!--                            src="/assets/icons/meeting-point.svg"-->
-                <!--                            transition="scale-transition"-->
-                <!--                            width="130"-->
-                <!--                        />-->
-                <!--                    </router-link>-->
-                <!--                </v-col>-->
             </v-row>
-            <h1 style="color: #079e39" align="center"><i>Bâtisseurs, bienvenue chez vous !</i></h1>
         </v-container>
 
-        <v-toolbar flat class="nav-toolbar">
+        <v-toolbar flat class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
                                 class="green--text burger-icon">
             </v-app-bar-nav-icon>
-            <v-spacer></v-spacer>
-            <v-btn color="light"
-                   class="navigation"
-                   v-for="tab in ongletsList"
-                   :key="tab.id"
-                   :to="tab.route"
-            >
-                <v-icon
-                    color="#079e39"
-                    class="pr-5"
-                    large
+            <div class="movingButton">
+                <v-btn color="light"
+                       class="navigation"
+                       v-for="tab in ongletsList"
+                       :key="tab.id"
+                       :to="tab.route | ongletRoute(numberOfProduct)"
                 >
-                    {{ tab.icon }}
-                </v-icon>
-                {{ tab.onglet }}
-            </v-btn>
-            <v-spacer></v-spacer>
+                    <v-icon
+                        color="#079e39"
+                        class="pr-5"
+                        large
+                    >
+<!--                        {{ tab.icon }}-->
+                                                    {{ tab.icon | ongletIcon(numberOfProduct) }}
+                    </v-icon>
+<!--                    {{ tab.onglet }}-->
+                                            {{ tab.onglet | ongletProduct(numberOfProduct) }}
+                </v-btn>
+            </div>
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-        <v-dialog class="dial-menu" v-model="drawer" transition="dialog-bottom-transition center"
-                  style="width: 370px !important;">
-            <v-card v-on="scope" style="width: 370px !important">
-
-                <v-row
-                    class="pa-6"
-                >
+<!--        transition="dialog-bottom-transition center"-->
+        <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;" transition="dialog-bottom-transition center">
+            <v-card v-on="scope" style="width: 260px !important;">
+                <v-row class="pa-6">
                     <v-spacer></v-spacer>
                     <router-link to="/" class="logo-mobile">
                         <v-img
                             @click.native="drawer = !drawer"
                             alt="Groupe MO Logo" class="shrink"
-                            contain src="/assets/logos/Groupe_MO.png"
-                            transition="scale-transition" width="100"></v-img>
+                            contain src="/images/import/logos/20220323094635.svg"
+                            width="100"></v-img>
                     </router-link>
-                    <v-spacer></v-spacer>
                 </v-row>
 
                 <v-list style="display: grid; justify-content: center">
-                    <v-list-item-title style="width: 320px !important">
+                    <v-list-item-title style="width: 220px !important">
                         <v-list-item-content>
                             <v-btn style="margin-bottom: 20px"
                                    color="light"
@@ -87,7 +69,6 @@
                                     {{ tab.icon }}
                                 </v-icon>
                                 {{ tab.onglet }}
-                                <!--                    <span>Sign Out</span>-->
                             </v-btn>
                         </v-list-item-content>
                     </v-list-item-title>
@@ -95,7 +76,7 @@
             </v-card>
         </v-dialog>
 
-        <!--        </v-toolbar>-->
+<!--                </v-toolbar>-->
 
     </div>
 </template>
@@ -117,16 +98,41 @@ export default {
         ongletsList() {
             return store.getters['general/ongletsList']
         },
+        productsList() {
+            return store.getters['content/productsList']
+        },
+        numberOfProduct() {
+            return this.productsList.length
+            // return null
+        },
+        filterOnglet(){
+            return this.ongletsList.filter(product => {
+                return this.productsList.length != null ? this.ongletsList : product
+            })
+        }
     },
+    filters: {
+        ongletRoute: function (route, numberOfProduct) {
+            return route === '/nos-produits' && numberOfProduct === null ? null : route
+        },
+        ongletProduct: function (onglet, numberOfProduct) {
+            return onglet === 'Nos produits' && numberOfProduct === null ? null : onglet
+        },
+        ongletIcon: function (icon, numberOfProduct) {
+            return icon === 'mdi-barcode-scan' && numberOfProduct === null ? null : icon
+        }
+    }
 }
 </script>
 
 <style lang="scss" scoped>
 
 .navigation {
-    margin-right: 30px;
+    margin: 10px 30px 10px 30px;
+    /*margin-right: 30px;
     margin-left: 30px;
     margin-bottom: 10px;
+    margin-top: 10px;*/
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
@@ -160,6 +166,14 @@ export default {
     align-content: center;
 }
 
+.movingButton {
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    padding-bottom: 10px;
+}
+
 .burger-icon {
     display: none;
 }
@@ -168,7 +182,12 @@ export default {
     display: contents !important;
 }
 
-@media (max-width: 1315px) {
+.logo-mobile {
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 950px) {
 
     .logo-mobile {
         display: flex;

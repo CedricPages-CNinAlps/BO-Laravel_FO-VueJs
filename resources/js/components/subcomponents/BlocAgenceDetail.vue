@@ -1,8 +1,8 @@
 <template>
-    <v-card itemscope itemtype="https://schema.org/Organization" class="mx-auto agency-bloc-detail" max-width="360" elevation="8">
+    <v-card itemscope itemtype="https://schema.org/Organization" class="agency-bloc-detail" width="374" elevation="8">
         <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}">
-            <a></a>
-            <v-img class="white--text align-end" height="190px" :src="agencyImg" :alt="agencyAlt"
+            <a>
+            <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
                    itemprop="logo"></v-img>
             </a>
         </router-link>
@@ -129,10 +129,6 @@ export default {
         justify-content: center;
         padding-top: 20px;
         padding-bottom: 20px;
-    }
-
-    .detail {
-        text-decoration: none;
     }
 
     .likeFB {

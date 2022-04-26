@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="container text-center">
+    <section class="text-center boGroupe">
 
         <div class="row g-3">
             <div class="col-sm-12">
@@ -27,7 +27,7 @@
 
             <div class="col-sm-12">
                 <h3>URL de l'article</h3>
-                <p class="up rounded-md shadow-md">/{{ $showPost['urlSEO'] }}</p>
+                <p class="up rounded-md shadow-md">{{env('APP_URL')}}/actualites/{{ $showPost['urlSEO'] }}</p>
             </div>
 
             <div class="col-sm-12">
