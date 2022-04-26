@@ -1,0 +1,138 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Brand;
+use App\Models\Limit;
+use App\Models\Post;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use function React\Promise\map;
+
+class LimitController extends Controller
+{
+    public function index()
+    {
+        $limits = Limit::all();
+
+        return response()->json($limits);
+    }
+
+    // Méthode pour le back-office
+    public function manageLimits()
+    {
+        $limits = Limit::all();
+//        $products = Product::select('category')->whereNotNull('category')->get()->unique('category');
+        $products = Product::select('category')->whereNotNull('category')->get();
+        $categories = [];
+        for ($i = 0; $i < count($products); $i++){
+            if (!empty($products[$i]['category'])) {
+                $intermed = $categories;
+                $val = explode(',', $products[$i]['category']);
+                $cat = array_merge($intermed, $val);
+                $categories = array_sort($cat);
+            }
+        }
+        $categories = array_unique($categories);
+
+        $allBrands = Brand::orderBy('priority','asc')->get();
+        $allProducts = Product::all();
+        $allPosts = Post::all();
+
+        return view('contents.homepage.manageHomepageInformations', compact('limits','categories','allBrands','allProducts','allPosts'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $update = Limit::find($id);
+        $update->category = $request->get('category');
+        $update->save();
+
+        return redirect()->route('homepage-manage');
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $editLimit = Limit::find($id);
+        $products = Product::select('category')->whereNotNull('category')->get()->unique('category');
+        $categories = [];
+        for ($i = 0; $i < count($products); $i++){
+            if (!empty($products[$i]['category'])) {
+                $intermed = $categories;
+                $val = explode(',', $products[$i]['category']);
+                $cat = array_merge($intermed, $val);
+                $categories = array_sort($cat);
+            }
+        }
+        $categories = array_unique($categories);
+
+        return view('contents.homepage.editHomepageInformations', compact('editLimit','categories'));
+    }
+
+    // Méthode montrant la mise à jour
+    public function update(Request $request,$id)
+    {
+        $updateLimit = Limit::find($id);
+        $updateLimit->category = $request->get('category');
+        $updateLimit->alt = $request->get('alt');
+        $updateLimit->img = $request->get('img');
+        $updateLimit->save();
+
+        return redirect()->route('homepage-manage');
+    }
+
+    public function productLimitUpdate(Request $request,$id)
+    {
+        $updateLimit = Limit::find($id);
+        $updateLimit->limitvalue = $request->get('limitvalue');
+        $updateLimit->save();
+
+        return redirect()->route('products-manage');
+    }
+
+    public function brandLimitUpdate(Request $request,$id)
+    {
+        $updateLimit = Limit::find($id);
+        $updateLimit->limitvalue = $request->get('limitvalue');
+        $updateLimit->save();
+
+        return redirect()->route('brands-manage');
+    }
+
+    public function postLimitUpdate(Request $request,$id)
+    {
+        $updateLimit = Limit::find($id);
+        $updateLimit->limitvalue = $request->get('limitvalue');
+        $updateLimit->save();
+
+        return redirect()->route('posts-manage');
+    }
+
+    public function homeProductLimitUpdate(Request $request,$id)
+    {
+        $updateLimit = Limit::find($id);
+        $updateLimit->limitvalue = $request->get('limitvalue');
+        $updateLimit->save();
+
+        return redirect()->route('homepage-manage');
+    }
+
+    public function homeBrandLimitUpdate(Request $request,$id)
+    {
+        $updateLimit = Limit::find($id);
+        $updateLimit->limitvalue = $request->get('limitvalue');
+        $updateLimit->save();
+
+        return redirect()->route('homepage-manage');
+    }
+
+    public function homePostLimitUpdate(Request $request,$id)
+    {
+        $updateLimit = Limit::find($id);
+        $updateLimit->limitvalue = $request->get('limitvalue');
+        $updateLimit->save();
+
+        return redirect()->route('homepage-manage');
+    }
+}
