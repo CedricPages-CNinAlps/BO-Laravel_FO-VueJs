@@ -5,8 +5,8 @@
             <v-row no-gutters itemscope itemtype="https://schema.org/Brand">
                 <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
-                           src="/images/import/logos/20220323094635.svg"
-                           transition="scale-transition"/>
+                           src="/images/import/logos/20220323094635.svg"/>
+<!--                    transition="scale-transition"-->
                 </router-link>
             </v-row>
         </v-container>
@@ -38,20 +38,17 @@
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-        <v-dialog class="dial-menu" v-model="drawer" transition="dialog-bottom-transition center"
-                  style="width: 370px !important;">
-            <v-card v-on="scope" style="width: 370px !important">
-
-                <v-row
-                    class="pa-6"
-                >
+<!--        transition="dialog-bottom-transition center"-->
+        <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;" transition="dialog-bottom-transition center">
+            <v-card v-on="scope" style="width: 260px !important;">
+                <v-row class="pa-6">
                     <v-spacer></v-spacer>
                     <router-link to="/" class="logo-mobile">
                         <v-img
                             @click.native="drawer = !drawer"
                             alt="Groupe MO Logo" class="shrink"
-                            contain src="/assets/logos/Groupe_MO.png"
-                            transition="scale-transition" width="100"></v-img>
+                            contain src="/images/import/logos/20220323094635.svg"
+                            width="100"></v-img>
                     </router-link>
                 </v-row>
 
@@ -79,7 +76,7 @@
             </v-card>
         </v-dialog>
 
-        <!--        </v-toolbar>-->
+<!--                </v-toolbar>-->
 
     </div>
 </template>
@@ -183,6 +180,11 @@ export default {
 
 #app > div.v-dialog__content.v-dialog__content--active > div {
     display: contents !important;
+}
+
+.logo-mobile {
+    display: flex;
+    justify-content: center;
 }
 
 @media (max-width: 950px) {

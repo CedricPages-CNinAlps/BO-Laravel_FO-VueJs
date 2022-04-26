@@ -136,6 +136,12 @@ export default {
             width: 350px !important;
         }
     }
+
+    @media (max-width: 385px) {
+        .carousel-items {
+            width: 300px !important;
+        }
+    }
 }
 </style>
 

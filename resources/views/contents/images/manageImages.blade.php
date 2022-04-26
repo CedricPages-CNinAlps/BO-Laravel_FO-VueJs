@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_READER'))
 
             <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou

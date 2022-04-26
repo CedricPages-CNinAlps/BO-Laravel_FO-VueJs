@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
+    <section class="text-center boGroupe">
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>

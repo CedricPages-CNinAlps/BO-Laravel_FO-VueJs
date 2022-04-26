@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
+    <section class="text-center boGroupe">
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('dashboard') }}"
                style="margin-bottom: 40px">Retour au dashboard</a>

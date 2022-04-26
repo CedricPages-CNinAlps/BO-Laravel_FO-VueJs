@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
+    <section class="text-center boGroupe">
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('brands-manage') }}"

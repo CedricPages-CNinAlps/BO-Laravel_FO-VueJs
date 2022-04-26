@@ -6,7 +6,7 @@
     </x-slot>
 
     <!-- Espace code -->
-    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
+    <section class="text-center boGroupe">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
             L'activité a été supprimée
         </h2>

@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <section class="text-center" style="padding-right: 100px; padding-left: 100px">
+    <section class="text-center boGroupe">
         {{--        @if(Auth::user()->role !== env('USER_READER'))--}}
 
         <h3>Interphase blocs catégories produits</h3>

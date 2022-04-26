@@ -195,6 +195,14 @@ export default {
     /*padding: unset !important;*/
 }
 
+#app > div.v-dialog__content.v-dialog__content--active > div{
+    display: contents !important;
+}
+
+.v-dialog:not(.v-dialog--fullscreen){
+    max-width: 260px;
+}
+
 ul {
     list-style-type: circle;
     margin-left: 30px;
