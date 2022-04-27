@@ -1,6 +1,8 @@
 <template>
     <div>
-        <SectionSubTitle v-if="limit === true && numberOfArticles !== null" Title="Dernières actualités"/>
+        <div v-if="articlesList !== null">
+            <SectionSubTitle v-if="limit === true && numberOfArticles !== null" Title="Dernières actualités"/>
+        </div>
         <SectionSubTitle v-if="limit !== true && pathname !== '/actualites'" Title="Notre actualité"/>
         <v-container>
             <div v-if="limit === true" class="section-articles">

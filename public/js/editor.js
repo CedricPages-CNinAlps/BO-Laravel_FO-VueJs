@@ -17,12 +17,12 @@ if (window.tinyMCE) {
             {title: 'German', code: 'de'},
         ],
         //     plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars anchor',
-        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code quickbars anchor',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount anchor',
+        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code anchor',
         toolbar_mode: 'floating',
-        tinycomments_mode: 'embedded',
-        tinycomments_author: author,
-        tinycomments_author_name: author,
+        // tinycomments_mode: 'embedded',
+        // tinycomments_author: author,
+        // tinycomments_author_name: author,
         table_class_list: [
             {title: 'Texte centré', value: 'ResponsiveTableCenter'},
             {title: 'Texte à gauche', value: 'ResponsiveTableLeft'},
@@ -45,27 +45,30 @@ if (window.tinyMCE) {
         spellchecker_language: 'fr_FR',
         entity_encoding: 'raw',
         relative_urls: false,
-        images_upload_handler: function (blobinfo, success, failure) {
-            var data = new FormData()
-            data.append('attachable_id', textarea.dataset.id)
-            data.append('attachable_type', textarea.dataset.type)
-            data.append('image', blobinfo.blob(), blobinfo.filename())
-            axios.post(textarea.dataset.url, data,
-                {
-                    headers: {
-                        'Content-Type': 'multipart/form-data'
-                    }
-                })
-                .then(function (res) {
-                    console.log(res.data.url)
-                    success(res.data.url)
-                })
-                .catch(function (err) {
-                    alert(err.response.statusText)
-                    success('Error')
-                    failure(err.response.statusText)
-                })
-        },
+        a11y_advanced_options: true,
+        image_advtab: true,
+        // image_prepend_url: 'https://www.example.com/images/',
+        // images_upload_handler: function (blobinfo, success, failure) {
+        //     var data = new FormData()
+        //     data.append('attachable_id', textarea.dataset.id)
+        //     data.append('attachable_type', textarea.dataset.type)
+        //     data.append('image', blobinfo.blob(), blobinfo.filename())
+        //     axios.post(textarea.dataset.url, data,
+        //         {
+        //             headers: {
+        //                 'Content-Type': 'multipart/form-data'
+        //             }
+        //         })
+                // .then(function (res) {
+                //     console.log(res.data.url)
+                //     success(res.data.url)
+                // })
+        //         .catch(function (err) {
+        //             alert(err.response.statusText)
+        //             success('Error')
+        //             failure(err.response.statusText)
+        //         })
+        // },
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
                 editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
