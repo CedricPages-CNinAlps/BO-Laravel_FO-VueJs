@@ -54,8 +54,7 @@
                             <h5>Contenu</h5>
                             <textarea type="textarea" class="form-control" name="content" placeholder="Contenu"
                                       id="editor2" style="height: 350px"
-                                      value="{{$editJumbotron['content']}}"
-                                      required>{{$editJumbotron['content']}}</textarea>
+                                      value="{{$editJumbotron['content']}}">{{$editJumbotron['content']}}</textarea>
                         </div>
 
                         <div class="col-sm-6">
