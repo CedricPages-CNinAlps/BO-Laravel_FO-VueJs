@@ -30,10 +30,10 @@ if (window.tinyMCE) {
         ],
         table_use_colgroups: false,
         table_style_by_css: true,
-        mobile: {
-            menubar: true,
-            theme: 'mobile'
-        },
+        // mobile: {
+        //     menubar: true,
+        //     theme: 'mobile'
+        // },
         advlist_bullet_styles: 'default',
         paste_data_images: true,
         automatic_uploads: true,
@@ -94,10 +94,10 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        mobile: {
-            menubar: true,
-            theme: 'mobile'
-        },
+        // mobile: {
+        //     menubar: true,
+        //     theme: 'mobile'
+        // },
         plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | bold italic | alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
@@ -135,10 +135,10 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        mobile: {
-            menubar: true,
-            theme: 'mobile'
-        },
+        // mobile: {
+        //     menubar: true,
+        //     theme: 'mobile'
+        // },
         plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | bold italic | alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
@@ -176,10 +176,10 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        mobile: {
-            menubar: true,
-            theme: 'mobile'
-        },
+        // mobile: {
+        //     menubar: true,
+        //     theme: 'mobile'
+        // },
         plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         toolbar: 'language preview | undo redo | bold italic | alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',

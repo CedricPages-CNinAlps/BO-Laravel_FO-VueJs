@@ -13,14 +13,6 @@
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-{{--    <style>--}}
-{{--        @import url({{asset('css/Fira-Sans-Font.css')}});--}}
-
-{{--        .myFont {--}}
-{{--            font-family: 'Fira Sans', sans-serif !important;--}}
-{{--        }--}}
-{{--    </style>--}}
-    <script src="http://localhost:8098"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>
     <script type="text/javascript">
         tarteaucitron.init({
@@ -39,7 +31,6 @@
             "closePopup": true, /* Show a close X on the banner */
 
             "showIcon": true, /* Show cookie icon to manage cookies */
-            //"iconSrc": "", /* Optionnal: URL or base64 encoded image */
             "iconPosition": "BottomRight", /* BottomRight, BottomLeft, TopRight and TopLeft */
 
             "adblocker": true, /* Show a Warning if an adblocker is detected */
@@ -55,8 +46,6 @@
 
             "useExternalCss": false, /* If false, the tarteaucitron.css file will be loaded */
             "useExternalJs": false, /* If false, the tarteaucitron.js file will be loaded */
-
-            //"cookieDomain": ".my-multisite-domaine.fr", /* Shared cookie for multisite */
 
             "readmoreLink": "", /* Change the default readmore link */
 
@@ -86,39 +75,6 @@
 
 <!-- Matomo -->
 <script>tarteaucitron.user.matomoHost = '//matomo.groupe-mo.fr/';</script>
-{{--<noscript><p><img src="//matomo.groupe-mo.fr/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt=""/></p></noscript>--}}
-{{--<script type="text/javascript">--}}
-{{--    var _paq = window._paq = window._paq || [];--}}
-{{--    <!-- CODE CNIL OBLIGATOIRE -->--}}
-{{--    _paq.push([function () {--}}
-{{--        var self = this;--}}
-
-{{--        function getOriginalVisitorCookieTimeout() {--}}
-{{--            var now = new Date(),--}}
-{{--                nowTs = Math.round(now.getTime() / 1000),--}}
-{{--                visitorInfo = self.getVisitorInfo();--}}
-{{--            var createTs = parseInt(visitorInfo[2]);--}}
-{{--            var cookieTimeout = 33696000; // 13 mois en secondes--}}
-{{--            var originalTimeout = createTs + cookieTimeout - nowTs;--}}
-{{--            return originalTimeout;--}}
-{{--        }--}}
-
-{{--        this.setVisitorCookieTimeout(getOriginalVisitorCookieTimeout());--}}
-{{--    }]);--}}
-{{--    <!-- FIN DU CODE CNIL -->--}}
-{{--        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */--}}
-{{--    _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);--}}
-{{--    // _paq.push(["setCookieDomain", "*.preprod.groupe-mo.fr"]);--}}
-{{--    (function () {--}}
-{{--        // var u = "//matomo.groupe-mo.fr/";--}}
-{{--        var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];--}}
-{{--        g.type = 'text/javascript';--}}
-{{--        g.async = true;--}}
-{{--        g.src = u + 'matomo.js';--}}
-{{--        s.parentNode.insertBefore(g, s);--}}
-{{--    })();--}}
-{{--</script>--}}
-<!-- End Matomo Code -->
 
 </body>
 </html>

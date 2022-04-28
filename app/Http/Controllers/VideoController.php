@@ -38,7 +38,7 @@ class VideoController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'video' => 'required|mimetypes:video/mp4,video/webm,video/ogv,video/ogg,video/ogc',
+            'video' => 'required|mimetypes:video/mp4,video/webm,video/ogv,video/ogg,video/ogc,video/mov,video/avi,video/flv,video/wmv',
         ]);
 
         $input = $request->all();
@@ -47,7 +47,7 @@ class VideoController extends Controller
             $video = $request->file('video');
 
             $destinationPath = 'videos';
-            $profileVideo = $video->getClientOriginalName();
+            $profileVideo = $this->Name_Rewriting($video->getClientOriginalName());
             $video->move($destinationPath, $profileVideo);
 
             $video = new Video();
@@ -102,5 +102,25 @@ class VideoController extends Controller
 
         return redirect()->route('videos.index')
             ->with('success', 'Video supprimée avec succès');
+    }
+
+    public function Name_Rewriting($name)
+    {
+        // On remplace les accents par des lettres sans
+        $deletAccents=str_replace(
+            array('Æ','æ','Œ','œ','À','Á','Â','Ä','Å','à','á','â','à','ä','å','Ò','Ó','Ô','Õ','Ö','Ø','ò','ó','ô','õ','ö','ø','È','É','Ê','Ë','è','é','ê','ë','Ç','ç','Ì','Í','Î','Ï','ì','í','î','ï','Ù','Ú','Û','Ü','ù','ú','û','ü','ÿ','Ñ','ñ'),
+            array('ae','ae','oe','oe','a','a','a','a','a','a','a','a','a','a','a','o','o','o','o','o','o','o','o','o','o','o','o','e','e','e','e','e','e','e','e','c','c','i','i','i','i','i','i','i','i','u','u','u','u','u','u','u','u','y','n','n'),
+            trim($name)
+        );
+
+        $name=preg_replace('#[^0-9a-z]+#i', '-', trim($deletAccents));
+
+        // On remplace les tirets multiples qui se suivent par un seul tiret
+        $name = preg_replace('#-{2,3}#', '-', trim($name));
+
+        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
+        $name = strtolower(preg_replace('#[[:space:]]+#', '-', trim($name)));
+
+        return $name;
     }
 }
