@@ -191,6 +191,10 @@ export default {
 </script>
 
 <style lang="scss">
+.v-application{
+    font-family: 'Fira Sans', sans-serif !important;
+}
+
 .container {
     /*padding: unset !important;*/
 }
@@ -224,6 +228,10 @@ video {
     justify-content: center;
     padding: 20px;
 }
+
+/*img{
+    display: initial !important;
+}*/
 
 table > tbody > tr > td > img {
     display: initial !important;

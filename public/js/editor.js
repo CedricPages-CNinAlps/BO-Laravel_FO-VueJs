@@ -18,7 +18,7 @@ if (window.tinyMCE) {
         ],
         //     plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount anchor',
-        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code anchor',
+        toolbar: 'language preview | undo redo | bold italic | alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code anchor',
         toolbar_mode: 'floating',
         // tinycomments_mode: 'embedded',
         // tinycomments_author: author,
@@ -69,11 +69,11 @@ if (window.tinyMCE) {
         //             failure(err.response.statusText)
         //         })
         // },
-        setup: function (editor) {
-            editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
-            })
-        },
+        // setup: function (editor) {
+        //     editor.on('SkinLoaded', function () {
+        //         editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
+        //     })
+        // },
         video_template_callback: function (data) {
             return '<video width="' + data.width + '" height="' + data.height + '"' + (data.poster ? ' poster="' + data.poster + '"' : '') + ' controls="controls" style="display: block; margin-left: auto; margin-right: auto">' +
                 '\n' +
@@ -98,12 +98,12 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        toolbar: 'language preview | undo redo | bold italic | alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
-        tinycomments_mode: 'embedded',
-        tinycomments_author: 'Author name',
-        tinycomments_author_name: 'Name of the commenter',
+        // tinycomments_mode: 'embedded',
+        // tinycomments_author: 'Author name',
+        // tinycomments_author_name: 'Name of the commenter',
         table_class_list: [
             {title: 'Texte centré', value: 'ResponsiveTableCenter'},
             {title: 'Texte à gauche', value: 'ResponsiveTableLeft'},
@@ -117,11 +117,11 @@ if (window.tinyMCE) {
         entity_encoding: 'raw',
         default_link_target: '_blank',
         link_default_protocol: 'https',
-        setup: function (editor) {
-            editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", true, "showcomments");
-            })
-        },
+        // setup: function (editor) {
+        //     editor.on('SkinLoaded', function () {
+        //         editor.execCommand("ToggleSidebar", true, "showcomments");
+        //     })
+        // },
     })
 
     tinymce.init({
@@ -139,12 +139,12 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        toolbar: 'language preview | undo redo | bold italic | alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
-        tinycomments_mode: 'embedded',
-        tinycomments_author: 'Author name',
-        tinycomments_author_name: 'Name of the commenter',
+        // tinycomments_mode: 'embedded',
+        // tinycomments_author: 'Author name',
+        // tinycomments_author_name: 'Name of the commenter',
         table_class_list: [
             {title: 'Texte centré', value: 'ResponsiveTableCenter'},
             {title: 'Texte à gauche', value: 'ResponsiveTableLeft'},
@@ -158,11 +158,11 @@ if (window.tinyMCE) {
         entity_encoding: 'raw',
         default_link_target: '_blank',
         link_default_protocol: 'https',
-        setup: function (editor) {
-            editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", true, "showcomments");
-            })
-        },
+        // setup: function (editor) {
+        //     editor.on('SkinLoaded', function () {
+        //         editor.execCommand("ToggleSidebar", true, "showcomments");
+        //     })
+        // },
     })
 
     tinymce.init({
@@ -180,12 +180,12 @@ if (window.tinyMCE) {
             menubar: true,
             theme: 'mobile'
         },
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        toolbar: 'language preview | undo redo | bold italic | alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
-        tinycomments_mode: 'embedded',
-        tinycomments_author: 'Author name',
-        tinycomments_author_name: 'Name of the commenter',
+        // tinycomments_mode: 'embedded',
+        // tinycomments_author: 'Author name',
+        // tinycomments_author_name: 'Name of the commenter',
         table_class_list: [
             {title: 'Texte centré', value: 'ResponsiveTableCenter'},
             {title: 'Texte à gauche', value: 'ResponsiveTableLeft'},
@@ -199,11 +199,11 @@ if (window.tinyMCE) {
         entity_encoding: 'raw',
         default_link_target: '_blank',
         link_default_protocol: 'https',
-        setup: function (editor) {
-            editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", true, "showcomments");
-            })
-        },
+        // setup: function (editor) {
+        //     editor.on('SkinLoaded', function () {
+        //         editor.execCommand("ToggleSidebar", true, "showcomments");
+        //     })
+        // },
     })
 
     tinymce.init({
@@ -217,23 +217,23 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language | undo redo | bold italic |  charmap | searchreplace addcomment | wordcount code quickbars',
+        plugins: 'image  code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
+        toolbar: 'language | undo redo | bold italic | charmap | searchreplace addcomment | wordcount code quickbars',
         toolbar_mode: 'floating',
-        tinycomments_mode: 'embedded',
-        tinycomments_author: 'Author name',
-        tinycomments_author_name: 'Name of the commenter',
+        // tinycomments_mode: 'embedded',
+        // tinycomments_author: 'Author name',
+        // tinycomments_author_name: 'Name of the commenter',
         advlist_bullet_styles: 'none',
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
         default_link_target: '_blank',
         entity_encoding: 'raw',
         link_default_protocol: 'https',
-        setup: function (editor) {
-            editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", true, "showcomments");
-            })
-        },
+        // setup: function (editor) {
+        //     editor.on('SkinLoaded', function () {
+        //         editor.execCommand("ToggleSidebar", true, "showcomments");
+        //     })
+        // },
     })
 
     tinymce.init({
