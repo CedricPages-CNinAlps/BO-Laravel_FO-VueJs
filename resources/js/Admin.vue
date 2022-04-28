@@ -193,6 +193,14 @@ export default {
 <style lang="scss">
 .v-application{
     font-family: 'Fira Sans', sans-serif !important;
+
+    .body-1{
+        font-family: 'Fira Sans', sans-serif !important;
+    }
+}
+
+.vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content{
+    font-family: 'Fira Sans', sans-serif !important;
 }
 
 .container {
