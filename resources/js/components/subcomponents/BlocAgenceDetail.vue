@@ -1,13 +1,11 @@
 <template>
     <v-card itemscope itemtype="https://schema.org/Organization" class="agency-bloc-detail" width="374" elevation="8">
-        <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}">
-            <a>
+        <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}" itemprop="contactPoint">
             <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
                    itemprop="logo"></v-img>
-            </a>
         </router-link>
 
-        <v-card-title class="name-agency-detail"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
+        <v-card-title class="name-agency-detail" itemscope itemtype="https://schema.org/LocalBusiness"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
 
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope
                      itemtype="https://schema.org/PostalAddress">
@@ -25,13 +23,13 @@
 
         <v-card-text class="body-1 grey--text text--darken-1">
             <h4 class="agency-hours">Horaires d'ouverture :</h4>
-            <div>Lundi au jeudi : {{ agencyHoursWeek }}</div>
-            <div>Vendredi : {{ agencyHourEndWeek }}</div>
-            <div>Samedi : {{ agencyHourWeekEnd }}</div>
-            <div>Dimanche : Fermé</div>
+            <time itemprop="openingHours" :datetime="'Mo-Th '+agencyHoursWeek">Lundi au jeudi : {{ agencyHoursWeek }}</time><br>
+            <time itemprop="openingHours" :datetime="'Fr '+agencyHourEndWeek">Vendredi : {{ agencyHourEndWeek }}</time><br>
+            <time itemprop="openingHours" :datetime="'Sa '+agencyHourWeekEnd">Samedi : {{ agencyHourWeekEnd }}</time><br>
+            <time itemprop="openingHours" datetime="Su close">Dimanche : Fermé</time>
         </v-card-text>
 
-        <v-card-actions class="button-contact">
+        <v-card-actions class="button-contact" itemprop="contactPoint">
             <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}"
                          @click.native="$scrollToTop">
                 <v-btn class="btn-contact" color="#079e39"

@@ -1,7 +1,7 @@
 <template>
     <v-hover v-slot="{ hover }">
         <v-card class="my-12 agency-bloc" elevation="8" itemscope itemtype="https://schema.org/Organization">
-            <v-img class="white--text align-end" max-height="200px" :src="agencyImg" :alt="agencyAlt"></v-img>
+            <v-img class="white--text align-end" max-height="200px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img>
             <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
             </v-card-title>
             <v-card-text class="body-1 grey--text text--darken-1 text-center"><span
