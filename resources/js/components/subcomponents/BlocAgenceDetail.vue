@@ -5,12 +5,13 @@
                    itemprop="logo"></v-img>
         </router-link>
 
-        <v-card-title class="name-agency-detail" itemscope itemtype="https://schema.org/LocalBusiness"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
+        <v-card-title itemprop="branchOf" class="name-agency-detail" itemscope itemtype="https://schema.org/LocalBusiness"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
 
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope
                      itemtype="https://schema.org/PostalAddress">
             <span itemprop="streetAddress">{{ agencyAddress }}</span>
-            <span itemprop="postalCode">{{ agencyZip }}</span> <span itemprop="addressLocality">{{ agencyCity }}</span>
+            <span itemprop="postalCode">{{ agencyZip }}</span>
+            <span itemprop="addressLocality">{{ agencyCity }}</span>
             <span>{{ agencyCountry }}</span>
             <br/>
             <address>

@@ -3,12 +3,12 @@
         <LMap :zoom="zoom" :center="center" :options="{scrollWheelZoom: false}">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
-            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]">
-                <LTooltip>{{ agency.name }}</LTooltip>
+            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]" itemscope itemtype="https://schema.org/LocalBusiness">
+                <LTooltip itemprop="name">{{ agency.name }}</LTooltip>
                 <LPopup>
                     <div class="adresse">
                         <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
-                        <address >
+                        <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
                             <span itemprop="streetAddress">{{ agency.address }}, </span>
                             <span itemprop="postalCode">{{ agency.postal_code }}</span>
                             <span itemprop="addressLocality">{{ agency.city }}, {{ agency.country }}</span>
@@ -18,7 +18,7 @@
                                 agency.phone
                             }}</span></a><br>
                             <v-card-actions class="button-contact">
-                                <router-link class="detail" :to="{name: 'contact', params: {agenc: agency.name}}" @click.native="$scrollToTop">
+                                <router-link itemprop="contactPoint" class="detail" :to="{name: 'contact', params: {agenc: agency.name}}" @click.native="$scrollToTop">
                                     <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined
                                            rounded>Nous contacter
                                     </v-btn>
@@ -31,9 +31,9 @@
                         <div class="logos">
                             <v-row class="rowLogo" style="height: 80px;">
                                 <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png"
-                                       alt="Groupe MO Logo"></v-img>
+                                       alt="Groupe MO Logo" itemprop="logo"></v-img>
                                     <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
-                                       :alt="agency.alt"></v-img>
+                                       :alt="agency.alt" itemprop="logo"></v-img>
                             </v-row>
                         </div>
                     </div>
