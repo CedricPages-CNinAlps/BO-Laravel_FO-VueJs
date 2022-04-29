@@ -1,20 +1,21 @@
 <template>
-    <div class="brand-pages" v-if="selectBrand[0]">
+    <div class="brand-pages" v-if="selectBrand[0]" itemscope itemtype="https://schema.org/Brand">
         <JumbotronBrand class="title-article"
                         :brandSrc="selectBrand[0].src"
                         :brandAlt="selectBrand[0].alt"
         />
 
-        <v-container class="mx-auto brandID" max-width="1200" itemscope itemtype="https://schema.org/Product">
+        <v-container class="mx-auto brandID" max-width="1200">
+            <span itemprop="name" v-html="selectBrand[0].name" hidden></span>
 
             <v-card-text>
                 <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
                     <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
                 </router-link>
 
-<!--                <h2 class="text-center">-->
-<!--                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>-->
-<!--                </h2>-->
+                <!--                <h2 class="text-center">-->
+                <!--                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>-->
+                <!--                </h2>-->
 
                 <span itemprop="description" v-show="selectBrand[0].description !== null">
                     <p class="my-4" v-html="selectBrand[0].description"></p>
@@ -71,7 +72,7 @@
                         </router-link>
                     </v-col>
                     <v-col cols="12" align="center">
-                        <v-img contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
+                        <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
                                style="width: 250px !important;"></v-img>
                     </v-col>
                 </v-row>
@@ -237,10 +238,10 @@ export default {
             return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
         },
         brandCategories() {
-            return this.selectBrand[0].category !== null ? this.selectBrand[0].category.replaceAll(',',', ') : null
+            return this.selectBrand[0].category !== null ? this.selectBrand[0].category.replaceAll(',', ', ') : null
         },
         brandTrades() {
-            return this.selectBrand[0].trade !== null ? this.selectBrand[0].trade.replaceAll(',',', ') : null
+            return this.selectBrand[0].trade !== null ? this.selectBrand[0].trade.replaceAll(',', ', ') : null
         }
         // selectCategory() {
         //     let categoryFiltre = ['Toutes']

@@ -1,10 +1,10 @@
 <template>
     <v-hover v-slot="{ hover }">
         <v-card class="my-5 brand-bloc" height="180" width="200" elevation="8" itemscope itemtype="https://schema.org/Brand">
-            <v-img itemprop="logo" contain :src="brand.src" :alt="brand.alt"
+            <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain :src="brand.src" :alt="brand.alt"
                    style="width: 150px !important; max-height: 130px !important;"></v-img>
             <span itemprop="name" v-html="brand.name" hidden></span>
-            <span itemprop="url" v-html="process.env.MIX_WEB+'nos-marques/'+brand.urlBrand" hidden></span>
+            <span itemprop="url" v-html="base+'/nos-marques/'+brand.urlBrand" hidden></span>
             <v-fade-transition>
                 <router-link
                     @click.native="$scrollToTop"
@@ -38,6 +38,7 @@ export default {
     },
     data: () => ({
         overlay: false,
+        base: process.env.MIX_APP_URL,
     }),
 }
 </script>
