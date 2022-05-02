@@ -72,7 +72,8 @@
                         </router-link>
                     </v-col>
                     <v-col cols="12" align="center">
-                        <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain :src="selectBrand[0].src" :alt="selectBrand[0].alt"
+                        <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain
+                               :src="selectBrand[0].src" :alt="selectBrand[0].alt"
                                style="width: 250px !important;"></v-img>
                     </v-col>
                 </v-row>

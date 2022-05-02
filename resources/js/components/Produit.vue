@@ -1,11 +1,11 @@
 <template>
-    <div class="product-pages">
+    <div class="product-pages" itemscope itemtype="https://schema.org/Product">
         <JumbotronProduct :productName="selectProduct[0].name"
                           :productBrand="selectProduct[0].brand"/>
-        <v-container class="mx-auto
-        productID" max-width="1200" itemscope itemtype="https://schema.org/Product">
-            <h3 class="text-center">
-                <span itemprop="brand" hidden>Marque : {{ selectProduct[0].brand }}</span>
+        <v-container class="mx-auto productID" max-width="1200">
+            <span itemprop="name" hidden>{{ selectProduct[0].name }}</span>
+            <h3 class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+                <span itemprop="name" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <router-link
                     v-for="brand in brandsList"
                     :key="brand.id"
@@ -13,17 +13,21 @@
                     @click.native="$scrollToTop"
                     class="detail btn-brand"
                     :to="'/nos-marques/'+brand.urlBrand"
+                    itemprop="potentialAction"
                 >
+                    <span itemprop="url">
                     <v-img
+                        itemprop="logo"
                         v-if="brand.name === selectProduct[0].brand"
                         center contain width="150" height="100" :src="brand.src"
                         :alt="'Logo marque ' + brand.alt"></v-img>
+                    </span>
                 </router-link>
             </h3>
 
-            <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
-            <!--                      background-color="#F04923" dense-->
-            <!--                      half-increments readonly size="30"></v-rating>-->
+                <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
+                <!--                      background-color="#F04923" dense-->
+                <!--                      half-increments readonly size="30"></v-rating>-->
 
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
                 <v-btn class="white--text" color="#079e39">Retour au catalogue</v-btn>
@@ -31,29 +35,29 @@
 
             <v-row no-gutters>
                 <v-col cols="12" sm="6" class="my-4" style="width: 650px">
-                        <v-carousel
-                            class="sliderImg"
-                            cycle
-                            hide-delimiters
-                            hide-delimiter-background
-                            :show-arrows="false"
-                            show-arrows-on-hover
-                            interval="2000"
+                    <v-carousel
+                        class="sliderImg"
+                        cycle
+                        hide-delimiters
+                        hide-delimiter-background
+                        :show-arrows="false"
+                        show-arrows-on-hover
+                        interval="2000"
+                    >
+                        <div v-for="(item,i) in items"
+                             :key="i"
                         >
-                            <div v-for="(item,i) in items"
-                                 :key="i"
-                            >
-                                <v-carousel-item
-                                    class="product-image-slide"
-                                    itemprop="image"
-                                    v-if="item.src !== null"
-                                    :src="item.src"
-                                    :alt="item.alt"
-                                    contain
-                                    style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
-                                ></v-carousel-item>
-                            </div>
-                        </v-carousel>
+                            <v-carousel-item
+                                class="product-image-slide"
+                                itemprop="image"
+                                v-if="item.src !== null"
+                                :src="item.src"
+                                :alt="item.alt"
+                                contain
+                                style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
+                            ></v-carousel-item>
+                        </div>
+                    </v-carousel>
 
                     <v-row align="center" class="ma-6 miniatures">
                         <div v-for="(item,i) in items"
@@ -68,7 +72,7 @@
                     </v-row>
                 </v-col>
 
-                <v-col  cols="12" sm="6" >
+                <v-col cols="12" sm="6">
                     <v-card-text>
                         <v-card-title class="separtingTitle">Informations générales</v-card-title>
 
@@ -100,16 +104,18 @@
 
                     </v-card-text>
 
-                    <v-card-actions class="button-contact" style="width: auto;">
+                    <v-card-actions class="button-contact" style="width: auto;" itemscrope
+                                    itemtype="https://schema.org/ContactPoint">
                         <router-link class="detail" :to="{
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
                         obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click.native="$scrollToTop">
+                    },}" @click.native="$scrollToTop" itemprop="potentialAction">
                             <v-btn class="btn-contact" color="#079e39"
                                    elevation="2" large dark outlined rounded
+                                   itemprop="url"
                             >Demande de devis
                             </v-btn>
                         </router-link>
@@ -126,16 +132,18 @@
                         class="my-4" v-html="selectProduct[0].detail"></p></span>
                 </v-card-text>
 
-                <v-card-actions class="button-contact" style="width: auto">
+                <v-card-actions class="button-contact" style="width: auto;" itemscrope
+                                itemtype="https://schema.org/ContactPoint">
                     <router-link class="detail" :to="{
                     name: 'contact',
                     params: {
                         serv: 'Commercial',
                         obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
-                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + 'pour une quantité de _ _ _ _ _ _. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click.native="$scrollToTop">
+                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
+                    },}" @click.native="$scrollToTop" itemprop="potentialAction">
                         <v-btn class="btn-contact" color="#079e39"
                                elevation="2" large dark outlined rounded
+                               itemprop="url"
                         >Demande de devis
                         </v-btn>
                     </router-link>
@@ -242,7 +250,7 @@ export default {
 
 <style lang="scss" scoped>
 .product-pages {
-    .title-product{
+    .title-product {
         text-align: center !important;
     }
 
@@ -260,8 +268,8 @@ export default {
         justify-content: center;
     }
 
-   .detail {
-       display: flex;
+    .detail {
+        display: flex;
         justify-content: center;
         margin: 20px;
     }

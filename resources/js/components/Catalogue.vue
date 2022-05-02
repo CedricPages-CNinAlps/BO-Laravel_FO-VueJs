@@ -1,8 +1,8 @@
 <template>
-    <div id="catalogue">
+    <div id="catalogue" itemscope itemtype="https://schema.org/Organization">
         <SectionJumbotron :idPage="idPage"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionProduits :brandParamSelectValue="brandParamSelectValue" :categoryParamSelectValue="categoryParamSelectValue"/>
+        <SectionProduits itemprop="makesOffer" :brandParamSelectValue="brandParamSelectValue" :categoryParamSelectValue="categoryParamSelectValue"/>
         <SectionContent :idPage="idPage" position="center"/>
         <SectionContent :idPage="idPage" position="bottom"/>
     </div>
