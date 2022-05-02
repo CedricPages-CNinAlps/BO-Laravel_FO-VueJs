@@ -5,6 +5,7 @@
             elevation="8"
             width="260"
             height="400"
+            itemscope itemtype="https://schema.org/Product"
         >
             <v-img
                 :aspect-ratio="16/9"
@@ -12,13 +13,14 @@
                 :alt="category.alt"
                 height="400">
                 <v-card-text style="position: absolute; bottom: 0% ">
-                    <h3 class="white--text text-center" style="background-color: black; text-transform: uppercase;">
+                    <h3 itemprop="category" class="white--text text-center" style="background-color: black; text-transform: uppercase;">
                         {{ category.category }}
                     </h3>
                 </v-card-text>
             </v-img>
             <v-fade-transition>
                 <router-link
+                    itemprop="potentialAction"
                     class="detail"
                     @click.native="$scrollToTop"
                     :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">
@@ -27,7 +29,7 @@
                         absolute
                         color="#036358"
                     >
-                        <v-btn color="#079e39">Voir plus</v-btn>
+                        <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
                     </v-overlay>
                 </router-link>
             </v-fade-transition>

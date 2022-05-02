@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="section-post">
         <div v-if="articlesList.length !== 0">
             <SectionSubTitle v-if="limit === true && numberOfArticles !== null"
                              Title="Dernières actualités"/>

@@ -4,19 +4,21 @@
                     elevation="8"
                     hide-delimiters
                     hide-delimiter-background>
-            <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id" itemscope
-                             itemtype="https://schema.org/Product">
-
-                <v-row style="align-content: center; align-items: center">
-                    <h3 class="active transition-swing" v-html="product.name" itemprop="name"></h3>
+            <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id" >
+                <v-row itemscope
+                       itemtype="https://schema.org/Product"
+                       style="align-content: center; align-items: center">
+                    <h3 itemprop="name" class="active transition-swing" v-html="product.name"></h3>
                     <v-col class="slider-image">
                         <v-img itemprop="image" contain :src="product.src" :alt="product.alt"
                                max-height="280"
                                align="center"/>
                     </v-col>
-
-                    <v-col class="slider-content" align="center">
+                    <v-col itemprop="brand" itemscope itemtype="https://schema.org/Brand"
+                           class="slider-content" align="center">
+                        <span itemprop="name" hidden>{{ product.brand }}</span>
                         <v-img
+                            itemprop="logo"
                             class="slider-image"
                             v-for="brand in brandsList"
                             :key="brand.id"
@@ -27,7 +29,7 @@
                 </v-row>
                 <v-fade-transition>
                     <router-link
-                        itemprop="url"
+                        itemprop="potentialAction"
                         @click.native="$scrollToTop"
                         class="detail"
                         :to="{
@@ -44,8 +46,7 @@
                             absolute
                             color="#036358"
                         >
-
-                            <v-btn color="#079e39">Voir plus</v-btn>
+                            <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
                         </v-overlay>
                     </router-link>
                 </v-fade-transition>

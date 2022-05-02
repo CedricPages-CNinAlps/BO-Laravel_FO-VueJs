@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="section-agencies">
         <SectionSubTitle v-if="pathname !== '/le-groupe'" Title="3 AGENCES EN RHÔNE-ALPES"/>
         <v-container class="section-agency">
             <BlocAgence
