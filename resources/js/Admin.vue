@@ -197,6 +197,10 @@ export default {
     .body-1{
         font-family: 'Fira Sans', sans-serif !important;
     }
+
+    .title-team{
+        font-family: 'Fira Sans', sans-serif !important;
+    }
 }
 
 .vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content{

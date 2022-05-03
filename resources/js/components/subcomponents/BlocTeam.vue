@@ -2,8 +2,8 @@
     <v-card class="my-5 team-bloc" width="374" elevation="8" itemprop="affiliation" itemscope itemtype="https://schema.org/affiliation">
         <v-img class="white--text align-end" height="250px" :src="img" :alt="alt"></v-img>
         <v-list>
-            <v-list-item-title :class="'title title-team team-' + id">
-                <span itemprop="name">{{ teamName }}</span>
+            <v-list-item-title :class="'title title-team team-' + id" itemprop="name">
+                <h3>{{ teamName }}</h3>
             </v-list-item-title>
             <v-list-item itemprop="employee" class="list-team" v-for="employee in employees" :key="employee.id" v-if="employee.teams_id === id" itemscope itemtype="https://schema.org/Person">
                 <v-list-item-avatar size="50px">
