@@ -12,8 +12,8 @@
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jumbotrons-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Jumbotron {{$editJumbotron['title']}}
-                édition</h1>
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Edition jumbotron : {{strip_tags($editJumbotron['title'])}}
+                </h1>
 
             <form class="manage-jumbotron" action="/bo-groupe-mo/jumbotron/update/{{$editJumbotron['id']}}"
                   method="post">

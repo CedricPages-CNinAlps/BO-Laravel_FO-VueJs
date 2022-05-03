@@ -1,17 +1,17 @@
 <template>
-    <v-card class="my-5 team-bloc" width="374" elevation="8">
+    <v-card class="my-5 team-bloc" width="374" elevation="8" itemprop="affiliation" itemscope itemtype="https://schema.org/affiliation">
         <v-img class="white--text align-end" height="250px" :src="img" :alt="alt"></v-img>
         <v-list>
             <v-list-item-title :class="'title title-team team-' + id">
-                {{ teamName }}
+                <span itemprop="name">{{ teamName }}</span>
             </v-list-item-title>
-            <v-list-item class="list-team" v-for="employee in employees" :key="employee.id" v-if="employee.teams_id === id">
+            <v-list-item itemprop="employee" class="list-team" v-for="employee in employees" :key="employee.id" v-if="employee.teams_id === id" itemscope itemtype="https://schema.org/Person">
                 <v-list-item-avatar size="50px">
-                    <v-img position="top" :alt="`${employee.alt} avatar`" :src="employee.img"></v-img>
+                    <v-img position="top" :alt="`${employee.alt} avatar`" :src="employee.img" itemprop="image"></v-img>
                 </v-list-item-avatar>
-                <v-list-item-content class="name-list-team grey--text text--darken-1">
-                    <v-list-item-title v-text="employee.first_name + ' ' + employee.last_name"></v-list-item-title>
-                    <v-list-item-subtitle v-text="employee.function"></v-list-item-subtitle>
+                <v-list-item-content class="name-list-team grey--text text--darken-1" >
+                    <span itemprop="name"><v-list-item-title v-text="employee.first_name + ' ' + employee.last_name"></v-list-item-title></span>
+                    <span itemprop="jobTitle"><v-list-item-subtitle v-text="employee.function"></v-list-item-subtitle></span>
                 </v-list-item-content>
             </v-list-item>
         </v-list>

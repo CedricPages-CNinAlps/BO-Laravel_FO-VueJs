@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="section-footer">
         <v-footer class="footer" color="#11A84B" padless>
             <v-row justify="center" no-gutters v-for="item in footerItemsList" :key="item.item">
                 <v-btn color="white" text rounded width="200" class="my-2 mx-6" @click="show = !show">
@@ -24,11 +24,10 @@
                                 <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>
                                 <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>
                             </v-col>
-                            <div class="logos-line" itemscope itemtype="https://schema.org/Brand">
+                            <div class="logos-line">
                                 <div align="center" v-for="logo in footerLogosList" :key="logo.id">
-                                    <a itemprop="targetUrl" v-if="logo.urlLogo !== null" :href="logo.urlLogo" target="_blank" class="logos" style="text-decoration: none">
+                                    <a v-if="logo.urlLogo !== null" :href="logo.urlLogo" target="_blank" class="logos" style="text-decoration: none">
                                         <v-img
-                                            itemprop="logo"
                                             contain
                                             class="img-footer"
                                             v-if="logo.footers_id === item.id"
@@ -41,10 +40,10 @@
                                     </a>
                                 </div>
                             </div>
-                            <div class="networks-line" itemscope itemtype="https://schema.org/MediaSubscription">
+                            <div class="networks-line">
                                 <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
-                                    <a itemprop="url" :href="reseau.urlNetwork" target="_blank" class="network">
-                                        <v-img itemprop="image" contain class="icon-footer" v-if="reseau.footers_id === item.id"
+                                    <a :href="reseau.urlNetwork" target="_blank" class="network">
+                                        <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"
                                                :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
                                     </a>
                                 </div>
@@ -55,9 +54,9 @@
             </v-row>
         </v-footer>
         <div>
-            <v-col class="py-4 text-center white--text basFooter" itemscope itemtype="https://schema.org/Brand">
-                <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
-                    <v-img itemprop="logo" class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.png" width="100"/>
+            <v-col class="py-4 text-center white--text basFooter">
+                <router-link to="/" @click.native="$scrollToTop">
+                    <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.png" width="100"/>
                 </router-link>
                 {{ new Date().getFullYear() }} <br/>
             </v-col>

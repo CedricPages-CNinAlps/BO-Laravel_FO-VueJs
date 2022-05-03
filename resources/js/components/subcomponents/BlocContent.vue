@@ -13,11 +13,6 @@ export default {
         title: String,
         content: String,
     },
-    created() {
-        // document.querySelector('table').setAttribute('class','Test')
-        const element = document.querySelectorAll('table')
-        element.addClass('Test')
-    }
 }
 </script>
 

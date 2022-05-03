@@ -1,9 +1,12 @@
 <template>
-    <div>
-        <SectionSubTitle v-if="limit === true && numberOfArticles !== null" Title="Dernières actualités"/>
-        <SectionSubTitle v-if="limit !== true && pathname !== '/actualites'" Title="Notre actualité"/>
+    <div class="section-post">
+        <div v-if="articlesList.length !== 0">
+            <SectionSubTitle v-if="limit === true && numberOfArticles !== null"
+                             Title="Dernières actualités"/>
+            <SectionSubTitle v-else-if="pathname !== '/actualites'" Title="Notre actualité"/>
+        </div>
         <v-container>
-            <div v-if="limit === true" class="section-articles">
+            <div v-if="limit === true && numberOfArticles !== null" class="section-articles">
                 <BlocArticle
                     v-for="article in numberOfArticles"
                     :key="article.id"

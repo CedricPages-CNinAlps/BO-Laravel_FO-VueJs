@@ -11,7 +11,6 @@ export default {
     props: {
         Title: {
             type: String,
-            default: 'Titre manquant'
         }
     }
 }
