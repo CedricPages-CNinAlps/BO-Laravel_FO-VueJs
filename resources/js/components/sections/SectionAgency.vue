@@ -1,7 +1,7 @@
 <template>
-    <div class="section-agencies">
+    <div class="section-agencies" itemscope itemtype="https://schema.org/Organization">
         <SectionSubTitle v-if="pathname !== '/le-groupe'" Title="3 AGENCES EN RHÔNE-ALPES"/>
-        <v-container class="section-agency">
+        <v-container itemprop="branchOf" class="section-agency">
             <BlocAgence
                 v-for="agence in agencesList"
                 :key="agence.id"

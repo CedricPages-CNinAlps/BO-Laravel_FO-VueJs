@@ -1,5 +1,5 @@
 <template>
-    <div class="map" style="height: 60vh" itemscope itemtype="https://schema.org/Organization">
+    <div class="map" style="height: 60vh" itemscope itemtype="https://schema.org/LocalBusiness">
         <LMap :zoom="zoom" :center="center" :options="{scrollWheelZoom: false}">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
@@ -16,18 +16,17 @@
                             <br/>
                             Tél. <a :href="'tel:' + agency.phone"><span itemprop="telephone">{{
                                 agency.phone
-                            }}</span></a><br>
-                            <v-card-actions class="button-contact">
-                                <router-link itemprop="contactPoint" class="detail" :to="{name: 'contact', params: {agenc: agency.name}}" @click.native="$scrollToTop">
-                                    <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined
-                                           rounded>Nous contacter
-                                    </v-btn>
-                                </router-link>
-                            </v-card-actions>
+                            }}</span></a>
                             <!--                            <br />-->
                             <!--                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>-->
                         </address>
-                        <br/>
+                        <v-card-actions class="button-contact" itemprop="contactPoint">
+                            <router-link class="detail" :to="{name: 'contact', params: {agenc: agency.name}}" @click.native="$scrollToTop">
+                                <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined
+                                       rounded>Nous contacter
+                                </v-btn><br><br>
+                            </router-link>
+                        </v-card-actions>
                         <div class="logos">
                             <v-row class="rowLogo" style="height: 80px;">
                                 <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png"

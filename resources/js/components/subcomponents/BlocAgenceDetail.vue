@@ -1,11 +1,11 @@
 <template>
-    <v-card itemscope itemtype="https://schema.org/Organization" class="agency-bloc-detail" width="374" elevation="8">
+    <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="agency-bloc-detail" width="374" elevation="8">
         <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}" itemprop="contactPoint">
             <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
                    itemprop="logo"></v-img>
         </router-link>
 
-        <v-card-title itemprop="branchOf" class="name-agency-detail" itemscope itemtype="https://schema.org/LocalBusiness"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
+        <v-card-title class="name-agency-detail"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
 
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope
                      itemtype="https://schema.org/PostalAddress">
