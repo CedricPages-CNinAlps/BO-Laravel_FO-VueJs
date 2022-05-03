@@ -1,17 +1,21 @@
 <template>
     <v-hover v-slot="{ hover }">
-        <v-card class="product-bloc my-6" width="374" height="720" elevation="8">
-            <v-img class="px-3" center contain height="250" :src="product.src" :alt="product.alt"></v-img>
-            <v-img class="my-6"
-                   v-for="brand in brandsList"
-                   :key="brand.id"
-                   v-if="brand.name === product.brand"
-                   center contain height="75" :src="brand.src" :alt="'Logo marque ' + brand.alt"
-                   style="width: 150px"></v-img>
-            <v-card-title class="title-product"><h3 v-html="product.name"></h3></v-card-title>
-<!--            <v-card-text class="description scroller" id="style" v-html="product.description">-->
-            <v-card-text class="description scroller" id="style">
-                {{description | truncate(320, '  ... En savoir plus')}}
+        <v-card class="product-bloc my-6" width="374" height="720" elevation="8" itemscope
+                itemtype="https://schema.org/Product">
+            <v-img itemprop="image" class="px-3" center contain height="250" :src="product.src"
+                   :alt="product.alt"></v-img>
+            <span itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+                <v-img itemprop="logo" class="my-6"
+                       v-for="brand in brandsList"
+                       :key="brand.id"
+                       v-if="brand.name === product.brand"
+                       center contain height="75" :src="brand.src" :alt="'Logo marque ' + brand.alt"
+                       style="width: 150px"><span itemprop="name" hidden>{{ product.brand }}</span></v-img>
+                </span>
+            <v-card-title itemprop="name" class="title-product"><h3 v-html="product.name"></h3></v-card-title>
+            <!--            <v-card-text class="description scroller" id="style" v-html="product.description">-->
+            <v-card-text itemprop="description" class="description scroller" id="style">
+                {{ description | truncate(320, '  ... En savoir plus') }}
                 <!--                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">-->
                 <!--                    <v-rating align="center" class="rating" v-show="product.rating !== null"  :value="product.rating" color="#FED332" background-color="#F04923" dense-->
                 <!--                              half-increments readonly size="30"></v-rating>-->
@@ -20,8 +24,10 @@
                 <!--                <v-card-subtitle class="description scroller text" id="style"-->
                 <!--                     style="max-width: 344px"></v-card-subtitle>-->
             </v-card-text>
+            <span itemprop="url" v-html="base+'/nos-marques/'+product.urlProduct" hidden></span>
             <v-fade-transition>
                 <router-link
+                    itemprop="potentialAction"
                     @click.native="$scrollToTop"
                     class="detail"
                     :to="{name: 'produit',params: {id: product.id,urlProduct: product.urlProduct,},}">
@@ -30,7 +36,7 @@
                         absolute
                         color="#036358"
                     >
-                        <v-btn color="#079e39">Voir plus</v-btn>
+                        <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
                     </v-overlay>
                 </router-link>
             </v-fade-transition>
@@ -50,18 +56,19 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
-        descriptionConvert(){
+        descriptionConvert() {
             return this.product.description.toString()
         },
-        description (){
+        description() {
             return this.convertToPlain(this.product.description)
         }
     },
     data: () => ({
         overlay: false,
+        base: process.env.MIX_APP_URL,
     }),
-    methods : {
-        convertToPlain(html){
+    methods: {
+        convertToPlain(html) {
             const tempDivElement = document.createElement("div")
             tempDivElement.innerHTML = html
             return tempDivElement.textContent || tempDivElement.innerText || ""

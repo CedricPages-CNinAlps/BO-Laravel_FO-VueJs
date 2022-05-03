@@ -1,5 +1,5 @@
 <template>
-    <v-container>
+    <v-container class="section-slider-brands">
         <SectionSubTitle Title="Nos marques partenaires"/>
         <SliderBrands v-if="limit === true && sliderBrandsLimit !== null" :brands="sliderBrandsLimit"/>
         <SliderBrands v-else :brands="shuffleBrandsList"/>

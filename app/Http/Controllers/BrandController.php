@@ -117,21 +117,20 @@ class BrandController extends Controller
 
     public function Url_Rewriting($name)
     {
-        // On supprime tous les caractères spéciaux en ne gardant que les alphanumériques :
-        $name = preg_replace('#[^0-9a-z]+#i', '-', $name);
-
-        // On supprime les accents
-        str_replace(
-            'ÀÁÂàÄÅàáâàäåÒÓÔÕÖØòóôõöøÈÉÊËèéêëÇçÌÍÎÏ'.'ìíîïÙÚÛÜùúûüÿÑñ',
-            'AAAAAAaaaaaaOOOOOOooooooEEEEeeeeCcIIIIiiiiUUUUuuuuyNn',
-            $name
+        // On remplace les accents par des lettres sans
+        $deletAccents=str_replace(
+            array('Æ','æ','Œ','œ','À','Á','Â','Ä','Å','à','á','â','à','ä','å','Ò','Ó','Ô','Õ','Ö','Ø','ò','ó','ô','õ','ö','ø','È','É','Ê','Ë','è','é','ê','ë','Ç','ç','Ì','Í','Î','Ï','ì','í','î','ï','Ù','Ú','Û','Ü','ù','ú','û','ü','ÿ','Ñ','ñ'),
+            array('ae','ae','oe','oe','a','a','a','a','a','a','a','a','a','a','a','o','o','o','o','o','o','o','o','o','o','o','o','e','e','e','e','e','e','e','e','c','c','i','i','i','i','i','i','i','i','u','u','u','u','u','u','u','u','y','n','n'),
+            trim($name)
         );
 
-        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
-        $name = strtolower(preg_replace('#[[:space:]]+#', '-', $name));
+        $name=preg_replace('#[^0-9a-z]+#i', '-', trim($deletAccents));
 
         // On remplace les tirets multiples qui se suivent par un seul tiret
-        $name = preg_replace('#-{2,3}#', '-', $name);
+        $name = preg_replace('#-{2,3}#', '-', trim($name));
+
+        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
+        $name = strtolower(preg_replace('#[[:space:]]+#', '-', trim($name)));
 
         return $name;
     }

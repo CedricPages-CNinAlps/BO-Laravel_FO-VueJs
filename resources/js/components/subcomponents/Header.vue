@@ -1,9 +1,11 @@
 <template>
-    <div class="header">
+    <div class="header" itemscope itemtype="https://schema.org/Organization">
+        <span itemprop="name" hidden>Groupe MO</span>
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important">
-            <v-row no-gutters itemscope itemtype="https://schema.org/Brand">
-                <router-link to="/" itemprop="targetUrl" @click.native="$scrollToTop">
+            <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
+                <router-link to="/" @click.native="$scrollToTop">
+                    <span itemprop="name" hidden>Groupe MO logo</span>
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
                            src="/images/import/logos/20220323094635.svg"/>
 <!--                    transition="scale-transition"-->
