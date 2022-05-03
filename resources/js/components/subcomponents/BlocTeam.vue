@@ -1,7 +1,7 @@
 <template>
-    <v-card class="my-5 team-bloc" width="374" elevation="8" itemscope itemtype="https://schema.org/Organization">
+    <v-card class="my-5 team-bloc" width="374" elevation="8" itemprop="affiliation" itemscope itemtype="https://schema.org/affiliation">
         <v-img class="white--text align-end" height="250px" :src="img" :alt="alt"></v-img>
-        <v-list itemprop="affiliation" itemscope itemtype="https://schema.org/affiliation">
+        <v-list>
             <v-list-item-title :class="'title title-team team-' + id">
                 <span itemprop="name">{{ teamName }}</span>
             </v-list-item-title>
