@@ -28,7 +28,7 @@ class CreateJumbotronsTable extends Migration
             $table->bigInteger('header_onglets_id')->unsigned();
             $table->foreign('header_onglets_id')->references('id')->on('header_onglets')->onDelete('cascade')->onUpdate('cascade');
             $table->string('title', 90);
-            $table->text('content');
+            $table->text('content')->nullable();
             $table->string('img', 255);
             $table->string('alt', 255);
             $table->timestamps();

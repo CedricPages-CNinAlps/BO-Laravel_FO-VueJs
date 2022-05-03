@@ -21,7 +21,7 @@
                 </div>
             </div>
 
-            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Jumbotron {{$updateJumbotron['name']}} mis à
+            <h1 class="font-bold text-xl text-gray-800 leading-tight  mb-3">Jumbotron "{{strip_tags($updateJumbotron['title'])}}" mis à
                 jour</h1>
 
             <h2 class="font-semibold text-l text-gray-800 leading-tight">

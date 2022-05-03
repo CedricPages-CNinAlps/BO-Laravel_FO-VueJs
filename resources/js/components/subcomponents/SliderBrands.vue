@@ -1,20 +1,24 @@
 <template>
-        <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000">
-            <template v-for="(item, index) in src">
-                <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
-                    <v-row class="flex-nowrap" style="height:100%">
-                        <template v-for="(n,i) in columns">
-                            <template v-if="(+index + i) < src.length">
-                                <v-col :key="i" align="center" justify="center">
-                                    <v-sheet v-if="(+index + i) < src.length"
-                                             height="100%"
-                                             class="blocMarqueHover">
-                                        <router-link
-                                            target="_blank"
-                                            @click.native="$scrollToTop"
-                                            class="detail"
-                                            :to="{name: 'marque',params: {id: src[+index + i].id,urlBrand: src[+index + i].urlBrand,}}">
+    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000" itemscope
+                itemtype="https://schema.org/Brand">
+        <template v-for="(item, index) in src">
+            <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
+                <v-row class="flex-nowrap" style="height:100%">
+                    <template v-for="(n,i) in columns">
+                        <template v-if="(+index + i) < src.length">
+                            <v-col :key="i" align="center" justify="center">
+                                <v-sheet v-if="(+index + i) < src.length"
+                                         height="100%"
+                                         class="blocMarqueHover">
+                                    <router-link
+                                        itemprop="potentialAction"
+                                        target="_blank"
+                                        @click.native="$scrollToTop"
+                                        class="detail"
+                                        :to="{name: 'marque',params: {id: src[+index + i].id,urlBrand: src[+index + i].urlBrand,}}">
+                                        <span itemprop="url">
                                             <v-img
+                                                itemprop="logo"
                                                 contain
                                                 align="center"
                                                 justify="center"
@@ -22,20 +26,20 @@
                                                 width="120"
                                                 :src="src[+index + i].src"
                                                 :alt="src[+index + i].alt"
-                                            ></v-img>
-                                            <v-row class="fill-height"
-                                                   align="center"
-                                                   justify="center">
-                                            </v-row>
-                                        </router-link>
-                                    </v-sheet>
-                                </v-col>
-                            </template>
+                                            ></v-img></span>
+                                        <v-row class="fill-height"
+                                               align="center"
+                                               justify="center">
+                                        </v-row>
+                                    </router-link>
+                                </v-sheet>
+                            </v-col>
                         </template>
-                    </v-row>
-                </v-carousel-item>
-            </template>
-        </v-carousel>
+                    </template>
+                </v-row>
+            </v-carousel-item>
+        </template>
+    </v-carousel>
 </template>
 
 <script>

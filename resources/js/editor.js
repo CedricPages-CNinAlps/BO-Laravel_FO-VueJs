@@ -45,27 +45,27 @@ if (window.tinyMCE) {
         spellchecker_language: 'fr_FR',
         entity_encoding: 'raw',
         relative_urls: false,
-        images_upload_handler: function (blobinfo, success, failure) {
-            var data = new FormData()
-            data.append('attachable_id', textarea.dataset.id)
-            data.append('attachable_type', textarea.dataset.type)
-            data.append('image', blobinfo.blob(), blobinfo.filename())
-            axios.post(textarea.dataset.url, data,
-                {
-                    headers: {
-                        'Content-Type': 'multipart/form-data'
-                    }
-                })
-                .then(function (res) {
-                    console.log(res.data.url)
-                    success(res.data.url)
-                })
-                .catch(function (err) {
-                    alert(err.response.statusText)
-                    success('Error')
-                    failure(err.response.statusText)
-                })
-        },
+        // images_upload_handler: function (blobinfo, success, failure) {
+        //     var data = new FormData()
+        //     data.append('attachable_id', textarea.dataset.id)
+        //     data.append('attachable_type', textarea.dataset.type)
+        //     data.append('image', blobinfo.blob(), blobinfo.filename())
+        //     axios.post(textarea.dataset.url, data,
+        //         {
+        //             headers: {
+        //                 'Content-Type': 'multipart/form-data'
+        //             }
+        //         })
+        //         .then(function (res) {
+        //             console.log(res.data.url)
+        //             success(res.data.url)
+        //         })
+        //         .catch(function (err) {
+        //             alert(err.response.statusText)
+        //             success('Error')
+        //             failure(err.response.statusText)
+        //         })
+        // },
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
                 editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});

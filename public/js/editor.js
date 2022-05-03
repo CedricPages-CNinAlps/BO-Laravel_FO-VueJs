@@ -17,7 +17,7 @@ if (window.tinyMCE) {
             {title: 'German', code: 'de'},
         ],
         //     plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars anchor',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars anchor',
         toolbar: 'language preview | undo redo | styleselect | bold italic casechange| alignleft aligncenter alignright alignfull | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code quickbars anchor',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -45,6 +45,8 @@ if (window.tinyMCE) {
         spellchecker_language: 'fr_FR',
         entity_encoding: 'raw',
         relative_urls: false,
+        a11y_advanced_options: true,
+        image_caption: true,
         images_upload_handler: function (blobinfo, success, failure) {
             var data = new FormData()
             data.append('attachable_id', textarea.dataset.id)
