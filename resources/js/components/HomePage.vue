@@ -9,6 +9,7 @@
         <SectionSlider :limit="true"/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionArticles :limit="true"/>
+        <SectionContent :idPage="idPage" position="bottom-2"/>
     </div>
 </template>
 

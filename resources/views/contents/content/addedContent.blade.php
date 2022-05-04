@@ -39,6 +39,9 @@
                     @if($newContent['position'] == 'bottom')
                         <p class="up rounded-md shadow-md">Bas de page (après grand titre ou avant footer)</p>
                     @endif
+                    @if($newContent['position'] == 'bottom-2')
+                        <p class="up rounded-md shadow-md">Bas bas de page (UNIQUEMENT PAGES ACCUEIL & GROUPE)</p>
+                    @endif
                 </div>
 
                 <div class="col-sm-12">

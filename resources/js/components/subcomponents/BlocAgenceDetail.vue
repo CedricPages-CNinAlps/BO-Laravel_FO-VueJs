@@ -5,7 +5,7 @@
                    itemprop="logo"></v-img>
         </router-link>
 
-        <v-card-title class="name-agency-detail"><span itemprop="name">Agence {{ agencyName }}</span></v-card-title>
+        <v-card-title class="name-agency-detail"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3></v-card-title>
 
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope
                      itemtype="https://schema.org/PostalAddress">

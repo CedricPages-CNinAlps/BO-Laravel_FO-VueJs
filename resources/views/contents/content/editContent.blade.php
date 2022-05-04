@@ -48,10 +48,14 @@
                                 @endif
                                 @if($editContent['position'] == 'bottom')
                                     Bas de page (après grand titre ou avant footer)
+                                @endif
+                                @if($editContent['position'] == 'bottom-2')
+                                    Bas bas de page (UNIQUEMENT PAGES ACCUEIL & GROUPE)
                                 @endif</option>
                             <option value="top">Haut de page</option>
                             <option value="center">Centre de page (après grand titre)</option>
                             <option value="bottom">Bas de page (après grand titre ou avant footer)</option>
+                            <option value="bottom-2">Bas bas de page (UNIQUEMENT PAGES ACCUEIL & GROUPE)</option>
                         </select>
                     </div>
 
