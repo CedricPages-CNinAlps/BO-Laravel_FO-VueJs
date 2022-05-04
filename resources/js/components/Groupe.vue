@@ -7,6 +7,7 @@
         <SectionActivity/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionAgency/>
+        <SectionContent :idPage="idPage" position="bottom-2"/>
     </div>
 </template>
 

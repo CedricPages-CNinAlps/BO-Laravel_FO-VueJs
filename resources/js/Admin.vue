@@ -197,6 +197,10 @@ export default {
     .body-1{
         font-family: 'Fira Sans', sans-serif !important;
     }
+
+    .title-team{
+        font-family: 'Fira Sans', sans-serif !important;
+    }
 }
 
 .vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content{
@@ -278,7 +282,8 @@ p {
 }
 
 h1 {
-    padding-bottom: 20px !important;
+    //padding-bottom: 20px !important;
+    padding-bottom: 140px !important;
     font-weight: bolder !important;
     font-size: 6rem !important;
     line-height: 6rem !important;
@@ -315,6 +320,7 @@ h3 {
 
 @media (max-width: 960px) {
     h1 {
+        padding-bottom: 20px !important;
         font-size: 4.5rem !important;
         line-height: 4.5rem !important;
     }

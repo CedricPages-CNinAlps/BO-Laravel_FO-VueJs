@@ -33,10 +33,12 @@ export default {
     background-size: cover;
     background-position: top;
     padding-bottom: 40px;
-    height: 450px;
+    //height: 450px;
+    height: 800px;
 
     .img {
-        max-height: 450px;
+        //max-height: 450px;
+        max-height: 800px;
     }
 
     .contentJumbotron {
@@ -59,6 +61,7 @@ export default {
     @media (max-width: 960px) {
         .jumbotron-style {
             height: 300px !important;
+            background-size: 100%;
         }
 
         .img {

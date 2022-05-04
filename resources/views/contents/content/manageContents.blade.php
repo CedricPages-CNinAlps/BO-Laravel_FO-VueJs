@@ -94,6 +94,9 @@
                                 @if($content['position'] == 'bottom')
                                     Bas de page (après grand titre ou avant footer)
                                 @endif
+                                @if($content['position'] == 'bottom-2')
+                                    Bas bas de page (UNIQUEMENT PAGES ACCUEIL & GROUPE)
+                                @endif
                             </td>
                             <td>{{$content['titre_h2']}}</td>
                             <td width="400px" class="intro text-left">
