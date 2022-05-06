@@ -8,9 +8,10 @@
                 <!--                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">-->
                 <!--                <v-divider></v-divider>-->
                 <v-container class="contentJumbotron">
-                        <v-img contain :src="brandSrc" :alt="brandAlt"
+                        <v-img v-if="brandSrc !== null" contain :src="brandSrc" :alt="brandAlt"
                                style="max-width: 400px; max-height: 180px !important;">
                         </v-img>
+                    <h1 v-else v-html="'Marque '+brandName" style="padding-bottom: 0px !important;"></h1>
                 </v-container>
                 <!--                <v-divider></v-divider>-->
                 <!--                </v-img>-->
@@ -25,6 +26,7 @@ export default {
     props: {
         brandSrc: String,
         brandAlt: String,
+        brandName: String,
     },
 }
 </script>

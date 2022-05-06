@@ -56,7 +56,7 @@
         <div>
             <v-col class="py-4 text-center white--text basFooter">
                 <router-link to="/" @click.native="$scrollToTop">
-                    <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.png" width="100"/>
+                    <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.svg" width="100"/>
                 </router-link>
                 {{ new Date().getFullYear() }} <br/>
             </v-col>

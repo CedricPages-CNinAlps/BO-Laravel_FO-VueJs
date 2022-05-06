@@ -18,9 +18,10 @@
                     <span itemprop="url">
                     <v-img
                         itemprop="logo"
-                        v-if="brand.name === selectProduct[0].brand"
+                        v-if="brand.name === selectProduct[0].brand && brand.src !== null"
                         center contain width="150" height="100" :src="brand.src"
                         :alt="'Logo marque ' + brand.alt"></v-img>
+                        <span v-else-if="brand.name === selectProduct[0].brand" v-html="'Marque '+selectProduct[0].brand"></span>
                     </span>
                 </router-link>
             </h3>

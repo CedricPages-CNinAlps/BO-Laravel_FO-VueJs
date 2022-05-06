@@ -82,7 +82,7 @@ class PictureController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:2048',
         ]);
 
         $input = $request->all();

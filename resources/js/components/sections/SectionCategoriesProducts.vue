@@ -1,16 +1,18 @@
 <template>
     <v-container class="section-categories my-6">
+        <SectionSubTitle Title="Nos principales catégories produits"/>
         <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
     </v-container>
 </template>
 
 <script>
 import BlocCategoriesHome from "../subcomponents/BlocCategoriesHome";
+import SectionSubTitle from "../sections/SectionSubTitle";
 import store from "../../stores/app"
 
 export default {
     name: "SectionCategoriesProducts",
-    components: {BlocCategoriesHome},
+    components: {BlocCategoriesHome, SectionSubTitle},
     data: () => ({
         categoriesList: []
     }),

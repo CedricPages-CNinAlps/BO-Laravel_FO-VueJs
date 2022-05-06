@@ -269,7 +269,8 @@ a {
 p {
     font-size: large !important;
     margin: unset !important;
-    letter-spacing: 0.02rem
+    letter-spacing: 0.02rem !important;
+    line-height: 150% !important;
 }
 
 .detail {

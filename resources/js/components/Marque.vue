@@ -3,6 +3,7 @@
         <JumbotronBrand class="title-article"
                         :brandSrc="selectBrand[0].src"
                         :brandAlt="selectBrand[0].alt"
+                        :brandName="selectBrand[0].name"
         />
 
         <v-container class="mx-auto brandID" max-width="1200">
@@ -71,7 +72,7 @@
                             </v-btn>
                         </router-link>
                     </v-col>
-                    <v-col cols="12" align="center">
+                    <v-col cols="12" align="center" v-if="selectBrand[0].src !== null">
                         <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain
                                :src="selectBrand[0].src" :alt="selectBrand[0].alt"
                                style="width: 250px !important;"></v-img>
