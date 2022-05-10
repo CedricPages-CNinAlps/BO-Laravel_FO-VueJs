@@ -228,6 +228,10 @@
                 <v-btn type="submit" class="ma-6 button-contact" :disabled="!checkbox" color="#079e39"> Envoyer</v-btn>
             </v-form>
 
+            <SectionContent :idPage="idPage" position="center"/>
+
+            <SectionContent :idPage="idPage" position="bottom"/>
+
         </v-container>
     </div>
 </template>
