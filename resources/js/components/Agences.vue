@@ -28,7 +28,7 @@ export default {
     created() {
         document.title = 'Groupe MO - Nos agences'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Agences commerciales du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez les agences commerciales du Groupe MO sur la région Auvergne-Rhône-Aples, pour venir acheter les produits qu\'il vous faut')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouver les agences commerciales du Groupe MO sur la région Auvergne-Rhône-Aples, pour venir acheter les produits qu\'il vous faut')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Localisation agence CMO - Centre Matériel et Outillage, Localisation agence DMO - Distribution Matériel et Outillage, Localisation agence EMO - Equipement Matériel et Outillage')
     }
 }

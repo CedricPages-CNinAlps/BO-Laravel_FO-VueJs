@@ -10,9 +10,9 @@
             <span itemprop="name" v-html="selectBrand[0].name" hidden></span>
 
             <v-card-text>
-                <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
-                    <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
-                </router-link>
+                <!--                <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">-->
+                <!--                    <v-btn class="white&#45;&#45;text" color="#079e39">Retour aux marques</v-btn>-->
+                <!--                </router-link>-->
 
                 <!--                <h2 class="text-center">-->
                 <!--                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>-->
@@ -32,18 +32,18 @@
                 <!--                            {{ selectBrand[0].trade }}</p>-->
                 <!--                    </v-col>-->
                 <!--                </v-row>-->
-                <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
-                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
-                        {{ brandCategories }}</p>
-                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
-                        {{ brandTrades }}</p>
-                </div>
-                <div v-else>
-                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>
-                        {{ brandCategories }}</p>
-                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>
-                        {{ brandTrades }}</p>
-                </div>
+                <!--                <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">-->
+                <!--                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>-->
+                <!--                        {{ brandCategories }}</p>-->
+                <!--                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>-->
+                <!--                        {{ brandTrades }}</p>-->
+                <!--                </div>-->
+                <!--                <div v-else>-->
+                <!--                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>-->
+                <!--                        {{ brandCategories }}</p>-->
+                <!--                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>-->
+                <!--                        {{ brandTrades }}</p>-->
+                <!--                </div>-->
             </v-card-text>
         </v-container>
 
@@ -72,11 +72,11 @@
                             </v-btn>
                         </router-link>
                     </v-col>
-                    <v-col cols="12" align="center" v-if="selectBrand[0].src !== null">
-                        <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain
-                               :src="selectBrand[0].src" :alt="selectBrand[0].alt"
-                               style="width: 250px !important;"></v-img>
-                    </v-col>
+<!--                    <v-col cols="12" align="center" v-if="selectBrand[0].src !== null">-->
+<!--                        <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain-->
+<!--                               :src="selectBrand[0].src" :alt="selectBrand[0].alt"-->
+<!--                               style="width: 250px !important;"></v-img>-->
+<!--                    </v-col>-->
                 </v-row>
             </v-card-actions>
         </div>
@@ -85,8 +85,23 @@
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
                 <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
             </router-link>
-        </v-container>
 
+
+        <v-card-text>
+            <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
+                <p v-show="selectBrand[0].category !== null" style="font-size: small !important;"><u>Catégorie de produits :</u>
+                    {{ brandCategories }}</p>
+                <p v-show="selectBrand[0].trade !== null" style="font-size: small !important;"><u>Métiers l'utilisant beaucoup :</u>
+                    {{ brandTrades }}</p>
+            </div>
+            <div v-else>
+                <p v-show="selectBrand[0].category !== null" style="font-size: small !important;"><u>Catégorie de produits :</u>
+                    {{ brandCategories }}</p>
+                <p v-show="selectBrand[0].trade !== null" style="font-size: small !important;"><u>Métiers l'utilisant beaucoup :</u>
+                    {{ brandTrades }}</p>
+            </div>
+        </v-card-text>
+        </v-container>
         <!--            <LightJumbotron :sub-title="'Nos produits '+ selectBrand[0].name"/>-->
 
         <!--            <v-row align="center" justify="center">-->

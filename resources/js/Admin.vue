@@ -250,6 +250,12 @@ table > tbody > tr > td > img {
     padding: 20px;
 }
 
+table > tbody > tr > td > a > img {
+    box-shadow: 0px 0px 10px currentColor;
+    margin-right: auto;
+    margin-left: auto;
+}
+
 /*.ResponsiveTableCenter, .ResponsiveTableLeft, .ResponsiveTableRight {
     border-style: hidden !important;
     border-width: 0px !important;
@@ -310,6 +316,13 @@ h3 {
     letter-spacing: normal !important;
     padding-top: 8px !important;
     padding-bottom: 8px !important;
+}
+
+@media (max-width: 1900px) {
+    table > tbody > tr > td > a > img {
+        height: 186px !important;
+        max-width: 270px !important;
+    }
 }
 
 @media (max-width: 1268px) {

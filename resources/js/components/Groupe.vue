@@ -33,7 +33,7 @@ export default {
     created() {
         document.title = 'Groupe MO - Le Groupe MO'
         document.querySelector('meta[name="title"]').setAttribute('content', 'A propos du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez l\'histoire de la création du Groupe MO, avec ses activités, ses équipes et ses agences')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouver l\'histoire de la création du Groupe MO, avec ses activités, ses équipes et ses agences')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, activités, équipes, agences, agences CMO, agences DMO, agences EMO')
     }
 }

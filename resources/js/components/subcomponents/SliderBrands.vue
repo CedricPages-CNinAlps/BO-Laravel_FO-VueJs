@@ -1,13 +1,13 @@
 <template>
-    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000" itemscope
+    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2500" itemscope
                 itemtype="https://schema.org/Brand">
         <template v-for="(item, index) in src">
             <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
                 <v-row class="flex-nowrap" style="height:100%">
-                    <template v-for="(n,i) in columns">
-                        <template v-if="(+index + i) < src.length">
+                    <template v-for="(n,i) in columns" v-if="src[index].src !== null">
+                        <template v-if="(+index + i) < src.length && src[+index + i].src">
                             <v-col :key="i" align="center" justify="center">
-                                <v-sheet v-if="(+index + i) < src.length"
+                                <v-sheet v-if="(+index + i) < src.length && src[+index + i].src"
                                          height="100%"
                                          class="blocMarqueHover">
                                     <router-link
