@@ -58,7 +58,7 @@
                 <router-link to="/" @click.native="$scrollToTop">
                     <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.svg" width="100"/>
                 </router-link>
-                {{ new Date().getFullYear() }} <br/>
+                ©Copyright Groupe MO {{ new Date().getFullYear() }}. Tous droits réservés <br/>
             </v-col>
         </div>
     </div>
