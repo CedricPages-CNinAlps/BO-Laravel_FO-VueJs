@@ -193,22 +193,27 @@ export default {
 <style lang="scss">
 .v-application{
     font-family: 'Fira Sans', sans-serif !important;
+    word-break: break-word !important;
 
     .body-1{
         font-family: 'Fira Sans', sans-serif !important;
+        word-break: break-word !important;
     }
 
     .title-team{
         font-family: 'Fira Sans', sans-serif !important;
+        word-break: break-word !important;
     }
 }
 
 .vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content{
     font-family: 'Fira Sans', sans-serif !important;
+    word-break: break-word !important;
 }
 
 .container {
-    /*padding: unset !important;*/
+    //padding: unset !important;
+    max-width: 1320px !important;
 }
 
 #app > div.v-dialog__content.v-dialog__content--active > div{
@@ -277,6 +282,8 @@ p {
     margin: unset !important;
     letter-spacing: 0.02rem !important;
     line-height: 150% !important;
+    text-align: justify !important;
+    word-break: break-word !important;
 }
 
 .detail {
@@ -297,6 +304,7 @@ h1 {
     letter-spacing: -.015625em !important;
     display: flex !important;
     justify-content: flex-end !important;
+    word-break: break-word !important;
 }
 
 h2 {
@@ -307,6 +315,7 @@ h2 {
     line-height: 3.75rem !important;
     letter-spacing: -.008333em !important;
     padding-top: 50px !important;
+    word-break: break-word !important;
 }
 
 h3 {
@@ -316,11 +325,12 @@ h3 {
     letter-spacing: normal !important;
     padding-top: 8px !important;
     padding-bottom: 8px !important;
+    word-break: break-word !important;
 }
 
 @media (max-width: 1900px) {
     table > tbody > tr > td > a > img {
-        height: 186px !important;
+        //height: 186px !important;
         max-width: 270px !important;
     }
 }
@@ -349,6 +359,10 @@ h3 {
     h2 {
         font-size: 2.75rem !important;
         line-height: 2.75rem !important;
+    }
+
+    p{
+        text-align: left !important;
     }
 }
 
