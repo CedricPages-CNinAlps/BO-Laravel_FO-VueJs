@@ -76,6 +76,10 @@ export default {
 </script>
 
 <style scoped>
+.blocMarqueHover{
+    background-color: unset!important;
+}
+
 .blocMarqueHover:hover {
     background-color: #00a12c2a;
     border-radius: 5%;

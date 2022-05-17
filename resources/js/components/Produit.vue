@@ -30,9 +30,9 @@
                 <!--                      background-color="#F04923" dense-->
                 <!--                      half-increments readonly size="30"></v-rating>-->
 
-            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
-                <v-btn class="white--text" color="#079e39">Retour au catalogue</v-btn>
-            </router-link>
+<!--            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">-->
+<!--                <v-btn class="white&#45;&#45;text" color="#079e39">Retour au catalogue</v-btn>-->
+<!--            </router-link>-->
 
             <v-row no-gutters>
                 <v-col cols="12" sm="6" class="my-4" style="width: 650px">

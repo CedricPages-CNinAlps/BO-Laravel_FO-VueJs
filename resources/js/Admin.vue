@@ -250,6 +250,10 @@ video {
     display: initial !important;
 }*/
 
+table > tbody > tr > td > p {
+    text-align: unset !important;
+}
+
 table > tbody > tr > td > img {
     display: initial !important;
     padding: 20px;
@@ -282,8 +286,12 @@ p {
     margin: unset !important;
     letter-spacing: 0.02rem !important;
     line-height: 150% !important;
-    text-align: justify !important;
+    text-align: justify;
     word-break: break-word !important;
+}
+
+.BlocContent > p {
+    text-align: justify !important;
 }
 
 .detail {

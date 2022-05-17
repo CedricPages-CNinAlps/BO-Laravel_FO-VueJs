@@ -2,9 +2,9 @@
     <div id="agency">
         <SectionJumbotron :idPage="idPage"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionMapAgency/>
         <SectionContent :idPage="idPage" position="center"/>
         <SectionAgencyDetail/>
+        <SectionMapAgency  style="background-color: #EEF1F1"/>
         <SectionContent :idPage="idPage" position="bottom"/>
     </div>
 </template>
