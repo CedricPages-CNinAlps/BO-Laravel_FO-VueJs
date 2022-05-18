@@ -407,7 +407,7 @@ Route::prefix('/')
         Route::post('/submit', [ContactController::class, 'submit']);
 
 //        Route::get('/mail-v1', function () {
-//            return view('templatesMails.contactMailV1');
+//            return view('templatesMails.contact');
 //        });
 //        Route::get('/mail-v2', function () {
 //            return view('templatesMails.contactMailV2');

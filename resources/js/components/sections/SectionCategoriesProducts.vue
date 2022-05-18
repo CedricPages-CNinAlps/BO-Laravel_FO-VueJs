@@ -38,11 +38,19 @@ export default {
     flex-wrap: wrap;
     flex-direction: row;
     justify-content: space-between;
+    width: 920px
 }
 
 @media (max-width: 1264px) {
     .section-categories {
         justify-content: space-around
+    }
+}
+
+@media (max-width: 920px) {
+    .section-categories {
+        justify-content: space-around;
+        width: unset;
     }
 }
 </style>

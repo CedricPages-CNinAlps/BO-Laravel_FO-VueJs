@@ -5,18 +5,18 @@
         <td>
             {{--            Bloc logo --}}
             <table align="center" class="row row-1" role="presentation"
-                   style="mso-table-lspace: 0; mso-table-rspace: 0; height: 220px; width: 300px">
+                   style="mso-table-lspace: 0; mso-table-rspace: 0; height: 120px; width: 300px">
                 <tbody>
                 <tr>
                     <td>
                         <table align="center" class="row-content stack" role="presentation"
-                               style="mso-table-lspace: 0; mso-table-rspace: 0; color: #000000; height: 220px">
+                               style="mso-table-lspace: 0; mso-table-rspace: 0; color: #000000; height: 120px">
                             <tbody>
                             <tr>
                                 <td class="column column-1"
                                     style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding-left: 10px; padding-right: 10px; padding-top: 30px; padding-bottom: 5px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; height: 220px">
                                     <table class="image_block" role="presentation"
-                                           style="mso-table-lspace: 0; mso-table-rspace: 0; height: 220px">
+                                           style="mso-table-lspace: 0; mso-table-rspace: 0; height: 120px">
                                         <tr>
                                             <td style="width:100%;padding-right:0px;padding-left:0px;">
                                                 <a href="https://www.groupe-mo.fr" target="_blank">
@@ -24,23 +24,24 @@
                                                         @if( $agences == env('VAR_GLOB_GRENOBLE'))
                                                             <img src="{{ config('app.url') }}/assets/logos/CMO.jpg"
                                                                  alt="Agence CMO"
-                                                                 height="180"
+                                                                 height="100"
                                                                  style="display: block;">
                                                         @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
                                                             <img src="{{ config('app.url') }}/assets/logos/DMO.jpg"
                                                                  alt="Agence DMO"
-                                                                 height="180"
+                                                                 height="100"
                                                                  style="display: block;">
                                                         @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
                                                             <img src="{{ config('app.url') }}/assets/logos/EMO.jpg"
                                                                  alt="Agence EMO"
-                                                                 height="180"
+                                                                 height="100"
                                                                  style="display: block;">
                                                         @else
                                                             <img
-                                                                src="{{ config('app.url') }}/assets/logos/Groupe_MO.png"
+                                                                src="{{ config('app.url') }}/assets/logos/Groupe_MO.svg"
                                                                 alt="Groupe MO"
-                                                                height="180"
+                                                                height="100"
+                                                                width="100"
                                                                 style="display: block">
                                                         @endif
                                                     </div>
@@ -205,23 +206,23 @@
                                                 <div style="font-family: sans-serif">
                                                     <div
                                                         style="font-size: 12px; mso-line-height-alt: 14.399999999999999px; color: #079e39; line-height: 1.2; font-family: 'Roboto', sans-serif;">
-                                                        @if($agences == env('VAR_GLOB_GRENOBLE'))
-                                                            <p style="margin: 0; font-size: 14px; text-align: center;">
-                                                                Agence CMO - 94
-                                                                rue des Moutonnées - 38120 Saint-Egrève - France</p>
-                                                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
-                                                            <p style="margin: 0; font-size: 14px; text-align: center;">
-                                                                Agence DMO - 130
-                                                                Rue François Pollet - 73000 Chambéry - France</p>
-                                                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
-                                                            <p style="margin: 0; font-size: 14px; text-align: center;">
-                                                                Agence EMO - ZA
-                                                                Bel-air - 38110 Sainte-Blandine - France</p>
-                                                        @else
+{{--                                                        @if($agences == env('VAR_GLOB_GRENOBLE'))--}}
+{{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
+{{--                                                                Agence CMO - 94--}}
+{{--                                                                rue des Moutonnées - 38120 Saint-Egrève - France</p>--}}
+{{--                                                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))--}}
+{{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
+{{--                                                                Agence DMO - 130--}}
+{{--                                                                Rue François Pollet - 73000 Chambéry - France</p>--}}
+{{--                                                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))--}}
+{{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
+{{--                                                                Agence EMO - ZA--}}
+{{--                                                                Bel-air - 38110 Sainte-Blandine - France</p>--}}
+{{--                                                        @else--}}
                                                             <p style="margin: 0; font-size: 14px; text-align: center;">
                                                                 Groupe MO {{env('VAR_GLOB_WEB')}} - 94
                                                                 rue des Moutonnées - 381120 Saint-Egrève - France</p>
-                                                        @endif
+{{--                                                        @endif--}}
                                                     </div>
                                                 </div>
                                             </td>

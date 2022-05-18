@@ -21,6 +21,7 @@
                         clearable
                         required
                         solo
+                        color="green darken-3"
                     />
                     <div v-if="errors && errors.company" class="red--text">{{ errors.company[0] }}</div>
                 </div>
@@ -29,8 +30,9 @@
                     <v-col cols="12" md="2">
                         <div class="form-group">
                             <label for="gender"><strong><i>Mme./M.</i></strong></label>
-                            <v-select name="gender" id="gender" v-model="fields.gender" :items="gender"
-                                      :rules="selectRules" clearable required solo></v-select>
+                            <v-autocomplete name="gender" id="gender" v-model="fields.gender" :items="gender"
+                                            :rules="selectRules" clearable required solo
+                                            color="green darken-3"></v-autocomplete>
                             <div v-if="errors && errors.gender" class="red--text">{{ errors.gender[0] }}</div>
                         </div>
                     </v-col>
@@ -49,6 +51,7 @@
                                 clearable
                                 required
                                 solo
+                                color="green darken-3"
                             />
                             <div v-if="errors && errors.firstname" class="red--text">{{ errors.firstname[0] }}</div>
                         </div>
@@ -67,6 +70,7 @@
                                 clearable
                                 required
                                 solo
+                                color="green darken-3"
                             />
                             <div v-if="errors && errors.lastname" class="red--text">{{ errors.lastname[0] }}</div>
                         </div>
@@ -98,6 +102,7 @@
                                 clearable
                                 required
                                 solo
+                                color="green darken-3"
                             />
                             <div v-if="errors && errors.mobilePhone" class="red--text">{{ errors.mobilePhone[0] }}</div>
                         </div>
@@ -110,8 +115,9 @@
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences"><strong><i>Qui voulez-vous contacter ?</i></strong></label>
-                            <v-select name="agences" id="agences" v-model="fields.agences" :items="agences"
-                                      :rules="selectRules" :value="autocompleteAgency()" clearable required solo></v-select>
+                            <v-autocomplete name="agences" id="agences" v-model="fields.agences" :items="agences"
+                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
+                                            color="green darken-3"></v-autocomplete>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
                         </div>
                     </v-col>
@@ -119,12 +125,13 @@
                     <v-col cols="12" md="8" v-show="fields.agences !== serviceWeb">
                         <div class="form-group">
                             <label for="service"><strong><i>Quel service ?</i></strong></label>
-                            <v-select name="service" id="service"
-                                      v-model="fields.service" :items="selectServices()"
-                                      :rules="selectRules" clearable required
-                                      :value="autocompleteService()"
-                                      solo
-                            ></v-select>
+                            <v-autocomplete name="service" id="service"
+                                            v-model="fields.service" :items="selectServices()"
+                                            :rules="selectRules" clearable required
+                                            :value="autocompleteService()"
+                                            solo
+                                            color="green darken-3"
+                            ></v-autocomplete>
                             <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
                         </div>
                     </v-col>
@@ -132,12 +139,13 @@
                     <v-col cols="12" md="12" v-if="fields.service != null">
                         <div class="form-group">
                             <label for="affirmation"><strong><i>Vous êtes intéresser par ...</i></strong></label>
-                            <v-select name="affirmation" id="affirmation"
-                                      v-model="fields.affirmation" :items="selectAffirmations()"
-                                      :rules="selectRulesAffirmations" clearable required auto-select-first
-                                      :value="autocompleteAffirm()"
-                                      solo
-                            ></v-select>
+                            <v-autocomplete name="affirmation" id="affirmation"
+                                            v-model="fields.affirmation" :items="selectAffirmations()"
+                                            :rules="selectRulesAffirmations" clearable required auto-select-first
+                                            :value="autocompleteAffirm()"
+                                            solo
+                                            color="green darken-3"
+                            ></v-autocomplete>
                             <div v-if="errors && errors.affirmation" class="red--text">{{ errors.affirmation[0] }}</div>
                         </div>
                     </v-col>
@@ -155,6 +163,7 @@
                                 maxlength="100"
                                 clearable
                                 solo
+                                color="green darken-3"
                             />
                             <div v-if="errors && errors.subject" class="red--text">{{ errors.subject[0] }}</div>
                         </div>
@@ -162,7 +171,7 @@
                 </v-row>
 
                 <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)">
-                    <label for="message"><strong><i></i>Message</i></strong></label>
+                    <label for="message"><strong><i>Message</i></strong></label>
                     <v-textarea
                         id="message"
                         name="message"
@@ -188,35 +197,37 @@
                         :rules="[v => !!v || 'Vous devez accepter de continuer !']"
                         label="En cochant cette case, vous reconnaissez avoir pris connaissance des CGU (*), donnez votre accord sur la transmission de vos informations, ci-dessus, par mail et le stockage des données transmises au Groupe MO ?"
                         required
+                        color="green darken-3"
+
                     ></v-checkbox>
-<!--                    <div>-->
-                        <p style='font-size: x-small !important; font-style: italic; text-align: justify'>
-                            <sup>*</sup><a href='/conditions-generales-utilisation'>CGU</a> (Conditions Générales
-                            d'Utilisation) :
-                            Les informations recueillies sur ce formulaire sont transmisses et enregistrées dans un
-                            fichier mail informatisé par Microsoft Mail pour contacter le Groupe MO.
+                    <!--                    <div>-->
+                    <p style='font-size: x-small !important; font-style: italic; text-align: justify'>
+                        <sup>*</sup><a href='/conditions-generales-utilisation'>CGU</a> (Conditions Générales
+                        d'Utilisation) :
+                        Les informations recueillies sur ce formulaire sont transmisses et enregistrées dans un
+                        fichier mail informatisé par Microsoft Mail pour contacter le Groupe MO.
 
-                            La base légale du
-                            traitement est pour objectif commercial, service-aprés-vente ou administratif.
-                            Les données collectées seront communiquées aux seuls destinataires suivants : <u>
-                            {{ fields.agences }} {{ fields.service }}.</u>
+                        La base légale du
+                        traitement est pour objectif commercial, service-aprés-vente ou administratif.
+                        Les données collectées seront communiquées aux seuls destinataires suivants : <u>
+                        {{ fields.agences }} {{ fields.service }}.</u>
 
-                            Les données sont conservées pendant une durée indeterminée de conservation des données
-                            prévue par les
-                            CGU. Vous pouvez accéder aux données vous concernant, les rectifier, demander leur
-                            effacement ou
-                            exercer votre droit à la limitation du traitement de vos données.
+                        Les données sont conservées pendant une durée indeterminée de conservation des données
+                        prévue par les
+                        CGU. Vous pouvez accéder aux données vous concernant, les rectifier, demander leur
+                        effacement ou
+                        exercer votre droit à la limitation du traitement de vos données.
 
-                            Consultez le site cnil.fr pour plus d’informations sur vos droits.
+                        Consultez le site cnil.fr pour plus d’informations sur vos droits.
 
-                            Pour exercer ces droits ou pour toute question sur le traitement de vos données dans ce
-                            dispositif, vous pouvez contacter le service chargé de l’exercice de ces droits dans les
-                            CGU.
+                        Pour exercer ces droits ou pour toute question sur le traitement de vos données dans ce
+                        dispositif, vous pouvez contacter le service chargé de l’exercice de ces droits dans les
+                        CGU.
 
-                            Si vous estimez, après nous avoir contactés, que vos droits « Informatique et Libertés » ne
-                            sont pas respectés, vous pouvez adresser une réclamation à la CNIL.
-                        </p>
-<!--                    </div>-->
+                        Si vous estimez, après nous avoir contactés, que vos droits « Informatique et Libertés » ne
+                        sont pas respectés, vous pouvez adresser une réclamation à la CNIL.
+                    </p>
+                    <!--                    </div>-->
                 </div>
 
                 <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été

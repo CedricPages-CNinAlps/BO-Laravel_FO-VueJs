@@ -1,5 +1,5 @@
 <template>
-    <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="agency-bloc-detail" width="374" elevation="8">
+    <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="agency-bloc-detail" elevation="8">
         <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}" itemprop="contactPoint">
             <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
                    itemprop="logo"></v-img>
@@ -103,6 +103,7 @@ export default {
 
 <style lang="scss" scoped>
 .agency-bloc-detail {
+    width: 360px;
     margin-top: 20px;
     margin-bottom: 20px;
 

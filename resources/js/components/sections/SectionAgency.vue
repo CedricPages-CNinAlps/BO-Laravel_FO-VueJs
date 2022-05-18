@@ -38,11 +38,11 @@ export default {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
-@media (max-width: 1264px) {
-    .section-agency {
-        justify-content: space-around
-    }
-}
+/*@media (max-width: 1264px) {*/
+/*    .section-agency {*/
+/*        justify-content: space-around*/
+/*    }*/
+/*}*/
 </style>

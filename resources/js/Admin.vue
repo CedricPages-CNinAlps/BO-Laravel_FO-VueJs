@@ -191,22 +191,22 @@ export default {
 </script>
 
 <style lang="scss">
-.v-application{
+.v-application {
     font-family: 'Fira Sans', sans-serif !important;
     word-break: break-word !important;
 
-    .body-1{
+    .body-1 {
         font-family: 'Fira Sans', sans-serif !important;
         word-break: break-word !important;
     }
 
-    .title-team{
+    .title-team {
         font-family: 'Fira Sans', sans-serif !important;
         word-break: break-word !important;
     }
 }
 
-.vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content{
+.vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content {
     font-family: 'Fira Sans', sans-serif !important;
     word-break: break-word !important;
 }
@@ -216,11 +216,11 @@ export default {
     max-width: 1320px !important;
 }
 
-#app > div.v-dialog__content.v-dialog__content--active > div{
+#app > div.v-dialog__content.v-dialog__content--active > div {
     display: contents !important;
 }
 
-.v-dialog:not(.v-dialog--fullscreen){
+.v-dialog:not(.v-dialog--fullscreen) {
     max-width: 260px;
 }
 
@@ -305,7 +305,7 @@ p {
 
 h1 {
     //padding-bottom: 20px !important;
-    padding-bottom: 140px !important;
+    //padding-bottom: 140px !important;
     font-weight: bolder !important;
     font-size: 6rem !important;
     line-height: 6rem !important;
@@ -319,8 +319,8 @@ h2 {
     text-transform: uppercase !important;
     text-align: center !important;
     font-weight: bold !important;
-    font-size: 3.75rem !important;
-    line-height: 3.75rem !important;
+    font-size: 2.5rem !important;
+    line-height: 2.5rem !important;
     letter-spacing: -.008333em !important;
     padding-top: 50px !important;
     word-break: break-word !important;
@@ -350,11 +350,35 @@ h3 {
     }
 }
 
+@media (max-width: 1140px) {
+    table > tbody > tr > td > a > img {
+        //height: 186px !important;
+        max-width: 235px !important;
+    }
+}
+
+@media (max-width: 1050px) {
+
+}
+
 @media (max-width: 960px) {
     h1 {
         padding-bottom: 20px !important;
         font-size: 4.5rem !important;
         line-height: 4.5rem !important;
+    }
+
+    table > tbody > tr > td > a > img {
+        //height: 186px !important;
+        max-width: 200px !important;
+    }
+}
+
+@media (min-width: 959px) {
+
+    table > tbody > tr > td > a > img {
+        //height: 186px !important;
+        max-width: 200px !important;
     }
 }
 
@@ -365,12 +389,80 @@ h3 {
     }
 
     h2 {
-        font-size: 2.75rem !important;
-        line-height: 2.75rem !important;
+        font-size: 2rem !important;
+        line-height: 2rem !important;
     }
 
-    p{
+    p {
         text-align: left !important;
+    }
+
+    table > tbody > tr > td > a > img {
+        //height: 186px !important;
+        max-width: unset;
+    }
+
+    .ResponsiveTableCenter {
+        /* border-style: hidden !important;
+        border-width: 0px !important;*/
+
+        tbody {
+            display: table-row-group !important;
+        }
+
+        tr {
+            text-align: center !important;
+        }
+
+        td {
+            display: contents !important;
+
+            p {
+                text-align: center !important;
+            }
+        }
+    }
+
+    .ResponsiveTableLeft {
+        /* border-style: hidden !important;
+        border-width: 0px !important;*/
+
+        tbody {
+            display: table-row-group !important;
+        }
+
+        tr {
+            text-align: center !important;
+        }
+
+        td {
+            display: contents !important;
+
+            p {
+                text-align: left !important;
+            }
+        }
+    }
+
+    .ResponsiveTableRight {
+        /* border-style: hidden !important;
+        border-width: 0px !important;*/
+
+        tbody {
+            display: table-row-group !important;
+        }
+
+        tr {
+            text-align: center !important;
+        }
+
+        td {
+            display: contents !important;
+
+            p {
+                text-align: right !important;
+            }
+        }
     }
 }
 
@@ -487,8 +579,8 @@ h3 {
 
 @media (max-width: 400px) {
     h1 {
-        font-size: 2rem !important;
-        line-height: 2rem !important;
+        font-size: 2.5rem !important;
+        line-height: 2.5rem !important;
     }
 
     h2 {

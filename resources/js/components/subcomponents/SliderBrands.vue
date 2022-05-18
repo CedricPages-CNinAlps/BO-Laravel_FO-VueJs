@@ -59,9 +59,9 @@ export default {
             if (this.$vuetify.breakpoint.md) {
                 return 4;
             }
-            // if (this.$vuetify.breakpoint.md) {
-            //     return 3;
-            // }
+            if (this.$vuetify.breakpoint.sm) {
+                return 3;
+            }
             return 2;
         },
         src() {
@@ -81,7 +81,7 @@ export default {
 }
 
 .blocMarqueHover:hover {
-    background-color: #00a12c2a;
+    background-color: #00a12c2a !important;
     border-radius: 5%;
     max-height: 140px;
     max-width: 160px;

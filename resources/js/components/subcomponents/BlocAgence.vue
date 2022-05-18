@@ -1,7 +1,7 @@
 <template>
     <v-hover v-slot="{ hover }">
         <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8">
-            <v-img class="white--text align-end" max-height="200px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img>
+            <v-img class="white--text align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img>
             <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
             </v-card-title>
             <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="body-1 grey--text text--darken-1 text-center"><span
@@ -40,7 +40,7 @@ export default {
 .agency-bloc {
     margin-top: 20px;
     margin-bottom: 20px;
-    width: 374px;
+    width: 280px;
 
     .localisation-agency {
         display: flex;
@@ -51,7 +51,7 @@ export default {
 
     @media only screen and (min-width: 800px) {
         .agency-bloc {
-            max-width: 350px !important;
+            max-width: 300px !important;
         }
     }
 }
