@@ -7,6 +7,7 @@
             <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id" >
                 <v-row itemscope
                        itemtype="https://schema.org/Product"
+                       class="slider-row"
                        style="align-content: center; align-items: center">
                     <h3 itemprop="name" class="active transition-swing" v-html="product.name"></h3>
                     <v-col class="slider-image">
@@ -80,9 +81,9 @@ export default {
     height: 360px !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 530px) {
     .slider {
-        height: 200px !important;
+        height: 500px !important;
     }
 }
 
@@ -130,19 +131,28 @@ export default {
         .carousel-items {
             width: 500px !important;
         }
+
     }
 
     @media (max-width: 530px) {
         .carousel-items {
-            width: 350px !important;
+            width: auto !important;
+
+            h3 {
+                width: 350px !important;
+            }
+        }
+
+        .slider-row{
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slider-image {
+            width:60% !important;
         }
     }
 
-    @media (max-width: 385px) {
-        .carousel-items {
-            width: 300px !important;
-        }
-    }
 }
 </style>
 

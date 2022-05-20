@@ -1,5 +1,5 @@
 <template>
-    <v-container class="section-activity">
+    <v-container class="section-activity" v-if="activitiesList.length !== 0">
 <!--        <BlocActivity-->
 <!--            v-for="activity in activitiesList"-->
 <!--            :key="activity.id"-->

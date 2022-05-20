@@ -1,5 +1,5 @@
 <template>
-    <v-container class="section-team" itemscope itemtype="https://schema.org/Organization" itemprop="memberOf">
+    <v-container class="section-team" itemscope itemtype="https://schema.org/Organization" itemprop="memberOf" v-if="teamsList.length !== 0">
         <BlocTeam
             v-for="team in teamsList"
             :key="team.id"

@@ -1,5 +1,5 @@
 <template>
-    <v-container class="section-categories my-6">
+    <v-container class="section-categories my-6" v-if="categories.length !== 0">
         <SectionSubTitle Title="Nos principales catégories produits"/>
         <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
     </v-container>

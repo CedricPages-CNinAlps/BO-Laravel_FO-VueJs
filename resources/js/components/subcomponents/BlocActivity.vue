@@ -8,6 +8,7 @@
 
                         <v-card
                             class="mx-auto card-global"
+                            elevation="8"
                         >
                             <v-img class="white--text align-end" max-height="200px"
                                    :src="activity.img"
@@ -42,6 +43,7 @@
 
                         <v-expand-transition>
                             <v-card
+                                elevation="8"
                                 v-if="reveal"
                                 class="transition-fast-in-fast-out v-card--reveal sub-card"
                             >
