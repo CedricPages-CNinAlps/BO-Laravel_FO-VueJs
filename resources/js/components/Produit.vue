@@ -4,7 +4,7 @@
                           :productBrand="selectProduct[0].brand"/>
         <v-container class="mx-auto productID" max-width="1200">
             <span itemprop="name" hidden>{{ selectProduct[0].name }}</span>
-            <h2 class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+            <div class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
                 <span itemprop="name" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <router-link
                     v-for="brand in brandsList"
@@ -25,7 +25,7 @@
                               v-html="'Marque '+selectProduct[0].brand"></span>
                     </span>
                 </router-link>
-            </h2>
+            </div>
 
             <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
             <!--                      background-color="#F04923" dense-->

@@ -20,11 +20,12 @@
                     </p>
                 </v-card-text>
             </v-img>
+<!--            @click.native="$scrollToTop"-->
             <v-fade-transition>
                 <router-link
                     itemprop="potentialAction"
                     class="detail"
-                    @click.native="$scrollToTop"
+
                     :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">
                     <v-overlay
                         v-if="hover"
