@@ -83,7 +83,9 @@
 
         <v-container>
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
-                <v-btn class="white--text" color="#079e39">Retour aux marques</v-btn>
+<!--                class="white&#45;&#45;text"-->
+                <v-btn text rounded elevation="1"
+                       color="#079e39">Retour aux marques</v-btn>
             </router-link>
 
 

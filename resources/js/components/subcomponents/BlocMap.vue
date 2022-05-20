@@ -22,8 +22,8 @@
                         </address>
                         <v-card-actions class="button-contact" itemprop="contactPoint">
                             <router-link class="detail" :to="{name: 'contact', params: {agenc: agency.name}}" @click.native="$scrollToTop">
-                                <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined
-                                       rounded>Nous contacter
+                                <v-btn class="btn-contact" color="#079e39" text rounded elevation="1">
+                                    Nous contacter
                                 </v-btn><br><br>
                             </router-link>
                         </v-card-actions>

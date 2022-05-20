@@ -1,7 +1,7 @@
 <template>
     <v-card class="my-5 team-bloc" elevation="8" itemprop="affiliation" itemscope itemtype="https://schema.org/affiliation">
         <v-img class="white--text align-end" height="250px" :src="img" :alt="alt"></v-img>
-        <v-card-text style="padding: unset !important;">
+        <v-card-title style="padding: unset !important; justify-content: center">
 <!--        <v-list>-->
 <!--            <v-list-item-title :class="'title title-team team-' + id" itemprop="name">-->
                 <h3 :class="'title title-team team-' + id" itemprop="name">{{ teamName }}</h3>
@@ -16,22 +16,24 @@
 <!--                </v-list-item-content>-->
 <!--            </v-list-item>-->
 <!--        </v-list>-->
-        </v-card-text>
+        </v-card-title>
 
         <v-card-actions style="justify-content: center; margin-bottom: 10px">
             <v-btn
+                text rounded
                 v-if="reveal === false"
                 color="#079e39"
                 @click="reveal = true"
-                elevation="2" outlined rounded
+                elevation="1"
             >
                 Découvrir les membres de l'équipe
             </v-btn>
             <v-btn
+                text rounded
                 v-else
                 color="#079e39"
                 @click="reveal = false"
-                elevation="2" outlined rounded
+                elevation="1"
             >
                 Fermer
             </v-btn>

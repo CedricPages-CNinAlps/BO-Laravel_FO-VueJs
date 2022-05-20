@@ -89,7 +89,7 @@ export default {
 .carousel {
     margin-top: 20px;
     margin-bottom: 20px;
-    height: 300px !important;
+    //height: 300px !important;
 
     .carousel-items {
         width: 1000px !important;

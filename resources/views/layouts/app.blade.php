@@ -336,6 +336,16 @@
                                     </li>
                                 @endif
 
+                                <!-- Nav Activity / Nos services -->
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('activity-manage') }}">
+                                        @svg('images/pictos/activities-manage.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Nos services') }}</div>
+                                    </a>
+                                </li>
+
+
                                 <!-- Nav Articles -->
                                 <li class="nav-item bg-lg PositionNav">
                                     <a class="nav-link menuPosition" aria-current="page"
@@ -378,15 +388,6 @@
                                        href="{{ route('chantiers-manage') }}">
                                         @svg('images/pictos/construction-sites-manage.svg', '')
                                         <div class="Account" style="padding: 4px">{{ __('Chantiers') }}</div>
-                                    </a>
-                                </li>
-
-                                <!-- Nav Activity -->
-                                <li class="nav-item bg-lg PositionNav">
-                                    <a class="nav-link menuPosition" aria-current="page"
-                                       href="{{ route('activity-manage') }}">
-                                        @svg('images/pictos/activities-manage.svg', '')
-                                        <div class="Account" style="padding: 4px">{{ __('Activités') }}</div>
                                     </a>
                                 </li>
 

@@ -30,6 +30,22 @@
                               style="height: 1000px; max-width: 1300px">{{ $newActivity['description'] }}</textarea>
                 </div>
 
+                <div class="col-sm-12">
+                    <h3>Lien de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $newActivity['img'] }}</p>
+                </div>
+
+
+                <div class="col-sm-6">
+                    <h3>Description de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $newActivity['alt'] }}</p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h3>Visuel</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $newActivity['img'] }}">
+                </div>
+
             </div>
 
             <hr class="my-5">

@@ -47,6 +47,34 @@
                                       value="{{$editActivity['description']}}" required
                                       style="height: 350px">{{$editActivity['description']}}</textarea>
                         </div>
+
+                        <div class="col-sm-6">
+                            <h5>Lien de l'image</h5>
+                            {{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
+                            {{--                                 value="{{$editJumbotron['img']}}" required></x-input>--}}
+                            <x-input type="text" class="form-control" name="img"
+                                     placeholder="URL image extérieure au site"
+                                     list="imageList" value="{{$editActivity['img']}}"
+                                     required>{{$editActivity['img']}}</x-input>
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && ($directory == "activities" || $directory == "other"))
+                                            <option
+                                                value="{{$image['path']}}">
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h5>Description de l'image</h5>
+                            <x-input type="text" class="form-control" name="alt" placeholder="Description"
+                                     value="{{$editActivity['alt']}}" required></x-input>
+                        </div>
                     </div>
 
                     <hr class="my-5">

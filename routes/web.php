@@ -134,7 +134,9 @@ Route::prefix('bo-groupe-mo')
                     ->name('activity-manage');
                 Route::get('add', [ActivityController::class, 'create'])
                     ->name('add-activity');
-                Route::post('add/{activity}', [ActivityController::class, 'show'])
+//                Route::post('add/{activity}', [ActivityController::class, 'show'])
+//                    ->name('added-activity');
+                Route::post('add', [ActivityController::class, 'added'])
                     ->name('added-activity');
                 Route::get('edit/{id}', [ActivityController::class, 'edit'])
                     ->name('edit-activity');

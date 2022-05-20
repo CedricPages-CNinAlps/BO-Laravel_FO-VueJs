@@ -39,6 +39,22 @@
                     <textarea class="up rounded-md shadow-md" id="preview" style="height: 1000px; max-width: 1300px">{{ $updateActivity['description'] }}</textarea>
                 </div>
 
+                <div class="col-sm-12">
+                    <h3>Lien de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateActivity['img'] }}</p>
+                </div>
+
+
+                <div class="col-sm-6">
+                    <h3>Description de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateActivity['alt'] }}</p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h3>Visuel</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $updateActivity['img'] }}">
+                </div>
+
             </div>
 
             @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))

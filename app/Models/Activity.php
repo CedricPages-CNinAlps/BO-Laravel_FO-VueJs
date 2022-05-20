@@ -16,8 +16,10 @@ class Activity extends Model
     public static function draft()
     {
         return self::firstOrCreate([
-            'name' => '',
-            'description' => '',
+//            'name' => '',
+//            'description' => '',
+//            'img' => '',
+//            'alt' => '',
         ]);
     }
 

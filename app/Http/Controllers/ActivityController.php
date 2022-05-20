@@ -3,15 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\Activity;
+use App\Models\Picture;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ActivityController extends Controller
 {
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $activityAdd = Activity::draft();
-        return view('contents.activity.addActivity', compact('activityAdd'));
+//        $activityAdd = Activity::draft();
+        $images = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
+
+//        return view('contents.activity.addActivity', compact('activityAdd', 'images', 'directories'));
+        return view('contents.activity.addActivity', compact('images', 'directories'));
     }
 
     // Méthode de confirmation de suppression
@@ -27,8 +34,11 @@ class ActivityController extends Controller
     public function edit($id)
     {
         $editActivity = Activity::find($id);
+        $images = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
 
-        return view('contents.activity.editActivity', compact('editActivity'));
+        return view('contents.activity.editActivity', compact('editActivity', 'images', 'directories'));
     }
 
     // Méthode pour appeler la page de vue du lecteur
@@ -67,10 +77,24 @@ class ActivityController extends Controller
 
     }
 
+    public function added(Request $request)
+    {
+        $newActivity = new Activity();
+        $newActivity->name = $request->input('name');
+        $newActivity->description = $request->input('description');
+        $newActivity->img = $request->input('img');
+        $newActivity->alt = $request->input('alt');
+        $newActivity->save();
+
+        return view('contents.activity.addedActivity', compact('newActivity'));
+    }
+
     // Méthode montrant l'ajout
     public function show(Request $request, Activity $activity)
     {
         $activity->update($request->except(['_token']));
+//        $newActivity->img = $request->input('img');
+//        $newActivity->alt = $request->input('alt');
         return redirect()->route('activity-manage');
     }
 
@@ -80,6 +104,8 @@ class ActivityController extends Controller
         $updateActivity = Activity::find($id);
         $updateActivity->name = $request->input('name');
         $updateActivity->description = $request->input('description');
+        $updateActivity->img = $request->input('img');
+        $updateActivity->alt = $request->input('alt');
         $updateActivity->save();
 
         return view('contents.activity.editedActivity', compact('updateActivity'));

@@ -34,14 +34,15 @@
             <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}"
                          @click.native="$scrollToTop">
                 <v-btn class="btn-contact" color="#079e39"
-                       elevation="2" large dark outlined rounded
+                       text rounded elevation="1"
                 >Nous contacter
                 </v-btn>
             </router-link>
         </v-card-actions>
 
         <a v-if="agencyName === 'CMO'" class="likeFB" href="https://www.facebook.com/cmo38" target="_blank">
-            <v-btn class="btn-contact" color="#5e91ff" elevation="2" large dark outlined rounded>
+            <v-btn class="btn-contact" text rounded elevation="1" color="#5e91ff">
+                <!-- CODE HISTORIQUE => elevation="2" large dark outlined rounded -->
                 <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1501.7 1504.4" width="30"
                      height="30">
                     <title>Like CMO</title>
@@ -54,7 +55,7 @@
         </a>
         <a v-else-if="agencyName === 'DMO'" class="likeFB"
            href="https://www.facebook.com/DistributionMaterielOutillage73" target="_blank">
-            <v-btn class="btn-contact" color="#5e91ff" elevation="2" large dark outlined rounded>
+            <v-btn class="btn-contact" text rounded elevation="1" color="#5e91ff">
                 <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1501.7 1504.4" width="30"
                      height="30">
                     <title>Like CMO</title>
@@ -66,7 +67,7 @@
             </v-btn>
         </a>
         <a v-else class="likeFB" href="https://www.facebook.com/EquipementMaterielOutillage38" target="_blank">
-            <v-btn class="btn-contact" color="#5e91ff" elevation="2" large dark outlined rounded>
+            <v-btn class="btn-contact" text rounded elevation="1" color="#5e91ff">
                 <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1501.7 1504.4" width="30"
                      height="30">
                     <title>Like CMO</title>
