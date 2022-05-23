@@ -84,6 +84,7 @@ export default {
 @media (max-width: 530px) {
     .slider {
         height: 500px !important;
+        width: auto ;
     }
 }
 
@@ -91,6 +92,7 @@ export default {
     margin-top: 20px;
     margin-bottom: 20px;
     //height: 300px !important;
+    width: auto ;
 
     .carousel-items {
         width: 1000px !important;
@@ -136,7 +138,7 @@ export default {
 
     @media (max-width: 530px) {
         .carousel-items {
-            width: auto !important;
+            width: 100% !important;
 
             h3 {
                 width: 350px !important;
@@ -146,10 +148,11 @@ export default {
         .slider-row{
             flex-direction: column;
             justify-content: center;
+            width: 400px !important;
         }
 
         .slider-image {
-            width:60% !important;
+            width:50% !important;
         }
     }
 
