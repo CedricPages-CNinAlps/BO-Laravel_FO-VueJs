@@ -1,6 +1,7 @@
 <template>
     <div id="groupe">
         <SectionJumbotron :idPage="idPage"/>
+        <BlocCounter/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionTeam/>
         <SectionContent :idPage="idPage" position="center"/>
@@ -19,10 +20,12 @@ import SectionActivity from "./sections/SectionActivity";
 import SectionAgency from "./sections/SectionAgency";
 import SectionContent from "./sections/SectionContent";
 import SectionPillars from "./sections/SectionPillars";
+import BlocCounter from "./subcomponents/BlocCounter";
 
 export default {
     name: 'Groupe',
     components: {
+        BlocCounter,
         SectionPillars,
         SectionContent,
         SectionAgency,
