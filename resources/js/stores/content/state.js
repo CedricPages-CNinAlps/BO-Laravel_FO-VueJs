@@ -8,5 +8,6 @@ export default {
     contentsList: [],
     productsList: [],
     brandsList: [],
-    servicesContactsList: []
+    servicesContactsList: [],
+    pillarsList : [],
 }

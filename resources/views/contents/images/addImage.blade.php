@@ -36,39 +36,45 @@
                                     value="{{$directory}}">
                                     {{--                                {{ ucfirst($directory)}}--}}
                                     @switch(ucfirst($directory))
+                                        @case('Activities')
+                                            Activités/Services
+                                            @break
                                         @case('Agencies')
-                                        Agences
-                                        @break
-                                        @case('Employees')
-                                        Employés
-                                        @break
-                                        @case('Jumbotrons')
-                                        Jumbotrons
-                                        @break
-                                        @case('Logos')
-                                        Logos
-                                        @break
-                                        @case('Networks')
-                                        Réseaux sociaux
-                                        @break
-                                        @case('Other')
-                                        Autres
-                                        @break
-                                        @case('Post-articles')
-                                        Images en-tête articles
-                                        @break
-                                        @case('Products')
-                                        Produits
-                                        @break
-                                        @case('Teams')
-                                        Equipes
-                                        @break
+                                            Agences
+                                            @break
                                         @case('Brands')
-                                        Marques
-                                        @break
+                                            Marques
+                                            @break
+                                        @case('Employees')
+                                            Employés
+                                            @break
+                                        @case('Jumbotrons')
+                                            Jumbotrons
+                                            @break
+                                        @case('Logos')
+                                            Logos
+                                            @break
+                                        @case('Networks')
+                                            Réseaux sociaux
+                                            @break
+                                        @case('Other')
+                                            Autres
+                                            @break
+                                        @case('Pillars')
+                                            Piliers
+                                            @break
+                                        @case('Post-articles')
+                                            Images en-tête articles
+                                            @break
+                                        @case('Products')
+                                            Produits
+                                            @break
+                                        @case('Teams')
+                                            Equipes
+                                            @break
                                         @case('Qrcode')
-                                        QR-Codes
-                                        @break
+                                            QR-Codes
+                                            @break
                                     @endswitch
                                 </option>
                             @endforeach
@@ -98,7 +104,8 @@
                             <br><a class="btn btn-warning my-2 add" role="button" type="button"
                                    href="https://compressjpeg.com/" target="_blank">Outil de compression d'image (1)</a>
                             <a class="btn btn-warning my-2 add" role="button" type="button" target="_blank"
-                               href="https://www.websiteplanet.com/fr/webtools/imagecompressor/#:~:text=Le%20Compresseur%20PNG%2FJPG%20est,cela%20affecte%20%C3%A9galement%20la%20qualit%C3%A9.">Outil de compression d'image (2)</a>
+                               href="https://www.websiteplanet.com/fr/webtools/imagecompressor/#:~:text=Le%20Compresseur%20PNG%2FJPG%20est,cela%20affecte%20%C3%A9galement%20la%20qualit%C3%A9.">Outil
+                                de compression d'image (2)</a>
                             <x-input type="file" name="image" class="form-control" placeholder="image"/>
                         </div>
                         <div class="form-group flex justify-content-center">

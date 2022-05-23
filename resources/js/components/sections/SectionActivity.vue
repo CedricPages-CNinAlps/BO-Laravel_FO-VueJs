@@ -1,5 +1,7 @@
 <template>
-    <v-container class="section-activity" v-if="activitiesList.length !== 0">
+    <div v-if="activitiesList.length !== 0">
+        <SectionSubTitle Title="Nos services"/>
+        <v-container class="section-activity">
 <!--        <BlocActivity-->
 <!--            v-for="activity in activitiesList"-->
 <!--            :key="activity.id"-->
@@ -12,15 +14,17 @@
             :activity="activity"
         />
     </v-container>
+    </div>
 </template>
 
 <script>
 import store from "../../stores/app"
+import SectionSubTitle from "./SectionSubTitle";
 import BlocActivity from "../subcomponents/BlocActivity"
 
 export default {
     name: "SectionActivity",
-    components: {BlocActivity},
+    components: {SectionSubTitle, BlocActivity},
     computed: {
         activitiesList() {
             return store.getters['content/activitiesList']

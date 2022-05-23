@@ -62,6 +62,7 @@ export default {
             brandsList: false,
             servicesContactsList: false,
             limitsList: false,
+            pillarsList: false,
         },
     }),
     components: {
@@ -139,6 +140,10 @@ export default {
             store.dispatch('content/storeServicesContactsList', servicesContactsList)
             this.ready.servicesContactsList = true
         },
+        storePillarsList(pillarsList) {
+            store.dispatch('content/storePillarsList', pillarsList)
+            this.ready.pillarsList = true
+        },
         isFullLoaded() {
             this.nbr.loaded = Object.values(this.ready).reduce((a, item) => a + item, 0)
 
@@ -166,26 +171,26 @@ export default {
 
             axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
             axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
-
-            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
-            axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
-            axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
             axios.get(this.api_uri + 'limitsList').then(response => this.storeLimitsList(response.data))
+            axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
+            axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
 
-            await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
-            await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+            axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
+            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
+            axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
 
-            await axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
-            await axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
+            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
+            axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
+            axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
 
-            await axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
-            await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
-            await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
+            axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
+            axios.get(this.api_uri + 'pillarsList').then(response => this.storePillarsList(response.data))
+            axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
+            axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
 
-            await axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
+            axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
 
-            await axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+            axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
         },
 }
 </script>
@@ -327,6 +332,10 @@ h3 {
     padding-top: 8px !important;
     padding-bottom: 8px !important;
     word-break: break-word !important;
+}
+
+div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
+    color: white;
 }
 
 @media (max-width: 1268px) {

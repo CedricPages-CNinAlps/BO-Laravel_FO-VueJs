@@ -13,6 +13,7 @@
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
+    <script src="http://localhost:8098"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>
     <script type="text/javascript">
         tarteaucitron.init({

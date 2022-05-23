@@ -4,7 +4,8 @@
         <SectionContent :idPage="idPage" position="top"/>
         <SectionTeam/>
         <SectionContent :idPage="idPage" position="center"/>
-        <SectionActivity/>
+        <SectionPillars style="background-color: #EEF1F1"/>
+        <SectionActivity  style="background-color: #EEF1F1"/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionAgency/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
@@ -17,10 +18,12 @@ import SectionTeam from "./sections/SectionTeam";
 import SectionActivity from "./sections/SectionActivity";
 import SectionAgency from "./sections/SectionAgency";
 import SectionContent from "./sections/SectionContent";
+import SectionPillars from "./sections/SectionPillars";
 
 export default {
     name: 'Groupe',
     components: {
+        SectionPillars,
         SectionContent,
         SectionAgency,
         SectionActivity,

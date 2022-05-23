@@ -26,6 +26,10 @@
             margin-right: 100px;
         }
 
+        .headdeconnexion{
+            margin-left: 100px;
+        }
+
         .boGroupe{
             padding-right: 100px;
             padding-left: 100px;
@@ -178,6 +182,10 @@
                 margin-right: 20px;
             }
 
+            .headdeconnexion{
+                margin-left: 20px;
+            }
+
             .boGroupe{
                 padding-right: 20px;
                 padding-left: 20px;
@@ -223,7 +231,7 @@
 
             .deco {
                 display: flex;
-                flex-direction: row;
+                flex-direction: column;
                 margin-top: 10px;
             }
 
@@ -336,6 +344,15 @@
                                     </li>
                                 @endif
 
+                                <!-- Nav Pillars / Nos piliers -->
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('pillars-manage') }}">
+                                        @svg('images/pictos/pillars-manage.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Nos piliers') }}</div>
+                                    </a>
+                                </li>
+
                                 <!-- Nav Activity / Nos services -->
                                 <li class="nav-item bg-lg PositionNav">
                                     <a class="nav-link menuPosition" aria-current="page"
@@ -344,7 +361,6 @@
                                         <div class="Account" style="padding: 4px">{{ __('Nos services') }}</div>
                                     </a>
                                 </li>
-
 
                                 <!-- Nav Articles -->
                                 <li class="nav-item bg-lg PositionNav">
@@ -462,21 +478,21 @@
                                     </div>
                                 </li>
 
-                                <li class="nav-item bg-lg">
-                                    <!-- Authentication -->
-                                    <form method="POST" action="{{ route('logout') }}">
-                                        @csrf
-                                        <a class="deco" :href="route('logout')"
-                                           onclick="event.preventDefault();
-                                                             this.closest('form').submit();">
-                                            @svg('images/pictos/exit-to-app.svg', '')
-                                            <div class="deconnexion">
-                                                <p id="user">{{ Auth::user()->name }}</p>
-                                                {{ __('Déconnexion') }}
-                                            </div>
-                                        </a>
-                                    </form>
-                                </li>
+{{--                                <li class="nav-item bg-lg">--}}
+{{--                                    <!-- Authentication -->--}}
+{{--                                    <form method="POST" action="{{ route('logout') }}">--}}
+{{--                                        @csrf--}}
+{{--                                        <a class="deco" :href="route('logout')"--}}
+{{--                                           onclick="event.preventDefault();--}}
+{{--                                                             this.closest('form').submit();">--}}
+{{--                                            @svg('images/pictos/exit-to-app.svg', '')--}}
+{{--                                            <div class="deconnexion">--}}
+{{--                                                <p id="user">{{ Auth::user()->name }}</p>--}}
+{{--                                                {{ __('Déconnexion') }}--}}
+{{--                                            </div>--}}
+{{--                                        </a>--}}
+{{--                                    </form>--}}
+{{--                                </li>--}}
                             </ul>
                         </div>
                     </div>

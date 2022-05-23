@@ -154,7 +154,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 .v-footer {
     display: flex;
     align-items: flex-start;
