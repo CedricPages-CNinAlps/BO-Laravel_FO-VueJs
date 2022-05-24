@@ -38,6 +38,19 @@
 
         <hr class="my-5">
 
+        <h2 class="font-semibold text-l text-gray-800 leading-tight">
+            Informations complémentaires
+        </h2>
+
+        <div class="row g-3">
+            <div class="col-sm-12">
+                <h3>Nom de l'activité pour la homepage</h3>
+                <p class="up rounded-md shadow-md">{{ $showActivity['homeName'] }}</p>
+            </div>
+        </div>
+
+        <hr class="my-5">
+
         <div class="row g-3">
             <div class="col-sm-12">
                 <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"

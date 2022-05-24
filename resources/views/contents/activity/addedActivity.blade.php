@@ -50,6 +50,42 @@
 
             <hr class="my-5">
 
+            <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                Informations générales
+            </h2>
+
+            <div class="row g-3">
+                @if($newActivity['homeName'] !== null)
+                    <div class="col-sm-12">
+                        <h3>Nom de l'activité pour la home page</h3>
+                        <p class="up rounded-md shadow-md">{{ $newActivity['homeName'] }}</p>
+                    </div>
+                @endif
+
+                @if($newActivity['homeImg'] !== null)
+                    <div class="col-sm-12">
+                        <h3>Lien de l'image pour la home page</h3>
+                        <p class="up rounded-md shadow-md">{{ $newActivity['homeImg'] }}</p>
+                    </div>
+                @endif
+
+                @if($newActivity['homeAlt'] !== null)
+                    <div class="col-sm-6">
+                        <h3>Description de l'image pour la home page</h3>
+                        <p class="up rounded-md shadow-md">{{ $newActivity['homeAlt'] }}</p>
+                    </div>
+                @endif
+
+                @if($newActivity['homeImg'] !== null)
+                    <div class="col-sm-6">
+                        <h3>Visuel pour la home page</h3>
+                        <img class="up rounded-md shadow-md" src="{{ $newActivity['homeImg'] }}">
+                    </div>
+                @endif
+            </div>
+
+            <hr class="my-5">
+
             <div class="row g-3">
                 <div class="col-sm-12">
                     <a class="comeback btn btn-primary" role="button" type="button"

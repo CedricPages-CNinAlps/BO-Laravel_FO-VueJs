@@ -67,6 +67,44 @@
 
                 <hr class="my-5">
 
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Informations complémentaires
+                </h2>
+                <div class="row g-3">
+                    <div class="col-sm-12">
+                        <x-label for="homeName" class="form-label">Nom de l'activité pour la homepage</x-label>
+                        <x-input type="text" class="form-control" name="homeName" placeholder="Nom de l'activité"></x-input>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="homeImg" class="form-label">Lien de l'image pour la homepage</x-label>
+                        <x-input type="text" class="form-control" name="homeImg"
+                                 placeholder="URL image extérieure au site"
+                                 list="imageList"></x-input>
+                        <datalist id="imageList" class="up rounded-md shadow-md">
+                            @foreach($directories as $directory)
+                                @foreach($images as $image)
+                                    @if (str_contains($image['path'], $directory) && ($directory == "activities" || $directory == "other"))
+                                        <option
+                                            value="{{$image['path']}}">
+                                            Nom : {{$image['name']}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </datalist>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <x-label for="homeAlt" class="form-label">Description de l'image pour la homepage</x-label>
+                        <x-input type="text" class="form-control" name="homeAlt" placeholder="Description"
+                                 ></x-input>
+                    </div>
+
+                </div>
+
+                <hr class="my-5">
+
                 <p class="validation"><strong>Pour confirmer la nouvelle activité, cliquez sur "Ajouter".</strong></p>
                 <x-button class="ml-3 btn-success" style="color: white">
                     {{ __('Ajouter') }}
