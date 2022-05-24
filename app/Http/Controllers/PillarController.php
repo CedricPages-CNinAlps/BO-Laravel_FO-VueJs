@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Picture;
+use App\Models\Pillar;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class PillarController extends Controller
+{
+    // Méthode pour appeler la page d'ajout
+    public function create()
+    {
+        $images = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
+
+        return view('contents.pillar.addPillar', compact('images', 'directories'));
+    }
+
+    // Méthode de confirmation de suppression
+    public function destroy($id)
+    {
+        $deletePillar = Pillar::find($id);
+        $deletePillar->delete();
+
+        return view('contents.pillar.PillarDelete', compact('id'));
+    }
+
+    // Méthode pour appeler la page d'édition
+    public function edit($id)
+    {
+        $editPillar = Pillar::find($id);
+        $images = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
+
+        return view('contents.pillar.editPillar', compact('editPillar', 'images', 'directories'));
+    }
+
+    // Méthode pour appeler la page de vue du lecteur
+    public function view($id)
+    {
+        $showPillar = Pillar::find($id);
+
+        return view('contents.pillar.showPillar', compact('showPillar'));
+    }
+
+    public function index()
+    {
+        $pillars = Pillar::all();
+
+        return response()->json($pillars);
+    }
+
+    // Méthode pour le back-office
+    public function managePillars(Request $request)
+    {
+        $query = $request->all();
+
+        $pillars = Pillar::orderBy('id', 'asc')
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('name', 'like', '%' . $queryName . '%');
+            })
+            ->when($request->queryDescription, function ($query, $queryDescription) {
+                return $query->where('description', 'like', '%' . $queryDescription . '%');
+            })
+            ->paginate(5);
+
+        $countPillars = Pillar::count();
+
+        return view('contents.pillar.managePillars', compact('pillars', 'query', 'countPillars'))
+            ->with('i', (request()->input('page', 1) - 1) * 5);
+
+    }
+
+    public function added(Request $request)
+    {
+        $newPillar = new Pillar();
+        $newPillar->name = $request->input('name');
+        $newPillar->description = $request->input('description');
+        $newPillar->img = $request->input('img');
+        $newPillar->alt = $request->input('alt');
+        $newPillar->save();
+
+        return view('contents.pillar.addedPillar', compact('newPillar'));
+    }
+
+    // Méthode montrant l'ajout
+    public function show(Request $request, Pillar $pillar)
+    {
+        $pillar->update($request->except(['_token']));
+        return redirect()->route('Pillars-manage');
+    }
+
+    // Méthode montrant la mise à jour
+    public function update(Request $request, $id)
+    {
+        $updatePillar = Pillar::find($id);
+        $updatePillar->name = $request->input('name');
+        $updatePillar->description = $request->input('description');
+        $updatePillar->img = $request->input('img');
+        $updatePillar->alt = $request->input('alt');
+        $updatePillar->save();
+
+        return view('contents.pillar.editedPillar', compact('updatePillar'));
+    }
+
+}

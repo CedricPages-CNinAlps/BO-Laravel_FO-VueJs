@@ -33,17 +33,32 @@ class PictureController extends Controller
         foreach ($directoriesList as $v) {
             $directories[$v] = ucfirst($v);
             switch ($directories[$v]) {
+                case 'Activities':
+                    $directories[$v] = 'Activités';
+                    break;
                 case 'Agencies':
                     $directories[$v] = 'Agences';
                     break;
+                case 'Brands':
+                    $directories[$v] = 'Marques';
+                    break;
                 case 'Employees':
                     $directories[$v] = 'Employés';
+                    break;
+                case 'Jumbotrons':
+                    $directories[$v] = 'Jumbotron, en-tête site';
+                    break;
+                case 'Logos':
+                    $directories[$v] = 'Logos';
                     break;
                 case 'Networks':
                     $directories[$v] = 'Réseaux sociaux';
                     break;
                 case 'Other':
                     $directories[$v] = 'Autres';
+                    break;
+                case 'Pillars':
+                    $directories[$v] = 'Piliers';
                     break;
                 case 'Post-articles':
                     $directories[$v] = 'Images en-tête articles';
@@ -53,9 +68,6 @@ class PictureController extends Controller
                     break;
                 case 'Teams':
                     $directories[$v] = 'Equipes';
-                    break;
-                case 'Brands':
-                    $directories[$v] = 'Marques';
                     break;
                 case 'Qrcode':
                     $directories[$v] = 'QR-Codes';
@@ -82,7 +94,7 @@ class PictureController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:2048',
         ]);
 
         $input = $request->all();

@@ -29,4 +29,7 @@ export default {
     storeBrandsList(store, brandsList) {
         store.commit('SET_BRANDS_LIST', brandsList)
     },
+    storePillarsList(store, pillarsList) {
+        store.commit('SET_PILLARS_LIST', pillarsList)
+    },
 }

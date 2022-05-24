@@ -34,11 +34,11 @@ export default {
     background-position: top;
     padding-bottom: 40px;
     //height: 450px;
-    height: 800px;
+    height: 280px;
 
     .img {
         //max-height: 450px;
-        max-height: 800px;
+        max-height: 280px;
     }
 
     .contentJumbotron {
@@ -48,7 +48,7 @@ export default {
         justify-content: flex-end;
         margin-right: 60px;
         padding: 10px;*/
-        margin-bottom: 25px;
+        //margin-bottom: 25px;
         color: white;
     }
 
@@ -58,14 +58,25 @@ export default {
     }
 }
 
+@media (max-width: 1699px) {
+    .jumbotron-style {
+        height: 280px !important;
+        background-size: 100%;
+    }
+
+    .img {
+        height: 280px !important;
+    }
+}
+
     @media (max-width: 960px) {
         .jumbotron-style {
-            height: 300px !important;
+            height: 180px !important;
             background-size: 100%;
         }
 
         .img {
-            height: 280px !important;
+            height: 180px !important;
         }
     }
 

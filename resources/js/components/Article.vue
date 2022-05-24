@@ -5,13 +5,13 @@
 
         <v-container class="article">
             <router-link @click.native="$scrollToTop" class="detail" to="/actualites">
-                <v-btn class="white--text" color="#079e39">Retour à notre actualité</v-btn>
+                <v-btn text rounded elevation="1" color="#079e39">Retour à notre actualité</v-btn>
             </router-link>
 
             <section class="content-article" v-html="selectArticle[0].content" itemprop="text"></section>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/actualites">
-                <v-btn class="white--text" color="#079e39">Retour à notre actualité</v-btn>
+                <v-btn text rounded elevation="1" color="#079e39">Retour à notre actualité</v-btn>
             </router-link>
         </v-container>
     </div>

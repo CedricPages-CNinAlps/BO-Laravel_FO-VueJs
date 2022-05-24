@@ -1,5 +1,5 @@
 <template>
-    <div class="section-agencies" itemscope itemtype="https://schema.org/Organization">
+    <div class="section-agencies" itemscope itemtype="https://schema.org/Organization" v-if="agencesList.length !== 0">
         <SectionSubTitle v-if="pathname !== '/le-groupe'" Title="3 AGENCES EN RHÔNE-ALPES"/>
         <v-container itemprop="branchOf" class="section-agency">
             <BlocAgence
@@ -38,11 +38,11 @@ export default {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
-@media (max-width: 1264px) {
-    .section-agency {
-        justify-content: space-around
-    }
-}
+/*@media (max-width: 1264px) {*/
+/*    .section-agency {*/
+/*        justify-content: space-around*/
+/*    }*/
+/*}*/
 </style>

@@ -4,7 +4,7 @@
                           :productBrand="selectProduct[0].brand"/>
         <v-container class="mx-auto productID" max-width="1200">
             <span itemprop="name" hidden>{{ selectProduct[0].name }}</span>
-            <h3 class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+            <div class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
                 <span itemprop="name" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <router-link
                     v-for="brand in brandsList"
@@ -18,20 +18,22 @@
                     <span itemprop="url">
                     <v-img
                         itemprop="logo"
-                        v-if="brand.name === selectProduct[0].brand"
+                        v-if="brand.name === selectProduct[0].brand && brand.src !== null"
                         center contain width="150" height="100" :src="brand.src"
                         :alt="'Logo marque ' + brand.alt"></v-img>
+                        <span v-else-if="brand.name === selectProduct[0].brand"
+                              v-html="'Marque '+selectProduct[0].brand"></span>
                     </span>
                 </router-link>
-            </h3>
+            </div>
 
-                <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
-                <!--                      background-color="#F04923" dense-->
-                <!--                      half-increments readonly size="30"></v-rating>-->
+            <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
+            <!--                      background-color="#F04923" dense-->
+            <!--                      half-increments readonly size="30"></v-rating>-->
 
-            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
-                <v-btn class="white--text" color="#079e39">Retour au catalogue</v-btn>
-            </router-link>
+            <!--            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">-->
+            <!--                <v-btn class="white&#45;&#45;text" color="#079e39">Retour au catalogue</v-btn>-->
+            <!--            </router-link>-->
 
             <v-row no-gutters>
                 <v-col cols="12" sm="6" class="my-4" style="width: 650px">
@@ -94,12 +96,20 @@
                         <!--                        <h4 class="my-3"><span itemprop="award" v-show="selectProduct[0].price !== null">A partir de {{ selectProduct[0].price }} €ht</span></h4>-->
 
                         <div v-show="selectProduct[0].pdf !== null"
-                             style="display: flex;justify-content: center; margin-top: 10px">
-                            <v-chip color="#079e39" outlined>
+                             style="display: flex;justify-content: center; margin-top: 20px">
+                            <v-btn color="#079e39" rounded text large>
                             <span itemprop="potentialAction">
                                 <a :href="selectProduct[0].pdf" target="_blank"
-                                   style="color:#079e39 !important; text-decoration: none">Fiche fournisseur</a></span>
-                            </v-chip>
+                                   style="color:#079e39 !important; text-decoration: none">
+                                    <v-icon
+                                        color="#079e39"
+                                        class="pr-5"
+                                        large
+                                    >mdi-file-document</v-icon>
+                                    Fiche fournisseur</a>
+                            </span>
+                                <!--                                mdi-file-document-->
+                            </v-btn>
                         </div>
 
                     </v-card-text>
@@ -151,7 +161,7 @@
             </div>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
-                <v-btn class="white--text" color="#079e39">Retour au catalogue</v-btn>
+                <v-btn text rounded elevation="1" color="#079e39">Retour au catalogue</v-btn>
             </router-link>
         </v-container>
     </div>

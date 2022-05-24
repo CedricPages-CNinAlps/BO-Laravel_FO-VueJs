@@ -40,7 +40,7 @@
                             <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>
                             <x-input type="text" class="form-control" name="src"
                                      placeholder="URL image extérieure au site"
-                                     list="imageList" required></x-input>
+                                     list="imageList"></x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
                                 @foreach($directories as $directory)
                                     @foreach($images as $image)
