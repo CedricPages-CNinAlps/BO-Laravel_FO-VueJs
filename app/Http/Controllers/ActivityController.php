@@ -84,6 +84,9 @@ class ActivityController extends Controller
         $newActivity->description = $request->input('description');
         $newActivity->img = $request->input('img');
         $newActivity->alt = $request->input('alt');
+        $newActivity->homeName = $request->input('homeName');
+        $newActivity->homeImg = $request->input('homeImg');
+        $newActivity->homeAlt = $request->input('homeAlt');
         $newActivity->save();
 
         return view('contents.activity.addedActivity', compact('newActivity'));
@@ -106,6 +109,9 @@ class ActivityController extends Controller
         $updateActivity->description = $request->input('description');
         $updateActivity->img = $request->input('img');
         $updateActivity->alt = $request->input('alt');
+        $updateActivity->homeName = $request->input('homeName');
+        $updateActivity->homeImg = $request->input('homeImg');
+        $updateActivity->homeAlt = $request->input('homeAlt');
         $updateActivity->save();
 
         return view('contents.activity.editedActivity', compact('updateActivity'));

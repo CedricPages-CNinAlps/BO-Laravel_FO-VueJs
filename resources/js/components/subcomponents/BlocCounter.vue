@@ -7,11 +7,26 @@
                 elevation="0"
             >
                 <v-img contain max-height="150px"
+                       src="/images/import/other/20220520100845.jpg"
+                       alt="Retrouver nous dans nos 3 magasins"
+                ></v-img>
+                <v-card-title align="center" style="padding: unset !important;">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
+                        {{ valueTer }} agences
+                    </h3>
+                </v-card-title>
+            </v-card>
+
+            <v-card
+                class="mx-auto card-global"
+                elevation="0"
+            >
+                <v-img contain max-height="150px"
                        src="/images/import/other/20220520100812.jpg"
                        alt="Nos clients partagent 30000 cafés avec nous"
                 ></v-img>
                 <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
                         {{ valuePrim }} cafés
                     </h3>
                 </v-card-title>
@@ -26,23 +41,8 @@
                        alt="Retrouver nos 8000 références dans nos magasins"
                 ></v-img>
                 <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
                         {{ valueBis }} références
-                    </h3>
-                </v-card-title>
-            </v-card>
-
-            <v-card
-                class="mx-auto card-global"
-                elevation="0"
-            >
-                <v-img contain max-height="150px"
-                       src="/images/import/other/20220520100845.jpg"
-                       alt="Retrouver nous dans nos 3 magasins"
-                ></v-img>
-                <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39">
-                        {{ valueTer }} agences
                     </h3>
                 </v-card-title>
             </v-card>
@@ -77,36 +77,35 @@ export default {
         return {
             // compteurs: [
             //     {
+            //         name: 'Magasins',
+            //         finalValue: 3,
+            //         increment: 1,
+            //         msTime: 800,
+            //         img: '/images/import/other/20220520100845.jpg',
+            //         alt: 'Retrouver nous dans nos 3 magasins'
+            //     },
+            //     {
             //         name: 'Cafés',
             //         finalValue: 30000,
             //         increment: 99,
-            //         msTime: 50,
+            //         msTime: 5,
             //         img: '/images/import/other/20220520100812.jpg',
             //         alt: 'Nos clients partagent 30000 cafés avec nous'
             //     },
             //     {
             //         name: 'Références',
             //         finalValue: 15000,
-            //         increment: 99,
-            //         msTime: 100,
+            //         increment: 49,
+            //         msTime: 5,
             //         img: '/images/import/other/20220520100914.jpg',
             //         alt: 'Retrouver nos 8000 références dans nos magasins'
             //     },
-            //     {
-            //         name: 'Magasins',
-            //         finalValue: 3,
-            //         increment: 1,
-            //         msTime: 1000,
-            //         img: '/images/import/other/20220520100845.jpg',
-            //         alt: 'Retrouver nous dans nos 3 magasins'
-            //     },
             // ],
             // startValue: 0,
-            interval: {},
+            // interval: {},
             intervalPrim: {},
             intervalBis: {},
             intervalTer: {},
-            // value: 0,
             valuePrim: 0,
             valueBis: 0,
             valueTer: 0,
@@ -129,21 +128,21 @@ export default {
             }
             this.valuePrim += 99
 
-        }, 25)
+        }, 5)
 
         this.intervalBis = setInterval(() => {
             if (this.valueBis >= 15000) {
                 return (this.valueBis = 15000)
             }
             this.valueBis += 49
-        }, 25)
+        }, 5)
 
         this.intervalTer = setInterval(() => {
             if (this.valueTer === 3) {
                 return (this.valueTer = 3)
             }
             this.valueTer += 1
-        }, 2000)
+        }, 800)
     },
 }
 </script>

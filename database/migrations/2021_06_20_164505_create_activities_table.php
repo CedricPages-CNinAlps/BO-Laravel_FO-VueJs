@@ -29,6 +29,9 @@ class CreateActivitiesTable extends Migration
             $table->longText('description');
             $table->string('img');
             $table->string('alt');
+            $table->string('homeName', 255)->nullable();
+            $table->string('homeImg')->nullable();
+            $table->string('homeAlt')->nullable();
             $table->timestamps();
         });
     }

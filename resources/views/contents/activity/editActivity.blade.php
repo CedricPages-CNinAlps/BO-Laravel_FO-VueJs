@@ -79,6 +79,46 @@
 
                     <hr class="my-5">
 
+                    <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                        Informations complémentaires
+                    </h2>
+
+                    <div class="row g-3">
+                        <div class="col-sm-12">
+                            <h5>Nom de l'activité pour la home page</h5>
+                            <x-input type="text" class="form-control" name="homeName" placeholder="Nom de l'activité"
+                                     value="{{$editActivity['homeName']}}"></x-input>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h5>Lien de l'image pour la home page</h5>
+                            <x-input type="text" class="form-control" name="homeImg"
+                                     placeholder="URL image extérieure au site"
+                                     list="imageList" value="{{$editActivity['homeImg']}}">
+                                {{$editActivity['homeImg']}}</x-input>
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && ($directory == "activities" || $directory == "other"))
+                                            <option
+                                                value="{{$image['path']}}">
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h5>Description de l'image pour la home page</h5>
+                            <x-input type="text" class="form-control" name="homeAlt" placeholder="Description"
+                                     value="{{$editActivity['homeAlt']}}"></x-input>
+                        </div>
+                    </div>
+
+                    <hr class="my-5">
+
                     <p class="validation"><strong>Après tous changements</strong> dans les champs
                         d'informations,<strong>cliquez
                             sur

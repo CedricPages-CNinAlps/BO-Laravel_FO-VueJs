@@ -248,6 +248,7 @@ video {
     display: flex;
     justify-content: center;
     padding: 20px;
+    pointer-events: none
 }
 
 table > tbody > tr > td > p {
@@ -257,6 +258,7 @@ table > tbody > tr > td > p {
 table > tbody > tr > td > img {
     display: initial !important;
     padding: 20px;
+    pointer-events: none
 }
 
 table > tbody > tr > td > a > img {
@@ -264,6 +266,7 @@ table > tbody > tr > td > a > img {
     margin-right: auto;
     margin-left: auto;
     max-width: 100%;
+    pointer-events: none
 }
 
 /*.ResponsiveTableCenter, .ResponsiveTableLeft, .ResponsiveTableRight {

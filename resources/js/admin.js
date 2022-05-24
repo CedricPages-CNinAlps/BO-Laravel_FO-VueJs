@@ -25,7 +25,9 @@ Vue.use(VueRouter)
 Vue.use(Vuex)
 Vue.use(Vuetify)
 Vue.use(VueMeta)
+document.oncontextmenu = document.body.oncontextmenu = function() {return false;}
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
+Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
 
 const router = new VueRouter({
     mode: 'history',

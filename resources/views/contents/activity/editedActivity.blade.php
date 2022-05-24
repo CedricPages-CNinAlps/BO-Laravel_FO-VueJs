@@ -57,6 +57,40 @@
 
             </div>
 
+            <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                Informations complémentaires
+            </h2>
+
+            <div class="row g-3">
+                @if($updateActivity['homeName'] !== null)
+                <div class="col-sm-12">
+                    <h3>Nom de l'activité pour la home page</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateActivity['homeName'] }}</p>
+                </div>
+                @endif
+
+                @if($updateActivity['homeImg'] !== null)
+                <div class="col-sm-12">
+                    <h3>Lien de l'image pour la home page</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateActivity['homeImg'] }}</p>
+                </div>
+                @endif
+
+                @if($updateActivity['homeAlt'] !== null)
+                <div class="col-sm-6">
+                    <h3>Description de l'image pour la home page</h3>
+                    <p class="up rounded-md shadow-md">{{ $updateActivity['homeAlt'] }}</p>
+                </div>
+                @endif
+
+                @if($updateActivity['homeImg'] !== null)
+                <div class="col-sm-6">
+                    <h3>Visuel pour la home page</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $updateActivity['homeImg'] }}">
+                </div>
+                @endif
+            </div>
+
             @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
             <hr class="my-5">
 

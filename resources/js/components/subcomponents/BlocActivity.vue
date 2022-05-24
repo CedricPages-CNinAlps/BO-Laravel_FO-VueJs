@@ -9,6 +9,7 @@
                         <v-card
                             class="mx-auto card-global"
                             elevation="8"
+                            :id="activity.name"
                         >
                             <v-img class="white--text align-end" max-height="200px"
                                    :src="activity.img"
