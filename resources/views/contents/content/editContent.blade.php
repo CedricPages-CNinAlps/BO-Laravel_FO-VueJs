@@ -29,7 +29,8 @@
                             <option
                                 value="{{$editContent['header_onglets_id']}}">
                                 @foreach($onglets as $onglet)
-                                    Page actuelle : {{$editContent['header_onglets_id']}} - {{$onglet['onglet']}}
+                                    Actuelle : page ID {{$editContent['header_onglets_id']}}
+{{--                                    - {{$editContent['id']}}/{{$onglet['onglet']}}--}}
                             </option>
                             <option value="{{$onglet['id']}}">{{$onglet['id']}} - {{$onglet['onglet']}}</option>
                             @endforeach

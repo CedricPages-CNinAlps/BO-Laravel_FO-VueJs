@@ -1,16 +1,18 @@
 <template>
-    <v-container class="section-categories my-6">
+    <v-container class="section-categories my-6" v-if="categories.length !== 0">
+        <SectionSubTitle Title="Nos principales catégories produits"/>
         <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
     </v-container>
 </template>
 
 <script>
 import BlocCategoriesHome from "../subcomponents/BlocCategoriesHome";
+import SectionSubTitle from "../sections/SectionSubTitle";
 import store from "../../stores/app"
 
 export default {
     name: "SectionCategoriesProducts",
-    components: {BlocCategoriesHome},
+    components: {BlocCategoriesHome, SectionSubTitle},
     data: () => ({
         categoriesList: []
     }),
@@ -36,11 +38,19 @@ export default {
     flex-wrap: wrap;
     flex-direction: row;
     justify-content: space-between;
+    width: 920px
 }
 
 @media (max-width: 1264px) {
     .section-categories {
         justify-content: space-around
+    }
+}
+
+@media (max-width: 920px) {
+    .section-categories {
+        justify-content: space-around;
+        width: unset;
     }
 }
 </style>

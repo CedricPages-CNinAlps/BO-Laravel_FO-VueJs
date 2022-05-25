@@ -29,4 +29,7 @@ export default {
     SET_BRANDS_LIST: (state, brandsList) => {
         state.brandsList = brandsList
     },
+    SET_PILLARS_LIST: (state, pillarsList) => {
+        state.pillarsList = pillarsList
+    },
 }

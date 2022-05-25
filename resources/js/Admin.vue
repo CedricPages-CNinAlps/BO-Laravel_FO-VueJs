@@ -62,6 +62,7 @@ export default {
             brandsList: false,
             servicesContactsList: false,
             limitsList: false,
+            pillarsList: false,
         },
     }),
     components: {
@@ -139,6 +140,10 @@ export default {
             store.dispatch('content/storeServicesContactsList', servicesContactsList)
             this.ready.servicesContactsList = true
         },
+        storePillarsList(pillarsList) {
+            store.dispatch('content/storePillarsList', pillarsList)
+            this.ready.pillarsList = true
+        },
         isFullLoaded() {
             this.nbr.loaded = Object.values(this.ready).reduce((a, item) => a + item, 0)
 
@@ -166,56 +171,60 @@ export default {
 
             axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
             axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
-
-            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
-            axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
-            axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
             axios.get(this.api_uri + 'limitsList').then(response => this.storeLimitsList(response.data))
+            axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
+            axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
 
-            await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
-            await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+            axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
+            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
+            axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
 
-            await axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
-            await axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
+            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
+            axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
+            axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
 
-            await axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
-            await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
-            await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
+            axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
+            axios.get(this.api_uri + 'pillarsList').then(response => this.storePillarsList(response.data))
+            axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
+            axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
 
-            await axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
+            axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
 
-            await axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+            axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
         },
 }
 </script>
 
 <style lang="scss">
-.v-application{
+.v-application {
     font-family: 'Fira Sans', sans-serif !important;
+    word-break: break-word !important;
 
-    .body-1{
+    .body-1 {
         font-family: 'Fira Sans', sans-serif !important;
+        word-break: break-word !important;
     }
 
-    .title-team{
+    .title-team {
         font-family: 'Fira Sans', sans-serif !important;
+        word-break: break-word !important;
     }
 }
 
-.vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content{
+.vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content {
     font-family: 'Fira Sans', sans-serif !important;
+    word-break: break-word !important;
 }
 
 .container {
-    /*padding: unset !important;*/
+    max-width: 1320px !important;
 }
 
-#app > div.v-dialog__content.v-dialog__content--active > div{
+#app > div.v-dialog__content.v-dialog__content--active > div {
     display: contents !important;
 }
 
-.v-dialog:not(.v-dialog--fullscreen){
+.v-dialog:not(.v-dialog--fullscreen) {
     max-width: 260px;
 }
 
@@ -239,15 +248,25 @@ video {
     display: flex;
     justify-content: center;
     padding: 20px;
+    pointer-events: none
 }
 
-/*img{
-    display: initial !important;
-}*/
+table > tbody > tr > td > p {
+    text-align: unset !important;
+}
 
 table > tbody > tr > td > img {
     display: initial !important;
     padding: 20px;
+    pointer-events: none
+}
+
+table > tbody > tr > td > a > img {
+    box-shadow: 0px 0px 10px currentColor;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 100%;
+    pointer-events: none
 }
 
 /*.ResponsiveTableCenter, .ResponsiveTableLeft, .ResponsiveTableRight {
@@ -263,13 +282,19 @@ table > tbody > tr > td > img {
 
 a {
     color: inherit !important;
-    /* text-decoration: none;*/
 }
 
 p {
     font-size: large !important;
     margin: unset !important;
-    letter-spacing: 0.02rem
+    letter-spacing: 0.02rem !important;
+    line-height: 150% !important;
+    text-align: justify;
+    word-break: break-word !important;
+}
+
+.BlocContent > p {
+    text-align: justify !important;
 }
 
 .detail {
@@ -282,24 +307,24 @@ p {
 }
 
 h1 {
-    //padding-bottom: 20px !important;
-    padding-bottom: 140px !important;
     font-weight: bolder !important;
     font-size: 6rem !important;
     line-height: 6rem !important;
     letter-spacing: -.015625em !important;
     display: flex !important;
     justify-content: flex-end !important;
+    word-break: break-word !important;
 }
 
 h2 {
     text-transform: uppercase !important;
     text-align: center !important;
     font-weight: bold !important;
-    font-size: 3.75rem !important;
-    line-height: 3.75rem !important;
+    font-size: 2.5rem !important;
+    line-height: 2.5rem !important;
     letter-spacing: -.008333em !important;
     padding-top: 50px !important;
+    word-break: break-word !important;
 }
 
 h3 {
@@ -309,6 +334,11 @@ h3 {
     letter-spacing: normal !important;
     padding-top: 8px !important;
     padding-bottom: 8px !important;
+    word-break: break-word !important;
+}
+
+div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
+    color: white;
 }
 
 @media (max-width: 1268px) {
@@ -326,23 +356,8 @@ h3 {
     }
 }
 
-@media (max-width: 768px) {
-    h1 {
-        font-size: 3.5rem !important;
-        line-height: 3.5rem !important;
-    }
-
-    h2 {
-        font-size: 2.75rem !important;
-        line-height: 2.75rem !important;
-    }
-}
-
-@media (max-width: 576px) {
+@media (max-width: 820px) {
     .ResponsiveTableCenter {
-        /* border-style: hidden !important;
-        border-width: 0px !important;*/
-
         tbody {
             display: table-row-group !important;
         }
@@ -361,9 +376,6 @@ h3 {
     }
 
     .ResponsiveTableLeft {
-        /* border-style: hidden !important;
-        border-width: 0px !important;*/
-
         tbody {
             display: table-row-group !important;
         }
@@ -382,9 +394,6 @@ h3 {
     }
 
     .ResponsiveTableRight {
-        /* border-style: hidden !important;
-        border-width: 0px !important;*/
-
         tbody {
             display: table-row-group !important;
         }
@@ -403,6 +412,21 @@ h3 {
     }
 }
 
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3.5rem !important;
+        line-height: 3.5rem !important;
+    }
+
+    h2 {
+        font-size: 2rem !important;
+        line-height: 2rem !important;
+    }
+
+    p {
+        text-align: left !important;
+    }
+}
 
 @media (max-width: 530px) {
     h1 {
@@ -451,8 +475,8 @@ h3 {
 
 @media (max-width: 400px) {
     h1 {
-        font-size: 2rem !important;
-        line-height: 2rem !important;
+        font-size: 2.5rem !important;
+        line-height: 2.5rem !important;
     }
 
     h2 {

@@ -44,6 +44,11 @@
                     @endif
                     <th>NOM</th>
                     <th>Description</th>
+                    <th>Description image</th>
+                    <th>Visuel</th>
+                    <th>Home NOM</th>
+                    <th>Home Description image</th>
+                    <th>Home Visuel</th>
                 </tr>
 
                 @foreach ($activities as $activity)
@@ -87,6 +92,11 @@
                                 @endif
                             @endif
                         </td>
+                        <td>{{$activity['alt']}}</td>
+                        <td><img src="{{$activity['img']}}" width="100px"></td>
+                        <td>{{$activity['homeName']}}</td>
+                        <td>{{$activity['homeAlt']}}</td>
+                        <td><img src="{{$activity['homeImg']}}" width="100px"></td>
                     </tr>
                 @endforeach
 

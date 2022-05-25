@@ -41,6 +41,21 @@
             @endswitch
 
         </div>
+        <div class="flex items-center headdeconnexion">
+            <!-- Authentication -->
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <a class="deco" :href="route('logout')"
+                   onclick="event.preventDefault();
+                                                             this.closest('form').submit();">
+                    @svg('images/pictos/exit-to-app.svg', '')
+                    <div class="deconnexion">
+                        <p id="user">{{ Auth::user()->name }}</p>
+                        {{ __('Déconnexion') }}
+                    </div>
+                </a>
+            </form>
+        </div>
 
 {{--        <div class="flex justify-between h-14 bg-white">--}}
 {{--            <div class="flex">--}}

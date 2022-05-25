@@ -2,11 +2,12 @@
     <div id="home">
         <SectionJumbotron :idPage="idPage"/>
         <SectionCategoriesProducts />
-        <SectionContent :idPage="idPage" position="top"/>
-        <SectionSliderBrands :limit="true"/>
-        <SectionContent :idPage="idPage" position="center"/>
         <SectionAgency/>
-        <SectionSlider :limit="true"/>
+        <SectionContent :idPage="idPage" position="top"/>
+        <SectionSlider :limit="true" style="background-color: #EEF1F1"/>
+        <SectionActivity/>
+        <SectionContent :idPage="idPage" position="center"/>
+        <SectionSliderBrands :limit="true" style="background-color: #EEF1F1"/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionArticles :limit="true"/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
@@ -20,6 +21,7 @@ import SectionArticles from "./sections/SectionArticles";
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionContent from "./sections/SectionContent";
 import SectionSlider from "./sections/SectionSlider";
+import SectionActivity from "./sections/SectionActivity";
 import store from "../stores/app";
 import SectionSliderBrands from "./sections/SectionSliderBrands";
 import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
@@ -36,7 +38,8 @@ export default {
         SectionJumbotron,
         SectionArticles,
         SectionAgency,
-        SectionSubTitle
+        SectionSubTitle,
+        SectionActivity
     },
     data: () => ({
         idPage: 1,

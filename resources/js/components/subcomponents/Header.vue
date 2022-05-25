@@ -7,7 +7,7 @@
                 <router-link to="/" @click.native="$scrollToTop">
                     <span itemprop="name" hidden>Groupe MO logo</span>
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
-                           src="/images/import/logos/20220323094635.svg"/>
+                           src="/assets/logos/Groupe_MO.svg"/>
 <!--                    transition="scale-transition"-->
                 </router-link>
             </v-row>

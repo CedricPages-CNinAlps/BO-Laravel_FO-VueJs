@@ -89,7 +89,7 @@ class ProductController extends Controller
         ($request->input('priority') !== null) ? $newProduct->priority = $request->input('priority') : $newProduct->priority = 1000;
         $newProduct->name          = $request->input('name');
         $newProduct->brand         = $request->input('brand');
-        $newProduct->urlProduct    = $this->Url_Rewriting($newProduct->name);
+        $newProduct->urlProduct    = $this->Url_Rewriting($newProduct->brand).'-'.$this->Url_Rewriting($newProduct->name);
         $newProduct->description   = $request->input('description');
         $newProduct->category   = $request->input('category');
         $newProduct->trade   = $request->input('trade');

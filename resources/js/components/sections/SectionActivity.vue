@@ -1,26 +1,46 @@
 <template>
-    <v-container class="section-activity">
-        <BlocActivity
-            v-for="activity in activitiesList"
-            :key="activity.id"
-            :titleActivity="activity.name"
-            :contentActivity="activity.description"
-        />
-    </v-container>
+    <div v-if="activitiesList.length !== 0">
+        <SectionSubTitle Title="Nos services"/>
+        <v-container class="section-activity" v-if="pathname === '/le-groupe'">
+            <!--        <BlocActivity-->
+            <!--            v-for="activity in activitiesList"-->
+            <!--            :key="activity.id"-->
+            <!--            :titleActivity="activity.name"-->
+            <!--            :contentActivity="activity.description"-->
+            <!--        />-->
+            <BlocActivity
+                v-for="activity in activitiesList"
+                :key="activity.id"
+                :activity="activity"
+            />
+        </v-container>
+        <v-container class="section-activity" v-else>
+            <BlocHomeActivity
+                v-for="services in activitiesList"
+                :key="services.id"
+                :services="services"
+            />
+        </v-container>
+    </div>
 </template>
 
 <script>
 import store from "../../stores/app"
+import SectionSubTitle from "./SectionSubTitle";
 import BlocActivity from "../subcomponents/BlocActivity"
+import BlocHomeActivity from "../subcomponents/BlocHomeActivity"
 
 export default {
     name: "SectionActivity",
-    components: {BlocActivity},
+    components: {SectionSubTitle, BlocActivity, BlocHomeActivity},
     computed: {
         activitiesList() {
             return store.getters['content/activitiesList']
         },
     },
+    data: () => ({
+        pathname: window.location.pathname
+    }),
 }
 </script>
 

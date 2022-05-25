@@ -18,6 +18,7 @@ use App\Http\Controllers\IconsController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
+use App\Http\Controllers\PillarController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
@@ -134,7 +135,9 @@ Route::prefix('bo-groupe-mo')
                     ->name('activity-manage');
                 Route::get('add', [ActivityController::class, 'create'])
                     ->name('add-activity');
-                Route::post('add/{activity}', [ActivityController::class, 'show'])
+//                Route::post('add/{activity}', [ActivityController::class, 'show'])
+//                    ->name('added-activity');
+                Route::post('add', [ActivityController::class, 'added'])
                     ->name('added-activity');
                 Route::get('edit/{id}', [ActivityController::class, 'edit'])
                     ->name('edit-activity');
@@ -142,6 +145,27 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [ActivityController::class, 'view']);
                 Route::delete('delete/{id}', [ActivityController::class, 'destroy'])
                     ->name('delete-activity');
+
+                //------------------------//
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
+            });
+
+/* Routes PILIERS */
+        Route::prefix('pillar')
+            ->group(function () {
+                Route::get('manage', [PillarController::class, 'managePillars'])
+                    ->name('pillars-manage');
+                Route::get('add', [PillarController::class, 'create'])
+                    ->name('add-pillar');
+                Route::post('add', [PillarController::class, 'added'])
+                    ->name('added-pillar');
+                Route::get('edit/{id}', [PillarController::class, 'edit'])
+                    ->name('edit-pillar');
+                Route::put('update/{id}', [PillarController::class, 'update']);
+                Route::get('show/{id}', [PillarController::class, 'view']);
+                Route::delete('delete/{id}', [PillarController::class, 'destroy'])
+                    ->name('delete-pillar');
 
                 //------------------------//
                 Route::post('attachments', [AttachmentController::class, 'store'])
@@ -402,12 +426,13 @@ Route::prefix('/')
         Route::get('/brandsList', [BrandController::class, 'index']);
         Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
         Route::get('/limitsList', [LimitController::class, 'index']);
+        Route::get('/pillarsList', [PillarController::class, 'index']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);
 
 //        Route::get('/mail-v1', function () {
-//            return view('templatesMails.contactMailV1');
+//            return view('templatesMails.contact');
 //        });
 //        Route::get('/mail-v2', function () {
 //            return view('templatesMails.contactMailV2');

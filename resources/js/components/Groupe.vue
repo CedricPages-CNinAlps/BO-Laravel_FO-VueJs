@@ -1,10 +1,12 @@
 <template>
     <div id="groupe">
         <SectionJumbotron :idPage="idPage"/>
+        <BlocCounter/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionTeam/>
         <SectionContent :idPage="idPage" position="center"/>
-        <SectionActivity/>
+        <SectionPillars style="background-color: #EEF1F1"/>
+        <SectionActivity  style="background-color: #EEF1F1"/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionAgency/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
@@ -17,10 +19,14 @@ import SectionTeam from "./sections/SectionTeam";
 import SectionActivity from "./sections/SectionActivity";
 import SectionAgency from "./sections/SectionAgency";
 import SectionContent from "./sections/SectionContent";
+import SectionPillars from "./sections/SectionPillars";
+import BlocCounter from "./subcomponents/BlocCounter";
 
 export default {
     name: 'Groupe',
     components: {
+        BlocCounter,
+        SectionPillars,
         SectionContent,
         SectionAgency,
         SectionActivity,
@@ -33,7 +39,7 @@ export default {
     created() {
         document.title = 'Groupe MO - Le Groupe MO'
         document.querySelector('meta[name="title"]').setAttribute('content', 'A propos du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouvez l\'histoire de la création du Groupe MO, avec ses activités, ses équipes et ses agences')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouver l\'histoire de la création du Groupe MO, avec ses activités, ses équipes et ses agences')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, activités, équipes, agences, agences CMO, agences DMO, agences EMO')
     }
 }

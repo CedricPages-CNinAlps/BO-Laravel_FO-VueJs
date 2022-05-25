@@ -30,6 +30,58 @@
                               style="height: 1000px; max-width: 1300px">{{ $newActivity['description'] }}</textarea>
                 </div>
 
+                <div class="col-sm-12">
+                    <h3>Lien de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $newActivity['img'] }}</p>
+                </div>
+
+
+                <div class="col-sm-6">
+                    <h3>Description de l'image</h3>
+                    <p class="up rounded-md shadow-md">{{ $newActivity['alt'] }}</p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h3>Visuel</h3>
+                    <img class="up rounded-md shadow-md" src="{{ $newActivity['img'] }}">
+                </div>
+
+            </div>
+
+            <hr class="my-5">
+
+            <h2 class="font-semibold text-l text-gray-800 leading-tight">
+                Informations générales
+            </h2>
+
+            <div class="row g-3">
+                @if($newActivity['homeName'] !== null)
+                    <div class="col-sm-12">
+                        <h3>Nom de l'activité pour la home page</h3>
+                        <p class="up rounded-md shadow-md">{{ $newActivity['homeName'] }}</p>
+                    </div>
+                @endif
+
+                @if($newActivity['homeImg'] !== null)
+                    <div class="col-sm-12">
+                        <h3>Lien de l'image pour la home page</h3>
+                        <p class="up rounded-md shadow-md">{{ $newActivity['homeImg'] }}</p>
+                    </div>
+                @endif
+
+                @if($newActivity['homeAlt'] !== null)
+                    <div class="col-sm-6">
+                        <h3>Description de l'image pour la home page</h3>
+                        <p class="up rounded-md shadow-md">{{ $newActivity['homeAlt'] }}</p>
+                    </div>
+                @endif
+
+                @if($newActivity['homeImg'] !== null)
+                    <div class="col-sm-6">
+                        <h3>Visuel pour la home page</h3>
+                        <img class="up rounded-md shadow-md" src="{{ $newActivity['homeImg'] }}">
+                    </div>
+                @endif
             </div>
 
             <hr class="my-5">

@@ -1,5 +1,5 @@
 <template>
-    <v-container class="section-agency" itemscope itemtype="https://schema.org/Organization" itemprop="branchOf">
+    <v-container class="section-agency" itemscope itemtype="https://schema.org/Organization" itemprop="branchOf" v-if="agencesList.length !== 0">
         <BlocAgenceDetail
             v-for="agence in agencesList"
             :key="agence.id"

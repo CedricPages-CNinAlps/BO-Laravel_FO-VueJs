@@ -1,0 +1,16 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Confirmation de la suppression d\'un pilier') }}
+        </h2>
+    </x-slot>
+
+    <!-- Espace code -->
+    <section class="text-center boGroupe">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
+            Le pilier a été supprimé
+        </h2>
+        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}">Retour à la synthèse</a>
+    </section>
+
+</x-app-layout>

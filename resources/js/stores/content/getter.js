@@ -9,4 +9,5 @@ export default {
     productsList: state => state.productsList,
     brandsList: state => state.brandsList,
     servicesContactsList: state => state.servicesContactsList,
+    pillarsList: state => state.pillarsList,
 }
