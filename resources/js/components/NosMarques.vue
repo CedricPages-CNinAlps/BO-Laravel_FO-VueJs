@@ -25,9 +25,9 @@ export default {
     }),
     created() {
         document.title = 'Groupe MO - Nos marques'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Nos marques vendu au sein du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouver nos marques de produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, marques, nos marques, marques produits, marques promotions, catalogue marques')
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Nos marques vendues, commmercialiées, distribuées au sein du Groupe MO')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retouver nos marques de produits et promotions du moment dans notre catalogue de marques les plus demandées au sein des agences du Groupe MO')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, marques, nos marques, marques produits, marques promotions, catalogue marques, Marques agence CMO, Marques agence DMO, Marques agence EMO, CMO, DMO, EMO, Marques Groupe MO Saint-Egrève 38120, Marques agence CMO Saint-Egrève 38120, Marques agence DMO Chambéry 73000, Marques agence EMO Sainte-Blandine 38110, Marques CMO Saint-Egrève 38120, Marques DMO Chambéry 73000, Marques EMO Sainte-Blandine 38110')
         // this.formDefault = { ...this.formOriginal } // Copy of formOriginal into formDefault
     },
 }
