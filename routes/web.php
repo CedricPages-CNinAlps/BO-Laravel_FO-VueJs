@@ -431,9 +431,9 @@ Route::prefix('/')
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);
 
-//        Route::get('/mail-v1', function () {
-//            return view('templatesMails.contact');
-//        });
+        Route::get('/mail-v1', function () {
+            return view('templatesMails.contact');
+        });
 //        Route::get('/mail-v2', function () {
 //            return view('templatesMails.contactMailV2');
 //        });

@@ -269,7 +269,7 @@
                                 <!-- Nav FrontOffice -->
                                 <li class="nav-item bg-lg PositionNav">
                                     <a class="nav-link menuPosition" aria-current="page"
-                                       href="https://preprod.groupe-mo.fr/"
+                                       href={{ env('APP_URL') }}
                                        target="_blank">
                                         <div style="height: 48px; width: 48px">@svg('images/pictos/web.svg', '')</div>
                                         <div class="Account" style="padding: 4px">{{ __('Site') }}</div>
