@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContactSave;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -22,6 +23,20 @@ class ContactController extends Controller
             'subject' => 'string',
             'message' => 'required|string',
         ]);
+
+        $newContactSave = new ContactSave();
+        $newContactSave->company = $request->input('company');
+        $newContactSave->gender = $request->input('gender');
+        $newContactSave->firstname = $request->input('firstname');
+        $newContactSave->lastname = $request->input('lastname');
+        $newContactSave->email = $request->input('email');
+        $newContactSave->mobilePhone = $request->input('mobilePhone');
+        $newContactSave->agences = $request->input('agences');
+        $newContactSave->service = $request->input('service');
+        $newContactSave->affirmation = $request->input('affirmation');
+        $newContactSave->subject = $request->input('subject');
+        $newContactSave->message = $request->input('message');
+        $newContactSave-> save();
 
         Mail::send('templatesMails.contact', [
             'company' => $request['company'],

@@ -373,8 +373,8 @@ Route::prefix('bo-groupe-mo')
                     ->name('show-archive');
                 Route::delete('delete/{id}', [ContactSaveController::class, 'destroy'])
                     ->name('delete-archive');
-                Route::post('save-form', [ContactSaveController::class, 'create'])
-                    ->name('save-form-contact');
+//                Route::post('save-form', [ContactSaveController::class, 'create'])
+//                    ->name('save-form-contact');
             });
 
         Route::prefix('limits')
@@ -405,7 +405,7 @@ Route::prefix('bo-groupe-mo')
 
 Route::prefix('/')
     //->name('admin.')
-    ->middleware(['auth'])
+//    ->middleware(['auth'])
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
 
