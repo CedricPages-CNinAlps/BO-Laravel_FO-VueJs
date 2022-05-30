@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Backoffice Groupe MO') }}</title>
+    <title>{{ config('app.name', 'Backoffice Preprod Groupe MO') }}</title>
     {{--    Favicon--}}
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
 
