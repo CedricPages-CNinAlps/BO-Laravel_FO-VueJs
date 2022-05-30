@@ -55,10 +55,10 @@
         (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
         (tarteaucitron.job = tarteaucitron.job || []).push('dailymotion');
         // Matomo
-        tarteaucitron.user.matomoId = 1;
+        tarteaucitron.user.matomoId = 3;
         (tarteaucitron.job = tarteaucitron.job || []).push('matomo');
-        // // Openstreetmap
-        // (tarteaucitron.job = tarteaucitron.job || []).push('openstreetmap');
+        // Openstreetmap
+        (tarteaucitron.job = tarteaucitron.job || []).push('openstreetmap');
         // // Google Tag Manager
         // tarteaucitron.user.googletagmanagerId = 'GTM-XXXX';
         // (tarteaucitron.job = tarteaucitron.job || []).push('googletagmanager');
