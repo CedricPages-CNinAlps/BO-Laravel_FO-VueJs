@@ -55,7 +55,7 @@
         (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
         (tarteaucitron.job = tarteaucitron.job || []).push('dailymotion');
         // Matomo
-        tarteaucitron.user.matomoId = 1;
+        tarteaucitron.user.matomoId = 3;
         (tarteaucitron.job = tarteaucitron.job || []).push('matomo');
         // // Openstreetmap
         // (tarteaucitron.job = tarteaucitron.job || []).push('openstreetmap');
