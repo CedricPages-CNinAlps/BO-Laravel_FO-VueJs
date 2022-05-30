@@ -14,7 +14,7 @@
                             <tbody>
                             <tr>
                                 <td class="column column-1"
-                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding-left: 10px; padding-right: 10px; padding-top: 30px; padding-bottom: 5px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; height: 220px">
+                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; padding: 5px 10px 5px 10px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
                                     <table class="image_block" role="presentation"
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; height: 120px">
                                         <tr>
@@ -68,12 +68,12 @@
                             <tbody>
                             <tr>
                                 <td class="column column-1"
-                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding-left: 10px; padding-right: 10px; padding-bottom: 5px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; width: 680px">
+                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: center; vertical-align: center; padding: 5px 10px 5px 10px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; width: 680px">
 
                                     <table class="heading_block" role="presentation"
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; width: 680px">
                                         <tr>
-                                            <td style="padding-bottom:20px;text-align:center;width:100%;padding-top:30px;">
+                                            <td style="text-align:center;">
                                                 <h1 style="margin: 0; color: #079e39; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: 10px; line-height: 120%; text-align: center; margin-top: 0; margin-bottom: 0;">
                                                     Bâtisseurs,</h1>
                                                 <h1 style="margin: 0; color: #079e39; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: 10px; line-height: 120%; text-align: center; margin-top: 0; margin-bottom: 0;">
@@ -100,12 +100,12 @@
                             <tbody>
                             <tr>
                                 <td class="column column-1"
-                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding: 5 5 20 20px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; width: 680px">
+                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding: 5px 10px 5px 10px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; width: 680px">
                                     <table class="heading_block" role="presentation"
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; width: 680px">
                                         <tr>
                                             <td style="text-align:center;width:100%;">
-                                                <h1 style="margin: 0; color: #079e39; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 21px; font-weight: 700; line-height: 160%; text-align: center; margin-top: 30px; margin-bottom: 0;">
+                                                <h1 style="margin: 0; color: #079e39; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 21px; font-weight: 700; line-height: 160%; text-align: center; margin-top: 5px; margin-bottom: 5px;">
                                                     Merci pour votre message, ci-dessous, nous avons transmis <br>celui-ci
                                                     à
                                                     notre <u>{{ $agences }}
@@ -136,21 +136,21 @@
                             <tbody>
                             <tr>
                                 <td class="column column-1"
-                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding-left: 10px; padding-right: 10px; padding-top: 5px; padding-bottom: 20px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; width: 680px">
+                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding: 5px 10px 5px 10px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px; width: 680px">
                                     <table class="heading_block" role="presentation"
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; width: 680px">
                                         <tr>
-                                            <td style="text-align:center;width:100%;padding-top:20px;">
-                                                <h1 style="margin: 0; color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 21px; font-weight: 700; line-height: 200%; text-align: center; margin-top: 0; margin-bottom: 0;">{{$affirmation}}</h1>
-                                                <h1 style="margin: 0; color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 21px; font-weight: 700; line-height: 200%; text-align: center; margin-top: 0; margin-bottom: 0;">{{$subject}}</h1>
+                                            <td style="text-align:center;width:100%;">
+                                                <h1 style="margin: 0; color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 21px; font-weight: 700; line-height: 200%; text-align: center;">{{$affirmation}}</h1>
+                                                <h1 style="margin: 0; color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 21px; font-weight: 700; line-height: 200%; text-align: center;">{{$subject}}</h1>
                                             </td>
                                         </tr>
                                     </table>
                                     <table class="heading_block" role="presentation"
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; width: 680px">
                                         <tr>
-                                            <td style="padding-top:10px;text-align:center;width:680px;">
-                                                <p style="margin: 0; color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 150%; text-align: center; margin-top: 20px; margin-bottom: 20px;"> {!! $form_message !!}</p>
+                                            <td style="text-align:center;width:680px;">
+                                                <p style="color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 150%; text-align: center; margin : 10px 5px 10px 5px;"> {!! $form_message !!}</p>
                                             </td>
                                         </tr>
                                     </table>
@@ -161,7 +161,7 @@
                                             <td>
                                                 <div style="font-family: sans-serif">
                                                     <div
-                                                        style="font-size: 12px; mso-line-height-alt: 14.399999999999999px; color: #079e39; line-height: 1.2; font-family: 'Roboto', sans-serif; text-align:center; padding-top: 20px">
+                                                        style="font-size: 12px; mso-line-height-alt: 14.399999999999999px; color: #079e39; line-height: 1.2; text-align:center;">
                                                         <p style="margin:0 0 4px; font-weight:bold; color:#333333; font-size:14px; line-height:22px;">
                                                             {{ $company }}, {{ $gender }}
                                                              {{ $firstname }} {{ $lastname }}</p>
@@ -197,7 +197,7 @@
                             <tbody>
                             <tr>
                                 <td class="column column-1"
-                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; border-bottom: 0px solid #D4F9EF; border-left: 0px solid #D4F9EF; border-right: 0px solid #D4F9EF; border-top: 0px solid #D4F9EF; padding-left: 25px; padding-right: 25px; padding-top: 25px; padding-bottom: 25px; width: 680px">
+                                    style="mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; vertical-align: top; padding: 5px; width: 680px">
                                     <table border="0" cellpadding="10" cellspacing="0" class="text_block"
                                            role="presentation"
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word; width: 680px">
@@ -206,23 +206,23 @@
                                                 <div style="font-family: sans-serif">
                                                     <div
                                                         style="font-size: 12px; mso-line-height-alt: 14.399999999999999px; color: #079e39; line-height: 1.2; font-family: 'Roboto', sans-serif;">
-{{--                                                        @if($agences == env('VAR_GLOB_GRENOBLE'))--}}
-{{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
-{{--                                                                Agence CMO - 94--}}
-{{--                                                                rue des Moutonnées - 38120 Saint-Egrève - France</p>--}}
-{{--                                                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))--}}
-{{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
-{{--                                                                Agence DMO - 130--}}
-{{--                                                                Rue François Pollet - 73000 Chambéry - France</p>--}}
-{{--                                                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))--}}
-{{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
-{{--                                                                Agence EMO - ZA--}}
-{{--                                                                Bel-air - 38110 Sainte-Blandine - France</p>--}}
-{{--                                                        @else--}}
+                                                        @if($agences == env('VAR_GLOB_GRENOBLE'))
+                                                            <p style="margin: 0; font-size: 14px; text-align: center;">
+                                                                Agence CMO - 94
+                                                                rue des Moutonnées - 38120 Saint-Egrève - France</p>
+                                                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
+                                                            <p style="margin: 0; font-size: 14px; text-align: center;">
+                                                                Agence DMO - 130
+                                                                Rue François Pollet - 73000 Chambéry - France</p>
+                                                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
+                                                            <p style="margin: 0; font-size: 14px; text-align: center;">
+                                                                Agence EMO - ZA
+                                                                Bel-air - 38110 Sainte-Blandine - France</p>
+                                                        @else
                                                             <p style="margin: 0; font-size: 14px; text-align: center;">
                                                                 Groupe MO {{env('VAR_GLOB_WEB')}} - 94
                                                                 rue des Moutonnées - 381120 Saint-Egrève - France</p>
-{{--                                                        @endif--}}
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </td>
