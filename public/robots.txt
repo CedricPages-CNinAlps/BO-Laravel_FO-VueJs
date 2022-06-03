@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: *
-Disallow: preprod.groupe-mo.fr/*
+Disallow: https://www.preprod.groupe-mo.fr/*
+Sitemap: https://www.preprod.groupe-mo.com/sitemap.xml

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: *
+Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
+Sitemap: https://www.groupe-mo.com/sitemap.xml

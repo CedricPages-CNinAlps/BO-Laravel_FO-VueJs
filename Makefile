@@ -87,5 +87,8 @@ upgrade:	## Upgrade the depencencies of node_modules and vendor directories
 preprod:	## Build for preproduction
 	bash ./.scripts/make/project-preprod/preprare-preprod.sh
 
+prod:	## Build for preproduction
+	bash ./.scripts/make/project-preprod/preprare-prod.sh
+
 local:	## Build for local
 	bash ./.scripts/make/project-preprod/preprare-local.sh
