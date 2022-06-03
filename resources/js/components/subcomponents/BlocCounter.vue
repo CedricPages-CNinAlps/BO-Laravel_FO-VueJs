@@ -11,7 +11,7 @@
                        alt="Retrouver nous dans nos 3 magasins"
                 ></v-img>
                 <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;">
                         {{ valueTer }} agences
                     </h3>
                 </v-card-title>
@@ -26,7 +26,7 @@
                        alt="Nos clients partagent 30000 cafés avec nous"
                 ></v-img>
                 <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;">
                         {{ valuePrim }} cafés partagés
                     </h3>
                 </v-card-title>
@@ -41,7 +41,7 @@
                        alt="Retrouver nos 8000 références dans nos magasins"
                 ></v-img>
                 <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;">
                         {{ valueBis }} références
                     </h3>
                 </v-card-title>

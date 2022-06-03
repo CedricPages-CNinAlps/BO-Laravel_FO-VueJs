@@ -3,7 +3,7 @@
         <v-container>
             <v-row class="filter-marques" align="center" justify="center">
                 <v-col cols="4" v-show="brandSelectValue === null">
-                    <label><i>Rechercher une catégories :</i></label>
+                    <label><i>Rechercher une catégorie :</i></label>
                     <v-autocomplete
                         id="category-our-brands"
                         v-model="categorySelectValue"
