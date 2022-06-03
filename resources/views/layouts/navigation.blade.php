@@ -11,6 +11,9 @@
             <h1 class="h1 align-center mt-3">
                 {{ __('Backoffice Groupe MO') }}
             </h1>
+            @if( config('app.name') === 'Preprod Groupe MO')
+                <div style="color: red; border: dashed red; font-weight: bold">PREPRODUCTION</div><br>
+            @endif
             Utilisateur : {{ Auth::user()->name }} -
             @switch(Auth::user()->role)
                 @case(env('USER_SUPER'))
@@ -39,7 +42,6 @@
                 </div>
                 @break
             @endswitch
-
         </div>
         <div class="flex items-center headdeconnexion">
             <!-- Authentication -->

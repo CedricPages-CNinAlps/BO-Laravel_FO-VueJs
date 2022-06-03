@@ -8,6 +8,9 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden  sm:rounded-lg">
+                @if( config('app.name') === 'Preprod Groupe MO')
+                    <h2 style="color: red; border: dashed red;margin: 20px 400px 20px 400px;">PREPRODUCTION</h2><br>
+                @endif
                 <h3>Bonjour {{ Auth::user()->name }},</h3>
                 <div class="p-6 bg-white">
                     Vous êtes connecté, bienvenue sur votre backoffice !<br>
