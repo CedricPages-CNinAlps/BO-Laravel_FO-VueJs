@@ -404,7 +404,6 @@ Route::prefix('bo-groupe-mo')
 //Route::post('/submit', [ContactController::class, 'submit']);
 
 Route::prefix('/')
-    //->name('admin.')
     ->middleware(['auth'])
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');

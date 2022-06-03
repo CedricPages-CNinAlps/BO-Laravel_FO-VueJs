@@ -27,7 +27,7 @@
                 ></v-img>
                 <v-card-title align="center" style="padding: unset !important;">
                     <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
-                        {{ valuePrim }} cafés
+                        {{ valuePrim }} cafés partagés
                     </h3>
                 </v-card-title>
             </v-card>

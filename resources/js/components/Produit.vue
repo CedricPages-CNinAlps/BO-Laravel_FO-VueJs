@@ -101,6 +101,7 @@
                             <span itemprop="potentialAction">
                                 <a :href="selectProduct[0].pdf" target="_blank"
                                    style="color:#079e39 !important; text-decoration: none">
+<!--                                   :download="'Produit_Groupe-MO_'+selectProduct[0].brand+'_'+selectProduct[0].name+'.pdf'">-->
                                     <v-icon
                                         color="#079e39"
                                         class="pr-5"
