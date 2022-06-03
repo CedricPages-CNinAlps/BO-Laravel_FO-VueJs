@@ -401,10 +401,7 @@ Route::prefix('bo-groupe-mo')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
-//Route::post('/submit', [ContactController::class, 'submit']);
-
 Route::prefix('/')
-    ->middleware(['auth'])
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
 
@@ -429,13 +426,6 @@ Route::prefix('/')
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);
-
-//        Route::get('/mail-v1', function () {
-//            return view('templatesMails.contactMailV1');
-//        });
-//        Route::get('/mail-v2', function () {
-//            return view('templatesMails.contactMailV2');
-//        });
 
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');

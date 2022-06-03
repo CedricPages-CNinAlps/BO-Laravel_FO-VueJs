@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: *
-Disallow: https://www.preprod.groupe-mo.fr/*
-Sitemap: https://www.preprod.groupe-mo.com/sitemap.xml
+Allow: *
+Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
+Sitemap: https://www.groupe-mo.com/sitemap.xml
