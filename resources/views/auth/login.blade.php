@@ -4,6 +4,7 @@
             <a href="/">
                 <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
             </a>
+
         </x-slot>
 
         <!-- Session Status -->
@@ -14,7 +15,9 @@
 
         <form method="POST" action="{{ route('login') }}">
             @csrf
-
+            @if( config('app.name') === 'Preprod Groupe MO')
+                <h2 style="color: red; border: dashed red; text-align: center">PREPRODUCTION</h2><br>
+            @endif
             <!-- Email Address -->
             <div>
                 <x-label for="email" :value="__('Email')" />
