@@ -23,9 +23,13 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^ index.php [L]
 
-#      RewriteBase /
-#      RewriteRule ^index\.html$ - [L]
-#      RewriteCond %{REQUEST_FILENAME} !-f
-#      RewriteCond %{REQUEST_FILENAME} !-d
-#      RewriteRule ^ index.html [L]
+    # REECRITURE DE L'ADRESSE NON WWW VERS WWW
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} !^www\.(.*)$ [NC]
+    RewriteRule ^(.*)$ http://www.%{HTTP_HOST}/$1 [R=301,L]
+
+    # REECRITURE DE L'ADRESSE WWW VERS NON WWW
+	# RewriteEngine On
+	# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+	# RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
 </IfModule>
