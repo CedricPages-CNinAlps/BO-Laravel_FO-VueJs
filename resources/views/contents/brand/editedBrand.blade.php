@@ -47,7 +47,7 @@
 
                     <div class="col-sm-5">
                         <h3>URL de la page marque</h3>
-                        <p class="up rounded-md shadow-md">/nos-marques/{{ $updateBrand['urlBrand'] }}</p>
+                        <p class="up rounded-md shadow-md"><a href="/nos-marques/{{ $updateBrand['urlBrand'] }}" target="_blank">/nos-marques/{{ $updateBrand['urlBrand'] }}</a></p>
                     </div>
 
                     <div class="col-sm-12">
