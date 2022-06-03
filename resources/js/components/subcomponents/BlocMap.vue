@@ -29,9 +29,9 @@
                         </v-card-actions>
                         <div class="logos">
                             <v-row class="rowLogo" style="height: 80px;">
-                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.png"
+                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.svg"
                                        alt="Groupe MO Logo" itemprop="logo"></v-img>
-                                    <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
+                                <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
                                        :alt="agency.alt" itemprop="logo"></v-img>
                             </v-row>
                         </div>

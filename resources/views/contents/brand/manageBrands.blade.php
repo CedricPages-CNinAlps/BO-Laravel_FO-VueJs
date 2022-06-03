@@ -142,7 +142,7 @@
                         @endif
                         <td>{{$brand['name']}}</td>
                         <td>
-                            <a href="{{env('APP_URL')}}/nos-marques/{{$brand['urlBrand']}}"
+                            <a href="/nos-marques/{{$brand['urlBrand']}}"
                                target="_blank">/{{$brand['urlBrand']}}</a>
                         </td>
                         <td>

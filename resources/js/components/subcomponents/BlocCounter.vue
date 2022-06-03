@@ -10,8 +10,8 @@
                        src="/images/import/other/20220520100845.jpg"
                        alt="Retrouver nous dans nos 3 magasins"
                 ></v-img>
-                <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
+                <v-card-title style="padding: unset !important; align-items: center">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;">
                         {{ valueTer }} agences
                     </h3>
                 </v-card-title>
@@ -25,9 +25,9 @@
                        src="/images/import/other/20220520100812.jpg"
                        alt="Nos clients partagent 30000 cafés avec nous"
                 ></v-img>
-                <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
-                        {{ valuePrim }} cafés
+                <v-card-title style="padding: unset !important; align-items: center">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;">
+                        {{ valuePrim }} cafés partagés
                     </h3>
                 </v-card-title>
             </v-card>
@@ -40,29 +40,30 @@
                        src="/images/import/other/20220520100914.jpg"
                        alt="Retrouver nos 8000 références dans nos magasins"
                 ></v-img>
-                <v-card-title align="center" style="padding: unset !important;">
-                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold">
+                <v-card-title style="padding: unset !important; align-items: center">
+                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;">
                         {{ valueBis }} références
                     </h3>
                 </v-card-title>
             </v-card>
 
-            <!--        <v-card-->
-            <!--            class="mx-auto card-global"-->
-            <!--            elevation="0"-->
-            <!--            v-for="(compteur,index) in compteurs" :key="index"-->
-            <!--        >-->
-            <!--            <v-img contain max-height="150px"-->
-            <!--                   :src="compteur.img"-->
-            <!--                   :alt="compteur.alt"-->
-            <!--            ></v-img>-->
-            <!--            <v-card-title align="center" style="padding: unset !important;">-->
-            <!--                <h3 class="text-uppercase" v-html="compte(3000, 99, 50)">-->
-            <!--&lt;!&ndash;                    {{ value + ' ' + compteur.name }}&ndash;&gt;-->
-            <!--                    {{ ' ' + compteur.name }}-->
-            <!--                </h3>-->
-            <!--            </v-card-title>-->
-            <!--        </v-card>-->
+<!--                    <v-card-->
+<!--                        class="mx-auto card-global"-->
+<!--                        elevation="0"-->
+<!--                        v-for="(compteur,index) in compteurs" :key="index"-->
+<!--                    >-->
+<!--                        <v-img contain max-height="150px"-->
+<!--                               :src="compteur.img"-->
+<!--                               :alt="compteur.alt"-->
+<!--                        ></v-img>-->
+<!--                        <v-card-title style="padding: unset !important;  align-items: center">-->
+<!--                            <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;"-->
+<!--                                v-html="compte(compteur.finalValue, compteur.increment, compteur.msTime, compteur.interval) + ' ' + compteur.name">-->
+<!--&lt;!&ndash;                                {{ value + ' ' + compteur.name }}&ndash;&gt;-->
+<!--&lt;!&ndash;                                {{ ' ' + compteur.name }}&ndash;&gt;-->
+<!--                            </h3>-->
+<!--                        </v-card-title>-->
+<!--                    </v-card>-->
         </v-container>
     </div>
 </template>
@@ -82,24 +83,27 @@ export default {
             //         increment: 1,
             //         msTime: 800,
             //         img: '/images/import/other/20220520100845.jpg',
-            //         alt: 'Retrouver nous dans nos 3 magasins'
+            //         alt: 'Retrouver nous dans nos 3 magasins',
+            //         interval: {},
             //     },
-            //     {
-            //         name: 'Cafés',
-            //         finalValue: 30000,
-            //         increment: 99,
-            //         msTime: 5,
-            //         img: '/images/import/other/20220520100812.jpg',
-            //         alt: 'Nos clients partagent 30000 cafés avec nous'
-            //     },
-            //     {
-            //         name: 'Références',
-            //         finalValue: 15000,
-            //         increment: 49,
-            //         msTime: 5,
-            //         img: '/images/import/other/20220520100914.jpg',
-            //         alt: 'Retrouver nos 8000 références dans nos magasins'
-            //     },
+                // {
+                //     name: 'Cafés',
+                //     finalValue: 30000,
+                //     increment: 99,
+                //     msTime: 5,
+                //     img: '/images/import/other/20220520100812.jpg',
+                //     alt: 'Nos clients partagent 30000 cafés avec nous',
+                //     interval: {},
+                // },
+                // {
+                //     name: 'Références',
+                //     finalValue: 15000,
+                //     increment: 49,
+                //     msTime: 5,
+                //     img: '/images/import/other/20220520100914.jpg',
+                //     alt: 'Retrouver nos 8000 références dans nos magasins',
+                //     interval: {},
+                // },
             // ],
             // startValue: 0,
             // interval: {},
@@ -112,13 +116,14 @@ export default {
         }
     },
     // methods: {
-    //     compte(finalValue, increment, msTime) {
-    //         setInterval(() => {
-    //             if (this.startValue >= finalValue) {
-    //                 return (this.startValue = finalValue)
+    //     compte(finalValue, increment, msTime, interval) {
+    //         interval = setInterval(() => {
+    //             if (this.startValue >= this.finalValue) {
+    //                 return (this.startValue = this.finalValue)
     //             }
-    //             this.startValue += increment
-    //         }, msTime)
+    //             this.startValue += this.increment
+    //         }, this.msTime)
+    //         return interval
     //     }
     // },
     mounted() {
@@ -162,10 +167,5 @@ export default {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-}
-
-.sub-card {
-    max-width: 220px;
-    height: auto;
 }
 </style>
