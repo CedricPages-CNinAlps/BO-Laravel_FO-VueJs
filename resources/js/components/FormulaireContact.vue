@@ -138,7 +138,7 @@
 
                     <v-col cols="12" md="12" v-if="fields.service != null">
                         <div class="form-group">
-                            <label for="affirmation"><strong><i>Vous êtes intéresser par ...</i></strong></label>
+                            <label for="affirmation"><strong><i>Vous êtes intéressé par ...</i></strong></label>
                             <v-autocomplete name="affirmation" id="affirmation"
                                             v-model="fields.affirmation" :items="selectAffirmations()"
                                             :rules="selectRulesAffirmations" clearable required auto-select-first
@@ -212,7 +212,7 @@
                         Les données collectées seront communiquées aux seuls destinataires suivants : <u>
                         {{ fields.agences }} {{ fields.service }}.</u>
 
-                        Les données sont conservées pendant une durée indeterminée de conservation des données
+                        Les données sont conservées pendant une durée indéterminée de conservation des données
                         prévue par les
                         CGU. Vous pouvez accéder aux données vous concernant, les rectifier, demander leur
                         effacement ou
