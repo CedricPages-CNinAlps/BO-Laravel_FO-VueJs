@@ -13,6 +13,31 @@
                 Nouveau produit : {{ $newProduct['name'] }}
             </h1>
 
+            <div class="row g-3">
+                <div class="col-sm-4">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('products-manage') }}"
+                       style="margin-bottom: 40px">Retour à la synthèse</a>
+                </div>
+                <div class="col-sm-4">
+                    <a class="btn comeback btn-success" role="button" type="button" style="color: white"
+                       href="/bo-groupe-mo/product/edit/{{$newProduct['id']}}">Modifier l'édition</a>
+                </div>
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    <div class="col-sm-4">
+                        <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}"
+                              method="post">
+                            @method('DELETE')
+                            @csrf
+                            <x-button class="btn btn-danger" type="submit"
+                                      style="color: white">{{ __('Supprimer') }}</x-button>
+                        </form>
+                    </div>
+                @endif
+            </div>
+
+            <hr class="my-5">
+
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                     Informations générales
@@ -112,14 +137,15 @@
                     @if($newProduct['certification'] !== null)
                         <div class="col-sm-12">
                             <h3>Certifications / Normes / Agréments</h3>
-                            <p class="up rounded-md shadow-md">{{ $newProduct['certification'] }}</p>
+                            <textarea class="up rounded-md shadow-md" id="preview2"
+                                      style="height: 200px; max-width: 1300px">{{ $newProduct['certification'] }}</textarea>
                         </div>
                     @endif
 
                     @if($newProduct['detail'] !== null)
                         <div class="col-sm-12">
                             <h3>Informations complémentaires</h3>
-                            <textarea class="up rounded-md shadow-md" id="preview2"
+                            <textarea class="up rounded-md shadow-md" id="preview3"
                                       style="height: 300px; max-width: 1300px">{{ $newProduct['detail'] }}</textarea>
                         </div>
                     @endif

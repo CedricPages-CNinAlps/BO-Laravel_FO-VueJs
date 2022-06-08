@@ -102,7 +102,7 @@
 
                         <div class="col-sm-12">
                             <h5>Description du produit</h5>
-                            <textarea type="textarea" class="form-control" name="description" id="editor2"
+                            <textarea type="textarea" class="form-control" name="description" id="editor"
                                       placeholder="Description du produit"
                                       required
                                       style="height: 350px; max-width: 1300px">{{$editProduct['description']}}</textarea>
@@ -143,9 +143,11 @@
 
                         <div class="col-sm-12">
                             <h5>Certifications / Normes / Agréments <i style="font-size: xx-small">(Facultatif)</i></h5>
-                            <x-input type="text" class="form-control" name="certification"
-                                     placeholder="Certifications / Normes / Agréments"
-                                     value="{{$editProduct['certification']}}"></x-input>
+                            <textarea type="textarea" id="editor2" class="form-control" name="certification"
+                                      placeholder="Certification / Normes / Agréments" style="height: 200px; max-width: 1300px">{{$editProduct['certification']}}</textarea>
+{{--                            <x-input type="text" class="form-control" name="certification"--}}
+{{--                                     placeholder="Certifications / Normes / Agréments"--}}
+{{--                                     value="{{$editProduct['certification']}}"></x-input>--}}
                         </div>
 
                         <div class="col-sm-12">

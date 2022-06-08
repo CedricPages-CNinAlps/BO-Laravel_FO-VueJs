@@ -40,7 +40,7 @@ export default {
         document.title = 'Groupe MO - Le Groupe MO'
         document.querySelector('meta[name="title"]').setAttribute('content', 'A propos du Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez l\'histoire de la création du Groupe MO, avec ses activités, ses équipes et ses agences CMO DMO EMO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, activités, équipes, agences, Agence CMO, Agence DMO, Agence EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, Groupe-MO, activités, équipes, agences, Agence CMO, Agence DMO, Agence EMO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110')
     }
 }
 </script>

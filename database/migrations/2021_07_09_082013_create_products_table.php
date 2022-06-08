@@ -37,7 +37,7 @@ class CreateProductsTable extends Migration
             $table->string('pdf')->nullable();
             $table->float('rating', 2, 1)->nullable();
             $table->float('price', 8, 2)->nullable();
-            $table->string('certification')->nullable();
+            $table->mediumText('certification')->nullable();
             $table->longText('detail')->nullable();
             $table->string('src1')->nullable();
             $table->string('alt1')->nullable();

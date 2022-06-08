@@ -31,7 +31,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <select name="folder" id="folder" class="up rounded-md shadow-md" required>
 {{--                            Valeur par défaut sur Other --}}
-                            <option value="products">Choisir le dossier de rattachement .....</option>
+                            <option value="other">Choisir le dossier de rattachement .....</option>
                             @foreach($directories as $directory)
                                 <option
                                     value="{{$directory}}">

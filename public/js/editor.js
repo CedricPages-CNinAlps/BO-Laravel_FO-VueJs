@@ -118,6 +118,7 @@ if (window.tinyMCE) {
         quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink h1 h2 h3',
         entity_encoding: 'raw',
         default_link_target: '_blank',
+        relative_urls: false,
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
@@ -161,6 +162,7 @@ if (window.tinyMCE) {
         quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink p h2 h3',
         entity_encoding: 'raw',
         default_link_target: '_blank',
+        relative_urls: false,
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
@@ -204,6 +206,7 @@ if (window.tinyMCE) {
         quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink h1 h2 h3',
         entity_encoding: 'raw',
         default_link_target: '_blank',
+        relative_urls: false,
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
@@ -236,6 +239,7 @@ if (window.tinyMCE) {
         spellchecker_language: 'fr_FR',
         default_link_target: '_blank',
         entity_encoding: 'raw',
+        relative_urls: false,
         link_default_protocol: 'https',
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
@@ -251,6 +255,11 @@ if (window.tinyMCE) {
 
     tinymce.init({
         selector: '#preview2',
+        readonly: true,
+    })
+
+    tinymce.init({
+        selector: '#preview3',
         readonly: true,
     })
 }

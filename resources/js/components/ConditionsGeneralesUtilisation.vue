@@ -21,7 +21,7 @@ export default {
         document.title = 'Groupe MO - CGU'
         document.querySelector('meta[name="title"]').setAttribute('content', 'CGU - Conditions Générales d\'Utilisation du site Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe MO, retrouvez nos conditions générales d\'utilisation du site.')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'CGU, Conditions générales d\'utilisation, Groupe MO, Agence CMO, Agence DMO, Agence EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'CGU, Conditions générales d\'utilisation, Groupe MO, Agence CMO, Agence DMO, Agence EMO, Groupe-MO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110')
     },
     data: () => ({
         cgu: [

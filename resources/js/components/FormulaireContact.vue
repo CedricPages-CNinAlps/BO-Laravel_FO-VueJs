@@ -342,7 +342,7 @@ export default {
         document.title = 'Groupe MO - Nous contacter'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO EMO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO EMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter agence CMO, Contacter agence DMO, Contacter agence EMO, Contacter CMO, Contacter DMO, Contacter EMO, Contacter Groupe MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter agence EMO Sainte-Blandine 38110, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000, Contacter EMO Sainte-Blandine 38110')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter agence EMO, Contacter CMO, Contacter DMO, Contacter EMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter agence EMO Sainte-Blandine 38110, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000, Contacter EMO Sainte-Blandine 38110')
     }
 }
 </script>

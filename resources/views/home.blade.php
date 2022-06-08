@@ -4,6 +4,9 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if( config('app.name') === 'Preprod Groupe MO')
+        <meta name="robots" content="noindex">
+    @endif
     <meta name="title" content='Accueil Groupe MO'>
     <meta name="description" content='Bienvenue sur le site du Groupe MO, retrouver notre histoire, nos meilleurs produits et offres, notre actualité, nous agences sur la région Auvergne-Rhône-Alpes et comment nous contacter pour prendre un café avec nous.'>
     <meta name="keywords" content='Accueil, Groupe MO, Agence CMO'>

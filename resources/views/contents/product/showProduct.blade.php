@@ -113,14 +113,15 @@
                 @if($showProduct['certification'] !== null)
                     <div class="col-sm-12">
                         <h3>Certifications / Normes / Agréments</h3>
-                        <p class="up rounded-md shadow-md">{{ $showProduct['certification'] }}</p>
+                        <textarea class="up rounded-md shadow-md" id="preview2"
+                                  style="height: 200px; max-width: 1300px">{{ $showProduct['certification'] }}</textarea>
                     </div>
                 @endif
 
                 @if($showProduct['detail'] !== null)
                     <div class="col-sm-12">
                         <h3>Informations complémentaires</h3>
-                        <textarea class="up rounded-md shadow-md" id="preview2"
+                        <textarea class="up rounded-md shadow-md" id="preview3"
                                   style="height: 300px; max-width: 1300px">{{ $showProduct['detail'] }}</textarea>
                     </div>
                 @endif
