@@ -34,20 +34,25 @@
 
                         <hr class="my-4">
 
-                        <div class="col-sm-4">
-                            <x-label for="nameLogo" class="form-label">Nom logo</x-label>
-                            <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom de logo"
+                        <div class="col-sm-3">
+                            <x-label for="agence" class="form-label">Nom de l'agence <i style="font-size: xx-small">(Facultatif)</i></x-label>
+                            <x-input type="text" class="form-control" name="agence" placeholder="Nom de l'agence"></x-input>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <x-label for="nameLogo" class="form-label">Nom logo / Commune</x-label>
+                            <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom de logo / Commune"
                                      required></x-input>
                         </div>
 
-                        <div class="col-sm-4">
+                        <div class="col-sm-3">
                             <x-label for="widthLogo" class="form-label">Longueur (px) <i style="font-size: xx-small">(Facultatif)</i>
                             </x-label>
                             <x-input type="number" class="form-control" name="widthLogo"
                                      placeholder="Longueur (px)"></x-input>
                         </div>
 
-                        <div class="col-sm-4">
+                        <div class="col-sm-3">
                             <x-label for="heightLogo" class="form-label">Hauteur (px) <i style="font-size: xx-small">(Facultatif)</i>
                             </x-label>
                             <x-input type="number" class="form-control" name="heightLogo"

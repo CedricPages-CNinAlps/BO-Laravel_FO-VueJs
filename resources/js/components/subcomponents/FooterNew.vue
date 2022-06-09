@@ -36,9 +36,9 @@
                                 </v-col>
                                 <div class="logos-line2">
                                     <div align="center" v-for="logo in footerLogosList" :key="logo.id">
-                                        <a v-if="logo.urlLogo !== null" :href="logo.urlLogo" target="_blank"
+                                        <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"
                                            class="logos"
-                                           style="text-decoration: none">
+                                           style="text-decoration: none" @click.native="$jump(logo.agence)">
                                             <v-img
                                                 contain
                                                 class="img-footer"
@@ -50,7 +50,7 @@
                                             />
                                             <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"
                                                v-html="logo.nameLogo"></p>
-                                        </a>
+                                        </router-link>
                                     </div>
                                 </div>
                                 <div class="networks-line">

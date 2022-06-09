@@ -41,8 +41,13 @@
                         <hr class="my-4">
 
                         <div class="col-sm-6">
-                            <h5>Nom du logo</h5>
-                            <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom du logo"
+                            <h5>Nom de l'agence <i style="font-size: xx-small">(Facultatif)</i></h5>
+                            <x-input type="text" class="form-control" name="agence" placeholder="Nom de l'agence"  value="{{$editFooterLogo['agence']}}"></x-input>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h5>Nom du logo / Commune</h5>
+                            <x-input type="text" class="form-control" name="nameLogo" placeholder="Nom du logo / Commune"
                                      value="{{$editFooterLogo['nameLogo']}}" required></x-input>
                         </div>
 
@@ -69,7 +74,7 @@
                             </datalist>
                         </div>
 
-                        <div class="col-sm-12">
+                        <div class="col-sm-6">
                             <h5>Lien vers la page ...</h5>
                             <x-input type="text" class="form-control" name="urlLogo" placeholder="Lien vers la page "
                                      value="{{$editFooterLogo['urlLogo']}}"></x-input>
