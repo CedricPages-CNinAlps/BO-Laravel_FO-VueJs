@@ -7,7 +7,6 @@ use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Imagify\Laravel\Facades\Imagify;
 
 class PictureController extends Controller
 {
