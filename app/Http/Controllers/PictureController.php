@@ -7,6 +7,7 @@ use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Imagify\Laravel\Facades\Imagify;
 
 class PictureController extends Controller
 {
@@ -94,7 +95,7 @@ class PictureController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:10048',
         ]);
 
         $input = $request->all();
@@ -102,7 +103,6 @@ class PictureController extends Controller
 
         if ($request->has('image')) {
             $image = $request->file('image');
-
             $destinationPath = 'images/import/' . $directory;
 
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
