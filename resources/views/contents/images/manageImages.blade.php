@@ -14,6 +14,7 @@
             @if(Auth::user()->role !== env('USER_READER'))
                 <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
                     image (Max 1 Mo)</a>
+                <a class="btn btn-danger" role="button" type="button" href="resizeImage" style="font-weight: bold; font-size: large">!!! TEST !!!<br>!!! NE PAS UTILISER !!!</a>
                 <a class="btn btn-warning add" role="button" type="button" href="https://compressjpeg.com/" target="_blank">Outil de
                     compression
                     d'image (1)</a>

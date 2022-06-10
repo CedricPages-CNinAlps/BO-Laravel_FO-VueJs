@@ -7,6 +7,7 @@ use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Facades\Image;
 
 class PictureController extends Controller
 {
@@ -94,7 +95,7 @@ class PictureController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:10048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:1048',
         ]);
 
         $input = $request->all();
@@ -104,7 +105,8 @@ class PictureController extends Controller
             $image = $request->file('image');
             $destinationPath = 'images/import/' . $directory;
 
-            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+            $profileImage = date('YmdHis') . "_" . $image->getClientOriginalExtension();
+//            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
 //            $originalName = $imageSave->getClientOriginalName();
 
             $image->move($destinationPath, $profileImage);
@@ -116,7 +118,7 @@ class PictureController extends Controller
             $image->path = "/" . "$destinationPath" . "/" . "$profileImage";
             $image->save();
 
-            if ($directory === 'brands' && !Brand::where('name',$input['name'])->exists()) {
+            if ($directory === 'brands' && !Brand::where('name', $input['name'])->exists()) {
                 $newBrand = new Brand();
                 $newBrand->name = $request->input('name');
                 $newBrand->urlBrand = $this->Url_Rewriting($newBrand->name);
@@ -129,6 +131,56 @@ class PictureController extends Controller
 
         return redirect()->route('pictures.index')
             ->with('success', 'Image créée avec succès');
+
+    }
+
+    public function resizeImage()
+    {
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
+        return view('contents.images.resizeImage', compact('directories'));
+    }
+
+
+    public function resizeImagePost(Request $request)
+    {
+        $this->validate($request, [
+            'name' => 'required',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:2048',
+        ]);
+
+        $input = $request->all();
+        $directory = str_replace("public/assets/", "", $input['folder']);
+
+        if ($request->has('image')) {
+
+            $image = $request->file('image');
+            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+            $destinationPath = 'images/import/' . $directory;
+
+            if ($image->getClientOriginalExtension() === 'svg') {
+                $image->move($destinationPath, $profileImage);
+
+            } else {
+                $image = Image::make($image);
+                $image->resize(600, 600, function ($constraint) {
+                    $constraint->aspectRatio();
+                })->save($destinationPath . "/" . $profileImage);
+            }
+
+            $path = "/" . "$destinationPath" . "/" . $profileImage;
+
+            $image = new Picture();
+            $image->name = $input['name'];
+            $image->detail = 'detail';
+            $image->image = $input['name'];
+            $image->path = "/" . "$destinationPath" . "/" . $profileImage;
+            $image->save($input);
+        }
+
+        return back()
+            ->with('success', 'Image Upload successful')
+            ->with('name', $path);
 
     }
 

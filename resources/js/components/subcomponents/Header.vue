@@ -1,7 +1,7 @@
 <template>
     <div class="header" itemscope itemtype="https://schema.org/Organization">
         <span itemprop="name" hidden>Groupe MO</span>
-        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">PREPRODUCTION</h2>
+        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">PREPRODUCTION --> <a href="/bo-groupe-mo" target="_blank">Backoffice Preprod</a></h2>
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important">
             <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
