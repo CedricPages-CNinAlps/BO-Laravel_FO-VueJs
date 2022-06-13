@@ -1,4 +1,5 @@
 User-agent: *
 Allow: *
 Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
+Disallow: https://www.matomo.groupe-mo.fr/bo-groupe-mo/*
 Sitemap: https://www.groupe-mo.com/sitemap.xml
