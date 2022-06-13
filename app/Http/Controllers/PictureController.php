@@ -146,7 +146,8 @@ class PictureController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:2048',
+//            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:5520',
         ]);
 
         $input = $request->all();
@@ -163,9 +164,31 @@ class PictureController extends Controller
 
             } else {
                 $image = Image::make($image);
-                $image->resize(600, 600, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath . "/" . $profileImage);
+                if ($input['width'] !== null && $input['height'] === null) {
+                    $image->resize($input['width'], null, function ($constraint) {
+                        $constraint->aspectRatio();
+                    })->save($destinationPath . "/" . $profileImage);
+
+//                    $image->filesize() <= 200000 ?
+//                        $image->save($destinationPath . "/" . $profileImage) :
+//                        $image->resize($input['width']*0.7,null , function ($constraint) {
+//                            $constraint->aspectRatio();
+//                    })->save($destinationPath . "/" . $profileImage);
+
+                }
+
+                elseif ($input['width'] === null && $input['height'] !== null) {
+                    $image->resize(null, $input['height'], function ($constraint) {
+                        $constraint->aspectRatio();
+                    })->save($destinationPath . "/" . $profileImage);
+                }
+
+                else {
+                    $image->resize(600, 600, function ($constraint) {
+                        $constraint->aspectRatio();
+                    })->save($destinationPath . "/" . $profileImage);
+                }
+
             }
 
             $path = "/" . "$destinationPath" . "/" . $profileImage;

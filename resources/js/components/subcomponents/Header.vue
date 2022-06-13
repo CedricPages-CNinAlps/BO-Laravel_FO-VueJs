@@ -19,8 +19,9 @@
                 <v-col
                     cols="12"
                     sm="6"
+                    style="display: flex; justify-content: center"
                 >
-                    <v-btn large class="navigation" color="#dc9f2a" href="https://my.weezevent.com/jimo-chambery"
+                    <v-btn large color="#dc9f2a" href="https://my.weezevent.com/jimo-chambery"
                            target="_blank" title="1ères journées de l'innovation du Groupe MO à Chambéry">
                         <v-icon
                             color="black"
@@ -36,8 +37,9 @@
                 <v-col
                     cols="12"
                     sm="6"
+                    style="display: flex; justify-content: center"
                 >
-                    <v-btn large class="navigation" color="#ffd51A"
+                    <v-btn large color="#ffd51A"
                            href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"
                            title="1ères journées de l'innovation du Groupe MO à St-Egrève">
                         <v-icon
