@@ -84,7 +84,7 @@
                             <td>{{ $pic->created_at }}</td>
                             <td align="center" width="400px">
                                 <div>Lien : {{$pic->path}}</div>
-                                <div><img src="{{$pic->path}}" width="100px"></div>
+                                <div><img src="{{$pic->path}}" style="height: 100px !important"></div>
                             </td>
                             <td>{{ $pic->name }}</td>
                             <td width="400px" class="intro text-justify">{{ $pic->detail }}</td>
