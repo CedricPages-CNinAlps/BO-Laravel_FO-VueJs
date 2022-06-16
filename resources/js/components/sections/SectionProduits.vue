@@ -16,20 +16,20 @@
                         clearable
                     ></v-autocomplete>
                 </v-col>
-<!--                <v-col cols="4">-->
-<!--                    <label><i>Rechercher un métier :</i></label>-->
-<!--                    <v-autocomplete-->
-<!--                        id="trade-our-brands"-->
-<!--                        v-model="tradeSelectValue"-->
-<!--                        :items="optionsTrades"-->
-<!--                        placeholder="Écrivez ou sélectionnez un métier"-->
-<!--                        auto-select-first-->
-<!--                        dense-->
-<!--                        eager-->
-<!--                        color="green darken-3"-->
-<!--                        clearable-->
-<!--                    ></v-autocomplete>-->
-<!--                </v-col>-->
+                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
+                    <label><i>Rechercher un métier :</i></label>
+                    <v-autocomplete
+                        id="trade-our-brands"
+                        v-model="tradeSelectValue"
+                        :items="optionsTrades"
+                        placeholder="Écrivez ou sélectionnez un métier"
+                        auto-select-first
+                        dense
+                        eager
+                        color="green darken-3"
+                        clearable
+                    ></v-autocomplete>
+                </v-col>
                 <v-col cols="4">
                     <label><i>Rechercher une marque :</i></label>
                     <v-autocomplete
@@ -89,6 +89,7 @@ export default {
     name: "SectionProduits",
     components: {BlocProduit},
     data: () => ({
+        preprod: process.env.MIX_APP_URL,
         brandSelectValue: null,
         categorySelectValue: null,
         tradeSelectValue: null,
