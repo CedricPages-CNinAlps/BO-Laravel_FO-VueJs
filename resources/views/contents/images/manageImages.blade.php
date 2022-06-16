@@ -13,17 +13,23 @@
 
             @if(Auth::user()->role !== env('USER_READER'))
                 <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
-                    image (Max 1 Mo)</a>
-                <a class="btn btn-danger" role="button" type="button" href="resizeImage" style="font-weight: bold; font-size: large">!!! TEST !!!<br>!!! NE PAS UTILISER !!!</a>
-                <a class="btn btn-warning add" role="button" type="button" href="https://compressjpeg.com/" target="_blank">Outil de
-                    compression
-                    d'image (1)</a>
-                <a class="btn btn-warning add" role="button" type="button" href="https://www.websiteplanet.com/fr/webtools/imagecompressor/#:~:text=Le%20Compresseur%20PNG%2FJPG%20est,cela%20affecte%20%C3%A9galement%20la%20qualit%C3%A9." target="_blank">Outil de
-                    compression
-                    d'image (2)</a>
+                    image</a>
+{{--                    image (Max 1 Mo)</a>--}}
+{{--                <a class="btn btn-danger" role="button" type="button" href="resizeImage" style="font-weight: bold; font-size: large">!!! TEST !!!<br>!!! NE PAS UTILISER !!!</a>--}}
+{{--                <a class="btn btn-warning add" role="button" type="button" href="https://compressjpeg.com/" target="_blank">Outil de--}}
+{{--                    compression--}}
+{{--                    d'image (1)</a>--}}
+{{--                <a class="btn btn-warning add" role="button" type="button" href="https://www.websiteplanet.com/fr/webtools/imagecompressor/#:~:text=Le%20Compresseur%20PNG%2FJPG%20est,cela%20affecte%20%C3%A9galement%20la%20qualit%C3%A9." target="_blank">Outil de--}}
+{{--                    compression--}}
+{{--                    d'image (2)</a>--}}
                 @if ($message = Session::get('success'))
-                    <div class="alert alert-success">
-                        <p>{{ $message }}</p>
+                    <div class="alert alert-success" style="display: flex; flex-direction: column;align-items: center">
+                        <strong>{{ $message }}</strong>
+                        <br/>
+                        {{ Session::get('informations') }}
+                        <br/>
+                        <br/>
+                        <a title="Voir la photo" href="{{ Session::get('path') }}" target="_blank"><img src="{{ Session::get('path') }}"/></a>
                     </div>
                 @endif
             @endif
@@ -32,6 +38,8 @@
 
                 {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
                 {{ Form::close() }}
+
+{{--                {{ Form::text('queryImage', (isset($query) && isset($query['queryImage']) ? $query['queryImage'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom URL image' ]) }}--}}
 
                 {{ Form::select('queryDirectory', $directories, (isset($query) && isset($query['queryDirectory']) ? $query['queryDirectory'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Choisir le dossier de recherche ___' ]) }}
                 {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom image' ]) }}
@@ -83,8 +91,8 @@
                             @endif
                             <td>{{ $pic->created_at }}</td>
                             <td align="center" width="400px">
-                                <div>Lien : {{$pic->path}}</div>
-                                <div><img src="{{$pic->path}}" style="height: 100px !important"></div>
+                                <div>Lien : <a href="{{$pic->path}}" target="_blank">{{$pic->path}}</a></div>
+                                <div><a href="{{$pic->path}}" target="_blank"><img src="{{$pic->path}}" style="height: 100px !important"></a></div>
                             </td>
                             <td>{{ $pic->name }}</td>
                             <td width="400px" class="intro text-justify">{{ $pic->detail }}</td>

@@ -16,7 +16,10 @@ class PictureController extends Controller
     {
         $query = $request->all();
 
-        $pictures = Picture::orderBy('name', 'asc')
+        $pictures = Picture::orderBy('created_at', 'desc')
+//            ->when($request->queryImage, function ($query, $queryImage) {
+//                return $query->where('image', 'like', '%/' . $queryImage . '/%');
+//            })
             ->when($request->queryDirectory, function ($query, $queryDirectory) {
                 return $query->where('path', 'like', '%/' . $queryDirectory . '/%');
             })
@@ -87,8 +90,8 @@ class PictureController extends Controller
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
 
-//        return view('contents.images.addImage', compact('directories'));
-        return view('contents.images.resizeImage', compact('directories'));
+        return view('contents.images.addImage', compact('directories'));
+//        return view('contents.images.resizeImage', compact('directories'));
     }
 
 //    public function store(Request $request)
@@ -106,7 +109,7 @@ class PictureController extends Controller
 //            $image = $request->file('image');
 //            $destinationPath = 'images/import/' . $directory;
 //
-//            $profileImage = date('YmdHis') . "_" . $image->getClientOriginalExtension();
+//            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
 ////            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
 ////            $originalName = $imageSave->getClientOriginalName();
 //
@@ -135,70 +138,11 @@ class PictureController extends Controller
 //
 //    }
 
-    public function resizeImage()
-    {
-        $directoriesList = Storage::directories('public/assets');
-        $directories = str_replace("public/assets/", "", $directoriesList);
-        return view('contents.images.resizeImage', compact('directories'));
-    }
-
-
-//    public function resizeImagePost(Request $request)
+//    public function resizeImage()
 //    {
-//        $this->validate($request, [
-//            'name' => 'required',
-////            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:2048',
-//            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:5520',
-//        ]);
-//
-//        $input = $request->all();
-//        $directory = str_replace("public/assets/", "", $input['folder']);
-//
-//        if ($request->has('image')) {
-//
-//            $image = $request->file('image');
-//            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
-//            $destinationPath = 'images/import/' . $directory;
-//
-//            if ($image->getClientOriginalExtension() === 'svg') {
-//                $image->move($destinationPath, $profileImage);
-//
-//            } else {
-//                $image = Image::make($image);
-//                if ($input['width'] !== null && $input['height'] === null) {
-//                    $image->resize($input['width'], null, function ($constraint) {
-//                        $constraint->aspectRatio();
-//                    })->save($destinationPath . "/" . $profileImage);
-//                }
-//
-//                elseif ($input['width'] === null && $input['height'] !== null) {
-//                    $image->resize(null, $input['height'], function ($constraint) {
-//                        $constraint->aspectRatio();
-//                    })->save($destinationPath . "/" . $profileImage);
-//                }
-//
-//                else {
-//                    $image->resize(600, 600, function ($constraint) {
-//                        $constraint->aspectRatio();
-//                    })->save($destinationPath . "/" . $profileImage);
-//                }
-//
-//            }
-//
-//            $path = "/" . "$destinationPath" . "/" . $profileImage;
-//
-//            $image = new Picture();
-//            $image->name = $input['name'];
-//            $image->detail = 'detail';
-//            $image->image = $input['name'];
-//            $image->path = "/" . "$destinationPath" . "/" . $profileImage;
-//            $image->save($input);
-//        }
-//
-//        return back()
-//            ->with('success', 'Image Upload successful')
-//            ->with('name', $path);
-//
+//        $directoriesList = Storage::directories('public/assets');
+//        $directories = str_replace("public/assets/", "", $directoriesList);
+//        return view('contents.images.resizeImage', compact('directories'));
 //    }
 
 //    public function resizeImagePost(Request $request)
@@ -206,7 +150,7 @@ class PictureController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:8192',
         ]);
 
         $input = $request->all();
@@ -322,21 +266,24 @@ class PictureController extends Controller
             }
 
             $path = "/" . "$destinationPath" . "/" . $profileImage;
+            $informations = $input['name'] . ", poids : ". $image->filesize()/1000 . " Ko soit " . $image->filesize()/1000000 . " Mo, L x H : " . $image->width() . "x" .$image->height(). " px";
 
             $image = new Picture();
             $image->name = $input['name'];
             $image->detail = $input['detail'];
-            $image->image = $input['name'];
+            $image->image = $profileImage;
             $image->path = "/" . "$destinationPath" . "/" . $profileImage;
             $image->save($input);
         }
 
 //        return back()
-//            ->with('success', 'Image Upload successful')
-//            ->with('name', $path);
+//            ->with('success','Image créée avec succès')
+//            ->with('path',$path);
 
         return redirect()->route('pictures.index')
-            ->with('success', 'Image créée avec succès');
+            ->with('success', 'Image créée avec succès')
+            ->with('informations',$informations)
+            ->with('path',$path);
 
     }
 
