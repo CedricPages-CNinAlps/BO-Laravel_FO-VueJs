@@ -61,5 +61,5 @@ mix.vue({ version: 2 }).js('resources/js/admin.js', 'public/js')
 // Back-end
 mix.js('resources/js/backoffice.js', 'public/js')
 
-mix.postCss('resources/css/app.css', 'public/css', [require('postcss-import'), require('tailwindcss'), require('autoprefixer')])
+// mix.postCss('resources/css/app.css', 'public/css', [require('postcss-import'), require('tailwindcss'), require('autoprefixer')])
 

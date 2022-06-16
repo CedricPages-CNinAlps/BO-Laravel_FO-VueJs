@@ -1,7 +1,9 @@
 <template>
     <div class="header" itemscope itemtype="https://schema.org/Organization">
         <span itemprop="name" hidden>Groupe MO</span>
-        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">PREPRODUCTION</h2>
+        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'"
+            style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">
+            PREPRODUCTION --> <a href="/bo-groupe-mo" target="_blank">Backoffice Preprod</a></h2>
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important">
             <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
@@ -9,8 +11,48 @@
                     <span itemprop="name" hidden>Groupe MO logo</span>
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
                            src="/assets/logos/Groupe_MO.svg"/>
-<!--                    transition="scale-transition"-->
+                    <!--                    transition="scale-transition"-->
                 </router-link>
+            </v-row>
+            <br>
+            <v-row>
+                <v-col
+                    cols="12"
+                    sm="6"
+                    style="display: flex; justify-content: center"
+                >
+                    <v-btn large color="#dc9f2a" href="https://my.weezevent.com/jimo-chambery"
+                           target="_blank" title="1ères journées de l'innovation du Groupe MO à Chambéry">
+                        <v-icon
+                            color="black"
+                            class="pr-5"
+                            large
+                        >mdi-calendar
+                        </v-icon>
+                        23 juin 2022 - DMO Chambéry
+                        <br>
+                        Inscrivez-vous aux JIMO
+                    </v-btn>
+                </v-col>
+                <v-col
+                    cols="12"
+                    sm="6"
+                    style="display: flex; justify-content: center"
+                >
+                    <v-btn large color="#ffd51A"
+                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"
+                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">
+                        <v-icon
+                            color="black"
+                            class="pr-5"
+                            large
+                        >mdi-calendar
+                        </v-icon>
+                        30 juin 2022 - CMO St-Egrève
+                        <br>
+                        Inscrivez-vous aux JIMO
+                    </v-btn>
+                </v-col>
             </v-row>
         </v-container>
 
@@ -31,18 +73,19 @@
                         class="pr-5"
                         large
                     >
-<!--                        {{ tab.icon }}-->
-                                                    {{ tab.icon | ongletIcon(numberOfProduct) }}
+                        <!--                        {{ tab.icon }}-->
+                        {{ tab.icon | ongletIcon(numberOfProduct) }}
                     </v-icon>
-<!--                    {{ tab.onglet }}-->
-                                            {{ tab.onglet | ongletProduct(numberOfProduct) }}
+                    <!--                    {{ tab.onglet }}-->
+                    {{ tab.onglet | ongletProduct(numberOfProduct) }}
                 </v-btn>
             </div>
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-<!--        transition="dialog-bottom-transition center"-->
-        <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;" transition="dialog-bottom-transition center">
+        <!--        transition="dialog-bottom-transition center"-->
+        <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;"
+                  transition="dialog-bottom-transition center">
             <v-card v-on="scope" style="width: 260px !important;">
                 <v-row class="pa-6">
                     <v-spacer></v-spacer>
@@ -79,7 +122,7 @@
             </v-card>
         </v-dialog>
 
-<!--                </v-toolbar>-->
+        <!--                </v-toolbar>-->
 
     </div>
 </template>
@@ -109,7 +152,7 @@ export default {
             return this.productsList.length
             // return null
         },
-        filterOnglet(){
+        filterOnglet() {
             return this.ongletsList.filter(product => {
                 return this.productsList.length != null ? this.ongletsList : product
             })

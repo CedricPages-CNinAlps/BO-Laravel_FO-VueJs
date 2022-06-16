@@ -151,7 +151,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('attachments.store');
             });
 
-/* Routes PILIERS */
+        /* Routes PILIERS */
         Route::prefix('pillar')
             ->group(function () {
                 Route::get('manage', [PillarController::class, 'managePillars'])
@@ -345,6 +345,10 @@ Route::prefix('bo-groupe-mo')
 
         /* Routes IMPORT IMAGE */
         Route::resource('pictures', PictureController::class);
+        if (config('app.name') === 'Preprod Groupe MO') {
+            Route::get('resizeImage', [PictureController::class, 'resizeImage']);
+            Route::post('resizeImagePost', [PictureController::class, 'resizeImagePost'])->name('resizeImagePost');
+        }
 
         /* Routes IMPORT VIDEO */
         Route::resource('videos', VideoController::class);

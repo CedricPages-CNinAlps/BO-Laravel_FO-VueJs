@@ -35,5 +35,8 @@
 
 	#REDIRECTION PERMANANTE
 	RedirectPermanent /nos-marques/mandelli /nos-marques
+	RedirectPermanent /nos-produits/produit/jelt-degrip-lub-bio+ /nos-produits/produit/jelt-degrip-lub-bio-plus
+    RedirectPermanent /nos-produits/produit/jelt-graisse-bio+ /nos-produits/produit/jelt-graisse-bio-plus
+    RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
 
 </IfModule>

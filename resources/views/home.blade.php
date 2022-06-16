@@ -7,10 +7,10 @@
     @if( config('app.name') === 'Preprod Groupe MO')
         <meta name="robots" content="noindex">
     @endif
-    <meta name="title" content='Accueil Groupe MO'>
+    <meta name="title" content='Accueil Groupe MO et ses agences CMO, DMO et EMO'>
     <meta name="description"
-          content='Bienvenue sur le site du Groupe MO, retrouver notre histoire, nos meilleurs produits et offres, notre actualité, nous agences sur la région Auvergne-Rhône-Alpes et comment nous contacter pour prendre un café avec nous.'>
-    <meta name="keywords" content='Accueil, Groupe MO, Agence CMO'>
+          content="Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO EMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !">
+    <meta name="keywords" content='Accueil, Groupe MO, Agence CMO, Agence DMO, Agence EMO, Groupe-MO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110'>
 
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
     <!-- Fonts & Styles -->
