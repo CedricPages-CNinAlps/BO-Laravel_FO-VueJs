@@ -9,6 +9,10 @@
     <url><loc>https://www.preprod.groupe-mo.fr/agences</loc><lastmod>2022-05-31</lastmod><priority>0.8</priority></url>
     <url><loc>https://www.preprod.groupe-mo.fr/contact-prenons-un-cafe</loc><lastmod>2022-05-31</lastmod></url>
 
+    <!--    ARTICLE -->
+    <url><loc>https://www.preprod.groupe-mo.fr/actualites/molympiades-2022</loc><lastmod>2022-06-16</lastmod></url>
+
+    <!--    MARQUES -->
     <url><loc>https://www.preprod.groupe-mo.fr/nos-marques/bosch</loc><lastmod>2022-05-31</lastmod></url>
     <url><loc>https://www.preprod.groupe-mo.fr/nos-marques/secatol</loc><lastmod>2022-05-31</lastmod></url>
     <url><loc>https://www.preprod.groupe-mo.fr/nos-marques/makita</loc><lastmod>2022-05-31</lastmod></url>
@@ -234,6 +238,7 @@
     <url><loc>https://www.preprod.groupe-mo.fr/nos-marques/qwetch</loc><lastmod>2022-05-31</lastmod></url>
     <url><loc>https://www.preprod.groupe-mo.fr/nos-marques/osborn</loc><lastmod>2022-05-31</lastmod></url>
 
+    <!--    PRODUITS -->
     <url><loc>https://www.preprod.groupe-mo.fr/nos-produits/produit/singer-safety-gants-nitrile-mousse-enduit-3-4</loc><lastmod>2022-05-31</lastmod></url>
     <url><loc>https://www.preprod.groupe-mo.fr/nos-produits/produit/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior</loc><lastmod>2022-05-31</lastmod></url>
     <url><loc>https://www.preprod.groupe-mo.fr/nos-produits/produit/sika-sika-monotop-311fr</loc><lastmod>2022-05-31</lastmod></url>
