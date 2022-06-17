@@ -77,7 +77,7 @@
                     <div class="col-sm-12">
                         <h3>URL de la page produit</h3>
                         <p class="up rounded-md shadow-md">
-                            <a href="/nos-produits/produit/{{$newProduct['urlProduct']}}" target="_blank">/{{$newProduct['urlProduct']}}</a>
+                            <a href="/nos-produits/{{$newProduct['urlProduct']}}" target="_blank">/{{$newProduct['urlProduct']}}</a>
                         </p>
                     </div>
 

@@ -162,7 +162,7 @@
                         <td>{{$product['category']}}</td>
                         <td>{{$product['trade']}}</td>
                         <td>
-                            <a href="/nos-produits/produit/{{$product['urlProduct']}}"
+                            <a href="/nos-produits/{{$product['urlProduct']}}"
                                target="_blank">/{{$product['urlProduct']}}</a>
                             {{--                            {{$product['urlProduct']}}--}}
                         </td>

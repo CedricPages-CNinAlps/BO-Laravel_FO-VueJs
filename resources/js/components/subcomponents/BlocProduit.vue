@@ -35,7 +35,7 @@
                     itemprop="potentialAction"
                     @click.native="$scrollToTop"
                     class="detail"
-                    :to="{name: 'produit',params: {id: product.id,urlProduct: product.urlProduct,},}">
+                    :to="{name: 'produit',params: {id: product.id,urlProduct: product.urlProduct},}">
                     <v-overlay
                         v-if="hover"
                         absolute
