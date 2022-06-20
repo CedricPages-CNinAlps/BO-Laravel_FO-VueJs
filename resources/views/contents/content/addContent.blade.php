@@ -57,9 +57,9 @@
                             <textarea type="textarea" id="editor" class="form-control" name="content"
                                       placeholder="Contenu"
                                       style="height: 1000px; max-width: 1300px"
-                                      data-id="{{ $contentAdd->id }}"
-                                      data-type="{{ get_class($contentAdd) }}"
-                                      data-url="{{ route('attachments.store') }}"
+{{--                                      data-id="{{ $contentAdd->id }}"--}}
+{{--                                      data-type="{{ get_class($contentAdd) }}"--}}
+{{--                                      data-url="{{ route('attachments.store') }}"--}}
                             ></textarea>
                         </div>
 

@@ -32,6 +32,9 @@
                         <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                         <textarea type="textarea" id="editor" class="form-control" name="description" placeholder="Description"
                                   style="height: 1000px; max-width: 1300px"
+                                  {{--                                      data-id="{{ $pillarAdd->id }}"--}}
+                            {{--                                      data-type="{{ get_class($pillarAdd) }}"--}}
+                            {{--                                      data-url="{{ route('attachments.store') }}"--}}
                         ></textarea>
                     </div>
 

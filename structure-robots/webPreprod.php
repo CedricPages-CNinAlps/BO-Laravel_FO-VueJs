@@ -298,6 +298,9 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
                 Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
+
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes BRAND */
@@ -316,6 +319,9 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
                 Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
+
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes USERS */
@@ -345,10 +351,10 @@ Route::prefix('bo-groupe-mo')
 
         /* Routes IMPORT IMAGE */
         Route::resource('pictures', PictureController::class);
-        if (config('app.name') === 'Preprod Groupe MO') {
-            Route::get('resizeImage', [PictureController::class, 'resizeImage']);
-            Route::post('resizeImagePost', [PictureController::class, 'resizeImagePost'])->name('resizeImagePost');
-        }
+//        if (config('app.name') === 'Preprod Groupe MO') {
+//            Route::get('resizeImage', [PictureController::class, 'resizeImage']);
+//            Route::post('resizeImagePost', [PictureController::class, 'resizeImagePost'])->name('resizeImagePost');
+//        }
 
         /* Routes IMPORT VIDEO */
         Route::resource('videos', VideoController::class);

@@ -63,9 +63,13 @@
 
                         <div class="col-sm-12">
                             <x-label for="description" class="form-label">Description de la marque</x-label>
-                            <textarea type="textarea" id="editor2" class="form-control" name="description"
+                            <textarea type="textarea" id="editor" class="form-control" name="description"
                                       placeholder="Description de la marque" required
-                                      style="height: 350px; max-width: 1300px">
+                                      style="height: 350px; max-width: 1300px"
+{{--                                  data-id="{{ $brandAdd->id }}"--}}
+                                {{--                                  data-type="{{ get_class($brandAdd) }}"--}}
+                                {{--                                  data-url="{{ route('attachments.store') }}"--}}
+                            >
                         </textarea>
                         </div>
                     </div>

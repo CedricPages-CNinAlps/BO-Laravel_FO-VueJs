@@ -151,7 +151,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('attachments.store');
             });
 
-/* Routes PILIERS */
+        /* Routes PILIERS */
         Route::prefix('pillar')
             ->group(function () {
                 Route::get('manage', [PillarController::class, 'managePillars'])
@@ -298,6 +298,9 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
                 Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
+
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes BRAND */
@@ -316,6 +319,9 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
                 Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
+
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes USERS */
@@ -345,6 +351,10 @@ Route::prefix('bo-groupe-mo')
 
         /* Routes IMPORT IMAGE */
         Route::resource('pictures', PictureController::class);
+//        if (config('app.name') === 'Preprod Groupe MO') {
+//            Route::get('resizeImage', [PictureController::class, 'resizeImage']);
+//            Route::post('resizeImagePost', [PictureController::class, 'resizeImagePost'])->name('resizeImagePost');
+//        }
 
         /* Routes IMPORT VIDEO */
         Route::resource('videos', VideoController::class);
@@ -401,7 +411,10 @@ Route::prefix('bo-groupe-mo')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
+//Route::post('/submit', [ContactController::class, 'submit']);
+
 Route::prefix('/')
+    ->middleware(['auth'])
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
 
@@ -426,6 +439,13 @@ Route::prefix('/')
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);
+
+//        Route::get('/mail-v1', function () {
+//            return view('templatesMails.contactMailV1');
+//        });
+//        Route::get('/mail-v2', function () {
+//            return view('templatesMails.contactMailV2');
+//        });
 
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');

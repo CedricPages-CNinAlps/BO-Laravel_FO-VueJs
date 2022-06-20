@@ -1,14 +1,14 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Editer les informations d\'une activité') }}
+{{--            {{ __('Editer les informations d\'une activité') }}--}}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"
+{{--        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"--}}
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -38,9 +38,9 @@
                             <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans
                                     l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                             <textarea type="text"
-                                      data-id="{{ $editActivity->id }}"
-                                      data-type="{{ get_class($editActivity) }}"
-                                      data-url="{{ route('attachments.store') }}"
+{{--                                      data-id="{{ $editActivity->id }}"--}}
+{{--                                      data-type="{{ get_class($editActivity) }}"--}}
+{{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       class="form-control"
                                       id="editor"
                                       name="description" placeholder="Description"

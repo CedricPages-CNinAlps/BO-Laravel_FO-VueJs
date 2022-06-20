@@ -72,9 +72,9 @@
                         <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans
                                 l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                         <textarea type="textarea" id="editor" class="form-control" name="content" placeholder="Contenu"
-                                  data-id="{{ $editContent->id }}"
-                                  data-type="{{ get_class($editContent) }}"
-                                  data-url="{{ route('attachments.store') }}"
+{{--                                  data-id="{{ $editContent->id }}"--}}
+{{--                                  data-type="{{ get_class($editContent) }}"--}}
+{{--                                  data-url="{{ route('attachments.store') }}"--}}
                                   value="{{$editContent['content']}}" style="height: 1000px; max-width: 1300px">
                         {{$editContent['content']}}</textarea>
                     </div>

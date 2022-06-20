@@ -76,9 +76,12 @@
 
                         <div class="col-sm-12">
                             <h5>Description du marque</h5>
-                            <textarea type="textarea" class="form-control" name="description" id="editor2"
+                            <textarea type="textarea" class="form-control" name="description" id="editor"
                                       placeholder="Description du marque"
                                       required
+                                      {{--                                      data-id="{{ $editBrand->id }}"--}}
+                                      {{--                                      data-type="{{ get_class($editBrand) }}"--}}
+                                      {{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       style="height: 350px; max-width: 1300px">{{$editBrand['description']}}</textarea>
                         </div>
 

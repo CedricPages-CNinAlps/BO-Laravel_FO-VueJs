@@ -105,6 +105,9 @@
                             <textarea type="textarea" class="form-control" name="description" id="editor"
                                       placeholder="Description du produit"
                                       required
+                                      {{--                                  data-id="{{ $editProduct->id }}"--}}
+                                      {{--                                  data-type="{{ get_class($editProduct) }}"--}}
+                                      {{--                                  data-url="{{ route('attachments.store') }}"--}}
                                       style="height: 350px; max-width: 1300px">{{$editProduct['description']}}</textarea>
                         </div>
 

@@ -82,6 +82,9 @@
                             <x-label for="description" class="form-label">Description du produit</x-label>
                             <textarea type="textarea" id="editor" class="form-control" name="description"
                                       placeholder="Description du produit" required
+                                      {{--                                      data-id="{{ $productAdd->id }}"--}}
+                                      {{--                                      data-type="{{ get_class($productAdd) }}"--}}
+                                      {{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       style="height: 350px; max-width: 1300px">
                         </textarea>
                         </div>

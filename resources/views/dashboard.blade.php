@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden  sm:rounded-lg">
                 @if( config('app.name') === 'Preprod Groupe MO')
-                    <h2 style="color: red; border: dashed red;margin: 20px 400px 20px 400px;">PREPRODUCTION</h2><br>
+                    <h2 style="color: red; border: dashed red;margin: auto;">PREPRODUCTION</h2><br>
                 @endif
                 <h3>Bonjour {{ Auth::user()->name }},</h3>
                 <div class="p-6 bg-white">
@@ -25,11 +25,11 @@
                         <div class="p-6 bg-white text-xl font-semibold"><strong><u>
                                     @switch(Auth::user()->role)
                                         @case (Auth::user()->role === 'admin')
-                                        Administrateur
-                                        @break
+                                            Administrateur
+                                            @break
                                         @case (Auth::user()->role === 'editor')
-                                        Editeur
-                                        @break
+                                            Editeur
+                                            @break
                                     @endswitch
                                 </u></strong></div>
                     @else
@@ -40,6 +40,17 @@
 
                 </div>
             </div>
+
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
+                <div style="display: flex; flex-direction: column; align-items: center">
+                    <h3>Données statistiques du site en plus de Matomo</h3>
+                    <iframe class="rapportGoogle"
+                            src="https://datastudio.google.com/embed/reporting/6a29f87a-5e43-4178-bd7f-31d650ddc869/page/oRovC"
+                            frameborder="0" style="border:0; box-shadow: 0px 0px 4px 4px lightgrey;"
+                            allowfullscreen></iframe>
+                </div>
+            @endif
+
         </div>
     </div>
 

@@ -56,15 +56,16 @@ if (window.tinyMCE) {
                 {
                     headers: {
                         'Content-Type': 'multipart/form-data'
-                    }
+                    },
+                    location: "public/uploads/"
                 })
                 .then(function (res) {
                     console.log(res.data.url)
-                    success(res.data.url)
+                    // success(res.data.url)
                 })
                 .catch(function (err) {
-                    alert(err.response.statusText)
-                    success('Error')
+                    // alert(err.response.statusText)
+                    // success('Error')
                     failure(err.response.statusText)
                 })
         },

@@ -4,15 +4,15 @@
             <v-row justify="center" no-gutters v-for="item in footerItemsList" :key="item.item"
                    style="background-color: #11a84b; width: 300px !important;">
                 <v-expansion-panels flat>
-<!--                    v-for="item in footerItemsList" :key="item.item"-->
+                    <!--                    v-for="item in footerItemsList" :key="item.item"-->
                     <v-expansion-panel
                         style="background-color: #11a84b; color: white; flex: unset !important; display: contents">
-<!--                        margin-top: unset; border-radius: unset; border: unset;-->
+                        <!--                        margin-top: unset; border-radius: unset; border: unset;-->
                         <v-btn color="#079e39" rounded width="200" class="my-3" style="color: white">
-                                                <v-expansion-panel-header>
-                                                {{ item.item }}
-                                                </v-expansion-panel-header>
-                                            </v-btn>
+                            <v-expansion-panel-header>
+                                {{ item.item }}
+                            </v-expansion-panel-header>
+                        </v-btn>
                         <v-expansion-panel-content color="#079e39"
                                                    style="max-width: 350px;
                                                    border-radius: 25px;
@@ -37,8 +37,8 @@
                                 <div class="logos-line2">
                                     <div align="center" v-for="logo in footerLogosList" :key="logo.id">
                                         <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"
-                                           class="logos"
-                                           style="text-decoration: none" @click.native="$jump(logo.agence)">
+                                                     class="logos"
+                                                     style="text-decoration: none" @click.native="$jump(logo.agence)">
                                             <v-img
                                                 contain
                                                 class="img-footer"
@@ -119,6 +119,67 @@
             </v-row>
         </v-footer>
 
+        <v-footer
+            color="#11A84B"
+            padless
+            style="color: white"
+        >
+            <v-row
+                justify="center"
+                no-gutters
+            >
+                <v-col v-for="item in footerItemsList" :key="item.item" center>
+                    <v-col style="background-color: #11a84b; color: white; font-weight: bold; flex: unset !important; display: flex; justify-content: center">
+                        {{ item.item }}
+                    </v-col>
+                    <div class="showBlock">
+                        <v-col v-if="item.content !== null">
+                            <div v-html="item.content" style="font-size: 10px !important;"></div>
+                            <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>
+                            <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>
+                            <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>
+                            <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>
+                            <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>
+                            <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>
+                            <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>
+                            <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>
+                            <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>
+                            <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>
+                            <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>
+                            <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>
+                        </v-col>
+                        <div class="logos-line2">
+                            <div align="center" v-for="logo in footerLogosList" :key="logo.id">
+                                <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"
+                                             class="logos"
+                                             style="text-decoration: none" @click.native="$jump(logo.agence)">
+                                    <v-img
+                                        contain
+                                        class="img-footer"
+                                        v-if="logo.footers_id === item.id"
+                                        :src="logo.srcLogo"
+                                        :height="logo.heightLogo == null ? '150' : logo.heightLogo"
+                                        :width="logo.widthLogo == null ? '200' : logo.widthLogo"
+                                        :alt="logo.altLogo"
+                                    />
+                                    <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"
+                                       style="font-size: 14px !important;">{{ logo.nameLogo }}</p>
+                                </router-link>
+                            </div>
+                        </div>
+                        <div class="networks-line">
+                            <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
+                                <a :href="reseau.urlNetwork" target="_blank" class="network">
+                                    <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"
+                                           :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </v-col>
+            </v-row>
+        </v-footer>
+
         <div>
             <v-col class="py-4 text-center white--text basFooter">
                 <router-link to="/" @click.native="$scrollToTop">
@@ -166,12 +227,13 @@ export default {
     .showBlock {
         //background-color: #11a84b;
         width: auto;
-        /* height: 300px;*/
+        font-size: 10pt !important;
+        //height: 300px;
     }
 
     .img-footer {
-        /*max-height: 250px;
-        max-width: 250px;*/
+        //max-height: 250px;
+        //max-width: 250px;
         margin-top: 10px;
         margin-bottom: 10px;
         margin-right: 40px !important;
@@ -181,8 +243,8 @@ export default {
     }
 
     .icon-footer {
-        max-height: 50px;
-        max-width: 50px;
+        max-height: 40px;
+        max-width: 40px;
         margin: 10px;
         justify-content: center !important;
         align-items: flex-start !important;
@@ -198,7 +260,7 @@ export default {
         justify-content: center;
 
         p {
-            text-align :center !important;
+            text-align: center !important;
         }
     }
 
@@ -207,7 +269,7 @@ export default {
         flex-direction: column;
 
         p {
-            text-align :center !important;
+            text-align: center !important;
         }
     }
 

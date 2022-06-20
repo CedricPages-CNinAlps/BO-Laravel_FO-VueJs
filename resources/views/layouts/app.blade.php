@@ -35,6 +35,11 @@
             padding-left: 100px;
         }
 
+        .rapportGoogle{
+            width: 1200px;
+            height: 675px;
+        }
+
         .vr {
             margin-top: 8px;
             margin-left: 4px;
@@ -174,6 +179,11 @@
         }
 
         @media (max-width: 990px) {
+            .rapportGoogle{
+                width: 600px;
+                height: 338px;
+            }
+
             a.nav-link svg, .nav-item svg, x-dropdown-link svg {
                 display: none
             }
@@ -242,6 +252,13 @@
 
             .deconnexion p {
                 margin-right: 5px !important;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .rapportGoogle {
+                width: 380px;
+                height: 241px;
             }
         }
 

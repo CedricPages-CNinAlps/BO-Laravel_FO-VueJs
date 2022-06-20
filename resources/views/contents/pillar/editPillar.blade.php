@@ -38,9 +38,9 @@
                             <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans
                                     l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                             <textarea type="text"
-                                      data-id="{{ $editPillar->id }}"
-                                      data-type="{{ get_class($editPillar) }}"
-                                      data-url="{{ route('attachments.store') }}"
+{{--                                      data-id="{{ $editPillar->id }}"--}}
+{{--                                      data-type="{{ get_class($editPillar) }}"--}}
+{{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       class="form-control"
                                       id="editor"
                                       name="description" placeholder="Description"
