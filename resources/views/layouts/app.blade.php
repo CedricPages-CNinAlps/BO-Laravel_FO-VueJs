@@ -285,9 +285,15 @@
                             <ul class="navbar-nav mx-auto me-auto mb-2 mb-lg-0" style="flex-wrap: wrap; justify-content: center">
                                 <!-- Nav FrontOffice -->
                                 <li class="nav-item bg-lg PositionNav">
-                                    <a class="nav-link menuPosition" aria-current="page"
-                                       href="https://preprod.groupe-mo.fr/"
-                                       target="_blank">
+                                    @if( config('app.name') === 'Preprod Groupe MO')
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="https://preprod.groupe-mo.fr/"
+                                           target="_blank">
+                                    @else
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="https://www.groupe-mo.fr/"
+                                           target="_blank">
+                                    @endif
                                         <div style="height: 48px; width: 48px">@svg('images/pictos/web.svg', '')</div>
                                         <div class="Account" style="padding: 4px">{{ __('Site') }}</div>
                                     </a>

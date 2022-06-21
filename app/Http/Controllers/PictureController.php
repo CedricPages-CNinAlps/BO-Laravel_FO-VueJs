@@ -16,7 +16,7 @@ class PictureController extends Controller
     {
         $query = $request->all();
 
-        $pictures = Picture::orderBy('created_at', 'desc')->orderBy('id','asc')
+        $pictures = Picture::orderBy('created_at', 'desc')->orderBy('id', 'asc')
 //            ->when($request->queryImage, function ($query, $queryImage) {
 //                return $query->where('image', 'like', '%/' . $queryImage . '/%');
 //            })
@@ -159,6 +159,7 @@ class PictureController extends Controller
         if ($request->has('image')) {
 
             $image = $request->file('image');
+            $originalImage = $request->file('image');
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
             $destinationPath = 'images/import/' . $directory;
 
@@ -168,8 +169,8 @@ class PictureController extends Controller
             } else {
                 $image = Image::make($image);
 
-                if ($input['orientation']==='paysage'){
-                    switch ($input['tallpaysage']){
+                if ($input['orientation'] === 'paysage') {
+                    switch ($input['tallpaysage']) {
                         case 'xs':
                             $image->resize(120, null, function ($constraint) {
                                 $constraint->aspectRatio();
@@ -206,8 +207,8 @@ class PictureController extends Controller
                             })->save($destinationPath . "/" . $profileImage);
                             break;
                     }
-                } elseif ($input['orientation']==='portrait') {
-                    switch ($input['tallportrait']){
+                } elseif ($input['orientation'] === 'portrait') {
+                    switch ($input['tallportrait']) {
                         case 'xs':
                             $image->resize(null, 90, function ($constraint) {
                                 $constraint->aspectRatio();
@@ -249,15 +250,11 @@ class PictureController extends Controller
                         $image->resize($input['width'], null, function ($constraint) {
                             $constraint->aspectRatio();
                         })->save($destinationPath . "/" . $profileImage);
-                    }
-
-                    elseif ($input['width'] === null && $input['height'] !== null) {
+                    } elseif ($input['width'] === null && $input['height'] !== null) {
                         $image->resize(null, $input['height'], function ($constraint) {
                             $constraint->aspectRatio();
                         })->save($destinationPath . "/" . $profileImage);
-                    }
-
-                    else {
+                    } else {
                         $image->resize(600, 600, function ($constraint) {
                             $constraint->aspectRatio();
                         })->save($destinationPath . "/" . $profileImage);
@@ -266,7 +263,9 @@ class PictureController extends Controller
             }
 
             $path = "/" . "$destinationPath" . "/" . $profileImage;
-            $informations = $input['name'] . ", poids : ". $image->filesize()/1000 . " Ko soit " . $image->filesize()/1000000 . " Mo, L x H : " . $image->width() . "x" .$image->height(). " px";
+            $size = $image->filesize();
+            $width = $image->width();
+            $height = $image->height();
 
             $image = new Picture();
             $image->name = $input['name'];
@@ -274,17 +273,22 @@ class PictureController extends Controller
             $image->image = $profileImage;
             $image->path = "/" . "$destinationPath" . "/" . $profileImage;
             $image->save($input);
+
+            if ($originalImage->getClientOriginalExtension() !== 'svg') {
+                $informations = $input['name'] . ", poids : " . $size / 1000 . " Ko soit " . $size / 1000000 . " Mo, L x H : " . $width . "x" . $height . " px";
+            } else {
+                $informations = "SVG ajouté";
+            }
         }
+
+        return redirect()->route('pictures.index')
+            ->with('success', 'Image créée avec succès')
+            ->with('informations', $informations)
+            ->with('path', $path);
 
 //        return back()
 //            ->with('success','Image créée avec succès')
 //            ->with('path',$path);
-
-        return redirect()->route('pictures.index')
-            ->with('success', 'Image créée avec succès')
-            ->with('informations',$informations)
-            ->with('path',$path);
-
     }
 
     public function edit(Picture $picture)

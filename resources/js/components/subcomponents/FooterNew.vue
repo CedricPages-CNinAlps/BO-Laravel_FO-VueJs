@@ -168,8 +168,9 @@ export default {
 .v-footer {
     display: flex;
     align-items: flex-start;
+    justify-content: space-evenly !important;
     padding-top: 30px;
-    padding-left: 30px;
+    //padding-left: 30px;
     padding-bottom: 20px;
 
     .details {
