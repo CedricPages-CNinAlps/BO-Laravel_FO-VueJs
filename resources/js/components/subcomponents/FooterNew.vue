@@ -1,133 +1,135 @@
 <template>
     <div class="section-footer">
-<!--        <v-footer class="footer" color="#11A84B" padless>-->
-<!--            <v-row justify="center" no-gutters v-for="item in footerItemsList" :key="item.item"-->
-<!--                   style="background-color: #11a84b; width: 300px !important;">-->
-<!--                <v-expansion-panels flat>-->
-<!--                    &lt;!&ndash;                    v-for="item in footerItemsList" :key="item.item"&ndash;&gt;-->
-<!--                    <v-expansion-panel-->
-<!--                        style="background-color: #11a84b; color: white; flex: unset !important; display: contents">-->
-<!--                        &lt;!&ndash;                        margin-top: unset; border-radius: unset; border: unset;&ndash;&gt;-->
-<!--                        <v-btn color="#079e39" rounded width="200" class="my-3" style="color: white">-->
-<!--                            <v-expansion-panel-header>-->
-<!--                                {{ item.item }}-->
-<!--                            </v-expansion-panel-header>-->
-<!--                        </v-btn>-->
-<!--                        <v-expansion-panel-content color="#079e39"-->
-<!--                                                   style="max-width: 350px;-->
-<!--                                                   border-radius: 25px;-->
-<!--                                                   box-shadow: 0 3px 1px -2px rgba(0,0,0,.2),0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12);-->
-<!--                                                   justify-content: center;">-->
-<!--                            <div class="showBlock">-->
-<!--                                <v-col v-if="item.content !== null">-->
-<!--                                    <div v-html="item.content"></div>-->
-<!--                                    <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>-->
-<!--                                    <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>-->
-<!--                                    <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>-->
-<!--                                    <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>-->
-<!--                                    <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>-->
-<!--                                    <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>-->
-<!--                                    <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>-->
-<!--                                    <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>-->
-<!--                                    <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>-->
-<!--                                    <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>-->
-<!--                                    <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>-->
-<!--                                    <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>-->
-<!--                                </v-col>-->
-<!--                                <div class="logos-line2">-->
-<!--                                    <div align="center" v-for="logo in footerLogosList" :key="logo.id">-->
-<!--                                        <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
-<!--                                                     class="logos"-->
-<!--                                                     style="text-decoration: none" @click.native="$jump(logo.agence)">-->
-<!--                                            <v-img-->
-<!--                                                contain-->
-<!--                                                class="img-footer"-->
-<!--                                                v-if="logo.footers_id === item.id"-->
-<!--                                                :src="logo.srcLogo"-->
-<!--                                                :height="logo.heightLogo == null ? '150' : logo.heightLogo"-->
-<!--                                                :width="logo.widthLogo == null ? '200' : logo.widthLogo"-->
-<!--                                                :alt="logo.altLogo"-->
-<!--                                            />-->
-<!--                                            <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"-->
-<!--                                               v-html="logo.nameLogo"></p>-->
-<!--                                        </router-link>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                                <div class="networks-line">-->
-<!--                                    <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">-->
-<!--                                        <a :href="reseau.urlNetwork" target="_blank" class="network">-->
-<!--                                            <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"-->
-<!--                                                   :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>-->
-<!--                                        </a>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </v-expansion-panel-content>-->
-<!--                    </v-expansion-panel>-->
-<!--                </v-expansion-panels>-->
-<!--            </v-row>-->
-<!--        </v-footer>-->
+        <!--        <v-footer class="footer" color="#11A84B" padless>-->
+        <!--            <v-row justify="center" no-gutters v-for="item in footerItemsList" :key="item.item"-->
+        <!--                   style="background-color: #11a84b; width: 300px !important;">-->
+        <!--                <v-expansion-panels flat>-->
+        <!--                    &lt;!&ndash;                    v-for="item in footerItemsList" :key="item.item"&ndash;&gt;-->
+        <!--                    <v-expansion-panel-->
+        <!--                        style="background-color: #11a84b; color: white; flex: unset !important; display: contents">-->
+        <!--                        &lt;!&ndash;                        margin-top: unset; border-radius: unset; border: unset;&ndash;&gt;-->
+        <!--                        <v-btn color="#079e39" rounded width="200" class="my-3" style="color: white">-->
+        <!--                            <v-expansion-panel-header>-->
+        <!--                                {{ item.item }}-->
+        <!--                            </v-expansion-panel-header>-->
+        <!--                        </v-btn>-->
+        <!--                        <v-expansion-panel-content color="#079e39"-->
+        <!--                                                   style="max-width: 350px;-->
+        <!--                                                   border-radius: 25px;-->
+        <!--                                                   box-shadow: 0 3px 1px -2px rgba(0,0,0,.2),0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12);-->
+        <!--                                                   justify-content: center;">-->
+        <!--                            <div class="showBlock">-->
+        <!--                                <v-col v-if="item.content !== null">-->
+        <!--                                    <div v-html="item.content"></div>-->
+        <!--                                    <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>-->
+        <!--                                    <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>-->
+        <!--                                    <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>-->
+        <!--                                    <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>-->
+        <!--                                    <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>-->
+        <!--                                    <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>-->
+        <!--                                    <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>-->
+        <!--                                    <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>-->
+        <!--                                    <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>-->
+        <!--                                    <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>-->
+        <!--                                    <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>-->
+        <!--                                    <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>-->
+        <!--                                </v-col>-->
+        <!--                                <div class="logos-line2">-->
+        <!--                                    <div align="center" v-for="logo in footerLogosList" :key="logo.id">-->
+        <!--                                        <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
+        <!--                                                     class="logos"-->
+        <!--                                                     style="text-decoration: none" @click.native="$jump(logo.agence)">-->
+        <!--                                            <v-img-->
+        <!--                                                contain-->
+        <!--                                                class="img-footer"-->
+        <!--                                                v-if="logo.footers_id === item.id"-->
+        <!--                                                :src="logo.srcLogo"-->
+        <!--                                                :height="logo.heightLogo == null ? '150' : logo.heightLogo"-->
+        <!--                                                :width="logo.widthLogo == null ? '200' : logo.widthLogo"-->
+        <!--                                                :alt="logo.altLogo"-->
+        <!--                                            />-->
+        <!--                                            <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"-->
+        <!--                                               v-html="logo.nameLogo"></p>-->
+        <!--                                        </router-link>-->
+        <!--                                    </div>-->
+        <!--                                </div>-->
+        <!--                                <div class="networks-line">-->
+        <!--                                    <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">-->
+        <!--                                        <a :href="reseau.urlNetwork" target="_blank" class="network">-->
+        <!--                                            <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"-->
+        <!--                                                   :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>-->
+        <!--                                        </a>-->
+        <!--                                    </div>-->
+        <!--                                </div>-->
+        <!--                            </div>-->
+        <!--                        </v-expansion-panel-content>-->
+        <!--                    </v-expansion-panel>-->
+        <!--                </v-expansion-panels>-->
+        <!--            </v-row>-->
+        <!--        </v-footer>-->
 
         <v-footer
-            color="#11A84B"
             padless
+            color="#11A84B"
             class="footer"
             style="color: white"
         >
-            <v-row
-                justify="center"
-                no-gutters
+            <v-card
+                class="mx-auto footer-card"
+                width="307"
+                color="#11A84B"
+                style="color: white; box-shadow: none !important;"
+                v-for="item in footerItemsList" :key="item.item" center
             >
-                <v-col v-for="item in footerItemsList" :key="item.item" center>
-                    <v-col style="background-color: #11a84b; color: white; font-weight: bold; flex: unset !important; display: flex; justify-content: center">
-                        {{ item.item }}
+                <v-card-title
+                    style="color: white; font-weight: bold; flex: unset !important; display: flex; justify-content: center"
+                >{{ item.item }}
+                </v-card-title>
+                <v-card-text style="color: white">
+                    <v-col v-if="item.content !== null">
+                        <div v-html="item.content" style="font-size: 10px !important;"></div>
+                        <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>
+                        <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>
+                        <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>
+                        <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>
+                        <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>
+                        <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>
+                        <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>
+                        <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>
+                        <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>
+                        <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>
+                        <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>
+                        <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>
                     </v-col>
-                    <div class="showBlock">
-                        <v-col v-if="item.content !== null">
-                            <div v-html="item.content" style="font-size: 10px !important;"></div>
-                            <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>
-                            <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>
-                            <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>
-                            <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>
-                            <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>
-                            <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>
-                            <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>
-                            <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>
-                            <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>
-                            <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>
-                            <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>
-                            <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>
-                        </v-col>
-                        <div class="logos-line2">
-                            <div align="center" v-for="logo in footerLogosList" :key="logo.id">
-                                <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"
-                                             class="logos"
-                                             style="text-decoration: none" @click.native="$jump(logo.agence)">
-                                    <v-img
-                                        contain
-                                        class="img-footer"
-                                        v-if="logo.footers_id === item.id"
-                                        :src="logo.srcLogo"
-                                        :height="logo.heightLogo == null ? '150' : logo.heightLogo"
-                                        :width="logo.widthLogo == null ? '200' : logo.widthLogo"
-                                        :alt="logo.altLogo"
-                                    />
-                                    <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"
-                                       style="font-size: 14px !important;">{{ logo.nameLogo }}</p>
-                                </router-link>
-                            </div>
-                        </div>
-                        <div class="networks-line">
-                            <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
-                                <a :href="reseau.urlNetwork" target="_blank" class="network">
-                                    <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"
-                                           :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
-                                </a>
-                            </div>
+                    <div class="logos-line2">
+                        <div align="center" v-for="logo in footerLogosList" :key="logo.id">
+                            <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"
+                                         class="logos"
+                                         style="text-decoration: none" @click.native="$jump(logo.agence)">
+                                <v-img
+                                    contain
+                                    class="img-footer"
+                                    v-if="logo.footers_id === item.id"
+                                    :src="logo.srcLogo"
+                                    :height="logo.heightLogo == null ? '150' : logo.heightLogo"
+                                    :width="logo.widthLogo == null ? '200' : logo.widthLogo"
+                                    :alt="logo.altLogo"
+                                />
+                                <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"
+                                   style="font-size: 14px !important;">{{ logo.nameLogo }}</p>
+                            </router-link>
                         </div>
                     </div>
-                </v-col>
-            </v-row>
+                    <div class="networks-line">
+                        <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
+                            <a :title="reseau.nameNetwork" :href="reseau.urlNetwork" target="_blank" class="network">
+                                <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"
+                                       :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
+                            </a>
+                        </div>
+                    </div>
+                </v-card-text>
+            </v-card>
         </v-footer>
 
         <div>
@@ -169,9 +171,14 @@ export default {
     display: flex;
     align-items: flex-start;
     justify-content: space-evenly !important;
-    padding-top: 30px;
-    //padding-left: 30px;
-    padding-bottom: 20px;
+
+    .v-card__text{
+        //padding: unset !important;
+        //padding-top: 10px;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        padding-bottom: unset !important;
+    }
 
     .details {
         display: flex;

@@ -33,126 +33,129 @@
 	# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 	# RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
 
-	#REDIRECTION PERMANANTE
+	#REDIRECTION PERMANANTE PAGES SUPPRIMEES
 	RedirectPermanent /nos-marques/mandelli /nos-marques
 	RedirectPermanent /nos-produits/produit/jelt-degrip-lub-bio+ /nos-produits/produit/jelt-degrip-lub-bio-plus
     RedirectPermanent /nos-produits/produit/jelt-graisse-bio+ /nos-produits/produit/jelt-graisse-bio-plus
     RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
-RedirectPermanent /nos-produits/produit/singer-safety-gants-nitrile-mousse-enduit-3-4 /nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4
-RedirectPermanent /nos-produits/produit/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior /nos-produits/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior
-RedirectPermanent /nos-produits/produit/sika-sika-monotop-311fr /nos-produits/sika-sika-monotop-311fr
-RedirectPermanent /nos-produits/produit/sika-sikaflex-high-tack /nos-produits/sika-sikaflex-high-tack
-RedirectPermanent /nos-produits/produit/vibra-france-aiguille-vibrante-tne /nos-produits/vibra-france-aiguille-vibrante-tne
-RedirectPermanent /nos-produits/produit/vibra-france-convertisseur-ct30t-triphase-2-sorties /nos-produits/vibra-france-convertisseur-ct30t-triphase-2-sorties
-RedirectPermanent /nos-produits/produit/sika-sika-monotop-410-r /nos-produits/sika-sika-monotop-410-r
-RedirectPermanent /nos-produits/produit/sika-sikaflex-pro-11-fc-purform /nos-produits/sika-sikaflex-pro-11-fc-purform
-RedirectPermanent /nos-produits/produit/altrad-saint-denis-betonniere-rbt-350 /nos-produits/altrad-saint-denis-betonniere-rbt-350
-RedirectPermanent /nos-produits/produit/spit-paslode-marteau-piqueur-490-sds-max /nos-produits/spit-paslode-marteau-piqueur-490-sds-max
-RedirectPermanent /nos-produits/produit/spit-paslode-cartouche-viper-xtrem /nos-produits/spit-paslode-cartouche-viper-xtrem
-RedirectPermanent /nos-produits/produit/secatol-benne-terre-autovid-pa-1500l /nos-produits/secatol-benne-terre-autovid-pa-1500l
-RedirectPermanent /nos-produits/produit/cosmos-coffrage-panneau-coffrage-alu-maxima /nos-produits/cosmos-coffrage-panneau-coffrage-alu-maxima
-RedirectPermanent /nos-produits/produit/pfeifer-poutrelles-de-coffrage /nos-produits/pfeifer-poutrelles-de-coffrage
-RedirectPermanent /nos-produits/produit/vynex-rocket-vis-bois-agglo /nos-produits/vynex-rocket-vis-bois-agglo
-RedirectPermanent /nos-produits/produit/topcon-niveau-laser-serie-rl-h5a /nos-produits/topcon-niveau-laser-serie-rl-h5a
-RedirectPermanent /nos-produits/produit/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm /nos-produits/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm
-RedirectPermanent /nos-produits/produit/u-power-pantalon-de-travail-modele-atom /nos-produits/u-power-pantalon-de-travail-modele-atom
-RedirectPermanent /nos-produits/produit/u-power-chaussures-de-securit-modele-l-atitude-uk /nos-produits/u-power-chaussures-de-securit-modele-l-atitude-uk
-RedirectPermanent /nos-produits/produit/makita-marteau-piqueur-burineur-hm1203c /nos-produits/makita-marteau-piqueur-burineur-hm1203c
-RedirectPermanent /nos-produits/produit/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm /nos-produits/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm
-RedirectPermanent /nos-produits/produit/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i /nos-produits/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i
-RedirectPermanent /nos-produits/produit/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm /nos-produits/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm
-RedirectPermanent /nos-produits/produit/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i /nos-produits/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i
-RedirectPermanent /nos-produits/produit/husqvarna-tronconneuse-k7000-chain /nos-produits/husqvarna-tronconneuse-k7000-chain
-RedirectPermanent /nos-produits/produit/husqvarna-moteurs-de-forage-dm700 /nos-produits/husqvarna-moteurs-de-forage-dm700
-RedirectPermanent /nos-produits/produit/husqvarna-decoupeuse-k7000 /nos-produits/husqvarna-decoupeuse-k7000
-RedirectPermanent /nos-produits/produit/husqvarna-groupe-alimentation-pp70 /nos-produits/husqvarna-groupe-alimentation-pp70
-RedirectPermanent /nos-produits/produit/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro /nos-produits/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro
-RedirectPermanent /nos-produits/produit/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib /nos-produits/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib
-RedirectPermanent /nos-produits/produit/leborgne-pelle-ergonomique-nanovib /nos-produits/leborgne-pelle-ergonomique-nanovib
-RedirectPermanent /nos-produits/produit/leborgne-tenailles-cisailles-nanovib /nos-produits/leborgne-tenailles-cisailles-nanovib
-RedirectPermanent /nos-produits/produit/cepovett-safety-blouson-fluo-advanced /nos-produits/cepovett-safety-blouson-fluo-advanced
-RedirectPermanent /nos-produits/produit/cepovett-safety-pantalon-fluo-advanced /nos-produits/cepovett-safety-pantalon-fluo-advanced
-RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-canyon /nos-produits/u-power-chaussure-de-securite-canyon
-RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-island /nos-produits/u-power-chaussure-de-securite-island
-RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-niagara /nos-produits/u-power-chaussure-de-securite-niagara
-RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-natural /nos-produits/u-power-chaussure-de-securite-natural
-RedirectPermanent /nos-produits/produit/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced /nos-produits/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced
-RedirectPermanent /nos-produits/produit/mascot-polo-coupe-moderne-mascot-crossover /nos-produits/mascot-polo-coupe-moderne-mascot-crossover
-RedirectPermanent /nos-produits/produit/mascot-sweatshirt-coupe-moderne-mascot-crossover /nos-produits/mascot-sweatshirt-coupe-moderne-mascot-crossover
-RedirectPermanent /nos-produits/produit/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate /nos-produits/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate
-RedirectPermanent /nos-produits/produit/fast-orange-savon /nos-produits/fast-orange-savon
-RedirectPermanent /nos-produits/produit/bulle-verte-savon-main-biolive /nos-produits/bulle-verte-savon-main-biolive
-RedirectPermanent /nos-produits/produit/sans-marque-poubelle-de-tri /nos-produits/sans-marque-poubelle-de-tri
-RedirectPermanent /nos-produits/produit/lucart-bobines-d-essuyage /nos-produits/lucart-bobines-d-essuyage
-RedirectPermanent /nos-produits/produit/lucart-distributeur-de-savon /nos-produits/lucart-distributeur-de-savon
-RedirectPermanent /nos-produits/produit/lucart-papier-toilette-eco-natural /nos-produits/lucart-papier-toilette-eco-natural
-RedirectPermanent /nos-produits/produit/lucart-distributeur-de-papier-toilette /nos-produits/lucart-distributeur-de-papier-toilette
-RedirectPermanent /nos-produits/produit/bulle-verte-desinfectant-sans-rincage /nos-produits/bulle-verte-desinfectant-sans-rincage
-RedirectPermanent /nos-produits/produit/bulle-verte-nettoyant-sol-serveine /nos-produits/bulle-verte-nettoyant-sol-serveine
-RedirectPermanent /nos-produits/produit/bulle-verte-gel-wc /nos-produits/bulle-verte-gel-wc
-RedirectPermanent /nos-produits/produit/bulle-verte-degraissant-alcanet /nos-produits/bulle-verte-degraissant-alcanet
-RedirectPermanent /nos-produits/produit/jelt-bombe-de-peinture-top-h2o /nos-produits/jelt-bombe-de-peinture-top-h2o
-RedirectPermanent /nos-produits/produit/talia-plast-cone-de-signalisation /nos-produits/talia-plast-cone-de-signalisation
-RedirectPermanent /nos-produits/produit/talia-plast-rubans-rubaplast /nos-produits/talia-plast-rubans-rubaplast
-RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-bk /nos-produits/talia-plast-panneau-signalisation-bk
-RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-kc1 /nos-produits/talia-plast-panneau-signalisation-kc1
-RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-kd /nos-produits/talia-plast-panneau-signalisation-kd
-RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-c /nos-produits/talia-plast-panneau-signalisation-c
-RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-ak /nos-produits/talia-plast-panneau-signalisation-ak
-RedirectPermanent /nos-produits/produit/le-ciment-europeen-cem-I-52.5-rR /nos-produits/le-ciment-europeen-cem-I-52.5-rR
-RedirectPermanent /nos-produits/produit/le-ciment-europeen-cem-II-b-ll-32.5-r /nos-produits/le-ciment-europeen-cem-II-b-ll-32.5-r
-RedirectPermanent /nos-produits/produit/sika-sika-monotop-4012-f /nos-produits/sika-sika-monotop-4012-f
-RedirectPermanent /nos-produits/produit/sika-sika-monotop-1010 /nos-produits/sika-sika-monotop-1010
-RedirectPermanent /nos-produits/produit/sika-sika-monotop-3020 /nos-produits/sika-sika-monotop-3020
-RedirectPermanent /nos-produits/produit/sika-sikagrout-234 /nos-produits/sika-sikagrout-234
-RedirectPermanent /nos-produits/produit/jelt-degrip-lub-bio-plus /nos-produits/jelt-degrip-lub-bio-plus
-RedirectPermanent /nos-produits/produit/jelt-graisse-bio-plus /nos-produits/jelt-graisse-bio-plus
-RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio-plus /nos-produits/jelt-nettoyant-bio-plus
-RedirectPermanent /nos-produits/produit/soppec-l-aerosole-rechargeable-dityspray /nos-produits/soppec-l-aerosole-rechargeable-dityspray
-RedirectPermanent /nos-produits/produit/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray /nos-produits/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray
-RedirectPermanent /nos-produits/produit/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray /nos-produits/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray
-RedirectPermanent /nos-produits/produit/soppec-degraissant-bio-universel-ditybag-pour-dityspray /nos-produits/soppec-degraissant-bio-universel-ditybag-pour-dityspray
-RedirectPermanent /nos-produits/produit/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray /nos-produits/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray
-RedirectPermanent /nos-produits/produit/heras-combi-wood /nos-produits/heras-combi-wood
-RedirectPermanent /nos-produits/produit/groupe-electrogene-hybride-energen-dual-7500 /nos-produits/groupe-electrogene-hybride-energen-dual-7500
-RedirectPermanent /nos-produits/produit/qwetch-groude-inox /nos-produits/qwetch-groude-inox
-RedirectPermanent /nos-produits/produit/vibra-france-convertisseur-ct18m-monophase-1-sortie /nos-produits/vibra-france-convertisseur-ct18m-monophase-1-sortie
-RedirectPermanent /nos-produits/produit/vibra-france-groupes-flexibles-de-vibration-serie-rabbit /nos-produits/vibra-france-groupes-flexibles-de-vibration-serie-rabbit
-RedirectPermanent /nos-produits/produit/altrad-saint-denis-potelets-a-reservation-a-bloqueurs /nos-produits/altrad-saint-denis-potelets-a-reservation-a-bloqueurs
-RedirectPermanent /nos-produits/produit/altrad-saint-denis-pince-dalles-unimag /nos-produits/altrad-saint-denis-pince-dalles-unimag
-RedirectPermanent /nos-produits/produit/altrad-saint-denis-tube-galvanise-pour-bloqueurs /nos-produits/altrad-saint-denis-tube-galvanise-pour-bloqueurs
-RedirectPermanent /nos-produits/produit/cosmos-coffrage-panneau-de-coffrage-alu-renforce /nos-produits/cosmos-coffrage-panneau-de-coffrage-alu-renforce
-RedirectPermanent /nos-produits/produit/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2 /nos-produits/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2
-RedirectPermanent /nos-produits/produit/leborgne-marteau-de-coffreur-nanovib /nos-produits/leborgne-marteau-de-coffreur-nanovib
-RedirectPermanent /nos-produits/produit/leborgne-marteau-de-coffreur-batipro /nos-produits/leborgne-marteau-de-coffreur-batipro
-RedirectPermanent /nos-produits/produit/leborgne-massette-batipro /nos-produits/leborgne-massette-batipro
-RedirectPermanent /nos-produits/produit/leborgne-ceinture-avec-porte-marteau-et-accessoires /nos-produits/leborgne-ceinture-avec-porte-marteau-et-accessoires
-RedirectPermanent /nos-produits/produit/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires /nos-produits/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires
-RedirectPermanent /nos-produits/produit/leborgne-pelle-batipro /nos-produits/leborgne-pelle-batipro
-RedirectPermanent /nos-produits/produit/leborgne-grattoir-manche-telescopique-nanovib /nos-produits/leborgne-grattoir-manche-telescopique-nanovib
-RedirectPermanent /nos-produits/produit/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro /nos-produits/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro
-RedirectPermanent /nos-produits/produit/leborgne-pince-a-talon-et-flamme-nanovib /nos-produits/leborgne-pince-a-talon-et-flamme-nanovib
-RedirectPermanent /nos-produits/produit/leborgne-decoffreur-longue-portee-nanovib /nos-produits/leborgne-decoffreur-longue-portee-nanovib
-RedirectPermanent /nos-produits/produit/leborgne-fil-a-plomb-magnetique-batipro /nos-produits/leborgne-fil-a-plomb-magnetique-batipro
-RedirectPermanent /nos-produits/produit/sans-marque-vestiaire-demontable-industrie-propre-et-salissante /nos-produits/sans-marque-vestiaire-demontable-industrie-propre-et-salissante
-RedirectPermanent /nos-produits/produit/sans-marque-banc-pliant-bois /nos-produits/sans-marque-banc-pliant-bois
-RedirectPermanent /nos-produits/produit/sans-marque-chaise-coque-en-polypropylene /nos-produits/sans-marque-chaise-coque-en-polypropylene
-RedirectPermanent /nos-produits/produit/sans-marque-table-brasserie-pliante-en-bois /nos-produits/sans-marque-table-brasserie-pliante-en-bois
-RedirectPermanent /nos-produits/produit/sans-marque-cafetiere-a-dosette-2-tasses-senseo /nos-produits/sans-marque-cafetiere-a-dosette-2-tasses-senseo
-RedirectPermanent /nos-produits/produit/sans-marque-micro-ondes-800-w-20-l /nos-produits/sans-marque-micro-ondes-800-w-20-l
-RedirectPermanent /nos-produits/produit/sans-marque-refrigerateur-110-l-avec-freezer /nos-produits/sans-marque-refrigerateur-110-l-avec-freezer
-RedirectPermanent /nos-produits/produit/sika-sikascreed-chape-50 /nos-produits/sika-sikascreed-chape-50
-RedirectPermanent /nos-produits/produit/sika-sika-protection-fondation /nos-produits/sika-sika-protection-fondation
-RedirectPermanent /nos-produits/produit/sika-sikalatex-360 /nos-produits/sika-sikalatex-360
-RedirectPermanent /nos-produits/produit/sika-sika-carbodur-s /nos-produits/sika-sika-carbodur-s
-RedirectPermanent /nos-produits/produit/sika-sikadur-30 /nos-produits/sika-sikadur-30
-RedirectPermanent /nos-produits/produit/sika-sika-separol-540-vegetale /nos-produits/sika-sika-separol-540-vegetale
-RedirectPermanent /nos-produits/produit/sika-sika-separol-300-minerale-neuve /nos-produits/sika-sika-separol-300-minerale-neuve
-RedirectPermanent /nos-produits/produit/sika-sika-mortier-rapide /nos-produits/sika-sika-mortier-rapide
-RedirectPermanent /nos-produits/produit/sika-sikatop-121-surfacage /nos-produits/sika-sikatop-121-surfacage
-RedirectPermanent /nos-produits/produit/sika-sikatop-122-fr /nos-produits/sika-sikatop-122-fr
-RedirectPermanent /nos-produits/produit/sika-sikatop-145-cuvelage /nos-produits/sika-sikatop-145-cuvelage
-RedirectPermanent /nos-produits/produit/sika-sikaseal-145 /nos-produits/sika-sikaseal-145
+    RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
+
+    #REDIRECTION PERMANANTE SUITE CHANGEMENT STRUCTURE URL
+    RedirectPermanent /nos-produits/produit/singer-safety-gants-nitrile-mousse-enduit-3-4 /nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4
+    RedirectPermanent /nos-produits/produit/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior /nos-produits/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior
+    RedirectPermanent /nos-produits/produit/sika-sika-monotop-311fr /nos-produits/sika-sika-monotop-311fr
+    RedirectPermanent /nos-produits/produit/sika-sikaflex-high-tack /nos-produits/sika-sikaflex-high-tack
+    RedirectPermanent /nos-produits/produit/vibra-france-aiguille-vibrante-tne /nos-produits/vibra-france-aiguille-vibrante-tne
+    RedirectPermanent /nos-produits/produit/vibra-france-convertisseur-ct30t-triphase-2-sorties /nos-produits/vibra-france-convertisseur-ct30t-triphase-2-sorties
+    RedirectPermanent /nos-produits/produit/sika-sika-monotop-410-r /nos-produits/sika-sika-monotop-410-r
+    RedirectPermanent /nos-produits/produit/sika-sikaflex-pro-11-fc-purform /nos-produits/sika-sikaflex-pro-11-fc-purform
+    RedirectPermanent /nos-produits/produit/altrad-saint-denis-betonniere-rbt-350 /nos-produits/altrad-saint-denis-betonniere-rbt-350
+    RedirectPermanent /nos-produits/produit/spit-paslode-marteau-piqueur-490-sds-max /nos-produits/spit-paslode-marteau-piqueur-490-sds-max
+    RedirectPermanent /nos-produits/produit/spit-paslode-cartouche-viper-xtrem /nos-produits/spit-paslode-cartouche-viper-xtrem
+    RedirectPermanent /nos-produits/produit/secatol-benne-terre-autovid-pa-1500l /nos-produits/secatol-benne-terre-autovid-pa-1500l
+    RedirectPermanent /nos-produits/produit/cosmos-coffrage-panneau-coffrage-alu-maxima /nos-produits/cosmos-coffrage-panneau-coffrage-alu-maxima
+    RedirectPermanent /nos-produits/produit/pfeifer-poutrelles-de-coffrage /nos-produits/pfeifer-poutrelles-de-coffrage
+    RedirectPermanent /nos-produits/produit/vynex-rocket-vis-bois-agglo /nos-produits/vynex-rocket-vis-bois-agglo
+    RedirectPermanent /nos-produits/produit/topcon-niveau-laser-serie-rl-h5a /nos-produits/topcon-niveau-laser-serie-rl-h5a
+    RedirectPermanent /nos-produits/produit/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm /nos-produits/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm
+    RedirectPermanent /nos-produits/produit/u-power-pantalon-de-travail-modele-atom /nos-produits/u-power-pantalon-de-travail-modele-atom
+    RedirectPermanent /nos-produits/produit/u-power-chaussures-de-securit-modele-l-atitude-uk /nos-produits/u-power-chaussures-de-securit-modele-l-atitude-uk
+    RedirectPermanent /nos-produits/produit/makita-marteau-piqueur-burineur-hm1203c /nos-produits/makita-marteau-piqueur-burineur-hm1203c
+    RedirectPermanent /nos-produits/produit/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm /nos-produits/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm
+    RedirectPermanent /nos-produits/produit/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i /nos-produits/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i
+    RedirectPermanent /nos-produits/produit/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm /nos-produits/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm
+    RedirectPermanent /nos-produits/produit/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i /nos-produits/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i
+    RedirectPermanent /nos-produits/produit/husqvarna-tronconneuse-k7000-chain /nos-produits/husqvarna-tronconneuse-k7000-chain
+    RedirectPermanent /nos-produits/produit/husqvarna-moteurs-de-forage-dm700 /nos-produits/husqvarna-moteurs-de-forage-dm700
+    RedirectPermanent /nos-produits/produit/husqvarna-decoupeuse-k7000 /nos-produits/husqvarna-decoupeuse-k7000
+    RedirectPermanent /nos-produits/produit/husqvarna-groupe-alimentation-pp70 /nos-produits/husqvarna-groupe-alimentation-pp70
+    RedirectPermanent /nos-produits/produit/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro /nos-produits/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro
+    RedirectPermanent /nos-produits/produit/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib /nos-produits/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib
+    RedirectPermanent /nos-produits/produit/leborgne-pelle-ergonomique-nanovib /nos-produits/leborgne-pelle-ergonomique-nanovib
+    RedirectPermanent /nos-produits/produit/leborgne-tenailles-cisailles-nanovib /nos-produits/leborgne-tenailles-cisailles-nanovib
+    RedirectPermanent /nos-produits/produit/cepovett-safety-blouson-fluo-advanced /nos-produits/cepovett-safety-blouson-fluo-advanced
+    RedirectPermanent /nos-produits/produit/cepovett-safety-pantalon-fluo-advanced /nos-produits/cepovett-safety-pantalon-fluo-advanced
+    RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-canyon /nos-produits/u-power-chaussure-de-securite-canyon
+    RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-island /nos-produits/u-power-chaussure-de-securite-island
+    RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-niagara /nos-produits/u-power-chaussure-de-securite-niagara
+    RedirectPermanent /nos-produits/produit/u-power-chaussure-de-securite-natural /nos-produits/u-power-chaussure-de-securite-natural
+    RedirectPermanent /nos-produits/produit/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced /nos-produits/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced
+    RedirectPermanent /nos-produits/produit/mascot-polo-coupe-moderne-mascot-crossover /nos-produits/mascot-polo-coupe-moderne-mascot-crossover
+    RedirectPermanent /nos-produits/produit/mascot-sweatshirt-coupe-moderne-mascot-crossover /nos-produits/mascot-sweatshirt-coupe-moderne-mascot-crossover
+    RedirectPermanent /nos-produits/produit/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate /nos-produits/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate
+    RedirectPermanent /nos-produits/produit/fast-orange-savon /nos-produits/fast-orange-savon
+    RedirectPermanent /nos-produits/produit/bulle-verte-savon-main-biolive /nos-produits/bulle-verte-savon-main-biolive
+    RedirectPermanent /nos-produits/produit/sans-marque-poubelle-de-tri /nos-produits/sans-marque-poubelle-de-tri
+    RedirectPermanent /nos-produits/produit/lucart-bobines-d-essuyage /nos-produits/lucart-bobines-d-essuyage
+    RedirectPermanent /nos-produits/produit/lucart-distributeur-de-savon /nos-produits/lucart-distributeur-de-savon
+    RedirectPermanent /nos-produits/produit/lucart-papier-toilette-eco-natural /nos-produits/lucart-papier-toilette-eco-natural
+    RedirectPermanent /nos-produits/produit/lucart-distributeur-de-papier-toilette /nos-produits/lucart-distributeur-de-papier-toilette
+    RedirectPermanent /nos-produits/produit/bulle-verte-desinfectant-sans-rincage /nos-produits/bulle-verte-desinfectant-sans-rincage
+    RedirectPermanent /nos-produits/produit/bulle-verte-nettoyant-sol-serveine /nos-produits/bulle-verte-nettoyant-sol-serveine
+    RedirectPermanent /nos-produits/produit/bulle-verte-gel-wc /nos-produits/bulle-verte-gel-wc
+    RedirectPermanent /nos-produits/produit/bulle-verte-degraissant-alcanet /nos-produits/bulle-verte-degraissant-alcanet
+    RedirectPermanent /nos-produits/produit/jelt-bombe-de-peinture-top-h2o /nos-produits/jelt-bombe-de-peinture-top-h2o
+    RedirectPermanent /nos-produits/produit/talia-plast-cone-de-signalisation /nos-produits/talia-plast-cone-de-signalisation
+    RedirectPermanent /nos-produits/produit/talia-plast-rubans-rubaplast /nos-produits/talia-plast-rubans-rubaplast
+    RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-bk /nos-produits/talia-plast-panneau-signalisation-bk
+    RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-kc1 /nos-produits/talia-plast-panneau-signalisation-kc1
+    RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-kd /nos-produits/talia-plast-panneau-signalisation-kd
+    RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-c /nos-produits/talia-plast-panneau-signalisation-c
+    RedirectPermanent /nos-produits/produit/talia-plast-panneau-signalisation-ak /nos-produits/talia-plast-panneau-signalisation-ak
+    RedirectPermanent /nos-produits/produit/le-ciment-europeen-cem-I-52.5-rR /nos-produits/le-ciment-europeen-cem-I-52.5-rR
+    RedirectPermanent /nos-produits/produit/le-ciment-europeen-cem-II-b-ll-32.5-r /nos-produits/le-ciment-europeen-cem-II-b-ll-32.5-r
+    RedirectPermanent /nos-produits/produit/sika-sika-monotop-4012-f /nos-produits/sika-sika-monotop-4012-f
+    RedirectPermanent /nos-produits/produit/sika-sika-monotop-1010 /nos-produits/sika-sika-monotop-1010
+    RedirectPermanent /nos-produits/produit/sika-sika-monotop-3020 /nos-produits/sika-sika-monotop-3020
+    RedirectPermanent /nos-produits/produit/sika-sikagrout-234 /nos-produits/sika-sikagrout-234
+    RedirectPermanent /nos-produits/produit/jelt-degrip-lub-bio-plus /nos-produits/jelt-degrip-lub-bio-plus
+    RedirectPermanent /nos-produits/produit/jelt-graisse-bio-plus /nos-produits/jelt-graisse-bio-plus
+    RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio-plus /nos-produits/jelt-nettoyant-bio-plus
+    RedirectPermanent /nos-produits/produit/soppec-l-aerosole-rechargeable-dityspray /nos-produits/soppec-l-aerosole-rechargeable-dityspray
+    RedirectPermanent /nos-produits/produit/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray /nos-produits/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray
+    RedirectPermanent /nos-produits/produit/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray /nos-produits/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray
+    RedirectPermanent /nos-produits/produit/soppec-degraissant-bio-universel-ditybag-pour-dityspray /nos-produits/soppec-degraissant-bio-universel-ditybag-pour-dityspray
+    RedirectPermanent /nos-produits/produit/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray /nos-produits/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray
+    RedirectPermanent /nos-produits/produit/heras-combi-wood /nos-produits/heras-combi-wood
+    RedirectPermanent /nos-produits/produit/groupe-electrogene-hybride-energen-dual-7500 /nos-produits/groupe-electrogene-hybride-energen-dual-7500
+    RedirectPermanent /nos-produits/produit/qwetch-groude-inox /nos-produits/qwetch-groude-inox
+    RedirectPermanent /nos-produits/produit/vibra-france-convertisseur-ct18m-monophase-1-sortie /nos-produits/vibra-france-convertisseur-ct18m-monophase-1-sortie
+    RedirectPermanent /nos-produits/produit/vibra-france-groupes-flexibles-de-vibration-serie-rabbit /nos-produits/vibra-france-groupes-flexibles-de-vibration-serie-rabbit
+    RedirectPermanent /nos-produits/produit/altrad-saint-denis-potelets-a-reservation-a-bloqueurs /nos-produits/altrad-saint-denis-potelets-a-reservation-a-bloqueurs
+    RedirectPermanent /nos-produits/produit/altrad-saint-denis-pince-dalles-unimag /nos-produits/altrad-saint-denis-pince-dalles-unimag
+    RedirectPermanent /nos-produits/produit/altrad-saint-denis-tube-galvanise-pour-bloqueurs /nos-produits/altrad-saint-denis-tube-galvanise-pour-bloqueurs
+    RedirectPermanent /nos-produits/produit/cosmos-coffrage-panneau-de-coffrage-alu-renforce /nos-produits/cosmos-coffrage-panneau-de-coffrage-alu-renforce
+    RedirectPermanent /nos-produits/produit/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2 /nos-produits/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2
+    RedirectPermanent /nos-produits/produit/leborgne-marteau-de-coffreur-nanovib /nos-produits/leborgne-marteau-de-coffreur-nanovib
+    RedirectPermanent /nos-produits/produit/leborgne-marteau-de-coffreur-batipro /nos-produits/leborgne-marteau-de-coffreur-batipro
+    RedirectPermanent /nos-produits/produit/leborgne-massette-batipro /nos-produits/leborgne-massette-batipro
+    RedirectPermanent /nos-produits/produit/leborgne-ceinture-avec-porte-marteau-et-accessoires /nos-produits/leborgne-ceinture-avec-porte-marteau-et-accessoires
+    RedirectPermanent /nos-produits/produit/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires /nos-produits/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires
+    RedirectPermanent /nos-produits/produit/leborgne-pelle-batipro /nos-produits/leborgne-pelle-batipro
+    RedirectPermanent /nos-produits/produit/leborgne-grattoir-manche-telescopique-nanovib /nos-produits/leborgne-grattoir-manche-telescopique-nanovib
+    RedirectPermanent /nos-produits/produit/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro /nos-produits/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro
+    RedirectPermanent /nos-produits/produit/leborgne-pince-a-talon-et-flamme-nanovib /nos-produits/leborgne-pince-a-talon-et-flamme-nanovib
+    RedirectPermanent /nos-produits/produit/leborgne-decoffreur-longue-portee-nanovib /nos-produits/leborgne-decoffreur-longue-portee-nanovib
+    RedirectPermanent /nos-produits/produit/leborgne-fil-a-plomb-magnetique-batipro /nos-produits/leborgne-fil-a-plomb-magnetique-batipro
+    RedirectPermanent /nos-produits/produit/sans-marque-vestiaire-demontable-industrie-propre-et-salissante /nos-produits/sans-marque-vestiaire-demontable-industrie-propre-et-salissante
+    RedirectPermanent /nos-produits/produit/sans-marque-banc-pliant-bois /nos-produits/sans-marque-banc-pliant-bois
+    RedirectPermanent /nos-produits/produit/sans-marque-chaise-coque-en-polypropylene /nos-produits/sans-marque-chaise-coque-en-polypropylene
+    RedirectPermanent /nos-produits/produit/sans-marque-table-brasserie-pliante-en-bois /nos-produits/sans-marque-table-brasserie-pliante-en-bois
+    RedirectPermanent /nos-produits/produit/sans-marque-cafetiere-a-dosette-2-tasses-senseo /nos-produits/sans-marque-cafetiere-a-dosette-2-tasses-senseo
+    RedirectPermanent /nos-produits/produit/sans-marque-micro-ondes-800-w-20-l /nos-produits/sans-marque-micro-ondes-800-w-20-l
+    RedirectPermanent /nos-produits/produit/sans-marque-refrigerateur-110-l-avec-freezer /nos-produits/sans-marque-refrigerateur-110-l-avec-freezer
+    RedirectPermanent /nos-produits/produit/sika-sikascreed-chape-50 /nos-produits/sika-sikascreed-chape-50
+    RedirectPermanent /nos-produits/produit/sika-sika-protection-fondation /nos-produits/sika-sika-protection-fondation
+    RedirectPermanent /nos-produits/produit/sika-sikalatex-360 /nos-produits/sika-sikalatex-360
+    RedirectPermanent /nos-produits/produit/sika-sika-carbodur-s /nos-produits/sika-sika-carbodur-s
+    RedirectPermanent /nos-produits/produit/sika-sikadur-30 /nos-produits/sika-sikadur-30
+    RedirectPermanent /nos-produits/produit/sika-sika-separol-540-vegetale /nos-produits/sika-sika-separol-540-vegetale
+    RedirectPermanent /nos-produits/produit/sika-sika-separol-300-minerale-neuve /nos-produits/sika-sika-separol-300-minerale-neuve
+    RedirectPermanent /nos-produits/produit/sika-sika-mortier-rapide /nos-produits/sika-sika-mortier-rapide
+    RedirectPermanent /nos-produits/produit/sika-sikatop-121-surfacage /nos-produits/sika-sikatop-121-surfacage
+    RedirectPermanent /nos-produits/produit/sika-sikatop-122-fr /nos-produits/sika-sikatop-122-fr
+    RedirectPermanent /nos-produits/produit/sika-sikatop-145-cuvelage /nos-produits/sika-sikatop-145-cuvelage
+    RedirectPermanent /nos-produits/produit/sika-sikaseal-145 /nos-produits/sika-sikaseal-145
 
 
 </IfModule>
