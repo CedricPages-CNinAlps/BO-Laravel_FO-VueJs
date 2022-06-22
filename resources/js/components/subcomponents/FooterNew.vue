@@ -81,8 +81,9 @@
                 style="color: white; box-shadow: none !important;"
                 v-for="item in footerItemsList" :key="item.item" center
             >
-                <v-card-title
-                    style="color: white; font-weight: bold; flex: unset !important; display: flex; justify-content: center"
+<!--                <v-card-title-->
+<!--                    style="color: white; font-weight: bold; flex: unset !important; display: flex; justify-content: center"-->
+                <v-card-title style="color: white; flex: unset !important; display: flex; justify-content: center; font-size: 1rem !important; font-weight: normal !important;"
                 >{{ item.item }}
                 </v-card-title>
                 <v-card-text style="color: white">
@@ -133,7 +134,7 @@
         </v-footer>
 
         <div>
-            <v-col class="py-4 text-center white--text basFooter">
+            <v-col class="py-4 text-center white--text basFooter" style="font-size: 10pt !important; letter-spacing: .0125em !important;">
                 <router-link to="/" @click.native="$scrollToTop">
                     <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.svg" width="100"/>
                 </router-link>

@@ -3,7 +3,8 @@
         <v-carousel class="carousel" align="center" cycle interval="2500"
                     elevation="8"
                     hide-delimiters
-                    hide-delimiter-background>
+                    hide-delimiter-background
+                    :show-arrows="false">
             <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id" >
                 <v-row itemscope
                        itemtype="https://schema.org/Product"
