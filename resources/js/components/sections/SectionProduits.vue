@@ -14,6 +14,7 @@
                         eager
                         color="green darken-3"
                         clearable
+                        @click="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
                 <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
@@ -28,6 +29,7 @@
                         eager
                         color="green darken-3"
                         clearable
+                        @click="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -42,6 +44,7 @@
                         eager
                         color="green darken-3"
                         clearable
+                        @click="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
             </v-row>
@@ -49,6 +52,7 @@
         <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
             <v-pagination
                 color="#079e39"
+                :value="valuePage"
                 v-model="page"
                 :length="numberOfPage"
                 :total-visible="7"
@@ -90,6 +94,7 @@
         <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
             <v-pagination
                 color="#079e39"
+                :value="valuePage"
                 v-model="page"
                 :length="numberOfPage"
                 :total-visible="7"
@@ -110,6 +115,7 @@ export default {
     components: {BlocProduit},
     data: () => ({
         page: 1,
+        valuePage : null,
         numberProduct: 9,
         numberOfPage: '',
         preprod: process.env.MIX_APP_URL,
@@ -330,19 +336,30 @@ export default {
         valueFromHome() {
             this.categoryParamSelectValue !== null ? this.categorySelectValue = this.categoryParamSelectValue : this.filterProducts.length === 0 ? this.categorySelectValue = this.categoryParamSelectValue : this.categorySelectValue = null
         },
+        // reset() {
+        //     this.$data.selected.reset()
+        // },
         generateNumberPage() {
             this.numberOfPage = Math.ceil(this.productsList.length / this.numberProduct)
             let number = []
             this.productsList.filter(product => {
                 if ([product.brand].toString().includes(this.brandSelectValue) || [product.category].toString().includes(this.categorySelectValue) || [product.trade].toString().includes(this.tradeSelectValue)) {
                     number.push([product])
-                    // console.log('Taille tableau --> ' + number.length)
                     number.length > this.numberProduct ? this.numberOfPage = Math.ceil(number.length / this.numberProduct) : this.numberOfPage = 1
-                    // console.log('Nombre de pages --> ' + this.numberOfPage)
-                    this.page = 1
                 }
             })
         },
+        goToFirstPage() {
+            if (this.brandSelectValue !== null) {
+                this.page = 1
+            }
+            else if (this.categorySelectValue !== null) {
+                this.page = 1
+            }
+            else if (this.tradeSelectValue !== null) {
+                this.page = 1
+            }
+        }
     },
     computed: {
         productsList() {
