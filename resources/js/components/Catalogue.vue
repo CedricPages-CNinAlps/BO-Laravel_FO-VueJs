@@ -12,6 +12,7 @@
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionProduits from "./sections/SectionProduits";
 import SectionContent from "./sections/SectionContent";
+import store from "../stores/app";
 
 export default {
     name: 'Catalogue',
@@ -22,6 +23,11 @@ export default {
     props: {
         brandParamSelectValue: {type: String, default: null},
         categoryParamSelectValue: {type: String, default: null}
+    },
+    computed: {
+        productsList() {
+            return store.getters['content/productsList']
+        },
     },
     created() {
         document.title = 'Groupe MO - Catalogue'

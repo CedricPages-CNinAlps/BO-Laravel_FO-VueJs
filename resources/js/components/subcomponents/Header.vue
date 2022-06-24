@@ -15,30 +15,6 @@
                 </router-link>
             </v-row>
             <br>
-            <v-row>
-                <v-col
-                    cols="12"
-                    sm="6"
-                    style="display: flex; justify-content: center"
-                >
-                    <v-btn large color="#dc9f2a" href="https://my.weezevent.com/jimo-chambery"
-                           target="_blank" title="1ères journées de l'innovation du Groupe MO à Chambéry">
-                        <v-icon
-                            color="black"
-                            class="pr-5"
-                            large
-                        >mdi-calendar
-                        </v-icon>
-                        23 juin 2022 - DMO Chambéry
-                        <br>
-                        Inscrivez-vous aux JIMO
-                    </v-btn>
-                </v-col>
-                <v-col
-                    cols="12"
-                    sm="6"
-                    style="display: flex; justify-content: center"
-                >
                     <v-btn large color="#ffd51A"
                            href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"
                            title="1ères journées de l'innovation du Groupe MO à St-Egrève">
@@ -52,8 +28,8 @@
                         <br>
                         Inscrivez-vous aux JIMO
                     </v-btn>
-                </v-col>
-            </v-row>
+<!--                </v-col>-->
+<!--            </v-row>-->
         </v-container>
 
         <v-toolbar flat class="nav-toolbar" height="auto">
