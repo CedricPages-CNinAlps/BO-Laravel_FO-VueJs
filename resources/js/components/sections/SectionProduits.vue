@@ -2,7 +2,7 @@
     <div class="catalogue-produits">
         <v-container>
             <v-row class="filter-produits" align="center" justify="center">
-                <v-col cols="4">
+                <v-col cols="4" v-if="tradeSelectValue === null">
                     <label><i>Rechercher une catégorie :</i></label>
                     <v-autocomplete
                         id="category-our-brands"
@@ -14,10 +14,10 @@
                         eager
                         color="green darken-3"
                         clearable
-                        @click="goToFirstPage"
+                        @change="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
+                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr' && categorySelectValue === null">
                     <label><i>Rechercher un métier :</i></label>
                     <v-autocomplete
                         id="trade-our-brands"
@@ -29,7 +29,7 @@
                         eager
                         color="green darken-3"
                         clearable
-                        @click="goToFirstPage"
+                        @change="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -44,15 +44,14 @@
                         eager
                         color="green darken-3"
                         clearable
-                        @click="goToFirstPage"
+                        @change="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
             </v-row>
         </v-container>
-        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
+        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
-                :value="valuePage"
                 v-model="page"
                 :length="numberOfPage"
                 :total-visible="7"
@@ -91,10 +90,9 @@
                 :product="product"
             />
         </v-container>
-        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
+        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
-                :value="valuePage"
                 v-model="page"
                 :length="numberOfPage"
                 :total-visible="7"
@@ -115,9 +113,8 @@ export default {
     components: {BlocProduit},
     data: () => ({
         page: 1,
-        valuePage : null,
         numberProduct: 9,
-        numberOfPage: '',
+        numberOfPage: 1,
         preprod: process.env.MIX_APP_URL,
         brandSelectValue: null,
         categorySelectValue: null,
@@ -129,7 +126,6 @@ export default {
         optionsTrades: [],
         defaultTrades: ['Pas de métiers disponible'],
         filterProducts: [],
-        productsListSortByPriorityAndName: [],
         alert: true,
     }),
     props: {
@@ -142,27 +138,27 @@ export default {
             if (newVal !== oldVal) {
                 this.generateCategoriesOptions()
                 this.generateTradesOptions()
-                this.hydrateProductsFilterBIS()
+                this.hydrateProductsFilter()
                 this.generateNumberPage()
-                }
+            }
         },
         categorySelectValue: function (newVal, oldVal) {
             // console.log('categorySelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
-                this.hydrateProductsFilterBIS()
+                this.hydrateProductsFilter()
                 this.generateNumberPage()
-                }
+            }
         },
         tradeSelectValue: function (newVal, oldVal) {
             // console.log('tradeSelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateCategoriesOptions()
-                this.hydrateProductsFilterBIS()
+                this.hydrateProductsFilter()
                 this.generateNumberPage()
-                }
+            }
         },
         page: function (newVal, oldVal) {
             // console.log('page : ', oldVal, ' --> ', newVal)
@@ -170,26 +166,26 @@ export default {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
                 this.generateCategoriesOptions()
-                this.hydrateProductsFilterBIS()
+                this.hydrateProductsFilter()
                 this.generateNumberPage()
-                }
+            }
         },
         value: function (newVal, oldVal) {
-            console.log('value : ', oldVal, ' --> ', newVal)
+            // console.log('value : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
                 this.generateCategoriesOptions()
-                this.hydrateProductsFilterBIS()
+                this.hydrateProductsFilter()
                 this.generateNumberPage()
-                }
+            }
         },
         productsList: function (newVal, oldVal) {
             // console.log('productsList : ', oldVal, ' --> ', newVal)
             this.generateBrandsOptions()
             this.generateCategoriesOptions()
             this.generateTradesOptions()
-            this.hydrateProductsFilterBIS()
+            this.hydrateProductsFilter()
             this.generateNumberPage()
         }
     },
@@ -249,41 +245,6 @@ export default {
             } else this.optionsTrades = this.defaultTrades
         },
         hydrateProductsFilter() {
-            if ((this.brandSelectValue === this.defaultBrands || this.brandSelectValue === null)) {
-                if (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) {
-                    if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
-                    } else this.filterProducts = this.productsList
-                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
-                } else {
-                    if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
-                            .filter(product => [product.category].toString().includes(this.categorySelectValue))
-                    } else this.filterProducts = this.productsList
-                        .filter(product => [product.category].toString().includes(this.categorySelectValue))
-                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
-                }
-            } else {
-                if (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) {
-                    if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
-                            .filter(product => [product.brand].toString().includes(this.brandSelectValue))
-                    } else this.filterProducts = this.productsList
-                        .filter(product => [product.brand].toString().includes(this.brandSelectValue))
-                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
-                } else {
-                    if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
-                            .filter(product => [product.brand].toString().includes(this.brandSelectValue))
-                            .filter(product => [product.category].toString().includes(this.categorySelectValue))
-                    } else this.filterProducts = this.productsList
-                        .filter(product => [product.brand].toString().includes(this.brandSelectValue))
-                        .filter(product => [product.category].toString().includes(this.categorySelectValue))
-                        .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
-                }
-            }
-        },
-        hydrateProductsFilterBIS() {
             this.filterProducts = []
             let startValue = (this.numberProduct * this.page) - this.numberProduct
             let finalValue = (this.numberProduct * this.page)
@@ -291,17 +252,17 @@ export default {
             if ((this.brandSelectValue === this.defaultBrands || this.brandSelectValue === null)) {
                 if (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) {
                     if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
+                        this.filterProducts = this.sortProductsList
                             .slice(startValue, finalValue)
-                    } else this.filterProducts = this.productsList
+                    } else this.filterProducts = this.sortProductsList
                         .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
                         .slice(startValue, finalValue)
                 } else {
                     if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
+                        this.filterProducts = this.sortProductsList
                             .filter(product => [product.category].toString().includes(this.categorySelectValue))
                             .slice(startValue, finalValue)
-                    } else this.filterProducts = this.productsList
+                    } else this.filterProducts = this.sortProductsList
                         .filter(product => [product.category].toString().includes(this.categorySelectValue))
                         .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
                         .slice(startValue, finalValue)
@@ -309,20 +270,20 @@ export default {
             } else {
                 if (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) {
                     if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
+                        this.filterProducts = this.sortProductsList
                             .filter(product => [product.brand].includes(this.brandSelectValue))
                             .slice(startValue, finalValue)
-                    } else this.filterProducts = this.productsList
+                    } else this.filterProducts = this.sortProductsList
                         .filter(product => [product.brand].toString().includes(this.brandSelectValue))
                         .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
                         .slice(startValue, finalValue)
                 } else {
                     if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {
-                        this.filterProducts = this.productsList
+                        this.filterProducts = this.sortProductsList
                             .filter(product => [product.brand].toString().includes(this.brandSelectValue))
                             .filter(product => [product.category].toString().includes(this.categorySelectValue))
                             .slice(startValue, finalValue)
-                    } else this.filterProducts = this.productsList
+                    } else this.filterProducts = this.sortProductsList
                         .filter(product => [product.brand].toString().includes(this.brandSelectValue))
                         .filter(product => [product.category].toString().includes(this.categorySelectValue))
                         .filter(product => [product.trade].toString().includes(this.tradeSelectValue))
@@ -336,15 +297,26 @@ export default {
         valueFromHome() {
             this.categoryParamSelectValue !== null ? this.categorySelectValue = this.categoryParamSelectValue : this.filterProducts.length === 0 ? this.categorySelectValue = this.categoryParamSelectValue : this.categorySelectValue = null
         },
-        // reset() {
-        //     this.$data.selected.reset()
-        // },
         generateNumberPage() {
             this.numberOfPage = Math.ceil(this.productsList.length / this.numberProduct)
             let number = []
-            this.productsList.filter(product => {
-                if ([product.brand].toString().includes(this.brandSelectValue) || [product.category].toString().includes(this.categorySelectValue) || [product.trade].toString().includes(this.tradeSelectValue)) {
-                    number.push([product])
+            this.productsList.filter(products => {
+                if (
+                    ([products.brand].toString().includes(this.brandSelectValue) && [products.category].toString().includes(this.categorySelectValue)) ||
+                    ([products.brand].toString().includes(this.brandSelectValue) && [products.trade].toString().includes(this.tradeSelectValue)) ||
+                    ([products.category].toString().includes(this.categorySelectValue) && [products.trade].toString().includes(this.tradeSelectValue))
+                    || ([products.brand].toString().includes(this.brandSelectValue) && [products.category].toString().includes(this.categorySelectValue) && [product.trade].toString().includes(this.tradeSelectValue))
+                ) {
+                    number.push([products].filter(brand => [brand.brand].toString().includes(this.brandSelectValue))
+                        .filter(category => [category.category].toString().includes(this.categorySelectValue))
+                        .filter(category => [category.trade].toString().includes(this.tradeSelectValue)))
+                    number.length > this.numberProduct ? this.numberOfPage = Math.ceil(number.length / this.numberProduct) : this.numberOfPage = 1
+                } else if (
+                    ([products.brand].toString().includes(this.brandSelectValue) && this.categorySelectValue === null && this.tradeSelectValue === null) ||
+                    ([products.category].toString().includes(this.categorySelectValue) && this.brandSelectValue === null && this.tradeSelectValue === null) ||
+                    ([products.trade].toString().includes(this.tradeSelectValue) && this.categorySelectValue === null && this.brandSelectValue === null)
+                ) {
+                    number.push([products])
                     number.length > this.numberProduct ? this.numberOfPage = Math.ceil(number.length / this.numberProduct) : this.numberOfPage = 1
                 }
             })
@@ -352,11 +324,9 @@ export default {
         goToFirstPage() {
             if (this.brandSelectValue !== null) {
                 this.page = 1
-            }
-            else if (this.categorySelectValue !== null) {
+            } else if (this.categorySelectValue !== null) {
                 this.page = 1
-            }
-            else if (this.tradeSelectValue !== null) {
+            } else if (this.tradeSelectValue !== null) {
                 this.page = 1
             }
         }
@@ -368,8 +338,8 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
-        sortAlphabeticProductsList() {
-            this.productsListSortByPriorityAndName = this.filterProducts
+        sortProductsList() {
+            return this.productsList
                 .sort((a, b) => {
                     return Math.random() - 0.5
                 })
@@ -378,7 +348,6 @@ export default {
                 .sort((a, b) => {
                     return a.priority - b.priority
                 })
-            this.filterBrands = this.productsListSortByPriorityAndName
         },
     },
     mounted() {
@@ -386,21 +355,11 @@ export default {
             this.generateBrandsOptions()
             this.generateCategoriesOptions()
             this.generateTradesOptions()
-            this.hydrateProductsFilterBIS()
+            this.hydrateProductsFilter()
             this.valueFromBrand()
             this.valueFromHome()
             this.generateNumberPage()
         }
-        this.productsListSortByPriorityAndName = this.filterProducts
-            .sort((a, b) => {
-                return Math.random() - 0.5
-            })
-            // .sort((a, b) =>
-            // (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
-            .sort((a, b) => {
-                return a.priority - b.priority
-            })
-        this.filterBrands = this.productsListSortByPriorityAndName
     },
 }
 </script>

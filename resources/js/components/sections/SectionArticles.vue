@@ -13,12 +13,36 @@
                     :article="article"
                 />
             </div>
-            <div v-else class="section-articles">
-                <BlocArticle
-                    v-for="article in articlesList"
-                    :key="article.id"
-                    :article="article"
-                />
+            <div v-else>
+                <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'"
+                     v-show="Math.ceil(this.articlesList.length / this.numberPost) !== 1">
+                    <v-pagination
+                        color="#079e39"
+                        v-model="page"
+                        :length="Math.ceil(this.articlesList.length / this.numberPost)"
+                        :total-visible="7"
+                        prev-icon="mdi-menu-left"
+                        next-icon="mdi-menu-right"
+                    />
+                </div>
+                <div class="section-articles">
+                    <BlocArticle
+                        v-for="article in articlesListPaginate"
+                        :key="article.id"
+                        :article="article"
+                    />
+                </div>
+                <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'"
+                     v-show="Math.ceil(this.articlesList.length / this.numberPost) !== 1">
+                    <v-pagination
+                        color="#079e39"
+                        v-model="page"
+                        :length="Math.ceil(this.articlesList.length / this.numberPost)"
+                        :total-visible="7"
+                        prev-icon="mdi-menu-left"
+                        next-icon="mdi-menu-right"
+                    />
+                </div>
             </div>
         </v-container>
     </div>
@@ -40,11 +64,26 @@ export default {
     },
     data: () => ({
         limitPosts: null,
-        pathname: window.location.pathname
+        pathname: window.location.pathname,
+        preprod: process.env.MIX_APP_URL,
+        page: 1,
+        numberPost: 6,
     }),
+    methods: {
+        generateNumberPage() {
+            this.numberOfPage = Math.ceil(this.articlesList.length / this.numberPost)
+        },
+    },
     computed: {
         articlesList() {
             return store.getters['content/articlesList']
+        },
+        articlesListPaginate() {
+            let startValue = (this.numberPost * this.page) - this.numberPost
+            let finalValue = (this.numberPost * this.page)
+            return this.articlesList.sort(function (a, b) {
+                return Date.parse(b.created_at) - Date.parse(a.created_at)
+            }).slice(startValue, finalValue)
         },
         limitsList() {
             return store.getters['general/limitsList']
