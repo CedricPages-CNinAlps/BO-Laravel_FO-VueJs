@@ -49,7 +49,8 @@
                 </v-col>
             </v-row>
         </v-container>
-        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">
+<!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
+        <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
                 v-model="page"
@@ -90,7 +91,8 @@
                 :product="product"
             />
         </v-container>
-        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">
+<!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
+        <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
                 v-model="page"
@@ -162,16 +164,6 @@ export default {
         },
         page: function (newVal, oldVal) {
             // console.log('page : ', oldVal, ' --> ', newVal)
-            if (newVal !== oldVal) {
-                this.generateBrandsOptions()
-                this.generateTradesOptions()
-                this.generateCategoriesOptions()
-                this.hydrateProductsFilter()
-                this.generateNumberPage()
-            }
-        },
-        value: function (newVal, oldVal) {
-            // console.log('value : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()

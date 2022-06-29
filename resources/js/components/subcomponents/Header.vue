@@ -14,8 +14,8 @@
                     <!--                    transition="scale-transition"-->
                 </router-link>
             </v-row>
-            <br>
-                    <v-btn large color="#ffd51A"
+<!--            <br>-->
+                    <v-btn large color="#ffd51A" style="margin-top: 20px"
                            href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"
                            title="1ères journées de l'innovation du Groupe MO à St-Egrève">
                         <v-icon

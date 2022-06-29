@@ -18,8 +18,8 @@
                     ></v-autocomplete>
                 </v-col>
 
-                <v-col v-if="preprod === 'https://www.preprod.groupe-mo.fr'  || categorySelectValue === null" cols="4"
-                       v-show="brandSelectValue === null">
+                <v-col v-if="brandSelectValue === null || categorySelectValue === null" cols="4"
+                       v-show="preprod === 'https://www.preprod.groupe-mo.fr'">
                     <label><i>Rechercher un métier :</i></label>
                     <v-autocomplete
                         id="trade-our-brands"
@@ -52,7 +52,8 @@
                 </v-col>
             </v-row>
         </v-container>
-        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">
+<!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
+        <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
                 v-model="page"
@@ -69,7 +70,8 @@
                 :brand="brand"
                 v-if="brand.src !== '/images/import/other/20220105161852.png'"/>
         </v-container>
-        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">
+<!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
+        <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
                 v-model="page"
@@ -140,17 +142,6 @@ export default {
         },
         page: function (newVal, oldVal) {
             // console.log('page : ', oldVal, ' --> ', newVal)
-            if (newVal !== oldVal) {
-                this.generateBrandsOptions()
-                this.generateTradesOptions()
-                this.generateCategoriesOptions()
-                this.hydrateBrandsFilter()
-                this.generateNumberPage()
-                this.sortAlphabeticBrandList()
-            }
-        },
-        value: function (newVal, oldVal) {
-            // console.log('value : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
@@ -338,9 +329,9 @@ export default {
         flex-direction: column;
     }
 
-    /*.col {*/
-    /*    max-width: 100% !important;*/
-    /*}*/
+    .col {
+        max-width: 100% !important;
+    }
 }
 
 @media (max-width: 440px) {
