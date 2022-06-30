@@ -5,7 +5,7 @@
             style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">
             PREPRODUCTION --> <a href="/bo-groupe-mo" target="_blank">Backoffice Preprod</a></h2>
         <v-container
-            style="display: flex !important; flex-direction: column !important; align-items: center !important">
+            style="display: flex !important; flex-direction: column !important; align-items: center !important; margin-top: 20px">
             <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
                 <router-link to="/" @click.native="$scrollToTop">
                     <span itemprop="name" hidden>Groupe MO logo</span>
@@ -14,22 +14,19 @@
                     <!--                    transition="scale-transition"-->
                 </router-link>
             </v-row>
-<!--            <br>-->
-                    <v-btn large color="#ffd51A" style="margin-top: 20px"
-                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"
-                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">
-                        <v-icon
-                            color="black"
-                            class="pr-5"
-                            large
-                        >mdi-calendar
-                        </v-icon>
-                        30 juin 2022 - CMO St-Egrève
-                        <br>
-                        Inscrivez-vous aux JIMO
-                    </v-btn>
-<!--                </v-col>-->
-<!--            </v-row>-->
+            <!--                    <v-btn large color="#ffd51A" style="margin-top: 20px"-->
+            <!--                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"-->
+            <!--                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">-->
+            <!--                        <v-icon-->
+            <!--                            color="black"-->
+            <!--                            class="pr-5"-->
+            <!--                            large-->
+            <!--                        >mdi-calendar-->
+            <!--                        </v-icon>-->
+            <!--                        30 juin 2022 - CMO St-Egrève-->
+            <!--                        <br>-->
+            <!--                        Inscrivez-vous aux JIMO-->
+            <!--                    </v-btn>-->
         </v-container>
 
         <v-toolbar flat class="nav-toolbar" height="auto">

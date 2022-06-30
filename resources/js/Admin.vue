@@ -162,9 +162,9 @@ export default {
             this.$vuetify.goTo(0)
         },
     },
-    // mounted() {
-    //     window._paq.push(['trackPageView'])
-    // },
+    mounted() {
+        window._paq.push(['trackPageView'])
+    },
     created:
         async function () {
             this.nbr.total = Object.keys(this.ready).length

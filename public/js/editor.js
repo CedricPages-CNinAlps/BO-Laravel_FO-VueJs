@@ -18,7 +18,7 @@ if (window.tinyMCE) {
         ],
         //     plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
         plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars anchor',
-        toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code quickbars anchor',
+        toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code quickbars anchor | ad_lineheight',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: author,
@@ -73,6 +73,23 @@ if (window.tinyMCE) {
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
                 editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
+                // editor.addButton('ad_lineheight', {
+                //     type: 'listbox',
+                //     text: 'line-height',
+                //     icon: true,
+                //     values: [
+                //         {text: '1', value: '1'},
+                //         {text: '1.5', value: '1.5'},
+                //         {text: '2', value: '2'},
+                //         {text: '2.5', value: '2.5'},
+                //         {text: '3', value: '3'}
+                //     ],
+                //     onselect: function(e) {
+                //         var selected    =   tinyMCE.activeEditor.selection.getContent();
+                //         var content     =   '<p style="line-height: '+this.value()+';">' + (selected != '' ? selected : '') + '</p>';
+                //         editor.insertContent(content);
+                //     }
+                // });
             });
         },
         video_template_callback: function (data) {

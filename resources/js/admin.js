@@ -55,6 +55,7 @@ require("vue-matomo")
 Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL,
+    siteId: 3,
     router: router,
     enableLinkTracking: true,
     requireConsent: false,
@@ -74,8 +75,8 @@ const app = new Vue({
     el: '#app',
     vuetify,
     router,
-    // mounted() {
-    //     this.$matomo
-    // },
+    mounted() {
+        this.$matomo
+    },
     render: h => h(require('./Admin.vue').default),
 });
