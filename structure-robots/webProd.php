@@ -424,7 +424,7 @@ Route::prefix('/')
         Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
         Route::get('/limitsList', [LimitController::class, 'index']);
         Route::get('/pillarsList', [PillarController::class, 'index']);
-//        Route::get('/sitemap.xml', [SitemapsController::class, 'manageSitemap']);
+        Route::get('/sitemap.xml', [SitemapsController::class, 'index']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);

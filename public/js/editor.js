@@ -73,12 +73,12 @@ if (window.tinyMCE) {
                     failure(err.response.statusText)
                 })
         },
-        toolbar3 : 'HelloWorld | Alert | OmbrageText | OmbrageImg',
+        toolbar3 : 'OmbrageText | OmbrageImg',
         formats : {
             ombrageText : {
                 inline: 'span',
                 styles : {
-                    'text-shadow' : '0px 1px 5px rgba(0,0,0,0.4)',
+                    'text-shadow' : '0px 0px 10px rgba(0,0,0,0.4)',
                 }
             },
             noshadowText : {
@@ -103,17 +103,6 @@ if (window.tinyMCE) {
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
                 editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
-            });
-            editor.ui.registry.addButton('HelloWorld', {
-                text: 'HelloWorld !',
-                // onAction: () => alert('Button clicked!'),
-                onAction: (_) => {
-                    editor.insertContent("Hello the World my button is done !!!");
-                }
-            });
-            editor.ui.registry.addButton('Alert', {
-                text: 'Alert !',
-                onAction: () => alert('Button clicked!'),
             });
             editor.ui.registry.addButton('ombrageText', {
                 text: 'Ombrage texte',
@@ -143,6 +132,17 @@ if (window.tinyMCE) {
                     return false;
                 }
             });
+            // editor.ui.registry.addButton('HelloWorld', {
+            //     text: 'HelloWorld !',
+            //     // onAction: () => alert('Button clicked!'),
+            //     onAction: (_) => {
+            //         editor.insertContent("Hello the World my button is done !!!");
+            //     }
+            // });
+            // editor.ui.registry.addButton('Alert', {
+            //     text: 'Alert !',
+            //     onAction: () => alert('Button clicked!'),
+            // });
             // const toDateHtml = (date) => `<time datetime="${date.toString()}">${date.toDateString()}</time>`;
             // const toGmtHtml = (date) => `<time datetime="${date.toString()}">${date.toGMTString()}</time>`;
             // const toIsoHtml = (date) => `<time datetime="${date.toString()}">${date.toISOString()}</time>`;
@@ -172,7 +172,6 @@ if (window.tinyMCE) {
             //     }
             // });
         },
-        // image_advtab : true,
         video_template_callback: function (data) {
             return '<video width="' + data.width + '" height="' + data.height + '"' + (data.poster ? ' poster="' + data.poster + '"' : '') + ' controls="controls" style="display: block; margin-left: auto; margin-right: auto">' +
                 '\n' +
@@ -223,10 +222,65 @@ if (window.tinyMCE) {
         default_link_target: '_blank',
         relative_urls: false,
         link_default_protocol: 'https',
+        toolbar3 : 'OmbrageText | OmbrageImg',
+        formats : {
+            ombrageText : {
+                inline: 'span',
+                styles : {
+                    'text-shadow' : '0px 0px 10px rgba(0,0,0,0.4)',
+                }
+            },
+            noshadowText : {
+                inline: 'span',
+                styles : {
+                    'text-shadow' : '0px 0px 0px rgba(0,0,0,0)',
+                }
+            },
+            ombrageImg : {
+                selector : '*',
+                styles : {
+                    'box-shadow': '0px 0px 10px currentColor',
+                }
+            },
+            noshadowImg : {
+                selector : '*',
+                styles : {
+                    'box-shadow': '0px 0px 0px rgba(0,0,0,0)',
+                }
+            }
+        },
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", true, "showcomments");
-            })
+                editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
+            });
+            editor.ui.registry.addButton('ombrageText', {
+                text: 'Ombrage texte',
+                onAction: () => {
+                    if(!toggleText){
+                        editor.formatter.apply('ombrageText');
+                        toggleText =! 0;
+                    }
+                    else{
+                        editor.formatter.apply('noshadowText');
+                        toggleText = 0;
+                    }
+                    return false;
+                }
+            });
+            editor.ui.registry.addButton('ombrageImg', {
+                text: 'Ombrage image',
+                onAction: () => {
+                    if(!toggleImg){
+                        editor.formatter.apply('ombrageImg');
+                        toggleImg =! 0;
+                    }
+                    else{
+                        editor.formatter.apply('noshadowImg');
+                        toggleImg = 0;
+                    }
+                    return false;
+                }
+            });
         },
     })
 
@@ -270,10 +324,65 @@ if (window.tinyMCE) {
         default_link_target: '_blank',
         relative_urls: false,
         link_default_protocol: 'https',
+        toolbar3 : 'OmbrageText | OmbrageImg',
+        formats : {
+            ombrageText : {
+                inline: 'span',
+                styles : {
+                    'text-shadow' : '0px 0px 10px rgba(0,0,0,0.4)',
+                }
+            },
+            noshadowText : {
+                inline: 'span',
+                styles : {
+                    'text-shadow' : '0px 0px 0px rgba(0,0,0,0)',
+                }
+            },
+            ombrageImg : {
+                selector : '*',
+                styles : {
+                    'box-shadow': '0px 0px 10px currentColor',
+                }
+            },
+            noshadowImg : {
+                selector : '*',
+                styles : {
+                    'box-shadow': '0px 0px 0px rgba(0,0,0,0)',
+                }
+            }
+        },
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", true, "showcomments");
-            })
+                editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
+            });
+            editor.ui.registry.addButton('ombrageText', {
+                text: 'Ombrage texte',
+                onAction: () => {
+                    if(!toggleText){
+                        editor.formatter.apply('ombrageText');
+                        toggleText =! 0;
+                    }
+                    else{
+                        editor.formatter.apply('noshadowText');
+                        toggleText = 0;
+                    }
+                    return false;
+                }
+            });
+            editor.ui.registry.addButton('ombrageImg', {
+                text: 'Ombrage image',
+                onAction: () => {
+                    if(!toggleImg){
+                        editor.formatter.apply('ombrageImg');
+                        toggleImg =! 0;
+                    }
+                    else{
+                        editor.formatter.apply('noshadowImg');
+                        toggleImg = 0;
+                    }
+                    return false;
+                }
+            });
         },
     })
 
