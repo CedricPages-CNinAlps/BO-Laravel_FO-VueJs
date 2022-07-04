@@ -257,9 +257,17 @@ table > tbody > tr > td > p {
 
 table > tbody > tr > td > img {
     display: initial !important;
-    padding: 20px;
+    //padding: 20px;
     pointer-events: none
 }
+
+@media (max-width: 820px) {
+    table > tbody > tr > td > img {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+
 
 table > tbody > tr > td > a > img {
     box-shadow: 0px 0px 10px currentColor;

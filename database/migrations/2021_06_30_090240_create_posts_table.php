@@ -31,7 +31,7 @@ class CreatePostsTable extends Migration
             $table->longText('content')->nullable();
             $table->string('img');
             $table->string('alt');
-            $table->timestamps();
+            $table->date();
         });
     }
 }

@@ -4,6 +4,8 @@ const p = document.querySelector('#user')
 if (window.tinyMCE) {
 
     const author = p.innerText;
+    let toggleText=0;
+    let toggleImg=0;
 
     tinymce.init({
         selector: '#editor',
@@ -16,9 +18,14 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
+        mobile: {
+            menubar: true,
+        },
         //     plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars anchor',
-        toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code quickbars anchor | ad_lineheight',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons searchreplace visualblocks preview wordcount quickbars anchor',
+        // toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code quickbars anchor | ad_lineheight',
+        toolbar1: 'language preview | Cut Copie Paste undo redo | formatselect styleselect | media image charmap emoticons hr table insertdatetime | searchreplace | wordcount code quickbars | anchor BLOCKQUOTE',
+        toolbar2: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | Bullist Outdent Indent | link Unlink | h2 h3 h4',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: author,
@@ -31,18 +38,14 @@ if (window.tinyMCE) {
         ],
         table_use_colgroups: false,
         table_style_by_css: true,
-        mobile: {
-            menubar: true,
-            theme: 'mobile'
-        },
         advlist_bullet_styles: 'default',
         paste_data_images: true,
         automatic_uploads: true,
         visualblocks_default_state: true,
         default_link_target: '_blank',
         link_default_protocol: 'https',
-        quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
-        quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink h1 h2 h3',
+        // quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
+        quickbars_selection_toolbar: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | quicklink Unlink | h2 h3 h4',
         spellchecker_language: 'fr_FR',
         entity_encoding: 'raw',
         relative_urls: false,
@@ -70,28 +73,106 @@ if (window.tinyMCE) {
                     failure(err.response.statusText)
                 })
         },
+        toolbar3 : 'HelloWorld | Alert | OmbrageText | OmbrageImg',
+        formats : {
+            ombrageText : {
+                inline: 'span',
+                styles : {
+                    'text-shadow' : '0px 1px 5px rgba(0,0,0,0.4)',
+                }
+            },
+            noshadowText : {
+                inline: 'span',
+                styles : {
+                    'text-shadow' : '0px 0px 0px rgba(0,0,0,0)',
+                }
+            },
+            ombrageImg : {
+                selector : '*',
+                styles : {
+                    'box-shadow': '0px 0px 10px currentColor',
+                }
+            },
+            noshadowImg : {
+                selector : '*',
+                styles : {
+                    'box-shadow': '0px 0px 0px rgba(0,0,0,0)',
+                }
+            }
+        },
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
                 editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
-                // editor.addButton('ad_lineheight', {
-                //     type: 'listbox',
-                //     text: 'line-height',
-                //     icon: true,
-                //     values: [
-                //         {text: '1', value: '1'},
-                //         {text: '1.5', value: '1.5'},
-                //         {text: '2', value: '2'},
-                //         {text: '2.5', value: '2.5'},
-                //         {text: '3', value: '3'}
-                //     ],
-                //     onselect: function(e) {
-                //         var selected    =   tinyMCE.activeEditor.selection.getContent();
-                //         var content     =   '<p style="line-height: '+this.value()+';">' + (selected != '' ? selected : '') + '</p>';
-                //         editor.insertContent(content);
-                //     }
-                // });
             });
+            editor.ui.registry.addButton('HelloWorld', {
+                text: 'HelloWorld !',
+                // onAction: () => alert('Button clicked!'),
+                onAction: (_) => {
+                    editor.insertContent("Hello the World my button is done !!!");
+                }
+            });
+            editor.ui.registry.addButton('Alert', {
+                text: 'Alert !',
+                onAction: () => alert('Button clicked!'),
+            });
+            editor.ui.registry.addButton('ombrageText', {
+                text: 'Ombrage texte',
+                onAction: () => {
+                    if(!toggleText){
+                        editor.formatter.apply('ombrageText');
+                        toggleText =! 0;
+                    }
+                    else{
+                        editor.formatter.apply('noshadowText');
+                        toggleText = 0;
+                    }
+                    return false;
+                }
+            });
+            editor.ui.registry.addButton('ombrageImg', {
+                text: 'Ombrage image',
+                onAction: () => {
+                    if(!toggleImg){
+                        editor.formatter.apply('ombrageImg');
+                        toggleImg =! 0;
+                    }
+                    else{
+                        editor.formatter.apply('noshadowImg');
+                        toggleImg = 0;
+                    }
+                    return false;
+                }
+            });
+            // const toDateHtml = (date) => `<time datetime="${date.toString()}">${date.toDateString()}</time>`;
+            // const toGmtHtml = (date) => `<time datetime="${date.toString()}">${date.toGMTString()}</time>`;
+            // const toIsoHtml = (date) => `<time datetime="${date.toString()}">${date.toISOString()}</time>`;
+            // editor.ui.registry.addSplitButton('Listbox', {
+            //     text: 'Insert Date',
+            //     onAction: (_) => editor.insertContent('<p>Its Friday!</p>'),
+            //     onItemAction: (buttonApi, value) => editor.insertContent(value),
+            //     fetch: (callback) => {
+            //         const items = [
+            //             {
+            //                 type: 'choiceitem',
+            //                 text: 'Insert Date',
+            //                 value: toDateHtml(new Date())
+            //             },
+            //             {
+            //                 type: 'choiceitem',
+            //                 text: 'Insert GMT Date',
+            //                 value: toGmtHtml(new Date())
+            //             },
+            //             {
+            //                 type: 'choiceitem',
+            //                 text: 'Insert ISO Date',
+            //                 value: toIsoHtml(new Date())
+            //             }
+            //         ];
+            //         callback(items);
+            //     }
+            // });
         },
+        // image_advtab : true,
         video_template_callback: function (data) {
             return '<video width="' + data.width + '" height="' + data.height + '"' + (data.poster ? ' poster="' + data.poster + '"' : '') + ' controls="controls" style="display: block; margin-left: auto; margin-right: auto">' +
                 '\n' +
@@ -115,10 +196,12 @@ if (window.tinyMCE) {
         ],
         mobile: {
             menubar: true,
-            theme: 'mobile'
+            // theme: 'mobile'
         },
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons searchreplace visualblocks preview wordcount quickbars',
+        // toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        toolbar1: 'language preview | Cut Copie Paste undo redo | formatselect styleselect | media image charmap emoticons hr table insertdatetime | searchreplace | wordcount code quickbars | anchor BLOCKQUOTE',
+        toolbar2: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | Bullist Outdent Indent | link Unlink | h2 h3 h4',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',
@@ -135,7 +218,7 @@ if (window.tinyMCE) {
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
         quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
-        quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink h1 h2 h3',
+        quickbars_selection_toolbar: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | quicklink Unlink | h2 h3 h4',
         entity_encoding: 'raw',
         default_link_target: '_blank',
         relative_urls: false,
@@ -160,10 +243,12 @@ if (window.tinyMCE) {
         ],
         mobile: {
             menubar: true,
-            theme: 'mobile'
+            // theme: 'mobile'
         },
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons searchreplace visualblocks preview wordcount quickbars',
+        // toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        toolbar1: 'language preview | Cut Copie Paste undo redo | formatselect styleselect | media image charmap emoticons hr table insertdatetime | searchreplace | wordcount code quickbars | anchor BLOCKQUOTE',
+        toolbar2: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | Bullist Outdent Indent | link Unlink | h2 h3 h4',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',
@@ -180,7 +265,7 @@ if (window.tinyMCE) {
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
         quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
-        quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink p h2 h3',
+        quickbars_selection_toolbar: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | quicklink Unlink | h2 h3 h4',
         entity_encoding: 'raw',
         default_link_target: '_blank',
         relative_urls: false,
@@ -205,10 +290,12 @@ if (window.tinyMCE) {
         ],
         mobile: {
             menubar: true,
-            theme: 'mobile'
+            // theme: 'mobile'
         },
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons searchreplace visualblocks preview wordcount quickbars',
+        // toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | bullist link charmap emoticons hr toc table insertdatetime | searchreplace addcomment | wordcount code quickbars',
+        toolbar1: 'language preview | Cut Copie Paste undo redo | formatselect styleselect | charmap emoticons hr table insertdatetime | searchreplace | wordcount code quickbars | anchor BLOCKQUOTE',
+        toolbar2: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | Bullist Outdent Indent | link Unlink | h2 h3 h4',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',
@@ -225,7 +312,7 @@ if (window.tinyMCE) {
         visualblocks_default_state: true,
         spellchecker_language: 'fr_FR',
         quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
-        quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink h1 h2 h3',
+        quickbars_selection_toolbar: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | quicklink Unlink | h2 h3 h4',
         entity_encoding: 'raw',
         default_link_target: '_blank',
         relative_urls: false,
@@ -248,8 +335,14 @@ if (window.tinyMCE) {
             {title: 'French', code: 'fr'},
             {title: 'German', code: 'de'},
         ],
-        plugins: 'image imagetools code autolink lists media table advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        toolbar: 'language | undo redo | removeformat formatselect | bold italic |  charmap | searchreplace addcomment | wordcount code quickbars',
+        mobile: {
+            menubar: true,
+            // theme: 'mobile'
+        },
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons searchreplace visualblocks preview wordcount quickbars',
+        // toolbar: 'language | undo redo | removeformat formatselect | bold italic |  charmap | searchreplace | wordcount code quickbars',
+        toolbar1: 'language | Cut Copie Paste undo redo | formatselect styleselect | charmap | searchreplace | wordcount code quickbars ',
+        toolbar2: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
         tinycomments_author: 'Author name',
@@ -257,7 +350,7 @@ if (window.tinyMCE) {
         advlist_bullet_styles: 'none',
         visualblocks_default_state: true,
         quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
-        quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic | quicklink h1 h2 h3',
+        quickbars_selection_toolbar: 'removeformat formatselect | alignleft aligncenter alignright alignjustify | bold italic',
         spellchecker_language: 'fr_FR',
         default_link_target: '_blank',
         entity_encoding: 'raw',

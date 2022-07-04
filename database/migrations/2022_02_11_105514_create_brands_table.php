@@ -23,7 +23,7 @@ class CreateBrandsTable extends Migration
             $table->string('category',510)->nullable();
             $table->string('src');
             $table->string('alt');
-            $table->timestamps();
+            $table->date();
         });
     }
 

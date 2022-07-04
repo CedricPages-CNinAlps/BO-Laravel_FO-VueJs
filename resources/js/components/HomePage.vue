@@ -11,6 +11,7 @@
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionArticles :limit="true"/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
+<!--        <UrlsGenerator />-->
     </div>
 </template>
 
@@ -26,10 +27,12 @@ import store from "../stores/app";
 import SectionSliderBrands from "./sections/SectionSliderBrands";
 import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
 import SectionCategoriesProducts from "./sections/SectionCategoriesProducts";
+import UrlsGenerator from "./subcomponents/UrlsGenerator";
 
 export default {
     name: 'Home',
     components: {
+        UrlsGenerator,
         SectionCategoriesProducts,
         BlocCategoriesHome,
         SectionSliderBrands,

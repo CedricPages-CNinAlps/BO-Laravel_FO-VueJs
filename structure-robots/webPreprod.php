@@ -19,6 +19,7 @@ use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PillarController;
+use App\Http\Controllers\SitemapsController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
@@ -432,6 +433,7 @@ Route::prefix('/')
         Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
         Route::get('/limitsList', [LimitController::class, 'index']);
         Route::get('/pillarsList', [PillarController::class, 'index']);
+//        Route::get('/sitemap.xml', [SitemapsController::class, 'manageSitemap']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('/submit', [ContactController::class, 'submit']);

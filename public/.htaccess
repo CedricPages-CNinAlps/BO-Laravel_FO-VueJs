@@ -39,6 +39,7 @@
     RedirectPermanent /nos-produits/produit/jelt-graisse-bio+ /nos-produits/produit/jelt-graisse-bio-plus
     RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
     RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
+    RedirectPermanent /nos-produits/sans-marque-offre-speciale-jimo /nos-produits
 
     #REDIRECTION PERMANANTE SUITE CHANGEMENT STRUCTURE URL
     RedirectPermanent /nos-produits/produit/singer-safety-gants-nitrile-mousse-enduit-3-4 /nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4
