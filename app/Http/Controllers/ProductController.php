@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 //use App\Models\Image;
+use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Product;
@@ -26,6 +27,13 @@ class ProductController extends Controller
     public function destroy($id)
     {
         $deleteProduct = Product::find($id);
+
+        $newDeletedURL = new DeletedUrl();
+        $newDeletedURL->pageOrigine = 'Catalogue produits';
+        $newDeletedURL->urlDeleted = '/nos-produits/'.$deleteProduct['urlProduct'];
+        $newDeletedURL->urlRedirect = '/nos-produits';
+        $newDeletedURL->save();
+
         $deleteProduct->delete();
 
         return view('contents.product.productDelete', compact('id'));
