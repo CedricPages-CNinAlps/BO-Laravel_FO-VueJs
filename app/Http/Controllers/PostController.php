@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Post;
@@ -25,6 +26,13 @@ class PostController extends Controller
     public function destroy($id)
     {
         $deletePost = Post::find($id);
+
+        $newDeletedURL = new DeletedUrl();
+        $newDeletedURL->pageOrigine = 'Actualités';
+        $newDeletedURL->urlDeleted = '/actualites/'.$deletePost['urlSEO'];
+        $newDeletedURL->urlRedirect = '/actualites';
+        $newDeletedURL->save();
+
         $deletePost->delete();
 
         return view('contents.posts.postDelete', compact('id'));

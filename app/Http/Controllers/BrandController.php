@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brand;
+use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use Illuminate\Http\Request;
@@ -24,6 +25,13 @@ class BrandController extends Controller
     public function destroy($id)
     {
         $deleteBrand = Brand::find($id);
+
+        $newDeletedURL = new DeletedUrl();
+        $newDeletedURL->pageOrigine = 'Liste marques';
+        $newDeletedURL->urlDeleted = '/nos-marques/'.$deleteBrand['urlBrand'];
+        $newDeletedURL->urlRedirect = '/nos-marques';
+        $newDeletedURL->save();
+
         $deleteBrand->delete();
 
         return view('contents.brand.brandDelete', compact('id'));
