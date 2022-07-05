@@ -169,28 +169,28 @@ export default {
         async function () {
             this.nbr.total = Object.keys(this.ready).length
 
-            axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
-            axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-            await axios.get(this.api_uri + 'limitsList').then(response => this.storeLimitsList(response.data))
-            await axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
-            await axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
+            axios.get(this.api_uri + 'data/ongletsList').then(response => this.storeOngletsList(response.data))
+            axios.get(this.api_uri + 'data/jumbotronsList').then(response => this.storeJumbotronsList(response.data))
+            await axios.get(this.api_uri + 'data/limitsList').then(response => this.storeLimitsList(response.data))
+            await axios.get(this.api_uri + 'data/agencesList').then(response => this.storeAgencesList(response.data))
+            await axios.get(this.api_uri + 'data/contentsList').then(response => this.storeContentsList(response.data))
 
-            await axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
-            await axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
-            await axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+            await axios.get(this.api_uri + 'data/productsList').then(response => this.storeProductsList(response.data))
+            await axios.get(this.api_uri + 'data/brandsList').then(response => this.storeBrandsList(response.data))
+            await axios.get(this.api_uri + 'data/articlesList').then(response => this.storeArticlesList(response.data))
 
-            await axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
-            await axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
-            await axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
+            await axios.get(this.api_uri + 'data/footerItemsList').then(response => this.storeFooterItemsList(response.data))
+            await axios.get(this.api_uri + 'data/footerLogosList').then(response => this.storeFooterLogosList(response.data))
+            await axios.get(this.api_uri + 'data/footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
 
-            await axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
-            await axios.get(this.api_uri + 'pillarsList').then(response => this.storePillarsList(response.data))
-            await axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
-            await axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
+            await axios.get(this.api_uri + 'data/teamsList').then(response => this.storeTeamsList(response.data))
+            await axios.get(this.api_uri + 'data/pillarsList').then(response => this.storePillarsList(response.data))
+            await axios.get(this.api_uri + 'data/activitiesList').then(response => this.storeActivitiesList(response.data))
+            await axios.get(this.api_uri + 'data/employeesList').then(response => this.storeEmployeesList(response.data))
 
-            await axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
+            await axios.get(this.api_uri + 'data/chantiersList').then(response => this.storeChantiersList(response.data))
 
-            await axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+            await axios.get(this.api_uri + 'data/servicesContactsList').then(response => this.storeServicesContactsList(response.data))
         },
 }
 </script>

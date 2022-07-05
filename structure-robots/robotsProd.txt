@@ -1,24 +1,8 @@
 User-agent: *
 Allow: *
 
+Sitemap: https://www.groupe-mo.com/sitemap.xml
+
 Disallow: https://www.matomo.groupe-mo.fr/bo-groupe-mo/*
 Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
-Disallow: https://www.groupe-mo.fr/ongletsList
-Disallow: https://www.groupe-mo.fr/agencesList
-Disallow: https://www.groupe-mo.fr/activitiesList
-Disallow: https://www.groupe-mo.fr/teamsList
-Disallow: https://www.groupe-mo.fr/employeesList
-Disallow: https://www.groupe-mo.fr/chantiersList
-Disallow: https://www.groupe-mo.fr/jumbotronsList
-Disallow: https://www.groupe-mo.fr/articlesList
-Disallow: https://www.groupe-mo.fr/footerItemsList
-Disallow: https://www.groupe-mo.fr/footerLogosList
-Disallow: https://www.groupe-mo.fr/footerNetworksList
-Disallow: https://www.groupe-mo.fr/contentsList
-Disallow: https://www.groupe-mo.fr/productsList
-Disallow: https://www.groupe-mo.fr/brandsList
-Disallow: https://www.groupe-mo.fr/servicesContactsList
-Disallow: https://www.groupe-mo.fr/limitsList
-Disallow: https://www.groupe-mo.fr/pillarsList
-
-Sitemap: https://www.groupe-mo.com/sitemap.xml
+Disallow: https://www.groupe-mo.fr/data/*

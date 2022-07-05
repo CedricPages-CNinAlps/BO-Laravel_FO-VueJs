@@ -33,6 +33,11 @@
 	# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 	# RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
 
+	#REDIRECTION PERMANANTE AUTOMATIQUE PAGES SUPPRIMEES
+    #RewriteCond %{REQUEST_FILENAME} ^nos-produits\ !-f
+    #RewriteCond %{REQUEST_FILENAME} ^nos-produits\ !-d
+    #RewriteRule . /nos-produits [L,R=301]
+
 	#REDIRECTION PERMANANTE PAGES SUPPRIMEES
 	RedirectPermanent /nos-marques/mandelli /nos-marques
 	RedirectPermanent /nos-produits/produit/jelt-degrip-lub-bio+ /nos-produits/produit/jelt-degrip-lub-bio-plus
@@ -157,6 +162,5 @@
     RedirectPermanent /nos-produits/produit/sika-sikatop-122-fr /nos-produits/sika-sikatop-122-fr
     RedirectPermanent /nos-produits/produit/sika-sikatop-145-cuvelage /nos-produits/sika-sikatop-145-cuvelage
     RedirectPermanent /nos-produits/produit/sika-sikaseal-145 /nos-produits/sika-sikaseal-145
-
 
 </IfModule>

@@ -407,27 +407,32 @@ Route::prefix('/')
         Route::get('/', HomeController::class)->name('home');
 
         /* Routes d'appel des Controllers et de leurs fonctions */
-        Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
-        Route::get('/agencesList', [AgenceController::class, 'index']);
-        Route::get('/activitiesList', [ActivityController::class, 'index']);
-        Route::get('/teamsList', [TeamController::class, 'index']);
-        Route::get('/employeesList', [EmployeeController::class, 'index']);
-        Route::get('/chantiersList', [ConstructionController::class, 'index']);
-        Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
-        Route::get('/articlesList', [PostController::class, 'indexPost']);
-        Route::get('/footerItemsList', [FooterController::class, 'index']);
-        Route::get('/footerLogosList', [FooterLogoController::class, 'index']);
-        Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
-        Route::get('/contentsList', [ContentController::class, 'index']);
-        Route::get('/productsList', [ProductController::class, 'index']);
-        Route::get('/brandsList', [BrandController::class, 'index']);
-        Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
-        Route::get('/limitsList', [LimitController::class, 'index']);
-        Route::get('/pillarsList', [PillarController::class, 'index']);
-        Route::get('/sitemap.xml', [SitemapsController::class, 'index']);
+        Route::prefix('data')
+            ->group(function () {
+                Route::get('ongletsList', [HeaderOngletController::class, 'index']);
+                Route::get('agencesList', [AgenceController::class, 'index']);
+                Route::get('activitiesList', [ActivityController::class, 'index']);
+                Route::get('teamsList', [TeamController::class, 'index']);
+                Route::get('employeesList', [EmployeeController::class, 'index']);
+                Route::get('chantiersList', [ConstructionController::class, 'index']);
+                Route::get('jumbotronsList', [JumbotronController::class, 'index']);
+                Route::get('articlesList', [PostController::class, 'indexPost']);
+                Route::get('footerItemsList', [FooterController::class, 'index']);
+                Route::get('footerLogosList', [FooterLogoController::class, 'index']);
+                Route::get('footerNetworksList', [FooterNetworkController::class, 'index']);
+                Route::get('contentsList', [ContentController::class, 'index']);
+                Route::get('productsList', [ProductController::class, 'index']);
+                Route::get('brandsList', [BrandController::class, 'index']);
+                Route::get('servicesContactsList', [ServicesContactsController::class, 'index']);
+                Route::get('limitsList', [LimitController::class, 'index']);
+                Route::get('pillarsList', [PillarController::class, 'index']);
+            });
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
-        Route::post('/submit', [ContactController::class, 'submit']);
+        Route::get('sitemap.xml', [SitemapsController::class, 'index']);
+
+        /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
+        Route::post('submit', [ContactController::class, 'submit']);
 
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');
