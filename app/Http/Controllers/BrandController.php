@@ -84,9 +84,9 @@ class BrandController extends Controller
 
         $countBrands = Brand::count();
         $allBrands = Brand::orderBy('priority','asc')->get();
-        $limitProduct = Limit::all();
+        $limitBrand = Limit::all();
 
-        return view('contents.brand.manageBrands', compact('brands','query', 'countBrands','allBrands','limitProduct'))
+        return view('contents.brand.manageBrands', compact('brands','query', 'countBrands','allBrands','limitBrand'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
@@ -96,15 +96,25 @@ class BrandController extends Controller
         $newBrand                = new Brand();
         ($request->input('priority') !== null) ? $newBrand->priority = $request->input('priority') : $newBrand->priority = 1000;
         $newBrand->name         = $request->input('name');
-        $newBrand->urlBrand    = $this->Url_Rewriting($newBrand->name);
+
+        $urlBrandGenerate = $this->Url_Rewriting($newBrand->name);
+        $url = Brand::select('urlBrand')->where('urlBrand', '=', $urlBrandGenerate)->value('urlBrand');
+        $urlCount = Brand::select('urlBrand')->where('urlBrand', '=', $urlBrandGenerate)->count();
+
         $newBrand->description   = $request->input('description');
         $newBrand->category   = $request->input('category');
         $newBrand->trade   = $request->input('trade');
         $newBrand->src           = $request->input('src');
         $newBrand->alt           = $request->input('alt');
-        $newBrand->save();
 
-        return view('contents.brand.addedBrand', compact('newBrand'));
+        if ($url !== null && $urlCount === 1) {
+            echo '<script>alert("La marque existe déjà ! Cliquer sur OK est vous serez redirigez sur la page générale.")</script>';
+            return redirect()->route('brands-manage');
+        } else {
+                $newBrand->urlBrand    = $urlBrandGenerate;
+                $newBrand->save();
+            return view('contents.brand.addedBrand', compact('newBrand'));
+        }
     }
 
     // Méthode montrant la mise à jour

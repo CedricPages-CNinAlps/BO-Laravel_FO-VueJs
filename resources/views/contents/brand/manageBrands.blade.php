@@ -44,7 +44,7 @@
                             <div class="col-sm-8">
                                 <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
                                         style="width: 180px !important;">
-                                    @foreach($limitProduct as $limit)
+                                    @foreach($limitBrand as $limit)
                                         @if($limit['name'] === 'brands')
                                             <option value="{{$limit['limitvalue']}}">
                                                 @if($limit['limitvalue'] !== null)

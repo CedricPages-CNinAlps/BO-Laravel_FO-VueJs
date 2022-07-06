@@ -7,6 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
+
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
@@ -77,7 +78,8 @@
                     <div class="col-sm-12">
                         <h3>URL de la page produit</h3>
                         <p class="up rounded-md shadow-md">
-                            <a href="/nos-produits/{{$newProduct['urlProduct']}}" target="_blank">/{{$newProduct['urlProduct']}}</a>
+                            <a href="/nos-produits/{{$newProduct['urlProduct']}}"
+                               target="_blank">/{{$newProduct['urlProduct']}}</a>
                         </p>
                     </div>
 
@@ -216,7 +218,6 @@
 
             <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
         @endif
-
     </section>
 
 </x-app-layout>

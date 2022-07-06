@@ -575,3 +575,4 @@
 {{--<script src="/js/tinymce/tinymce.js"></script>--}}
 {{--<script src="/js/tinymce/axios.js"></script>--}}
 <script src="/js/editor.js"></script>
+
