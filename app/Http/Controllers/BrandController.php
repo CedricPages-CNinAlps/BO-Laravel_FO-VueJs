@@ -80,14 +80,14 @@ class BrandController extends Controller
             ->when($request->queryCategorie, function ($query, $queryCategorie) {
                 return $query->where('category', 'like', '%'.$queryCategorie.'%');
             })
-            ->paginate(5);
+            ->paginate(10);
 
         $countBrands = Brand::count();
         $allBrands = Brand::orderBy('priority','asc')->get();
         $limitBrand = Limit::all();
 
         return view('contents.brand.manageBrands', compact('brands','query', 'countBrands','allBrands','limitBrand'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
     // Méthode montrant l'ajout
@@ -95,6 +95,7 @@ class BrandController extends Controller
     {
         $newBrand                = new Brand();
         ($request->input('priority') !== null) ? $newBrand->priority = $request->input('priority') : $newBrand->priority = 1000;
+        $newBrand->visibility = null;
         $newBrand->name         = $request->input('name');
 
         $urlBrandGenerate = $this->Url_Rewriting($newBrand->name);
@@ -122,6 +123,7 @@ class BrandController extends Controller
     {
         $updateBrand        = Brand::find($id);
         ($request->input('priority') !== null) ? $updateBrand->priority = $request->input('priority') : $updateBrand->priority = 1000;
+        $updateBrand->visibility = $updateBrand->visibility;
         $updateBrand->name         = $request->input('name');
         $updateBrand->description   = $request->input('description');
         $updateBrand->category   = $request->input('category');
@@ -131,6 +133,15 @@ class BrandController extends Controller
         $updateBrand->save();
 
         return view('contents.brand.editedBrand', compact('updateBrand'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateBrand = Brand::find($id);
+        $updateBrand->visibility = $request->input('visibility');
+        $updateBrand->save();
+
+        return redirect()->route('brands-manage');
     }
 
     public function Url_Rewriting($name)

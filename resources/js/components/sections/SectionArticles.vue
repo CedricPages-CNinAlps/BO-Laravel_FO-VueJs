@@ -1,6 +1,6 @@
 <template>
     <div class="section-post">
-        <div v-if="articlesList.length !== 0">
+        <div v-if="activateArticlesList.length !== 0">
             <SectionSubTitle v-if="limit === true && numberOfArticles !== null"
                              Title="Dernières actualités"/>
             <SectionSubTitle v-else-if="pathname !== '/actualites'" Title="Notre actualité"/>
@@ -77,7 +77,7 @@ export default {
     },
     methods: {
         generateNumberPage() {
-            this.numberOfPage = Math.ceil(this.articlesList.length / this.numberPost)
+            this.numberOfPage = Math.ceil(this.activateArticlesList.length / this.numberPost)
         },
     },
     computed: {
@@ -95,11 +95,19 @@ export default {
             )
             return this.limitPosts
         },
+        activateArticlesList() {
+            return this.articlesList.filter(posts => {
+                if (posts.visibility === 'on') {
+                    return posts
+                }
+            })
+        },
         numberOfArticles() {
             let valueOfLimit = this.limits
             let startValue = (this.numberPost * this.page) - this.numberPost
             let finalValue = (this.numberPost * this.page)
-            let selectArticle = this.articlesList.sort(function (a, b) {
+            let selectArticle = this.activateArticlesList
+                .sort(function (a, b) {
                 return Date.parse(b.created_at) - Date.parse(a.created_at)
             })
             return valueOfLimit !== null ? selectArticle.slice(0, valueOfLimit) : selectArticle.slice(startValue, finalValue)
@@ -121,7 +129,7 @@ export default {
         // },
     },
     mounted() {
-        if (0 !== this.articlesList.length) {
+        if (0 !== this.activateArticlesList.length) {
             this.generateNumberPage()
         }
     },

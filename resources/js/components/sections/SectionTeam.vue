@@ -7,7 +7,7 @@
             :team-name="team.name"
             :img="team.img"
             :alt="team.alt"
-            :employees="employeesList"
+            :employees="activateEmployeesList"
         />
     </v-container>
 </template>
@@ -26,6 +26,13 @@ export default {
         employeesList() {
             return store.getters['content/employeesList']
         },
+        activateEmployeesList() {
+            return this.employeesList.filter(employees => {
+                if (employees.visibility === 'on') {
+                    return employees
+                }
+            })
+        }
     }
 }
 </script>

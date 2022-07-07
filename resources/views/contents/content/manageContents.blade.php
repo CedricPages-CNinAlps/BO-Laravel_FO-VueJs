@@ -45,6 +45,7 @@
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                             <th>SUPPRIMER</th>
                         @endif
+                        <th>En ligne</th>
                         <th>Page</th>
                         <th>Position</th>
                         <th>Titre H2</th>
@@ -80,6 +81,39 @@
                                     </form>
                                 </td>
                             @endif
+                            <td>
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    <form class="manage-content"
+                                          action="/bo-groupe-mo/content/manage-update/{{$content['id']}}"
+                                          method="post"
+                                          id="visibilityCheck"
+                                    >
+                                        {{ method_field('PUT') }}
+                                        @csrf
+                                        @if($content['visibility'] === 'on')
+                                            <input type="hidden" name="visibility" value="null">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/editWith.svg', '')
+                                            </button>
+                                        @else
+                                            <input type="hidden" name="visibility" value="on">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/unpublied.svg', '')
+                                            </button>
+                                        @endif
+                                    </form>
+                                @else
+                                    @if($content['visibility'] === 'on')
+                                        <p>
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </p>
+                                    @else
+                                        <p>
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </p>
+                                    @endif
+                                @endif
+                            </td>
                             @foreach($onglets as $onglet)
                                 @if($content['header_onglets_id'] == $onglet['id'])
                                     <td>{{$onglet['onglet']}}</td>

@@ -19,7 +19,7 @@ class ContactSaveController extends Controller
         $query = $request->all();
 
         $users = User::all();
-        $archives = ContactSave::orderBy('id','asc')
+        $archives = ContactSave::orderBy('id','desc')
             ->when($request->queryCompany, function ($query, $queryCompany) {
                 return $query->where('company', 'like', '%'.$queryCompany.'%');
             })

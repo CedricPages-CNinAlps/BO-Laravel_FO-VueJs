@@ -332,6 +332,11 @@ export default {
         },
         sortProductsList() {
             return this.productsList
+                .filter(products => {
+                    if (products.visibility === 'on') {
+                        return products
+                    }
+                })
                 .sort((a, b) => {
                     return Math.random() - 0.5
                 })

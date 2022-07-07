@@ -68,6 +68,7 @@ class EmployeeController extends Controller
     {
         $newEmployee             = new Employee();
         $newEmployee->teams_id   = $request->input('teams_id');
+        $newEmployee->visibility = null;
         $newEmployee->first_name = $request->input('first_name');
         $newEmployee->last_name  = $request->input('last_name');
         $newEmployee->function   = $request->input('function');
@@ -83,11 +84,21 @@ class EmployeeController extends Controller
     {
         $updateEmployee             = Employee::find($id);
         $updateEmployee->teams_id   = $request->input('teams_id');
+        $updateEmployee->visibility = $updateEmployee->visibility;
         $updateEmployee->first_name = $request->input('first_name');
         $updateEmployee->last_name  = $request->input('last_name');
         $updateEmployee->function   = $request->input('function');
         $updateEmployee->img        = $request->input('img');
         $updateEmployee->alt        = $request->input('alt');
+        $updateEmployee->save();
+
+        return redirect()->route('teams-manage');
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateEmployee = Employee::find($id);
+        $updateEmployee->visibility = $request->input('visibility');
         $updateEmployee->save();
 
         return redirect()->route('teams-manage');

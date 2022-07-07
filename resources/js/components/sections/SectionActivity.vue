@@ -1,5 +1,5 @@
 <template>
-    <div v-if="activitiesList.length !== 0">
+    <div v-if="activateActivitiesList.length !== 0">
         <SectionSubTitle Title="Nos services"/>
         <v-container class="section-activity" v-if="pathname === '/le-groupe'">
             <!--        <BlocActivity-->
@@ -9,14 +9,14 @@
             <!--            :contentActivity="activity.description"-->
             <!--        />-->
             <BlocActivity
-                v-for="activity in activitiesList"
+                v-for="activity in activateActivitiesList"
                 :key="activity.id"
                 :activity="activity"
             />
         </v-container>
         <v-container class="section-activity" v-else>
             <BlocHomeActivity
-                v-for="services in activitiesList"
+                v-for="services in activateActivitiesList"
                 :key="services.id"
                 :services="services"
             />
@@ -37,6 +37,13 @@ export default {
         activitiesList() {
             return store.getters['content/activitiesList']
         },
+        activateActivitiesList() {
+            return this.activitiesList.filter(activities => {
+                if (activities.visibility === 'on') {
+                    return activities
+                }
+            })
+        }
     },
     data: () => ({
         pathname: window.location.pathname

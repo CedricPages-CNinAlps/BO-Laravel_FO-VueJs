@@ -93,6 +93,7 @@ class ProductController extends Controller
     {
         $newProduct = new Product();
         ($request->input('priority') !== null) ? $newProduct->priority = $request->input('priority') : $newProduct->priority = 1000;
+        $newProduct->visibility = null;
         $newProduct->name = $request->input('name');
         $newProduct->brand = $request->input('brand');
         $newProduct->description = $request->input('description');
@@ -141,6 +142,7 @@ class ProductController extends Controller
     {
         $updateProduct = Product::find($id);
         ($request->input('priority') !== null) ? $updateProduct->priority = $request->input('priority') : $updateProduct->priority = 1000;
+        $updateProduct->visibility = $updateProduct->visibility;
         $updateProduct->name = $request->input('name');
         $updateProduct->brand = $request->input('brand');
         $updateProduct->description = $request->input('description');
@@ -166,8 +168,16 @@ class ProductController extends Controller
         return view('contents.product.editedProduct', compact('updateProduct'));
     }
 
-    public
-    function Url_Rewriting($name)
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateProduct = Product::find($id);
+        $updateProduct->visibility = $request->input('visibility');
+        $updateProduct->save();
+
+        return redirect()->route('products-manage');
+    }
+
+    public function Url_Rewriting($name)
     {
         // On remplace les accents par des lettres sans
         $deletAccents = str_replace(

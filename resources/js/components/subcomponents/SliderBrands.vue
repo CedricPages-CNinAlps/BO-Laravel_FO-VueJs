@@ -1,13 +1,13 @@
 <template>
-    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2500" itemscope :show-arrows="false"
+    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000" itemscope :show-arrows="false"
                 itemtype="https://schema.org/Brand">
-        <template v-for="(item, index) in src">
+        <template v-for="(item, index) in brands">
             <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
                 <v-row class="flex-nowrap" style="height:100%">
-                    <template v-for="(n,i) in columns" v-if="src[index].src !== null">
-                        <template v-if="(+index + i) < src.length && src[+index + i].src">
+                    <template v-for="(n,i) in columns" v-if="brands[index].src !== null">
+                        <template v-if="(+index + i) < brands.length && brands[+index + i].src">
                             <v-col :key="i" align="center" justify="center">
-                                <v-sheet v-if="(+index + i) < src.length && src[+index + i].src"
+                                <v-sheet v-if="(+index + i) < brands.length && brands[+index + i].src"
                                          height="100%"
                                          class="blocMarqueHover">
                                     <router-link
@@ -15,7 +15,7 @@
                                         target="_blank"
                                         @click.native="$scrollToTop"
                                         class="detail"
-                                        :to="{name: 'marque',params: {id: src[+index + i].id,urlBrand: src[+index + i].urlBrand,}}">
+                                        :to="{name: 'marque',params: {id: brands[+index + i].id,urlBrand: brands[+index + i].urlBrand,}}">
                                         <span itemprop="url">
                                             <v-img
                                                 itemprop="logo"
@@ -24,8 +24,8 @@
                                                 justify="center"
                                                 height="120"
                                                 width="120"
-                                                :src="src[+index + i].src"
-                                                :alt="src[+index + i].alt"
+                                                :src="brands[+index + i].src"
+                                                :alt="brands[+index + i].alt"
                                             ></v-img></span>
                                         <v-row class="fill-height"
                                                align="center"
@@ -63,13 +63,6 @@ export default {
                 return 3;
             }
             return 2;
-        },
-        src() {
-            return this.brands.filter(el => {
-                if (el.src !== '/images/import/other/20220105161852.png') {
-                    return el
-                }
-            })
         },
     },
 }

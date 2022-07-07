@@ -37,7 +37,7 @@
             <div class="movingButton">
                 <v-btn color="light"
                        class="navigation"
-                       v-for="tab in ongletsList"
+                       v-for="tab in activateOngletsList"
                        :key="tab.id"
                        :to="tab.route | ongletRoute(numberOfProduct)"
                 >
@@ -77,7 +77,7 @@
                             <v-btn style="margin-bottom: 20px"
                                    color="light"
                                    @click.native="drawer = !drawer"
-                                   v-for="tab in ongletsList"
+                                   v-for="tab in activateOngletsList"
                                    :key="tab.id"
                                    :to="tab.route">
                                 <v-icon
@@ -117,6 +117,13 @@ export default {
     computed: {
         ongletsList() {
             return store.getters['general/ongletsList']
+        },
+        activateOngletsList() {
+            return this.ongletsList.filter(onglets => {
+                if (onglets.visibility === 'on') {
+                    return onglets
+                }
+            })
         },
         productsList() {
             return store.getters['content/productsList']

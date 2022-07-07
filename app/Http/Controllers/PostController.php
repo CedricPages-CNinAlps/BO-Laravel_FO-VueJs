@@ -78,19 +78,20 @@ class PostController extends Controller
             ->when($request->queryContent, function ($query, $queryContent) {
                 return $query->where('content', 'like', '%' . $queryContent . '%');
             })
-            ->paginate(5);
+            ->paginate(10);
 
         $countPosts = Post::count();
-        $limitProduct = Limit::all();
+        $limitPosts = Limit::all();
 
-        return view('contents.posts.managePosts', compact('posts', 'query', 'countPosts', 'limitProduct'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
+        return view('contents.posts.managePosts', compact('posts', 'query', 'countPosts', 'limitPosts'))
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
         $newPost = new Post();
+        $newPost->visibility = null;
         $newPost->name = $request->input('name');
 
         $urlPostGenerate = $this->Url_Rewriting($newPost->name);
@@ -123,6 +124,7 @@ class PostController extends Controller
     public function update(Request $request, $id)
     {
         $updatePost = Post::find($id);
+        $updatePost->visibility = $updatePost->visibility;
         $updatePost->abstract = $request->input('abstract');
         $updatePost->content = $request->input('content');
         $updatePost->img = $request->input('img');
@@ -130,6 +132,15 @@ class PostController extends Controller
         $updatePost->save();
 
         return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updatePost = Post::find($id);
+        $updatePost->visibility = $request->input('visibility');
+        $updatePost->save();
+
+        return redirect()->route('posts-manage');
     }
 
     public function Url_Rewriting($name)

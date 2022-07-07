@@ -15,6 +15,7 @@ class CreateHeaderOngletsTable extends Migration
     {
         Schema::create('header_onglets', function (Blueprint $table) {
             $table->id();
+            $table->char('visibility',5)->nullable();
             $table->string('onglet');
             $table->string('route');
             $table->string('icon');

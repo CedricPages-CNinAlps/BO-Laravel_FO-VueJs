@@ -78,6 +78,7 @@ class PillarController extends Controller
     public function added(Request $request)
     {
         $newPillar = new Pillar();
+        $newPillar->visibility = null;
         $newPillar->name = $request->input('name');
         $newPillar->description = $request->input('description');
         $newPillar->img = $request->input('img');
@@ -98,6 +99,7 @@ class PillarController extends Controller
     public function update(Request $request, $id)
     {
         $updatePillar = Pillar::find($id);
+        $updatePillar->visibility = $updatePillar->visibility;
         $updatePillar->name = $request->input('name');
         $updatePillar->description = $request->input('description');
         $updatePillar->img = $request->input('img');
@@ -105,6 +107,15 @@ class PillarController extends Controller
         $updatePillar->save();
 
         return view('contents.pillar.editedPillar', compact('updatePillar'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updatePillar = Pillar::find($id);
+        $updatePillar->visibility = $request->input('visibility');
+        $updatePillar->save();
+
+        return redirect()->route('pillars-manage');
     }
 
 }

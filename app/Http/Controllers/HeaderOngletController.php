@@ -50,6 +50,7 @@ class HeaderOngletController extends Controller
     public function show(Request $request)
     {
         $newTab         = new HeaderOnglet();
+        $newTab->visibility = null;
         $newTab->onglet = $request->input('onglet');
         $newTab->route  = $request->input('route');
         $newTab->icon  = $request->input('icon');
@@ -62,11 +63,21 @@ class HeaderOngletController extends Controller
     public function update(Request $request, $id)
     {
         $updateTab         = HeaderOnglet::find($id);
+        $updateTab->visibility = $updateTab->visibility;
         $updateTab->onglet = $request->input('onglet');
         $updateTab->route  = $request->input('route');
         $updateTab->icon  = $request->input('icon');
         $updateTab->save();
 
         return view('contents.header.editedTab', ['updateTab' => $updateTab]);
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateTab = HeaderOnglet::find($id);
+        $updateTab->visibility = $request->input('visibility');
+        $updateTab->save();
+
+        return redirect()->route('header-manage');
     }
 }

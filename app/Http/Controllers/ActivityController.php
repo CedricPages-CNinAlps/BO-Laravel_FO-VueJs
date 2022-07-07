@@ -80,6 +80,7 @@ class ActivityController extends Controller
     public function added(Request $request)
     {
         $newActivity = new Activity();
+        $newActivity->visibility = null;
         $newActivity->name = $request->input('name');
         $newActivity->description = $request->input('description');
         $newActivity->img = $request->input('img');
@@ -105,6 +106,7 @@ class ActivityController extends Controller
     public function update(Request $request, $id)
     {
         $updateActivity = Activity::find($id);
+        $updateActivity->visibility = $updateActivity->visibility;
         $updateActivity->name = $request->input('name');
         $updateActivity->description = $request->input('description');
         $updateActivity->img = $request->input('img');
@@ -115,6 +117,15 @@ class ActivityController extends Controller
         $updateActivity->save();
 
         return view('contents.activity.editedActivity', compact('updateActivity'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateActivity = Activity::find($id);
+        $updateActivity->visibility = $request->input('visibility');
+        $updateActivity->save();
+
+        return redirect()->route('activity-manage');
     }
 
 }

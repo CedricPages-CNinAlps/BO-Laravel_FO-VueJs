@@ -148,6 +148,7 @@ class ContentController extends Controller
     {
         $updateContent                    = Content::find($id);
         $updateContent->header_onglets_id = $request->input('header_onglets_id');
+        $updateContent->visibility = $updateContent->visibility;
         $updateContent->titre_h2          = $request->input('titre_h2');
         $updateContent->content           = $request->input('content');
         $updateContent->position          = $request->input('position');
@@ -156,5 +157,14 @@ class ContentController extends Controller
         $onglets = HeaderOnglet::all();
 
         return view('contents.content.editedContent', compact('updateContent', 'onglets'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateContent = Content::find($id);
+        $updateContent->visibility = $request->input('visibility');
+        $updateContent->save();
+
+        return redirect()->route('contents-manage');
     }
 }

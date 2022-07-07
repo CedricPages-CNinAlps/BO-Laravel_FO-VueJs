@@ -25,6 +25,7 @@ class CreatePostsTable extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
+            $table->char('visibility',5)->nullable();
             $table->string('name');
             $table->string('urlSEO');
             $table->mediumText('abstract');
