@@ -1,17 +1,32 @@
 <template>
     <div class="header" itemscope itemtype="https://schema.org/Organization">
         <span itemprop="name" hidden>Groupe MO</span>
-        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="color: red; border: dashed red;margin: 20px 550px 20px 550px;">PREPRODUCTION</h2>
+        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'"
+            style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">
+            PREPRODUCTION --> <a href="/bo-groupe-mo" target="_blank">Backoffice Preprod</a></h2>
         <v-container
-            style="display: flex !important; flex-direction: column !important; align-items: center !important">
+            style="display: flex !important; flex-direction: column !important; align-items: center !important; margin-top: 20px">
             <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
                 <router-link to="/" @click.native="$scrollToTop">
                     <span itemprop="name" hidden>Groupe MO logo</span>
                     <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
                            src="/assets/logos/Groupe_MO.svg"/>
-<!--                    transition="scale-transition"-->
+                    <!--                    transition="scale-transition"-->
                 </router-link>
             </v-row>
+            <!--                    <v-btn large color="#ffd51A" style="margin-top: 20px"-->
+            <!--                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"-->
+            <!--                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">-->
+            <!--                        <v-icon-->
+            <!--                            color="black"-->
+            <!--                            class="pr-5"-->
+            <!--                            large-->
+            <!--                        >mdi-calendar-->
+            <!--                        </v-icon>-->
+            <!--                        30 juin 2022 - CMO St-Egrève-->
+            <!--                        <br>-->
+            <!--                        Inscrivez-vous aux JIMO-->
+            <!--                    </v-btn>-->
         </v-container>
 
         <v-toolbar flat class="nav-toolbar" height="auto">
@@ -22,7 +37,7 @@
             <div class="movingButton">
                 <v-btn color="light"
                        class="navigation"
-                       v-for="tab in ongletsList"
+                       v-for="tab in activateOngletsList"
                        :key="tab.id"
                        :to="tab.route | ongletRoute(numberOfProduct)"
                 >
@@ -31,18 +46,19 @@
                         class="pr-5"
                         large
                     >
-<!--                        {{ tab.icon }}-->
-                                                    {{ tab.icon | ongletIcon(numberOfProduct) }}
+                        <!--                        {{ tab.icon }}-->
+                        {{ tab.icon | ongletIcon(numberOfProduct) }}
                     </v-icon>
-<!--                    {{ tab.onglet }}-->
-                                            {{ tab.onglet | ongletProduct(numberOfProduct) }}
+                    <!--                    {{ tab.onglet }}-->
+                    {{ tab.onglet | ongletProduct(numberOfProduct) }}
                 </v-btn>
             </div>
         </v-toolbar>
 
         <!--            MENU MOBILE-->
-<!--        transition="dialog-bottom-transition center"-->
-        <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;" transition="dialog-bottom-transition center">
+        <!--        transition="dialog-bottom-transition center"-->
+        <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;"
+                  transition="dialog-bottom-transition center">
             <v-card v-on="scope" style="width: 260px !important;">
                 <v-row class="pa-6">
                     <v-spacer></v-spacer>
@@ -61,7 +77,7 @@
                             <v-btn style="margin-bottom: 20px"
                                    color="light"
                                    @click.native="drawer = !drawer"
-                                   v-for="tab in ongletsList"
+                                   v-for="tab in activateOngletsList"
                                    :key="tab.id"
                                    :to="tab.route">
                                 <v-icon
@@ -79,7 +95,7 @@
             </v-card>
         </v-dialog>
 
-<!--                </v-toolbar>-->
+        <!--                </v-toolbar>-->
 
     </div>
 </template>
@@ -102,6 +118,13 @@ export default {
         ongletsList() {
             return store.getters['general/ongletsList']
         },
+        activateOngletsList() {
+            return this.ongletsList.filter(onglets => {
+                if (onglets.visibility === 'on') {
+                    return onglets
+                }
+            })
+        },
         productsList() {
             return store.getters['content/productsList']
         },
@@ -109,7 +132,7 @@ export default {
             return this.productsList.length
             // return null
         },
-        filterOnglet(){
+        filterOnglet() {
             return this.ongletsList.filter(product => {
                 return this.productsList.length != null ? this.ongletsList : product
             })

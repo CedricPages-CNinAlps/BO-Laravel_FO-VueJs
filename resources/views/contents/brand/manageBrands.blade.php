@@ -44,7 +44,7 @@
                             <div class="col-sm-8">
                                 <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
                                         style="width: 180px !important;">
-                                    @foreach($limitProduct as $limit)
+                                    @foreach($limitBrand as $limit)
                                         @if($limit['name'] === 'brands')
                                             <option value="{{$limit['limitvalue']}}">
                                                 @if($limit['limitvalue'] !== null)
@@ -102,9 +102,10 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
+                    <th>En ligne</th>
+                    <th>Position</th>
                     <th>Marque</th>
                     <th>Url marque</th>
-                    <th>Position</th>
                     <th>Description</th>
                     <th>Image principale</th>
                     <th>Description image principale</th>
@@ -140,10 +141,38 @@
                                 </form>
                             </td>
                         @endif
-                        <td>{{$brand['name']}}</td>
                         <td>
-                            <a href="/nos-marques/{{$brand['urlBrand']}}"
-                               target="_blank">/{{$brand['urlBrand']}}</a>
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <form class="manage-brand"
+                                      action="/bo-groupe-mo/brand/manage-update/{{$brand['id']}}"
+                                      method="post"
+                                      id="visibilityCheck"
+                                >
+                                    {{ method_field('PUT') }}
+                                    @csrf
+                                    @if($brand['visibility'] === 'on')
+                                        <input type="hidden" name="visibility" value="null">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </button>
+                                    @else
+                                        <input type="hidden" name="visibility" value="on">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </button>
+                                    @endif
+                                </form>
+                            @else
+                                @if($brand['visibility'] === 'on')
+                                    <p>
+                                        @svg('images/pictos/editWith.svg', '')
+                                    </p>
+                                @else
+                                    <p>
+                                        @svg('images/pictos/unpublied.svg', '')
+                                    </p>
+                                @endif
+                            @endif
                         </td>
                         <td>
                             @if($brand['priority'] === 1000)
@@ -151,6 +180,11 @@
                             @else
                                 Place<br><strong>{{$brand['priority']}}</strong>
                             @endif
+                        </td>
+                        <td>{{$brand['name']}}</td>
+                        <td>
+                            <a href="/nos-marques/{{$brand['urlBrand']}}"
+                               target="_blank">/{{$brand['urlBrand']}}</a>
                         </td>
                         <td class="intro text-left" style="width: 400px !important;">
                             {{ str_limit(strip_tags($brand['description']), 150) }}

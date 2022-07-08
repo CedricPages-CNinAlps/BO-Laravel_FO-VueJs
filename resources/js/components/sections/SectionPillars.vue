@@ -1,10 +1,10 @@
 <template>
-    <div v-if="pillarsList.length !== 0">
+    <div v-if="activatePillarsList.length !== 0">
         <SectionSubTitle Title="Les piliers du Groupe MO"/>
         <v-container class="section-pillars">
             <h3>Nous souhaitons accompagner les professionnels de la construction selon plusieurs piliers :</h3>
             <BlocPillars
-                v-for="pillar in pillarsList"
+                v-for="pillar in activatePillarsList"
                 :key="pillar.id"
                 :pillar="pillar"
             />
@@ -24,6 +24,13 @@ export default {
         pillarsList() {
             return store.getters['content/pillarsList']
         },
+        activatePillarsList() {
+            return this.pillarsList.filter(pillars => {
+                if (pillars.visibility === 'on') {
+                    return pillars
+                }
+            })
+        }
     },
 }
 </script>

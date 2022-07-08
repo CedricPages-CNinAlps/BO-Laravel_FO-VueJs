@@ -27,6 +27,7 @@ class CreateContentsTable extends Migration
             $table->id();
             $table->bigInteger('header_onglets_id')->unsigned();
             $table->foreign('header_onglets_id')->references('id')->on('header_onglets')->onDelete('cascade')->onUpdate('cascade');
+            $table->char('visibility',5)->default(null)->nullable();
             $table->string('position');
             $table->string('titre_h2')->nullable();
             $table->longText('content')->nullable();

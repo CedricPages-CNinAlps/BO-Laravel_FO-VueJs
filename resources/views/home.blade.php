@@ -4,19 +4,27 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="robots" content="noindex">
-    <meta name="title" content='Accueil Groupe MO'>
-    <meta name="description" content='Bienvenue sur le site du Groupe MO, retouver notre histoire, nos meilleurs produits et offres, notre actualité, nous agences sur la région Auvergne-Rhône-Aples et comment nous contacter pour prendre un café avec nous.'>
-    <meta name="keywords" content='Accueil, Groupe MO, Agence CMO'>
+    @if( config('app.name') === 'Preprod Groupe MO')
+        <meta name="robots" content="noindex">
+    @endif
+    <meta name="title" content='Accueil Groupe MO et ses agences CMO, DMO et EMO'>
+    <meta name="description"
+          content="Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO EMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !">
+    <meta name="keywords"
+          content='Accueil, Groupe MO, Agence CMO, Agence DMO, Agence EMO, Groupe-MO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110'>
 
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>
+    {{--    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
+    <script type="text/javascript"
+            src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js"></script>
+
     <script type="text/javascript">
         tarteaucitron.init({
             "privacyUrl": "/conditions-generales-utilisation", /* Privacy policy url */
+            "bodyPosition": "bottom", /* or top to bring it as first element for accessibility */
 
             "hashtag": "#tarteaucitron", /* Open the panel with this hashtag */
             "cookieName": "tarteaucitron", /* Cookie name */
@@ -30,13 +38,13 @@
 
             "closePopup": true, /* Show a close X on the banner */
 
-            "showIcon": true, /* Show cookie icon to manage cookies */
+            "showIcon": false, /* Show cookie icon to manage cookies */
             "iconPosition": "BottomRight", /* BottomRight, BottomLeft, TopRight and TopLeft */
 
             "adblocker": true, /* Show a Warning if an adblocker is detected */
 
-            "DenyAllCta" : true, /* Show the deny all button */
-            "AcceptAllCta" : true, /* Show the accept all button when highPrivacy on */
+            "DenyAllCta": true, /* Show the deny all button */
+            "AcceptAllCta": true, /* Show the accept all button when highPrivacy on */
             "highPrivacy": true, /* HIGHLY RECOMMANDED Disable auto consent */
 
             "handleBrowserDNTRequest": true, /* If Do Not Track == 1, disallow all */
@@ -53,19 +61,29 @@
         });
         (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
         (tarteaucitron.job = tarteaucitron.job || []).push('dailymotion');
-        // Matomo
+        @if( config('app.name') === 'Preprod Groupe MO')
+        (tarteaucitron.job = tarteaucitron.job || []).push('facebook');
+        <!-- Matomo -->
+        tarteaucitron.user.matomoId = 5;
+        (tarteaucitron.job = tarteaucitron.job || []).push('matomo');
+        @endif
+        @if( config('app.name') !== 'Preprod Groupe MO')
+        <!-- Matomo -->
         tarteaucitron.user.matomoId = 3;
         (tarteaucitron.job = tarteaucitron.job || []).push('matomo');
-        // // Openstreetmap
-        // (tarteaucitron.job = tarteaucitron.job || []).push('openstreetmap');
-        // // Google Tag Manager
-        // tarteaucitron.user.googletagmanagerId = 'GTM-XXXX';
-        // (tarteaucitron.job = tarteaucitron.job || []).push('googletagmanager');
-        // // CAPTACHA
-        // tarteaucitron.user.mtcaptchaSitekey = 'SiteKey';
-        // (tarteaucitron.job = tarteaucitron.job || []).push('mtcaptcha');
+        <!-- GOOGLE ANALYTICS -->
+        tarteaucitron.user.gtagUa = 'G-DVYWJZ1TY5';
+        <!-- tarteaucitron.user.gtagCrossdomain = ['example.com', 'example2.com']; -->
+        tarteaucitron.user.gtagMore = function () {
+            dataLayer.push(arguments);
+        };
+        (tarteaucitron.job = tarteaucitron.job || []).push('gtag');
+        @endif
     </script>
 
+    @if( config('app.name') === 'Preprod Groupe MO')
+        <script src="http://localhost:8098"></script>
+    @endif
 </head>
 
 <body>

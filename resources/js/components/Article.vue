@@ -20,6 +20,7 @@
 <script>
 import JumbotronArticle from './subcomponents/JumbotronArticle'
 import store from "../stores/app";
+import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     name: 'Article',

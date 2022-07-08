@@ -19,6 +19,7 @@ use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PillarController;
+use App\Http\Controllers\SitemapsController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
@@ -68,6 +69,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-tab');
                 Route::post('add', [HeaderOngletController::class, 'show'])
                     ->name('added-tab');
+                Route::put('manage-update/{id}', [HeaderOngletController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [HeaderOngletController::class, 'edit'])
                     ->name('edit-tab');
                 Route::put('update/{id}', [HeaderOngletController::class, 'update']);
@@ -135,10 +137,9 @@ Route::prefix('bo-groupe-mo')
                     ->name('activity-manage');
                 Route::get('add', [ActivityController::class, 'create'])
                     ->name('add-activity');
-//                Route::post('add/{activity}', [ActivityController::class, 'show'])
-//                    ->name('added-activity');
                 Route::post('add', [ActivityController::class, 'added'])
                     ->name('added-activity');
+                Route::put('manage-update/{id}', [ActivityController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [ActivityController::class, 'edit'])
                     ->name('edit-activity');
                 Route::put('update/{id}', [ActivityController::class, 'update']);
@@ -160,6 +161,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-pillar');
                 Route::post('add', [PillarController::class, 'added'])
                     ->name('added-pillar');
+                Route::put('manage-update/{id}', [PillarController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [PillarController::class, 'edit'])
                     ->name('edit-pillar');
                 Route::put('update/{id}', [PillarController::class, 'update']);
@@ -197,6 +199,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-employee');
                 Route::post('add', [EmployeeController::class, 'show'])
                     ->name('added-employee');
+                Route::put('manage-update/{id}', [EmployeeController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [EmployeeController::class, 'edit'])
                     ->name('edit-employee');
                 Route::put('update/{id}', [EmployeeController::class, 'update']);
@@ -246,6 +249,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-post');
                 Route::post('add', [PostController::class, 'show'])
                     ->name('added-article');
+                Route::put('manage-update/{id}', [PostController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [PostController::class, 'edit'])
                     ->name('edit-post');
                 Route::put('update/{id}', [PostController::class, 'update']);
@@ -270,6 +274,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-content');
                 Route::post('add/{content}', [ContentController::class, 'show'])
                     ->name('added-content');
+                Route::put('manage-update/{id}', [ContentController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [ContentController::class, 'edit'])
                     ->name('edit-content');
                 Route::put('update/{id}', [ContentController::class, 'update']);
@@ -291,6 +296,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-product');
                 Route::post('add', [ProductController::class, 'show'])
                     ->name('added-product');
+                Route::put('manage-update/{id}', [ProductController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [ProductController::class, 'edit'])
                     ->name('edit-product');
                 Route::put('update/{id}', [ProductController::class, 'update']);
@@ -309,6 +315,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-brand');
                 Route::post('add', [BrandController::class, 'show'])
                     ->name('added-brand');
+                Route::put('manage-update/{id}', [BrandController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [BrandController::class, 'edit'])
                     ->name('edit-brand');
                 Route::put('update/{id}', [BrandController::class, 'update']);
@@ -387,6 +394,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('manage', [LimitController::class, 'manageLimits'])
                     ->name('homepage-manage');
                 Route::put('manage-update/{id}', [LimitController::class, 'manageUpdate']);
+                Route::put('manage-update-visibility/{id}', [LimitController::class, 'manageUpdateVisibility']);
                 Route::get('edit/{id}', [LimitController::class, 'edit'])
                     ->name('edit-homepage');
                 Route::put('update/{id}', [LimitController::class, 'update']);
@@ -406,26 +414,32 @@ Route::prefix('/')
         Route::get('/', HomeController::class)->name('home');
 
         /* Routes d'appel des Controllers et de leurs fonctions */
-        Route::get('/ongletsList', [HeaderOngletController::class, 'index']);
-        Route::get('/agencesList', [AgenceController::class, 'index']);
-        Route::get('/activitiesList', [ActivityController::class, 'index']);
-        Route::get('/teamsList', [TeamController::class, 'index']);
-        Route::get('/employeesList', [EmployeeController::class, 'index']);
-        Route::get('/chantiersList', [ConstructionController::class, 'index']);
-        Route::get('/jumbotronsList', [JumbotronController::class, 'index']);
-        Route::get('/articlesList', [PostController::class, 'indexPost']);
-        Route::get('/footerItemsList', [FooterController::class, 'index']);
-        Route::get('/footerLogosList', [FooterLogoController::class, 'index']);
-        Route::get('/footerNetworksList', [FooterNetworkController::class, 'index']);
-        Route::get('/contentsList', [ContentController::class, 'index']);
-        Route::get('/productsList', [ProductController::class, 'index']);
-        Route::get('/brandsList', [BrandController::class, 'index']);
-        Route::get('/servicesContactsList', [ServicesContactsController::class, 'index']);
-        Route::get('/limitsList', [LimitController::class, 'index']);
-        Route::get('/pillarsList', [PillarController::class, 'index']);
+        Route::prefix('data')
+            ->group(function () {
+                Route::get('ongletsList', [HeaderOngletController::class, 'index']);
+                Route::get('agencesList', [AgenceController::class, 'index']);
+                Route::get('activitiesList', [ActivityController::class, 'index']);
+                Route::get('teamsList', [TeamController::class, 'index']);
+                Route::get('employeesList', [EmployeeController::class, 'index']);
+                Route::get('chantiersList', [ConstructionController::class, 'index']);
+                Route::get('jumbotronsList', [JumbotronController::class, 'index']);
+                Route::get('articlesList', [PostController::class, 'indexPost']);
+                Route::get('footerItemsList', [FooterController::class, 'index']);
+                Route::get('footerLogosList', [FooterLogoController::class, 'index']);
+                Route::get('footerNetworksList', [FooterNetworkController::class, 'index']);
+                Route::get('contentsList', [ContentController::class, 'index']);
+                Route::get('productsList', [ProductController::class, 'index']);
+                Route::get('brandsList', [BrandController::class, 'index']);
+                Route::get('servicesContactsList', [ServicesContactsController::class, 'index']);
+                Route::get('limitsList', [LimitController::class, 'index']);
+                Route::get('pillarsList', [PillarController::class, 'index']);
+            });
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
-        Route::post('/submit', [ContactController::class, 'submit']);
+        Route::get('sitemap.xml', [SitemapsController::class, 'index']);
+
+        /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
+        Route::post('submit', [ContactController::class, 'submit']);
 
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');

@@ -40,7 +40,8 @@ const router = new VueRouter({
         {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
         {path: '/actualites/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
         {path: '/nos-produits', component: require('./components/Catalogue.vue').default, name: 'catalogue', props: true},
-        {path: '/nos-produits/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
+        // {path: '/nos-produits/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
+        {path: '/nos-produits/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
         {path: '/nos-marques', component: require('./components/NosMarques.vue').default, name: 'nos-marques'},
         {path: '/nos-marques/:urlBrand', component: require('./components/Marque.vue').default, name: 'marque', props: true},
         {path: '/nos-marques/:urlBrand/:urlProduct', component: require('./components/ProduitFromMarque.vue').default, name: 'produitMarque', props: true},
@@ -54,10 +55,7 @@ require("vue-matomo")
 Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL,
-    // siteId: 1,
-
-    // trackerFileName: 'matomo',
-    // trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
+    siteId: 3,
     router: router,
     enableLinkTracking: true,
     requireConsent: false,

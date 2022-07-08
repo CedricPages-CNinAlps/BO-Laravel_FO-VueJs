@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Interface récapitulative des données produits') }}
+            {{--            {{ __('Interface récapitulative des données produits') }}--}}
         </h2>
     </x-slot>
 
@@ -34,56 +34,60 @@
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
-                <p style="margin-top: 18px">Slider produits, prise en compte des produits avec une position maximum :&nbsp</p>
-                <form class="manage-limit-product" action="/bo-groupe-mo/product/product-update/1"
-                      method="post">
-                    {{ method_field('PUT') }}
-                    @csrf
-                    <div class="row" style="align-items: center">
-                        <div class="col-sm-8">
-                            <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
-                                    style="width: 180px !important;">
-                                @foreach($limitProduct as $limit)
-                                    @if($limit['name'] === 'products')
-                                        <option value="{{$limit['limitvalue']}}">
-                                            @if($limit['limitvalue'] !== null)
-                                                Actuel {{$limit['limitvalue']}}
-                                            @else
-                                                Aucune données
-                                            @endif
-                                        </option>
-                                    @endif
-                                @endforeach
-                                <option value="">Aucune données</option>
-                                @foreach($allProducts as $maxPriority)
-                                    @if ($maxPriority['priority'] !== 1000)
-                                        <option
-                                            value="{{$maxPriority['priority']}}">{{$maxPriority['priority']}}</option>
-                                    @endif
-                                @endforeach
-                            </select>
+                    <p style="margin-top: 18px">Slider produits, prise en compte des produits avec une position maximum
+                        :&nbsp</p>
+                    <form class="manage-limit-product" action="/bo-groupe-mo/product/product-update/1"
+                          method="post">
+                        {{ method_field('PUT') }}
+                        @csrf
+                        <div class="row" style="align-items: center">
+                            <div class="col-sm-8">
+                                <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
+                                        style="width: 180px !important;">
+                                    @foreach($limitProduct as $limit)
+                                        @if($limit['name'] === 'products')
+                                            <option value="{{$limit['limitvalue']}}">
+                                                @if($limit['limitvalue'] !== null)
+                                                    Actuel {{$limit['limitvalue']}}
+                                                @else
+                                                    Aucune données
+                                                @endif
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                    <option value="">Aucune données</option>
+                                    @foreach($allProducts as $maxPriority)
+                                        @if ($maxPriority['priority'] !== 1000)
+                                            <option
+                                                value="{{$maxPriority['priority']}}">{{$maxPriority['priority']}}</option>
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-4">
+                                <button class="btn btn-lg" type="submit"
+                                        style="display: flex;flex-direction: column;align-items: center;">
+                                    @svg('images/pictos/editWith.svg', '')<i
+                                        style="font-size: x-small; color: darkgray">Validation</i>
+                                </button>
+                            </div>
                         </div>
-                        <div class="col-sm-4">
-                            <button class="btn btn-lg" type="submit" style="display: flex;flex-direction: column;align-items: center;">
-                                @svg('images/pictos/editWith.svg', '')<i
-                                    style="font-size: x-small; color: darkgray">Validation</i>
-                            </button>
-                        </div>
-                    </div>
-                </form>
+                    </form>
                 @else
                     @foreach($limitProduct as $limit)
                         @if($limit['name'] === 'products')
                             @switch($limit['limitvalue'])
                                 @case(null)
-                                <p>Section slider produits : "Les produits du moment" ne s'affiche plus sur la page d'accueil.</p>
-                                @break
+                                    <p>Section slider produits : "Les produits du moment" ne s'affiche plus sur la page
+                                        d'accueil.</p>
+                                    @break
                                 @case($limit['limitvalue'] > 1)
-                                <p>Section slider produits : affichage des {{$limit['limitvalue']}} premières positions produits par ordre de priorité.</p>
-                                @break
+                                    <p>Section slider produits : affichage des {{$limit['limitvalue']}} premières
+                                        positions produits par ordre de priorité.</p>
+                                    @break
                                 @case(1)
-                                <p>Section slider produits : affichage un seul produit sur la page d'accueil.</p>
-                                @break
+                                    <p>Section slider produits : affichage un seul produit sur la page d'accueil.</p>
+                                    @break
                             @endswitch
                         @endif
                     @endforeach
@@ -101,6 +105,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
+                    <th>En ligne</th>
                     <th>Position</th>
                     <th>NOM</th>
                     <th>Marque</th>
@@ -151,6 +156,39 @@
                             </td>
                         @endif
                         <td>
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <form class="manage-product"
+                                      action="/bo-groupe-mo/product/manage-update/{{$product['id']}}"
+                                      method="post"
+                                      id="visibilityCheck"
+                                >
+                                    {{ method_field('PUT') }}
+                                    @csrf
+                                    @if($product['visibility'] === 'on')
+                                        <input type="hidden" name="visibility" value="null">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </button>
+                                    @else
+                                        <input type="hidden" name="visibility" value="on">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </button>
+                                    @endif
+                                </form>
+                            @else
+                                @if($product['visibility'] === 'on')
+                                    <p>
+                                        @svg('images/pictos/editWith.svg', '')
+                                    </p>
+                                @else
+                                    <p>
+                                        @svg('images/pictos/unpublied.svg', '')
+                                    </p>
+                                @endif
+                            @endif
+                        </td>
+                        <td>
                             @if($product['priority'] === 1000)
                                 Non
                             @else
@@ -162,7 +200,7 @@
                         <td>{{$product['category']}}</td>
                         <td>{{$product['trade']}}</td>
                         <td>
-                            <a href="/nos-produits/produit/{{$product['urlProduct']}}"
+                            <a href="/nos-produits/{{$product['urlProduct']}}"
                                target="_blank">/{{$product['urlProduct']}}</a>
                             {{--                            {{$product['urlProduct']}}--}}
                         </td>

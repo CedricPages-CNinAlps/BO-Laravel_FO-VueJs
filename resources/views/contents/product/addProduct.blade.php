@@ -80,8 +80,11 @@
 
                         <div class="col-sm-12">
                             <x-label for="description" class="form-label">Description du produit</x-label>
-                            <textarea type="textarea" id="editor2" class="form-control" name="description"
+                            <textarea type="textarea" id="editor" class="form-control" name="description"
                                       placeholder="Description du produit" required
+                                      {{--                                      data-id="{{ $productAdd->id }}"--}}
+                                      {{--                                      data-type="{{ get_class($productAdd) }}"--}}
+                                      {{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       style="height: 350px; max-width: 1300px">
                         </textarea>
                         </div>
@@ -122,8 +125,8 @@
                         <div class="col-sm-12">
                             <x-label for="certification" class="form-label">Certifications / Normes / Agréments <i
                                     style="font-size: xx-small">(Facultatif)</i></x-label>
-                            <x-input type="text" class="form-control" name="certification"
-                                     placeholder="Certification / Normes / Agréments"></x-input>
+                            <textarea type="textarea" id="editor2" class="form-control" name="certification"
+                                     placeholder="Certification / Normes / Agréments" style="height: 200px; max-width: 1300px"></textarea>
                         </div>
 
                         <div class="col-sm-12">

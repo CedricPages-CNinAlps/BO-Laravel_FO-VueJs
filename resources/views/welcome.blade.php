@@ -9,7 +9,7 @@
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
 
     <!-- Styles -->
-{{--    <link rel="stylesheet" href="{{ mix('css/app.css') }}">--}}
+    {{--    <link rel="stylesheet" href="{{ mix('css/app.css') }}">--}}
 
     <style>
         .myFont {
@@ -24,35 +24,52 @@
             font-family: 'Nunito', sans-serif;
         }
 
-        .logo-welcome{
+        .logo-welcome {
             margin: 50px;
         }
 
-        .button-login{
+        .button-login {
             margin: 20px;
             color: white !important;
             font-weight: bold !important;
             background-color: #079e39 !important;
         }
-        .button-dashboard{
+
+        .button-dashboard {
             margin: 20px;
             color: white;
             font-weight: bold;
             background-color: #079e39;
-            padding:10px;
+            padding: 10px;
             border-radius: 5px;
         }
-        .button-dashboard:hover{
+
+        .button-dashboard:hover {
             background-color: lightgray;
             color: white;
         }
     </style>
+
+    @if( config('app.name') !== 'Preprod Groupe MO')
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-LTRYW8KLG5"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'G-LTRYW8KLG5');
+        </script>
+    @endif
+
 </head>
 <body class="text-center myFont">
 
 <main class="form-signin">
     @if (Route::has('login'))
-            <img class="mb-6 logo-welcome" src="/assets/logos/Groupe_MO.png" alt="Logo du Groupe MO" height="250px" width="250px">
+        <img class="mb-6 logo-welcome" src="/assets/logos/Groupe_MO.svg" alt="Logo du Groupe MO" height="250px"
+             width="250px">
         <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe MO</h1>
         <div class="form-floating">
             @auth
@@ -66,7 +83,7 @@
             @endauth
         </div>
 
-    <p class="mt-10 mb-3 pt-5 text-muted">Backoffice de gestion du site SPA du Groupe MO</p>
+        <p class="mt-10 mb-3 pt-5 text-muted">Backoffice de gestion du site SPA du Groupe MO</p>
     @endif
 </main>
 

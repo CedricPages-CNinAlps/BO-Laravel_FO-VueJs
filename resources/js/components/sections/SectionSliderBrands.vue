@@ -41,13 +41,28 @@ export default {
             )
             return this.limitBrands
         },
+        // sliderBrandsLimit() {
+        //     return this.limits !== null ? this.brandsList.filter(brands => (brands.priority <= this.limits)).sort((a, b) => {
+        //         return a.priority - b.priority
+        //     }) : null
+        // },
         sliderBrandsLimit() {
-            return this.limits !== null ? this.brandsList.filter(brands => (brands.priority <= this.limits)).sort((a, b) => {
+            return this.limits !== null ? this.brandsList
+                .filter(brands => {
+                    if (brands.visibility === 'on' && brands.src !== null) {
+                        return brands.priority <= this.limits
+                    }
+                }).sort((a, b) => {
                 return a.priority - b.priority
             }) : null
         },
         shuffleBrandsList() {
-            return this.brandsList.sort((a, b) => {
+            return this.brandsList
+                .filter(brands => {
+                if (brands.visibility === 'on' && brands.src !== null) {
+                    return brands
+                }
+            }).sort((a, b) => {
                 return Math.random() - 0.5
             })
         },

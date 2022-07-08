@@ -35,6 +35,11 @@
             padding-left: 100px;
         }
 
+        .rapportGoogle{
+            width: 1200px;
+            height: 675px;
+        }
+
         .vr {
             margin-top: 8px;
             margin-left: 4px;
@@ -174,6 +179,11 @@
         }
 
         @media (max-width: 990px) {
+            .rapportGoogle{
+                width: 600px;
+                height: 338px;
+            }
+
             a.nav-link svg, .nav-item svg, x-dropdown-link svg {
                 display: none
             }
@@ -245,6 +255,13 @@
             }
         }
 
+        @media (max-width: 580px) {
+            .rapportGoogle {
+                width: 380px;
+                height: 241px;
+            }
+        }
+
     </style>
 </head>
 {{--<body class="font-sans antialiased">--}}
@@ -268,9 +285,15 @@
                             <ul class="navbar-nav mx-auto me-auto mb-2 mb-lg-0" style="flex-wrap: wrap; justify-content: center">
                                 <!-- Nav FrontOffice -->
                                 <li class="nav-item bg-lg PositionNav">
-                                    <a class="nav-link menuPosition" aria-current="page"
-                                       href="https://preprod.groupe-mo.fr/"
-                                       target="_blank">
+                                    @if( config('app.name') === 'Preprod Groupe MO')
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="https://preprod.groupe-mo.fr/"
+                                           target="_blank">
+                                    @else
+                                        <a class="nav-link menuPosition" aria-current="page"
+                                           href="https://www.groupe-mo.fr/"
+                                           target="_blank">
+                                    @endif
                                         <div style="height: 48px; width: 48px">@svg('images/pictos/web.svg', '')</div>
                                         <div class="Account" style="padding: 4px">{{ __('Site') }}</div>
                                     </a>
@@ -552,3 +575,4 @@
 {{--<script src="/js/tinymce/tinymce.js"></script>--}}
 {{--<script src="/js/tinymce/axios.js"></script>--}}
 <script src="/js/editor.js"></script>
+

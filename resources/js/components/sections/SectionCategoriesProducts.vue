@@ -1,5 +1,9 @@
 <template>
-    <v-container class="section-categories my-6" v-if="categories.length !== 0">
+    <v-container class="section-categories my-6" v-if="categories.length !== 0 && (categories.length === 4 || categories.length === 8)" style="justify-content: space-between;">
+        <SectionSubTitle Title="Nos principales catégories produits"/>
+        <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
+    </v-container>
+    <v-container class="section-categories my-6" v-else-if="categories.length !== 0" style="justify-content: space-around;">
         <SectionSubTitle Title="Nos principales catégories produits"/>
         <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
     </v-container>
@@ -23,7 +27,7 @@ export default {
         categories() {
             this.limitsList.filter(
                 elements => {
-                    elements.name === "categorie" ? this.categoriesList.push(elements) : null
+                    elements.name === "categorie" && elements.visibility === 'on' ? this.categoriesList.push(elements) : null
                 }
             )
             return this.categoriesList
@@ -37,7 +41,6 @@ export default {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    justify-content: space-between;
     width: 920px
 }
 

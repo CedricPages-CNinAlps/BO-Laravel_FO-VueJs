@@ -12,7 +12,8 @@
                 supprimer des informations.</p>
 
             @if(Auth::user()->role === env('USER_SUPER'))
-            <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add">Nouvel onglet</a>
+                <a class="btn btn-success add" role="button" type="button" href="/bo-groupe-mo/header/add">Nouvel
+                    onglet</a>
             @endif
 
             <div class="table-manage">
@@ -23,6 +24,7 @@
                             <th>EDITER</th>
                             <th>SUPPRIMER</th>
                         @endif
+                        <th>En ligne</th>
                         <th>NOM DE L'ONGLET</th>
                         <th>ROUTE</th>
                         <th>ICONE</th>
@@ -32,27 +34,48 @@
                         <tr>
                             <td class="text-center" style="width: 60px">{{$tab['id']}}</td>
                             @if(Auth::user()->role === env('USER_SUPER'))
-                            <td style="width: 60px">
-                                <a class="btn edit-header" role="button" type="button"
-                                   href="/bo-groupe-mo/header/edit/{{$tab['id']}}">
-                                    @svg('images/pictos/edit.svg', '')
-                                </a>
-                            </td>
-                            <td style="width: 60px">
-                                <form class="delete-header" action="/bo-groupe-mo/header/delete/{{$tab['id']}}"
-                                      method="post">
-                                    @method('DELETE')
-                                    @csrf
-                                    <button class="btn btn-lg" type="submit">
-                                        @svg('images/pictos/delete.svg', '')
-                                    </button>
-                                </form>
-                            </td>
+                                <td style="width: 60px">
+                                    <a class="btn edit-header" role="button" type="button"
+                                       href="/bo-groupe-mo/header/edit/{{$tab['id']}}">
+                                        @svg('images/pictos/edit.svg', '')
+                                    </a>
+                                </td>
+                                <td style="width: 60px">
+                                    <form class="delete-header" action="/bo-groupe-mo/header/delete/{{$tab['id']}}"
+                                          method="post">
+                                        @method('DELETE')
+                                        @csrf
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/delete.svg', '')
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form class="manage-header"
+                                          action="/bo-groupe-mo/header/manage-update/{{$tab['id']}}"
+                                          method="post"
+                                          id="visibilityCheck"
+                                    >
+                                        {{ method_field('PUT') }}
+                                        @csrf
+                                        @if($tab['visibility'] === 'on')
+                                            <input type="hidden" name="visibility" value="null">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/editWith.svg', '')
+                                            </button>
+                                        @else
+                                            <input type="hidden" name="visibility" value="on">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/unpublied.svg', '')
+                                            </button>
+                                        @endif
+                                    </form>
+                                </td>
                             @endif
                             <td>{{$tab['onglet']}}</td>
                             <td>
                                 <a href="{{env('APP_URL')}}{{$tab['route']}}" target="_blank">{{$tab['route']}}</a>
-{{--                                {{$tab['route']}}--}}
+                                {{--                                {{$tab['route']}}--}}
                             </td>
                             <td>{{$tab['icon']}}</td>
                         </tr>

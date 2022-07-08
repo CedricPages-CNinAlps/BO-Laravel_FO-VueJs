@@ -1,6 +1,6 @@
 <template>
     <div class="section-post">
-        <div v-if="articlesList.length !== 0">
+        <div v-if="activateArticlesList.length !== 0">
             <SectionSubTitle v-if="limit === true && numberOfArticles !== null"
                              Title="Dernières actualités"/>
             <SectionSubTitle v-else-if="pathname !== '/actualites'" Title="Notre actualité"/>
@@ -13,12 +13,34 @@
                     :article="article"
                 />
             </div>
-            <div v-else class="section-articles">
-                <BlocArticle
-                    v-for="article in articlesList"
-                    :key="article.id"
-                    :article="article"
-                />
+            <div v-else>
+                <div class="text-center" v-show="numberOfPage !== 1">
+                    <v-pagination
+                        color="#079e39"
+                        v-model="page"
+                        :length="numberOfPage"
+                        :total-visible="7"
+                        prev-icon="mdi-menu-left"
+                        next-icon="mdi-menu-right"
+                    />
+                </div>
+                <div class="section-articles">
+                    <BlocArticle
+                        v-for="article in numberOfArticles"
+                        :key="article.id"
+                        :article="article"
+                    />
+                </div>
+                <div class="text-center" v-show="numberOfPage !== 1">
+                    <v-pagination
+                        color="#079e39"
+                        v-model="page"
+                        :length="numberOfPage"
+                        :total-visible="7"
+                        prev-icon="mdi-menu-left"
+                        next-icon="mdi-menu-right"
+                    />
+                </div>
             </div>
         </v-container>
     </div>
@@ -40,8 +62,24 @@ export default {
     },
     data: () => ({
         limitPosts: null,
-        pathname: window.location.pathname
+        pathname: window.location.pathname,
+        preprod: process.env.MIX_APP_URL,
+        page: 1,
+        numberPost: 6,
+        numberOfPage: 1,
     }),
+    watch: {
+        page: function (newVal, oldVal) {
+            if (newVal !== oldVal) {
+                this.generateNumberPage()
+            }
+        },
+    },
+    methods: {
+        generateNumberPage() {
+            this.numberOfPage = Math.ceil(this.activateArticlesList.length / this.numberPost)
+        },
+    },
     computed: {
         articlesList() {
             return store.getters['content/articlesList']
@@ -57,12 +95,22 @@ export default {
             )
             return this.limitPosts
         },
+        activateArticlesList() {
+            return this.articlesList.filter(posts => {
+                if (posts.visibility === 'on') {
+                    return posts
+                }
+            })
+        },
         numberOfArticles() {
             let valueOfLimit = this.limits
-            let selectArticle = this.articlesList.sort(function (a, b) {
+            let startValue = (this.numberPost * this.page) - this.numberPost
+            let finalValue = (this.numberPost * this.page)
+            let selectArticle = this.activateArticlesList
+                .sort(function (a, b) {
                 return Date.parse(b.created_at) - Date.parse(a.created_at)
             })
-            return valueOfLimit !== null ? selectArticle.slice(0, valueOfLimit) : null
+            return valueOfLimit !== null ? selectArticle.slice(0, valueOfLimit) : selectArticle.slice(startValue, finalValue)
         },
         // articlesListLimitedInTime() {
         //     let now = Date.now()
@@ -79,6 +127,11 @@ export default {
         //     )
         //     return selectArticle
         // },
+    },
+    mounted() {
+        if (0 !== this.activateArticlesList.length) {
+            this.generateNumberPage()
+        }
     },
 }
 </script>
