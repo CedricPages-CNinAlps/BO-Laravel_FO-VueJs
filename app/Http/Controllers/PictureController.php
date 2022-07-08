@@ -17,9 +17,6 @@ class PictureController extends Controller
         $query = $request->all();
 
         $pictures = Picture::orderBy('created_at', 'desc')->orderBy('id', 'asc')
-//            ->when($request->queryImage, function ($query, $queryImage) {
-//                return $query->where('image', 'like', '%/' . $queryImage . '/%');
-//            })
             ->when($request->queryDirectory, function ($query, $queryDirectory) {
                 return $query->where('path', 'like', '%/' . $queryDirectory . '/%');
             })

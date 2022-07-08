@@ -20,6 +20,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>EDITER</th>
                     @endif
+                    <th>En ligne</th>
                     <th>Condition</th>
                     <th>Valeur du filtre</th>
                     <th>Description image</th>
@@ -38,6 +39,39 @@
                                     </a>
                                 </td>
                             @endif
+                            <td>
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    <form class="manage-category-visibility"
+                                          action="/bo-groupe-mo/home-page/manage-update-visibility/{{$limit['id']}}"
+                                          method="post"
+                                          id="visibilityCheck"
+                                    >
+                                        {{ method_field('PUT') }}
+                                        @csrf
+                                        @if($limit['visibility'] === 'on')
+                                            <input type="hidden" name="visibility" value="null">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/editWith.svg', '')
+                                            </button>
+                                        @else
+                                            <input type="hidden" name="visibility" value="on">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/unpublied.svg', '')
+                                            </button>
+                                        @endif
+                                    </form>
+                                @else
+                                    @if($limit['visibility'] === 'on')
+                                        <p>
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </p>
+                                    @else
+                                        <p>
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </p>
+                                    @endif
+                                @endif
+                            </td>
                             <td>{{ 'Bloc '.$limit['name'] }}</td>
                             <td>
                                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))

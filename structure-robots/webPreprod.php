@@ -402,6 +402,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('manage', [LimitController::class, 'manageLimits'])
                     ->name('homepage-manage');
                 Route::put('manage-update/{id}', [LimitController::class, 'manageUpdate']);
+                Route::put('manage-update-visibility/{id}', [LimitController::class, 'manageUpdateVisibility']);
                 Route::get('edit/{id}', [LimitController::class, 'edit'])
                     ->name('edit-homepage');
                 Route::put('update/{id}', [LimitController::class, 'update']);

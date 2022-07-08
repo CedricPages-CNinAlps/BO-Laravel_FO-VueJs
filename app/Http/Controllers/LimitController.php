@@ -51,11 +51,21 @@ class LimitController extends Controller
         return redirect()->route('homepage-manage');
     }
 
+    public function manageUpdateVisibility(Request $request, $id)
+    {
+        $updateCategoryVisibility = Limit::find($id);
+        $updateCategoryVisibility->visibility = $request->input('visibility');
+        $updateCategoryVisibility->save();
+
+        return redirect()->route('homepage-manage');
+    }
+
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
         $editLimit = Limit::find($id);
-        $products = Product::select('category')->whereNotNull('category')->get()->unique('category');
+//        $products = Product::select('category')->whereNotNull('category')->get()->unique('category');
+        $products = Product::select('category')->whereNotNull('category')->get();
         $categories = [];
         for ($i = 0; $i < count($products); $i++){
             if (!empty($products[$i]['category'])) {

@@ -15,6 +15,7 @@ class CreateLimitsTable extends Migration
     {
         Schema::create('limits', function (Blueprint $table) {
             $table->id();
+            $table->char('visibility',5)->default(null)->nullable();
             $table->string('name',256)->nullable();
             $table->integer('limitvalue')->nullable();
             $table->string('category',256)->nullable();
