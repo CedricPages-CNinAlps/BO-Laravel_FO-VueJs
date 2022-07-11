@@ -1,17 +1,19 @@
 var textarea = document.querySelector('#editor')
 const p = document.querySelector('#user')
+const tarteaucitron = document.querySelector('#tarteaucitron')
 
 if (window.tinyMCE) {
-
     const author = p.innerText;
-    let toggleText=0;
-    let toggleImg=0;
+    let toggleText = 0;
+    let toggleImg = 0;
 
     tinymce.init({
         selector: '#editor',
         language: 'fr_FR',
         language_url: '/js/tinymce/langs/fr_FR.js',
         directionality: 'ltr',
+        // referrer_policy: 'strict-origin-when-cross-origin',
+        // font_formats:'\"Trebuchet MS\", Helvetica, Verdana, sans-serif',
         content_langs: [
             {title: 'English', code: 'en'},
             {title: 'Spanish', code: 'es'},
@@ -73,45 +75,44 @@ if (window.tinyMCE) {
                     failure(err.response.statusText)
                 })
         },
-        toolbar3 : 'OmbrageText | OmbrageImg',
-        formats : {
-            ombrageText : {
+        toolbar3: 'OmbrageText | OmbrageImg | custom_dialog ',
+        formats: {
+            ombrageText: {
                 inline: 'span',
-                styles : {
-                    'text-shadow' : '0px 0px 10px rgba(0,0,0,0.4)',
+                styles: {
+                    'text-shadow': '0px 0px 10px rgba(0,0,0,0.4)',
                 }
             },
-            noshadowText : {
+            noshadowText: {
                 inline: 'span',
-                styles : {
-                    'text-shadow' : '0px 0px 0px rgba(0,0,0,0)',
+                styles: {
+                    'text-shadow': '0px 0px 0px rgba(0,0,0,0)',
                 }
             },
-            ombrageImg : {
-                selector : '*',
-                styles : {
+            ombrageImg: {
+                selector: '*',
+                styles: {
                     'box-shadow': '0px 0px 10px currentColor',
                 }
             },
-            noshadowImg : {
-                selector : '*',
-                styles : {
+            noshadowImg: {
+                selector: '*',
+                styles: {
                     'box-shadow': '0px 0px 0px rgba(0,0,0,0)',
                 }
             }
         },
         setup: function (editor) {
-            editor.on('SkinLoaded', function () {
-                editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
-            });
+            // editor.on('SkinLoaded', function () {
+            //     editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
+            // });
             editor.ui.registry.addButton('ombrageText', {
                 text: 'Ombrage texte',
                 onAction: () => {
-                    if(!toggleText){
+                    if (!toggleText) {
                         editor.formatter.apply('ombrageText');
-                        toggleText =! 0;
-                    }
-                    else{
+                        toggleText = !0;
+                    } else {
                         editor.formatter.apply('noshadowText');
                         toggleText = 0;
                     }
@@ -121,15 +122,68 @@ if (window.tinyMCE) {
             editor.ui.registry.addButton('ombrageImg', {
                 text: 'Ombrage image',
                 onAction: () => {
-                    if(!toggleImg){
+                    if (!toggleImg) {
                         editor.formatter.apply('ombrageImg');
-                        toggleImg =! 0;
-                    }
-                    else{
+                        toggleImg = !0;
+                    } else {
                         editor.formatter.apply('noshadowImg');
                         toggleImg = 0;
                     }
                     return false;
+                }
+            });
+            editor.ui.registry.addButton('custom_dialog', {
+                allow_html_in_named_anchor: true,
+                text: 'Ajout vidéos externes',
+                onAction: function () {
+                    // Open a Dialog
+                    editor.windowManager.open({
+                        title: 'Custom dialog box',
+                        body: {
+                            type: 'panel',
+                            items: [
+                                {
+                                    type: 'selectbox',
+                                    name: 'video_type',
+                                    label: 'Provenance',
+                                    items: [
+                                        {text: 'Youtube', value: 'Youtube'},
+                                        {text: 'Dailymotion', value: 'Dailymotion'},
+                                    ],
+                                    flex: true
+                                },
+                                {
+                                    type: 'input',
+                                    name: 'videoID',
+                                    label: 'videoID',
+                                    flex: true
+                                },
+                            ]
+                        },
+                        onSubmit: function (api) {
+                            // insert markup
+                            if (api.getData().video_type === "Youtube") {
+                                editor.insertContent(`<div class='youtube_player mx-auto' ~videoID='${api.getData().videoID}' width='560' height='315' theme='light' rel='1' controls='1' showinfo='1' autoplay='0' mute='0' loop='0' loading='0'></div>`);
+                            } else {
+                                editor.insertContent(`<div class='dailymotion_player mx-auto' ~videoID='${api.getData().videoID}' width='560' height='315' showinfo='1' autoplay='1' embedType='video'></div>`);
+                            }
+                            // close the dialog
+                            api.close();
+                        },
+                        buttons: [
+                            {
+                                text: 'Close',
+                                type: 'cancel',
+                                onclick: 'close'
+                            },
+                            {
+                                text: 'Insert',
+                                type: 'submit',
+                                primary: true,
+                                enabled: true
+                            }
+                        ]
+                    });
                 }
             });
             // editor.ui.registry.addButton('HelloWorld', {
@@ -222,29 +276,29 @@ if (window.tinyMCE) {
         default_link_target: '_blank',
         relative_urls: false,
         link_default_protocol: 'https',
-        toolbar3 : 'OmbrageText | OmbrageImg',
-        formats : {
-            ombrageText : {
+        toolbar3: 'OmbrageText | OmbrageImg',
+        formats: {
+            ombrageText: {
                 inline: 'span',
-                styles : {
-                    'text-shadow' : '0px 0px 10px rgba(0,0,0,0.4)',
+                styles: {
+                    'text-shadow': '0px 0px 10px rgba(0,0,0,0.4)',
                 }
             },
-            noshadowText : {
+            noshadowText: {
                 inline: 'span',
-                styles : {
-                    'text-shadow' : '0px 0px 0px rgba(0,0,0,0)',
+                styles: {
+                    'text-shadow': '0px 0px 0px rgba(0,0,0,0)',
                 }
             },
-            ombrageImg : {
-                selector : '*',
-                styles : {
+            ombrageImg: {
+                selector: '*',
+                styles: {
                     'box-shadow': '0px 0px 10px currentColor',
                 }
             },
-            noshadowImg : {
-                selector : '*',
-                styles : {
+            noshadowImg: {
+                selector: '*',
+                styles: {
                     'box-shadow': '0px 0px 0px rgba(0,0,0,0)',
                 }
             }
@@ -256,11 +310,10 @@ if (window.tinyMCE) {
             editor.ui.registry.addButton('ombrageText', {
                 text: 'Ombrage texte',
                 onAction: () => {
-                    if(!toggleText){
+                    if (!toggleText) {
                         editor.formatter.apply('ombrageText');
-                        toggleText =! 0;
-                    }
-                    else{
+                        toggleText = !0;
+                    } else {
                         editor.formatter.apply('noshadowText');
                         toggleText = 0;
                     }
@@ -270,11 +323,10 @@ if (window.tinyMCE) {
             editor.ui.registry.addButton('ombrageImg', {
                 text: 'Ombrage image',
                 onAction: () => {
-                    if(!toggleImg){
+                    if (!toggleImg) {
                         editor.formatter.apply('ombrageImg');
-                        toggleImg =! 0;
-                    }
-                    else{
+                        toggleImg = !0;
+                    } else {
                         editor.formatter.apply('noshadowImg');
                         toggleImg = 0;
                     }
@@ -324,29 +376,29 @@ if (window.tinyMCE) {
         default_link_target: '_blank',
         relative_urls: false,
         link_default_protocol: 'https',
-        toolbar3 : 'OmbrageText | OmbrageImg',
-        formats : {
-            ombrageText : {
+        toolbar3: 'OmbrageText | OmbrageImg',
+        formats: {
+            ombrageText: {
                 inline: 'span',
-                styles : {
-                    'text-shadow' : '0px 0px 10px rgba(0,0,0,0.4)',
+                styles: {
+                    'text-shadow': '0px 0px 10px rgba(0,0,0,0.4)',
                 }
             },
-            noshadowText : {
+            noshadowText: {
                 inline: 'span',
-                styles : {
-                    'text-shadow' : '0px 0px 0px rgba(0,0,0,0)',
+                styles: {
+                    'text-shadow': '0px 0px 0px rgba(0,0,0,0)',
                 }
             },
-            ombrageImg : {
-                selector : '*',
-                styles : {
+            ombrageImg: {
+                selector: '*',
+                styles: {
                     'box-shadow': '0px 0px 10px currentColor',
                 }
             },
-            noshadowImg : {
-                selector : '*',
-                styles : {
+            noshadowImg: {
+                selector: '*',
+                styles: {
                     'box-shadow': '0px 0px 0px rgba(0,0,0,0)',
                 }
             }
@@ -358,11 +410,10 @@ if (window.tinyMCE) {
             editor.ui.registry.addButton('ombrageText', {
                 text: 'Ombrage texte',
                 onAction: () => {
-                    if(!toggleText){
+                    if (!toggleText) {
                         editor.formatter.apply('ombrageText');
-                        toggleText =! 0;
-                    }
-                    else{
+                        toggleText = !0;
+                    } else {
                         editor.formatter.apply('noshadowText');
                         toggleText = 0;
                     }
@@ -372,11 +423,10 @@ if (window.tinyMCE) {
             editor.ui.registry.addButton('ombrageImg', {
                 text: 'Ombrage image',
                 onAction: () => {
-                    if(!toggleImg){
+                    if (!toggleImg) {
                         editor.formatter.apply('ombrageImg');
-                        toggleImg =! 0;
-                    }
-                    else{
+                        toggleImg = !0;
+                    } else {
                         editor.formatter.apply('noshadowImg');
                         toggleImg = 0;
                     }

@@ -16,7 +16,6 @@
     @guest
     @endguest
     <script src="{{ mix('js/backoffice.js') }}"></script>
-
     <style>
         .myFont {
             font-family: 'Fira Sans', sans-serif !important;
@@ -570,8 +569,39 @@
 </body>
 </html>
 {{--<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>--}}
-<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/6/tinymce.min.js" referrerpolicy="origin">
+    let scriptLoader = new tinymce.dom.ScriptLoader();
+    scriptLoader.load('https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js');
+    scriptLoader.loadQueue(function () {
+        alert('All scripts are now loaded.');
+    });
+</script>
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+{{--    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.1/tarteaucitron.js"></script>--}}
+{{--    <script type="text/javascript">--}}
+{{--        tarteaucitron.init({--}}
+{{--            "bodyPosition": "bottom", /* or top to bring it as first element for accessibility */--}}
+{{--            "hashtag": "#tarteaucitron", /* Open the panel with this hashtag */--}}
+{{--            "cookieName": "tarteaucitron", /* Cookie name */--}}
+{{--            "orientation": "middle", /* Banner position (top - bottom) */--}}
+{{--            "groupServices": false, /* Group services by category */--}}
+{{--            "showAlertSmall": false, /* Show the small banner on bottom right */--}}
+{{--            "cookieslist": false, /* Show the cookie list */--}}
+{{--            "closePopup": true, /* Show a close X on the banner */--}}
+{{--            "showIcon": false, /* Show cookie icon to manage cookies */--}}
+{{--            "iconPosition": "BottomRight", /* BottomRight, BottomLeft, TopRight and TopLeft */--}}
+{{--            "adblocker": false, /* Show a Warning if an adblocker is detected */--}}
+{{--            "DenyAllCta": false, /* Show the deny all button */--}}
+{{--            "AcceptAllCta": false, /* Show the accept all button when highPrivacy on */--}}
+{{--            "highPrivacy": false, /* HIGHLY RECOMMANDED Disable auto consent */--}}
+{{--            "handleBrowserDNTRequest": false, /* If Do Not Track == 1, disallow all */--}}
+{{--            "removeCredit": false, /* Remove credit link */--}}
+{{--            "moreInfoLink": false, /* Show more info link */--}}
+{{--            "useExternalCss": false, /* If false, the tarteaucitron.css file will be loaded */--}}
+{{--            "useExternalJs": false, /* If false, the tarteaucitron.js file will be loaded */--}}
+{{--            "mandatory": false, /* Show a message about mandatory cookies */--}}
+{{--        });--}}
+{{--    </script>--}}
 {{--<script src="/js/tinymce/tinymce.js"></script>--}}
 {{--<script src="/js/tinymce/axios.js"></script>--}}
 <script src="/js/editor.js"></script>

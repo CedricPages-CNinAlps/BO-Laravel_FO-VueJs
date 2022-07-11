@@ -23,6 +23,11 @@ export default {
         teamsList() {
             return store.getters['content/teamsList']
         },
+        randomTeamsList(){
+            return this.teamsList.sort((a, b) => {
+                return Math.random() - 0.5
+            })
+        },
         employeesList() {
             return store.getters['content/employeesList']
         },
@@ -31,6 +36,8 @@ export default {
                 if (employees.visibility === 'on') {
                     return employees
                 }
+            }).sort((a, b) => {
+                return Math.random() - 0.5
             })
         }
     }
