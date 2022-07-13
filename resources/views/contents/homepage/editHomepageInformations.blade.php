@@ -40,15 +40,68 @@
                                     </option>
                                 @endforeach
                             </select>
-
                         </div>
 
                         <div class="col-sm-9">
                             <h5>Lien de l'image</h5>
-                            <x-input type="text" class="form-control" name="img"
-                                     placeholder="URL image"
+                            <x-input id="imgSelect" type="text" class="form-control" name="img"
+                                     placeholder="URL image" list="imageList"
                                      value="{{$editLimit['img']}}"
                                      required>{{$editLimit['img']}}</x-input>
+                            {{--                            <x-input type="text" class="form-control" name="img"--}}
+                            {{--                                     placeholder="URL image extérieure au site"--}}
+                            {{--                                     list="imageList" required></x-input>--}}
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && $directory == "other")
+                                            <option id="urlImg_{{$image['path']}}" value="{{$image['path']}}">
+                                                Nom : {{$image['name']}}
+                                            </option>
+
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                            </datalist>
+                        </div>
+
+                        {{--                        <script>--}}
+                        {{--                            $('#imgSelect').on('change', (e) => {--}}
+                        {{--                                let that = e.currentTarget--}}
+                        {{--                                let find = $('#urlImg').attr('value')--}}
+                        {{--                                let findBis = $('#urlImg')--}}
+
+                        {{--                                console.log(that, find, findBis)--}}
+                        {{--                                $('#imgChoozen').attr('src', $('#urlImg').attr('value'));--}}
+                        {{--                            });--}}
+                        {{--                        </script>--}}
+
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image actuelle</h5>
+                                <img src="{{$editLimit['img']}}" style="height: 300px !important">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editLimit['img'])
+                                        <p>Nom : {{$image['name']}} <i style="font-size: small">("{{$image['path']}}
+                                                ")</i></p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: 320px !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image changée</h5>
+                                <img id="imgChoozen" src="" alt="Choisissez votre nom préféré"
+                                     style="height: 300px !important"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+
+                            </div>
                         </div>
 
                         <div class="col-sm-12">

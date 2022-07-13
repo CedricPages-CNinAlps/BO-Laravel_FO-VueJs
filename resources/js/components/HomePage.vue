@@ -6,10 +6,10 @@
         <v-container style="background-color: orangered">
             <h2>Test insert video code brut</h2>
             <h3>Vidéo Youtube</h3>
-            <div class="youtube_player mx-auto" videoID="zj4-YBADgfs" width="560" height="315" theme="light" rel="1"
+            <div class="youtube_player mx-auto" embedType="video" videoID="zj4-YBADgfs" width="560" height="315" theme="light" rel="0"
                  controls="1" showinfo="1" autoplay="0" mute="0" loop="0" loading="0"></div>
             <h3>Vidéo Dailymotion</h3>
-            <div class="dailymotion_player mx-auto" videoID="x7z47li" width="560" height="315" showinfo="1" autoplay="1" embedType="video"></div>
+            <div class="dailymotion_player mx-auto" videoID="x7z47li" width="560" height="315" showinfo="1" autoplay="0" embedType="video"></div>
             <h2>Fin test résultat OK !</h2>
         </v-container>
         <SectionContent :idPage="idPage" position="top"/>

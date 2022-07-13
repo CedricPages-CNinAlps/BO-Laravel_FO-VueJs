@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\Limit;
+use App\Models\Picture;
 use App\Models\Post;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use function React\Promise\map;
 
 class LimitController extends Controller
@@ -63,6 +65,10 @@ class LimitController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
+        $images      = Picture::all();
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
+
         $editLimit = Limit::find($id);
 //        $products = Product::select('category')->whereNotNull('category')->get()->unique('category');
         $products = Product::select('category')->whereNotNull('category')->get();
@@ -77,7 +83,7 @@ class LimitController extends Controller
         }
         $categories = array_unique($categories);
 
-        return view('contents.homepage.editHomepageInformations', compact('editLimit','categories'));
+        return view('contents.homepage.editHomepageInformations', compact('editLimit','categories','directories', 'images'));
     }
 
     // Méthode montrant la mise à jour

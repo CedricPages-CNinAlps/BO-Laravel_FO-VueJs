@@ -108,7 +108,7 @@ class PostController extends Controller
                 }
             }
         } else {
-            return $newPost->urlSEO = $urlPostGenerate;
+            $newPost->urlSEO = $urlPostGenerate;
         }
 
         $newPost->abstract = $request->input('abstract');

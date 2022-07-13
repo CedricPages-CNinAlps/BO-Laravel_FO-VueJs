@@ -192,6 +192,7 @@ export default {
 
             await axios.get(this.api_uri + 'data/servicesContactsList').then(response => this.storeServicesContactsList(response.data))
         },
+    document.querySelector('#user')
 }
 </script>
 

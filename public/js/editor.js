@@ -1,11 +1,17 @@
 var textarea = document.querySelector('#editor')
 const p = document.querySelector('#user')
-const tarteaucitron = document.querySelector('#tarteaucitron')
 
 if (window.tinyMCE) {
     const author = p.innerText;
     let toggleText = 0;
     let toggleImg = 0;
+
+    // let scriptLoader = new tinyMCE.dom.ScriptLoader();
+    // scriptLoader.load('https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js');
+
+    // scriptLoader.loadQueue(function () {
+    //     alert('All scripts are now loaded.');
+    // });
 
     tinymce.init({
         selector: '#editor',
@@ -46,7 +52,6 @@ if (window.tinyMCE) {
         visualblocks_default_state: true,
         default_link_target: '_blank',
         link_default_protocol: 'https',
-        // quickbars_image_toolbar: 'alignleft aligncenter alignright | rotateleft rotateright | imageoptions',
         quickbars_selection_toolbar: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | quicklink Unlink | h2 h3 h4',
         spellchecker_language: 'fr_FR',
         entity_encoding: 'raw',
@@ -158,17 +163,39 @@ if (window.tinyMCE) {
                                     label: 'videoID',
                                     flex: true
                                 },
+                                {
+                                    type: 'htmlpanel', // component type
+                                    html: '<br><p>Où trouver l\'id de la vidéo ? <br><br>Pour chacun dans la barre d\'url :</p>' +
+                                        '<ul>' +
+                                        '<li><img src="/assets/other/id-video-youtube.png"></li>' +
+                                        '<li><img src="/assets/other/id-video-dailymotion.png"></li>' +
+                                        '</ul>' +
+                                        '<p>ou, en cliquant sur le bouton partagé :</p>'+
+                                        '<li>Youtube : <img src="/assets/other/partager-youtube.png"></li>' +
+                                        '<li>Dailymotion : <img src="/assets/other/partager-dailymotion.png"></li>' +
+                                        '</ul>'
+                                }
                             ]
                         },
                         onSubmit: function (api) {
+                            let videoID = api.getData().videoID;
                             // insert markup
                             if (api.getData().video_type === "Youtube") {
-                                editor.insertContent(`<div class='youtube_player mx-auto' ~videoID='${api.getData().videoID}' width='560' height='315' theme='light' rel='1' controls='1' showinfo='1' autoplay='0' mute='0' loop='0' loading='0'></div>`);
+                                // Malgré le nocookie, Google ajoute des cookies !!!
+                                editor.insertContent(`<iframe class="youtube_player mx-auto" title="Youtube iframe" type="text/html" width="560" height="315" src="//www.youtube-nocookie.com/embed/${videoID}?theme=light&amp;rel=0&amp;controls=controls&amp;showinfo=1&amp;autoplay=autoplay&amp;mute=0&amp;loop=loop"></iframe>`);
+                                // let customYoutube = editor.schema.addCustomElements("videoID='"+videoID+"'", "width='560'", "height='315'", "theme='light'", "rel='0'", "controls='1'", "showinfo='1'", "autoplay='0'", "mute='0'", "loop='0'", "loading='0'");
+                                // let customYoutube = "videoID='"+videoID+"' width='560' height='315' theme='light' rel='0' controls='1' showinfo='1' autoplay='0' mute='0' loop='0' loading='0'";
+                                // editor.insertContent(`<h3>Integration Tinymce</h3><div class='youtube_player mx-auto' videoID='${videoID}' width='560' height='315' theme='light' rel='1' controls='1' showinfo='1' autoplay='0' mute='0' loop='0' loading='0'></div>`);
+                                // editor.insertContent(`<h3>Integration Tinymce</h3><div class='youtube_player mx-auto' id='${videoID}' ${customYoutube} >${customYoutube}</div>`);
+
                             } else {
-                                editor.insertContent(`<div class='dailymotion_player mx-auto' ~videoID='${api.getData().videoID}' width='560' height='315' showinfo='1' autoplay='1' embedType='video'></div>`);
+                                // Malgré les refus de cookie, dailymotion ajoute des cookies !!!
+                                editor.insertContent(`<iframe class='dailymotion_player mx-auto' title="Dailymotion iframe" src="//www.dailymotion.com/embed/video/${videoID}?info=1&amp;autoPlay=autoplay&amp;api=null" width="560" height="315"></iframe>`);
+                                // editor.insertContent(`<div class='dailymotion_player mx-auto' id='${videoID}' width='560' height='315' showinfo='1' autoplay='1' embedType='video'></div>`);
                             }
                             // close the dialog
                             api.close();
+                            return videoID;
                         },
                         buttons: [
                             {
@@ -276,7 +303,7 @@ if (window.tinyMCE) {
         default_link_target: '_blank',
         relative_urls: false,
         link_default_protocol: 'https',
-        toolbar3: 'OmbrageText | OmbrageImg',
+        toolbar3: 'OmbrageText | OmbrageImg | custom_dialog ',
         formats: {
             ombrageText: {
                 inline: 'span',
@@ -331,6 +358,77 @@ if (window.tinyMCE) {
                         toggleImg = 0;
                     }
                     return false;
+                }
+            });
+            editor.ui.registry.addButton('custom_dialog', {
+                allow_html_in_named_anchor: true,
+                text: 'Ajout vidéos externes',
+                onAction: function () {
+                    // Open a Dialog
+                    editor.windowManager.open({
+                        title: 'Custom dialog box',
+                        body: {
+                            type: 'panel',
+                            items: [
+                                {
+                                    type: 'selectbox',
+                                    name: 'video_type',
+                                    label: 'Provenance',
+                                    items: [
+                                        {text: 'Youtube', value: 'Youtube'},
+                                        {text: 'Dailymotion', value: 'Dailymotion'},
+                                    ],
+                                    flex: true
+                                },
+                                {
+                                    type: 'input',
+                                    name: 'videoID',
+                                    label: 'videoID',
+                                    flex: true
+                                },
+                                {
+                                    type: 'htmlpanel', // component type
+                                    html: '<br><p>Où trouver l\'id de la vidéo ? <br><br>Pour chacun dans la barre d\'url :</p>' +
+                                        '<ul>' +
+                                        '<li><img src="/assets/other/id-video-youtube.png"></li>' +
+                                        '<li><img src="/assets/other/id-video-dailymotion.png"></li>' +
+                                        '</ul>' +
+                                        '<p>ou, en cliquant sur le bouton partagé :</p>'+
+                                        '<li>Youtube : <img src="/assets/other/partager-youtube.png"></li>' +
+                                        '<li>Dailymotion : <img src="/assets/other/partager-dailymotion.png"></li>' +
+                                        '</ul>'
+                                }
+                            ]
+                        },
+                        onSubmit: function (api) {
+                            let videoID = api.getData().videoID;
+                            // insert markup
+                            if (api.getData().video_type === "Youtube") {
+                                // Malgré le nocookie, Google ajoute des cookies !!!
+                                editor.insertContent(`<iframe class="youtube_player mx-auto" title="Youtube iframe" type="text/html" width="560" height="315" src="//www.youtube-nocookie.com/embed/${videoID}?theme=light&amp;rel=0&amp;controls=controls&amp;showinfo=1&amp;autoplay=autoplay&amp;mute=0&amp;loop=loop"></iframe>`);
+
+                            } else {
+                                // Malgré les refus de cookie, dailymotion ajoute des cookies !!!
+                                editor.insertContent(`<iframe class='dailymotion_player mx-auto' title="Dailymotion iframe" src="//www.dailymotion.com/embed/video/${videoID}?info=1&amp;autoPlay=autoplay&amp;api=null" width="560" height="315"></iframe>`);
+                            }
+                            // close the dialog
+                            api.close();
+                            return videoID;
+                        },
+                        buttons: [
+                            {
+                                text: 'Close',
+                                type: 'cancel',
+                                onclick: 'close'
+                            },
+                            {
+                                text: 'Insert',
+                                type: 'submit',
+                                primary: true,
+                                enabled: true
+                            }
+                        ]
+                    });
                 }
             });
         },
@@ -376,7 +474,7 @@ if (window.tinyMCE) {
         default_link_target: '_blank',
         relative_urls: false,
         link_default_protocol: 'https',
-        toolbar3: 'OmbrageText | OmbrageImg',
+        toolbar3: 'OmbrageText | OmbrageImg | custom_dialog ',
         formats: {
             ombrageText: {
                 inline: 'span',
@@ -431,6 +529,76 @@ if (window.tinyMCE) {
                         toggleImg = 0;
                     }
                     return false;
+                }
+            });
+            editor.ui.registry.addButton('custom_dialog', {
+                allow_html_in_named_anchor: true,
+                text: 'Ajout vidéos externes',
+                onAction: function () {
+                    // Open a Dialog
+                    editor.windowManager.open({
+                        title: 'Custom dialog box',
+                        body: {
+                            type: 'panel',
+                            items: [
+                                {
+                                    type: 'selectbox',
+                                    name: 'video_type',
+                                    label: 'Provenance',
+                                    items: [
+                                        {text: 'Youtube', value: 'Youtube'},
+                                        {text: 'Dailymotion', value: 'Dailymotion'},
+                                    ],
+                                    flex: true
+                                },
+                                {
+                                    type: 'input',
+                                    name: 'videoID',
+                                    label: 'videoID',
+                                    flex: true
+                                },
+                                {
+                                    type: 'htmlpanel', // component type
+                                    html: '<br><p>Où trouver l\'id de la vidéo ? <br><br>Pour chacun dans la barre d\'url :</p>' +
+                                        '<ul>' +
+                                        '<li><img src="/assets/other/id-video-youtube.png"></li>' +
+                                        '<li><img src="/assets/other/id-video-dailymotion.png"></li>' +
+                                        '</ul>' +
+                                        '<p>ou, en cliquant sur le bouton partagé :</p>'+
+                                        '<li>Youtube : <img src="/assets/other/partager-youtube.png"></li>' +
+                                        '<li>Dailymotion : <img src="/assets/other/partager-dailymotion.png"></li>' +
+                                        '</ul>'
+                                }
+                            ]
+                        },
+                        onSubmit: function (api) {
+                            let videoID = api.getData().videoID;
+                            // insert markup
+                            if (api.getData().video_type === "Youtube") {
+                                // Malgré le nocookie, Google ajoute des cookies !!!
+                                editor.insertContent(`<iframe class="youtube_player mx-auto" title="Youtube iframe" type="text/html" width="560" height="315" src="//www.youtube-nocookie.com/embed/${videoID}?theme=light&amp;rel=0&amp;controls=controls&amp;showinfo=1&amp;autoplay=autoplay&amp;mute=0&amp;loop=loop"></iframe>`);
+                            } else {
+                                // Malgré les refus de cookie, dailymotion ajoute des cookies !!!
+                                editor.insertContent(`<iframe class='dailymotion_player mx-auto' title="Dailymotion iframe" src="//www.dailymotion.com/embed/video/${videoID}?info=1&amp;autoPlay=autoplay&amp;api=null" width="560" height="315"></iframe>`);
+                            }
+                            // close the dialog
+                            api.close();
+                            return videoID;
+                        },
+                        buttons: [
+                            {
+                                text: 'Close',
+                                type: 'cancel',
+                                onclick: 'close'
+                            },
+                            {
+                                text: 'Insert',
+                                type: 'submit',
+                                primary: true,
+                                enabled: true
+                            }
+                        ]
+                    });
                 }
             });
         },
