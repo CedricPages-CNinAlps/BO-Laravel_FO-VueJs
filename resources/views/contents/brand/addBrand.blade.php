@@ -36,9 +36,9 @@
                             <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien écrire ou 1000 &uarr; &uarr; &uarr;</strong></i></p>
                         </div>
 
-                        <div class="col-sm-12">
+                        <div class="col-sm-6">
                             <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>
-                            <x-input type="text" class="form-control" name="src"
+                            <x-input id="imgSelect" type="text" class="form-control" name="src"
                                      placeholder="URL image extérieure au site"
                                      list="imageList"></x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
@@ -55,14 +55,28 @@
                             </datalist>
                         </div>
 
-                        <div class="col-sm-12">
+                        <div class="col-sm-6">
                             <x-label for="alt" class="form-label">Description de l'image principale</x-label>
                             <x-input type="text" class="form-control" name="alt"
                                      placeholder="Description de l'image principale" required></x-input>
                         </div>
-
+                        <div class="col-sm-12" style="display: flex; justify-content: center">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image chargée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
                         <div class="col-sm-12">
-                            <x-label for="description" class="form-label">Description de la marque</x-label>
+                            <x-label for="description" class="form-label">Présentation de la marque</x-label>
                             <textarea type="textarea" id="editor" class="form-control" name="description"
                                       placeholder="Description de la marque" required
                                       style="height: 350px; max-width: 1300px"

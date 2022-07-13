@@ -41,7 +41,7 @@
                             <h5>Lien de l'image</h5>
                             {{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
                             {{--                                 value="{{$editTeam['img']}}" required></x-input>--}}
-                            <x-input type="text" class="form-control" name="img"
+                            <x-input id="imgSelect" type="text" class="form-control" name="img"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" value="{{$editTeam['img']}}"
                                      required>{{$editTeam['img']}}</x-input>
@@ -58,6 +58,32 @@
                                     @endforeach
                                 @endforeach
                             </datalist>
+                        </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image actuelle</h5>
+                                <img src="{{$editTeam['img']}}" style="height: auto; width: 300px !important;">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editTeam['img'])
+                                        <p>{{$image['name']}}</p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: auto !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image changée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
                         </div>
 
                     </div>

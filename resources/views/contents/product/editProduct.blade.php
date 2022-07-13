@@ -65,16 +65,16 @@
                         <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : écrire les catégories et métiers séparés par des virgules sans espace &uarr; &uarr; &uarr;</strong></i></p>
 
 
-                        <div class="col-sm-2">
-                            <h5>Visuel image principale</h5>
-                            <img class="up rounded-md shadow-md" src="{{$editProduct['src']}}" width="100px">
-                        </div>
+{{--                        <div class="col-sm-2">--}}
+{{--                            <h5>Visuel image principale</h5>--}}
+{{--                            <img class="up rounded-md shadow-md" src="{{$editProduct['src']}}" width="100px">--}}
+{{--                        </div>--}}
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-6">
                             <h5>Lien image principale</h5>
                             {{--                        <x-input type="text" class="form-control" name="src" placeholder="Lien image principale"--}}
                             {{--                                 value="{{$editProduct['src']}}" required></x-input>--}}
-                            <x-input type="text" class="form-control" name="src"
+                            <x-input id="imgSelect" type="text" class="form-control" name="src"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" value="{{$editProduct['src']}}"
                                      required>{{$editProduct['src']}}</x-input>
@@ -93,11 +93,37 @@
                             </datalist>
                         </div>
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-6">
                             <h5>Description de l'image principale</h5>
                             <x-input type="text" class="form-control" name="alt"
                                      placeholder="Description de l'image principale"
                                      value="{{$editProduct['alt']}}" required></x-input>
+                        </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image principale actuelle</h5>
+                                <img src="{{$editProduct['src']}}" style="height: auto; width: 300px !important;">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editProduct['src'])
+                                        <p>{{$image['name']}}</p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: auto !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image principale changée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
                         </div>
 
                         <div class="col-sm-12">
@@ -171,17 +197,17 @@
                     <div class="row g-3">
 
                         @for($i = 1; $i <= 4; $i++)
-                            <div class="col-sm-2">
-                                <h5>Visuel image n°{{ $i }}</h5>
-                                <img class="up rounded-md shadow-md" src="{{$editProduct['src'.$i]}}" width="100px">
-                            </div>
+{{--                            <div class="col-sm-2">--}}
+{{--                                <h5>Visuel image n°{{ $i }}</h5>--}}
+{{--                                <img class="up rounded-md shadow-md" src="{{$editProduct['src'.$i]}}" width="100px">--}}
+{{--                            </div>--}}
 
-                            <div class="col-sm-5">
+                            <div class="col-sm-6">
                                 <h5>Image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
                                 {{--                            <x-input type="text" class="form-control" name="src{{ $i }}"--}}
                                 {{--                                     placeholder="Image n°{{ $i }}"--}}
                                 {{--                                     value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>--}}
-                                <x-input type="text" class="form-control" name="src{{ $i }}"
+                                <x-input id="imgSelect{{ $i }}" type="text" class="form-control" name="src{{ $i }}"
                                          placeholder="URL image extérieure au site"
                                          list="imageList{{ $i }}"
                                          value="{{$editProduct['src'.$i]}}">{{$editProduct['src'.$i]}}</x-input>
@@ -200,11 +226,37 @@
                                 </datalist>
                             </div>
 
-                            <div class="col-sm-12">
+                            <div class="col-sm-6">
                                 <h5>Description image n°{{ $i }} <i style="font-size: xx-small">(Facultatif)</i></h5>
                                 <x-input type="text" class="form-control" name="alt{{ $i }}"
                                          placeholder="Description image n°{{ $i }}"
                                          value="{{$editProduct['alt'.$i]}}"></x-input>
+                            </div>
+
+                            <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                                <div style="display: flex;flex-direction: column;align-items: center">
+                                    <h5>Image n°{{ $i }} actuelle</h5>
+                                    <img src="{{$editProduct['src'.$i]}}" style="height: auto; width: 300px !important;">
+                                    @foreach($images as $image)
+                                        @if ($image['path'] === $editProduct['src'.$i])
+                                            <p>{{$image['name']}}</p>
+                                        @endif
+                                    @endforeach
+                                </div>
+                                <div class="vr" style="height: auto !important;"></div>
+                                <div style="display: flex;flex-direction: column;align-items: center">
+                                    <h5>Image n°{{ $i }} changée</h5>
+                                    <img id="imgChoozen{{ $i }}" alt="Choisissez votre nouvelle image" src=""
+                                         style="height: auto; width: 300px !important;"/>
+                                    <script>
+                                        $(document).ready(function () {
+                                            $('#imgSelect{{ $i }}').change(function () {
+                                                var src = $(this).val();
+                                                $('#imgChoozen{{ $i }}').attr('src', src);
+                                            });
+                                        });
+                                    </script>
+                                </div>
                             </div>
                         @endfor
 

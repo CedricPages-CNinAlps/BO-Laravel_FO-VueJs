@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="text-center boGroupe">
 
-{{--        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"--}}
+        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('activity-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -52,7 +52,7 @@
                             <h5>Lien de l'image</h5>
                             {{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
                             {{--                                 value="{{$editJumbotron['img']}}" required></x-input>--}}
-                            <x-input type="text" class="form-control" name="img"
+                            <x-input id="imgSelect" type="text" class="form-control" name="img"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" value="{{$editActivity['img']}}"
                                      required>{{$editActivity['img']}}</x-input>
@@ -75,6 +75,32 @@
                             <x-input type="text" class="form-control" name="alt" placeholder="Description"
                                      value="{{$editActivity['alt']}}" required></x-input>
                         </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image actuelle</h5>
+                                <img src="{{$editActivity['img']}}" style="height: auto; width: 300px !important;">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editActivity['img'])
+                                        <p>{{$image['name']}}</p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: auto !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image changée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
                     </div>
 
                     <hr class="my-5">
@@ -92,7 +118,7 @@
 
                         <div class="col-sm-6">
                             <h5>Lien de l'image pour la home page</h5>
-                            <x-input type="text" class="form-control" name="homeImg"
+                            <x-input id="imgSelect2" type="text" class="form-control" name="homeImg"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" value="{{$editActivity['homeImg']}}">
                                 {{$editActivity['homeImg']}}</x-input>
@@ -114,6 +140,32 @@
                             <h5>Description de l'image pour la home page</h5>
                             <x-input type="text" class="form-control" name="homeAlt" placeholder="Description"
                                      value="{{$editActivity['homeAlt']}}"></x-input>
+                        </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image actuelle</h5>
+                                <img src="{{$editActivity['homeImg']}}" style="height: auto; width: 300px !important;">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editActivity['homeImg'])
+                                        <p>{{$image['name']}}</p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: auto !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image changée</h5>
+                                <img id="imgChoozen2" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect2").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen2').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
                         </div>
                     </div>
 

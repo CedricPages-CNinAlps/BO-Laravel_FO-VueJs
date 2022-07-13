@@ -65,33 +65,21 @@
                             </datalist>
                         </div>
 
-                        {{--                        <script>--}}
-                        {{--                            $('#imgSelect').on('change', (e) => {--}}
-                        {{--                                let that = e.currentTarget--}}
-                        {{--                                let find = $('#urlImg').attr('value')--}}
-                        {{--                                let findBis = $('#urlImg')--}}
-
-                        {{--                                console.log(that, find, findBis)--}}
-                        {{--                                $('#imgChoozen').attr('src', $('#urlImg').attr('value'));--}}
-                        {{--                            });--}}
-                        {{--                        </script>--}}
-
                         <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
                             <div style="display: flex;flex-direction: column;align-items: center">
                                 <h5>Image actuelle</h5>
-                                <img src="{{$editLimit['img']}}" style="height: 300px !important">
+                                <img src="{{$editLimit['img']}}" style="height: auto; width: 300px !important;">
                                 @foreach($images as $image)
                                     @if ($image['path'] === $editLimit['img'])
-                                        <p>Nom : {{$image['name']}} <i style="font-size: small">("{{$image['path']}}
-                                                ")</i></p>
+                                        <p>{{$image['name']}}</p>
                                     @endif
                                 @endforeach
                             </div>
-                            <div class="vr" style="height: 320px !important;"></div>
+                            <div class="vr" style="height: auto !important;"></div>
                             <div style="display: flex;flex-direction: column;align-items: center">
                                 <h5>Image changée</h5>
-                                <img id="imgChoozen" src="" alt="Choisissez votre nom préféré"
-                                     style="height: 300px !important"/>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
                                 <script>
                                     $(document).ready(function () {
                                         $("#imgSelect").change(function () {

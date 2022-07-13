@@ -48,7 +48,7 @@
                             <x-label for="img" class="form-label">Lien de l'image</x-label>
                             {{--                        <x-input type="text" class="form-control" name="img" placeholder="Lien"--}}
                             {{--                                 required></x-input>--}}
-                            <x-input type="text" class="form-control" name="img"
+                            <x-input id="imgSelect" type="text" class="form-control" name="img"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" required></x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
@@ -70,6 +70,22 @@
                             <x-label for="alt" class="form-label">Description de l'image</x-label>
                             <x-input type="text" class="form-control" name="alt" placeholder="Description"
                                      required></x-input>
+                        </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: center">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image chargée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 600px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
                         </div>
 
                     </div>
