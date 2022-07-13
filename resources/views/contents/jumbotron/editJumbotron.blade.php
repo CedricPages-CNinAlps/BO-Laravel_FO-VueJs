@@ -45,17 +45,17 @@
                             <h5>Titre</h5>
 {{--                            <x-input type="text" class="form-control" name="title" placeholder="Titre"--}}
 {{--                                     value="{{$editJumbotron['title']}}" required></x-input>--}}
-                            <textarea id="editorTitre" style="height: 40px"
+                            <textarea id="editorTitre" style="height: 300px !important;"
                                       type="textarea" class="form-control" name="title" placeholder="Titre"
                                      value="{{$editJumbotron['title']}}" required>{{$editJumbotron['title']}}</textarea>
                         </div>
 
-                        <div class="col-sm-12">
-                            <h5>Contenu</h5>
-                            <textarea type="textarea" class="form-control" name="content" placeholder="Contenu"
-                                      id="editor2" style="height: 350px"
-                                      value="{{$editJumbotron['content']}}">{{$editJumbotron['content']}}</textarea>
-                        </div>
+{{--                        <div class="col-sm-12">--}}
+{{--                            <h5>Contenu</h5>--}}
+{{--                            <textarea type="textarea" class="form-control" name="content" placeholder="Contenu"--}}
+{{--                                      id="editor2" style="height: 350px"--}}
+{{--                                      value="{{$editJumbotron['content']}}">{{$editJumbotron['content']}}</textarea>--}}
+{{--                        </div>--}}
 
                         <div class="col-sm-6">
                             <h5>Lien de l'image</h5>

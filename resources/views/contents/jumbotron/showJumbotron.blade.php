@@ -33,10 +33,10 @@
                 <p class="up rounded-md shadow-md">{{ $showJumbotron['title'] }}</p>
             </div>
 
-            <div class="col-sm-12">
-                <h3>Contenu</h3>
-                <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $showJumbotron['content'] }}</textarea>
-            </div>
+{{--            <div class="col-sm-12">--}}
+{{--                <h3>Contenu</h3>--}}
+{{--                <textarea class="up rounded-md shadow-md" id="preview" style="height: 300px; max-width: 1300px">{{ $showJumbotron['content'] }}</textarea>--}}
+{{--            </div>--}}
 
             <div class="col-sm-12">
                 <h3>Lien de l'image</h3>
