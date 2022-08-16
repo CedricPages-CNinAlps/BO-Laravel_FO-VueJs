@@ -116,7 +116,8 @@ class JumbotronController extends Controller
         $newJumbotron = new Jumbotron();
         $newJumbotron->header_onglets_id = $request->input('header_onglets_id');
         $newJumbotron->title = $request->input('title');
-        $newJumbotron->content = $request->input('content');
+//        $newJumbotron->content = $request->input('content');
+        $newJumbotron->content = 'content';
         $newJumbotron->img = $request->input('img');
         $newJumbotron->alt = $request->input('alt');
         $newJumbotron->save();

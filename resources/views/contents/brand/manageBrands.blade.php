@@ -73,7 +73,7 @@
                         </div>
                     </form>
                 @else
-                    @foreach($limitProduct as $limit)
+                    @foreach($limitBrand as $limit)
                         @if($limit['name'] === 'brands')
                             @switch($limit['limitvalue'])
                                 @case(null)

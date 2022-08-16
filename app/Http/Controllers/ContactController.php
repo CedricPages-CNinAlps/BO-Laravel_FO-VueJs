@@ -56,6 +56,7 @@ class ContactController extends Controller
                 $message->from('noreply@groupe-mo.fr');
                 $message->AddReplyTo($request->email);
                 $message->to($request->email);
+                $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
 
                 if ($request->affirmation != null) {
                     $message->subject($request->affirmation . ' ' . $request->subject);
@@ -72,6 +73,9 @@ class ContactController extends Controller
                 elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_GRENOBLE'));
                 }
+                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Recrutement')) {
+                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_GRENOBLE'));
+                }
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Commercial')) {
                     $message->bcc(env('VAR_MAIL_COMMERCE_CHAMBERY'), 'Service commercial '.env('VAR_GLOB_CHAMBERY'));
                 }
@@ -81,6 +85,9 @@ class ContactController extends Controller
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_CHAMBERY'));
                 }
+                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Recrutement')) {
+                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_CHAMBERY'));
+                }
                 elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Commercial')) {
                     $message->bcc(env('VAR_MAIL_COMMERCE_NORD_ISERE'), 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
                 }
@@ -89,6 +96,9 @@ class ContactController extends Controller
                 }
                 elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
+                }
+                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Recrutement')) {
+                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_NORD_ISERE'));
                 }
                 else {
                     $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));

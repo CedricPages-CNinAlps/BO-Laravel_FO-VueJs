@@ -231,7 +231,7 @@
                 </div>
 
                 <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
-                    envoyé au destinataire
+                    envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
                 </v-alert>
 
                 <v-btn color="#F04923" class="ma-6 button-contact" @click="reset">Effacer</v-btn>
@@ -259,6 +259,7 @@ export default {
     components: {SectionContent, SectionJumbotron, BlocContent},
     mixins: [FormMixin],
     data: () => ({
+        preprod: process.env.MIX_APP_URL,
         serviceWeb: process.env.MIX_WEB,
         action: '/submit',
         idPage: 7,
@@ -339,7 +340,12 @@ export default {
         this.serv = this.$route.params.serv
         this.obj = this.$route.params.obj
         this.msg = this.$route.params.msg
-        document.title = 'Groupe MO - Nous contacter'
+        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
+            document.title = 'Groupe MO - Nous contacter'
+        } else {
+            document.title = 'Preprod Groupe MO - Nous contacter'
+        }
+        // document.title = 'Groupe MO - Nous contacter'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO EMO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO EMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter agence EMO, Contacter CMO, Contacter DMO, Contacter EMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter agence EMO Sainte-Blandine 38110, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000, Contacter EMO Sainte-Blandine 38110')

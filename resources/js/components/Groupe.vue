@@ -2,6 +2,7 @@
     <div id="groupe">
         <SectionJumbotron :idPage="idPage"/>
         <BlocCounter/>
+        <SectionCounter v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionTeam/>
         <SectionContent :idPage="idPage" position="center"/>
@@ -21,10 +22,12 @@ import SectionAgency from "./sections/SectionAgency";
 import SectionContent from "./sections/SectionContent";
 import SectionPillars from "./sections/SectionPillars";
 import BlocCounter from "./subcomponents/BlocCounter";
+import SectionCounter from "./sections/SectionCounter";
 
 export default {
     name: 'Groupe',
     components: {
+        SectionCounter,
         BlocCounter,
         SectionPillars,
         SectionContent,
@@ -35,9 +38,14 @@ export default {
     },
     data: () => ({
         idPage: 2,
+        preprod: process.env.MIX_APP_URL,
     }),
     created() {
-        document.title = 'Groupe MO - Le Groupe MO'
+        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
+            document.title = 'Groupe MO - Le Groupe MO'
+        } else {
+            document.title = 'Preprod Groupe MO - Le Groupe MO'
+        }
         document.querySelector('meta[name="title"]').setAttribute('content', 'A propos du Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez l\'histoire de la création du Groupe MO, avec ses activités, ses équipes et ses agences CMO DMO EMO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, Groupe-MO, activités, équipes, agences, Agence CMO, Agence DMO, Agence EMO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110')

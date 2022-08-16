@@ -38,11 +38,11 @@
                                      required></textarea>
                         </div>
 
-{{--                        <div class="col-sm-12">--}}
-{{--                            <x-label for="content" class="form-label">Contenu</x-label>--}}
-{{--                            <textarea type="textarea" id="editor2" class="form-control" name="content"--}}
-{{--                                      placeholder="Contenu" style="height: 350px"></textarea>--}}
-{{--                        </div>--}}
+                        <div class="col-sm-12">
+                            <x-label for="content" class="form-label">Contenu</x-label>
+                            <textarea type="textarea" id="editor2" class="form-control" name="content"
+                                      placeholder="Contenu" style="height: 350px"></textarea>
+                        </div>
 
                         <div class="col-sm-6">
                             <x-label for="img" class="form-label">Lien de l'image</x-label>

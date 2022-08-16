@@ -1,5 +1,5 @@
 <template>
-    <v-container class="section-categories my-6" v-if="categories.length !== 0 && (categories.length === 4 || categories.length === 8)" style="justify-content: space-between;">
+    <v-container class="section-categories my-6" v-if="categories.length !== 0 && (categories.length === 4 || categories.length === 8)">
         <SectionSubTitle Title="Nos principales catégories produits"/>
         <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
     </v-container>
@@ -41,7 +41,8 @@ export default {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    width: 920px
+    width: 920px;
+    justify-content: space-between;
 }
 
 @media (max-width: 1264px) {

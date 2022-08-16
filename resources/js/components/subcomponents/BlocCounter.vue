@@ -47,38 +47,6 @@
                 </v-card-title>
             </v-card>
         </v-container>
-
-        <div v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
-            <v-divider></v-divider>
-            <div style="background-color: orangered">
-                <SectionSubTitle Title="Test automatisation" style="color:white !important"></SectionSubTitle>
-                <div class="my-5 section-compteurs">
-                    <v-card
-                        class="mx-auto card-global"
-                        style="background-color: orangered; border-color: orangered !important;"
-                        elevation="0"
-                        v-for="(compteur,index) in compteurs" :key="index"
-                    >
-                        <v-img contain max-height="150px"
-                               :src="compteur.img"
-                               :alt="compteur.alt"
-                        ></v-img>
-                        <v-card-title align="center" style="padding: unset !important;">
-                            <KeepAlive>
-                                <h3 class="text-uppercase">
-                                    {{
-                                        compte(compteur.finalValue, compteur.increm, compteur.msTime) + ' ' + compteur.name
-                                    }}
-                                    <!--                            {{ interval }}-->
-                                    <!--                                {{ startValue + ' ' + compteur.name }}-->
-                                </h3>
-                            </KeepAlive>
-                        </v-card-title>
-                    </v-card>
-                </div>
-            </div>
-            <v-divider></v-divider>
-        </div>
     </div>
 </template>
 
@@ -90,35 +58,6 @@ export default {
     components: {SectionSubTitle},
     data() {
         return {
-            preprod: process.env.MIX_APP_URL,
-            compteurs: [
-                {
-                    name: 'Magasins',
-                    finalValue: 3,
-                    increment: 1,
-                    msTime: 800,
-                    img: '/images/import/other/20220520100845.jpg',
-                    alt: 'Retrouver nous dans nos 3 magasins'
-                },
-                {
-                    name: 'Cafés',
-                    finalValue: 30000,
-                    increm: 99,
-                    msTime: 5,
-                    img: '/images/import/other/20220520100812.jpg',
-                    alt: 'Nos clients partagent 30000 cafés avec nous'
-                },
-                {
-                    name: 'Références',
-                    finalValue: 15000,
-                    increment: 49,
-                    msTime: 5,
-                    img: '/images/import/other/20220520100914.jpg',
-                    alt: 'Retrouver nos 8000 références dans nos magasins'
-                },
-            ],
-            startValue: 0,
-            interval: {},
             intervalPrim: {},
             intervalBis: {},
             intervalTer: {},
@@ -127,24 +66,8 @@ export default {
             valueTer: 0,
         }
     },
-    methods: {
-        compte(finalValue, increment, msTime) {
-            return setInterval((finalValue, increment) => {
-                if (this.startValue >= finalValue) {
-                    return (this.startValue = finalValue)
-                }
-                this.startValue += increment
-            }, msTime)
-        }
-    },
-    mounted() {
-        // this.interval = setInterval((finalValue, increment) => {
-        //         if (this.startValue >= finalValue) {
-        //             return (this.startValue = finalValue)
-        //         }
-        //         this.startValue += increment
-        //     }, 800)
 
+    mounted() {
         this.intervalPrim = setInterval(() => {
             if (this.valuePrim >= 30000) {
                 return (this.valuePrim = 30000)
