@@ -5,6 +5,7 @@
         <SectionCounter v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionTeam/>
+        <SectionButtonRecrutment v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
         <SectionContent :idPage="idPage" position="center"/>
         <SectionPillars style="background-color: #EEF1F1"/>
         <SectionActivity  style="background-color: #EEF1F1"/>
@@ -23,10 +24,12 @@ import SectionContent from "./sections/SectionContent";
 import SectionPillars from "./sections/SectionPillars";
 import BlocCounter from "./subcomponents/BlocCounter";
 import SectionCounter from "./sections/SectionCounter";
+import SectionButtonRecrutment from "./sections/SectionButtonRecrutment";
 
 export default {
     name: 'Groupe',
     components: {
+        SectionButtonRecrutment,
         SectionCounter,
         BlocCounter,
         SectionPillars,

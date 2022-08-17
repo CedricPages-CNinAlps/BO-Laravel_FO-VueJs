@@ -1,5 +1,6 @@
 <template>
-    <v-container class="section-team" itemscope itemtype="https://schema.org/Organization" itemprop="memberOf" v-if="teamsList.length !== 0">
+    <v-container class="section-team" itemscope itemtype="https://schema.org/Organization" itemprop="memberOf"
+                 v-if="teamsList.length !== 0">
         <BlocTeam
             v-for="team in teamsList"
             :key="team.id"
@@ -23,7 +24,7 @@ export default {
         teamsList() {
             return store.getters['content/teamsList']
         },
-        randomTeamsList(){
+        randomTeamsList() {
             return this.teamsList.sort((a, b) => {
                 return Math.random() - 0.5
             })

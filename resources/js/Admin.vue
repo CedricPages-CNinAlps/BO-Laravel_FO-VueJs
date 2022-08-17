@@ -345,6 +345,12 @@ h3 {
     word-break: break-word !important;
 }
 
+.buttonRecrutment {
+    display: flex;
+    justify-content: center;
+    text-decoration: none;
+}
+
 //div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
 //    color: white;
 //}

@@ -1,0 +1,15 @@
+<template>
+    <router-link to="/nous-rejoindre" class="buttonRecrutment">
+        <v-btn color="#079e39" style="color: white !important;">Rejoindre l'équipe MO</v-btn>
+    </router-link>
+</template>
+
+<script>
+export default {
+    name: "SectionButtonRecrutment"
+}
+</script>
+
+<style scoped>
+
+</style>

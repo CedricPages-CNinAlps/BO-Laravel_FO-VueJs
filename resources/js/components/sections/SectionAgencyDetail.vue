@@ -1,5 +1,6 @@
-<template>
-    <v-container class="section-agency" itemscope itemtype="https://schema.org/Organization" itemprop="branchOf" v-if="agencesList.length !== 0">
+<template xmlns="http://www.w3.org/1999/html">
+    <v-container class="section-agency" itemscope itemtype="https://schema.org/Organization" itemprop="branchOf"
+                 v-if="agencesList.length !== 0">
         <BlocAgenceDetail
             v-for="agence in agencesList"
             :key="agence.id"
@@ -41,6 +42,7 @@ export default {
     flex-direction: row;
     justify-content: space-between;
 }
+
 @media (max-width: 1264px) {
     .section-agency {
         justify-content: space-around

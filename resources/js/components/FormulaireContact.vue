@@ -170,6 +170,17 @@
                     </v-col>
                 </v-row>
 
+                <div class="form-group" v-show="fields.service==='Recrutement'">
+                    <label for="message"><strong><i>Import fichiers PDF</i></strong></label>
+                    <v-file-input
+                        accept=".pdf"
+                        chips
+                        multiple
+                        v-model="fields.file"
+                    ></v-file-input>
+                    <div v-if="errors && errors.file" class="red--text">{{ errors.message[0] }}</div>
+                </div>
+
                 <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)">
                     <label for="message"><strong><i>Message</i></strong></label>
                     <v-textarea
@@ -266,7 +277,7 @@ export default {
         valid: true,
         checkbox: false,
         gender: ['Mme', 'M.'],
-        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
+        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
         ],
@@ -320,6 +331,8 @@ export default {
                     return this.fields.agences = process.env.MIX_CHAMBERY
                 } else if (this.agenc === 'EMO') {
                     return this.fields.agences = process.env.MIX_NORD_ISERE
+                } else if (this.agenc === 'Groupe MO') {
+                    return this.fields.agences = process.env.MIX_GROUPE
                 } else return this.fields.agences = process.env.MIX_GRENOBLE
             } else {
                 return this.fields.agences
