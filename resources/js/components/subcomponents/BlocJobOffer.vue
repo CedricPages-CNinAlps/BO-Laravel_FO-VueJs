@@ -95,7 +95,7 @@
                     params: {
                         agenc: job.agency,
                         serv: 'Recrutement',
-                        obj: ['Candidature à l\'offre ' + job.refoffer + ' - ' + job.title],
+                        subj: 'Candidature à l\'offre ' + job.refoffer + ' - ' + job.title,
                     },}" @click.native="$scrollToTop" itemprop="potentialAction">
                                 <v-btn
                                     color="#079e39"

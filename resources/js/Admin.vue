@@ -351,6 +351,10 @@ h3 {
     text-decoration: none;
 }
 
+#contact > div.container > form > div:nth-child(8) > form > div > div.v-input__control > div.v-input__slot > div.v-text-field__slot > div > span.v-chip {
+    color: white !important;
+    background-color: #079e39 !important;
+}
 //div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
 //    color: white;
 //}

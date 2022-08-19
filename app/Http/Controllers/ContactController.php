@@ -22,6 +22,7 @@ class ContactController extends Controller
             'affirmation' => 'string',
             'subject' => 'string',
             'message' => 'required|string',
+//            'filename' => 'string',
         ]);
 
         $newContactSave = new ContactSave();
@@ -50,6 +51,7 @@ class ContactController extends Controller
             'affirmation' => $request['affirmation'],
             'subject' => $request['subject'],
             'form_message' => $request['message'],
+            'filename' => $request['filename'],
         ],
 
             function ($message) use ($request) {
@@ -57,6 +59,9 @@ class ContactController extends Controller
                 $message->AddReplyTo($request->email);
                 $message->to($request->email);
                 $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
+                if ($request->filename != null) {
+                    $message->attach('uploads/filereceived/'.$request->filename);
+                }
 
                 if ($request->affirmation != null) {
                     $message->subject($request->affirmation . ' ' . $request->subject);
@@ -73,9 +78,9 @@ class ContactController extends Controller
                 elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_GRENOBLE'));
                 }
-                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_GRENOBLE'));
-                }
+//                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Recrutement')) {
+//                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_GRENOBLE'));
+//                }
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Commercial')) {
                     $message->bcc(env('VAR_MAIL_COMMERCE_CHAMBERY'), 'Service commercial '.env('VAR_GLOB_CHAMBERY'));
                 }
@@ -85,9 +90,9 @@ class ContactController extends Controller
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_CHAMBERY'));
                 }
-                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_CHAMBERY'));
-                }
+//                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Recrutement')) {
+//                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_CHAMBERY'));
+//                }
                 elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Commercial')) {
                     $message->bcc(env('VAR_MAIL_COMMERCE_NORD_ISERE'), 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
                 }
@@ -97,9 +102,9 @@ class ContactController extends Controller
                 elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Administration')) {
                     $message->bcc(env('VAR_MAIL_ADMINISTRATIF'), 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
                 }
-                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_NORD_ISERE'));
-                }
+//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Recrutement')) {
+//                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_NORD_ISERE'));
+//                }
                 else {
                     $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
                 }
@@ -107,5 +112,15 @@ class ContactController extends Controller
             });
 
         return response()->json(null, '200');
+    }
+
+    public function fileStore(Request $request)
+    {
+
+            $upload_path = public_path('uploads/filereceived/');
+            $file_name = $request->file->getClientOriginalName();
+            $request->file->move($upload_path, $file_name);
+
+        return response()->json(['successUpload' => 'Vous avez téléchargé avec succès "' . $file_name . '"']);
     }
 }

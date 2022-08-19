@@ -5,7 +5,8 @@
         <v-container>
             <SectionContent :idPage="idPage" position="top"/>
 
-            <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid">
+            <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
+                    enctype='multipart/form-data'>
                 <p class="display-1 sous-titre">Informations générales</p>
 
                 <div class="form-group" itemprop="name">
@@ -122,7 +123,7 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="8" v-show="fields.agences !== serviceWeb">
+                    <v-col cols="12" md="8" v-if="fields.agences != null || fields.agences !== serviceWeb">
                         <div class="form-group">
                             <label for="service"><strong><i>Quel service ?</i></strong></label>
                             <v-autocomplete name="service" id="service"
@@ -136,7 +137,7 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="12" v-if="fields.service != null">
+                    <v-col cols="12" md="12" v-if="(fields.service != null) && (fields.service !== 'Recrutement')">
                         <div class="form-group">
                             <label for="affirmation"><strong><i>Vous êtes intéressé par ...</i></strong></label>
                             <v-autocomplete name="affirmation" id="affirmation"
@@ -151,13 +152,14 @@
                     </v-col>
 
                     <v-col cols="12" md="12"
-                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)">
+                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
                         <div class="form-group">
                             <label for="subject"><strong><i>Objet de la demande</i></strong></label>
                             <v-text-field
                                 type="subject"
                                 name="subject"
                                 id="subject"
+                                :value="autocompleteSubject()"
                                 v-model="fields.subject"
                                 :counter="100"
                                 maxlength="100"
@@ -171,18 +173,20 @@
                 </v-row>
 
                 <div class="form-group" v-show="fields.service==='Recrutement'">
-                    <label for="message"><strong><i>Import fichiers PDF</i></strong></label>
-                    <v-file-input
-                        accept=".pdf"
-                        chips
-                        multiple
-                        v-model="fields.file"
-                    ></v-file-input>
-                    <div v-if="errors && errors.file" class="red--text">{{ errors.message[0] }}</div>
+                        <label for="inputFileUpload"><strong><i>Télécharger votre CV (Max : 2 mo):</i></strong></label>
+                        <input type="file" name="filename" id="inputFileUpload"
+                               v-on:change="onFileChange"/>
+                        <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
+                    <div v-if="errors && errors.filename" class="red--text">{{ errors.filename[0] }}</div>
                 </div>
 
-                <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)">
-                    <label for="message"><strong><i>Message</i></strong></label>
+                <br>
+
+                <div class="form-group"
+                     v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
+                    <label for="message" v-if="fields.service==='Recrutement'"><strong><i>Message de
+                        motivation</i></strong></label>
+                    <label for="message" v-else><strong><i>Message</i></strong></label>
                     <v-textarea
                         id="message"
                         name="message"
@@ -241,8 +245,11 @@
                     <!--                    </div>-->
                 </div>
 
-                <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
+                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
                     envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
+                </v-alert>
+                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent type="info">
+                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
                 </v-alert>
 
                 <v-btn color="#F04923" class="ma-6 button-contact" @click="reset">Effacer</v-btn>
@@ -278,6 +285,7 @@ export default {
         checkbox: false,
         gender: ['Mme', 'M.'],
         agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
+        agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
         ],
@@ -289,6 +297,10 @@ export default {
         ],
         selectRules: [v => !!v || 'Merci de selectionner une valeur'],
         selectRulesAffirmations: [v => !!v || 'Merci de selectionner une valeur'],
+        fileselected: '',
+        filename: '',
+        file: '',
+        successUpload: '',
     }),
     computed: {
         jumbotronsList() {
@@ -302,10 +314,26 @@ export default {
         },
     },
     methods: {
+        onFileChange(e) {
+            if(e.target.files[0].size > 2097152){
+                alert("Le fichier excède le poids max autorisé !");
+                document.getElementById('inputFileUpload').value = "";
+            } else {
+                this.filename = e.target.files[0].name;
+                this.fileselected = "Fichier sélectionné : " + e.target.files[0].name;
+                this.file = e.target.files[0];
+                this.fields.filename = this.filename
+            }
+        },
         reset() {
+            document.getElementById('inputFileUpload').value = "";
+            this.file = null
+            this.filename = null
+            this.fileselected = null
             this.$route.params.agenc = null
             this.$route.params.serv = null
             this.$route.params.obj = null
+            this.$route.params.subj = null
             this.$route.params.msg = null
             this.$refs.form.reset()
         },
@@ -346,12 +374,16 @@ export default {
         },
         autocompleteMessage() {
             return this.$route.params.msg != null ? this.fields.message = this.msg : this.fields.message
+        },
+        autocompleteSubject() {
+            return this.$route.params.subj != null ? this.fields.subject = this.subj : this.fields.subject
         }
     },
     created() {
         this.agenc = this.$route.params.agenc
         this.serv = this.$route.params.serv
         this.obj = this.$route.params.obj
+        this.subj = this.$route.params.subj
         this.msg = this.$route.params.msg
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - Nous contacter'
