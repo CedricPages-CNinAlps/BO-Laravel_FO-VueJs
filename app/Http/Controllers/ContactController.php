@@ -22,22 +22,23 @@ class ContactController extends Controller
             'affirmation' => 'string',
             'subject' => 'string',
             'message' => 'required|string',
-//            'filename' => 'string',
+            'filename' => 'string',
         ]);
 
         $newContactSave = new ContactSave();
-        $newContactSave->company = $request->input('company');
-        $newContactSave->gender = $request->input('gender');
-        $newContactSave->firstname = $request->input('firstname');
-        $newContactSave->lastname = $request->input('lastname');
-        $newContactSave->email = $request->input('email');
-        $newContactSave->mobilePhone = $request->input('mobilePhone');
-        $newContactSave->agences = $request->input('agences');
-        $newContactSave->service = $request->input('service');
-        $newContactSave->affirmation = $request->input('affirmation');
-        $newContactSave->subject = $request->input('subject');
-        $newContactSave->message = $request->input('message');
-        $newContactSave-> save();
+            $newContactSave->company = $request->input('company');
+            $newContactSave->gender = $request->input('gender');
+            $newContactSave->firstname = $request->input('firstname');
+            $newContactSave->lastname = $request->input('lastname');
+            $newContactSave->email = $request->input('email');
+            $newContactSave->mobilePhone = $request->input('mobilePhone');
+            $newContactSave->agences = $request->input('agences');
+            $newContactSave->service = $request->input('service');
+            $newContactSave->affirmation = $request->input('affirmation');
+            $newContactSave->subject = $request->input('subject');
+            $newContactSave->message = $request->input('message');
+            $newContactSave->filename = env('APP_URL') . '/uploads/filereceived/' . $request->input('filename');
+            $newContactSave->save();
 
         Mail::send('templatesMails.contact', [
             'company' => $request['company'],

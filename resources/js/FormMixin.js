@@ -33,6 +33,10 @@ export default {
                         .then(function (response) {
                             currentObj.successUpload = response.data.successUpload;
                             currentObj.filename = "";
+                            currentObj.fileselected = "";
+                            currentObj.file = "";
+                            currentObj.successUpload = "";
+                            document.getElementById('inputFileUpload').value = "";
                         })
                         .catch(function (error) {
                             currentObj.output = error;
@@ -43,8 +47,6 @@ export default {
                     .post(this.action, this.fields)
                     .then(response => {
                         // console.log(response.data)
-                        const formData = new FormData(this.fields.file)
-                        formData.append('file', this.fields.file)
                         this.fields = {} //Clear input fields.
                         this.loaded = true
                         this.success = true

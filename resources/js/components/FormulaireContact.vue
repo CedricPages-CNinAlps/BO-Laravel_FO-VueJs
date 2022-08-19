@@ -123,7 +123,7 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="8" v-if="fields.agences != null || fields.agences !== serviceWeb">
+                    <v-col cols="12" md="8" v-show="fields.agences !== serviceWeb">
                         <div class="form-group">
                             <label for="service"><strong><i>Quel service ?</i></strong></label>
                             <v-autocomplete name="service" id="service"

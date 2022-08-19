@@ -25,6 +25,7 @@ class CreateContactsSaveTable extends Migration
             $table->string('service',256)->nullable();
             $table->mediumText('affirmation')->nullable();
             $table->mediumText('subject')->nullable();
+            $table->longText('filename')->nullable();
             $table->longText('message');
             $table->timestamps();
         });
