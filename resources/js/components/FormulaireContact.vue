@@ -116,7 +116,10 @@
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences"><strong><i>Qui voulez-vous contacter ?</i></strong></label>
-                            <v-autocomplete name="agences" id="agences" v-model="fields.agences" :items="agences"
+                            <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')" name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
+                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
+                                            color="green darken-3"></v-autocomplete>
+                            <v-autocomplete v-else name="agences" id="agences" v-model="fields.agences" :items="agences"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
@@ -284,7 +287,7 @@ export default {
         valid: true,
         checkbox: false,
         gender: ['Mme', 'M.'],
-        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
+        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
         agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
         companyRules: [
             v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
@@ -338,7 +341,16 @@ export default {
             this.$refs.form.reset()
         },
         selectServices() {
-            return this.servicesContactsList.map(service => service.name)
+            if (this.fields.agences === 'Groupe MO - Grenoble') {
+
+                let serviceList = this.servicesContactsList.filter(service =>
+                    service.name === 'Recrutement'
+                )
+                return serviceList.map(element => element.name)
+            }
+            else {
+                return this.servicesContactsList.map(service => service.name)
+            }
 
         },
         selectAffirmations() {
@@ -362,7 +374,8 @@ export default {
                 } else if (this.agenc === 'Groupe MO') {
                     return this.fields.agences = process.env.MIX_GROUPE
                 } else return this.fields.agences = process.env.MIX_GRENOBLE
-            } else {
+            }
+            else {
                 return this.fields.agences
             }
         },
