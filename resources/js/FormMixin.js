@@ -35,7 +35,6 @@ export default {
                             currentObj.filename = "";
                             currentObj.fileselected = "";
                             currentObj.file = "";
-                            currentObj.successUpload = "";
                             document.getElementById('inputFileUpload').value = "";
                         })
                         .catch(function (error) {

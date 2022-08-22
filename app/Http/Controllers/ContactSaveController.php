@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\ContactSave;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
 class ContactSaveController extends Controller
 {
-    public function index()
+    public function index(): JsonResponse
     {
         $contactsSaved = ContactSave::all();
         return response()->json($contactsSaved);
@@ -47,7 +48,7 @@ class ContactSaveController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
-    public function create(Request $request)
+    public function create(Request $request): JsonResponse
     {
         $this->validate($request, [
             'company' => 'required',
@@ -58,6 +59,7 @@ class ContactSaveController extends Controller
             'mobilePhone' => 'required',
             'agences' => 'required',
             'message' => 'required',
+            'filename' => 'string',
         ]);
 
         $newContactSave = new ContactSave();
@@ -72,6 +74,7 @@ class ContactSaveController extends Controller
         $newContactSave->affirmation = $request->input('affirmation');
         $newContactSave->subject = $request->input('subject');
         $newContactSave->message = $request->input('message');
+        $newContactSave->filename = env('APP_URL') . '/uploads/filereceived/' . $request->input('filename');
         $newContactSave-> save();
 
         return response()->json(
