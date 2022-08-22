@@ -2,6 +2,17 @@
     <div id="recrutment" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">
         <SectionJumbotron :idPage="idPage"/>
         <SectionContent :idPage="idPage" position="top"/>
+        <router-link class="buttonRecrutment" :to="{
+                    name: 'contact',
+                    params: {
+                        serv: 'Recrutement',
+                        subj: 'Candidature spontanée',
+                    },}" @click.native="$scrollToTop">
+            <v-btn
+                color="#079e39" style="color: white !important;">
+                Candidature spontanée
+            </v-btn>
+        </router-link>
         <SectionRecrutment/>
     </div>
 </template>
@@ -14,10 +25,12 @@ import SectionRecrutment from "./sections/SectionRecrutment";
 export default {
     name: "Recrutement",
     components: {SectionRecrutment, SectionContent, SectionJumbotron},
-    data: () => ({
-        idPage: 8,
-        preprod: process.env.MIX_APP_URL,
-    }),
+    data() {
+        return {
+            idPage: 8,
+            preprod: process.env.MIX_APP_URL,
+        }
+    },
 }
 </script>
 

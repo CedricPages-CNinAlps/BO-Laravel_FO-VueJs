@@ -127,7 +127,7 @@ export default {
 
 <style lang="scss" scoped>
 .jobDialog {
-    max-width: 1200px !important;
+    //max-width: 1200px !important;
 }
 
 .agency-bloc-detail {

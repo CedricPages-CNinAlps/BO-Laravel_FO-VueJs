@@ -410,6 +410,22 @@ Route::prefix('bo-groupe-mo')
                 Route::put('brand-update/{id}', [LimitController::class, 'homeBrandLimitUpdate']);
                 Route::put('post-update/{id}', [LimitController::class, 'homePostLimitUpdate']);
             });
+
+        /* Routes ServicesContact */
+        Route::prefix('job-offer')
+            ->group(function () {
+                Route::get('manage', [JobsOfferController::class, 'manageJobsOffer'])
+                    ->name('jobs-manage');
+                Route::get('add', [JobsOfferController::class, 'create'])
+                    ->name('add-job');
+                Route::post('add', [JobsOfferController::class, 'show'])
+                    ->name('added-job');
+                Route::get('edit/{id}', [JobsOfferController::class, 'edit'])
+                    ->name('edit-job');
+                Route::put('update/{id}', [JobsOfferController::class, 'update']);
+                Route::delete('delete/{id}', [JobsOfferController::class, 'destroy'])
+                    ->name('delete-job');
+            });
     });
 
 /*

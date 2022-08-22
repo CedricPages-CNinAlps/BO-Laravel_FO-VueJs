@@ -16,10 +16,12 @@ import SectionContent from "./sections/SectionContent";
 export default {
     name: 'Actualite',
     components: {SectionContent, SectionArticles, SectionJumbotron},
-    data: () => ({
-        idPage: 5,
-        preprod: process.env.MIX_APP_URL,
-    }),
+    data() {
+        return {
+            idPage: 5,
+            preprod: process.env.MIX_APP_URL,
+        }
+    },
     created() {
         // document.title = 'Groupe MO - Notre actualité'
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {

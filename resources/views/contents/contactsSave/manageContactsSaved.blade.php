@@ -37,6 +37,7 @@
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                             <th>DELETE</th>
                         @endif
+                        <th>PJ</th>
                         <th>Société</th>
                         <th>Genre</th>
                         <th>Prénom</th>
@@ -73,6 +74,14 @@
                                     </form>
                                 </td>
                             @endif
+                            <td>
+                                @if ($contact['filename'] !== null)
+                                    <a class="btn show-archive" role="button" type="button"
+                                       href="{{$contact['filename']}}" target="_blank">
+                                        @svg('images/pictos/PDF.svg', '')
+                                    </a>
+                                @endif
+                            </td>
                             <td>{{$contact['company']}}</td>
                             <td>{{$contact['gender']}}</td>
                             <td>{{$contact['firstname']}}</td>

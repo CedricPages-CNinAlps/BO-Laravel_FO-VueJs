@@ -86,6 +86,13 @@
             margin-bottom: 10px;
         }
 
+        .btn{
+            color: grey;
+        }
+
+        .btn:hover{
+            color: #079e39;
+        }
 
         .add {
             margin: 30px;
@@ -431,13 +438,35 @@
                                 </li>
 
                                 <!-- Nav Teams -->
-                                <li class="nav-item bg-lg PositionNav">
-                                    <a class="nav-link menuPosition" aria-current="page"
-                                       href="{{ route('teams-manage') }}">
+{{--                                <li class="nav-item bg-lg PositionNav">--}}
+{{--                                    <a class="nav-link menuPosition" aria-current="page"--}}
+{{--                                       href="{{ route('teams-manage') }}">--}}
+{{--                                        @svg('images/pictos/teams-manage.svg', '')--}}
+{{--                                        <div class="Account" style="padding: 4px">{{ __('Equipes') }}</div>--}}
+{{--                                    </a>--}}
+{{--                                </li>--}}
+
+                                <li class="nav-item bg-lg dropdown show">
+                                    <a class="btn btn-none dropdown-toggle menuPosition" href="{{ route('teams-manage') }}" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         @svg('images/pictos/teams-manage.svg', '')
-                                        <div class="Account" style="padding: 4px">{{ __('Equipes') }}</div>
+                                        <div class="Account" style="padding: 4px; color: gray;">{{ __('Equipes') }}</div>
                                     </a>
+
+                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                        <a class="dropdown-item" style="color: gray;" href="{{ route('teams-manage') }}">Equipes</a>
+                                        <a class="dropdown-item" style="color: gray;" href="{{ route('employees-manage') }}">Employés</a>
+                                        <a class="dropdown-item" style="color: gray;" href="{{ route('jobs-manage') }}">Offres de job</a>
+                                    </div>
                                 </li>
+
+                                <!-- Nav Jobs -->
+{{--                                <li class="nav-item bg-lg PositionNav">--}}
+{{--                                    <a class="nav-link menuPosition" aria-current="page"--}}
+{{--                                       href="{{ route('jobs-manage') }}">--}}
+{{--                                        @svg('images/pictos/jobs.svg', '')--}}
+{{--                                        <div class="Account" style="padding: 4px">{{ __('Jobs') }}</div>--}}
+{{--                                    </a>--}}
+{{--                                </li>--}}
 
                                 @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_COMMERCE'))
                                     <div class="vr"></div>
@@ -566,6 +595,9 @@
         </div>
     </main>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 
 </body>
 </html>

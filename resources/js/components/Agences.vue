@@ -26,10 +26,12 @@ export default {
         SectionAgencyDetail,
         SectionMapAgency, SectionJumbotron
     },
-    data: () => ({
-        idPage: 6,
-        preprod: process.env.MIX_APP_URL,
-    }),
+    data() {
+        return {
+            idPage: 6,
+            preprod: process.env.MIX_APP_URL,
+        }
+    },
     created() {
         // document.title = 'Groupe MO - Nos agences'
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {

@@ -20,10 +20,12 @@ export default {
         SectionMarques,
         SectionJumbotron,
     },
-    data: () => ({
-        idPage: 3,
-        preprod: process.env.MIX_APP_URL,
-    }),
+    data() {
+        return {
+            idPage: 3,
+            preprod: process.env.MIX_APP_URL,
+        }
+    },
     created() {
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - Nos marques'

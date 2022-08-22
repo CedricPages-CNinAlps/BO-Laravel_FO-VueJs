@@ -440,9 +440,6 @@ Route::prefix('/')
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('submit', [ContactController::class, 'submit']);
-        Route::get('upload_file', function () {
-            return view('home');
-        });
         Route::post('store_file', [ContactController::class, 'fileStore']);
 
         Route::get('/{vue_capture?}', HomeController::class)

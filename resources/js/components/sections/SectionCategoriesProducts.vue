@@ -17,9 +17,11 @@ import store from "../../stores/app"
 export default {
     name: "SectionCategoriesProducts",
     components: {BlocCategoriesHome, SectionSubTitle},
-    data: () => ({
-        categoriesList: []
-    }),
+    data() {
+        return {
+            categoriesList: []
+        }
+    },
     computed: {
         limitsList() {
             return store.getters['general/limitsList']

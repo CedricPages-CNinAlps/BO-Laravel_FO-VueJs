@@ -17,10 +17,12 @@ import store from "../stores/app";
 export default {
     name: 'Catalogue',
     components: {SectionContent, SectionProduits, SectionJumbotron},
-    data: () => ({
-        idPage: 4,
-        preprod: process.env.MIX_APP_URL,
-    }),
+    data() {
+        return {
+            idPage: 4,
+            preprod: process.env.MIX_APP_URL,
+        }
+    },
     props: {
         brandParamSelectValue: {type: String, default: null},
         categoryParamSelectValue: {type: String, default: null}

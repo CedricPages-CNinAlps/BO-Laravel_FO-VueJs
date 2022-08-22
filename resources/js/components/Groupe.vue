@@ -39,10 +39,12 @@ export default {
         SectionTeam,
         SectionJumbotron,
     },
-    data: () => ({
-        idPage: 2,
-        preprod: process.env.MIX_APP_URL,
-    }),
+    data() {
+        return {
+            idPage: 2,
+            preprod: process.env.MIX_APP_URL,
+        }
+    },
     created() {
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - Le Groupe MO'

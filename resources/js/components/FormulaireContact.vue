@@ -279,32 +279,34 @@ export default {
     name: 'FormulaireContact',
     components: {SectionContent, SectionJumbotron, BlocContent},
     mixins: [FormMixin],
-    data: () => ({
-        preprod: process.env.MIX_APP_URL,
-        serviceWeb: process.env.MIX_WEB,
-        action: '/submit',
-        idPage: 7,
-        valid: true,
-        checkbox: false,
-        gender: ['Mme', 'M.'],
-        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
-        agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
-        companyRules: [
-            v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
-        ],
-        nameRules: [v => !!v || 'Prénom et nom sont requis'],
-        emailRules: [v => !!v || 'Un E-mail est requis', v => /.+@.+\..+/.test(v) || "L'e-mail doit être valide"],
-        phoneRules: [
-            v => !!v || 'Un téléphone est requis',
-            v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
-        ],
-        selectRules: [v => !!v || 'Merci de selectionner une valeur'],
-        selectRulesAffirmations: [v => !!v || 'Merci de selectionner une valeur'],
-        fileselected: '',
-        filename: '',
-        file: '',
-        successUpload: '',
-    }),
+    data() {
+        return {
+            preprod: process.env.MIX_APP_URL,
+            serviceWeb: process.env.MIX_WEB,
+            action: '/submit',
+            idPage: 7,
+            valid: true,
+            checkbox: false,
+            gender: ['Mme', 'M.'],
+            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
+            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
+            companyRules: [
+                v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
+            ],
+            nameRules: [v => !!v || 'Prénom et nom sont requis'],
+            emailRules: [v => !!v || 'Un E-mail est requis', v => /.+@.+\..+/.test(v) || "L'e-mail doit être valide"],
+            phoneRules: [
+                v => !!v || 'Un téléphone est requis',
+                v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
+            ],
+            selectRules: [v => !!v || 'Merci de selectionner une valeur'],
+            selectRulesAffirmations: [v => !!v || 'Merci de selectionner une valeur'],
+            fileselected: '',
+            filename: '',
+            file: '',
+            successUpload: '',
+        }
+    },
     computed: {
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
