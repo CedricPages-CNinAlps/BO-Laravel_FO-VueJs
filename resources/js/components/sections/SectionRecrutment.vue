@@ -37,7 +37,8 @@ import BlocJobOffer from "../subcomponents/BlocJobOffer";
 export default {
     name: "SectionRecrutment",
     components: {BlocJobOffer},
-    data: () => ({
+    data() {
+        return {
         page: 1,
         numberJobsOffer: 6,
         numberOfPage: 1,
@@ -103,7 +104,7 @@ export default {
                 advantage: ''
             },
         ],
-    }),
+    }},
     watch: {
         page: function (newVal, oldVal) {
             if (newVal !== oldVal) {

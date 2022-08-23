@@ -15,6 +15,7 @@ use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
+use App\Http\Controllers\JobController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
@@ -411,19 +412,21 @@ Route::prefix('bo-groupe-mo')
                 Route::put('post-update/{id}', [LimitController::class, 'homePostLimitUpdate']);
             });
 
-        /* Routes ServicesContact */
         Route::prefix('job-offer')
             ->group(function () {
-                Route::get('manage', [JobsOfferController::class, 'manageJobsOffer'])
+                Route::get('manage', [JobController::class, 'manageJobsOffer'])
                     ->name('jobs-manage');
-                Route::get('add', [JobsOfferController::class, 'create'])
+                Route::get('add', [JobController::class, 'create'])
                     ->name('add-job');
-                Route::post('add', [JobsOfferController::class, 'show'])
+                Route::post('add', [JobController::class, 'store'])
                     ->name('added-job');
-                Route::get('edit/{id}', [JobsOfferController::class, 'edit'])
+                Route::get('edit/{id}', [JobController::class, 'edit'])
                     ->name('edit-job');
-                Route::put('update/{id}', [JobsOfferController::class, 'update']);
-                Route::delete('delete/{id}', [JobsOfferController::class, 'destroy'])
+                Route::get('show/{id}', [JobController::class, 'show'])
+                    ->name('show-job');
+                Route::put('update/{id}', [JobController::class, 'update']);
+                Route::put('manage-update/{id}', [JobController::class, 'manageUpdate']);
+                Route::delete('delete/{id}', [JobController::class, 'destroy'])
                     ->name('delete-job');
             });
     });
@@ -460,6 +463,7 @@ Route::prefix('/')
                 Route::get('servicesContactsList', [ServicesContactsController::class, 'index']);
                 Route::get('limitsList', [LimitController::class, 'index']);
                 Route::get('pillarsList', [PillarController::class, 'index']);
+                Route::get('jobsOfferList', [JobController::class, 'index']);
             });
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */

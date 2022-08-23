@@ -67,7 +67,7 @@
                                 >
                                     <ul>
                                         <li><h5 style="margin-top: 20px" v-if="job.salary !== null">Salaire</h5></li>
-                                        <p v-html="job.salary"></p>
+                                        <p v-html="job.salary + '  ' + job.workperiods"></p>
                                         <li><h5 style="margin-top: 20px" v-if="job.contract !== null">Type de
                                             contrat</h5></li>
                                         <p v-html="job.contract"></p>
@@ -119,9 +119,13 @@ export default {
     props: {
         job: Object,
     },
-    data: () => ({
-        dialog: false,
-    }),
+    data() {
+        return {
+            dialog: false,
+        }},
+    // data: () => ({
+    //     dialog: false,
+    // }),
 }
 </script>
 
