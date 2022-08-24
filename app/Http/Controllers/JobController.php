@@ -18,7 +18,7 @@ class JobController extends Controller
     {
         $query = $request->all();
 
-        $jobsOffer = Job::orderBy('id', 'asc')
+        $jobsOffer = Job::orderBy('id', 'desc')
             ->when($request->queryRefOffer, function ($query, $queryRefOffer) {
                 return $query->where('refoffer', 'like', '%' . $queryRefOffer . '%');
             })

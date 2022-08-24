@@ -27,11 +27,11 @@ export default {
         brandParamSelectValue: {type: String, default: null},
         categoryParamSelectValue: {type: String, default: null}
     },
-    computed: {
-        productsList() {
-            return store.getters['content/productsList']
-        },
-    },
+    // computed: {
+    //     productsList() {
+    //         return store.getters['content/productsList']
+    //     },
+    // },
     created() {
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - Catalogue'

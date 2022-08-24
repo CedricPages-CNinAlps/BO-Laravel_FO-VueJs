@@ -1,6 +1,5 @@
 <template>
     <v-container>
-        <!--                 v-if="jobList.length !== 0">-->
         <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
@@ -12,11 +11,11 @@
             />
         </div>
         <div class="section-recrutment">
-        <BlocJobOffer
-            v-for="job in numberOfJobsOffer"
-            :key="job.id"
-            :job="job"
-        />
+            <BlocJobOffer
+                v-for="job in numberOfJobsOffer"
+                :key="job.id"
+                :job="job"
+            />
         </div>
         <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
@@ -33,78 +32,18 @@
 
 <script>
 import BlocJobOffer from "../subcomponents/BlocJobOffer";
+import store from "../../stores/app"
 
 export default {
     name: "SectionRecrutment",
     components: {BlocJobOffer},
     data() {
         return {
-        page: 1,
-        numberJobsOffer: 6,
-        numberOfPage: 1,
-        jobsOffer: [
-            {
-                id: 1,
-                refoffer: 'MO-0001',
-                title: 'Job 1',
-                agency: 'Groupe MO',
-                localisation: 'Saint-Egrève (38)',
-                salary: '1800 € brut/mois',
-                contract: 'CDI Agent de maîtrise',
-                jobtype: 'Temps plein',
-                workperiods: '8 h/j sur 5j',
-                abstract: 'Blabla blabla blabla blabla blabla blabla',
-                description: 'Blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla',
-                qualifications: 'Permis B (Souhaité)',
-                advantage: 'Titre restaurant'
-            },
-            {
-                id: 2,
-                refoffer: 'MO-0002',
-                title: 'Job 2',
-                agency: 'CMO',
-                localisation: 'Saint-Egrève (38)',
-                salary: '2800 € brut/mois',
-                contract: 'CDI Cadre',
-                jobtype: 'Temps plein',
-                workperiods: '39 h/s',
-                abstract: 'Blabla blabla blabla blabla blabla blabla',
-                description: 'Blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla',
-                qualifications: 'Permis B (Souhaité)',
-                advantage: 'Titre restaurant'
-            },
-            {
-                id: 3,
-                refoffer: 'MO-0003',
-                title: 'Job 3',
-                agency: 'DMO',
-                localisation: 'Chambéry (73)',
-                salary: '3800 € brut/mois',
-                contract: 'CDI Cadre',
-                jobtype: 'Temps plein',
-                workperiods: '39 h/s',
-                abstract: 'Blabla blabla blabla blabla blabla blabla',
-                description: 'Blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla',
-                qualifications: 'Permis B (Souhaité)',
-                advantage: 'Titre restaurant'
-            },
-            {
-                id: 4,
-                refoffer: 'MO-0004',
-                title: 'Job 4',
-                agency: 'EMO',
-                localisation: 'Sainte-Blandine (38)',
-                salary: '4800 € brut/mois',
-                contract: 'CDD Agent de maîtrise',
-                jobtype: 'Temps partiel',
-                workperiods: '4 h/j sur 5j',
-                abstract: 'Blabla blabla blabla blabla blabla blabla',
-                description: 'Blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla blabla',
-                qualifications: 'Permis B (Souhaité)',
-                advantage: ''
-            },
-        ],
-    }},
+            page: 1,
+            numberJobsOffer: 6,
+            numberOfPage: 1,
+        }
+    },
     watch: {
         page: function (newVal, oldVal) {
             if (newVal !== oldVal) {
@@ -114,19 +53,29 @@ export default {
     },
     methods: {
         generateNumberPage() {
-            this.numberOfPage = Math.ceil(this.jobsOffer.length / this.numberJobsOffer)
+            this.numberOfPage = Math.ceil(this.activateJobsList.length / this.numberJobsOffer)
         },
     },
     computed: {
+        jobsOfferList() {
+            return store.getters['content/jobsOfferList']
+        },
+        activateJobsList() {
+            return this.jobsOfferList.filter(jobs => {
+                if (jobs.visibility === 'on') {
+                    return jobs
+                }
+            })
+        },
         numberOfJobsOffer() {
             let startValue = (this.numberJobsOffer * this.page) - this.numberJobsOffer
             let finalValue = (this.numberJobsOffer * this.page)
-            let selectJobsOffer = this.jobsOffer.slice(startValue, finalValue)
+            let selectJobsOffer = this.activateJobsList.slice(startValue, finalValue)
             return selectJobsOffer
         },
     },
     mounted() {
-        if (0 !== this.jobsOffer.length) {
+        if (0 !== this.activateJobsList.length) {
             this.generateNumberPage()
         }
     },

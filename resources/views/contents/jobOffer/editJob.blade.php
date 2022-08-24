@@ -1,15 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{--            {{ __('Editer les informations d\'un pilier') }}--}}
+                        {{ __('Editer les informations d\'une offre d\'emploi') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
 
-        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jobs-manage') }}"
-           style="margin-bottom: 40px">Retour à la synthèse</a>
+                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jobs-manage') }}"
+        style="margin-bottom: 40px">Retour à la synthèse</a>
 
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
@@ -36,7 +36,8 @@
 
                         <div class="col-sm-2">
                             <h5>Agence</h5>
-                            <p class="up rounded-md shadow-md">
+                            <select style="width: 260px" name="agency" id="agency" class="up rounded-md shadow-md" required>
+                                <option value="{{$editJob['agency']}}">Actuelle :
                                     @if( $editJob['agency'] === 'Groupe_MO')
                                         Groupe MO
                                     @endif
@@ -48,12 +49,34 @@
                                     @endif
                                     @if($editJob['agency'] === 'Agence_EMO')
                                         Agence EMO
-                                    @endif</p>
+                                    @endif</option>
+                                <option value="Groupe_MO">Groupe MO</option>
+                                <option value="Agence_CMO">Agence CMO</option>
+                                <option value="Agence_DMO">Agence DMO</option>
+                                <option value="Agence_EMO-2">Agence EMO</option>
+                            </select>
                         </div>
 
                         <div class="col-sm-2">
                             <h5>Localisation</h5>
-                            <p class="up rounded-md shadow-md">{{$editJob['localisation']}}</p>
+{{--                            <x-input type="text" class="form-control" name="localisation"--}}
+{{--                                     value="{{$editJob['localisation']}}"></x-input>--}}
+                            <select style="width: 260px" name="localisation" id="localisation" class="up rounded-md shadow-md" required>
+                                <option value="{{$editJob['localisation']}}">Actuelle :
+                                    @if( $editJob['localisation'] === 'Saint-Egrève (38)')
+                                        Saint-Egrève (38)
+                                    @endif
+                                    @if( $editJob['localisation'] === 'Chambéry (73)')
+                                        Chambéry (73)
+                                    @endif
+                                    @if($editJob['localisation'] === 'Sainte-Blandine (38)')
+                                        Sainte-Blandine (38)
+                                    @endif
+                                    </option>
+                                <option value="Saint-Egrève (38)">Saint-Egrève (38)</option>
+                                <option value="Chambéry (73)">Chambéry (73)</option>
+                                <option value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
+                            </select>
                         </div>
 
                         <div class="col-sm-2">
@@ -122,29 +145,6 @@
                     </x-button>
                 </div>
             </form>
-
-            <script>
-                $selecterChoosen = $(document).querySelector("#choosen").value
-                //
-                // $(document).ready(function () {
-                //     hideAll();
-                //     $("#choosen").change(function (e) {
-                //         hideAll();
-                //         $(e.target.options).removeClass();
-                //         var $selectedOption = $(e.target.options[e.target.options.selectedIndex]);
-                //         $selectedOption.addClass('selected');
-                //         $('#' + $selectedOption.val()).show();
-                //     });
-                // });
-                //
-                // function hideAll() {
-                //     $("#Groupe_MO").hide();
-                //     $("#Agence_CMO").hide();
-                //     $("#Agence_DMO").hide();
-                //     $("#Agence_EMO").hide();
-                // }
-            </script>
-
 
             @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                 <div class="container text-center">

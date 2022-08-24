@@ -63,6 +63,7 @@ export default {
             servicesContactsList: false,
             limitsList: false,
             pillarsList: false,
+            jobsOfferList: false,
         },
     }),
     components: {
@@ -144,6 +145,10 @@ export default {
             store.dispatch('content/storePillarsList', pillarsList)
             this.ready.pillarsList = true
         },
+        storeJobsOfferList(jobsOfferList) {
+            store.dispatch('content/storeJobsOfferList', jobsOfferList)
+            this.ready.jobsOfferList = true
+        },
         isFullLoaded() {
             this.nbr.loaded = Object.values(this.ready).reduce((a, item) => a + item, 0)
 
@@ -191,6 +196,7 @@ export default {
             await axios.get(this.api_uri + 'data/chantiersList').then(response => this.storeChantiersList(response.data))
 
             await axios.get(this.api_uri + 'data/servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+            await axios.get(this.api_uri + 'data/jobsOfferList').then(response => this.storeJobsOfferList(response.data))
         },
 }
 </script>
