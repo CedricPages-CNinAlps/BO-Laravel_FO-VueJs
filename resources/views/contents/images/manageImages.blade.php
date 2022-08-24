@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_READER'))
+        @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_RH'))
 
             <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
                 supprimer.</p>

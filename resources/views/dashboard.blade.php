@@ -21,7 +21,19 @@
                         </div>
                     @elseif(Auth::user()->role !== 'reader')
                         Vous pouvez des à présent naviguer dans les onglets pour mettre à jour une partie des
-                        informations du site car vous avec un rôle d' <br><br><br>
+                        informations du site car vous avec un rôle
+                        @switch(Auth::user()->role)
+                            @case (Auth::user()->role === 'admin')
+                                d'
+                                @break
+                            @case (Auth::user()->role === 'editor')
+                                d'
+                                @break
+                            @case (Auth::user()->role === 'rh')
+                                de
+                                @break
+                                @endswitch
+                        <br><br><br>
                         <div class="p-6 bg-white text-xl font-semibold"><strong><u>
                                     @switch(Auth::user()->role)
                                         @case (Auth::user()->role === 'admin')
@@ -29,6 +41,9 @@
                                             @break
                                         @case (Auth::user()->role === 'editor')
                                             Editeur
+                                            @break
+                                        @case (Auth::user()->role === 'rh')
+                                            RH
                                             @break
                                     @endswitch
                                 </u></strong></div>
@@ -41,7 +56,7 @@
                 </div>
             </div>
 
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
+            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_RH'))
                 <div style="display: flex; flex-direction: column; align-items: center">
                     <h3>Données statistiques du site en plus de Matomo</h3>
                     <iframe class="rapportGoogle"
