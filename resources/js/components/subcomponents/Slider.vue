@@ -65,6 +65,9 @@ export default {
     props: {
         products: Array,
     },
+    data: () => ({
+        overlay: false,
+    }),
     computed: {
         brandsList() {
             return store.getters['content/brandsList']

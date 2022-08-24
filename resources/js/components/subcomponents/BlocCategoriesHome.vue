@@ -26,7 +26,7 @@
                 <router-link
                     itemprop="potentialAction"
                     class="detail"
-
+                    @click.native="$jump('productsList')"
                     :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">
                     <v-overlay
                         v-if="hover"

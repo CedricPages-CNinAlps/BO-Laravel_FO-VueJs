@@ -60,7 +60,7 @@
                 next-icon="mdi-menu-right"
             />
         </div>
-        <v-container class="section-produits">
+        <v-container class="section-produits" id="productsList">
             <v-alert
                 v-if="(brandParamSelectValue !== null && brandSelectValue === brandParamSelectValue && filterProducts.length === 0) || !alert"
                 v-model="alert"
