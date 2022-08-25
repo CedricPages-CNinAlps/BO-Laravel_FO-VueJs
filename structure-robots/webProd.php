@@ -15,6 +15,7 @@ use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
+use App\Http\Controllers\JobController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
@@ -402,6 +403,24 @@ Route::prefix('bo-groupe-mo')
                 Route::put('brand-update/{id}', [LimitController::class, 'homeBrandLimitUpdate']);
                 Route::put('post-update/{id}', [LimitController::class, 'homePostLimitUpdate']);
             });
+
+        Route::prefix('job-offer')
+            ->group(function () {
+                Route::get('manage', [JobController::class, 'manageJobsOffer'])
+                    ->name('jobs-manage');
+                Route::get('add', [JobController::class, 'create'])
+                    ->name('add-job');
+                Route::post('add', [JobController::class, 'store'])
+                    ->name('added-job');
+                Route::get('edit/{id}', [JobController::class, 'edit'])
+                    ->name('edit-job');
+                Route::get('show/{id}', [JobController::class, 'show'])
+                    ->name('show-job');
+                Route::put('update/{id}', [JobController::class, 'update']);
+                Route::put('manage-update/{id}', [JobController::class, 'manageUpdate']);
+                Route::delete('delete/{id}', [JobController::class, 'destroy'])
+                    ->name('delete-job');
+            });
     });
 
 /*
@@ -433,6 +452,7 @@ Route::prefix('/')
                 Route::get('servicesContactsList', [ServicesContactsController::class, 'index']);
                 Route::get('limitsList', [LimitController::class, 'index']);
                 Route::get('pillarsList', [PillarController::class, 'index']);
+                Route::get('jobsOfferList', [JobController::class, 'index']);
             });
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
