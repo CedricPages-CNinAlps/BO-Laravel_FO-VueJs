@@ -95,6 +95,10 @@
             </v-card>
         </v-dialog>
 
+        <div style="background-color: darkorange">
+        <SectionSearch/>
+        </div>
+
         <!--                </v-toolbar>-->
 
     </div>
@@ -103,9 +107,11 @@
 <script>
 import '@mdi/font/css/materialdesignicons.css'
 import store from "../../stores/app";
+import SectionSearch from "../sections/SectionSearch";
 
 export default {
     name: 'Header',
+    components: {SectionSearch},
     data: () => ({
         preprod: process.env.MIX_APP_URL,
         drawer: false,

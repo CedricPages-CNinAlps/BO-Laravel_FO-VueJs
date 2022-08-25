@@ -12,7 +12,6 @@
                                          class="blocMarqueHover">
                                     <router-link
                                         itemprop="potentialAction"
-                                        target="_blank"
                                         @click.native="$scrollToTop"
                                         class="detail"
                                         :to="{name: 'marque',params: {id: brands[+index + i].id,urlBrand: brands[+index + i].urlBrand,}}">

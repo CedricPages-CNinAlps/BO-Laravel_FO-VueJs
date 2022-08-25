@@ -418,7 +418,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('jobs-manage');
                 Route::get('add', [JobController::class, 'create'])
                     ->name('add-job');
-                Route::post('add', [JobController::class, 'show'])
+                Route::post('add', [JobController::class, 'store'])
                     ->name('added-job');
                 Route::get('edit/{id}', [JobController::class, 'edit'])
                     ->name('edit-job');

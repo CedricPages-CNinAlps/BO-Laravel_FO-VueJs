@@ -2,7 +2,7 @@
     <div class="catalogue-produits">
         <v-container>
             <v-row class="filter-produits" align="center" justify="center">
-                <v-col cols="4" v-if="tradeSelectValue === null">
+                <v-col id="productsList" cols="4" v-if="tradeSelectValue === null">
                     <label><i>Rechercher une catégorie :</i></label>
                     <v-autocomplete
                         id="category-our-brands"
@@ -60,7 +60,7 @@
                 next-icon="mdi-menu-right"
             />
         </div>
-        <v-container class="section-produits" id="productsList">
+        <v-container class="section-produits">
             <v-alert
                 v-if="(brandParamSelectValue !== null && brandSelectValue === brandParamSelectValue && filterProducts.length === 0) || !alert"
                 v-model="alert"
