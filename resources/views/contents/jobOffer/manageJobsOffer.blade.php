@@ -11,7 +11,8 @@
             supprimer des informations.</p>
 
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
-        <a class="btn btn-success add" role="button" type="button" href="{{ route('add-job') }}">Nouvelle offre d'emploi</a>
+            <a class="btn btn-success add" role="button" type="button" href="{{ route('add-job') }}">Nouvelle offre
+                d'emploi</a>
         @endif
 
         <div class="table-manage">

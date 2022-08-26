@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
 
             <p class="intro text-justify">Interface permettant la gestion des contacts reçu via le formulaire web.</p>
             <br>
@@ -34,7 +34,7 @@
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         <th>Lire</th>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
                             <th>DELETE</th>
                         @endif
                         <th>PJ</th>
@@ -52,6 +52,7 @@
                     </tr>
 
                     @foreach ($archives as $contact)
+                        @if(Auth::user()->role !== env('USER_RH'))
                         <tr>
                             <td class="text-center" style="width: 60px">{{$contact['id']}}</td>
                             <td style="width: 60px">
@@ -112,6 +113,70 @@
                                 @endif
                             </td>
                         </tr>
+                        @else
+                            @if($contact['service'] === 'Recrutement')
+                            <tr>
+                                <td class="text-center" style="width: 60px">{{$contact['id']}}</td>
+                                <td style="width: 60px">
+                                    <a class="btn show-archive" role="button" type="button"
+                                       href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}">
+                                        @svg('images/pictos/eye.svg', '')
+                                    </a>
+                                </td>
+                                @if( Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                                    <td style="width: 60px">
+
+                                        <form class="delete-activity"
+                                              action="/bo-groupe-mo/contactsaved/delete/{{$contact['id']}}"
+                                              method="post">
+                                            @method('DELETE')
+                                            @csrf
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/delete.svg', '')
+                                            </button>
+                                        </form>
+                                    </td>
+                                @endif
+                                <td>
+                                    @if ($contact['filename'] !== null)
+                                        <a class="btn show-archive" role="button" type="button"
+                                           href="{{$contact['filename']}}" target="_blank">
+                                            @svg('images/pictos/PDF.svg', '')
+                                        </a>
+                                    @endif
+                                </td>
+                                <td>{{$contact['company']}}</td>
+                                <td>{{$contact['gender']}}</td>
+                                <td>{{$contact['firstname']}}</td>
+                                <td>{{$contact['lastname']}}</td>
+                                <td>{{$contact['email']}}</td>
+                                <td>{{$contact['mobilePhone']}}</td>
+                                <td>{{$contact['created_at']}}</td>
+                                <td>{{$contact['agences']}}</td>
+                                <td>{{$contact['service']}}</td>
+                                <td>@if($contact['affirmation'] !== null)
+                                        {{ str_limit(strip_tags($contact['affirmation']), 20) }}
+                                        @if (strlen(strip_tags($contact['affirmation'])) > 20)
+                                            <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                                   class="btn btn-link btn-sm">Voir plus</a>
+                                        @endif
+                                    @else
+                                        {{ str_limit(strip_tags($contact['subject']), 20) }}
+                                        @if (strlen(strip_tags($contact['subject'])) > 20)
+                                            <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                                   class="btn btn-link btn-sm">Voir plus</a>
+                                        @endif
+                                    @endif
+                                </td>
+                                <td>{{ str_limit(strip_tags($contact['message']), 1) }}
+                                    @if (strlen(strip_tags($contact['message'])) > 0)
+                                        <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
+                                               class="btn btn-link btn-sm">Voir plus</a>
+                                    @endif
+                                </td>
+                            </tr>
+                            @endif
+                        @endif
                     @endforeach
 
                 </table>
