@@ -96,7 +96,7 @@
         </v-dialog>
 
         <div style="background-color: darkorange">
-        <SectionSearch/>
+        <SectionSearch v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
         </div>
 
         <!--                </v-toolbar>-->

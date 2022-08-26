@@ -46,8 +46,10 @@
             <div class="col-sm-8">
                 <h3>Object :</h3>
                 <p class="up rounded-md shadow-md">
-                    @if($showArchive['affirmation'] !== null  || $showArchive['affirmation'] !== 'undefined')
+                    @if($showArchive['affirmation'] !== null && $showArchive['subject'] === null)
                         {{ $showArchive['affirmation'] }}
+                    @elseif($showArchive['affirmation'] !== null && $showArchive['subject'] !== null)
+                        {{ $showArchive['affirmation'] . ' - ' . $showArchive['subject']}}
                     @else
                         {{ $showArchive['subject'] }}
                     @endif
@@ -64,7 +66,7 @@
 
         <hr class="my-5">
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
             <div class="container text-center">
                 <p class="caution"><strong>Si vous voulez supprimer définitivement le contact à la suite d'une requête
                         client, cliquez sur "Supprimer".</strong></p>

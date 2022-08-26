@@ -28,6 +28,16 @@ class PictureController extends Controller
             })
             ->paginate(20);
 
+        $RHPictures = Picture::orderBy('created_at', 'desc')->orderBy('id', 'asc')
+            ->where('path', 'like', '%teams%')->orWhere('path', 'like', '%employees%')
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('name', 'like', '%' . $queryName . '%');
+            })
+            ->when($request->queryDetail, function ($query, $queryDetail) {
+                return $query->where('detail', 'like', '%' . $queryDetail . '%');
+            })
+            ->paginate(20);
+
         $directoriesList = str_replace("public/assets/", "", Storage::directories('public/assets'));
         $directories = [];
 
@@ -77,8 +87,9 @@ class PictureController extends Controller
         }
 
         $countPictures = Picture::count();
+        $countRHPictures = Picture::where('path', 'like', '%teams%')->orWhere('path', 'like', '%employees%')->count();
 
-        return view('contents.images.manageImages', compact('pictures', 'directories', 'query', 'countPictures'))
+        return view('contents.images.manageImages', compact('pictures','RHPictures', 'directories', 'query', 'countPictures', 'countRHPictures'))
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
