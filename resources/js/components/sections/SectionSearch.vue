@@ -167,7 +167,11 @@ export default {
             this.people.filter(peop => {
                 this.jobs.filter(job => {
                     if (peop.name !== null && peop.name === job.name) {
-                        return values.push(([peop.name].toString()).concat(' ', [peop.group].toString(), ' ',[job.job].toString()))
+                        let obj = JSON.stringify({
+                                searchInformation:
+                                    ([peop.name].toString()).concat(' ', [peop.group].toString(), ' ', [job.job].toString()),
+                            })
+                        return values.push(obj,peop,job)
                     }
                 })
             })
