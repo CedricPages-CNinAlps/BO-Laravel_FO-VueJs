@@ -34,14 +34,7 @@
 
                         <div class="col-sm-9">
                             <x-label for="title" class="form-label">Titre</x-label>
-                            <textarea id="editorTitre" style="height: 300px !important;" type="textarea" class="form-control" name="title" placeholder="Titre"
-                                     required></textarea>
-                        </div>
-
-                        <div class="col-sm-12">
-                            <x-label for="content" class="form-label">Contenu</x-label>
-                            <textarea type="textarea" id="editor2" class="form-control" name="content"
-                                      placeholder="Contenu" style="height: 350px"></textarea>
+                            <textarea id="editorTitre" style="height: 300px !important;" type="textarea" class="form-control" name="title" placeholder="Titre"></textarea>
                         </div>
 
                         <div class="col-sm-6">
@@ -87,6 +80,12 @@
                                 </script>
                             </div>
                         </div>
+
+{{--                        <div class="col-sm-12">--}}
+{{--                            <x-label for="content" class="form-label">Contenu (Facultatif)</x-label>--}}
+{{--                            <textarea type="textarea" id="editor2" class="form-control" name="content"--}}
+{{--                                      placeholder="Contenu" style="height: 350px"></textarea>--}}
+{{--                        </div>--}}
 
                     </div>
 

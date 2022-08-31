@@ -40,16 +40,17 @@
                         <div class="col-sm-2">
                             <x-label for="localisation" class="form-label">Localisation</x-label>
                             <select name="localisation" id="Groupe_MO" class="up rounded-md shadow-md" style="width: 260px">
-                                <option value="Saint-Egrève (38)">Saint-Egrève (38)</option>
-                                <option value="Chambéry (73)">Chambéry (73)</option>
-                                <option value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
+                                <option value="" class="local">Choisir la localisation</option>
+                                <option id="Agence_CMO" value="Saint-Egrève (38)">Saint-Egrève (38)</option>
+                                <option id="Agence_DMO" value="Chambéry (73)">Chambéry (73)</option>
+                                <option id="Agence_EMO" value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
                             </select>
-                            <x-input type="text" class="form-control" name="localisation" placeholder="Saint-Egrève (38)"
-                                     id="Agence_CMO" value="Saint-Egrève (38)"></x-input>
-                            <x-input type="text" class="form-control" name="localisation" placeholder="Chambéry (73)"
-                                     id="Agence_DMO" value="Chambéry (73)">Chambéry (73)</x-input>
-                            <x-input type="text" class="form-control" name="localisation" placeholder="Sainte-Blandine (38)"
-                                     id="Agence_EMO" value="Sainte-Blandine (38)">Sainte-Blandine (38)</x-input>
+{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Saint-Egrève (38)"--}}
+{{--                                     id="Agence_CMO" value="Saint-Egrève (38)"></x-input>--}}
+{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Chambéry (73)"--}}
+{{--                                     id="Agence_DMO" value="Chambéry (73)"></x-input>--}}
+{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Sainte-Blandine (38)"--}}
+{{--                                     id="Agence_EMO" value="Sainte-Blandine (38)"></x-input>--}}
                         </div>
 
                         <div class="col-sm-2">
@@ -110,25 +111,25 @@
                 </div>
             </form>
 
-            <script>
-                $(document).ready(function () {
-                    hideAll();
-                    $("#choosen").change(function (e) {
-                        hideAll();
-                        $(e.target.options).removeClass();
-                        var $selectedOption = $(e.target.options[e.target.options.selectedIndex]);
-                        $selectedOption.addClass('selected');
-                        $('#' + $selectedOption.val()).show();
-                    });
-                });
+{{--            <script>--}}
+{{--                $(document).ready(function () {--}}
+{{--                    hideAll();--}}
+{{--                    $("#choosen").change(function (e) {--}}
+{{--                        hideAll();--}}
+{{--                        $(e.target.options).removeClass();--}}
+{{--                        var $selectedOption = $(e.target.options[e.target.options.selectedIndex]);--}}
+{{--                        $selectedOption.addClass('selected');--}}
+{{--                        $('#' + $selectedOption.val()).show();--}}
+{{--                    });--}}
+{{--                });--}}
 
-                function hideAll() {
-                    $("#Groupe_MO").hide();
-                    $("#Agence_CMO").hide();
-                    $("#Agence_DMO").hide();
-                    $("#Agence_EMO").hide();
-                }
-            </script>
+{{--                function hideAll() {--}}
+{{--                    $("#Groupe_MO").hide();--}}
+{{--                    $("#Agence_CMO").hide();--}}
+{{--                    $("#Agence_DMO").hide();--}}
+{{--                    $("#Agence_EMO").hide();--}}
+{{--                }--}}
+{{--            </script>--}}
 
         @else
             <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
