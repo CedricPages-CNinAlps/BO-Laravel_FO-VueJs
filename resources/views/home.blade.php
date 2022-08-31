@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{{--<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">--}}
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
-    @if( config('app.name') !== 'Preprod Groupe MO')
+{{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}
     <script type="text/javascript"
             src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js"></script>
     <script type="text/javascript">
@@ -80,7 +80,7 @@
         (tarteaucitron.job = tarteaucitron.job || []).push('gtag');
         @endif
     </script>
-    @endif
+{{--    @endif--}}
 
     @if( config('app.name') === 'Preprod Groupe MO')
         <script src="http://localhost:8098"></script>
@@ -93,9 +93,9 @@
 <script src="{{ mix('js/admin.js') }}"></script>
 
 <!-- Matomo -->
-@if( config('app.name') !== 'Preprod Groupe MO')
+{{--@if( config('app.name') !== 'Preprod Groupe MO')--}}
 <script>tarteaucitron.user.matomoHost = '//matomo.groupe-mo.fr/';</script>
-@endif
+{{--@endif--}}
 
 </body>
 </html>

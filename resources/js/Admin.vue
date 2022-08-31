@@ -176,8 +176,8 @@ export default {
 
             axios.get(this.api_uri + 'data/ongletsList').then(response => this.storeOngletsList(response.data))
             axios.get(this.api_uri + 'data/jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-            await axios.get(this.api_uri + 'data/limitsList').then(response => this.storeLimitsList(response.data))
-            await axios.get(this.api_uri + 'data/agencesList').then(response => this.storeAgencesList(response.data))
+            axios.get(this.api_uri + 'data/limitsList').then(response => this.storeLimitsList(response.data))
+            axios.get(this.api_uri + 'data/agencesList').then(response => this.storeAgencesList(response.data))
             await axios.get(this.api_uri + 'data/contentsList').then(response => this.storeContentsList(response.data))
 
             await axios.get(this.api_uri + 'data/productsList').then(response => this.storeProductsList(response.data))
@@ -215,6 +215,13 @@ export default {
         font-family: 'Fira Sans', sans-serif !important;
         word-break: break-word !important;
     }
+}
+
+// Gestion du bouton voir plus du Slider Marque en hover
+#home > div > div.container.section-slider-brands > div > div > div > div > div > div > div > div > a > span > div > div.v-responsive__content {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
 }
 
 .vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content {

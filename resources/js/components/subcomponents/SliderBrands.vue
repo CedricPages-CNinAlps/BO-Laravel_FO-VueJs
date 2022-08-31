@@ -1,5 +1,5 @@
 <template>
-    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000" itemscope :show-arrows="false"
+    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="200000" itemscope :show-arrows="false"
                 itemtype="https://schema.org/Brand">
         <template v-for="(item, index) in brands">
             <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
@@ -25,7 +25,10 @@
                                                 width="120"
                                                 :src="brands[+index + i].src"
                                                 :alt="brands[+index + i].alt"
-                                            ></v-img></span>
+                                            >
+                                                                            <v-btn class="bouton"
+                                                                                small color="#079e39" style="color: white">Voir plus</v-btn>
+                                            </v-img></span>
                                         <v-row class="fill-height"
                                                align="center"
                                                justify="center">
@@ -67,9 +70,13 @@ export default {
 }
 </script>
 
-<style scoped>
-.blocMarqueHover{
-    background-color: unset!important;
+<style lang="scss" scoped>
+.blocMarqueHover {
+    background-color: unset !important;
+
+    .bouton {
+        visibility : hidden;
+    }
 }
 
 .blocMarqueHover:hover {
@@ -77,5 +84,9 @@ export default {
     border-radius: 5%;
     max-height: 140px;
     max-width: 160px;
+
+    .bouton {
+        visibility : visible;
+    }
 }
 </style>

@@ -1,17 +1,17 @@
 <template>
     <div id="home">
-        <SectionJumbotron :idPage="idPage"/>
-        <SectionCategoriesProducts/>
-        <SectionAgency/>
-        <SectionButtonRecrutment v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
-        <SectionContent :idPage="idPage" position="top"/>
-        <SectionSlider :limit="true" style="background-color: #EEF1F1"/>
-        <SectionActivity/>
-        <SectionContent :idPage="idPage" position="center"/>
-        <SectionSliderBrands :limit="true" style="background-color: #EEF1F1"/>
-        <SectionContent :idPage="idPage" position="bottom"/>
-        <SectionArticles :limit="true"/>
-        <SectionContent :idPage="idPage" position="bottom-2"/>
+        <SectionJumbotron :idPage="idPage" />
+        <SectionCategoriesProducts />
+        <SectionAgency />
+        <SectionButtonRecrutment />
+        <SectionContent :idPage="idPage" position="top" />
+        <SectionSlider :limit="true" style="background-color: #EEF1F1" />
+        <SectionActivity />
+        <SectionContent :idPage="idPage" position="center" />
+        <SectionSliderBrands :limit="true" style="background-color: #EEF1F1" />
+        <SectionContent :idPage="idPage" position="bottom" />
+        <SectionArticles :limit="true" />
+        <SectionContent :idPage="idPage" position="bottom-2" />
     </div>
 </template>
 
@@ -43,11 +43,12 @@ export default {
         SectionActivity,
         SectionButtonRecrutment
     },
-    data: () => ({
+    data() {
+        return {
             idPage: 1,
             preprod: process.env.MIX_APP_URL,
-        overlay: false,
-    }),
+        }
+    },
     created() {
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - Accueil'
