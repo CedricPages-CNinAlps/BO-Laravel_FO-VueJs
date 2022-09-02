@@ -17,4 +17,7 @@ export default {
     storeFooterNetworksList(store, footerNetworksList) {
         store.commit('SET_FOOTER_NETWORKS_LIST', footerNetworksList)
     },
+    storeSearchList(store, searchList) {
+        store.commit('SET_SEARCH_LIST', searchList)
+    },
 }

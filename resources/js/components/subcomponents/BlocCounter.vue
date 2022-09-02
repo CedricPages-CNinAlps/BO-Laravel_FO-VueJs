@@ -11,6 +11,7 @@
                        alt="Retrouver nous dans nos 3 magasins"
                 ></v-img>
                 <v-card-title align="center" style="padding: unset !important;">
+<!--                    <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;" @scroll.passive="restartPrim">-->
                     <h3 class="text-uppercase" style="color: #079e39; font-weight: bold; width: max-content;">
                         {{ valueTer }} agences
                     </h3>
@@ -66,7 +67,17 @@ export default {
             valueTer: 0,
         }
     },
-
+    // computed: {
+    //     restartPrim(){
+    //         return this.intervalPrim = setInterval(() => {
+    //             if (this.valuePrim >= 30000) {
+    //                 return (this.valuePrim = 30000)
+    //             }
+    //             this.valuePrim += 99
+    //
+    //         }, 5)
+    //     }
+    // },
     mounted() {
         this.intervalPrim = setInterval(() => {
             if (this.valuePrim >= 30000) {

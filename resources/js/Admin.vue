@@ -64,6 +64,7 @@ export default {
             limitsList: false,
             pillarsList: false,
             jobsOfferList: false,
+            searchList: false
         },
     }),
     components: {
@@ -100,6 +101,10 @@ export default {
         storeLimitsList(limitsList) {
             store.dispatch('general/storeLimitsList', limitsList)
             this.ready.limitsList = true
+        },
+        storeSearchList(searchList) {
+            store.dispatch('general/storeSearchList', searchList)
+            this.ready.searchList = true
         },
         storeActivitiesList(activitiesList) {
             store.dispatch('content/storeActivitiesList', activitiesList)
@@ -180,6 +185,7 @@ export default {
             axios.get(this.api_uri + 'data/agencesList').then(response => this.storeAgencesList(response.data))
             await axios.get(this.api_uri + 'data/contentsList').then(response => this.storeContentsList(response.data))
 
+            await axios.get(this.api_uri + 'data/searchList').then(response => this.storeSearchList(response.data))
             await axios.get(this.api_uri + 'data/productsList').then(response => this.storeProductsList(response.data))
             await axios.get(this.api_uri + 'data/brandsList').then(response => this.storeBrandsList(response.data))
             await axios.get(this.api_uri + 'data/articlesList').then(response => this.storeArticlesList(response.data))

@@ -1,5 +1,6 @@
 <template>
     <div id="home">
+        <SearchModule v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: orange"/>
         <SectionJumbotron :idPage="idPage" />
         <SectionCategoriesProducts />
         <SectionAgency />
@@ -27,10 +28,12 @@ import SectionSliderBrands from "./sections/SectionSliderBrands";
 import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
 import SectionCategoriesProducts from "./sections/SectionCategoriesProducts";
 import SectionButtonRecrutment from "./sections/SectionButtonRecrutment";
+import SearchModule from "./sections/SearchModule";
 
 export default {
     name: 'Home',
     components: {
+        SearchModule,
         SectionCategoriesProducts,
         BlocCategoriesHome,
         SectionSliderBrands,

@@ -28,6 +28,10 @@
             <!--                        Inscrivez-vous aux JIMO-->
             <!--                    </v-btn>-->
         </v-container>
+<!--        <div style="background-color: darkorange">-->
+        <v-container>
+            <SectionSearch v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
+        </v-container>
 
         <v-toolbar flat class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
@@ -94,11 +98,6 @@
                 </v-list>
             </v-card>
         </v-dialog>
-
-        <div style="background-color: darkorange">
-        <SectionSearch v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
-        </div>
-
         <!--                </v-toolbar>-->
 
     </div>

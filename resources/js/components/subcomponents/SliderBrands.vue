@@ -1,5 +1,5 @@
 <template>
-    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="200000" itemscope :show-arrows="false"
+    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000" itemscope :show-arrows="false"
                 itemtype="https://schema.org/Brand">
         <template v-for="(item, index) in brands">
             <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">

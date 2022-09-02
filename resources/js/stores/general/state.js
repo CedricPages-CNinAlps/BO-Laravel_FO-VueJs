@@ -5,4 +5,5 @@ export default {
     footerItemsList: [],
     footerLogosList: [],
     footerNetworksList: [],
+    searchList: [],
 }

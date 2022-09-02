@@ -17,4 +17,7 @@ export default {
     SET_FOOTER_NETWORKS_LIST: (state, footerNetworksList) => {
         state.footerNetworksList = footerNetworksList
     },
+    SET_SEARCH_LIST: (state, searchList) => {
+        state.searchList = searchList
+    },
 }

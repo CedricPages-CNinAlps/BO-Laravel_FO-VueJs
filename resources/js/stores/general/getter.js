@@ -5,4 +5,5 @@ export default {
     footerItemsList: state => state.footerItemsList,
     footerLogosList: state => state.footerLogosList,
     footerNetworksList: state => state.footerNetworksList,
+    searchList: state => state.searchList,
 }
