@@ -28,10 +28,8 @@
             <!--                        Inscrivez-vous aux JIMO-->
             <!--                    </v-btn>-->
         </v-container>
-<!--        <div style="background-color: darkorange">-->
         <v-container style="display: flex">
-            <SectionSearch v-if="preprod === 'https://www.preprod.groupe-mo.fr'"  style="background-color: darkred"/>
-            <SearchModule v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: orange"/>
+            <SearchModule v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
         </v-container>
 
         <v-toolbar flat class="nav-toolbar" height="auto">
@@ -107,12 +105,11 @@
 <script>
 import '@mdi/font/css/materialdesignicons.css'
 import store from "../../stores/app";
-import SectionSearch from "../sections/SectionSearch";
 import SearchModule from "../sections/SearchModule";
 
 export default {
     name: 'Header',
-    components: {SectionSearch,SearchModule},
+    components: {SearchModule},
     data: () => ({
         preprod: process.env.MIX_APP_URL,
         drawer: false,
