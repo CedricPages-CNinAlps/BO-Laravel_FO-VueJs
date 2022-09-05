@@ -1,5 +1,5 @@
 <template>
-    <v-container style="display: flex; justify-content: center;">
+    <v-container style="display: flex; justify-content: center; flex-direction: column; align-items:center">
 <!--        <v-autocomplete-->
 <!--            style="max-width: 400px"-->
 <!--            v-model="searchedValue"-->
@@ -14,6 +14,7 @@
 <!--            solo-->
 <!--            dense-->
 <!--        >-->
+        <h3 class="text-center text-white">Sol 1 : Computed ne s'execute pas - Sans ou avec filtre url done</h3>
         <v-autocomplete
             style="max-width: 400px"
             v-model="searchedValue"
@@ -66,12 +67,12 @@
 <!--                            class="detail"-->
 <!--                            style="display: flex;justify-content: space-between; align-items: center; align-content: center"-->
 <!--                            :to="{name: 'produit',params: {urlProduct: data.item.products.urlProduct}}">-->
-                        <a
-                            itemprop="potentialAction"
-                            @change="$scrollToTop"
-                            class="detail"
-                            style="display: flex;justify-content: space-between; align-items: center; align-content: center"
-                            :href="path+'/nos-produits/'+data.item.products.urlProduct">
+<!--                        <a-->
+<!--                            itemprop="potentialAction"-->
+<!--                            @change="$scrollToTop"-->
+<!--                            class="detail"-->
+<!--                            style="display: flex;justify-content: space-between; align-items: center; align-content: center"-->
+<!--                            :href="path+'/nos-produits/'+data.item.products.urlProduct">-->
                             <v-list-item-avatar id="avatarProducts"
                                                 style="height: 60px !important; width: 60px !important;">
                                 <v-img contain :src="data.item.products.src" :alt="data.item.products.alt"></v-img>
@@ -85,7 +86,7 @@
                                                 style="height: 60px !important; width: 60px !important;">
                                 <v-img contain :src="data.item.brands.src" :alt="data.item.brands.alt"></v-img>
                             </v-list-item-avatar>
-                        </a>
+<!--                        </a>-->
                     </v-list-item-content>
                 </template>
             </template>

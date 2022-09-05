@@ -1,18 +1,12 @@
 <template>
-    <v-container style="display: flex; justify-content: center;">
-<!--        <v-autocomplete-->
-<!--            v-model="categorySelectValue"-->
-<!--            :items="optionsCategories"-->
-<!--            placeholder="Recherche"-->
-<!--            prepend-icon="mdi-magnify"-->
-<!--            color="#079e39"-->
-<!--            auto-select-first-->
-<!--            clearable dense-->
-<!--            solo eager-->
-<!--        >-->
+    <v-container style="display: flex; justify-content: center; flex-direction: column; align-items:center">
+        <h3 class="text-center">Sol 2 : Computed done - Sans filtre url done - Avec filtre url none</h3>
         <v-autocomplete
+            style="max-width: 400px"
             v-model="searchSelectValue"
             :items="optionsSearch"
+            :search-input.sync="inputSearch"
+            item-text="searchInformation"
             placeholder="Recherche"
             prepend-icon="mdi-magnify"
             color="#079e39"
@@ -25,16 +19,14 @@
                 slot-scope="data"
             >
                 <v-chip
+                    label
+                    outlined
+                    large
                     :input-value="data.selected"
-                    @input="data.parent.selectItem(data.item.products)"
+                    @input="data.parent.selectItem(data.item)"
                 >
-                    <v-avatar>
-                        <v-img :src="data.item.products.src"></v-img>
-                    </v-avatar>
-                    <v-spacer></v-spacer>
                     {{ data.item.products.name }}
                 </v-chip>
-                <!--                                <span v-text="data.item.products.name"></span>-->
             </template>
             <template slot="no-data">
                 <v-list-item>
@@ -54,7 +46,7 @@
                     <v-list-item-content>
                         <a
                             itemprop="potentialAction"
-                            @change="$scrollToTop"
+                            @change.native="$scrollToTop"
                             class="detail"
                             style="display: flex;justify-content: space-between; align-items: center; align-content: center"
                             :href="path+'/nos-produits/'+data.item.products.urlProduct">
@@ -65,7 +57,7 @@
                             <div class="v-list-item__title">
                                 <v-list-item-title
                                     v-html="data.item.products.name"></v-list-item-title>
-                                <v-list-item-subtitle v-html="data.item.brands.name"></v-list-item-subtitle>
+                                <v-list-item-subtitle v-html="data.item.products.brand"></v-list-item-subtitle>
                             </div>
                             <v-list-item-avatar id="avatarBrands"
                                                 style="height: 60px !important; width: 60px !important;">
@@ -76,13 +68,6 @@
                 </template>
             </template>
         </v-autocomplete>
-<!--        <div class="section-produits">-->
-<!--            <BlocProduit-->
-<!--                v-for="product in filterProducts"-->
-<!--                :key="product.id"-->
-<!--                :product="product"-->
-<!--            />-->
-<!--        </div>-->
     </v-container>
 </template>
 
@@ -98,30 +83,22 @@ export default {
         path: process.env.MIX_APP_URL,
         searchBrands: [],
         searchProducts: [],
-        // categorySelectValue: null,
-        // optionsCategories: [],
         searchSelectValue: null,
         optionsSearch: [],
-        // filterProducts: [],
-        results: [],
+        filterSearch: [],
+        inputSearch: null,
+        isLoading: false,
     }),
     watch: {
-        // categorySelectValue: function (newVal, oldVal) {
-        //     if (newVal !== oldVal) {
-        //         this.hydrateProductsFilter()
-        //     }
-        // },
-        // productsList: function () {
-        //     this.generateCategoriesOptions()
-        //     this.hydrateProductsFilter()
-        // },
-        searchSelectValue: function (newVal, oldVal) {
+        inputSearch: function (newVal, oldVal) {
+            // console.log('inputSearch oldVal : ' + oldVal + ' ==> ' + newVal)
             if (newVal !== oldVal) {
                 this.generateSearchOptions()
             }
         },
-        concatSearchValues: function () {
+        searchList: function () {
             this.generateSearchOptions()
+            // this.hydrateSearchFilter()
         }
     },
     methods: {
@@ -129,59 +106,57 @@ export default {
             this.optionsSearch = []
             let search = []
             this.concatSearchValues.filter(product => {
-                if (product.searchInformation !== null) {
+                if (product.searchInformation.includes(this.searchSelectValue)) {
                     return search.push(product)
                     // return search.push([product.searchInformation].includes(this.searchSelectValue))
-                }
+                } else return search.push(product)
             })
-            this.optionsSearch = search.flat().sort()
+            return this.optionsSearch = search.flat().sort()
         },
-        // generateCategoriesOptions() {
-        //     this.optionsCategories = []
-        //     let categories = []
-        //     this.productsList.filter(product => {
-        //         if (product.category !== null) {
-        //             return categories.push([product.category].toString().split(','))
-        //         }
-        //     })
-        //     this.optionsCategories = categories.flat().sort()
-        // },
-        // hydrateProductsFilter() {
-        //     this.filterProducts = []
-        //     if (this.categorySelectValue !== null) {
-        //         return this.filterProducts = this.productsList.filter(product => [product.category].toString().includes(this.categorySelectValue))
+        // hydrateSearchFilter() {
+        //     this.filterSearch = []
+        //     if (this.searchSelectValue !== null) {
+        //         this.filterSearch = this.concatSearchValues.filter(product => {
+        //             if (product.searchInformation.includes(this.searchSelectValue)) {
+        //                 return product.products
+        //             }
+        //         })
         //     } else {
-        //         return this.filterProducts = this.productsList
+        //         return this.filterSearch = this.concatSearchValues.filter(product => product.products)
         //     }
-        // },
+        // }
     },
     computed: {
-        // productsList() {
-        //     return store.getters['content/productsList']
-        // },
         searchList() {
             return store.getters['general/searchList']
         },
-        brands() {
-            return this.searchList.brands.filter(Brands => {
-                this.searchBrands.push(Brands)
-                return Brands
-            })
-        },
-        products() {
-            return this.searchList.products.filter(Products => {
-                this.searchProducts.push(Products)
-                return Products
-            })
-        },
+        // brands() {
+        //     console.log('searchList in brands ' + this.searchList)
+        //     return this.searchList.brands.filter(Brands => {
+        //         this.searchBrands.push(Brands)
+        //         console.log('Brands ' + Brands)
+        //         return Brands
+        //     })
+        // },
+        // products() {
+        //     console.log('searchList in products ' + this.searchList)
+        //     return this.searchList.products.filter(Products => {
+        //         this.searchProducts.push(Products)
+        //         console.log('Products ' + Products)
+        //         return Products
+        //     })
+        // },
         concatSearchValues() {
+            // console.log('searchList in concat ' + this.searchList)
             let searchedValues = []
-            this.searchBrands.filter(valuesBrands => {
-                this.searchProducts.filter(valuesProducts => {
+            // this.searchBrands.filter(valuesBrands => {
+            //     this.searchProducts.filter(valuesProducts => {
+
+            this.searchList.brands.filter(valuesBrands => {
+                this.searchList.products.filter(valuesProducts => {
                     if (valuesBrands.name !== null && valuesProducts.brand === valuesBrands.name) {
                         let obj = JSON.stringify({
                             searchInformation:
-                            // ([valuesBrands.name].toString()).concat(' ', valuesBrands.description, ' ', valuesProducts.name, ' ', valuesProducts.description).replace(/<[^>]*>?/gm, ''),
                                 ([valuesBrands.name].toString()).concat(' ', valuesProducts.name, ' ', valuesProducts.description).replace(/<[^>]*>?/gm, ''),
                             brands: valuesBrands,
                             products: valuesProducts
@@ -196,14 +171,17 @@ export default {
         },
     },
     mounted() {
-        // if (0 !== this.productsList.length) {
-        //     this.generateCategoriesOptions()
-        //     this.hydrateProductsFilter()
-        // }
         if (0 !== this.concatSearchValues.length) {
             this.generateSearchOptions()
+            // this.hydrateSearchFilter()
         }
     },
+    // created() {
+    //     if (0 !== this.concatSearchValues.length) {
+    //         this.generateSearchOptions()
+    //         // this.hydrateSearchFilter()
+    //     }
+    // },
 }
 </script>
 
