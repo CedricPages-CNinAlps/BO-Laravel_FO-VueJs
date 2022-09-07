@@ -80,13 +80,30 @@ class BrandController extends Controller
             ->when($request->queryCategorie, function ($query, $queryCategorie) {
                 return $query->where('category', 'like', '%'.$queryCategorie.'%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(10);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countBrands = Brand::count();
         $allBrands = Brand::orderBy('priority','asc')->get();
         $limitBrand = Limit::all();
 
-        return view('contents.brand.manageBrands', compact('brands','query', 'countBrands','allBrands','limitBrand'))
+        return view('contents.brand.manageBrands', compact('brands','query', 'optionVisibility', 'countBrands','allBrands','limitBrand'))
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
@@ -95,7 +112,7 @@ class BrandController extends Controller
     {
         $newBrand                = new Brand();
         ($request->input('priority') !== null) ? $newBrand->priority = $request->input('priority') : $newBrand->priority = 1000;
-        $newBrand->visibility = null;
+        $newBrand->visibility = 'null';
         $newBrand->name         = $request->input('name');
 
         $urlBrandGenerate = $this->Url_Rewriting($newBrand->name);

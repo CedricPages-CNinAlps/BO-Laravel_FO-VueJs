@@ -78,13 +78,30 @@ class ProductController extends Controller
                 return $query->where('description', 'like', '%' . $queryDesciption . '%')
                     ->orWhere('detail', 'like', '%' . $queryDesciption . '%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(5);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countProducts = Product::count();
         $allProducts = Product::all();
         $limitProduct = Limit::all();
 
-        return view('contents.product.manageProducts', compact('products', 'query', 'countProducts', 'limitProduct', 'allProducts', 'limitProduct'))
+        return view('contents.product.manageProducts', compact('products', 'query', 'optionVisibility','countProducts', 'limitProduct', 'allProducts', 'limitProduct'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
@@ -93,7 +110,7 @@ class ProductController extends Controller
     {
         $newProduct = new Product();
         ($request->input('priority') !== null) ? $newProduct->priority = $request->input('priority') : $newProduct->priority = 1000;
-        $newProduct->visibility = null;
+        $newProduct->visibility = 'null';
         $newProduct->name = $request->input('name');
         $newProduct->brand = $request->input('brand');
         $newProduct->description = $request->input('description');

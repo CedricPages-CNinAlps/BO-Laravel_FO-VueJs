@@ -11,12 +11,13 @@ class Content extends Model
     use HasFactory;
     use AttachableConcern;
 
-    public $fillable = ['header_onglets_id', 'titre_h2', 'content', 'position'];
+    public $fillable = ['header_onglets_id','visibility', 'titre_h2', 'content', 'position'];
 
     public static function draft()
     {
         return self::firstOrCreate([
             'header_onglets_id' => 1,
+            'visibility' => 'null',
             'titre_h2' => null,
             'content' => '',
             'position' => 'top',

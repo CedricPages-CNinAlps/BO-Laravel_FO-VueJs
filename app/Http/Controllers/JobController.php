@@ -31,10 +31,27 @@ class JobController extends Controller
             ->when($request->queryAgency, function ($query, $queryAgency) {
                 return $query->where('agency', 'like', '%' . $queryAgency . '%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(5);
 
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
+
         $countJobsOffer = Job::count();
-        return view('contents.jobOffer.manageJobsOffer', compact('jobsOffer', 'query', 'countJobsOffer'))
+        return view('contents.jobOffer.manageJobsOffer', compact('jobsOffer', 'query', 'optionVisibility', 'countJobsOffer'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
@@ -55,7 +72,7 @@ class JobController extends Controller
     public function store(Request $request)
     {
         $newJob = new Job();
-        $newJob->visibility = null;
+        $newJob->visibility = 'null';
         $newJob->refoffer = 'MO-'.date('dmYis');
         $newJob->title = $request->input('title');
         $newJob->agency = $request->input('agency');

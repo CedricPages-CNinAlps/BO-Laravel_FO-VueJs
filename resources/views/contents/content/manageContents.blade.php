@@ -21,6 +21,7 @@
                 {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
                 {{ Form::close() }}
 
+                {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
                 {{ Form::select('queryPage', $directoriesPages, (isset($query) && isset($query['queryPage']) ? $query['queryPage'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Page' ]) }}
                 {{ Form::select('queryPosition', $directoriesPosition, (isset($query) && isset($query['queryPosition']) ? $query['queryPosition'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Position ___' ]) }}
                 {{ Form::text('queryTitle', (isset($query) && isset($query['queryTitle']) ? $query['queryTitle'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Titre' ]) }}

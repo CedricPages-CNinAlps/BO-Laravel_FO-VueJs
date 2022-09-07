@@ -137,6 +137,10 @@
             align-items: center;
         }
 
+        //#navbarSupportedContent > ul > li:hover > a > svg:hover {
+        //   fill: #079e39 !important;
+        //}
+
         .Account:hover {
             background-color: #079e39;
             border-radius: 50% 20% / 10% 40%;
@@ -317,7 +321,8 @@
                                     <a class="nav-link menuPosition" aria-current="page"
                                        href="{{ route('users-manage') }}">
                                         @svg('images/pictos/user-manage.svg', '')
-                                        <div class="Account" style="padding: 4px">{{ __('Users') }}</div>
+                                        <div class="Account" id="userAccount"
+                                             style="padding: 4px">{{ __('Users') }}</div>
                                     </a>
                                 </li>
                             @endif
@@ -526,13 +531,13 @@
                                 </li>
 
                                 <!-- Nav Archive Mail Formulaire de Contacts -->
-                                    <li class="nav-item bg-lg PositionNav">
-                                        <a class="nav-link menuPosition" aria-current="page"
-                                           href="{{ route('archives-manage') }}">
-                                            @svg('images/pictos/archive.svg', '')
-                                            <div class="Account" style="padding: 4px">{{ __('Archives') }}</div>
-                                        </a>
-                                    </li>
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('archives-manage') }}">
+                                        @svg('images/pictos/archive.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Archives') }}</div>
+                                    </a>
+                                </li>
                             @endif
 
                             @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))

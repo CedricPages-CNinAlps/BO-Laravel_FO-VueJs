@@ -78,12 +78,29 @@ class PostController extends Controller
             ->when($request->queryContent, function ($query, $queryContent) {
                 return $query->where('content', 'like', '%' . $queryContent . '%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(10);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countPosts = Post::count();
         $limitPosts = Limit::all();
 
-        return view('contents.posts.managePosts', compact('posts', 'query', 'countPosts', 'limitPosts'))
+        return view('contents.posts.managePosts', compact('posts', 'query', 'optionVisibility', 'countPosts', 'limitPosts'))
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
@@ -91,7 +108,7 @@ class PostController extends Controller
     public function show(Request $request)
     {
         $newPost = new Post();
-        $newPost->visibility = null;
+        $newPost->visibility = 'null';
         $newPost->name = $request->input('name');
 
         $urlPostGenerate = $this->Url_Rewriting($newPost->name);
