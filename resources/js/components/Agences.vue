@@ -3,7 +3,7 @@
         <SectionJumbotron :idPage="idPage"/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionAgencyDetail/>
-        <SectionButtonRecrutment v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
+        <SectionButtonRecrutment />
         <SectionContent :idPage="idPage" position="center"/>
         <SectionMapAgency  style="background-color: #EEF1F1"/>
         <SectionContent :idPage="idPage" position="bottom"/>

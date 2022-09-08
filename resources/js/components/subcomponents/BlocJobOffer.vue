@@ -12,8 +12,9 @@
             <p style="font-size: small !important; font-weight: bold; text-align: center !important;" v-else
                v-html="job.agency + ' - ' + job.localisation"></p>
         </v-card-text>
-        <v-card-text class="body-1 grey--text text--darken-1 agency-detail">
-            <p>{{ job.abstract | truncate(250, '  ... En savoir plus') }}</p>
+        <v-card-text class="body-1 grey--text text--darken-1 agency-detail" style="font-size: medium !important;">
+            <p style="font-size: medium !important;" v-html="job.abstract"></p>
+<!--            <p>{{ job.abstract | truncate(250, '  ... En savoir plus') }}</p>-->
         </v-card-text>
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail">
             <p style="font-size: small !important; font-weight: bold; text-align: center !important;"

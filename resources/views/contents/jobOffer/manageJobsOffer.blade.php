@@ -147,19 +147,20 @@
                                 @endif
                             @endif
                         </td>
-                        <td>
-                            @if( $job['agency'] === 'Groupe_MO')
-                                Groupe MO
-                            @endif
-                            @if( $job['agency'] === 'Agence_CMO')
-                                Agence CMO
-                            @endif
-                            @if($job['agency'] === 'Agence_DMO')
-                                Agence DMO
-                            @endif
-                            @if($job['agency'] === 'Agence_EMO')
-                                Agence EMO
-                            @endif</td>
+                        <td> {{$job['agency']}}
+{{--                            @if( $job['agency'] === 'Groupe_MO')--}}
+{{--                                Groupe MO--}}
+{{--                            @endif--}}
+{{--                            @if( $job['agency'] === 'Agence_CMO')--}}
+{{--                                Agence CMO--}}
+{{--                            @endif--}}
+{{--                            @if($job['agency'] === 'Agence_DMO')--}}
+{{--                                Agence DMO--}}
+{{--                            @endif--}}
+{{--                            @if($job['agency'] === 'Agence_EMO')--}}
+{{--                                Agence EMO--}}
+{{--                            @endif--}}
+                        </td>
                         <td>{{$job['localisation']}}</td>
                         <td>{{$job['contract']}}</td>
                         <td>{{$job['jobtype']}}</td>

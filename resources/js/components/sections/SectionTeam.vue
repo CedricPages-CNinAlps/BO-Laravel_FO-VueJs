@@ -2,7 +2,7 @@
     <v-container class="section-team" itemscope itemtype="https://schema.org/Organization" itemprop="memberOf"
                  v-if="teamsList.length !== 0">
         <BlocTeam
-            v-for="team in teamsList"
+            v-for="team in activateTeamsList"
             :key="team.id"
             :id="team.id"
             :team-name="team.name"
@@ -23,6 +23,13 @@ export default {
     computed: {
         teamsList() {
             return store.getters['content/teamsList']
+        },
+        activateTeamsList() {
+            return this.teamsList.filter(teams => {
+                if (teams.visibility === 'on') {
+                    return teams
+                }
+            })
         },
         randomTeamsList() {
             return this.teamsList.sort((a, b) => {

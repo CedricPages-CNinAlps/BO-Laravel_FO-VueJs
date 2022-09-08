@@ -1,7 +1,7 @@
 <template>
 <!--    <div id="recrutment" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">-->
     <div id="recrutment">
-        <SectionJumbotron :idPage="idPage"/>
+        <SectionJumbotron :idPage="idPage" id="recrutement"/>
         <SectionContent :idPage="idPage" position="top"/>
         <router-link class="buttonRecrutment" :to="{
                     name: 'contact',

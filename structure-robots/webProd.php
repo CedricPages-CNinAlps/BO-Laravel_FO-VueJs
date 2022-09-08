@@ -184,6 +184,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-team');
                 Route::post('add', [TeamController::class, 'show'])
                     ->name('added-team');
+                Route::put('manage-update/{id}', [TeamController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [TeamController::class, 'edit'])
                     ->name('edit-team');
                 Route::put('update/{id}', [TeamController::class, 'update']);

@@ -1,15 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                        {{ __('Editer les informations d\'une offre d\'emploi') }}
+            {{ __('Editer les informations d\'une offre d\'emploi') }}
         </h2>
     </x-slot>
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
 
-                <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jobs-manage') }}"
-        style="margin-bottom: 40px">Retour à la synthèse</a>
+        <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('jobs-manage') }}"
+           style="margin-bottom: 40px">Retour à la synthèse</a>
 
         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
 
@@ -36,32 +36,36 @@
 
                         <div class="col-sm-2">
                             <h5>Agence</h5>
-                            <select style="width: 260px" name="agency" id="agency" class="up rounded-md shadow-md" required>
+                            <select style="width: 260px" name="agency" id="agency" class="up rounded-md shadow-md"
+                                    required>
                                 <option value="{{$editJob['agency']}}">Actuelle :
-                                    @if( $editJob['agency'] === 'Groupe_MO')
-                                        Groupe MO
-                                    @endif
-                                    @if( $editJob['agency'] === 'Agence_CMO')
-                                        Agence CMO
-                                    @endif
-                                    @if($editJob['agency'] === 'Agence_DMO')
-                                        Agence DMO
-                                    @endif
-                                    @if($editJob['agency'] === 'Agence_EMO')
-                                        Agence EMO
-                                    @endif</option>
-                                <option value="Groupe_MO">Groupe MO</option>
-                                <option value="Agence_CMO">Agence CMO</option>
-                                <option value="Agence_DMO">Agence DMO</option>
-                                <option value="Agence_EMO-2">Agence EMO</option>
+                                    {{$editJob['agency']}}
+                                    {{--                                    @if( $editJob['agency'] === 'Groupe MO')--}}
+                                    {{--                                        Groupe MO--}}
+                                    {{--                                    @endif--}}
+                                    {{--                                    @if( $editJob['agency'] === 'Agence CMO')--}}
+                                    {{--                                        Agence CMO--}}
+                                    {{--                                    @endif--}}
+                                    {{--                                    @if($editJob['agency'] === 'Agence DMO')--}}
+                                    {{--                                        Agence DMO--}}
+                                    {{--                                    @endif--}}
+                                    {{--                                    @if($editJob['agency'] === 'Agence EMO')--}}
+                                    {{--                                        Agence EMO--}}
+                                    {{--                                    @endif--}}
+                                </option>
+                                <option value="Groupe MO">Groupe MO</option>
+                                <option value="Agence CMO">Agence CMO</option>
+                                <option value="Agence DMO">Agence DMO</option>
+                                <option value="Agence EMO-2">Agence EMO</option>
                             </select>
                         </div>
 
                         <div class="col-sm-2">
                             <h5>Localisation</h5>
-{{--                            <x-input type="text" class="form-control" name="localisation"--}}
-{{--                                     value="{{$editJob['localisation']}}"></x-input>--}}
-                            <select style="width: 260px" name="localisation" id="localisation" class="up rounded-md shadow-md" required>
+                            {{--                            <x-input type="text" class="form-control" name="localisation"--}}
+                            {{--                                     value="{{$editJob['localisation']}}"></x-input>--}}
+                            <select style="width: 260px" name="localisation" id="localisation"
+                                    class="up rounded-md shadow-md" required>
                                 <option value="{{$editJob['localisation']}}">Actuelle :
                                     @if( $editJob['localisation'] === 'Saint-Egrève (38)')
                                         Saint-Egrève (38)
@@ -72,7 +76,7 @@
                                     @if($editJob['localisation'] === 'Sainte-Blandine (38)')
                                         Sainte-Blandine (38)
                                     @endif
-                                    </option>
+                                </option>
                                 <option value="Saint-Egrève (38)">Saint-Egrève (38)</option>
                                 <option value="Chambéry (73)">Chambéry (73)</option>
                                 <option value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
@@ -117,7 +121,7 @@
 
                         <div class="col-sm-12">
                             <h5>Résumé du poste</h5>
-                            <textarea type="textarea" id="editor" class="form-control" name="abstract"
+                            <textarea type="textarea" id="editorFooter" class="form-control" name="abstract"
                                       placeholder="Résumé du poste"
                                       style="height: 400px; max-width: 1300px"
                                       value="{{$editJob['abstract']}}"
@@ -126,7 +130,7 @@
 
                         <div class="col-sm-12">
                             <h5>Description du poste</h5>
-                            <textarea type="textarea" id="editor2" class="form-control" name="description"
+                            <textarea type="textarea" id="editorFooter" class="form-control" name="description"
                                       placeholder="Description du poste"
                                       style="height: 800px; max-width: 1300px"
                                       value="{{$editJob['description']}}"

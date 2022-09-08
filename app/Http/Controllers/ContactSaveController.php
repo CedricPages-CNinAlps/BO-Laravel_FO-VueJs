@@ -41,7 +41,7 @@ class ContactSaveController extends Controller
                 return $query
                     ->where('affirmation','like', '%'.$queryObjet.'%')
                     ->orWhere('subject','like', '%'.$queryObjet.'%');
-            })->paginate(5);
+            })->paginate(10);
 
         $RHArchives = ContactSave::orderBy('id','desc')
             ->where('service', 'like', 'Recrutement')
@@ -65,13 +65,13 @@ class ContactSaveController extends Controller
                 return $query
                     ->where('affirmation','like', '%'.$queryObjet.'%')
                     ->orWhere('subject','like', '%'.$queryObjet.'%');
-            })->paginate(5);
+            })->paginate(10);
 
         $countArchive = ContactSave::count();
         $countRHArchive = ContactSave::where('service', 'like', 'Recrutement')->count();
 
         return view('contents.contactsSave.manageContactsSaved', compact('archives', 'RHArchives', 'countArchive', 'countRHArchive', 'users', 'query'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
     public function create(Request $request): JsonResponse

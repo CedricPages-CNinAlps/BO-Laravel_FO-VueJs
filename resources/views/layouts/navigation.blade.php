@@ -18,8 +18,12 @@
             @switch(Auth::user()->role)
                 @case(env('USER_SUPER'))
                 Super administrateur
-                <div style="color: #079e39; font-size: smaller; font-weight: bold">Tous les droits sans restriction
+                <div style="color: #079e39; font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits sans restriction
                 </div>
+                <a href="http://preprod-shop.groupe-mo.fr/" title="Shop Groupe MO" target="_blank"
+                   style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
+                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                >SHOP PRESTASHOP</a>
                 @break
                 @case(env('USER_ADMIN'))
                 Administrateur

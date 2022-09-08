@@ -30,20 +30,20 @@
                             <x-label for="agency" class="form-label">Agence</x-label>
                             <select name="agency" id="choosen" class="up rounded-md shadow-md" style="width: 260px">
                                 <option value="" class="selected">Choisir l'agence</option>
-                                <option value="Groupe_MO">Groupe MO</option>
-                                <option value="Agence_CMO">Agence CMO</option>
-                                <option value="Agence_DMO">Agence DMO</option>
-                                <option value="Agence_EMO">Agence EMO</option>
+                                <option value="Groupe MO">Groupe MO</option>
+                                <option value="Agence CMO">Agence CMO</option>
+                                <option value="Agence DMO">Agence DMO</option>
+                                <option value="Agence EMO">Agence EMO</option>
                             </select>
                         </div>
 
                         <div class="col-sm-2">
                             <x-label for="localisation" class="form-label">Localisation</x-label>
-                            <select name="localisation" id="Groupe_MO" class="up rounded-md shadow-md" style="width: 260px">
+                            <select name="localisation" id="Groupe MO" class="up rounded-md shadow-md" style="width: 260px">
                                 <option value="" class="local">Choisir la localisation</option>
-                                <option id="Agence_CMO" value="Saint-Egrève (38)">Saint-Egrève (38)</option>
-                                <option id="Agence_DMO" value="Chambéry (73)">Chambéry (73)</option>
-                                <option id="Agence_EMO" value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
+                                <option id="Agence CMO" value="Saint-Egrève (38)">Saint-Egrève (38)</option>
+                                <option id="Agence DMO" value="Chambéry (73)">Chambéry (73)</option>
+                                <option id="Agence EMO" value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
                             </select>
 {{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Saint-Egrève (38)"--}}
 {{--                                     id="Agence_CMO" value="Saint-Egrève (38)"></x-input>--}}
@@ -85,7 +85,7 @@
 
                         <div class="col-sm-12">
                             <x-label for="abstract" class="form-label">Résumé du poste</x-label>
-                            <textarea type="textarea" id="editor" class="form-control" name="abstract"
+                            <textarea type="textarea" id="editorFooter" class="form-control" name="abstract"
                                       placeholder="Résumé du poste"
                                       style="height: 400px; max-width: 1300px"
                         ></textarea>
@@ -93,7 +93,7 @@
 
                         <div class="col-sm-12">
                             <x-label for="description" class="form-label">Description du poste</x-label>
-                            <textarea type="textarea" id="editor2" class="form-control" name="description"
+                            <textarea type="textarea" id="editorFooter" class="form-control" name="description"
                                       placeholder="Description du poste"
                                       style="height: 800px; max-width: 1300px"
                         ></textarea>

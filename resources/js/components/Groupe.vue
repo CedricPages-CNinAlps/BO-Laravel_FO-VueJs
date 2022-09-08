@@ -4,7 +4,7 @@
         <BlocCounter/>
         <SectionCounter v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionButtonRecrutment v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
+        <SectionButtonRecrutment />
         <SectionTeam/>
         <SectionContent :idPage="idPage" position="center"/>
         <SectionPillars style="background-color: #EEF1F1"/>
