@@ -85,8 +85,9 @@
 
                         <div class="col-sm-12">
                             <x-label for="abstract" class="form-label">Résumé du poste</x-label>
+                            <p style="margin-bottom: unset !important;"><i style="font-size: small;color: red; font-weight: bold">Limité à 400 caractères soit ~65 mots</i></p>
                             <textarea type="textarea" id="editorFooter" class="form-control" name="abstract"
-                                      placeholder="Résumé du poste"
+                                      placeholder="Résumé du poste" maxlength="400"
                                       style="height: 400px; max-width: 1300px"
                         ></textarea>
                         </div>

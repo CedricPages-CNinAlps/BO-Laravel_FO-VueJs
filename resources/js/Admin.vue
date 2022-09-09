@@ -230,6 +230,10 @@ export default {
     align-items: center !important;
 }
 
+#recrutment > div > div.section-recrutment > div > div > p > p{
+ font-size: medium !important;
+}
+
 .vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content {
     font-family: 'Fira Sans', sans-serif !important;
     word-break: break-word !important;
