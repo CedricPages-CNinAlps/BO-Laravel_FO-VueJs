@@ -20,6 +20,7 @@ use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PillarController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapsController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
@@ -454,6 +455,7 @@ Route::prefix('/')
                 Route::get('limitsList', [LimitController::class, 'index']);
                 Route::get('pillarsList', [PillarController::class, 'index']);
                 Route::get('jobsOfferList', [JobController::class, 'index']);
+                Route::get('searchList', [SearchController::class, 'index']);
             });
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */

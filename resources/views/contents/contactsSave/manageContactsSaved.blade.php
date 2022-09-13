@@ -84,12 +84,13 @@
                                     <td>
                                         @if ($contact['filename'] !== null)
                                             <a class="btn show-archive" role="button" type="button"
+                                               title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $contact['filename'])}}"
                                                href="{{$contact['filename']}}" target="_blank">
                                                 @svg('images/pictos/PDF.svg', '')
                                             </a>
                                         @else
-                                            <p>
-                                                @svg('images/pictos/unpublied.svg', '')
+                                            <p class="btn show-archive" title="Pas de fichier" style="cursor: not-allowed;">
+                                                @svg('images/pictos/none_file.svg', '')
                                             </p>
                                         @endif
                                     </td>
@@ -97,8 +98,8 @@
                                     <td>{{$contact['gender']}}</td>
                                     <td>{{$contact['firstname']}}</td>
                                     <td>{{$contact['lastname']}}</td>
-                                    <td>{{$contact['email']}}</td>
-                                    <td>{{$contact['mobilePhone']}}</td>
+                                    <td><a href="mailto:{{ $contact['email'] }}">{{$contact['email']}}</a></td>
+                                    <td><a href="tel:{{ $contact['mobilePhone'] }}">{{ $contact['mobilePhone'] }}</a></td>
                                     <td>{{$contact['created_at']}}</td>
                                     <td>{{$contact['agences']}}</td>
                                     <td>{{$contact['service']}}</td>
@@ -159,8 +160,8 @@
                                         <td>{{$contact['gender']}}</td>
                                         <td>{{$contact['firstname']}}</td>
                                         <td>{{$contact['lastname']}}</td>
-                                        <td>{{$contact['email']}}</td>
-                                        <td>{{$contact['mobilePhone']}}</td>
+                                        <td><a href="mailto:{{ $contact['email'] }}">{{$contact['email']}}</a></td>
+                                        <td><a href="tel:{{ $contact['mobilePhone'] }}">{{ $contact['mobilePhone'] }}</a></td>
                                         <td>{{$contact['created_at']}}</td>
                                         <td>{{$contact['agences']}}</td>
                                         <td>{{$contact['service']}}</td>
@@ -216,12 +217,13 @@
                                     <td>
                                         @if ($contact['filename'] !== null)
                                             <a class="btn show-archive" role="button" type="button"
+                                               title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $contact['filename'])}}"
                                                href="{{$contact['filename']}}" target="_blank">
                                                 @svg('images/pictos/PDF.svg', '')
                                             </a>
                                         @else
-                                            <p class="btn show-archive">
-                                                @svg('images/pictos/unpublied.svg', '')
+                                            <p class="btn show-archive" title="Pas de fichier" style="cursor: not-allowed;">
+                                                @svg('images/pictos/none_file.svg', '')
                                             </p>
                                         @endif
                                     </td>
@@ -282,9 +284,14 @@
                                         <td>
                                             @if ($contact['filename'] !== null)
                                                 <a class="btn show-archive" role="button" type="button"
+                                                   title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $contact['filename'])}}"
                                                    href="{{$contact['filename']}}" target="_blank">
                                                     @svg('images/pictos/PDF.svg', '')
                                                 </a>
+                                            @else
+                                                <p class="show-archive" title="Pas de fichier">
+                                                    @svg('images/pictos/none_file.svg', '')
+                                                </p>
                                             @endif
                                         </td>
                                         <td>{{$contact['company']}}</td>
