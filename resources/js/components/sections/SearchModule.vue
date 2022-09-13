@@ -79,15 +79,15 @@
                 clearable dense
                 rounded eager
             >
-                <template v-slot:selection="data">
-                    <v-chip
-                        v-bind="data.attrs"
-                        :input-value="data.selected"
-                        close
-                        @click="data.select">
-                        {{ data.item.name }}
-                    </v-chip>
-                </template>
+<!--                <template v-slot:selection="data">-->
+<!--                    <v-chip-->
+<!--                        v-bind="data.attrs"-->
+<!--                        :input-value="data.selected"-->
+<!--                        close-->
+<!--                        @click="data.select">-->
+<!--                        {{ data.item.name }}-->
+<!--                    </v-chip>-->
+<!--                </template>-->
 
                 <template v-slot:no-data>
                     <v-list-item>
@@ -174,9 +174,10 @@ export default {
         //     }
         // },
         clearData() {
-            // if (this.searchInput !== null) {
-            //     this.searchInput = null
-            // }
+            if (this.searchInput !== null) {
+                this.brandsReco = null
+                return this.searchInput = null
+            }
         },
         // generateSearchOptions() {
         //     this.optionsSearch = []
