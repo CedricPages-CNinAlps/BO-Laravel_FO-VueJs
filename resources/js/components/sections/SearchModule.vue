@@ -1,133 +1,139 @@
 <template>
-<!--    <v-container style="display: flex; justify-content: center; flex-direction: column; align-items:center">-->
-<!--        <v-autocomplete-->
-<!--            v-model="searchSelectValue"-->
-<!--            :items="optionsSearch"-->
-<!--            :search-input.sync="inputSearch"-->
-<!--            item-text="searchInformation"-->
-<!--            placeholder="Recherche"-->
-<!--            prepend-icon="mdi-magnify"-->
-<!--            @focusout="clearData"-->
-<!--            color="#079e39"-->
-<!--            clearable dense-->
-<!--            rounded eager-->
-<!--        >-->
-<!--            &lt;!&ndash;            solo&ndash;&gt;-->
-<!--            <template-->
-<!--                slot="selection"-->
-<!--                slot-scope="data"-->
-<!--            >-->
-<!--                <v-chip-->
-<!--                    label-->
-<!--                    outlined-->
-<!--                    large-->
-<!--                    :input-value="data.selected"-->
-<!--                    @input="data.parent.selectItem(data.item)"-->
-<!--                >-->
-<!--                    {{ data.item.products.name }}-->
-<!--                </v-chip>-->
-<!--            </template>-->
-<!--            <template slot="no-data">-->
-<!--                <v-list-item>-->
-<!--                    <v-list-item-title>-->
-<!--                        Rechercher une marque ou un produit-->
-<!--                    </v-list-item-title>-->
-<!--                </v-list-item>-->
-<!--            </template>-->
-<!--            <template-->
-<!--                slot="item"-->
-<!--                slot-scope="data"-->
-<!--            >-->
-<!--                <template v-if="typeof data.item.products !== 'object'">-->
-<!--                    <v-list-item-content v-text="data.item.products"></v-list-item-content>-->
-<!--                </template>-->
-<!--                <template v-else>-->
-<!--                    <v-list-item-content>-->
-<!--                        <a-->
-<!--                            itemprop="potentialAction"-->
-<!--                            class="detail"-->
-<!--                            style="display: flex;justify-content: space-between; align-items: center; align-content: center"-->
-<!--                            :href="path+'/nos-produits/'+data.item.products.urlProduct">-->
-<!--                            <v-list-item-avatar tile id="avatarProducts"-->
-<!--                                                style="height: 60px !important; width: 60px !important;">-->
-<!--                                <v-img contain :src="data.item.products.src" :alt="data.item.products.alt"></v-img>-->
-<!--                            </v-list-item-avatar>-->
-<!--                            <div class="v-list-item__title">-->
-<!--                                <v-list-item-title-->
-<!--                                    v-html="data.item.products.name"></v-list-item-title>-->
-<!--                                <v-list-item-subtitle v-html="data.item.products.brand"></v-list-item-subtitle>-->
-<!--                            </div>-->
-<!--                            <v-list-item-avatar id="avatarBrands"-->
-<!--                                                style="height: 60px !important; width: 60px !important;">-->
-<!--                                <v-img contain :src="data.item.brands.src" :alt="data.item.brands.alt"></v-img>-->
-<!--                            </v-list-item-avatar>-->
-<!--                        </a>-->
-<!--                    </v-list-item-content>-->
-<!--                </template>-->
-<!--            </template>-->
-<!--        </v-autocomplete>-->
-<!--        <div style="background-color: orange">-->
-            <v-autocomplete
-                v-model="selectValueSearch"
-                :items="searchOptions"
-                :search-input.sync="searchInput"
-                item-text="searchInformation"
-                placeholder="Recherche"
-                prepend-icon="mdi-magnify"
-                @focusout="clearData"
-                color="#079e39"
-                clearable dense
-                rounded eager
-            >
-<!--                <template v-slot:selection="data">-->
-<!--                    <v-chip-->
-<!--                        v-bind="data.attrs"-->
-<!--                        :input-value="data.selected"-->
-<!--                        close-->
-<!--                        @click="data.select">-->
-<!--                        {{ data.item.name }}-->
-<!--                    </v-chip>-->
-<!--                </template>-->
+    <!--    <v-container style="display: flex; justify-content: center; flex-direction: column; align-items:center">-->
+    <!--        <v-autocomplete-->
+    <!--            v-model="searchSelectValue"-->
+    <!--            :items="optionsSearch"-->
+    <!--            :search-input.sync="inputSearch"-->
+    <!--            item-text="searchInformation"-->
+    <!--            placeholder="Recherche"-->
+    <!--            prepend-icon="mdi-magnify"-->
+    <!--            @focusout="clearData"-->
+    <!--            color="#079e39"-->
+    <!--            clearable dense-->
+    <!--            rounded eager-->
+    <!--        >-->
+    <!--            &lt;!&ndash;            solo&ndash;&gt;-->
+    <!--            <template-->
+    <!--                slot="selection"-->
+    <!--                slot-scope="data"-->
+    <!--            >-->
+    <!--                <v-chip-->
+    <!--                    label-->
+    <!--                    outlined-->
+    <!--                    large-->
+    <!--                    :input-value="data.selected"-->
+    <!--                    @input="data.parent.selectItem(data.item)"-->
+    <!--                >-->
+    <!--                    {{ data.item.products.name }}-->
+    <!--                </v-chip>-->
+    <!--            </template>-->
+    <!--            <template slot="no-data">-->
+    <!--                <v-list-item>-->
+    <!--                    <v-list-item-title>-->
+    <!--                        Rechercher une marque ou un produit-->
+    <!--                    </v-list-item-title>-->
+    <!--                </v-list-item>-->
+    <!--            </template>-->
+    <!--            <template-->
+    <!--                slot="item"-->
+    <!--                slot-scope="data"-->
+    <!--            >-->
+    <!--                <template v-if="typeof data.item.products !== 'object'">-->
+    <!--                    <v-list-item-content v-text="data.item.products"></v-list-item-content>-->
+    <!--                </template>-->
+    <!--                <template v-else>-->
+    <!--                    <v-list-item-content>-->
+    <!--                        <a-->
+    <!--                            itemprop="potentialAction"-->
+    <!--                            class="detail"-->
+    <!--                            style="display: flex;justify-content: space-between; align-items: center; align-content: center"-->
+    <!--                            :href="path+'/nos-produits/'+data.item.products.urlProduct">-->
+    <!--                            <v-list-item-avatar tile id="avatarProducts"-->
+    <!--                                                style="height: 60px !important; width: 60px !important;">-->
+    <!--                                <v-img contain :src="data.item.products.src" :alt="data.item.products.alt"></v-img>-->
+    <!--                            </v-list-item-avatar>-->
+    <!--                            <div class="v-list-item__title">-->
+    <!--                                <v-list-item-title-->
+    <!--                                    v-html="data.item.products.name"></v-list-item-title>-->
+    <!--                                <v-list-item-subtitle v-html="data.item.products.brand"></v-list-item-subtitle>-->
+    <!--                            </div>-->
+    <!--                            <v-list-item-avatar id="avatarBrands"-->
+    <!--                                                style="height: 60px !important; width: 60px !important;">-->
+    <!--                                <v-img contain :src="data.item.brands.src" :alt="data.item.brands.alt"></v-img>-->
+    <!--                            </v-list-item-avatar>-->
+    <!--                        </a>-->
+    <!--                    </v-list-item-content>-->
+    <!--                </template>-->
+    <!--            </template>-->
+    <!--        </v-autocomplete>-->
+    <!--        <div style="background-color: orange">-->
+    <!--    v-model="selectValueSearch"-->
 
-                <template v-slot:no-data>
-                    <v-list-item>
-                        <v-list-item-title v-if="searchInput === null || searchInput === ''">
-                            Rechercher une marque ou un produit
-                        </v-list-item-title>
-                        <v-list-item-title v-else>
-                            Pas de marques ou de produits correspondant à votre recherche
-                        </v-list-item-title>
-                    </v-list-item>
+    <v-autocomplete
+        v-model="selectValueSearch"
+        :items="searchOptions"
+        :search-input.sync="searchInput"
+        item-text="searchInformation"
+        placeholder="Recherche"
+        prepend-icon="mdi-magnify"
+        @focusout="clearData"
+        color="#079e39"
+        clearable dense
+        rounded eager
+    >
+        <template v-slot:selection="data">
+            <!--                    <v-chip-->
+            <!--                        v-bind="data.attrs"-->
+            <!--                        :input-value="data.selected"-->
+            <!--                        close-->
+            <!--                        @click="data.select">-->
+            {{ data.item.name }}
+            <!--                    </v-chip>-->
+        </template>
+
+        <template v-slot:no-data>
+            <v-list-item>
+                <v-list-item-title v-if="searchInput === null || searchInput === ''">
+                    Rechercher une marque ou un produit
+                </v-list-item-title>
+                <v-list-item-title v-else>
+                    Pas de marques ou de produits correspondant à votre recherche
+                </v-list-item-title>
+            </v-list-item>
+        </template>
+        <template v-slot:item="data">
+<!--            @click="onEnter(this.data.item.urlProduct,this.data.item.urlBrand)"-->
+            <a
+                        @keyup.enter="onEnter('Product','Brand')"
+            class="detail"
+                style="display: flex;justify-content: space-between; align-items: center; align-content: center; width: -webkit-fill-available !important"
+                :href="data.item.urlProduct ? path+'/nos-produits/'+data.item.urlProduct : path+'/nos-marques/'+data.item.urlBrand">
+                <template>
+                    <v-list-item-avatar tile style="height: 60px !important; width: 60px !important;">
+                        <v-img contain :src="data.item.src ? data.item.src : '/images/import/other/20220105161852.png'"
+                               :alt="data.item.alt ? data.item.alt : 'Pas de logo'"></v-img>
+                    </v-list-item-avatar>
+
+                    <v-list-item-content>
+                        <v-list-item-title v-html="data.item.name"></v-list-item-title>
+                        <v-list-item-subtitle v-html="data.item.brand"></v-list-item-subtitle>
+                        <v-list-item-subtitle style="font-size: x-small; font-style: italic"
+                                              v-html="data.item.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>
+                    </v-list-item-content>
+
+                    <v-list-item-avatar
+                        tile v-for="(brand,index) in brandsReco" :key="index"
+                        v-if="brand.name === data.item.brand"
+                        id="avatarBrands" style="height: 60px !important; width: 60px !important;">
+                        <v-img contain :src="brand.src ? brand.src : '/images/import/other/20220105161852.png'"
+                               :alt="brand.alt ? brand.alt : 'Pas de logo'"></v-img>
+                    </v-list-item-avatar>
                 </template>
-                <template v-slot:item="data">
-                    <template>
-                        <a
-                            class="detail"
-                            style="display: flex;justify-content: space-between; align-items: center; align-content: center; width: -webkit-fill-available !important"
-                            :href="data.item.urlProduct ? path+'/nos-produits/'+data.item.urlProduct : path+'/nos-marques/'+data.item.urlBrand">
-                            <v-list-item-avatar tile style="height: 60px !important; width: 60px !important;">
-                                <v-img contain :src="data.item.src ? data.item.src : '/images/import/other/20220105161852.png'" :alt="data.item.alt ? data.item.alt : 'Pas de logo'"></v-img>
-                            </v-list-item-avatar>
-
-                            <v-list-item-content>
-                                <v-list-item-title v-html="data.item.name"></v-list-item-title>
-                                <v-list-item-subtitle v-html="data.item.brand"></v-list-item-subtitle>
-                                <v-list-item-subtitle style="font-size: x-small; font-style: italic"
-                                                      v-html="data.item.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>
-                            </v-list-item-content>
-
-                            <v-list-item-avatar
-                                v-for="(brand,index) in brandsReco" :key="index"
-                                v-if="brand.name === data.item.brand"
-                                id="avatarBrands" style="height: 60px !important; width: 60px !important;">
-                                <v-img contain :src="brand.src ? brand.src : '/images/import/other/20220105161852.png'" :alt="brand.alt ? brand.alt : 'Pas de logo'"></v-img>
-                            </v-list-item-avatar>
-                        </a>
-                    </template>
-                </template>
-            </v-autocomplete>
-<!--        </div>-->
-<!--    </v-container>-->
+            </a>
+        </template>
+    </v-autocomplete>
+    <!--        </div>-->
+    <!--    </v-container>-->
 </template>
 
 <script>
@@ -147,7 +153,6 @@ export default {
         filterSearch: [],
         searchInput: null,
         brandsReco: [],
-        // productsReco: [],
     }),
     watch: {
         // inputSearch: function (newVal, oldVal) {
@@ -163,9 +168,11 @@ export default {
                 this.optionsGenerateSearch()
             }
         },
-        listSearch: function () {
-            this.optionsGenerateSearch()
-        },
+        // listSearch: function () {
+        //     if (true) {
+        //         this.optionsGenerateSearch()
+        //     }
+        // },
     },
     methods: {
         // clearData() {
@@ -175,8 +182,18 @@ export default {
         // },
         clearData() {
             if (this.searchInput !== null) {
-                this.brandsReco = null
-                return this.searchInput = null
+                // this.brandsReco = null
+                // this.selectValueSearch = null
+                // this.searchInput = null
+            }
+        },
+        onEnter(urlProduct, urlBrand) {
+            if (urlProduct !== null) {
+                return console.log('"'+ this.path + '/nos-produits/' + urlProduct + '"')
+                // window.location.href = '"'+ this.path + '/nos-produits/' + urlProduct + '"'
+            } else {
+                return console.log('"' + this.path + '/nos-marques/' + urlBrand + '"')
+                // window.location.href = '"' + this.path + '/nos-marques/' + urlBrand + '"'
             }
         },
         // generateSearchOptions() {
@@ -200,28 +217,56 @@ export default {
             this.searchOptions = []
             let search = []
             let brands = []
-            if (this.searchInput === null || this.searchInput === '' ) {
+            let research = this.accentFold(this.searchInput)
+            this.searchInput = research
+            if (this.searchInput === null || this.searchInput === '') {
                 return this.searchOptions = search
             } else {
                 this.valuesConcatSearch.filter(elements => {
-                    if (elements.products.searchInformation.includes(this.searchInput.replace(/<[^>]*>?/gm, '').toLowerCase())
-                        || elements.brands.searchInformation.includes(this.searchInput.replace(/<[^>]*>?/gm, '').toLowerCase())
+                    if (
+                        // elements.products.searchInformation.includes(research)
+                        // ||
+                        elements.brands.searchInformation.includes(research)
                     ) {
                         search.push(elements.products)
                         brands.push(elements.brands)
                     }
                 })
                 this.brandsReco = [...new Map(brands.map(item => [item['name'], item])).values()];
-                search.unshift(this.brandsReco)
+                search.push(this.brandsReco)
                 return this.searchOptions = search.flat()
             }
         },
+        accentFold(inStr) {
+            return inStr.replace(
+                /([àáâãäå])|([çčć])|([èéêë])|([ìíîï])|([ñ])|([òóôõöø])|([ß])|([ùúûü])|([ÿ])|([æ])|([œ])|([®])/g,
+                function (str, a, c, e, i, n, o, s, u, y, ae, oe, r) {
+                    if (a) return 'a';
+                    if (c) return 'c';
+                    if (e) return 'e';
+                    if (i) return 'i';
+                    if (n) return 'n';
+                    if (o) return 'o';
+                    if (s) return 's';
+                    if (u) return 'u';
+                    if (y) return 'y';
+                    if (ae) return 'ae';
+                    if (oe) return 'oe';
+                    if (r) return '';
+                }
+            )
+                .replace(/<[^>]*>?/gm, '')
+                .replace(/\-\-+/g, '-')
+                .replace(/\n+/g, '')
+                .replace(/(^-+|-+$)/g, '')
+                .toLowerCase()
+        }
     },
     computed: {
         // searchList() {
         //     return store.getters['general/searchList']
         // },
-       listSearch() {
+        listSearch() {
             return store.getters['general/searchList']
         },
         // concatSearchValues() {
@@ -245,26 +290,24 @@ export default {
         // },
         valuesConcatSearch() {
             let valuesSearched = []
-            this.listSearch.brands.filter(valuesBrands => {
-                this.listSearch.products.filter(valuesProducts => {
-                    if (valuesBrands.name !== null && valuesProducts.brand === valuesBrands.name) {
+            this.listSearch.products.filter(valuesProducts => {
+                this.listSearch.brands.filter(valuesBrands => {
+                    if (valuesBrands.name !== null && valuesProducts.brand === valuesBrands.name && this.listSearch !== null) {
                         let objSearchBrands = JSON.stringify({
-                            searchInformation:
-                                ([valuesBrands.name].toString()).concat(' ', valuesBrands.description,' ', valuesProducts.description).replace(/<[^>]*>?/gm, '').toLowerCase(),
+                            // searchInformation: this.accentFold(([valuesBrands.name].toString()).concat(' ', valuesBrands.description,' ', valuesProducts.name, ' ' ,valuesProducts.description)) //Recherche large
+                            searchInformation: this.accentFold(([valuesBrands.name].toString()).concat(' ', valuesProducts.name, ' ', valuesProducts.description)) //Recherche strict
                         })
                         let objSearchProducts = JSON.stringify({
-                            searchInformation:
-                                ([valuesProducts.name].toString()).concat(' ', valuesProducts.description, ' ', valuesProducts.brand,' ', valuesBrands.description).replace(/<[^>]*>?/gm, '').toLowerCase(),
+                            // searchInformation: this.accentFold(([valuesProducts.name].toString()).concat(' ', valuesProducts.description, ' ', valuesProducts.brand,' ', valuesBrands.description)) //Recherche large
+                            searchInformation: this.accentFold(([valuesProducts.name].toString()).concat(' ', valuesProducts.description, ' ', valuesProducts.brand)) //Recherche strict
                         })
-
                         const SearchBrands = JSON.parse(objSearchBrands)
                         const SearchProducts = JSON.parse(objSearchProducts)
-
-                        let obj = JSON.stringify({
-                            brands: {...SearchBrands, ...valuesBrands },
-                            products: {...SearchProducts, ...valuesProducts },
+                        let objSearch = JSON.stringify({
+                            products: {...SearchProducts, ...valuesProducts},
+                            brands: {...SearchBrands, ...valuesBrands},
                         })
-                        return valuesSearched.push(JSON.parse(obj))
+                        return valuesSearched.push(JSON.parse(objSearch))
                     }
                     return valuesSearched
                 })

@@ -84,8 +84,9 @@
                         <!--                            </p>-->
                         <!--                        </v-row>-->
 
-                        <span itemprop="description" v-show="selectProduct[0].description !== null"><p class="my-4"
-                                                                                                       v-html="selectProduct[0].description"></p></span>
+                        <span itemprop="description" v-show="selectProduct[0].description !== null">
+                            <p class="my-4"v-html="selectProduct[0].description"></p>
+                        </span>
 
                         <div v-show="selectProduct[0].certification !== null">
                             <v-card-title class="separtingTitle"> Certifications, normes et
@@ -219,7 +220,7 @@ export default {
         }
         // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description)
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit '+ this.selectProduct[0].name +', Produit nom '+ this.selectProduct[0].name +', marque '+ this.selectProduct[0].brand +', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée à l\'agence EMO, Commercialisée par le Groupe MO, '+ this.selectProduct[0].name +' commercialisée à l\'agence CMO,  Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence DMO, Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée par le Groupe MO,  Produit nom '+ this.selectProduct[0].name +' agence CMO,  Produit nom '+ this.selectProduct[0].name +' agence DMO,  Produit nom '+ this.selectProduct[0].name +' agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée CMO,  Produit '+ this.selectProduct[0].name +' commercialisée DMO,  Produit '+ this.selectProduct[0].name +' commercialisée EMO,  Produit '+ this.selectProduct[0].name +' Groupe MO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence DMO Chambéry 73000,  Produit '+ this.selectProduct[0].name +' agence EMO Sainte-Blandine 38110,  Produit '+ this.selectProduct[0].name +' CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' DMO Chambéry 73000, Produit '+ this.selectProduct[0].name +' EMO Sainte-Blandine 38110')
     },
     beforeUpdate() {
@@ -252,8 +253,8 @@ export default {
             document.title = 'Preprod Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         }
         // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' ,Marque ' + this.selectProduct[0].brand + ' ,Evaluation client ' + this.selectProduct[0].rating + '/5')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit '+ this.selectProduct[0].name +', Produit nom '+ this.selectProduct[0].name +', marque '+ this.selectProduct[0].brand +', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée à l\'agence EMO, Commercialisée par le Groupe MO, '+ this.selectProduct[0].name +' commercialisée à l\'agence CMO,  Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence DMO, Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée par le Groupe MO,  Produit nom '+ this.selectProduct[0].name +' agence CMO,  Produit nom '+ this.selectProduct[0].name +' agence DMO,  Produit nom '+ this.selectProduct[0].name +' agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée CMO,  Produit '+ this.selectProduct[0].name +' commercialisée DMO,  Produit '+ this.selectProduct[0].name +' commercialisée EMO,  Produit '+ this.selectProduct[0].name +' Groupe MO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence DMO Chambéry 73000,  Produit '+ this.selectProduct[0].name +' agence EMO Sainte-Blandine 38110,  Produit '+ this.selectProduct[0].name +' CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' DMO Chambéry 73000, Produit '+ this.selectProduct[0].name +' EMO Sainte-Blandine 38110')
     },
     computed: {
         productsList() {

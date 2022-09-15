@@ -28,7 +28,8 @@
 
             <div class="col-sm-6">
                 <h3>Coordonnées :</h3>
-                <p class="up rounded-md shadow-md">Mail : <a href="mailto:{{ $showArchive['email'] }}">{{ $showArchive['email'] }}</a> -
+                <p class="up rounded-md shadow-md">Mail : <a
+                        href="mailto:{{ $showArchive['email'] }}">{{ $showArchive['email'] }}</a> -
                     Tel: <a href="tel:{{ $showArchive['mobilePhone'] }}">{{ $showArchive['mobilePhone'] }}</a></p>
             </div>
 
@@ -37,13 +38,13 @@
         <hr class="my-5">
 
         <div class="row g-3">
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <h3>Destinataire :</h3>
                 <p class="up rounded-md shadow-md">{{ $showArchive['agences'] }}
                     service {{ $showArchive['service'] }}</p>
             </div>
 
-            <div class="col-sm-7">
+            <div class="col-sm-8">
                 <h3>Object :</h3>
                 <p class="up rounded-md shadow-md">
                     @if($showArchive['affirmation'] !== null && $showArchive['subject'] === null)
@@ -56,26 +57,33 @@
                 </p>
             </div>
 
-            <div class="col-sm-2">
-                <h3>Pièce jointe :</h3>
-                    @if ($showArchive['filename'] !== null)
-                        <a class="btn show-archive" role="button" type="button"
-                           title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $showArchive['filename'])}}"
-                           href="{{$showArchive['filename']}}" target="_blank">
-                            @svg('images/pictos/PDF.svg', '')
-                        </a>
-                @else
-                    <p class="btn show-archive" title="Pas de fichier" style="cursor: not-allowed;">
-                        @svg('images/pictos/none_file.svg', '')
-                    </p>
-                @endif
-            </div>
+{{--            <div class="col-sm-2">--}}
+{{--                <h3>Pièce jointe :</h3>--}}
+{{--                @if ($showArchive['filename'] !== null)--}}
+{{--                    <a class="btn show-archive" role="button" type="button"--}}
+{{--                       title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $showArchive['filename'])}}"--}}
+{{--                       href="{{$showArchive['filename']}}" target="_blank">--}}
+{{--                        @svg('images/pictos/PDF.svg', '')--}}
+{{--                    </a>--}}
+{{--                @else--}}
+{{--                    <p class="btn show-archive" title="Pas de fichier" style="cursor: not-allowed;">--}}
+{{--                        @svg('images/pictos/none_file.svg', '')--}}
+{{--                    </p>--}}
+{{--                @endif--}}
+{{--            </div>--}}
 
             <div class="col-sm-12">
                 <h3>Message :</h3>
                 <textarea class="up rounded-md shadow-md" id="preview"
                           style="height: 500px; max-width: 1300px">{{ $showArchive['message'] }}</textarea>
             </div>
+
+            @if($showArchive['filename'] !== null)
+                <div class="col-sm-12">
+                    <h3>PDF :</h3>
+                    <iframe src="{{ $showArchive['filename'] }}" width="100%" height="1500px"></iframe>
+                </div>
+            @endif
 
         </div>
 

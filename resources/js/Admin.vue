@@ -183,9 +183,9 @@ export default {
             axios.get(this.api_uri + 'data/jumbotronsList').then(response => this.storeJumbotronsList(response.data))
             axios.get(this.api_uri + 'data/limitsList').then(response => this.storeLimitsList(response.data))
             axios.get(this.api_uri + 'data/agencesList').then(response => this.storeAgencesList(response.data))
-            await axios.get(this.api_uri + 'data/contentsList').then(response => this.storeContentsList(response.data))
+            axios.get(this.api_uri + 'data/searchList').then(response => this.storeSearchList(response.data))
+            axios.get(this.api_uri + 'data/contentsList').then(response => this.storeContentsList(response.data))
 
-            await axios.get(this.api_uri + 'data/searchList').then(response => this.storeSearchList(response.data))
             await axios.get(this.api_uri + 'data/productsList').then(response => this.storeProductsList(response.data))
             await axios.get(this.api_uri + 'data/brandsList').then(response => this.storeBrandsList(response.data))
             await axios.get(this.api_uri + 'data/articlesList').then(response => this.storeArticlesList(response.data))

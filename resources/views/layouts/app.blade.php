@@ -518,7 +518,7 @@
                                 </li>
                             @endif
 
-                            @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_COMMERCE') || Auth::user()->role !== env('USER_RH'))
+                            @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_COMMERCE'))
                                 <div class="vr"></div>
 
                                 <!-- Nav Affirmations Contacts -->
