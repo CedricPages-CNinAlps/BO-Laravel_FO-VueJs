@@ -333,21 +333,39 @@
                                 @if(Auth::user()->role !== env('USER_COMMERCE'))
                                     @if(Auth::user()->role !== env('USER_READER'))
                                         <!-- Nav Images -->
-                                        <li class="nav-item bg-lg PositionNav">
-                                            <a class="nav-link menuPosition" aria-current="page"
-                                               href="{{ route('pictures.index') }}">
-                                                @svg('images/pictos/images-manage.svg', '')
-                                                <div class="Account" style="padding: 4px">{{ __('Images') }}</div>
-                                            </a>
-                                        </li>
+{{--                                        <li class="nav-item bg-lg PositionNav">--}}
+{{--                                            <a class="nav-link menuPosition" aria-current="page"--}}
+{{--                                               href="{{ route('pictures.index') }}">--}}
+{{--                                                @svg('images/pictos/images-manage.svg', '')--}}
+{{--                                                <div class="Account" style="padding: 4px">{{ __('Images') }}</div>--}}
+{{--                                            </a>--}}
+{{--                                        </li>--}}
 
                                         <!-- Nav Videos -->
-                                        <li class="nav-item bg-lg PositionNav">
-                                            <a class="nav-link menuPosition" aria-current="page"
-                                               href="{{ route('videos.index') }}">
-                                                @svg('images/pictos/videos-manage.svg', '')
-                                                <div class="Account" style="padding: 4px">{{ __('Videos') }}</div>
+{{--                                        <li class="nav-item bg-lg PositionNav">--}}
+{{--                                            <a class="nav-link menuPosition" aria-current="page"--}}
+{{--                                               href="{{ route('videos.index') }}">--}}
+{{--                                                @svg('images/pictos/videos-manage.svg', '')--}}
+{{--                                                <div class="Account" style="padding: 4px">{{ __('Videos') }}</div>--}}
+{{--                                            </a>--}}
+{{--                                        </li>--}}
+
+                                        <li class="nav-item bg-lg dropdown show">
+                                            <a class="btn btn-none dropdown-toggle menuPosition"
+                                               href="#"
+                                               role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                               aria-expanded="false">
+                                                @svg('images/pictos/medias.svg', '')
+                                                <div class="Account"
+                                                     style="padding: 4px; color: gray;">{{ __('Médias') }}</div>
                                             </a>
+
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                                <a class="dropdown-item" style="color: gray;"
+                                                   href="{{ route('pictures.index') }}">Images</a>
+                                                <a class="dropdown-item" style="color: gray;"
+                                                   href="{{ route('videos.index') }}">Vidéos</a>
+                                            </div>
                                         </li>
 
                                         <div class="vr"></div>

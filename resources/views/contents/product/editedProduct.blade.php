@@ -116,6 +116,7 @@
                         <div class="col-sm-12">
                             <h3>Lien vers PDF fornisseur</h3>
                             <p class="up rounded-md shadow-md">{{ $updateProduct['pdf'] }}</p>
+                            <iframe src="{{ $updateProduct['pdf'] }}" width="100%" height="500px"></iframe>
                         </div>
                     @endif
 

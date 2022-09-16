@@ -66,10 +66,10 @@
     <!--                </template>-->
     <!--            </template>-->
     <!--        </v-autocomplete>-->
-    <!--        <div style="background-color: orange">-->
-    <!--    v-model="selectValueSearch"-->
-
     <v-autocomplete
+        id="searchModule"
+        @keyup="onEnter"
+        v-click-outside="onSelect"
         v-model="selectValueSearch"
         :items="searchOptions"
         :search-input.sync="searchInput"
@@ -82,15 +82,22 @@
         rounded eager
     >
         <template v-slot:selection="data">
-            <!--                    <v-chip-->
-            <!--                        v-bind="data.attrs"-->
-            <!--                        :input-value="data.selected"-->
-            <!--                        close-->
-            <!--                        @click="data.select">-->
-            {{ data.item.name }}
-            <!--                    </v-chip>-->
+            <v-alert
+                outlined
+                text
+                dense
+                color="#079e39"
+            >
+                Redirection vers la page {{ data.item.name }}&nbsp;&nbsp;
+                <v-progress-circular
+                    indeterminate
+                    :size="20"
+                    :width="3"
+                    color="#079e39"
+                >
+                </v-progress-circular>
+            </v-alert>
         </template>
-
         <template v-slot:no-data>
             <v-list-item>
                 <v-list-item-title v-if="searchInput === null || searchInput === ''">
@@ -102,37 +109,35 @@
             </v-list-item>
         </template>
         <template v-slot:item="data">
-<!--            @click="onEnter(this.data.item.urlProduct,this.data.item.urlBrand)"-->
-            <a
-                        @keyup.enter="onEnter('Product','Brand')"
-            class="detail"
-                style="display: flex;justify-content: space-between; align-items: center; align-content: center; width: -webkit-fill-available !important"
-                :href="data.item.urlProduct ? path+'/nos-produits/'+data.item.urlProduct : path+'/nos-marques/'+data.item.urlBrand">
-                <template>
-                    <v-list-item-avatar tile style="height: 60px !important; width: 60px !important;">
-                        <v-img contain :src="data.item.src ? data.item.src : '/images/import/other/20220105161852.png'"
-                               :alt="data.item.alt ? data.item.alt : 'Pas de logo'"></v-img>
-                    </v-list-item-avatar>
-
-                    <v-list-item-content>
-                        <v-list-item-title v-html="data.item.name"></v-list-item-title>
-                        <v-list-item-subtitle v-html="data.item.brand"></v-list-item-subtitle>
-                        <v-list-item-subtitle style="font-size: x-small; font-style: italic"
-                                              v-html="data.item.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>
-                    </v-list-item-content>
-
-                    <v-list-item-avatar
-                        tile v-for="(brand,index) in brandsReco" :key="index"
-                        v-if="brand.name === data.item.brand"
-                        id="avatarBrands" style="height: 60px !important; width: 60px !important;">
-                        <v-img contain :src="brand.src ? brand.src : '/images/import/other/20220105161852.png'"
-                               :alt="brand.alt ? brand.alt : 'Pas de logo'"></v-img>
-                    </v-list-item-avatar>
-                </template>
-            </a>
+            <template>
+                <a
+                    class="detail difMozClass"
+                    style="display: flex;justify-content: space-between; align-items: center; align-content: center"
+                    :href="data.item.urlProduct ? path+'/nos-produits/'+data.item.urlProduct : path+'/nos-marques/'+data.item.urlBrand">
+                    <template>
+                        <v-list-item-avatar tile style="height: 60px !important; width: 60px !important;">
+                            <v-img contain
+                                   :src="data.item.src ? data.item.src : '/images/import/other/20220105161852.png'"
+                                   :alt="data.item.alt ? data.item.alt : 'Pas de logo'"></v-img>
+                        </v-list-item-avatar>
+                        <v-list-item-content>
+                            <v-list-item-title v-html="data.item.name"></v-list-item-title>
+                            <v-list-item-subtitle v-html="data.item.brand"></v-list-item-subtitle>
+                            <v-list-item-subtitle style="font-size: x-small; font-style: italic"
+                                                  v-html="data.item.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>
+                        </v-list-item-content>
+                        <v-list-item-avatar
+                            tile v-for="(brand,index) in brandsReco" :key="index"
+                            v-if="brand.name === data.item.brand"
+                            id="avatarBrands" style="height: 60px !important; width: 60px !important;">
+                            <v-img contain :src="brand.src ? brand.src : '/images/import/other/20220105161852.png'"
+                                   :alt="brand.alt ? brand.alt : 'Pas de logo'"></v-img>
+                        </v-list-item-avatar>
+                    </template>
+                </a>
+            </template>
         </template>
     </v-autocomplete>
-    <!--        </div>-->
     <!--    </v-container>-->
 </template>
 
@@ -168,11 +173,6 @@ export default {
                 this.optionsGenerateSearch()
             }
         },
-        // listSearch: function () {
-        //     if (true) {
-        //         this.optionsGenerateSearch()
-        //     }
-        // },
     },
     methods: {
         // clearData() {
@@ -181,20 +181,27 @@ export default {
         //     }
         // },
         clearData() {
-            if (this.searchInput !== null) {
-                // this.brandsReco = null
-                // this.selectValueSearch = null
-                // this.searchInput = null
+            if (this.searchInput !== null && this.$data.selectValueSearch === null) {
+                this.brandsReco = null
+                this.searchInput = null
             }
         },
-        onEnter(urlProduct, urlBrand) {
-            if (urlProduct !== null) {
-                return console.log('"'+ this.path + '/nos-produits/' + urlProduct + '"')
-                // window.location.href = '"'+ this.path + '/nos-produits/' + urlProduct + '"'
-            } else {
-                return console.log('"' + this.path + '/nos-marques/' + urlBrand + '"')
-                // window.location.href = '"' + this.path + '/nos-marques/' + urlBrand + '"'
-            }
+        onSelect() {
+            this.$data.searchOptions.filter(info => {
+                if (info.searchInformation.includes(this.$data.selectValueSearch)) {
+                    document.getElementById('searchModule').style.display = 'none'
+                }
+            })
+        },
+        onEnter(event) {
+            let href = ''
+            this.$data.searchOptions.filter(info => {
+                if (event.code === "Enter" && info.searchInformation.includes(this.$data.selectValueSearch)) {
+                    href = info.urlProduct ? (this.path + '/nos-produits/' + info.urlProduct) : (this.path + '/nos-marques/' + info.urlBrand)
+                    document.getElementById('searchModule').style.display = 'none'
+                    window.location.href = href
+                }
+            })
         },
         // generateSearchOptions() {
         //     this.optionsSearch = []
@@ -320,5 +327,8 @@ export default {
 </script>
 
 <style scoped>
-
+a.difMozClass {
+    width: -moz-available; /* Firefox/Gecko */
+    width: -webkit-fill-available; /* Chrome */
+}
 </style>
