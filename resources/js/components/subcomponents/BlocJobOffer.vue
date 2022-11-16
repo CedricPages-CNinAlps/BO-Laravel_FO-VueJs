@@ -1,7 +1,7 @@
 <template>
     <v-card class="my-12 agency-bloc-detail" elevation="8">
         <v-card-title class="name-agency-detail">
-            <h3 v-html="job.title"></h3>
+            <h3 v-html="job.title" style="text-align: center !important"></h3>
         </v-card-title>
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail">
             <p style="font-size: small !important; text-align: center !important;"
@@ -14,8 +14,33 @@
                v-html="this.$options.filters.truncate(job.abstract, 400, '  ... En savoir plus')"></p>
         </v-card-text>
         <v-card-text class="body-1 grey--text text--darken-1 agency-detail">
-            <p style="font-size: small !important; font-weight: bold; text-align: center !important;"
-               v-html="job.contract + ' - ' + job.salary + ' - ' + job.jobtype + ' - ' + job.workperiods"></p>
+
+            <p v-if="job.contract !== null && job.jobtype !== null"
+            style="font-size: small !important; font-weight: bold; text-align: center !important;"
+               v-html="job.contract + ' - ' + job.jobtype"></p>
+
+            <p v-if="job.contract !== null && job.jobtype === null"
+               style="font-size: small !important; font-weight: bold; text-align: center !important;"
+               v-html="job.contract"></p>
+
+            <p v-if="job.contract === null && job.jobtype !== null"
+               style="font-size: small !important; font-weight: bold; text-align: center !important;"
+               v-html="job.jobtype"></p>
+
+            <p v-else v-html=""></p>
+
+            <!--            <p v-if="job.contract !== null && job.salary !== null && job.jobtype !== null && job.workperiods === null"-->
+<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-html="job.contract + ' - ' + job.salary + ' - ' + job.jobtype"></p>-->
+<!--            <p v-else-if="job.contract !== null && job.salary !== null && job.jobtype === null && job.workperiods === null"-->
+<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-html="job.contract + ' - ' + job.salary"></p>-->
+<!--            <p v-else-if="job.contract !== null && job.salary !== null && job.jobtype === null && job.workperiods !== null"-->
+<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-html="job.contract + ' - ' + job.salary + ' - ' + job.jobtype"></p>-->
+<!--            <p v-else-if="job.contract !== null && job.salary === null && job.jobtype === null && job.workperiods === null"-->
+<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-html="job.contract"></p>-->
+<!--            <p v-else-->
+<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-html="job.contract + ' - ' + job.salary + ' - ' + job.jobtype + ' - ' + job.workperiods"></p>-->
+
+
         </v-card-text>
         <v-card-actions class="button-contact" itemprop="contactPoint">
             <v-row justify="center">
@@ -76,6 +101,8 @@
                             </v-toolbar-items>
                         </v-toolbar>
                         <v-card-text>
+                            <br>
+                            <p v-html="job.abstract"></p>
                             <v-divider></v-divider>
                             <h4>Détails du poste</h4>
                             <v-card-text v-html="'Ref. ' + job.refoffer"></v-card-text>
@@ -85,20 +112,29 @@
                                     sm="6"
                                 >
                                     <ul>
-                                        <li><h5 style="margin-top: 20px" v-if="job.agency !== null">
+                                        <span v-if="job.agency !== null">
+                                        <li><h5 style="margin-top: 20px">
                                             Entreprise</h5>
                                         </li>
                                         <p v-if="job.agency !== 'Groupe MO'"
                                            v-html="'Agence ' + job.agency"></p>
                                         <p v-else v-html="job.agency"></p>
-                                        <li><h5 style="margin-top: 20px" v-if="job.localisation !== null">
+                                            </span>
+
+                                        <span v-if="job.localisation !== null">
+                                        <li><h5 style="margin-top: 20px">
                                             Localisation
                                             du
                                             poste</h5></li>
                                         <p v-html="job.localisation"></p>
-                                        <li><h5 style="margin-top: 20px" v-if="job.qualifications !== null">
+                                        </span>
+
+                                        <span v-if="job.qualifications !== null">
+                                        <li><h5 style="margin-top: 20px">
                                             Qualifications</h5></li>
                                         <p v-html="job.qualifications"></p>
+                                        </span>
+
                                     </ul>
                                 </v-col>
                                 <v-col
@@ -106,18 +142,38 @@
                                     sm="6"
                                 >
                                     <ul>
-                                        <li><h5 style="margin-top: 20px" v-if="job.salary !== null">
+                                        <span v-if="job.salary !== null && job.workperiods !== null">
+                                            <li><h5 style="margin-top: 20px">
+                                            Salaire et volume horaire</h5>
+                                            </li>
+                                            <p v-html="job.salary + ' - ' + job.workperiods"></p>
+                                        </span>
+                                        <span v-if="job.salary !== null && job.workperiods === null">
+                                            <li><h5 style="margin-top: 20px">
                                             Salaire</h5>
-                                        </li>
-                                        <p v-html="job.salary + '  ' + job.workperiods"></p>
-                                        <li><h5 style="margin-top: 20px" v-if="job.contract !== null">Type
-                                            de
-                                            contrat</h5></li>
-                                        <p v-html="job.contract"></p>
-                                        <li><h5 style="margin-top: 20px" v-if="job.advantage !== null">
+                                            </li>
+                                            <p v-html="job.salary"></p>
+                                        </span>
+                                        <span v-if="job.salary === null && job.workperiods !== null">
+                                            <li><h5 style="margin-top: 20px">
+                                            Volume horaire</h5>
+                                            </li>
+                                            <p v-html="job.workperiods"></p>
+                                        </span>
+
+                                        <span v-if="job.contract !== null">
+                                            <li><h5 style="margin-top: 20px">
+                                            Type de contrat</h5></li>
+                                            <p v-if="job.jobtype !== null" v-html="job.contract + ' - ' + job.jobtype"></p>
+                                            <p v-else v-html="job.contract"></p>
+                                        </span>
+
+                                        <span v-if="job.advantage !== null">
+                                            <li><h5 style="margin-top: 20px">
                                             Avantages</h5>
-                                        </li>
-                                        <p v-html="job.advantage"></p>
+                                            </li>
+                                            <p v-html="job.advantage"></p>
+                                        </span>
                                     </ul>
                                 </v-col>
                             </v-row>

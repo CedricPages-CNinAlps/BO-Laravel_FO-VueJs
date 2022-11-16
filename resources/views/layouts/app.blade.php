@@ -685,6 +685,8 @@
     //     alert('All scripts are now loaded.');
     // });
 </script>
+{{--<script src="https://scribens.fr/API/tinymce.plugin.js"></script>--}}
+
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 <script src="/js/editor.js"></script>
 

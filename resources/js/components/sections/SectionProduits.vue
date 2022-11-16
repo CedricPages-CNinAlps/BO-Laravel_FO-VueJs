@@ -2,7 +2,8 @@
     <div class="catalogue-produits">
         <v-container>
             <v-row class="filter-produits" align="center" justify="center">
-                <v-col id="productsList" cols="4" v-if="tradeSelectValue === null">
+<!--                <v-col id="productsList" cols="4" v-if="tradeSelectValue === null">-->
+                <v-col id="productsList" cols="4" v-if="(brandSelectValue === null && tradeSelectValue === null) || (brandSelectValue === null && tradeSelectValue !== null) || (brandSelectValue !== null && tradeSelectValue === null)">
                     <label><i>Rechercher une catégorie :</i></label>
                     <v-autocomplete
                         id="category-our-brands"
@@ -17,7 +18,9 @@
                         @change="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr' && categorySelectValue === null">
+<!--                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr' && categorySelectValue === null">-->
+                <v-col cols="4" v-if="(brandSelectValue === null && categorySelectValue === null) || (brandSelectValue === null && categorySelectValue !== null) || (brandSelectValue !== null && categorySelectValue === null)"
+                v-show="preprod === 'https://www.preprod.groupe-mo.fr'">
                     <label><i>Rechercher un métier :</i></label>
                     <v-autocomplete
                         id="trade-our-brands"
@@ -32,7 +35,8 @@
                         @change="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="4">
+<!--                <v-col cols="4">-->
+                <v-col cols="4" v-if="categorySelectValue === null || tradeSelectValue === null">
                     <label><i>Rechercher une marque :</i></label>
                     <v-autocomplete
                         id="brand-our-brands"
@@ -49,7 +53,6 @@
                 </v-col>
             </v-row>
         </v-container>
-<!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
         <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
@@ -91,7 +94,6 @@
                 :product="product"
             />
         </v-container>
-<!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
         <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
@@ -297,13 +299,15 @@ export default {
                     ([products.brand].toString().includes(this.brandSelectValue) && [products.category].toString().includes(this.categorySelectValue)) ||
                     ([products.brand].toString().includes(this.brandSelectValue) && [products.trade].toString().includes(this.tradeSelectValue)) ||
                     ([products.category].toString().includes(this.categorySelectValue) && [products.trade].toString().includes(this.tradeSelectValue))
-                    || ([products.brand].toString().includes(this.brandSelectValue) && [products.category].toString().includes(this.categorySelectValue) && [product.trade].toString().includes(this.tradeSelectValue))
+                    // || ([products.brand].toString().includes(this.brandSelectValue) && [products.category].toString().includes(this.categorySelectValue) && [products.trade].toString().includes(this.tradeSelectValue))
                 ) {
-                    number.push([products].filter(brand => [brand.brand].toString().includes(this.brandSelectValue))
+                    number.push([products]
+                        .filter(brand => [brand.brand].toString().includes(this.brandSelectValue))
                         .filter(category => [category.category].toString().includes(this.categorySelectValue))
-                        .filter(category => [category.trade].toString().includes(this.tradeSelectValue)))
+                        .filter(trade => [trade.trade].toString().includes(this.tradeSelectValue)))
                     number.length > this.numberProduct ? this.numberOfPage = Math.ceil(number.length / this.numberProduct) : this.numberOfPage = 1
-                } else if (
+                }
+                else if (
                     ([products.brand].toString().includes(this.brandSelectValue) && this.categorySelectValue === null && this.tradeSelectValue === null) ||
                     ([products.category].toString().includes(this.categorySelectValue) && this.brandSelectValue === null && this.tradeSelectValue === null) ||
                     ([products.trade].toString().includes(this.tradeSelectValue) && this.categorySelectValue === null && this.brandSelectValue === null)

@@ -30,9 +30,9 @@ if (window.tinyMCE) {
             menubar: true,
         },
         //     plugins: 'image imagetools a11ychecker advcode code casechange export formatpainter linkchecker autolink lists checklist media mediaembed pageembed permanentpen powerpaste table advtable tinycomments tinymcespellchecker advlist link insertdatetime charmap emoticons hr searchreplace toc visualblocks preview print wordcount quickbars',
-        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons searchreplace visualblocks preview wordcount quickbars anchor',
+        plugins: 'image code autolink lists media table advlist link insertdatetime charmap emoticons searchreplace visualblocks preview wordcount quickbars anchor scribensplugin',
         // toolbar: 'language preview | undo redo | removeformat formatselect styleselect | bold italic casechange| alignleft aligncenter alignright alignjustify | media image bullist link charmap emoticons hr toc table insertdatetime | searchreplace | wordcount code quickbars anchor | ad_lineheight',
-        toolbar1: 'language preview | Cut Copie Paste undo redo | formatselect styleselect | media image charmap emoticons hr table insertdatetime | searchreplace | wordcount code quickbars | anchor BLOCKQUOTE',
+        toolbar1: 'language preview | Cut Copie Paste undo redo | formatselect styleselect | media image charmap emoticons hr table insertdatetime | searchreplace | wordcount code quickbars | anchor BLOCKQUOTE | scribensplugin',
         toolbar2: 'removeformat | forecolor Backcolor fontsize | Bold Italic Underline Strikethrough subscript superscript | alignleft aligncenter alignright alignjustify | Bullist Outdent Indent | link Unlink | h2 h3 h4',
         toolbar_mode: 'floating',
         tinycomments_mode: 'embedded',
@@ -210,6 +210,14 @@ if (window.tinyMCE) {
                                 enabled: true
                             }
                         ]
+                    });
+                    editor.options.register('scribens', {
+                        processor: 'object',
+                        default: {
+                            api_key: 'mpJKQ4NSCQI5lQ8ihHha',
+                            limit: '50000',
+                            lang: "fr"
+                        }
                     });
                 }
             });

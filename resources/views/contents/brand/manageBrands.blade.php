@@ -32,11 +32,17 @@
                 <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
             </a>
 
-            <h4 class="py-3">Nombre total de marques : {{ $countBrands }}</h4>
+            @if($countBrands !== $countBrandsVisible)
+                <h4 class="py-3">Nombre total de marques : {{ $countBrands }}, dont {{ $countBrandsVisible }} en ligne
+                    sur le site.</h4>
+            @else
+                <h4 class="py-3">Nombre total de marques : {{ $countBrands }}</h4>
+            @endif
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
-                    <p style="margin-top: 18px">Slider marques, prise en compte des marques avec une position maximum :&nbsp</p>
+                    <p style="margin-top: 18px">Slider marques, prise en compte des marques avec une position maximum
+                        :&nbsp</p>
                     <form class="manage-limit-brand" action="/bo-groupe-mo/brand/brand-update/2"
                           method="post">
                         {{ method_field('PUT') }}
@@ -66,7 +72,8 @@
                                 </select>
                             </div>
                             <div class="col-sm-4">
-                                <button class="btn btn-lg" type="submit" style="display: flex;flex-direction: column;align-items: center;">
+                                <button class="btn btn-lg" type="submit"
+                                        style="display: flex;flex-direction: column;align-items: center;">
                                     @svg('images/pictos/editWith.svg', '')<i
                                         style="font-size: x-small; color: darkgray">Validation</i>
                                 </button>
@@ -78,14 +85,16 @@
                         @if($limit['name'] === 'brands')
                             @switch($limit['limitvalue'])
                                 @case(null)
-                                <p>Section slider marques : prend en compte toutes les marques avec des positions aléatoires.</p>
-                                @break
+                                    <p>Section slider marques : prend en compte toutes les marques avec des positions
+                                        aléatoires.</p>
+                                    @break
                                 @case($limit['limitvalue'] > 1)
-                                <p>Section slider marques : prend en compte les {{$limit['limitvalue']}} premières positions par ordre de priorité.</p>
-                                @break
+                                    <p>Section slider marques : prend en compte les {{$limit['limitvalue']}} premières
+                                        positions par ordre de priorité.</p>
+                                    @break
                                 @case(1)
-                                <p>Section slider marques : prend en compte la marque en position 1.</p>
-                                @break
+                                    <p>Section slider marques : prend en compte la marque en position 1.</p>
+                                    @break
                             @endswitch
                         @endif
                     @endforeach

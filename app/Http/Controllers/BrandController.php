@@ -100,10 +100,11 @@ class BrandController extends Controller
         }
 
         $countBrands = Brand::count();
+        $countBrandsVisible = Brand::where('visibility', 'like', '%on%')->count();
         $allBrands = Brand::orderBy('priority','asc')->get();
         $limitBrand = Limit::all();
 
-        return view('contents.brand.manageBrands', compact('brands','query', 'optionVisibility', 'countBrands','allBrands','limitBrand'))
+        return view('contents.brand.manageBrands', compact('brands','query', 'optionVisibility', 'countBrands', 'countBrandsVisible','allBrands','limitBrand'))
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 

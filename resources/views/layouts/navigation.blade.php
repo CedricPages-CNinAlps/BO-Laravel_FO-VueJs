@@ -20,16 +20,28 @@
                 Super administrateur
                 <div style="color: #079e39; font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits sans restriction
                 </div>
-                <a href="http://preprod-shop.groupe-mo.fr/" title="Shop Groupe MO" target="_blank"
+                <a href="https://preprod-shop.groupe-mo.fr/" title="Shop Groupe MO" target="_blank"
                    style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
                    padding: 5px 20px 5px 20px; background-color: #FFD51A"
-                >SHOP PRESTASHOP</a>
+                >SHOP</a>
+                <a href="https://www.preprod-shop.groupe-mo.fr/admin6269" title="Shop Groupe MO" target="_blank"
+                   style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
+                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                >SHOP BO</a>
                 @break
                 @case(env('USER_ADMIN'))
                 Administrateur
                 <div style="color: #FFD51A; font-size: smaller; font-weight: bold">Tous les droits, unique restriction
                     sur la gestion des administrateurs existants
                 </div>
+                    <a href="https://preprod-shop.groupe-mo.fr/" title="Shop Groupe MO" target="_blank"
+                       style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
+                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                    >SHOP</a>
+                    <a href="https://www.preprod-shop.groupe-mo.fr/admin6269" title="Shop Groupe MO" target="_blank"
+                       style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
+                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                    >SHOP BO</a>
                 @break
                 @case(env('USER_EDITOR'))
                 Editeur

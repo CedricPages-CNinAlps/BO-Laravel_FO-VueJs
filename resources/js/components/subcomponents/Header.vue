@@ -28,7 +28,7 @@
                 <!--                        <br>-->
                 <!--                        Inscrivez-vous aux JIMO-->
                 <!--                    </v-btn>-->
-                <SearchModule v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
+                <SearchModule />
             </v-row>
         </v-container>
         <v-toolbar flat class="nav-toolbar" height="auto">

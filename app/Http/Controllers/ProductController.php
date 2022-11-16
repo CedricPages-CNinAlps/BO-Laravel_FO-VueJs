@@ -98,10 +98,11 @@ class ProductController extends Controller
         }
 
         $countProducts = Product::count();
+        $countProductsVisible = Product::where('visibility', 'like', '%on%')->count();
         $allProducts = Product::all();
         $limitProduct = Limit::all();
 
-        return view('contents.product.manageProducts', compact('products', 'query', 'optionVisibility','countProducts', 'limitProduct', 'allProducts', 'limitProduct'))
+        return view('contents.product.manageProducts', compact('products', 'query', 'optionVisibility','countProducts','countProductsVisible', 'limitProduct', 'allProducts', 'limitProduct'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 

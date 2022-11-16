@@ -31,7 +31,12 @@
                 <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
             </a>
 
-            <h4 class="py-3">Nombre total de produits : {{ $countProducts }}</h4>
+            @if($countProducts !== $countProductsVisible)
+                <h4 class="py-3">Nombre total de produits : {{ $countProducts }}, dont {{ $countProductsVisible }} en ligne
+                    sur le site.</h4>
+            @else
+                <h4 class="py-3">Nombre total de produits : {{ $countProducts }}</h4>
+            @endif
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
