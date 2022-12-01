@@ -119,6 +119,9 @@
                             <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')" name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
+                            <v-autocomplete v-else-if="this.$route.params.obj != null || fields.service != null" name="agences" id="agences" v-model="fields.agences" :items="agencesTer"
+                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
+                                            color="green darken-3"></v-autocomplete>
                             <v-autocomplete v-else name="agences" id="agences" v-model="fields.agences" :items="agences"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
@@ -289,7 +292,8 @@ export default {
             checkbox: false,
             gender: ['Mme', 'M.'],
             agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
-            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB, process.env.MIX_GROUPE],
+            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_GROUPE],
+            agencesTer: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE],
             companyRules: [
                 v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
             ],
