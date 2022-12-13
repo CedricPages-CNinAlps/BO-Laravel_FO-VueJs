@@ -371,11 +371,11 @@ export default {
         },
         autocompleteAgency() {
             if (this.$route.params.agenc != null) {
-                if (this.agenc === 'CMO') {
+                if (this.agenc === 'Agence CMO') {
                     return this.fields.agences = process.env.MIX_GRENOBLE
-                } else if (this.agenc === 'DMO') {
+                } else if (this.agenc === 'Agence DMO') {
                     return this.fields.agences = process.env.MIX_CHAMBERY
-                } else if (this.agenc === 'EMO') {
+                } else if (this.agenc === 'Agence EMO') {
                     return this.fields.agences = process.env.MIX_NORD_ISERE
                 } else if (this.agenc === 'Groupe MO') {
                     return this.fields.agences = process.env.MIX_GROUPE

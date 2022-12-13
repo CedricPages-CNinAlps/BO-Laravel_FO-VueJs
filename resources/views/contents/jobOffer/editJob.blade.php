@@ -56,7 +56,7 @@
                                 <option value="Groupe MO">Groupe MO</option>
                                 <option value="Agence CMO">Agence CMO</option>
                                 <option value="Agence DMO">Agence DMO</option>
-                                <option value="Agence EMO-2">Agence EMO</option>
+                                <option value="Agence EMO">Agence EMO</option>
                             </select>
                         </div>
 

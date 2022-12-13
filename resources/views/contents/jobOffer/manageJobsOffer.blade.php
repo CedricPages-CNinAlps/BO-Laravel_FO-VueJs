@@ -148,16 +148,16 @@
                             @endif
                         </td>
                         <td> {{$job['agency']}}
-{{--                            @if( $job['agency'] === 'Groupe_MO')--}}
+{{--                            @if( $job['agency'] === 'Groupe MO')--}}
 {{--                                Groupe MO--}}
 {{--                            @endif--}}
-{{--                            @if( $job['agency'] === 'Agence_CMO')--}}
+{{--                            @if( $job['agency'] === 'Agence CMO')--}}
 {{--                                Agence CMO--}}
 {{--                            @endif--}}
-{{--                            @if($job['agency'] === 'Agence_DMO')--}}
+{{--                            @if($job['agency'] === 'Agence DMO')--}}
 {{--                                Agence DMO--}}
 {{--                            @endif--}}
-{{--                            @if($job['agency'] === 'Agence_EMO')--}}
+{{--                            @if($job['agency'] === 'Agence EMO')--}}
 {{--                                Agence EMO--}}
 {{--                            @endif--}}
                         </td>

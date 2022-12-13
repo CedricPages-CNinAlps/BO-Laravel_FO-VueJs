@@ -117,7 +117,7 @@
                                             Entreprise</h5>
                                         </li>
                                         <p v-if="job.agency !== 'Groupe MO'"
-                                           v-html="'Agence ' + job.agency"></p>
+                                           v-html="job.agency"></p>
                                         <p v-else v-html="job.agency"></p>
                                             </span>
 
