@@ -291,9 +291,9 @@ export default {
             valid: true,
             checkbox: false,
             gender: ['Mme', 'M.'],
-            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
-            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_GROUPE],
-            agencesTer: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE],
+            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_WEB],
+            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_GROUPE],
+            agencesTer: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY],
             companyRules: [
                 v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
             ],

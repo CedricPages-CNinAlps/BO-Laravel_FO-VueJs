@@ -21,11 +21,11 @@ export default {
             compteurs: [
                 {
                     name: 'Magasins',
-                    finalValue: 3,
+                    finalValue: 2,
                     increment: 1,
                     msTime: 800,
                     img: '/images/import/other/20220520100845.jpg',
-                    alt: 'Retrouver nous dans nos 3 magasins'
+                    alt: 'Retrouver nous dans nos 2 magasins'
                 },
                 {
                     name: 'Cafés',

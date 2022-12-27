@@ -95,8 +95,8 @@ export default {
         }, 5)
 
         this.intervalTer = setInterval(() => {
-            if (this.valueTer === 3) {
-                return (this.valueTer = 3)
+            if (this.valueTer === 2) {
+                return (this.valueTer = 2)
             }
             this.valueTer += 1
         }, 800)
