@@ -53,6 +53,7 @@
 
 <script>
 import SectionSubTitle from "../sections/SectionSubTitle";
+import store from "../../stores/app";
 
 export default {
     name: "BlocCounter",
@@ -67,7 +68,10 @@ export default {
             valueTer: 0,
         }
     },
-    // computed: {
+    computed: {
+        agencesList() {
+            return store.getters['content/agencesList']
+        }
     //     restartPrim(){
     //         return this.intervalPrim = setInterval(() => {
     //             if (this.valuePrim >= 30000) {
@@ -77,7 +81,7 @@ export default {
     //
     //         }, 5)
     //     }
-    // },
+    },
     mounted() {
         this.intervalPrim = setInterval(() => {
             if (this.valuePrim >= 30000) {
@@ -95,8 +99,8 @@ export default {
         }, 5)
 
         this.intervalTer = setInterval(() => {
-            if (this.valueTer === 2) {
-                return (this.valueTer = 2)
+            if (this.valueTer === this.agencesList.length) {
+                return (this.valueTer = this.agencesList.length)
             }
             this.valueTer += 1
         }, 800)
