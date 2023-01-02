@@ -31,6 +31,7 @@
                 <SearchModule />
             </v-row>
         </v-container>
+        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" />
         <v-toolbar flat class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
@@ -103,10 +104,11 @@
 import '@mdi/font/css/materialdesignicons.css'
 import store from "../../stores/app";
 import SearchModule from "../sections/SearchModule";
+import SectionBanner from "../sections/SectionBanner";
 
 export default {
     name: 'Header',
-    components: {SearchModule},
+    components: {SectionBanner, SearchModule},
     data: () => ({
         preprod: process.env.MIX_APP_URL,
         drawer: false,

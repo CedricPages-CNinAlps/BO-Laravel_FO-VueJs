@@ -1,9 +1,9 @@
 <template>
     <div id="home">
+<!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>-->
         <SectionJumbotron :idPage="idPage" />
         <SectionCategoriesProducts />
         <SectionAgency />
-<!--        <SectionButtonRecrutment />-->
         <SectionContent :idPage="idPage" position="top" />
         <SectionSlider :limit="true" style="background-color: #EEF1F1" />
         <SectionActivity />
@@ -26,11 +26,12 @@ import SectionActivity from "./sections/SectionActivity";
 import SectionSliderBrands from "./sections/SectionSliderBrands";
 import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
 import SectionCategoriesProducts from "./sections/SectionCategoriesProducts";
-// import SectionButtonRecrutment from "./sections/SectionButtonRecrutment";
+// import SectionBanner from "./sections/SectionBanner";
 
 export default {
     name: 'Home',
     components: {
+        // SectionBanner,
         SectionCategoriesProducts,
         BlocCategoriesHome,
         SectionSliderBrands,
@@ -41,7 +42,6 @@ export default {
         SectionAgency,
         SectionSubTitle,
         SectionActivity,
-        // SectionButtonRecrutment
     },
     data() {
         return {
