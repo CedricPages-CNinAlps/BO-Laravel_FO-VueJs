@@ -31,7 +31,7 @@
                 <SearchModule />
             </v-row>
         </v-container>
-        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" />
+        <SectionBanner />
         <v-toolbar flat class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large

@@ -16,7 +16,10 @@
         auto-draw
         :auto-draw-duration="duration"
         ></v-sparkline></div>
-        <h2 class="txt"><i>{{ message }}</i></h2>
+        <h4 class="txt2"><i>Une nouvelle année pour continuer à bâtir ensemble notre patrimoine de demain !</i></h4>
+        <h2 class="txt"><i>Toute l’équipe du Groupe MO, vous souhaite ses meilleurs vœux pour l’année 2023 !
+        </i></h2>
+<!--        <h2 class="txt"><i>{{ message }}</i></h2>-->
         <div class="line">
             <v-sparkline
                 :value="value"
@@ -42,13 +45,14 @@ const gradients = ['#dc9f2a', '#ffd51a', '#079e39']
 export default {
     name: "SectionBanner",
     data: () => ({
-        height: '5 px',
+        height: '1 px',
         width: 0.5,
         radius: 10,
         padding: 0,
         lineCap: 'round',
         gradient: gradients,
-        value: [0, 1, 2.5, 1.5, 2.5, 4, 3.5, 4.5, 5, 6, 7.5, 9, 10, 12.5, 14],
+        value: [0, 0.1],
+        // value: [0, 1, 2.5, 1.5, 2.5, 4, 3.5, 4.5, 5, 6, 7.5, 9, 10, 12.5, 14],
         gradientDirection1: 'top',
         gradientDirection2: 'bottom',
         gradients,
@@ -56,7 +60,7 @@ export default {
         type: 'trend',
         autoLineWidth: true,
         duration: 6000,
-        message:'Le Groupe MO, ses agences CMO et DMO, vous souhaitent tous leurs voeux pour 2023 !'
+        // message:'Le Groupe MO, ses agences CMO et DMO, vous souhaitent tous leurs voeux pour 2023 !'
     }),
 }
 </script>
@@ -78,10 +82,14 @@ export default {
     line-height: unset !important;
     text-transform: unset !important;
     padding-top: unset !important;
+    font-size: 2rem !important;
     /*position: absolute;*/
     /*z-index: 10;*/
-    color: #079e39;
-    /*-webkit-text-stroke: 0.5px #e63b11;*/
+    color:#9e9e9e;
+    /*-webkit-text-stroke: 0.5px black;*/
+}
+.txt2{
+    color:#9e9e9e;
 }
 
 @media (max-width: 1500px) {
