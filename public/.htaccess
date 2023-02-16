@@ -38,9 +38,6 @@
     #RewriteCond %{REQUEST_FILENAME} ^nos-produits\ !-d
     #RewriteRule . /nos-produits [L,R=301]
 
-    #REDIRECTION PERMANANTE SHOP
-#    RedirectPermanent /https:/www.preprod-shop.groupe-mo.fr https://www.preprod-shop.groupe-mo.fr
-
 	#REDIRECTION PERMANANTE PAGES SUPPRIMEES
 	RedirectPermanent /nos-marques/mandelli /nos-marques
 	RedirectPermanent /nos-produits/produit/jelt-degrip-lub-bio+ /nos-produits/produit/jelt-degrip-lub-bio-plus

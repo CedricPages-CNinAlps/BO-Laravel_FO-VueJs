@@ -47,12 +47,6 @@ const router = new VueRouter({
         {path: '/nos-marques/:urlBrand/:urlProduct', component: require('./components/ProduitFromMarque.vue').default, name: 'produitMarque', props: true},
         {path: '/nous-rejoindre', component: require('./components/Recrutement.vue').default, name: 'recrutement', props: true},
         {path: '/shop'},
-        // {path: '/shop', redirect: to => {return 'https://www.preprod-shop.groupe-mo.fr'}},
-        // {path: '/shop',
-        //     beforeRouteUpdate : (to, from, next) => {
-        //         next({ path: 'https:/www.preprod-shop.groupe-mo.fr'})
-        //     }
-        // },
         {path: '*', redirect: '/'},
     ],
 });
