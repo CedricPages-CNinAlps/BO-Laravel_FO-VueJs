@@ -4,6 +4,7 @@
         <SectionContent :idPage="idPage" position="top"/>
         <SectionProduits itemprop="makesOffer" :brandParamSelectValue="brandParamSelectValue" :categoryParamSelectValue="categoryParamSelectValue"/>
         <SectionContent :idPage="idPage" position="center"/>
+<!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
         <SectionContent :idPage="idPage" position="bottom"/>
     </div>
 </template>
@@ -13,10 +14,11 @@ import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionProduits from "./sections/SectionProduits";
 import SectionContent from "./sections/SectionContent";
 import store from "../stores/app";
+import SectionBanner from "./sections/SectionBanner.vue";
 
 export default {
     name: 'Catalogue',
-    components: {SectionContent, SectionProduits, SectionJumbotron},
+    components: {SectionBanner, SectionContent, SectionProduits, SectionJumbotron},
     data() {
         return {
             idPage: 4,

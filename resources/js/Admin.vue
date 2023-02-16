@@ -223,6 +223,15 @@ export default {
     }
 }
 
+#app > div.v-application--wrap > div.header > iframe > body > div > div.shelves-inner {
+    display: flex !important;
+    justify-content: center !important;
+}
+
+#app > div.v-application--wrap > div.header > iframe > body > div > div.branding{
+    display: none;
+}
+
 // Gestion du bouton voir plus du Slider Marque en hover
 #home > div > div.container.section-slider-brands > div > div > div > div > div > div > div > div > a > span > div > div.v-responsive__content {
     display: flex !important;

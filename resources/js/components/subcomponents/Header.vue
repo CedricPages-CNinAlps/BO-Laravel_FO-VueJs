@@ -28,31 +28,47 @@
                 <!--                        <br>-->
                 <!--                        Inscrivez-vous aux JIMO-->
                 <!--                    </v-btn>-->
-                <SearchModule />
+                <SearchModule/>
             </v-row>
         </v-container>
-        <SectionBanner />
+        <!--        <SectionBanner />-->
         <v-toolbar flat class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
                                 class="green--text burger-icon">
             </v-app-bar-nav-icon>
             <div class="movingButton">
-                <v-btn color="light"
-                       class="navigation"
-                       v-for="tab in activateOngletsList"
-                       :key="tab.id"
-                       :to="tab.route"
-                >
-                    <v-icon
-                        color="#079e39"
-                        class="pr-5"
-                        large
+                <div v-for="tab in activateOngletsList"
+                     :key="tab.id">
+                    <v-btn color="light"
+                           class="navigation"
+                           :to="tab.route"
+                           v-if="tab.route !== '/shop'"
                     >
-                        {{ tab.icon }}
-                    </v-icon>
-                    {{ tab.onglet }}
-                </v-btn>
+                        <v-icon
+                            color="#079e39"
+                            class="pr-5"
+                            large
+                        >
+                            {{ tab.icon }}
+                        </v-icon>
+                        {{ tab.onglet }}
+                    </v-btn>
+                    <v-btn v-else color="light"
+                           class="navigation"
+                           href="https://www.preprod-shop.groupe-mo.fr"
+                           target="_blank"
+                    >
+                        <v-icon
+                            color="#079e39"
+                            class="pr-5"
+                            large
+                        >
+                            {{ tab.icon }}
+                        </v-icon>
+                        {{ tab.onglet }}
+                    </v-btn>
+                </div>
             </div>
         </v-toolbar>
 
@@ -75,11 +91,12 @@
                 <v-list style="display: grid; justify-content: center">
                     <v-list-item-title style="width: 220px !important">
                         <v-list-item-content>
+                            <div v-for="tab in activateOngletsList"
+                                 :key="tab.id">
                             <v-btn style="margin-bottom: 20px"
                                    color="light"
                                    @click.native="drawer = !drawer"
-                                   v-for="tab in activateOngletsList"
-                                   :key="tab.id"
+                                   v-if="tab.route !== '/shop'"
                                    :to="tab.route">
                                 <v-icon
                                     right
@@ -90,6 +107,23 @@
                                 </v-icon>
                                 {{ tab.onglet }}
                             </v-btn>
+                            <v-btn style="margin-bottom: 20px"
+                                   v-else
+                                   color="light"
+                                   @click.native="drawer = !drawer"
+                                   href="https://www.preprod-shop.groupe-mo.fr"
+                                   target="_blank"
+                                   >
+                                <v-icon
+                                    right
+                                    color="#079e39"
+                                    class="pr-5"
+                                >
+                                    {{ tab.icon }}
+                                </v-icon>
+                                {{ tab.onglet }}
+                            </v-btn>
+                            </div>
                         </v-list-item-content>
                     </v-list-item-title>
                 </v-list>

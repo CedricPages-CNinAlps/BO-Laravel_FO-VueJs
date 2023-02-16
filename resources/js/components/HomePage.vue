@@ -1,6 +1,5 @@
 <template>
     <div id="home">
-<!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>-->
         <SectionJumbotron :idPage="idPage" />
         <SectionCategoriesProducts />
         <SectionAgency />
@@ -12,6 +11,7 @@
         <SectionContent :idPage="idPage" position="bottom" />
         <SectionArticles :limit="true" />
         <SectionContent :idPage="idPage" position="bottom-2" />
+<!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
     </div>
 </template>
 
@@ -26,12 +26,12 @@ import SectionActivity from "./sections/SectionActivity";
 import SectionSliderBrands from "./sections/SectionSliderBrands";
 import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
 import SectionCategoriesProducts from "./sections/SectionCategoriesProducts";
-// import SectionBanner from "./sections/SectionBanner";
+import SectionBanner from "./sections/SectionBanner.vue";
 
 export default {
     name: 'Home',
     components: {
-        // SectionBanner,
+        SectionBanner,
         SectionCategoriesProducts,
         BlocCategoriesHome,
         SectionSliderBrands,

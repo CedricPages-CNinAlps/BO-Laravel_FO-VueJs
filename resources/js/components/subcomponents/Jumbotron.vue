@@ -10,6 +10,15 @@
                         <!--                                                <p class="content" v-html="content"></p>-->
                     </v-container>
                 </v-img>
+                        <video v-if="preprod === 'https://www.preprod.groupe-mo.fr'" autoplay="true" loop="true"
+                               height="280px" width="1920px" muted="" style="z-index: -1;">
+                            <source src="https://www.pfeifergroup.com/uploads/tx_bh/pfeifer_imst_drohnenflug_2022.mp4"
+                                    type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <v-container class="contentJumbotron" style="z-index: 1; position: relative; top: -250px">
+                            <h1 v-html="title"></h1>
+                        </v-container>
             </v-col>
         </v-row>
     </div>
@@ -19,6 +28,9 @@
 <script>
 export default {
     name: 'Jumbotron',
+    data: () => ({
+        preprod: process.env.MIX_APP_URL
+    }),
     props: {
         img: String,
         alt: String,
@@ -33,8 +45,8 @@ export default {
     background-size: cover;
     background-position: top;
     padding-bottom: 40px;
-    //height: 450px;
-    height: 280px;
+    height: 980px;
+    //height: 280px;
 
     .img {
         //max-height: 450px;
