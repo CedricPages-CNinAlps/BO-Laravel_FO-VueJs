@@ -293,6 +293,11 @@ table > tbody > tr > td > img {
     pointer-events: none
 }
 
+.calameoCalatolgue{
+    width: 1000px;
+    height: 550px;
+}
+
 @media (max-width: 820px) {
     table > tbody > tr > td > img {
         margin-top: 10px;
@@ -403,6 +408,11 @@ h3 {
         padding-bottom: 20px !important;
         font-size: 4.5rem !important;
         line-height: 4.5rem !important;
+    }
+
+    .calameoCalatolgue{
+        width: 560px;
+        height: 350px;
     }
 }
 
@@ -524,6 +534,11 @@ h3 {
     #style::-webkit-scrollbar-thumb {
         border-radius: 10px;
         background-color: white;
+    }
+
+    .calameoCalatolgue{
+        width: 300px;
+        height: 194px;
     }
 }
 

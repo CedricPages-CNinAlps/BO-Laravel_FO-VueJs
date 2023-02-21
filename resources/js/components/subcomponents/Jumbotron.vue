@@ -16,13 +16,14 @@
                                     type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <v-container class="contentJumbotron" style="z-index: 1; position: relative; top: -250px">
+                        <v-container v-if="preprod === 'https://www.preprod.groupe-mo.fr'" class="contentJumbotronBis" style="z-index: 1; position: relative; top: -250px">
                             <h1 v-html="title"></h1>
                         </v-container>
             </v-col>
         </v-row>
     </div>
 </template>
+
 
 
 <script>
@@ -45,8 +46,8 @@ export default {
     background-size: cover;
     background-position: top;
     padding-bottom: 40px;
-    height: 980px;
-    //height: 280px;
+    //height: 980px;
+    height: 280px;
 
     .img {
         //max-height: 450px;

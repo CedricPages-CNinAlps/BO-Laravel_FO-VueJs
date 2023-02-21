@@ -1,17 +1,18 @@
 <template>
     <div id="home">
-        <SectionJumbotron :idPage="idPage" />
-        <SectionCategoriesProducts />
-        <SectionAgency />
-        <SectionContent :idPage="idPage" position="top" />
-        <SectionSlider :limit="true" style="background-color: #EEF1F1" />
-        <SectionActivity />
-        <SectionContent :idPage="idPage" position="center" />
-        <SectionSliderBrands :limit="true" style="background-color: #EEF1F1" />
-        <SectionContent :idPage="idPage" position="bottom" />
-        <SectionArticles :limit="true" />
-        <SectionContent :idPage="idPage" position="bottom-2" />
-<!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
+        <SectionJumbotron :idPage="idPage"/>
+        <SectionCategoriesProducts/>
+        <SectionAgency/>
+        <SectionContent :idPage="idPage" position="top"/>
+        <SectionSlider :limit="true" style="background-color: #EEF1F1"/>
+        <BlocCatalogue />
+        <SectionActivity/>
+        <SectionContent :idPage="idPage" position="center"/>
+        <SectionSliderBrands :limit="true" style="background-color: #EEF1F1"/>
+        <SectionContent :idPage="idPage" position="bottom"/>
+        <SectionArticles :limit="true"/>
+        <SectionContent :idPage="idPage" position="bottom-2"/>
+        <!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
     </div>
 </template>
 
@@ -27,10 +28,12 @@ import SectionSliderBrands from "./sections/SectionSliderBrands";
 import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
 import SectionCategoriesProducts from "./sections/SectionCategoriesProducts";
 import SectionBanner from "./sections/SectionBanner.vue";
+import BlocCatalogue from "./subcomponents/BlocCatalogue.vue";
 
 export default {
     name: 'Home',
     components: {
+        BlocCatalogue,
         SectionBanner,
         SectionCategoriesProducts,
         BlocCategoriesHome,

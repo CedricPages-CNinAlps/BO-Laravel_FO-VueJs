@@ -9,7 +9,7 @@
 <!--            <div v-else>-->
 <!--                <Slider class="slider" :products="productsList"/>-->
 <!--            </div>-->
-<!--            <SliderProducts class="slider" :products="sliderProductsLimit"/>-->
+<!--&lt;!&ndash;            <SliderProducts class="slider" :products="sliderProductsLimit"/>&ndash;&gt;-->
         </v-container>
     </div>
 </template>

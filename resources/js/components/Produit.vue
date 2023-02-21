@@ -60,7 +60,6 @@
                             ></v-carousel-item>
                         </div>
                     </v-carousel>
-
                     <v-row align="center" class="ma-6 miniatures">
                         <div v-for="(item,i) in items"
                              :key="i"
@@ -72,6 +71,7 @@
                                    :alt="item.alt"></v-img>
                         </div>
                     </v-row>
+                    <p style="font-size: small !important; text-align: center !important;"><i><sup>*</sup> Images non contractuelles</i></p>
                 </v-col>
 
                 <v-col cols="12" sm="6">
