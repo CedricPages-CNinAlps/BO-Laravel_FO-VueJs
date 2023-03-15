@@ -1,4 +1,6 @@
 {
+    "lang": "fr",
+    "dir": "ltr",
     "name": "Application du Groupe M0",
     "short_name": "Groupe MO",
     "description": "Retrouvez toutes les informations du Groupe MO, de ses agences CMO à Saint-Egrève (38) et DMO à CHambéry (73).",
@@ -16,6 +18,7 @@
     ],
     "start_url": "/",
     "display": "standalone",
+    "display_override": ["window-control-overlay", "minimal-ui", "browser"],
     "theme_color": "#FFFFFF",
     "background_color": "#FFFFFF"
 }
