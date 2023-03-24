@@ -2,7 +2,7 @@
     <div id="groupe">
         <SectionJumbotron :idPage="idPage"/>
         <BlocCounter/>
-        <SectionCounter v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>
+<!--        <SectionCounter v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>-->
         <SectionContent :idPage="idPage" position="top"/>
         <SectionButtonRecrutment />
         <SectionTeam/>

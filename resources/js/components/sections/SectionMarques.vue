@@ -18,8 +18,8 @@
                     ></v-autocomplete>
                 </v-col>
 
-                <v-col v-if="brandSelectValue === null || categorySelectValue === null" cols="4"
-                       v-show="preprod === 'https://www.preprod.groupe-mo.fr'">
+                <v-col v-if="brandSelectValue === null || categorySelectValue === null" cols="4">
+<!--                       v-show="preprod === 'https://www.preprod.groupe-mo.fr'">-->
                     <label><i>Rechercher un métier :</i></label>
                     <v-autocomplete
                         id="trade-our-brands"

@@ -39,6 +39,7 @@ const router = new VueRouter({
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
         {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact', props: true},
         {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
+        {path: '/conditions-generales-ventes', component: require('./components/ConditionsGeneralesVentes.vue').default, name: 'cgv'},
         {path: '/actualites/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
         {path: '/nos-produits', component: require('./components/Catalogue.vue').default, name: 'catalogue', props: true},
         {path: '/nos-produits/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
