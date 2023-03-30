@@ -299,7 +299,7 @@
                             <li class="nav-item bg-lg PositionNav">
                                 @if( config('app.name') === 'Preprod Groupe MO')
                                     <a class="nav-link menuPosition" aria-current="page"
-                                       href="https://preprod.groupe-mo.fr/"
+                                       href={{ env('APP_URL') }}
                                        target="_blank">
                                         @else
                                             <a class="nav-link menuPosition" aria-current="page"

@@ -152,7 +152,7 @@
                             </td>
                         @endif
                         <td>
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                           @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
                                 <form class="manage-brand"
                                       action="/bo-groupe-mo/brand/manage-update/{{$brand['id']}}"
                                       method="post"
