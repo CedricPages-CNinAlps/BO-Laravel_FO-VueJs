@@ -26,6 +26,7 @@
                         absolute
                         color="#036358"
                     >
+<!--                        <v-btn small itemprop="url" color="#079e39">Voir plus</v-btn>-->
                         <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
                     </v-overlay>
                 </router-link>

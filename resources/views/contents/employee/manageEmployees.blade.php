@@ -22,6 +22,7 @@
             {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
             {{ Form::close() }}
 
+            {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Prénom ou Nom employé' ]) }}
             {{ Form::text('queryFunction', (isset($query) && isset($query['queryFunction']) ? $query['queryFunction'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Fonction' ]) }}
 
@@ -44,6 +45,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
+                    <th>En ligne</th>
                     <th>Equipe</th>
                     <th>Prénom</th>
                     <th>Nom</th>
@@ -77,6 +79,39 @@
                                 </form>
                             </td>
                         @endif
+                        <td>
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <form class="manage-employee"
+                                      action="/bo-groupe-mo/employee/manage-update/{{$employee['id']}}"
+                                      method="post"
+                                      id="visibilityCheck"
+                                >
+                                    {{ method_field('PUT') }}
+                                    @csrf
+                                    @if($employee['visibility'] === 'on')
+                                        <input type="hidden" name="visibility" value="null">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </button>
+                                    @else
+                                        <input type="hidden" name="visibility" value="on">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </button>
+                                    @endif
+                                </form>
+                            @else
+                                @if($employee['visibility'] === 'on')
+                                    <p>
+                                        @svg('images/pictos/editWith.svg', '')
+                                    </p>
+                                @else
+                                    <p>
+                                        @svg('images/pictos/unpublied.svg', '')
+                                    </p>
+                                @endif
+                            @endif
+                        </td>
                         <td>
                             @foreach($teams as $team)
                                 @if($employee['teams_id'] === $team['id'])

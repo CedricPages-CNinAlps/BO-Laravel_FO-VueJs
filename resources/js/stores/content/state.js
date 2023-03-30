@@ -10,4 +10,5 @@ export default {
     brandsList: [],
     servicesContactsList: [],
     pillarsList : [],
+    jobsOfferList : [],
 }

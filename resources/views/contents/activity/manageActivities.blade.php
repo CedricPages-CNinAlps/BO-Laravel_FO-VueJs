@@ -5,6 +5,8 @@
         </h2>
     </x-slot>
 
+    @if (Auth::user()->role !== env('USER_RH'))
+
     <section class="text-center boGroupe">
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
@@ -20,6 +22,7 @@
             {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
             {{ Form::close() }}
 
+            {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom' ]) }}
             {{ Form::text('queryDescription', (isset($query) && isset($query['queryDescription']) ? $query['queryDescription'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Contenu' ]) }}
 
@@ -42,6 +45,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
+                    <th>En ligne</th>
                     <th>NOM</th>
                     <th>Description</th>
                     <th>Description image</th>
@@ -79,6 +83,39 @@
                                 </form>
                             </td>
                         @endif
+                        <td>
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <form class="manage-activity"
+                                      action="/bo-groupe-mo/activity/manage-update/{{$activity['id']}}"
+                                      method="post"
+                                      id="visibilityCheck"
+                                >
+                                    {{ method_field('PUT') }}
+                                    @csrf
+                                    @if($activity['visibility'] === 'on')
+                                        <input type="hidden" name="visibility" value="null">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </button>
+                                    @else
+                                        <input type="hidden" name="visibility" value="on">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </button>
+                                    @endif
+                                </form>
+                            @else
+                                @if($activity['visibility'] === 'on')
+                                    <p>
+                                        @svg('images/pictos/editWith.svg', '')
+                                    </p>
+                                @else
+                                    <p>
+                                        @svg('images/pictos/unpublied.svg', '')
+                                    </p>
+                                @endif
+                            @endif
+                        </td>
                         <td>{{$activity['name']}}</td>
                         <td>
                             {{ str_limit(strip_tags($activity['description']), 150) }}
@@ -111,5 +148,17 @@
         </div>
 
     </section>
+    @else
+        <div class="row g-3">
+            <div class="col-sm-12">
+                <a class="comeback btn btn-primary" role="button" type="button"
+                   href="{{ route('dashboard') }}"
+                   style="margin-bottom: 40px; color: white">Retour au dashboard</a>
+            </div>
 
+        </div>
+
+        <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette
+            page</h1>
+    @endif
 </x-app-layout>

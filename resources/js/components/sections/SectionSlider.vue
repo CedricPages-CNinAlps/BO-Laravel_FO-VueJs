@@ -9,7 +9,7 @@
 <!--            <div v-else>-->
 <!--                <Slider class="slider" :products="productsList"/>-->
 <!--            </div>-->
-<!--            <SliderProducts class="slider" :products="sliderProductsLimit"/>-->
+<!--&lt;!&ndash;            <SliderProducts class="slider" :products="sliderProductsLimit"/>&ndash;&gt;-->
         </v-container>
     </div>
 </template>
@@ -49,7 +49,12 @@ export default {
             return this.limitSlider
         },
         sliderProductsLimit() {
-            return this.limits !== null ? this.productsList.filter(product => (product.priority <= this.limits)) : null
+            return this.limits !== null ? this.productsList
+                .filter(product => {
+                    if (product.visibility === 'on') {
+                        return product.priority <= this.limits
+                    }
+                }) : null
         },
     },
 }

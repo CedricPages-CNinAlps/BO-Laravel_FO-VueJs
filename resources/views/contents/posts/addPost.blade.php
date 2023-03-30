@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('posts-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
@@ -35,7 +35,7 @@
                             <x-label for="abstract" class="form-label">Résumé de l'article</x-label>
                             <textarea type="textarea" id="editor2" class="form-control" name="abstract"
                                       placeholder="Résumé de l'article"
-                                      style="height: 1000px; max-width: 1300px"></textarea>
+                                      style="height: 400px; max-width: 1300px"></textarea>
                         </div>
 
                         <div class="col-sm-6">
@@ -46,7 +46,7 @@
 
                         <div class="col-sm-6">
                             <x-label for="img" class="form-label">Lien de l'image</x-label>
-                            <x-input type="text" class="form-control" name="img"
+                            <x-input id="imgSelect" type="text" class="form-control" name="img"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" required></x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
@@ -62,7 +62,21 @@
                                 @endforeach
                             </datalist>
                         </div>
-
+                        <div class="col-sm-12" style="display: flex; justify-content: center">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image chargée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
                     </div>
 
                     <hr class="my-5">

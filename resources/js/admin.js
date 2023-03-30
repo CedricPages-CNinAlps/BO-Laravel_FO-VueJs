@@ -28,6 +28,7 @@ Vue.use(VueMeta)
 document.oncontextmenu = document.body.oncontextmenu = function() {return false;}
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
+// Vue.component('file-upload-component', require('./components/FormulaireContact.vue').default);
 
 const router = new VueRouter({
     mode: 'history',
@@ -38,15 +39,18 @@ const router = new VueRouter({
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
         {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact', props: true},
         {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
+        {path: '/conditions-generales-ventes', component: require('./components/ConditionsGeneralesVentes.vue').default, name: 'cgv'},
         {path: '/actualites/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
         {path: '/nos-produits', component: require('./components/Catalogue.vue').default, name: 'catalogue', props: true},
-        {path: '/nos-produits/produit/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
+        {path: '/nos-produits/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
         {path: '/nos-marques', component: require('./components/NosMarques.vue').default, name: 'nos-marques'},
         {path: '/nos-marques/:urlBrand', component: require('./components/Marque.vue').default, name: 'marque', props: true},
         {path: '/nos-marques/:urlBrand/:urlProduct', component: require('./components/ProduitFromMarque.vue').default, name: 'produitMarque', props: true},
+        {path: '/nous-rejoindre', component: require('./components/Recrutement.vue').default, name: 'recrutement', props: true},
+        {path: '/shop'},
         {path: '*', redirect: '/'},
     ],
-})
+});
 
 import VueMatomo from 'vue-matomo'
 
@@ -54,10 +58,7 @@ require("vue-matomo")
 Vue.use(VueMatomo, {
     // Configure your matomo server and site by providing
     host: process.env.MIX_APP_URL,
-    // siteId: 1,
-
-    // trackerFileName: 'matomo',
-    // trackerUrl: '//matomo.groupe-mo.fr/matomo.php',
+    siteId: 3,
     router: router,
     enableLinkTracking: true,
     requireConsent: false,

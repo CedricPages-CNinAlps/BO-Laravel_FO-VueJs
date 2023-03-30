@@ -13,6 +13,3 @@ return [
     'use_gzip'        => false,
     'execute_javascript' => true,
 ];
-
-
-

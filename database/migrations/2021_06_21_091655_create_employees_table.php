@@ -27,6 +27,7 @@ class CreateEmployeesTable extends Migration
             $table->id();
             $table->bigInteger('teams_id')->unsigned();
             $table->foreign('teams_id')->references('id')->on('teams')->onDelete('cascade')->onUpdate('cascade');
+            $table->char('visibility',5)->nullable();
             $table->string('first_name', 45);
             $table->string('last_name', 45);
             $table->string('function', 45)->nullable();

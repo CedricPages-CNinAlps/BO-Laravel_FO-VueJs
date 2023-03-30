@@ -16,6 +16,7 @@ class CreateBrandsTable extends Migration
         Schema::create('brands', function (Blueprint $table) {
             $table->id();
             $table->integer('priority')->nullable();
+            $table->char('visibility',5)->nullable();
             $table->string('name');
             $table->string('urlBrand');
             $table->mediumText('description');
@@ -23,7 +24,7 @@ class CreateBrandsTable extends Migration
             $table->string('category',510)->nullable();
             $table->string('src');
             $table->string('alt');
-            $table->timestamps();
+            $table->date();
         });
     }
 

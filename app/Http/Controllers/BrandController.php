@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brand;
+use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use Illuminate\Http\Request;
@@ -24,6 +25,13 @@ class BrandController extends Controller
     public function destroy($id)
     {
         $deleteBrand = Brand::find($id);
+
+        $newDeletedURL = new DeletedUrl();
+        $newDeletedURL->pageOrigine = 'Liste marques';
+        $newDeletedURL->urlDeleted = '/nos-marques/'.$deleteBrand['urlBrand'];
+        $newDeletedURL->urlRedirect = '/nos-marques';
+        $newDeletedURL->save();
+
         $deleteBrand->delete();
 
         return view('contents.brand.brandDelete', compact('id'));
@@ -72,14 +80,32 @@ class BrandController extends Controller
             ->when($request->queryCategorie, function ($query, $queryCategorie) {
                 return $query->where('category', 'like', '%'.$queryCategorie.'%');
             })
-            ->paginate(5);
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
+            ->paginate(10);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countBrands = Brand::count();
+        $countBrandsVisible = Brand::where('visibility', 'like', '%on%')->count();
         $allBrands = Brand::orderBy('priority','asc')->get();
-        $limitProduct = Limit::all();
+        $limitBrand = Limit::all();
 
-        return view('contents.brand.manageBrands', compact('brands','query', 'countBrands','allBrands','limitProduct'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
+        return view('contents.brand.manageBrands', compact('brands','query', 'optionVisibility', 'countBrands', 'countBrandsVisible','allBrands','limitBrand'))
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
     // Méthode montrant l'ajout
@@ -87,16 +113,27 @@ class BrandController extends Controller
     {
         $newBrand                = new Brand();
         ($request->input('priority') !== null) ? $newBrand->priority = $request->input('priority') : $newBrand->priority = 1000;
+        $newBrand->visibility = 'null';
         $newBrand->name         = $request->input('name');
-        $newBrand->urlBrand    = $this->Url_Rewriting($newBrand->name);
+
+        $urlBrandGenerate = $this->Url_Rewriting($newBrand->name);
+        $url = Brand::select('urlBrand')->where('urlBrand', '=', $urlBrandGenerate)->value('urlBrand');
+        $urlCount = Brand::select('urlBrand')->where('urlBrand', '=', $urlBrandGenerate)->count();
+
         $newBrand->description   = $request->input('description');
         $newBrand->category   = $request->input('category');
         $newBrand->trade   = $request->input('trade');
         $newBrand->src           = $request->input('src');
         $newBrand->alt           = $request->input('alt');
-        $newBrand->save();
 
-        return view('contents.brand.addedBrand', compact('newBrand'));
+        if ($url !== null && $urlCount === 1) {
+            echo '<script>alert("La marque existe déjà ! Cliquer sur OK est vous serez redirigez sur la page générale.")</script>';
+            return redirect()->route('brands-manage');
+        } else {
+                $newBrand->urlBrand    = $urlBrandGenerate;
+                $newBrand->save();
+            return view('contents.brand.addedBrand', compact('newBrand'));
+        }
     }
 
     // Méthode montrant la mise à jour
@@ -104,6 +141,7 @@ class BrandController extends Controller
     {
         $updateBrand        = Brand::find($id);
         ($request->input('priority') !== null) ? $updateBrand->priority = $request->input('priority') : $updateBrand->priority = 1000;
+        $updateBrand->visibility = $updateBrand->visibility;
         $updateBrand->name         = $request->input('name');
         $updateBrand->description   = $request->input('description');
         $updateBrand->category   = $request->input('category');
@@ -115,12 +153,21 @@ class BrandController extends Controller
         return view('contents.brand.editedBrand', compact('updateBrand'));
     }
 
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateBrand = Brand::find($id);
+        $updateBrand->visibility = $request->input('visibility');
+        $updateBrand->save();
+
+        return redirect()->route('brands-manage');
+    }
+
     public function Url_Rewriting($name)
     {
         // On remplace les accents par des lettres sans
         $deletAccents=str_replace(
-            array('Æ','æ','Œ','œ','À','Á','Â','Ä','Å','à','á','â','à','ä','å','Ò','Ó','Ô','Õ','Ö','Ø','ò','ó','ô','õ','ö','ø','È','É','Ê','Ë','è','é','ê','ë','Ç','ç','Ì','Í','Î','Ï','ì','í','î','ï','Ù','Ú','Û','Ü','ù','ú','û','ü','ÿ','Ñ','ñ'),
-            array('ae','ae','oe','oe','a','a','a','a','a','a','a','a','a','a','a','o','o','o','o','o','o','o','o','o','o','o','o','e','e','e','e','e','e','e','e','c','c','i','i','i','i','i','i','i','i','u','u','u','u','u','u','u','u','y','n','n'),
+            array('Æ','æ','Œ','œ','À','Á','Â','Ä','Å','à','á','â','à','ä','å','Ò','Ó','Ô','Õ','Ö','Ø','ò','ó','ô','õ','ö','ø','È','É','Ê','Ë','è','é','ê','ë','Ç','ç','Ì','Í','Î','Ï','ì','í','î','ï','Ù','Ú','Û','Ü','ù','ú','û','ü','ÿ','Ñ','ñ','+'),
+            array('ae','ae','oe','oe','a','a','a','a','a','a','a','a','a','a','a','o','o','o','o','o','o','o','o','o','o','o','o','e','e','e','e','e','e','e','e','c','c','i','i','i','i','i','i','i','i','u','u','u','u','u','u','u','u','y','n','n','-plus'),
             trim($name)
         );
 

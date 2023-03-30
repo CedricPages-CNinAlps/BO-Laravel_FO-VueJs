@@ -27,6 +27,7 @@ class CreateFooterLogosTable extends Migration
             $table->id();
             $table->bigInteger('footers_id')->unsigned();
             $table->foreign('footers_id')->references('id')->on('footers')->onDelete('cascade')->onUpdate('cascade');
+            $table->string('agence')->nullable();
             $table->string('nameLogo')->nullable();
             $table->string('srcLogo')->nullable();
             $table->string('altLogo')->nullable();

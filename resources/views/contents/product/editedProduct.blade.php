@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <div class="row g-3">
                 <div class="col-sm-6">
@@ -63,7 +63,7 @@
                     <div class="col-sm-12">
                         <h3>URL de la page produit</h3>
                         <p class="up rounded-md shadow-md">
-                            <a href="/nos-produits/produit/{{$updateProduct['urlProduct']}}" target="_blank">/{{$updateProduct['urlProduct']}}</a>
+                            <a href="/nos-produits/{{$updateProduct['urlProduct']}}" target="_blank">/{{$updateProduct['urlProduct']}}</a>
                         </p>
                     </div>
 
@@ -116,20 +116,22 @@
                         <div class="col-sm-12">
                             <h3>Lien vers PDF fornisseur</h3>
                             <p class="up rounded-md shadow-md">{{ $updateProduct['pdf'] }}</p>
+                            <iframe src="{{ $updateProduct['pdf'] }}" width="100%" height="500px"></iframe>
                         </div>
                     @endif
 
                     @if($updateProduct['certification'] !== null)
                         <div class="col-sm-12">
                             <h3>Certifications / Normes / Agréments</h3>
-                            <p class="up rounded-md shadow-md">{{ $updateProduct['certification'] }}</p>
+                            <textarea class="up rounded-md shadow-md" id="preview2"
+                                      style="height: 200px; max-width: 1300px">{{ $updateProduct['certification'] }}</textarea>
                         </div>
                     @endif
 
                     @if($updateProduct['detail'] !== null)
                         <div class="col-sm-12">
                             <h3>Informations complémentaires</h3>
-                            <textarea class="up rounded-md shadow-md" id="preview2"
+                            <textarea class="up rounded-md shadow-md" id="preview3"
                                       style="height: 300px; max-width: 1300px">{{ $updateProduct['detail'] }}</textarea>
                         </div>
                     @endif

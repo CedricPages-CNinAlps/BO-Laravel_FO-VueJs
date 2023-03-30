@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouveau : {{ $newJumbotron['title'] }}
@@ -29,13 +29,6 @@
                 </div>
 
                 <div class="col-sm-12">
-                    <h3>Contenu</h3>
-                    <textarea class="up rounded-md shadow-md" id="preview"
-                              style="height: 300px; max-width: 1300px">{{ $newJumbotron['content'] }}</textarea>
-                </div>
-
-
-                <div class="col-sm-12">
                     <h3>Lien de l'image</h3>
                     <p class="up rounded-md shadow-md">{{ $newJumbotron['img'] }}</p>
                 </div>
@@ -50,6 +43,13 @@
                     <h3>Visuel</h3>
                     <img class="up rounded-md shadow-md" src="{{ $newJumbotron['img'] }}">
                 </div>
+
+{{--                <div class="col-sm-12">--}}
+{{--                    <h3>Contenu</h3>--}}
+{{--                    <textarea class="up rounded-md shadow-md" id="preview"--}}
+{{--                              style="height: 300px; max-width: 1300px">{{ $newJumbotron['content'] }}</textarea>--}}
+{{--                </div>--}}
+
 
             </div>
 

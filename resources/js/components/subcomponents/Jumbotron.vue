@@ -6,19 +6,32 @@
                        gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
                     <v-container class="contentJumbotron">
                         <h1 v-html="title"></h1>
-<!--                                                <p class="content scroller" id="style" v-html="content"></p>-->
-<!--                                                <p class="content" v-html="content"></p>-->
+                        <!--                                                <p class="content scroller" id="style" v-html="content"></p>-->
+                        <!--                                                <p class="content" v-html="content"></p>-->
                     </v-container>
                 </v-img>
+<!--                        <video v-if="preprod === 'https://www.preprod.groupe-mo.fr'" autoplay="true" loop="true"-->
+<!--                               height="280px" width="1920px" muted="" style="z-index: -1;">-->
+<!--                            <source src="https://www.pfeifergroup.com/uploads/tx_bh/pfeifer_imst_drohnenflug_2022.mp4"-->
+<!--                                    type="video/mp4">-->
+<!--                            Your browser does not support the video tag.-->
+<!--                        </video>-->
+<!--                        <v-container v-if="preprod === 'https://www.preprod.groupe-mo.fr'" class="contentJumbotronBis" style="z-index: 1; position: relative; top: -250px">-->
+<!--                            <h1 v-html="title"></h1>-->
+<!--                        </v-container>-->
             </v-col>
         </v-row>
     </div>
 </template>
 
 
+
 <script>
 export default {
     name: 'Jumbotron',
+    data: () => ({
+        preprod: process.env.MIX_APP_URL
+    }),
     props: {
         img: String,
         alt: String,
@@ -33,7 +46,7 @@ export default {
     background-size: cover;
     background-position: top;
     padding-bottom: 40px;
-    //height: 450px;
+    //height: 980px;
     height: 280px;
 
     .img {
@@ -69,24 +82,24 @@ export default {
     }
 }
 
-    @media (max-width: 960px) {
-        .jumbotron-style {
-            height: 180px !important;
-            background-size: 100%;
-        }
-
-        .img {
-            height: 180px !important;
-        }
+@media (max-width: 960px) {
+    .jumbotron-style {
+        height: 180px !important;
+        background-size: 100%;
     }
 
-    /*@media (max-width: 530px) {
-        .jumbotron-style {
-            height: 0 !important;
-            padding-bottom: 0 !important
+    .img {
+        height: 180px !important;
+    }
+}
 
-        }
-    }*/
+/*@media (max-width: 530px) {
+    .jumbotron-style {
+        height: 0 !important;
+        padding-bottom: 0 !important
+
+    }
+}*/
 /*
     .scroller {
         height: 100px;

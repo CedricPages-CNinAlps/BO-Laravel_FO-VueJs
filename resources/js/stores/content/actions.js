@@ -32,4 +32,7 @@ export default {
     storePillarsList(store, pillarsList) {
         store.commit('SET_PILLARS_LIST', pillarsList)
     },
+    storeJobsOfferList(store, jobsOfferList) {
+        store.commit('SET_JOBS_OFFER_LIST', jobsOfferList)
+    },
 }

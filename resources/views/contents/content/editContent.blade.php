@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/content/manage"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -72,9 +72,9 @@
                         <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans
                                 l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                         <textarea type="textarea" id="editor" class="form-control" name="content" placeholder="Contenu"
-                                  data-id="{{ $editContent->id }}"
-                                  data-type="{{ get_class($editContent) }}"
-                                  data-url="{{ route('attachments.store') }}"
+{{--                                  data-id="{{ $editContent->id }}"--}}
+{{--                                  data-type="{{ get_class($editContent) }}"--}}
+{{--                                  data-url="{{ route('attachments.store') }}"--}}
                                   value="{{$editContent['content']}}" style="height: 1000px; max-width: 1300px">
                         {{$editContent['content']}}</textarea>
                     </div>

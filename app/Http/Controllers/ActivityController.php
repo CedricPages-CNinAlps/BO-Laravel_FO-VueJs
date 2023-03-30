@@ -68,11 +68,28 @@ class ActivityController extends Controller
             ->when($request->queryDescription, function ($query, $queryDescription) {
                 return $query->where('description', 'like', '%' . $queryDescription . '%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(5);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countActivities = Activity::count();
 
-        return view('contents.activity.manageActivities', compact('activities', 'query', 'countActivities'))
+        return view('contents.activity.manageActivities', compact('activities', 'query', 'optionVisibility', 'countActivities'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
 
     }
@@ -80,6 +97,7 @@ class ActivityController extends Controller
     public function added(Request $request)
     {
         $newActivity = new Activity();
+        $newActivity->visibility = 'null';
         $newActivity->name = $request->input('name');
         $newActivity->description = $request->input('description');
         $newActivity->img = $request->input('img');
@@ -105,6 +123,7 @@ class ActivityController extends Controller
     public function update(Request $request, $id)
     {
         $updateActivity = Activity::find($id);
+        $updateActivity->visibility = $updateActivity->visibility;
         $updateActivity->name = $request->input('name');
         $updateActivity->description = $request->input('description');
         $updateActivity->img = $request->input('img');
@@ -115,6 +134,15 @@ class ActivityController extends Controller
         $updateActivity->save();
 
         return view('contents.activity.editedActivity', compact('updateActivity'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateActivity = Activity::find($id);
+        $updateActivity->visibility = $request->input('visibility');
+        $updateActivity->save();
+
+        return redirect()->route('activity-manage');
     }
 
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Post;
@@ -13,10 +14,10 @@ class PostController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Picture::all();
+        $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $postAdd     = Post::draft();
+        $postAdd = Post::draft();
 
         return view('contents.posts.addPost', compact('postAdd', 'directories', 'images'));
     }
@@ -25,6 +26,13 @@ class PostController extends Controller
     public function destroy($id)
     {
         $deletePost = Post::find($id);
+
+        $newDeletedURL = new DeletedUrl();
+        $newDeletedURL->pageOrigine = 'Actualités';
+        $newDeletedURL->urlDeleted = '/actualites/' . $deletePost['urlSEO'];
+        $newDeletedURL->urlRedirect = '/actualites';
+        $newDeletedURL->save();
+
         $deletePost->delete();
 
         return view('contents.posts.postDelete', compact('id'));
@@ -33,10 +41,10 @@ class PostController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images      = Picture::all();
+        $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editPost    = Post::find($id);
+        $editPost = Post::find($id);
 
         return view('contents.posts.editPost', compact('editPost', 'directories', 'images'));
     }
@@ -60,35 +68,70 @@ class PostController extends Controller
     {
         $query = $request->all();
 
-        $posts = Post::orderBy('id','asc')
+        $posts = Post::orderBy('id', 'asc')
             ->when($request->queryName, function ($query, $queryName) {
-                return $query->where('name', 'like', '%'.$queryName.'%');
+                return $query->where('name', 'like', '%' . $queryName . '%');
             })
             ->when($request->queryAbstract, function ($query, $queryAbstract) {
-                return $query->where('abstract', 'like', '%'.$queryAbstract.'%');
+                return $query->where('abstract', 'like', '%' . $queryAbstract . '%');
             })
             ->when($request->queryContent, function ($query, $queryContent) {
-                return $query->where('content', 'like', '%'.$queryContent.'%');
+                return $query->where('content', 'like', '%' . $queryContent . '%');
             })
-            ->paginate(5);
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
+            ->paginate(10);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countPosts = Post::count();
-        $limitProduct = Limit::all();
+        $limitPosts = Limit::all();
 
-        return view('contents.posts.managePosts', compact('posts', 'query', 'countPosts','limitProduct'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
+        return view('contents.posts.managePosts', compact('posts', 'query', 'optionVisibility', 'countPosts', 'limitPosts'))
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
-        $newPost           = new Post();
-        $newPost->name     = $request->input('name');
-        $newPost->urlSEO   = $this->Url_Rewriting($newPost->name);
+        $newPost = new Post();
+        $newPost->visibility = 'null';
+        $newPost->name = $request->input('name');
+
+        $urlPostGenerate = $this->Url_Rewriting($newPost->name);
+
+        $url = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate)->value('urlSEO');
+        $urlCount = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate)->count();
+        if ($url !== null && $urlCount === 1) {
+            for ($i = 1; $i <= 25; $i++) {
+                $j = 25 - ($i - 1);
+                $urlIncrement = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate . '-' . $j)->value('urlSEO');
+                $urlCountIncrement = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate . '-' . $j)->count();
+                if ($urlIncrement === null && $urlCountIncrement !== $i) {
+                    $newPost->urlSEO = $urlPostGenerate . '-' . $j;
+                }
+            }
+        } else {
+            $newPost->urlSEO = $urlPostGenerate;
+        }
+
         $newPost->abstract = $request->input('abstract');
-        $newPost->content  = $request->input('content');
-        $newPost->img      = $request->input('img');
-        $newPost->alt      = $request->input('alt');
+        $newPost->content = $request->input('content');
+        $newPost->img = $request->input('img');
+        $newPost->alt = $request->input('alt');
         $newPost->save();
 
         return view('contents.posts.addedPost', compact('newPost'));
@@ -97,26 +140,36 @@ class PostController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updatePost       = Post::find($id);
+        $updatePost = Post::find($id);
+        $updatePost->visibility = $updatePost->visibility;
         $updatePost->abstract = $request->input('abstract');
-        $updatePost->content  = $request->input('content');
-        $updatePost->img      = $request->input('img');
-        $updatePost->alt      = $request->input('alt');
+        $updatePost->content = $request->input('content');
+        $updatePost->img = $request->input('img');
+        $updatePost->alt = $request->input('alt');
         $updatePost->save();
 
         return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);
     }
 
+    public function manageUpdate(Request $request, $id)
+    {
+        $updatePost = Post::find($id);
+        $updatePost->visibility = $request->input('visibility');
+        $updatePost->save();
+
+        return redirect()->route('posts-manage');
+    }
+
     public function Url_Rewriting($name)
     {
         // On remplace les accents par des lettres sans
-        $deletAccents=str_replace(
-            array('Æ','æ','Œ','œ','À','Á','Â','Ä','Å','à','á','â','à','ä','å','Ò','Ó','Ô','Õ','Ö','Ø','ò','ó','ô','õ','ö','ø','È','É','Ê','Ë','è','é','ê','ë','Ç','ç','Ì','Í','Î','Ï','ì','í','î','ï','Ù','Ú','Û','Ü','ù','ú','û','ü','ÿ','Ñ','ñ'),
-            array('ae','ae','oe','oe','a','a','a','a','a','a','a','a','a','a','a','o','o','o','o','o','o','o','o','o','o','o','o','e','e','e','e','e','e','e','e','c','c','i','i','i','i','i','i','i','i','u','u','u','u','u','u','u','u','y','n','n'),
+        $deletAccents = str_replace(
+            array('Æ', 'æ', 'Œ', 'œ', 'À', 'Á', 'Â', 'Ä', 'Å', 'à', 'á', 'â', 'à', 'ä', 'å', 'Ò', 'Ó', 'Ô', 'Õ', 'Ö', 'Ø', 'ò', 'ó', 'ô', 'õ', 'ö', 'ø', 'È', 'É', 'Ê', 'Ë', 'è', 'é', 'ê', 'ë', 'Ç', 'ç', 'Ì', 'Í', 'Î', 'Ï', 'ì', 'í', 'î', 'ï', 'Ù', 'Ú', 'Û', 'Ü', 'ù', 'ú', 'û', 'ü', 'ÿ', 'Ñ', 'ñ', '+'),
+            array('ae', 'ae', 'oe', 'oe', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'e', 'e', 'e', 'e', 'e', 'e', 'e', 'e', 'c', 'c', 'i', 'i', 'i', 'i', 'i', 'i', 'i', 'i', 'u', 'u', 'u', 'u', 'u', 'u', 'u', 'u', 'y', 'n', 'n', 'plus'),
             trim($name)
         );
 
-        $name=preg_replace('#[^0-9a-z]+#i', '-', trim($deletAccents));
+        $name = preg_replace('#[^0-9a-z]+#i', '-', trim($deletAccents));
 
         // On remplace les tirets multiples qui se suivent par un seul tiret
         $name = preg_replace('#-{2,3}#', '-', trim($name));

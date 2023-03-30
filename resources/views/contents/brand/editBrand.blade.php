@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('brands-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -43,14 +43,14 @@
                             <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien mettre ou 1000 &uarr; &uarr; &uarr;</strong></i></p>
                         </div>
 
-                        <div class="col-sm-2">
-                            <h5>Visuel image principale</h5>
-                            <img class="up rounded-md shadow-md" src="{{$editBrand['src']}}" width="100px">
-                        </div>
+{{--                        <div class="col-sm-2">--}}
+{{--                            <h5>Visuel image principale</h5>--}}
+{{--                            <img class="up rounded-md shadow-md" src="{{$editBrand['src']}}" width="100px">--}}
+{{--                        </div>--}}
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-6">
                             <h5>Lien image principale</h5>
-                            <x-input type="text" class="form-control" name="src"
+                            <x-input id="imgSelect" type="text" class="form-control" name="src"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" value="{{$editBrand['src']}}">{{$editBrand['src']}}</x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
@@ -67,18 +67,47 @@
                             </datalist>
                         </div>
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-6">
                             <h5>Description de l'image principale</h5>
                             <x-input type="text" class="form-control" name="alt"
                                      placeholder="Description de l'image principale"
                                      value="{{$editBrand['alt']}}" required></x-input>
                         </div>
 
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image actuelle</h5>
+                                <img src="{{$editBrand['src']}}" style="height: auto; width: 300px !important;">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editBrand['src'])
+                                        <p>{{$image['name']}}</p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: auto !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image changée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
+
                         <div class="col-sm-12">
                             <h5>Description du marque</h5>
-                            <textarea type="textarea" class="form-control" name="description" id="editor2"
+                            <textarea type="textarea" class="form-control" name="description" id="editor"
                                       placeholder="Description du marque"
                                       required
+                                      {{--                                      data-id="{{ $editBrand->id }}"--}}
+                                      {{--                                      data-type="{{ get_class($editBrand) }}"--}}
+                                      {{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       style="height: 350px; max-width: 1300px">{{$editBrand['description']}}</textarea>
                         </div>
 

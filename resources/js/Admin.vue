@@ -63,6 +63,8 @@ export default {
             servicesContactsList: false,
             limitsList: false,
             pillarsList: false,
+            jobsOfferList: false,
+            searchList: false
         },
     }),
     components: {
@@ -99,6 +101,10 @@ export default {
         storeLimitsList(limitsList) {
             store.dispatch('general/storeLimitsList', limitsList)
             this.ready.limitsList = true
+        },
+        storeSearchList(searchList) {
+            store.dispatch('general/storeSearchList', searchList)
+            this.ready.searchList = true
         },
         storeActivitiesList(activitiesList) {
             store.dispatch('content/storeActivitiesList', activitiesList)
@@ -144,6 +150,10 @@ export default {
             store.dispatch('content/storePillarsList', pillarsList)
             this.ready.pillarsList = true
         },
+        storeJobsOfferList(jobsOfferList) {
+            store.dispatch('content/storeJobsOfferList', jobsOfferList)
+            this.ready.jobsOfferList = true
+        },
         isFullLoaded() {
             this.nbr.loaded = Object.values(this.ready).reduce((a, item) => a + item, 0)
 
@@ -169,28 +179,30 @@ export default {
         async function () {
             this.nbr.total = Object.keys(this.ready).length
 
-            axios.get(this.api_uri + 'ongletsList').then(response => this.storeOngletsList(response.data))
-            axios.get(this.api_uri + 'jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-            axios.get(this.api_uri + 'limitsList').then(response => this.storeLimitsList(response.data))
-            axios.get(this.api_uri + 'agencesList').then(response => this.storeAgencesList(response.data))
-            axios.get(this.api_uri + 'contentsList').then(response => this.storeContentsList(response.data))
+            axios.get(this.api_uri + 'data/ongletsList').then(response => this.storeOngletsList(response.data))
+            axios.get(this.api_uri + 'data/jumbotronsList').then(response => this.storeJumbotronsList(response.data))
+            axios.get(this.api_uri + 'data/limitsList').then(response => this.storeLimitsList(response.data))
+            axios.get(this.api_uri + 'data/agencesList').then(response => this.storeAgencesList(response.data))
+            axios.get(this.api_uri + 'data/searchList').then(response => this.storeSearchList(response.data))
+            axios.get(this.api_uri + 'data/contentsList').then(response => this.storeContentsList(response.data))
 
-            axios.get(this.api_uri + 'productsList').then(response => this.storeProductsList(response.data))
-            axios.get(this.api_uri + 'brandsList').then(response => this.storeBrandsList(response.data))
-            axios.get(this.api_uri + 'articlesList').then(response => this.storeArticlesList(response.data))
+            await axios.get(this.api_uri + 'data/productsList').then(response => this.storeProductsList(response.data))
+            await axios.get(this.api_uri + 'data/brandsList').then(response => this.storeBrandsList(response.data))
+            await axios.get(this.api_uri + 'data/articlesList').then(response => this.storeArticlesList(response.data))
 
-            axios.get(this.api_uri + 'footerItemsList').then(response => this.storeFooterItemsList(response.data))
-            axios.get(this.api_uri + 'footerLogosList').then(response => this.storeFooterLogosList(response.data))
-            axios.get(this.api_uri + 'footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
+            await axios.get(this.api_uri + 'data/footerItemsList').then(response => this.storeFooterItemsList(response.data))
+            await axios.get(this.api_uri + 'data/footerLogosList').then(response => this.storeFooterLogosList(response.data))
+            await axios.get(this.api_uri + 'data/footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
 
-            axios.get(this.api_uri + 'teamsList').then(response => this.storeTeamsList(response.data))
-            axios.get(this.api_uri + 'pillarsList').then(response => this.storePillarsList(response.data))
-            axios.get(this.api_uri + 'activitiesList').then(response => this.storeActivitiesList(response.data))
-            axios.get(this.api_uri + 'employeesList').then(response => this.storeEmployeesList(response.data))
+            await axios.get(this.api_uri + 'data/teamsList').then(response => this.storeTeamsList(response.data))
+            await axios.get(this.api_uri + 'data/pillarsList').then(response => this.storePillarsList(response.data))
+            await axios.get(this.api_uri + 'data/activitiesList').then(response => this.storeActivitiesList(response.data))
+            await axios.get(this.api_uri + 'data/employeesList').then(response => this.storeEmployeesList(response.data))
 
-            axios.get(this.api_uri + 'chantiersList').then(response => this.storeChantiersList(response.data))
+            await axios.get(this.api_uri + 'data/chantiersList').then(response => this.storeChantiersList(response.data))
 
-            axios.get(this.api_uri + 'servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+            await axios.get(this.api_uri + 'data/servicesContactsList').then(response => this.storeServicesContactsList(response.data))
+            await axios.get(this.api_uri + 'data/jobsOfferList').then(response => this.storeJobsOfferList(response.data))
         },
 }
 </script>
@@ -209,6 +221,26 @@ export default {
         font-family: 'Fira Sans', sans-serif !important;
         word-break: break-word !important;
     }
+}
+
+#app > div.v-application--wrap > div.header > iframe > body > div > div.shelves-inner {
+    display: flex !important;
+    justify-content: center !important;
+}
+
+#app > div.v-application--wrap > div.header > iframe > body > div > div.branding{
+    display: none;
+}
+
+// Gestion du bouton voir plus du Slider Marque en hover
+#home > div > div.container.section-slider-brands > div > div > div > div > div > div > div > div > a > span > div > div.v-responsive__content {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+#recrutment > div > div.section-recrutment > div > div > p > p{
+ font-size: medium !important;
 }
 
 .vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content {
@@ -257,9 +289,22 @@ table > tbody > tr > td > p {
 
 table > tbody > tr > td > img {
     display: initial !important;
-    padding: 20px;
+    //padding: 20px;
     pointer-events: none
 }
+
+.calameoCalatolgue{
+    width: 1000px;
+    height: 550px;
+}
+
+@media (max-width: 820px) {
+    table > tbody > tr > td > img {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+
 
 table > tbody > tr > td > a > img {
     box-shadow: 0px 0px 10px currentColor;
@@ -337,9 +382,19 @@ h3 {
     word-break: break-word !important;
 }
 
-div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
-    color: white;
+.buttonRecrutment {
+    display: flex;
+    justify-content: center;
+    text-decoration: none;
 }
+
+#contact > div.container > form > div:nth-child(8) > form > div > div.v-input__control > div.v-input__slot > div.v-text-field__slot > div > span.v-chip {
+    color: white !important;
+    background-color: #079e39 !important;
+}
+//div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
+//    color: white;
+//}
 
 @media (max-width: 1268px) {
     h1 {
@@ -353,6 +408,11 @@ div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel
         padding-bottom: 20px !important;
         font-size: 4.5rem !important;
         line-height: 4.5rem !important;
+    }
+
+    .calameoCalatolgue{
+        width: 560px;
+        height: 350px;
     }
 }
 
@@ -426,6 +486,10 @@ div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel
     p {
         text-align: left !important;
     }
+
+    .section-footer > footer > div > div.v-card__text > div.col > div > p {
+        text-align: center !important;
+    }
 }
 
 @media (max-width: 530px) {
@@ -470,6 +534,11 @@ div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel
     #style::-webkit-scrollbar-thumb {
         border-radius: 10px;
         background-color: white;
+    }
+
+    .calameoCalatolgue{
+        width: 300px;
+        height: 194px;
     }
 }
 

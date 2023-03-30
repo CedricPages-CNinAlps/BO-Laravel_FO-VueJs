@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
@@ -95,6 +95,9 @@
                                                             @case(env('USER_READER'))
                                                             Act : Lecteur
                                                             @break
+                                                            @case(env('USER_RH'))
+                                                            Act : RH
+                                                            @break
                                                         @endswitch
                                                     </option>
                                                     @foreach($userRoles as $role)
@@ -111,6 +114,9 @@
                                                                 @break
                                                                 @case(env('USER_READER'))
                                                                 Lecteur
+                                                                @break
+                                                                @case(env('USER_RH'))
+                                                                RH
                                                                 @break
                                                             @endswitch
                                                         </option>

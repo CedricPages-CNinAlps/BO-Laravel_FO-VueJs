@@ -7,11 +7,37 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouveau produit : {{ $newProduct['name'] }}
             </h1>
+
+            <div class="row g-3">
+                <div class="col-sm-4">
+                    <a class="comeback btn btn-primary" role="button" type="button"
+                       href="{{ route('products-manage') }}"
+                       style="margin-bottom: 40px">Retour à la synthèse</a>
+                </div>
+                <div class="col-sm-4">
+                    <a class="btn comeback btn-success" role="button" type="button" style="color: white"
+                       href="/bo-groupe-mo/product/edit/{{$newProduct['id']}}">Modifier l'édition</a>
+                </div>
+                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    <div class="col-sm-4">
+                        <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}"
+                              method="post">
+                            @method('DELETE')
+                            @csrf
+                            <x-button class="btn btn-danger" type="submit"
+                                      style="color: white">{{ __('Supprimer') }}</x-button>
+                        </form>
+                    </div>
+                @endif
+            </div>
+
+            <hr class="my-5">
 
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -52,7 +78,8 @@
                     <div class="col-sm-12">
                         <h3>URL de la page produit</h3>
                         <p class="up rounded-md shadow-md">
-                            <a href="/nos-produits/produit/{{$newProduct['urlProduct']}}" target="_blank">/{{$newProduct['urlProduct']}}</a>
+                            <a href="/nos-produits/{{$newProduct['urlProduct']}}"
+                               target="_blank">/{{$newProduct['urlProduct']}}</a>
                         </p>
                     </div>
 
@@ -106,20 +133,22 @@
                         <div class="col-sm-12">
                             <h3>Lien vers PDF fornisseur</h3>
                             <p class="up rounded-md shadow-md">{{ $newProduct['pdf'] }}</p>
+                            <iframe src="{{ $newProduct['pdf'] }}" width="100%" height="500px"></iframe>
                         </div>
                     @endif
 
                     @if($newProduct['certification'] !== null)
                         <div class="col-sm-12">
                             <h3>Certifications / Normes / Agréments</h3>
-                            <p class="up rounded-md shadow-md">{{ $newProduct['certification'] }}</p>
+                            <textarea class="up rounded-md shadow-md" id="preview2"
+                                      style="height: 200px; max-width: 1300px">{{ $newProduct['certification'] }}</textarea>
                         </div>
                     @endif
 
                     @if($newProduct['detail'] !== null)
                         <div class="col-sm-12">
                             <h3>Informations complémentaires</h3>
-                            <textarea class="up rounded-md shadow-md" id="preview2"
+                            <textarea class="up rounded-md shadow-md" id="preview3"
                                       style="height: 300px; max-width: 1300px">{{ $newProduct['detail'] }}</textarea>
                         </div>
                     @endif
@@ -190,7 +219,6 @@
 
             <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
         @endif
-
     </section>
 
 </x-app-layout>

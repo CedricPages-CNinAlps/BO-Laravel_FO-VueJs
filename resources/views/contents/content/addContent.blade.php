@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('contents-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
@@ -57,9 +57,9 @@
                             <textarea type="textarea" id="editor" class="form-control" name="content"
                                       placeholder="Contenu"
                                       style="height: 1000px; max-width: 1300px"
-                                      data-id="{{ $contentAdd->id }}"
-                                      data-type="{{ get_class($contentAdd) }}"
-                                      data-url="{{ route('attachments.store') }}"
+{{--                                      data-id="{{ $contentAdd->id }}"--}}
+{{--                                      data-type="{{ get_class($contentAdd) }}"--}}
+{{--                                      data-url="{{ route('attachments.store') }}"--}}
                             ></textarea>
                         </div>
 

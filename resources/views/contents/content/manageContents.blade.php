@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
@@ -21,6 +21,7 @@
                 {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
                 {{ Form::close() }}
 
+                {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
                 {{ Form::select('queryPage', $directoriesPages, (isset($query) && isset($query['queryPage']) ? $query['queryPage'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Page' ]) }}
                 {{ Form::select('queryPosition', $directoriesPosition, (isset($query) && isset($query['queryPosition']) ? $query['queryPosition'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Position ___' ]) }}
                 {{ Form::text('queryTitle', (isset($query) && isset($query['queryTitle']) ? $query['queryTitle'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Titre' ]) }}
@@ -45,6 +46,7 @@
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                             <th>SUPPRIMER</th>
                         @endif
+                        <th>En ligne</th>
                         <th>Page</th>
                         <th>Position</th>
                         <th>Titre H2</th>
@@ -80,6 +82,39 @@
                                     </form>
                                 </td>
                             @endif
+                            <td>
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    <form class="manage-content"
+                                          action="/bo-groupe-mo/content/manage-update/{{$content['id']}}"
+                                          method="post"
+                                          id="visibilityCheck"
+                                    >
+                                        {{ method_field('PUT') }}
+                                        @csrf
+                                        @if($content['visibility'] === 'on')
+                                            <input type="hidden" name="visibility" value="null">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/editWith.svg', '')
+                                            </button>
+                                        @else
+                                            <input type="hidden" name="visibility" value="on">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/unpublied.svg', '')
+                                            </button>
+                                        @endif
+                                    </form>
+                                @else
+                                    @if($content['visibility'] === 'on')
+                                        <p>
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </p>
+                                    @else
+                                        <p>
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </p>
+                                    @endif
+                                @endif
+                            </td>
                             @foreach($onglets as $onglet)
                                 @if($content['header_onglets_id'] == $onglet['id'])
                                     <td>{{$onglet['onglet']}}</td>

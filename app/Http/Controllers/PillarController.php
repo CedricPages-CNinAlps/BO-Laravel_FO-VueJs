@@ -66,11 +66,28 @@ class PillarController extends Controller
             ->when($request->queryDescription, function ($query, $queryDescription) {
                 return $query->where('description', 'like', '%' . $queryDescription . '%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(5);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countPillars = Pillar::count();
 
-        return view('contents.pillar.managePillars', compact('pillars', 'query', 'countPillars'))
+        return view('contents.pillar.managePillars', compact('pillars', 'query', 'optionVisibility', 'countPillars'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
 
     }
@@ -78,6 +95,7 @@ class PillarController extends Controller
     public function added(Request $request)
     {
         $newPillar = new Pillar();
+        $newPillar->visibility = 'null';
         $newPillar->name = $request->input('name');
         $newPillar->description = $request->input('description');
         $newPillar->img = $request->input('img');
@@ -98,6 +116,7 @@ class PillarController extends Controller
     public function update(Request $request, $id)
     {
         $updatePillar = Pillar::find($id);
+        $updatePillar->visibility = $updatePillar->visibility;
         $updatePillar->name = $request->input('name');
         $updatePillar->description = $request->input('description');
         $updatePillar->img = $request->input('img');
@@ -105,6 +124,15 @@ class PillarController extends Controller
         $updatePillar->save();
 
         return view('contents.pillar.editedPillar', compact('updatePillar'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updatePillar = Pillar::find($id);
+        $updatePillar->visibility = $request->input('visibility');
+        $updatePillar->save();
+
+        return redirect()->route('pillars-manage');
     }
 
 }

@@ -20,6 +20,7 @@
 <script>
 import JumbotronArticle from './subcomponents/JumbotronArticle'
 import store from "../stores/app";
+import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     name: 'Article',
@@ -27,17 +28,27 @@ export default {
     data() {
         return {
             urlSEO: this.$attrs.urlSEO,
+            preprod: process.env.MIX_APP_URL,
         }
     },
     created() {
-        document.title = 'Groupe MO - ' + this.selectArticle[0].name
+        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
+            document.title = 'Groupe MO - ' + this.selectArticle[0].name
+        } else {
+            document.title = 'Preprod Groupe MO - ' + this.selectArticle[0].name
+        }
+        // document.title = 'Groupe MO - ' + this.selectArticle[0].name
         document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO EMO, article : ' + this.selectArticle[0].name)
     },
     beforeUpdate() {
+        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - ' + this.selectArticle[0].name
-            document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
+        } else {
+            document.title = 'Preprod Groupe MO - ' + this.selectArticle[0].name
+        }
+        // document.title = 'Groupe MO - ' + this.selectArticle[0].name            document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
             document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
             document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO EMO, article : ' + this.selectArticle[0].name)
     },

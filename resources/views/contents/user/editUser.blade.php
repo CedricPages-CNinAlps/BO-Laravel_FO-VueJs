@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && $editUser['role'] !== 'superAdmin')
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && $editUser['role'] !== 'superAdmin' && Auth::user()->role !== env('USER_RH'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('users-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>

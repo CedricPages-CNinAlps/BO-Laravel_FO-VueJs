@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('products-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
@@ -55,7 +55,7 @@
 
                         <div class="col-sm-3">
                             <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>
-                            <x-input type="text" class="form-control" name="src"
+                            <x-input id="imgSelectPrincipal" type="text" class="form-control" name="src"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" required></x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
@@ -77,11 +77,28 @@
                             <x-input type="text" class="form-control" name="alt"
                                      placeholder="Description de l'image principale" required></x-input>
                         </div>
-
+                        <div class="col-sm-12" style="display: flex; justify-content: center">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image principale chargée</h5>
+                                <img id="imgChoozenPrincipal" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelectPrincipal").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozenPrincipal').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
                         <div class="col-sm-12">
                             <x-label for="description" class="form-label">Description du produit</x-label>
-                            <textarea type="textarea" id="editor2" class="form-control" name="description"
+                            <textarea type="textarea" id="editor" class="form-control" name="description"
                                       placeholder="Description du produit" required
+                                      {{--                                      data-id="{{ $productAdd->id }}"--}}
+                                      {{--                                      data-type="{{ get_class($productAdd) }}"--}}
+                                      {{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       style="height: 350px; max-width: 1300px">
                         </textarea>
                         </div>
@@ -122,8 +139,8 @@
                         <div class="col-sm-12">
                             <x-label for="certification" class="form-label">Certifications / Normes / Agréments <i
                                     style="font-size: xx-small">(Facultatif)</i></x-label>
-                            <x-input type="text" class="form-control" name="certification"
-                                     placeholder="Certification / Normes / Agréments"></x-input>
+                            <textarea type="textarea" id="editor2" class="form-control" name="certification"
+                                     placeholder="Certification / Normes / Agréments" style="height: 200px; max-width: 1300px"></textarea>
                         </div>
 
                         <div class="col-sm-12">
@@ -148,7 +165,7 @@
                             <div class="col-sm-3">
                                 <x-label for="src{{ $i }}" class="form-label">Image n°{{ $i }} téléchargée<i
                                         style="font-size: xx-small">(Facultatif)</i></x-label>
-                                <x-input type="text" class="form-control" name="src{{ $i }}"
+                                <x-input id="imgSelect{{$i}}" type="text" class="form-control" name="src{{ $i }}"
                                          placeholder="URL image extérieure au site"
                                          list="imageList{{ $i }}"></x-input>
                                 <datalist id="imageList{{ $i }}" class="up rounded-md shadow-md">
@@ -172,6 +189,21 @@
                                 <x-input type="text" class="form-control" name="alt{{ $i }}"
                                          placeholder="Description image n° {{ $i }}"></x-input>
                             </div>
+                                                    <div class="col-sm-12" style="display: flex; justify-content: center">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image {{$i}} chargée</h5>
+                                <img id="imgChoozen{{$i}}" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect{{$i}}").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen{{$i}}').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
                         @endfor
 
                     </div>

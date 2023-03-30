@@ -1,7 +1,7 @@
 <template>
     <v-container class="section-content">
         <BlocContent
-            v-for="content in contentsList"
+            v-for="content in activateContentsList"
             :key="content.titre_h2"
             v-if="content.header_onglets_id === idPage && content.position === position"
             :content="content.content"
@@ -25,6 +25,13 @@ export default {
         contentsList() {
             return store.getters['content/contentsList']
         },
+        activateContentsList() {
+            return this.contentsList.filter(contents => {
+                if (contents.visibility === 'on') {
+                    return contents
+                }
+            })
+        }
     }
 }
 </script>

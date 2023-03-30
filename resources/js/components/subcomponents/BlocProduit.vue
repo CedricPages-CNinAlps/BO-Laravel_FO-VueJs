@@ -2,16 +2,21 @@
     <v-hover v-slot="{ hover }">
         <v-card class="product-bloc my-6" width="374" height="720" elevation="8" itemscope
                 itemtype="https://schema.org/Product">
+            <span itemprop="offers" itemtype="https://schema.org/Offer" itemscope></span>
             <v-img itemprop="image" class="px-3" center contain height="250" :src="product.src"
                    :alt="product.alt"></v-img>
-            <span itemprop="brand" itemscope itemtype="https://schema.org/Brand" v-for="brand in brandsList"
-                  :key="brand.id">
+            <span itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+                <div v-for="brand in brandsList"
+                     :key="brand.id">
                 <v-img itemprop="logo" class="my-6"
                        v-if="brand.name === product.brand && brand.src !== null"
                        center contain height="75" :src="brand.src" :alt="'Logo marque ' + brand.alt"
-                       style="width: 150px"><span itemprop="name" hidden>{{ product.brand }}</span></v-img>
+                       style="width: 150px">
+                    <span itemprop="name" hidden>{{ product.brand }}</span>
+                </v-img>
                             <h3 itemprop="name" v-else-if="brand.name === product.brand" v-html="brand.name"></h3>
-                </span>
+            </div>
+            </span>
             <v-card-title itemprop="name" class="title-product"><h3 v-html="product.name"></h3></v-card-title>
             <!--            <v-card-text class="description scroller" id="style" v-html="product.description">-->
             <v-card-text itemprop="description" class="description scroller" id="style">
@@ -30,7 +35,7 @@
                     itemprop="potentialAction"
                     @click.native="$scrollToTop"
                     class="detail"
-                    :to="{name: 'produit',params: {id: product.id,urlProduct: product.urlProduct,},}">
+                    :to="{name: 'produit',params: {id: product.id,urlProduct: product.urlProduct},}">
                     <v-overlay
                         v-if="hover"
                         absolute

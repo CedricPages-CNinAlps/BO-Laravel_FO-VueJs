@@ -66,14 +66,30 @@ class TeamController extends Controller
             ->when($request->queryName, function ($query, $queryName) {
                 return $query->where('name', 'like', '%' . $queryName . '%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(2);
 
-        $employees = Employee::all();
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
 
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
+
+        $employees = Employee::all();
         $countTeams = Team::count();
         $countEmployees = Employee::count();
 
-        return view('contents.team.manageTeams', compact('teams', 'employees', 'query', 'countTeams', 'countEmployees'))
+        return view('contents.team.manageTeams', compact('teams', 'employees', 'query', 'optionVisibility', 'countTeams', 'countEmployees'))
             ->with('i', (request()->input('page', 1) - 1) * 2);
     }
 
@@ -81,6 +97,7 @@ class TeamController extends Controller
     public function show(Request $request)
     {
         $newTeam = new Team();
+        $newTeam->visibility = 'null';
         $newTeam->name = $request->input('name');
         $newTeam->img = $request->input('img');
         $newTeam->alt = $request->input('alt');
@@ -93,11 +110,21 @@ class TeamController extends Controller
     public function update(Request $request, $id)
     {
         $updateTeam = Team::find($id);
+        $updateTeam->visibility = $updateTeam->visibility;
         $updateTeam->name = $request->input('name');
         $updateTeam->img = $request->input('img');
         $updateTeam->alt = $request->input('alt');
         $updateTeam->save();
 
         return view('contents.team.editedTeam', compact('updateTeam'));
+    }
+
+    public function manageUpdate(Request $request, $id)
+    {
+        $updateTeam = Team::find($id);
+        $updateTeam->visibility = $request->input('visibility');
+        $updateTeam->save();
+
+        return redirect()->route('teams-manage');
     }
 }

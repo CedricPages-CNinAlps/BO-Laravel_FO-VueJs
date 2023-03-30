@@ -55,7 +55,8 @@
 
                 <div class="col-sm-12">
                     <h3>URL de la page produit</h3>
-                    <p class="up rounded-md shadow-md">/catalogue-produit/{{ $showProduct['urlProduct'] }}</p>
+                    <p class="up rounded-md shadow-md">
+                        <a href="/nos-produits/{{$showProduct['urlProduct']}}" target="_blank">/{{$showProduct['urlProduct']}}</a></p>
                 </div>
 
                 <div class="col-sm-12">
@@ -107,20 +108,22 @@
                     <div class="col-sm-12">
                         <h3>Lien vers PDF fornisseur</h3>
                         <p class="up rounded-md shadow-md">{{ $showProduct['pdf'] }}</p>
+                        <iframe src="{{ $showProduct['pdf'] }}" width="100%" height="500px"></iframe>
                     </div>
                 @endif
 
                 @if($showProduct['certification'] !== null)
                     <div class="col-sm-12">
                         <h3>Certifications / Normes / Agréments</h3>
-                        <p class="up rounded-md shadow-md">{{ $showProduct['certification'] }}</p>
+                        <textarea class="up rounded-md shadow-md" id="preview2"
+                                  style="height: 200px; max-width: 1300px">{{ $showProduct['certification'] }}</textarea>
                     </div>
                 @endif
 
                 @if($showProduct['detail'] !== null)
                     <div class="col-sm-12">
                         <h3>Informations complémentaires</h3>
-                        <textarea class="up rounded-md shadow-md" id="preview2"
+                        <textarea class="up rounded-md shadow-md" id="preview3"
                                   style="height: 300px; max-width: 1300px">{{ $showProduct['detail'] }}</textarea>
                     </div>
                 @endif

@@ -25,6 +25,7 @@ class CreateActivitiesTable extends Migration
     {
         Schema::create('activities', function (Blueprint $table) {
             $table->id();
+            $table->char('visibility',5)->nullable();
             $table->string('name', 255);
             $table->longText('description');
             $table->string('img');

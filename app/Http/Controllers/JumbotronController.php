@@ -116,7 +116,7 @@ class JumbotronController extends Controller
         $newJumbotron = new Jumbotron();
         $newJumbotron->header_onglets_id = $request->input('header_onglets_id');
         $newJumbotron->title = $request->input('title');
-        $newJumbotron->content = $request->input('content');
+//        $newJumbotron->content = $request->input('content');
         $newJumbotron->img = $request->input('img');
         $newJumbotron->alt = $request->input('alt');
         $newJumbotron->save();
@@ -130,7 +130,7 @@ class JumbotronController extends Controller
         $updateJumbotron = Jumbotron::find($id);
         $updateJumbotron->header_onglets_id = $request->input('header_onglets_id');
         $updateJumbotron->title = $request->input('title');
-        $updateJumbotron->content = $request->input('content');
+//        $updateJumbotron->content = $request->input('content');
         $updateJumbotron->img = $request->input('img');
         $updateJumbotron->alt = $request->input('alt');
         $updateJumbotron->save();

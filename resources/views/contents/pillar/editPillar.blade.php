@@ -11,7 +11,7 @@
         <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('pillars-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Pilier {{$editPillar['name']}}
                 édition</h1>
@@ -38,9 +38,9 @@
                             <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans
                                     l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
                             <textarea type="text"
-                                      data-id="{{ $editPillar->id }}"
-                                      data-type="{{ get_class($editPillar) }}"
-                                      data-url="{{ route('attachments.store') }}"
+{{--                                      data-id="{{ $editPillar->id }}"--}}
+{{--                                      data-type="{{ get_class($editPillar) }}"--}}
+{{--                                      data-url="{{ route('attachments.store') }}"--}}
                                       class="form-control"
                                       id="editor"
                                       name="description" placeholder="Description"
@@ -50,7 +50,7 @@
 
                         <div class="col-sm-6">
                             <h5>Lien de l'image</h5>
-                            <x-input type="text" class="form-control" name="img"
+                            <x-input id="imgSelect" type="text" class="form-control" name="img"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" value="{{$editPillar['img']}}"
                                      required>{{$editPillar['img']}}</x-input>
@@ -72,6 +72,32 @@
                             <h5>Description de l'image</h5>
                             <x-input type="text" class="form-control" name="alt" placeholder="Description"
                                      value="{{$editPillar['alt']}}" required></x-input>
+                        </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image actuelle</h5>
+                                <img src="{{$editPillar['img']}}" style="height: auto; width: 300px !important;">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editPillar['img'])
+                                        <p>{{$image['name']}}</p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: auto !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image changée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
                         </div>
                     </div>
 

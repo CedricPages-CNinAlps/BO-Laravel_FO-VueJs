@@ -15,6 +15,7 @@ class CreatePillarsTable extends Migration
     {
         Schema::create('pillars', function (Blueprint $table) {
             $table->id();
+            $table->char('visibility',5)->nullable();
             $table->string('name', 255);
             $table->longText('description');
             $table->string('img');

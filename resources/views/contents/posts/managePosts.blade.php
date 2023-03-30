@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-post') }}">Nouvel article</a>
         @endif
 
@@ -19,6 +19,7 @@
             {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
             {{ Form::close() }}
 
+            {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Titre' ]) }}
             {{ Form::text('queryAbstract', (isset($query) && isset($query['queryAbstract']) ? $query['queryAbstract'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Résumé' ]) }}
             {{ Form::text('queryContent', (isset($query) && isset($query['queryContent']) ? $query['queryContent'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Contenu' ]) }}
@@ -42,7 +43,7 @@
                         <div class="col-sm-8">
                             <select name="limitvalue" id="limitvalue" class="up rounded-md shadow-md"
                                     style="width: 180px !important;">
-                                @foreach($limitProduct as $limit)
+                                @foreach($limitPosts as $limit)
                                     @if($limit['name'] === 'posts')
                                         <option value="{{$limit['limitvalue']}}">
                                             @if($limit['limitvalue'] !== null)
@@ -69,7 +70,7 @@
                     </div>
                 </form>
                 @else
-                    @foreach($limitProduct as $limit)
+                    @foreach($limitPosts as $limit)
                         @if($limit['name'] === 'posts')
                             @switch($limit['limitvalue'])
                                 @case(null)
@@ -98,6 +99,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
+                    <th>En ligne</th>
                     <th>Titre</th>
                     <th>Url article</th>
                     <th>Résumé</th>
@@ -134,6 +136,39 @@
                                 </form>
                             </td>
                         @endif
+                        <td>
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <form class="manage-post"
+                                      action="/bo-groupe-mo/posts/manage-update/{{$post['id']}}"
+                                      method="post"
+                                      id="visibilityCheck"
+                                >
+                                    {{ method_field('PUT') }}
+                                    @csrf
+                                    @if($post['visibility'] === 'on')
+                                        <input type="hidden" name="visibility" value="null">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </button>
+                                    @else
+                                        <input type="hidden" name="visibility" value="on">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </button>
+                                    @endif
+                                </form>
+                            @else
+                                @if($post['visibility'] === 'on')
+                                    <p>
+                                        @svg('images/pictos/editWith.svg', '')
+                                    </p>
+                                @else
+                                    <p>
+                                        @svg('images/pictos/unpublied.svg', '')
+                                    </p>
+                                @endif
+                            @endif
+                        </td>
                         <td class="intro text-left">{{$post['name']}}</td>
                         <td><a href="{{env('APP_URL')}}/actualites/{{$post->urlSEO}}"
                                target="_blank">/{{$post['urlSEO']}}</a></td>

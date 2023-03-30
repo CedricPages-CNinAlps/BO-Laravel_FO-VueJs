@@ -15,7 +15,8 @@ class FooterLogoController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directories = Storage::directories('public/assets');
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $footers     = Footer::all();
 
         return view('contents.footer.addFooterLogo', ['footers' => $footers, 'directories' => $directories, 'images' => $images]);
@@ -54,6 +55,7 @@ class FooterLogoController extends Controller
     {
         $newFooterLogo             = new FooterLogo();
         $newFooterLogo->footers_id = $request->input('footers_id');
+        $newFooterLogo->agence   = $request->input('agence');
         $newFooterLogo->nameLogo   = $request->input('nameLogo');
         $newFooterLogo->altLogo    = $request->input('altLogo');
         $newFooterLogo->srcLogo    = $request->input('srcLogo');
@@ -70,6 +72,7 @@ class FooterLogoController extends Controller
     {
         $updateFooterLogo             = FooterLogo::find($id);
         $updateFooterLogo->footers_id = $request->input('footers_id');
+        $updateFooterLogo->agence   = $request->input('agence');
         $updateFooterLogo->nameLogo   = $request->input('nameLogo');
         $updateFooterLogo->altLogo    = $request->input('altLogo');
         $updateFooterLogo->srcLogo    = $request->input('srcLogo');

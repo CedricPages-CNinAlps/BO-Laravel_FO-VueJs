@@ -14,6 +14,7 @@
                         color="#036358"
                     >
                         <v-btn color="#079e39">Voir plus</v-btn>
+<!--                        <v-btn small color="#079e39">Voir plus</v-btn>-->
                     </v-overlay>
                 </router-link>
             </v-fade-transition>
