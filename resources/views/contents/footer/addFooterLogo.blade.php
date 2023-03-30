@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="/bo-groupe-mo/footer/manage"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -70,7 +70,7 @@
                             </x-label>
                             {{--                        <x-input type="text" class="form-control" name="srcLogo" placeholder="Lien"--}}
                             {{--                                 required></x-input>--}}
-                            <x-input type="text" class="form-control" name="srcLogo"
+                            <x-input id="imgSelect" type="text" class="form-control" name="srcLogo"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" required></x-input>
                             <datalist id="imageList" class="up rounded-md shadow-md">
@@ -94,7 +94,21 @@
                             <x-input type="text" class="form-control" name="altLogo" placeholder="Description"
                                      required></x-input>
                         </div>
-
+                        <div class="col-sm-12" style="display: flex; justify-content: center">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image chargée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
                     </div>
 
                     <hr class="my-5">

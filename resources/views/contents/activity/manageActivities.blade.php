@@ -5,6 +5,8 @@
         </h2>
     </x-slot>
 
+    @if (Auth::user()->role !== env('USER_RH'))
+
     <section class="text-center boGroupe">
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
@@ -20,6 +22,7 @@
             {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
             {{ Form::close() }}
 
+            {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom' ]) }}
             {{ Form::text('queryDescription', (isset($query) && isset($query['queryDescription']) ? $query['queryDescription'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Contenu' ]) }}
 
@@ -145,5 +148,17 @@
         </div>
 
     </section>
+    @else
+        <div class="row g-3">
+            <div class="col-sm-12">
+                <a class="comeback btn btn-primary" role="button" type="button"
+                   href="{{ route('dashboard') }}"
+                   style="margin-bottom: 40px; color: white">Retour au dashboard</a>
+            </div>
 
+        </div>
+
+        <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette
+            page</h1>
+    @endif
 </x-app-layout>

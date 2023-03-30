@@ -1,7 +1,8 @@
 <template>
-    <v-container class="section-team" itemscope itemtype="https://schema.org/Organization" itemprop="memberOf" v-if="teamsList.length !== 0">
+    <v-container class="section-team" itemscope itemtype="https://schema.org/Organization" itemprop="memberOf"
+                 v-if="teamsList.length !== 0">
         <BlocTeam
-            v-for="team in teamsList"
+            v-for="team in activateTeamsList"
             :key="team.id"
             :id="team.id"
             :team-name="team.name"
@@ -23,6 +24,18 @@ export default {
         teamsList() {
             return store.getters['content/teamsList']
         },
+        activateTeamsList() {
+            return this.teamsList.filter(teams => {
+                if (teams.visibility === 'on') {
+                    return teams
+                }
+            })
+        },
+        randomTeamsList() {
+            return this.teamsList.sort((a, b) => {
+                return Math.random() - 0.5
+            })
+        },
         employeesList() {
             return store.getters['content/employeesList']
         },
@@ -31,6 +44,8 @@ export default {
                 if (employees.visibility === 'on') {
                     return employees
                 }
+            }).sort((a, b) => {
+                return Math.random() - 0.5
             })
         }
     }

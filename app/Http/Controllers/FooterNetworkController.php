@@ -35,7 +35,8 @@ class FooterNetworkController extends Controller
     public function edit($id)
     {
         $images            = Picture::all();
-        $directories       = Storage::directories('public/assets');
+        $directoriesList = Storage::directories('public/assets');
+        $directories = str_replace("public/assets/", "", $directoriesList);
         $editFooterNetwork = FooterNetwork::find($id);
         $footers           = Footer::all();
 

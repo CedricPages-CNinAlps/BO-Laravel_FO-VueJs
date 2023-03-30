@@ -30,53 +30,69 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <select name="folder" id="folder" class="up rounded-md shadow-md" required>
-{{--                            Valeur par défaut sur Other --}}
+                            {{--                            Valeur par défaut sur Other --}}
                             <option value="other">Choisir le dossier de rattachement .....</option>
                             @foreach($directories as $directory)
-                                <option
-                                    value="{{$directory}}">
-                                    @switch(ucfirst($directory))
-                                        @case('Activities')
-                                            Activités/Services
-                                            @break
-                                        @case('Agencies')
-                                            Agences
-                                            @break
-                                        @case('Brands')
-                                            Marques
-                                            @break
-                                        @case('Employees')
-                                            Employés
-                                            @break
-                                        @case('Jumbotrons')
-                                            Jumbotrons
-                                            @break
-                                        @case('Logos')
-                                            Logos
-                                            @break
-                                        @case('Networks')
-                                            Réseaux sociaux
-                                            @break
-                                        @case('Other')
-                                            Autres
-                                            @break
-                                        @case('Pillars')
-                                            Piliers
-                                            @break
-                                        @case('Post-articles')
-                                            Images en-tête articles
-                                            @break
-                                        @case('Products')
-                                            Produits
-                                            @break
-                                        @case('Teams')
-                                            Equipes
-                                            @break
-                                        @case('Qrcode')
-                                            QR-Codes
-                                            @break
-                                    @endswitch
-                                </option>
+                                @if(Auth::user()->role !== env('USER_RH'))
+                                    <option
+                                        value="{{$directory}}">
+                                        @switch(ucfirst($directory))
+                                            @case('Activities')
+                                                Activités/Services
+                                                @break
+                                            @case('Agencies')
+                                                Agences
+                                                @break
+                                            @case('Brands')
+                                                Marques
+                                                @break
+                                            @case('Employees')
+                                                Employés
+                                                @break
+                                            @case('Jumbotrons')
+                                                Jumbotrons
+                                                @break
+                                            @case('Logos')
+                                                Logos
+                                                @break
+                                            @case('Networks')
+                                                Réseaux sociaux
+                                                @break
+                                            @case('Other')
+                                                Autres
+                                                @break
+                                            @case('Pillars')
+                                                Piliers
+                                                @break
+                                            @case('Post-articles')
+                                                Images en-tête articles
+                                                @break
+                                            @case('Products')
+                                                Produits
+                                                @break
+                                            @case('Teams')
+                                                Equipes
+                                                @break
+                                            @case('Qrcode')
+                                                QR-Codes
+                                                @break
+                                        @endswitch
+                                    </option>
+                                @else
+                                    @if($directory === 'teams' || $directory === 'employees')
+                                    <option
+                                        value="{{$directory}}">
+                                        @switch(ucfirst($directory))
+                                            @case('Employees')
+                                                Employés
+                                                @break
+                                            @case('Teams')
+                                                Equipes
+                                                @break
+                                        @endswitch
+                                    </option>
+                                    @endif
+                                @endif
                             @endforeach
                         </select>
                         <p><i style="color: red"><strong> &uarr; &uarr; &uarr; Attention : le dossier défini l'URL
@@ -98,7 +114,9 @@
                                 <option value="" class="selected">Orientation .....</option>
                                 <option value="paysage">Paysage/Horizontale</option>
                                 <option value="portrait">Portrait/Verticale</option>
-                                <option value="personalized">Personnalisé</option>
+                                @if(Auth::user()->role !== env('USER_RH'))
+                                    <option value="personalized">Personnalisé</option>
+                                @endif
                             </select>
                         </div>
                     </div>
@@ -108,13 +126,19 @@
                             <strong>Taille voulue test</strong>
                             <select name="tallpaysage" id="tallpaysage" class="up rounded-md shadow-md">
                                 <option>Taille (l*h) ...</option>
-                                <option value="xs">X-small (120 * 90 px)</option>
-                                <option value="s">Small (240 * 180 px)</option>
-                                <option value="m">Medium (480 * 360 px)</option>
-                                <option value="l">Large (960 * 720 px)</option>
-                                <option value="xl">X-large (1200 * 900 px)</option>
-                                <option value="2xl">XX-large (1920 * 1440 px)</option>
-                                <option value="3xl">XX-large (2400 * 1800 px)</option>
+                                @if(Auth::user()->role !== env('USER_RH'))
+                                    <option value="xs">X-small (120 * 90 px)</option>
+                                    <option value="s">Small (240 * 180 px)</option>
+                                    <option value="m">Medium (480 * 360 px)</option>
+                                    <option value="l">Large (960 * 720 px)</option>
+                                    <option value="xl">X-large (1200 * 900 px)</option>
+                                    <option value="2xl">XX-large (1920 * 1440 px)</option>
+                                    <option value="3xl">XX-large (2400 * 1800 px)</option>
+                                @else
+                                    <option value="xs">X-small (120 * 90 px)</option>
+                                    <option value="s">Small (240 * 180 px)</option>
+                                    <option value="m">Medium (480 * 360 px)</option>
+                                @endif
                             </select>
                         </div>
                     </div>
@@ -123,11 +147,17 @@
                             <strong>Taille voulue test</strong>
                             <select name="tallportrait" id="tallportrait" class="up rounded-md shadow-md">
                                 <option>Taille (l*h) ...</option>
-                                <option value="xs">X-small (120 * 90 px)</option>
-                                <option value="s">Small (240 * 180 px)</option>
-                                <option value="m">Medium (480 * 360 px)</option>
-                                <option value="l">Large (960 * 720 px)</option>
-                                <option value="xl">X-large (1200 * 900 px)</option>
+                                @if(Auth::user()->role !== env('USER_RH'))
+                                    <option value="xs">X-small (120 * 90 px)</option>
+                                    <option value="s">Small (240 * 180 px)</option>
+                                    <option value="m">Medium (480 * 360 px)</option>
+                                    <option value="l">Large (960 * 720 px)</option>
+                                    <option value="xl">X-large (1200 * 900 px)</option>
+                                @else
+                                    <option value="xs">X-small (120 * 90 px)</option>
+                                    <option value="s">Small (240 * 180 px)</option>
+                                    <option value="m">Medium (480 * 360 px)</option>
+                                @endif
                                 {{--                                <option value="2xl">XX-large (1920 * 1440 px)</option>--}}
                                 {{--                                <option value="3xl">XX-large (2400 * 1800 px)</option>--}}
                             </select>
@@ -173,9 +203,11 @@
                         <i style="font-size: small">Si l'image excède 8 Mo</i>
                         <br>
                         <a class="btn btn-warning my-2" role="button" type="button"
-                           href="https://compressjpeg.com/" target="_blank"><i style="font-size: small">Outil de compression d'image (1)</i></a>
+                           href="https://compressjpeg.com/" target="_blank"><i style="font-size: small">Outil de
+                                compression d'image (1)</i></a>
                         <a class="btn btn-warning my-2" role="button" type="button" target="_blank"
-                           href="https://www.websiteplanet.com/fr/webtools/imagecompressor/#:~:text=Le%20Compresseur%20PNG%2FJPG%20est,cela%20affecte%20%C3%A9galement%20la%20qualit%C3%A9."><i style="font-size: small">Outil
+                           href="https://www.websiteplanet.com/fr/webtools/imagecompressor/#:~:text=Le%20Compresseur%20PNG%2FJPG%20est,cela%20affecte%20%C3%A9galement%20la%20qualit%C3%A9."><i
+                                style="font-size: small">Outil
                                 de compression d'image (2)</i></a>
                     </div>
 

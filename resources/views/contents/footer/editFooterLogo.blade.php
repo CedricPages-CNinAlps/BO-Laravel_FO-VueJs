@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="/bo-groupe-mo/footer/manage"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -55,7 +55,7 @@
                             <h5>Lien du logo</h5>
                             {{--                        <x-input type="text" class="form-control" name="srcLogo" placeholder="Structure de l'url"--}}
                             {{--                                 value="{{$editFooterLogo['srcLogo']}}" required></x-input>--}}
-                            <x-input type="text" class="form-control" name="srcLogo"
+                            <x-input id="imgSelect" type="text" class="form-control" name="srcLogo"
                                      placeholder="URL image extérieure au site"
                                      list="imageList" value="{{$editFooterLogo['srcLogo']}}"
                                      required>{{$editFooterLogo['srcLogo']}}</x-input>
@@ -96,6 +96,32 @@
                             <h5>Hauteur (px) <i style="font-size: xx-small">(Facultatif)</i></h5>
                             <x-input type="text" class="form-control" name="heightLogo" placeholder="Hauteur du logo"
                                      value="{{$editFooterLogo['heightLogo']}}"></x-input>
+                        </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: space-evenly">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image actuelle</h5>
+                                <img src="{{$editFooterLogo['srcLogo']}}" style="height: auto; width: 150px !important;">
+                                @foreach($images as $image)
+                                    @if ($image['path'] === $editFooterLogo['srcLogo'])
+                                        <p>{{$image['name']}}</p>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="vr" style="height: auto !important;"></div>
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image changée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 150px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
                         </div>
 
                     </div>

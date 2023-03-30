@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="text-center boGroupe">
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouveau produit : {{ $newProduct['name'] }}
@@ -133,6 +133,7 @@
                         <div class="col-sm-12">
                             <h3>Lien vers PDF fornisseur</h3>
                             <p class="up rounded-md shadow-md">{{ $newProduct['pdf'] }}</p>
+                            <iframe src="{{ $newProduct['pdf'] }}" width="100%" height="500px"></iframe>
                         </div>
                     @endif
 

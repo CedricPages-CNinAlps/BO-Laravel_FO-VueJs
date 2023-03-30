@@ -69,6 +69,9 @@ class ContentController extends Controller
             ->when($request->queryContent, function ($query, $queryContent) {
                 return $query->where('content', 'like', '%'.$queryContent.'%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(5);
 
 //        $directoriesListID = HeaderOnglet::select('id')->get();
@@ -128,9 +131,23 @@ class ContentController extends Controller
             $directoriesPosition[$v] = ucfirst($v);
         }
 
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
+
         $countContents = Content::count();
 
-        return view('contents.content.manageContents', compact('contents', 'onglets', 'directoriesPages', 'directoriesPosition', 'query', 'countContents'))
+        return view('contents.content.manageContents', compact('contents', 'onglets', 'optionVisibility', 'directoriesPages', 'directoriesPosition', 'query', 'countContents'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
 
     }

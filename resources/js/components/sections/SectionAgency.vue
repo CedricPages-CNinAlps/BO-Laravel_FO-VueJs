@@ -1,6 +1,7 @@
 <template>
     <div class="section-agencies" itemscope itemtype="https://schema.org/Organization" v-if="agencesList.length !== 0">
-        <SectionSubTitle v-if="pathname !== '/le-groupe'" Title="3 AGENCES EN RHÔNE-ALPES"/>
+        <SectionSubTitle v-if="pathname !== '/le-groupe' && agencesList.length > 1" :Title='agencesList.length + " AGENCES EN RHÔNE-ALPES"'/>
+        <SectionSubTitle v-else-if="pathname !== '/le-groupe' && agencesList.length === 1" :Title='agencesList.length + " AGENCE EN RHÔNE-ALPES"'/>
         <v-container itemprop="branchOf" class="section-agency">
             <BlocAgence
                 v-for="agence in agencesList"
@@ -11,17 +12,19 @@
                 :agencyAlt="agence.alt"
             />
         </v-container>
+        <SectionButtonRecrutment />
     </div>
 </template>
 
 <script>
-import store from "../../stores/app"
-import BlocAgence from "../subcomponents/BlocAgence.vue"
+import store from "../../stores/app";
+import BlocAgence from "../subcomponents/BlocAgence.vue";
 import SectionSubTitle from "./SectionSubTitle";
+import SectionButtonRecrutment from "./SectionButtonRecrutment";
 
 export default {
     name: "SectionAgency",
-    components: {SectionSubTitle, BlocAgence},
+    components: {SectionButtonRecrutment, SectionSubTitle, BlocAgence},
     computed: {
         agencesList() {
             return store.getters['content/agencesList']

@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-product') }}">Nouveau
                 produit</a>
         @endif
@@ -20,6 +20,7 @@
             {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
             {{ Form::close() }}
 
+            {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom produit' ]) }}
             {{ Form::text('queryMarque', (isset($query) && isset($query['queryMarque']) ? $query['queryMarque'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Marque produit' ]) }}
             {{ Form::text('queryDesciption', (isset($query) && isset($query['queryDesciption']) ? $query['queryDesciption'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Descriptions produit' ]) }}
@@ -30,7 +31,12 @@
                 <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
             </a>
 
-            <h4 class="py-3">Nombre total de produits : {{ $countProducts }}</h4>
+            @if($countProducts !== $countProductsVisible)
+                <h4 class="py-3">Nombre total de produits : {{ $countProducts }}, dont {{ $countProductsVisible }} en ligne
+                    sur le site.</h4>
+            @else
+                <h4 class="py-3">Nombre total de produits : {{ $countProducts }}</h4>
+            @endif
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
                 @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))

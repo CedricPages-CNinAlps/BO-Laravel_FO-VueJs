@@ -25,11 +25,28 @@ class EmployeeController extends Controller
             ->when($request->queryFunction, function ($query, $queryFunction) {
                 return $query->where('function', 'like', '%' . $queryFunction . '%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(10);
+
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
+
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
 
         $countEmployees = Employee::count();
 
-        return view('contents.employee.manageEmployees', compact('employees', 'query', 'countEmployees', 'teams'))
+        return view('contents.employee.manageEmployees', compact('employees', 'query', 'optionVisibility', 'countEmployees', 'teams'))
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
@@ -68,7 +85,7 @@ class EmployeeController extends Controller
     {
         $newEmployee             = new Employee();
         $newEmployee->teams_id   = $request->input('teams_id');
-        $newEmployee->visibility = null;
+        $newEmployee->visibility = 'null';
         $newEmployee->first_name = $request->input('first_name');
         $newEmployee->last_name  = $request->input('last_name');
         $newEmployee->function   = $request->input('function');
@@ -76,7 +93,7 @@ class EmployeeController extends Controller
         $newEmployee->alt        = $request->input('alt');
         $newEmployee->save();
 
-        return redirect()->route('teams-manage');
+        return redirect()->route('employees-manage');
     }
 
     // Méthode montrant la mise à jour
@@ -92,7 +109,7 @@ class EmployeeController extends Controller
         $updateEmployee->alt        = $request->input('alt');
         $updateEmployee->save();
 
-        return redirect()->route('teams-manage');
+        return redirect()->route('employees-manage');
     }
 
     public function manageUpdate(Request $request, $id)
@@ -101,7 +118,7 @@ class EmployeeController extends Controller
         $updateEmployee->visibility = $request->input('visibility');
         $updateEmployee->save();
 
-        return redirect()->route('teams-manage');
+        return redirect()->route('employees-manage');
     }
 
     // Méthode de confirmation de suppression
@@ -109,6 +126,6 @@ class EmployeeController extends Controller
     {
         $deleteEmployee = Employee::find($id);
         $deleteEmployee->delete();
-        return redirect()->route('teams-manage');
+        return redirect()->route('employees-manage');
     }
 }

@@ -5,7 +5,7 @@
             style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">
             PREPRODUCTION --> <a href="/bo-groupe-mo" target="_blank">Backoffice Preprod</a></h2>
         <v-container
-            style="display: flex !important; flex-direction: column !important; align-items: center !important; margin-top: 20px">
+            style="display: flex !important; flex-direction: column !important; align-items: center !important; margin-top: 20px; padding-bottom: unset">
             <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
                 <router-link to="/" @click.native="$scrollToTop">
                     <span itemprop="name" hidden>Groupe MO logo</span>
@@ -14,44 +14,61 @@
                     <!--                    transition="scale-transition"-->
                 </router-link>
             </v-row>
-            <!--                    <v-btn large color="#ffd51A" style="margin-top: 20px"-->
-            <!--                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"-->
-            <!--                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">-->
-            <!--                        <v-icon-->
-            <!--                            color="black"-->
-            <!--                            class="pr-5"-->
-            <!--                            large-->
-            <!--                        >mdi-calendar-->
-            <!--                        </v-icon>-->
-            <!--                        30 juin 2022 - CMO St-Egrève-->
-            <!--                        <br>-->
-            <!--                        Inscrivez-vous aux JIMO-->
-            <!--                    </v-btn>-->
+            <v-row>
+                <!--                    <v-btn large color="#ffd51A" style="margin-top: 20px"-->
+                <!--                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"-->
+                <!--                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">-->
+                <!--                        <v-icon-->
+                <!--                            color="black"-->
+                <!--                            class="pr-5"-->
+                <!--                            large-->
+                <!--                        >mdi-calendar-->
+                <!--                        </v-icon>-->
+                <!--                        30 juin 2022 - CMO St-Egrève-->
+                <!--                        <br>-->
+                <!--                        Inscrivez-vous aux JIMO-->
+                <!--                    </v-btn>-->
+                <SearchModule/>
+            </v-row>
         </v-container>
-
+        <!--        <SectionBanner />-->
         <v-toolbar flat class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
             <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
                                 class="green--text burger-icon">
             </v-app-bar-nav-icon>
             <div class="movingButton">
-                <v-btn color="light"
-                       class="navigation"
-                       v-for="tab in activateOngletsList"
-                       :key="tab.id"
-                       :to="tab.route | ongletRoute(numberOfProduct)"
-                >
-                    <v-icon
-                        color="#079e39"
-                        class="pr-5"
-                        large
+                <div v-for="tab in activateOngletsList"
+                     :key="tab.id">
+                    <v-btn color="light"
+                           class="navigation"
+                           :to="tab.route"
+                           v-if="tab.route !== '/shop'"
                     >
-                        <!--                        {{ tab.icon }}-->
-                        {{ tab.icon | ongletIcon(numberOfProduct) }}
-                    </v-icon>
-                    <!--                    {{ tab.onglet }}-->
-                    {{ tab.onglet | ongletProduct(numberOfProduct) }}
-                </v-btn>
+                        <v-icon
+                            color="#079e39"
+                            class="pr-5"
+                            large
+                        >
+                            {{ tab.icon }}
+                        </v-icon>
+                        {{ tab.onglet }}
+                    </v-btn>
+                    <v-btn v-else color="light"
+                           class="navigation"
+                           href="https://www.preprod-shop.groupe-mo.fr"
+                           target="_blank"
+                    >
+                        <v-icon
+                            color="#079e39"
+                            class="pr-5"
+                            large
+                        >
+                            {{ tab.icon }}
+                        </v-icon>
+                        {{ tab.onglet }}
+                    </v-btn>
+                </div>
             </div>
         </v-toolbar>
 
@@ -74,11 +91,12 @@
                 <v-list style="display: grid; justify-content: center">
                     <v-list-item-title style="width: 220px !important">
                         <v-list-item-content>
+                            <div v-for="tab in activateOngletsList"
+                                 :key="tab.id">
                             <v-btn style="margin-bottom: 20px"
                                    color="light"
                                    @click.native="drawer = !drawer"
-                                   v-for="tab in activateOngletsList"
-                                   :key="tab.id"
+                                   v-if="tab.route !== '/shop'"
                                    :to="tab.route">
                                 <v-icon
                                     right
@@ -89,12 +107,28 @@
                                 </v-icon>
                                 {{ tab.onglet }}
                             </v-btn>
+                            <v-btn style="margin-bottom: 20px"
+                                   v-else
+                                   color="light"
+                                   @click.native="drawer = !drawer"
+                                   href="https://www.preprod-shop.groupe-mo.fr"
+                                   target="_blank"
+                                   >
+                                <v-icon
+                                    right
+                                    color="#079e39"
+                                    class="pr-5"
+                                >
+                                    {{ tab.icon }}
+                                </v-icon>
+                                {{ tab.onglet }}
+                            </v-btn>
+                            </div>
                         </v-list-item-content>
                     </v-list-item-title>
                 </v-list>
             </v-card>
         </v-dialog>
-
         <!--                </v-toolbar>-->
 
     </div>
@@ -103,9 +137,12 @@
 <script>
 import '@mdi/font/css/materialdesignicons.css'
 import store from "../../stores/app";
+import SearchModule from "../sections/SearchModule";
+import SectionBanner from "../sections/SectionBanner";
 
 export default {
     name: 'Header',
+    components: {SectionBanner, SearchModule},
     data: () => ({
         preprod: process.env.MIX_APP_URL,
         drawer: false,
@@ -130,7 +167,6 @@ export default {
         },
         numberOfProduct() {
             return this.productsList.length
-            // return null
         },
         filterOnglet() {
             return this.ongletsList.filter(product => {
@@ -138,17 +174,17 @@ export default {
             })
         }
     },
-    filters: {
-        ongletRoute: function (route, numberOfProduct) {
-            return route === '/nos-produits' && numberOfProduct === null ? null : route
-        },
-        ongletProduct: function (onglet, numberOfProduct) {
-            return onglet === 'Nos produits' && numberOfProduct === null ? null : onglet
-        },
-        ongletIcon: function (icon, numberOfProduct) {
-            return icon === 'mdi-barcode-scan' && numberOfProduct === null ? null : icon
-        }
-    }
+    // filters: {
+    //     ongletRoute: function (route, numberOfProduct) {
+    //         return route === '/nos-produits' && numberOfProduct === null ? null : route
+    //     },
+    //     ongletProduct: function (onglet, numberOfProduct) {
+    //         return onglet === 'Nos produits' && numberOfProduct === null ? null : onglet
+    //     },
+    //     ongletIcon: function (icon, numberOfProduct) {
+    //         return icon === 'mdi-barcode-scan' && numberOfProduct === null ? null : icon
+    //     }
+    // }
 }
 </script>
 

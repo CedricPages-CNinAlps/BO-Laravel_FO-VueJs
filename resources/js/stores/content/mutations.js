@@ -32,4 +32,7 @@ export default {
     SET_PILLARS_LIST: (state, pillarsList) => {
         state.pillarsList = pillarsList
     },
+    SET_JOBS_OFFER_LIST: (state, jobsOfferList) => {
+        state.jobsOfferList = jobsOfferList
+    },
 }

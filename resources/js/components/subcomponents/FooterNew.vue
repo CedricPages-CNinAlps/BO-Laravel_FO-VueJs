@@ -104,10 +104,11 @@
                     </v-col>
                     <div class="logos-line2">
                         <div align="center" v-for="logo in footerLogosList" :key="logo.id">
-                            <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"
-                                         class="logos"
-                                         style="text-decoration: none" @click.native="$jump(logo.agence)">
-                                <v-img
+<!--                            <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
+<!--                                         class="logos"-->
+<!--                                         style="text-decoration: none" @click.native="$jump(logo.agence)">-->
+                            <a :title="logo.altLogo + ' ' + logo.nameLogo" :href="logo.urlLogo" class="logos" style="text-decoration: none" target="_blank"  @click.native="$jump(logo.agence)">
+                            <v-img
                                     contain
                                     class="img-footer"
                                     v-if="logo.footers_id === item.id"
@@ -118,7 +119,8 @@
                                 />
                                 <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"
                                    style="font-size: 14px !important;">{{ logo.nameLogo }}</p>
-                            </router-link>
+<!--                            </router-link>-->
+                            </a>
                         </div>
                     </div>
                     <div class="networks-line">

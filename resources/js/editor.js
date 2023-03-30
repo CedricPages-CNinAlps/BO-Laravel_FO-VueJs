@@ -69,7 +69,7 @@ if (window.tinyMCE) {
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
                 editor.execCommand("ToggleSidebar", false, "showcomments", {skip_focus: true});
-            })
+            });
         },
         video_template_callback: function (data) {
             return '<video width="' + data.width + '" height="' + data.height + '"' + (data.poster ? ' poster="' + data.poster + '"' : '') + ' controls="controls" style="display: block; margin-left: auto; margin-right: auto">' +
@@ -117,7 +117,7 @@ if (window.tinyMCE) {
         setup: function (editor) {
             editor.on('SkinLoaded', function () {
                 editor.execCommand("ToggleSidebar", true, "showcomments");
-            })
+            });
         },
     })
 

@@ -20,6 +20,7 @@
             {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
             {{ Form::close() }}
 
+            {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
             {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom équipe' ]) }}
 
             {{ Form::button('<span data-feather="search">@svg('images/pictos/search.svg', '')</span>', ['form' => 'formSearch', 'type' => 'submit', 'class' => 'btn btn-outline-primary btn-sm me-1']) }}
@@ -49,6 +50,7 @@
                     @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                         <th>SUPPRIMER</th>
                     @endif
+                    <th>En ligne</th>
                     <th>NOM</th>
                     <th>Description image</th>
                     <th>Visuel</th>
@@ -85,6 +87,39 @@
                                 </form>
                             </td>
                         @endif
+                        <td>
+                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                <form class="manage-employee"
+                                      action="/bo-groupe-mo/team/manage-update/{{$team['id']}}"
+                                      method="post"
+                                      id="visibilityCheck"
+                                >
+                                    {{ method_field('PUT') }}
+                                    @csrf
+                                    @if($team['visibility'] === 'on')
+                                        <input type="hidden" name="visibility" value="null">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </button>
+                                    @else
+                                        <input type="hidden" name="visibility" value="on">
+                                        <button class="btn btn-lg" type="submit">
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </button>
+                                    @endif
+                                </form>
+                            @else
+                                @if($team['visibility'] === 'on')
+                                    <p>
+                                        @svg('images/pictos/editWith.svg', '')
+                                    </p>
+                                @else
+                                    <p>
+                                        @svg('images/pictos/unpublied.svg', '')
+                                    </p>
+                                @endif
+                            @endif
+                        </td>
                         <td>{{$team['name']}}</td>
                         <td>{{$team['alt']}}</td>
                         <td><img src="{{$team['img']}}" width="100px"/></td>

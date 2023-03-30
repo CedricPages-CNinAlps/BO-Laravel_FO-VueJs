@@ -5,7 +5,8 @@
         <v-container>
             <SectionContent :idPage="idPage" position="top"/>
 
-            <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid">
+            <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
+                    enctype='multipart/form-data'>
                 <p class="display-1 sous-titre">Informations générales</p>
 
                 <div class="form-group" itemprop="name">
@@ -115,7 +116,13 @@
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences"><strong><i>Qui voulez-vous contacter ?</i></strong></label>
-                            <v-autocomplete name="agences" id="agences" v-model="fields.agences" :items="agences"
+                            <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')" name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
+                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
+                                            color="green darken-3"></v-autocomplete>
+                            <v-autocomplete v-else-if="this.$route.params.obj != null || fields.service != null" name="agences" id="agences" v-model="fields.agences" :items="agencesTer"
+                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
+                                            color="green darken-3"></v-autocomplete>
+                            <v-autocomplete v-else name="agences" id="agences" v-model="fields.agences" :items="agences"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
@@ -136,7 +143,7 @@
                         </div>
                     </v-col>
 
-                    <v-col cols="12" md="12" v-if="fields.service != null">
+                    <v-col cols="12" md="12" v-if="(fields.service != null) && (fields.service !== 'Recrutement')">
                         <div class="form-group">
                             <label for="affirmation"><strong><i>Vous êtes intéressé par ...</i></strong></label>
                             <v-autocomplete name="affirmation" id="affirmation"
@@ -151,13 +158,14 @@
                     </v-col>
 
                     <v-col cols="12" md="12"
-                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)">
+                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
                         <div class="form-group">
                             <label for="subject"><strong><i>Objet de la demande</i></strong></label>
                             <v-text-field
                                 type="subject"
                                 name="subject"
                                 id="subject"
+                                :value="autocompleteSubject()"
                                 v-model="fields.subject"
                                 :counter="100"
                                 maxlength="100"
@@ -170,8 +178,21 @@
                     </v-col>
                 </v-row>
 
-                <div class="form-group" v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)">
-                    <label for="message"><strong><i>Message</i></strong></label>
+                <div class="form-group" v-show="fields.service==='Recrutement'">
+                        <label for="inputFileUpload"><strong><i>Télécharger votre CV (Max : 2 mo):</i></strong></label>
+                        <input type="file" name="filename" id="inputFileUpload"
+                               v-on:change="onFileChange"/>
+                        <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
+                    <div v-if="errors && errors.filename" class="red--text">{{ errors.filename[0] }}</div>
+                </div>
+
+                <br>
+
+                <div class="form-group"
+                     v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
+                    <label for="message" v-if="fields.service==='Recrutement'"><strong><i>Message de
+                        motivation</i></strong></label>
+                    <label for="message" v-else><strong><i>Message</i></strong></label>
                     <v-textarea
                         id="message"
                         name="message"
@@ -230,8 +251,11 @@
                     <!--                    </div>-->
                 </div>
 
-                <v-alert v-if="success" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
-                    envoyé au destinataire
+                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
+                    envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
+                </v-alert>
+                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent type="info">
+                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
                 </v-alert>
 
                 <v-btn color="#F04923" class="ma-6 button-contact" @click="reset">Effacer</v-btn>
@@ -258,26 +282,35 @@ export default {
     name: 'FormulaireContact',
     components: {SectionContent, SectionJumbotron, BlocContent},
     mixins: [FormMixin],
-    data: () => ({
-        serviceWeb: process.env.MIX_WEB,
-        action: '/submit',
-        idPage: 7,
-        valid: true,
-        checkbox: false,
-        gender: ['Mme', 'M.'],
-        agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_NORD_ISERE, process.env.MIX_WEB],
-        companyRules: [
-            v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
-        ],
-        nameRules: [v => !!v || 'Prénom et nom sont requis'],
-        emailRules: [v => !!v || 'Un E-mail est requis', v => /.+@.+\..+/.test(v) || "L'e-mail doit être valide"],
-        phoneRules: [
-            v => !!v || 'Un téléphone est requis',
-            v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
-        ],
-        selectRules: [v => !!v || 'Merci de selectionner une valeur'],
-        selectRulesAffirmations: [v => !!v || 'Merci de selectionner une valeur'],
-    }),
+    data() {
+        return {
+            preprod: process.env.MIX_APP_URL,
+            serviceWeb: process.env.MIX_WEB,
+            action: '/submit',
+            idPage: 7,
+            valid: true,
+            checkbox: false,
+            gender: ['Mme', 'M.'],
+            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_WEB],
+            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_GROUPE],
+            agencesTer: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY],
+            companyRules: [
+                v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
+            ],
+            nameRules: [v => !!v || 'Prénom et nom sont requis'],
+            emailRules: [v => !!v || 'Un E-mail est requis', v => /.+@.+\..+/.test(v) || "L'e-mail doit être valide"],
+            phoneRules: [
+                v => !!v || 'Un téléphone est requis',
+                v => /[0-9.]+/.test(v) || 'Le numéro doit être composer de caractères numériques',
+            ],
+            selectRules: [v => !!v || 'Merci de selectionner une valeur'],
+            selectRulesAffirmations: [v => !!v || 'Merci de selectionner une valeur'],
+            fileselected: '',
+            filename: '',
+            file: '',
+            successUpload: '',
+        }
+    },
     computed: {
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
@@ -290,15 +323,40 @@ export default {
         },
     },
     methods: {
+        onFileChange(e) {
+            if(e.target.files[0].size > 2097152){
+                alert("Le fichier excède le poids max autorisé !");
+                document.getElementById('inputFileUpload').value = "";
+            } else {
+                this.filename = e.target.files[0].name;
+                this.fileselected = "Fichier sélectionné : " + e.target.files[0].name;
+                this.file = e.target.files[0];
+                this.fields.filename = this.filename
+            }
+        },
         reset() {
+            document.getElementById('inputFileUpload').value = "";
+            this.file = null
+            this.filename = null
+            this.fileselected = null
             this.$route.params.agenc = null
             this.$route.params.serv = null
             this.$route.params.obj = null
+            this.$route.params.subj = null
             this.$route.params.msg = null
             this.$refs.form.reset()
         },
         selectServices() {
-            return this.servicesContactsList.map(service => service.name)
+            if (this.fields.agences === 'Groupe MO - Grenoble') {
+
+                let serviceList = this.servicesContactsList.filter(service =>
+                    service.name === 'Recrutement'
+                )
+                return serviceList.map(element => element.name)
+            }
+            else {
+                return this.servicesContactsList.map(service => service.name)
+            }
 
         },
         selectAffirmations() {
@@ -313,14 +371,17 @@ export default {
         },
         autocompleteAgency() {
             if (this.$route.params.agenc != null) {
-                if (this.agenc === 'CMO') {
+                if (this.agenc === 'Agence CMO') {
                     return this.fields.agences = process.env.MIX_GRENOBLE
-                } else if (this.agenc === 'DMO') {
+                } else if (this.agenc === 'Agence DMO') {
                     return this.fields.agences = process.env.MIX_CHAMBERY
-                } else if (this.agenc === 'EMO') {
+                } else if (this.agenc === 'Agence EMO') {
                     return this.fields.agences = process.env.MIX_NORD_ISERE
+                } else if (this.agenc === 'Groupe MO') {
+                    return this.fields.agences = process.env.MIX_GROUPE
                 } else return this.fields.agences = process.env.MIX_GRENOBLE
-            } else {
+            }
+            else {
                 return this.fields.agences
             }
         },
@@ -332,14 +393,23 @@ export default {
         },
         autocompleteMessage() {
             return this.$route.params.msg != null ? this.fields.message = this.msg : this.fields.message
+        },
+        autocompleteSubject() {
+            return this.$route.params.subj != null ? this.fields.subject = this.subj : this.fields.subject
         }
     },
     created() {
         this.agenc = this.$route.params.agenc
         this.serv = this.$route.params.serv
         this.obj = this.$route.params.obj
+        this.subj = this.$route.params.subj
         this.msg = this.$route.params.msg
-        document.title = 'Groupe MO - Nous contacter'
+        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
+            document.title = 'Groupe MO - Nous contacter'
+        } else {
+            document.title = 'Preprod Groupe MO - Nous contacter'
+        }
+        // document.title = 'Groupe MO - Nous contacter'
         document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO EMO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO EMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter agence EMO, Contacter CMO, Contacter DMO, Contacter EMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter agence EMO Sainte-Blandine 38110, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000, Contacter EMO Sainte-Blandine 38110')

@@ -12,7 +12,6 @@
                                          class="blocMarqueHover">
                                     <router-link
                                         itemprop="potentialAction"
-                                        target="_blank"
                                         @click.native="$scrollToTop"
                                         class="detail"
                                         :to="{name: 'marque',params: {id: brands[+index + i].id,urlBrand: brands[+index + i].urlBrand,}}">
@@ -26,7 +25,10 @@
                                                 width="120"
                                                 :src="brands[+index + i].src"
                                                 :alt="brands[+index + i].alt"
-                                            ></v-img></span>
+                                            >
+                                                                            <v-btn class="bouton"
+                                                                                small color="#079e39" style="color: white">Voir plus</v-btn>
+                                            </v-img></span>
                                         <v-row class="fill-height"
                                                align="center"
                                                justify="center">
@@ -68,9 +70,13 @@ export default {
 }
 </script>
 
-<style scoped>
-.blocMarqueHover{
-    background-color: unset!important;
+<style lang="scss" scoped>
+.blocMarqueHover {
+    background-color: unset !important;
+
+    .bouton {
+        visibility : hidden;
+    }
 }
 
 .blocMarqueHover:hover {
@@ -78,5 +84,9 @@ export default {
     border-radius: 5%;
     max-height: 140px;
     max-width: 160px;
+
+    .bouton {
+        visibility : visible;
+    }
 }
 </style>

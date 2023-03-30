@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
@@ -46,7 +46,7 @@
                         @endif
                         <th>Page</th>
                         <th>Titre</th>
-                        <th>Contenu</th>
+{{--                        <th>Contenu</th>--}}
                         <th>Description image</th>
                         {{--                <th>Lien image</th>--}}
                         <th>Visuel</th>
@@ -88,19 +88,19 @@
                                 @endif
                             @endforeach
                             <td class="intro text-left">{{ strip_tags($jumbotron['title']) }}</td>
-                            <td width="400px" class="intro text-left">
-                                {{ str_limit(strip_tags($jumbotron['content']), 150) }}
-                                @if (strlen(strip_tags($jumbotron['content'])) > 150)
-                                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+{{--                            <td width="400px" class="intro text-left">--}}
+{{--                                {{ str_limit(strip_tags($jumbotron['content']), 150) }}--}}
+{{--                                @if (strlen(strip_tags($jumbotron['content'])) > 150)--}}
+{{--                                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))--}}
 
-                                        <br><a href="/bo-groupe-mo/jumbotron/edit/{{$jumbotron['id']}}"
-                                               class="btn btn-link btn-sm">Voir plus</a>
-                                    @else
-                                        <br><a href="/bo-groupe-mo/jumbotron/show/{{$jumbotron['id']}}"
-                                               class="btn btn-link btn-sm">Voir plus</a>
-                                    @endif
-                                @endif
-                            </td>
+{{--                                        <br><a href="/bo-groupe-mo/jumbotron/edit/{{$jumbotron['id']}}"--}}
+{{--                                               class="btn btn-link btn-sm">Voir plus</a>--}}
+{{--                                    @else--}}
+{{--                                        <br><a href="/bo-groupe-mo/jumbotron/show/{{$jumbotron['id']}}"--}}
+{{--                                               class="btn btn-link btn-sm">Voir plus</a>--}}
+{{--                                    @endif--}}
+{{--                                @endif--}}
+{{--                            </td>--}}
                             <td>{{$jumbotron['alt']}}</td>
                             {{--                    <td>{{$jumbotron['img']}}</td>--}}
                             <td><img src="{{$jumbotron['img']}}" width="100px"></td>

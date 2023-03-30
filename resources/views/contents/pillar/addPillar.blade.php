@@ -11,69 +11,87 @@
         <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('pillars-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
-        <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau pilier</h1>
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+            <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouveau pilier</h1>
 
-{{--        <form class="newActivity" method="POST" action="{{ route('added-activity', [$activityAdd]) }}">--}}
-        <form class="newActivity" method="POST" action="{{ route('added-pillar') }}">
-            @csrf
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Informations générales
-                </h2>
-                <div class="row g-3">
-                    <div class="col-sm-12">
-                        <x-label for="name" class="form-label">Nom du pilier</x-label>
-                        <x-input type="text" class="form-control" name="name" placeholder="Nom du pilier"></x-input>
-                    </div>
+            {{--        <form class="newActivity" method="POST" action="{{ route('added-activity', [$activityAdd]) }}">--}}
+            <form class="newActivity" method="POST" action="{{ route('added-pillar') }}">
+                @csrf
+                <div>
+                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                        Informations générales
+                    </h2>
+                    <div class="row g-3">
+                        <div class="col-sm-12">
+                            <x-label for="name" class="form-label">Nom du pilier</x-label>
+                            <x-input type="text" class="form-control" name="name" placeholder="Nom du pilier"></x-input>
+                        </div>
 
-                    <div class="col-sm-12">
-                        <x-label for="description" class="form-label">Description</x-label>
-                        <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
-                        <textarea type="textarea" id="editor" class="form-control" name="description" placeholder="Description"
-                                  style="height: 1000px; max-width: 1300px"
+                        <div class="col-sm-12">
+                            <x-label for="description" class="form-label">Description</x-label>
+                            <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans
+                                    l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
+                            <textarea type="textarea" id="editor" class="form-control" name="description"
+                                      placeholder="Description"
+                                      style="height: 400px; max-width: 1300px"
                                   {{--                                      data-id="{{ $pillarAdd->id }}"--}}
-                            {{--                                      data-type="{{ get_class($pillarAdd) }}"--}}
-                            {{--                                      data-url="{{ route('attachments.store') }}"--}}
+                                {{--                                      data-type="{{ get_class($pillarAdd) }}"--}}
+                                {{--                                      data-url="{{ route('attachments.store') }}"--}}
                         ></textarea>
-                    </div>
+                        </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="img" class="form-label">Lien de l'image</x-label>
-                        <x-input type="text" class="form-control" name="img"
-                                 placeholder="URL image extérieure au site"
-                                 list="imageList" required></x-input>
-                        <datalist id="imageList" class="up rounded-md shadow-md">
-                            @foreach($directories as $directory)
-                                @foreach($images as $image)
-                                    @if (str_contains($image['path'], $directory) && ($directory == "pillars" || $directory == "other"))
-                                        <option
-                                            value="{{$image['path']}}">
-                                            Nom : {{$image['name']}}
-                                        </option>
-                                    @endif
+                        <div class="col-sm-6">
+                            <x-label for="img" class="form-label">Lien de l'image</x-label>
+                            <x-input id="imgSelect" type="text" class="form-control" name="img"
+                                     placeholder="URL image extérieure au site"
+                                     list="imageList" required></x-input>
+                            <datalist id="imageList" class="up rounded-md shadow-md">
+                                @foreach($directories as $directory)
+                                    @foreach($images as $image)
+                                        @if (str_contains($image['path'], $directory) && ($directory == "pillars" || $directory == "other"))
+                                            <option
+                                                value="{{$image['path']}}">
+                                                Nom : {{$image['name']}}
+                                            </option>
+                                        @endif
+                                    @endforeach
                                 @endforeach
-                            @endforeach
-                        </datalist>
+                            </datalist>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <x-label for="alt" class="form-label">Description de l'image</x-label>
+                            <x-input type="text" class="form-control" name="alt" placeholder="Description"
+                                     required></x-input>
+                        </div>
+
+                        <div class="col-sm-12" style="display: flex; justify-content: center">
+                            <div style="display: flex;flex-direction: column;align-items: center">
+                                <h5>Image chargée</h5>
+                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
+                                     style="height: auto; width: 300px !important;"/>
+                                <script>
+                                    $(document).ready(function () {
+                                        $("#imgSelect").change(function () {
+                                            var src = $(this).val();
+                                            $('#imgChoozen').attr('src', src);
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
+
                     </div>
 
-                    <div class="col-sm-6">
-                        <x-label for="alt" class="form-label">Description de l'image</x-label>
-                        <x-input type="text" class="form-control" name="alt" placeholder="Description"
-                                 required></x-input>
-                    </div>
+                    <hr class="my-5">
+
+                    <p class="validation"><strong>Pour confirmer le nouveau pilier, cliquez sur "Ajouter".</strong></p>
+                    <x-button class="ml-3 btn-success" style="color: white">
+                        {{ __('Ajouter') }}
+                    </x-button>
 
                 </div>
-
-                <hr class="my-5">
-
-                <p class="validation"><strong>Pour confirmer le nouveau pilier, cliquez sur "Ajouter".</strong></p>
-                <x-button class="ml-3 btn-success" style="color: white">
-                    {{ __('Ajouter') }}
-                </x-button>
-
-            </div>
-        </form>
+            </form>
 
         @else
             <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>

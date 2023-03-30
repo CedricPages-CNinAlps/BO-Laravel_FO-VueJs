@@ -56,7 +56,7 @@
                 <div class="col-sm-12">
                     <h3>URL de la page produit</h3>
                     <p class="up rounded-md shadow-md">
-                        <a href="/nos-produits/{{$newProduct['urlProduct']}}" target="_blank">/{{$newProduct['urlProduct']}}</a></p>
+                        <a href="/nos-produits/{{$showProduct['urlProduct']}}" target="_blank">/{{$showProduct['urlProduct']}}</a></p>
                 </div>
 
                 <div class="col-sm-12">
@@ -108,6 +108,7 @@
                     <div class="col-sm-12">
                         <h3>Lien vers PDF fornisseur</h3>
                         <p class="up rounded-md shadow-md">{{ $showProduct['pdf'] }}</p>
+                        <iframe src="{{ $showProduct['pdf'] }}" width="100%" height="500px"></iframe>
                     </div>
                 @endif
 

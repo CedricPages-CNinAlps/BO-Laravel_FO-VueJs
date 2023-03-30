@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\ContactSave;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
 class ContactSaveController extends Controller
 {
-    public function index()
+    public function index(): JsonResponse
     {
         $contactsSaved = ContactSave::all();
         return response()->json($contactsSaved);
@@ -40,14 +41,40 @@ class ContactSaveController extends Controller
                 return $query
                     ->where('affirmation','like', '%'.$queryObjet.'%')
                     ->orWhere('subject','like', '%'.$queryObjet.'%');
-            })->paginate(5);
+            })->paginate(10);
+
+        $RHArchives = ContactSave::orderBy('id','desc')
+            ->where('service', 'like', 'Recrutement')
+            ->when($request->queryCompany, function ($query, $queryCompany) {
+                return $query->where('company', 'like', '%'.$queryCompany.'%');
+            })
+            ->when($request->queryName, function ($query, $queryName) {
+                return $query->where('firstname', 'like', '%'.$queryName.'%')
+                    ->orWhere('lastname', 'like', '%'.$queryName.'%');
+            })
+            ->when($request->queryMail, function ($query, $queryMail) {
+                return $query->where('email', 'like', '%'.$queryMail.'%');
+            })
+            ->when($request->queryDestinataire, function ($query, $queryDestinataire) {
+                return $query->where('agences', 'like', '%'.$queryDestinataire.'%');
+            })
+            ->when($request->queryMessage, function ($query, $queryMessage) {
+                return $query->where('message', 'like', '%'.$queryMessage.'%');
+            })
+            ->when($request->queryObjet, function ($query, $queryObjet) {
+                return $query
+                    ->where('affirmation','like', '%'.$queryObjet.'%')
+                    ->orWhere('subject','like', '%'.$queryObjet.'%');
+            })->paginate(10);
 
         $countArchive = ContactSave::count();
-        return view('contents.contactsSave.manageContactsSaved', compact('archives', 'countArchive','users', 'query'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
+        $countRHArchive = ContactSave::where('service', 'like', 'Recrutement')->count();
+
+        return view('contents.contactsSave.manageContactsSaved', compact('archives', 'RHArchives', 'countArchive', 'countRHArchive', 'users', 'query'))
+            ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
-    public function create(Request $request)
+    public function create(Request $request): JsonResponse
     {
         $this->validate($request, [
             'company' => 'required',
@@ -58,21 +85,23 @@ class ContactSaveController extends Controller
             'mobilePhone' => 'required',
             'agences' => 'required',
             'message' => 'required',
+            //            'filename' => 'string',
         ]);
 
-        $newContactSave = new ContactSave();
-        $newContactSave->company = $request->input('company');
-        $newContactSave->gender = $request->input('gender');
-        $newContactSave->firstname = $request->input('firstname');
-        $newContactSave->lastname = $request->input('lastname');
-        $newContactSave->email = $request->input('email');
-        $newContactSave->mobilePhone = $request->input('mobilePhone');
-        $newContactSave->agences = $request->input('agences');
-        $newContactSave->service = $request->input('service');
-        $newContactSave->affirmation = $request->input('affirmation');
-        $newContactSave->subject = $request->input('subject');
-        $newContactSave->message = $request->input('message');
-        $newContactSave-> save();
+//        $newContactSave = new ContactSave();
+//        $newContactSave->company = $request->input('company');
+//        $newContactSave->gender = $request->input('gender');
+//        $newContactSave->firstname = $request->input('firstname');
+//        $newContactSave->lastname = $request->input('lastname');
+//        $newContactSave->email = $request->input('email');
+//        $newContactSave->mobilePhone = $request->input('mobilePhone');
+//        $newContactSave->agences = $request->input('agences');
+//        $newContactSave->service = $request->input('service');
+//        $newContactSave->affirmation = $request->input('affirmation');
+//        $newContactSave->subject = $request->input('subject');
+//        $newContactSave->message = $request->input('message');
+//        $newContactSave->filename = env('APP_URL') . '/uploads/filereceived/' . $request->input('filename');
+//        $newContactSave-> save();
 
         return response()->json(
             [

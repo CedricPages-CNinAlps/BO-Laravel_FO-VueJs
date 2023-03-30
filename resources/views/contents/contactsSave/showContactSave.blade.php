@@ -28,8 +28,9 @@
 
             <div class="col-sm-6">
                 <h3>Coordonnées :</h3>
-                <p class="up rounded-md shadow-md">Mail : {{ $showArchive['email'] }} -
-                    Tel: {{ $showArchive['mobilePhone'] }}</p>
+                <p class="up rounded-md shadow-md">Mail : <a
+                        href="mailto:{{ $showArchive['email'] }}">{{ $showArchive['email'] }}</a> -
+                    Tel: <a href="tel:{{ $showArchive['mobilePhone'] }}">{{ $showArchive['mobilePhone'] }}</a></p>
             </div>
 
         </div>
@@ -46,13 +47,30 @@
             <div class="col-sm-8">
                 <h3>Object :</h3>
                 <p class="up rounded-md shadow-md">
-                    @if($showArchive['affirmation'] !== null  || $showArchive['affirmation'] !== 'undefined')
+                    @if($showArchive['affirmation'] !== null && $showArchive['subject'] === null)
                         {{ $showArchive['affirmation'] }}
+                    @elseif($showArchive['affirmation'] !== null && $showArchive['subject'] !== null)
+                        {{ $showArchive['affirmation'] . ' - ' . $showArchive['subject']}}
                     @else
                         {{ $showArchive['subject'] }}
                     @endif
                 </p>
             </div>
+
+{{--            <div class="col-sm-2">--}}
+{{--                <h3>Pièce jointe :</h3>--}}
+{{--                @if ($showArchive['filename'] !== null)--}}
+{{--                    <a class="btn show-archive" role="button" type="button"--}}
+{{--                       title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $showArchive['filename'])}}"--}}
+{{--                       href="{{$showArchive['filename']}}" target="_blank">--}}
+{{--                        @svg('images/pictos/PDF.svg', '')--}}
+{{--                    </a>--}}
+{{--                @else--}}
+{{--                    <p class="btn show-archive" title="Pas de fichier" style="cursor: not-allowed;">--}}
+{{--                        @svg('images/pictos/none_file.svg', '')--}}
+{{--                    </p>--}}
+{{--                @endif--}}
+{{--            </div>--}}
 
             <div class="col-sm-12">
                 <h3>Message :</h3>
@@ -60,11 +78,18 @@
                           style="height: 500px; max-width: 1300px">{{ $showArchive['message'] }}</textarea>
             </div>
 
+            @if($showArchive['filename'] !== null)
+                <div class="col-sm-12">
+                    <h3>PDF :</h3>
+                    <iframe src="{{ $showArchive['filename'] }}" width="100%" height="1500px"></iframe>
+                </div>
+            @endif
+
         </div>
 
         <hr class="my-5">
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
             <div class="container text-center">
                 <p class="caution"><strong>Si vous voulez supprimer définitivement le contact à la suite d'une requête
                         client, cliquez sur "Supprimer".</strong></p>

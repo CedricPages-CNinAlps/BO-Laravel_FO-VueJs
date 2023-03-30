@@ -1,5 +1,4 @@
 <?php
-
 /* Simple configuration file for Laravel Sitemap package */
 // TODO
 return [
@@ -12,4 +11,5 @@ return [
     'use_styles'      => true,
     'styles_location' => '/vendor/sitemap/styles/',
     'use_gzip'        => false,
+    'execute_javascript' => true,
 ];

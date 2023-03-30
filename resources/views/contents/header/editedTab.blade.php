@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
 
             <div class="row g-3">
                 <div class="col-sm-6">
@@ -41,7 +41,7 @@
 
                     <div class="col-sm-6 font-semibold text-l text-gray-800 leading-tight">
                         <h3>Icon</h3>
-                        <p class="up rounded-md shadow-md">{{$updateTab['route']}}</p>
+                        <p class="up rounded-md shadow-md">{{$updateTab['icon']}}</p>
                     </div>
 
                 </div>

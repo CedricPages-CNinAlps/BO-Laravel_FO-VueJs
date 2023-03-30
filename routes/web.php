@@ -15,10 +15,12 @@ use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
+use App\Http\Controllers\JobController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PillarController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapsController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
@@ -137,8 +139,6 @@ Route::prefix('bo-groupe-mo')
                     ->name('activity-manage');
                 Route::get('add', [ActivityController::class, 'create'])
                     ->name('add-activity');
-//                Route::post('add/{activity}', [ActivityController::class, 'show'])
-//                    ->name('added-activity');
                 Route::post('add', [ActivityController::class, 'added'])
                     ->name('added-activity');
                 Route::put('manage-update/{id}', [ActivityController::class, 'manageUpdate']);
@@ -154,7 +154,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('attachments.store');
             });
 
-        /* Routes PILIERS */
+/* Routes PILIERS */
         Route::prefix('pillar')
             ->group(function () {
                 Route::get('manage', [PillarController::class, 'managePillars'])
@@ -185,6 +185,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-team');
                 Route::post('add', [TeamController::class, 'show'])
                     ->name('added-team');
+                Route::put('manage-update/{id}', [TeamController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [TeamController::class, 'edit'])
                     ->name('edit-team');
                 Route::put('update/{id}', [TeamController::class, 'update']);
@@ -306,9 +307,6 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
                 Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
-
-                Route::post('attachments', [AttachmentController::class, 'store'])
-                    ->name('attachments.store');
             });
 
         /* Routes BRAND */
@@ -328,9 +326,6 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
                 Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
-
-                Route::post('attachments', [AttachmentController::class, 'store'])
-                    ->name('attachments.store');
             });
 
         /* Routes USERS */
@@ -410,6 +405,24 @@ Route::prefix('bo-groupe-mo')
                 Route::put('brand-update/{id}', [LimitController::class, 'homeBrandLimitUpdate']);
                 Route::put('post-update/{id}', [LimitController::class, 'homePostLimitUpdate']);
             });
+
+        Route::prefix('job-offer')
+            ->group(function () {
+                Route::get('manage', [JobController::class, 'manageJobsOffer'])
+                    ->name('jobs-manage');
+                Route::get('add', [JobController::class, 'create'])
+                    ->name('add-job');
+                Route::post('add', [JobController::class, 'store'])
+                    ->name('added-job');
+                Route::get('edit/{id}', [JobController::class, 'edit'])
+                    ->name('edit-job');
+                Route::get('show/{id}', [JobController::class, 'show'])
+                    ->name('show-job');
+                Route::put('update/{id}', [JobController::class, 'update']);
+                Route::put('manage-update/{id}', [JobController::class, 'manageUpdate']);
+                Route::delete('delete/{id}', [JobController::class, 'destroy'])
+                    ->name('delete-job');
+            });
     });
 
 /*
@@ -417,10 +430,7 @@ Route::prefix('bo-groupe-mo')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
-//Route::post('/submit', [ContactController::class, 'submit']);
-
 Route::prefix('/')
-    ->middleware(['auth'])
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
 
@@ -444,6 +454,8 @@ Route::prefix('/')
                 Route::get('servicesContactsList', [ServicesContactsController::class, 'index']);
                 Route::get('limitsList', [LimitController::class, 'index']);
                 Route::get('pillarsList', [PillarController::class, 'index']);
+                Route::get('jobsOfferList', [JobController::class, 'index']);
+                Route::get('searchList', [SearchController::class, 'index']);
             });
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
@@ -451,13 +463,7 @@ Route::prefix('/')
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('submit', [ContactController::class, 'submit']);
-
-//        Route::get('/mail-v1', function () {
-//            return view('templatesMails.contactMailV1');
-//        });
-//        Route::get('/mail-v2', function () {
-//            return view('templatesMails.contactMailV2');
-//        });
+        Route::post('store_file', [ContactController::class, 'fileStore']);
 
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');

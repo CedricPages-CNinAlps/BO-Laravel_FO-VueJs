@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-{{--<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">--}}
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+{{--    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">--}}
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, maximum-scale=5, minimal-ui">
+
+    {{--    <meta name="viewport" content="width=device-width, initial-scale=1">--}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @if( config('app.name') === 'Preprod Groupe MO')
         <meta name="robots" content="noindex">
@@ -14,13 +19,14 @@
           content='Accueil, Groupe MO, Agence CMO, Agence DMO, Agence EMO, Groupe-MO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110'>
 
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
+    <link rel="manifest" href="{{ URL::asset('/manifest.json') }}">
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-    {{--    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
+    {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
+{{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}
     <script type="text/javascript"
             src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js"></script>
-
     <script type="text/javascript">
         tarteaucitron.init({
             "privacyUrl": "/conditions-generales-utilisation", /* Privacy policy url */
@@ -80,6 +86,7 @@
         (tarteaucitron.job = tarteaucitron.job || []).push('gtag');
         @endif
     </script>
+{{--    @endif--}}
 
     @if( config('app.name') === 'Preprod Groupe MO')
         <script src="http://localhost:8098"></script>
@@ -92,7 +99,9 @@
 <script src="{{ mix('js/admin.js') }}"></script>
 
 <!-- Matomo -->
+{{--@if( config('app.name') !== 'Preprod Groupe MO')--}}
 <script>tarteaucitron.user.matomoHost = '//matomo.groupe-mo.fr/';</script>
+{{--@endif--}}
 
 </body>
 </html>

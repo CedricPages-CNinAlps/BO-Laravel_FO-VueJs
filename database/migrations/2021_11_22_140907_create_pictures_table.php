@@ -16,7 +16,7 @@ class CreatePicturesTable extends Migration
         Schema::create('pictures', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->text('detail');
+            $table->text('detail')->nullable();
             $table->string('image');
             $table->string('path',255)->nullable();
             $table->timestamps();

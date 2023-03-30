@@ -32,10 +32,12 @@
 
     <!-- URLS ARTICLES -->
     @foreach($posts as $post)
+        @if ($post['visibility'] === 'on')
         <url>
             <loc>{{env('APP_URL')}}/actualites/{{$post['urlSEO']}}</loc>
             <lastmod>@if( $post['created_at'] !== $post['updated_at'] && $post['updated_at'] !== null){{$post['updated_at']->format('Y-m-d')}}@else{{$post['created_at']->format('Y-m-d')}}@endif</lastmod>
         </url>
+        @endif
     @endforeach
 
     <!-- URLS MARQUES -->
