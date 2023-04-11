@@ -27,6 +27,7 @@
                 {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
                 {{ Form::close() }}
 
+                {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
                 {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom video' ]) }}
                 {{ Form::text('queryDetail', (isset($query) && isset($query['queryDetail']) ? $query['queryDetail'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Detail video' ]) }}
 
@@ -38,7 +39,8 @@
 
                 <h4 class="py-3">Nombre total de videos : {{ $countVideos }}</h4>
 
-                <table class="table table-light  table-striped table-bordered table-hover table-sm align-middle" id="videoTable">
+                <table class="table table-light  table-striped table-bordered table-hover table-sm align-middle"
+                       id="videoTable">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
@@ -47,10 +49,12 @@
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                             <th>SUPPRIMER</th>
                         @endif
+                        <th>En ligne</th>
                         <th>Date d'import</th>
                         <th>video</th>
                         <th>Name</th>
                         <th>Details</th>
+                        <th>Image vidéo</th>
                     </tr>
                     @foreach ($videos as $video)
                         <tr>
@@ -76,17 +80,57 @@
                                     </form>
                                 </td>
                             @endif
+                            <td>
+                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    <form class="manage-video"
+                                          action="/bo-groupe-mo/videos/manage-update/{{$video->id}}"
+                                          method="post"
+                                          id="visibilityCheck"
+                                    >
+                                        @method('PUT')
+                                        @csrf
+                                        @if($video->visibility === 'on')
+                                            <input type="hidden" name="visibility" value="null">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/editWith.svg', '')
+                                            </button>
+                                        @else
+                                            <input type="hidden" name="visibility" value="on">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/unpublied.svg', '')
+                                            </button>
+                                        @endif
+                                    </form>
+                                @else
+                                    @if($video->visibility === 'on')
+                                        <p>
+                                            @svg('images/pictos/editWith.svg', '')
+                                        </p>
+                                    @else
+                                        <p>
+                                            @svg('images/pictos/unpublied.svg', '')
+                                        </p>
+                                    @endif
+                                @endif
+                            </td>
                             <td>{{ $video->created_at }}</td>
                             <td align="center">
-                                <div>Lien : {{$video->path}}</div>
-                                <video controls width="150px" controlsList="nodownload">
-                                    <source src="{{$video->path}}" type="video/mp4">
-                                    <source src="{{$video->path}}" type=video/webm>
-                                </video>
+                                <a href="{{$video->path}}" target="_blank">
+                                    <div>Lien : {{$video->path}}</div>
+                                    <video controls width="150px" controlsList="nodownload">
+                                        <source src="{{$video->path}}" type="video/mp4">
+                                        <source src="{{$video->path}}" type=video/webm>
+                                    </video>
+                                </a>
                             </td>
                             <td>{{ $video->name }}</td>
                             <td width="400px" class="intro text-justify">{{ $video->detail }}</td>
-
+                            <td align="center">
+                                <a href="{{$video->pathimage}}" target="_blank">
+                                    <div>Lien : {{$video->pathimage}}</div>
+                                    <img src="{{$video->pathimage}}" style="max-height: 50px">
+                                </a>
+                            </td>
                         </tr>
                     @endforeach
                 </table>

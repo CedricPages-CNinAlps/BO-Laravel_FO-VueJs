@@ -45,13 +45,25 @@
                                       placeholder="Detail">{{ $video->detail }}</textarea>
                         </div>
                     </div>
-                    <div class="col-xs-12 col-sm-12 col-md-12">
+                    <div class="col-xs-6 col-sm-6 col-md-6"
+                         style="display: flex; flex-direction: column; align-items: center">
                         <div class="form-group">
                             <strong>Video :</strong>
-                            <video controls width="550px" controlsList="nodownload">
-                                <source src="{{$video->path}}" type="video/mp4">
-                                <source src="{{$video->path}}" type=video/webm>
-                            </video>
+                            <a href="{{$video->path}}" target="_blank">
+                                <video controls width="550px" controlsList="nodownload">
+                                    <source src="{{$video->path}}" type="video/mp4">
+                                    <source src="{{$video->path}}" type=video/webm>
+                                </video>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-6"
+                         style="display: flex; flex-direction: column; align-items: center">
+                        <div class="form-group">
+                            <strong>Image vidéo :</strong>
+                            <a href="{{$video->pathimage}}" target="_blank">
+                                <img src="{{$video->pathimage}}" style="max-height: 200px">
+                            </a>
                         </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12 text-center">
@@ -75,7 +87,6 @@
                        href="{{ route('videos.index') }}"
                        style="margin-bottom: 40px; color: white">Retour à la synthèse</a>
                 </div>
-
             </div>
 
             <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
