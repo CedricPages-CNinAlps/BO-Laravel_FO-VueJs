@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{--            {{ __('Interface récapitulative des images du site') }}--}}
+                        {{ __('Interface récapitulative des images du site') }}
         </h2>
     </x-slot>
 
@@ -40,6 +40,7 @@
                 {{ Form::open(['method' => 'get', 'id' => 'formSearch']) }}
                 {{ Form::close() }}
 
+                {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
                 @if(Auth::user()->role !== env('USER_RH'))
                     {{ Form::select('queryDirectory', $directories, (isset($query) && isset($query['queryDirectory']) ? $query['queryDirectory'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Choisir le dossier de recherche ___' ]) }}
                 @endif
@@ -68,6 +69,7 @@
                         @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
                             <th>SUPPRIMER</th>
                         @endif
+                        <th>En ligne</th>
                         <th>Date d'import</th>
                         <th>Image</th>
                         <th>Name</th>
@@ -97,6 +99,39 @@
                                         </form>
                                     </td>
                                 @endif
+                                <td>
+                                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                        <form class="manage-image"
+                                              action="/bo-groupe-mo/pictures/manage-update/{{$pic->id}}"
+                                              method="post"
+                                              id="visibilityCheck"
+                                        >
+                                            @method('PUT')
+                                            @csrf
+                                            @if($pic->visibility === 'on')
+                                                <input type="hidden" name="visibility" value="null">
+                                                <button class="btn btn-lg" type="submit">
+                                                    @svg('images/pictos/editWith.svg', '')
+                                                </button>
+                                            @else
+                                                <input type="hidden" name="visibility" value="on">
+                                                <button class="btn btn-lg" type="submit">
+                                                    @svg('images/pictos/unpublied.svg', '')
+                                                </button>
+                                            @endif
+                                        </form>
+                                    @else
+                                        @if($pic->visibility === 'on')
+                                            <p>
+                                                @svg('images/pictos/editWith.svg', '')
+                                            </p>
+                                        @else
+                                            <p>
+                                                @svg('images/pictos/unpublied.svg', '')
+                                            </p>
+                                        @endif
+                                    @endif
+                                </td>
                                 <td>{{ $pic->created_at }}</td>
                                 <td align="center" width="400px">
                                     <div>Lien : <a href="{{$pic->path}}" target="_blank">{{$pic->path}}</a></div>
@@ -133,6 +168,27 @@
                                         </form>
                                     </td>
                                 @endif
+                                <td align="center">
+                                    <form class="manage-image"
+                                          action="/bo-groupe-mo/pictures/manage-update/{{$pic->id}}"
+                                          method="post"
+                                          id="visibilityCheck"
+                                    >
+                                        @method('PUT')
+                                        @csrf
+                                        @if($pic->visibility === 'on')
+                                            <input type="hidden" name="visibility" value="null">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/editWith.svg', '')
+                                            </button>
+                                        @else
+                                            <input type="hidden" name="visibility" value="on">
+                                            <button class="btn btn-lg" type="submit">
+                                                @svg('images/pictos/unpublied.svg', '')
+                                            </button>
+                                        @endif
+                                    </form>
+                                </td>
                                 <td>{{ $pic->created_at }}</td>
                                 <td align="center" width="400px">
                                     <div>Lien : <a href="{{$pic->path}}" target="_blank">{{$pic->path}}</a></div>

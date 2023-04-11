@@ -15,10 +15,12 @@ class CreateVideosTable extends Migration
     {
         Schema::create('videos', function (Blueprint $table) {
             $table->id();
+            $table->char('visibility',5)->nullable();
             $table->string('name');
             $table->text('detail');
             $table->string('video');
             $table->string('path',255)->nullable();
+            $table->string('pathimage',255)->nullable();
             $table->timestamps();
         });
     }

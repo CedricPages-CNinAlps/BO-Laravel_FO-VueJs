@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\Picture;
+use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -25,6 +26,9 @@ class PictureController extends Controller
             })
             ->when($request->queryDetail, function ($query, $queryDetail) {
                 return $query->where('detail', 'like', '%' . $queryDetail . '%');
+            })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
             })
             ->paginate(20);
 
@@ -88,8 +92,21 @@ class PictureController extends Controller
 
         $countPictures = Picture::count();
         $countRHPictures = Picture::where('path', 'like', '%teams%')->orWhere('path', 'like', '%employees%')->count();
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
 
-        return view('contents.images.manageImages', compact('pictures','RHPictures', 'directories', 'query', 'countPictures', 'countRHPictures'))
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
+
+        return view('contents.images.manageImages', compact('pictures','RHPictures', 'directories', 'query', 'countPictures', 'countRHPictures', 'optionVisibility'))
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
@@ -305,6 +322,15 @@ class PictureController extends Controller
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.images.editImage', compact('picture'), ['directories' => $directories]);
+    }
+
+    public function manageUpdate (Request $request, $id)
+    {
+        $updateImage = Picture::find($id);
+        $updateImage->visibility = $request->input('visibility');
+        $updateImage->save();
+
+        return redirect()->route('pictures.index')->with('success', 'Image mise à jour avec succès');
     }
 
     public function update(Request $request, Picture $picture)
