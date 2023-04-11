@@ -20,11 +20,27 @@ class VideoController extends Controller
             ->when($request->queryDetail, function ($query, $queryDetail) {
                 return $query->where('detail', 'like', '%'.$queryDetail.'%');
             })
+            ->when($request->queryVisibility, function ($query, $queryVisibility) {
+                return $query->where('visibility', 'like', '%' . $queryVisibility . '%');
+            })
             ->paginate(5);
 
         $countVideos = Video::count();
+        $optionVisibilityList = ['on','null'];
+        $optionVisibility = [];
 
-        return view('contents.videos.manageVideos', compact('videos', 'query', 'countVideos'))
+        foreach ($optionVisibilityList as $v) {
+            switch ($v) {
+                case 'on':
+                    $optionVisibility[$v] = 'En ligne';
+                    break;
+                case 'null':
+                    $optionVisibility[$v] = 'Hors ligne';
+                    break;
+            }
+        }
+
+        return view('contents.videos.manageVideos', compact('videos', 'query', 'countVideos', 'optionVisibility'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
@@ -39,28 +55,42 @@ class VideoController extends Controller
             'name' => 'required',
             'detail' => 'required',
             'video' => 'required|mimetypes:video/mp4,video/webm,video/ogv,video/ogg,video/ogc,video/quicktime,video/x-msvideo,video/x-flv,video/x-ms-wmv|max:20000',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:8192',
         ]);
 
         $input = $request->all();
 
         if ($request->has('video')) {
             $video = $request->file('video');
+            $image = $request->file('image');
 
             $destinationPath = 'videos';
             $profileVideo = $this->Name_Rewriting($video->getClientOriginalName());
+            $profileImage = $this->Name_Rewriting($image->getClientOriginalName());
             $video->move($destinationPath, $profileVideo);
+            $image->move($destinationPath, $profileImage);
 
             $video = new Video();
             $video->name = $input['name'];
             $video->detail = $input['detail'];
             $video->video = $profileVideo;
             $video->path = "/"."$destinationPath" . "/" . "$profileVideo";
+            $video->pathimage = "/"."$destinationPath" . "/" . "$profileImage";
             $video->save();
         }
 
         return redirect()->route('videos.index')
             ->with('success', 'Video créée avec succès');
 
+    }
+
+    public function manageUpdate (Request $request, $id)
+    {
+        $updateVideo = Video::find($id);
+        $updateVideo->visibility = $request->input('visibility');
+        $updateVideo->save();
+
+        return redirect()->route('videos.index')->with('success', 'Video mise à jour avec succès');
     }
 
     public function edit(Video $video)

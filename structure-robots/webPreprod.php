@@ -363,9 +363,11 @@ Route::prefix('bo-groupe-mo')
 
         /* Routes IMPORT IMAGE */
         Route::resource('pictures', PictureController::class);
+        Route::put('pictures/manage-update/{id}', [PictureController::class, 'manageUpdate']);
 
         /* Routes IMPORT VIDEO */
         Route::resource('videos', VideoController::class);
+        Route::put('videos/manage-update/{id}', [VideoController::class, 'manageUpdate']);
 
         /* Routes ServicesContact */
         Route::prefix('servicescontacts')
