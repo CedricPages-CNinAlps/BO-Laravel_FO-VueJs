@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{--            {{ __('Interface récapitulative des images du site') }}--}}
+                        {{ __('Interface récapitulative des images du site') }}
         </h2>
     </x-slot>
 
