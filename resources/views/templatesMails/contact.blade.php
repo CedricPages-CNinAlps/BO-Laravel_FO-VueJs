@@ -31,11 +31,6 @@
                                                                  alt="Agence DMO"
                                                                  height="100"
                                                                  style="display: block;">
-                                                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
-                                                            <img src="{{ config('app.url') }}/assets/logos/EMO.jpg"
-                                                                 alt="Agence EMO"
-                                                                 height="100"
-                                                                 style="display: block;">
                                                         @else
                                                             <img
                                                                 src="{{ config('app.url') }}/assets/logos/Groupe_MO.svg"
@@ -214,10 +209,6 @@
                                                             <p style="margin: 0; font-size: 14px; text-align: center;">
                                                                 Agence DMO - 130
                                                                 Rue François Pollet - 73000 Chambéry - France</p>
-                                                        @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
-                                                            <p style="margin: 0; font-size: 14px; text-align: center;">
-                                                                Agence EMO - ZA
-                                                                Bel-air - 38110 Sainte-Blandine - France</p>
                                                         @else
                                                             <p style="margin: 0; font-size: 14px; text-align: center;">
                                                                 Groupe MO {{env('VAR_GLOB_WEB')}} - 94
@@ -254,14 +245,6 @@
                                                                             src="{{ config('app.url') }}/images/import/qrcode/20220309095816.png"
                                                                             height="120"
                                                                             alt="QR-Code Agence DMO"
-                                                                            style="display: block;"/>
-                                                                    </a>
-                                                                @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
-                                                                    <a href="https://qrco.de/EMO38" target="_blank">
-                                                                        <img
-                                                                            src="{{ config('app.url') }}/images/import/qrcode/20220309095837.png"
-                                                                            height="120"
-                                                                            alt="QR-Code Agence EMO"
                                                                             style="display: block;"/>
                                                                     </a>
                                                                 @else
@@ -309,14 +292,6 @@
                                                                     href="https://www.facebook.com/DistributionMaterielOutillage73"
                                                                     target="_blank"><img
                                                                         alt="Facebook DMO73" height="32"
-                                                                        src="{{ config('app.url') }}/images/import/networks/20220309080107.svg"
-                                                                        style="padding-right: 10px; padding-left: 10px"
-                                                                        title="facebook" width="32"/></a>
-                                                            @elseif ($agences == env('VAR_GLOB_NORD_ISERE'))
-                                                                <a
-                                                                    href="https://www.facebook.com/EquipementMaterielOutillage38"
-                                                                    target="_blank"><img
-                                                                        alt="Facebook EMO38" height="32"
                                                                         src="{{ config('app.url') }}/images/import/networks/20220309080107.svg"
                                                                         style="padding-right: 10px; padding-left: 10px"
                                                                         title="facebook" width="32"/></a>

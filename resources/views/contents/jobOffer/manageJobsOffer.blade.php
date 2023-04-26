@@ -157,9 +157,7 @@
 {{--                            @if($job['agency'] === 'Agence DMO')--}}
 {{--                                Agence DMO--}}
 {{--                            @endif--}}
-{{--                            @if($job['agency'] === 'Agence EMO')--}}
-{{--                                Agence EMO--}}
-{{--                            @endif--}}
+
                         </td>
                         <td>{{$job['localisation']}}</td>
                         <td>{{$job['contract']}}</td>
