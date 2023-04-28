@@ -36,7 +36,7 @@
         "postcss-import": "^14.0.2",
         "resolve-url-loader": "^4.0.0",
         "roboto-font": "^0.1.0",
-        "sass": "~1.59.3",
+        "sass": "~1.61.0",
         "sass-loader": "^12.3.0",
         "tailwindcss": "^2.2.16",
         "tailwindcss-plugins": "^0.3.0",
