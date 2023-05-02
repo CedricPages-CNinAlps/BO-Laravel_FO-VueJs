@@ -40,6 +40,7 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez nos marques de produits et promotions du moment dans notre catalogue de marques les plus demandées au sein des agences du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, Groupe-MO, marques, nos marques, marques produits, marques promotions, catalogue marques, Marques Groupe MO, Marques Groupe-MO, Marques agence CMO, Marques agence DMO, CMO, DMO, Marques Groupe MO Saint-Egrève 38120, Marques agence CMO Saint-Egrève 38120, Marques agence DMO Chambéry 73000, Marques CMO Saint-Egrève 38120, Marques DMO Chambéry 73000')
         // this.formDefault = { ...this.formOriginal } // Copy of formOriginal into formDefault
+        window.scrollTo(0, 0)
     },
 }
 </script>

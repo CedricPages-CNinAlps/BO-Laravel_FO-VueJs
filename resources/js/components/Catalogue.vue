@@ -2,7 +2,7 @@
     <div id="catalogue" itemscope itemtype="https://schema.org/Organization">
         <SectionJumbotron :idPage="idPage"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionProduits itemprop="makesOffer" :brandParamSelectValue="brandParamSelectValue" :categoryParamSelectValue="categoryParamSelectValue"/>
+        <SectionProduits id="catalogue" itemprop="makesOffer" :brandParamSelectValue="brandParamSelectValue" :categoryParamSelectValue="categoryParamSelectValue"/>
         <SectionContent :idPage="idPage" position="center"/>
 <!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
         <SectionContent :idPage="idPage" position="bottom"/>
@@ -44,6 +44,7 @@ export default {
         document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez nos produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences CMO DMO du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, Groupe-MO, catalogue, produits, catalogue produits, nos produits, promotions, catalogue promotion, Produits Groupe MO, Produits Groupe-MO, Produits agence CMO, Produits agence DMO, CMO, DMO, Produits Groupe MO Saint-Egrève 38120, Produits Groupe-MO Saint-Egrève 38120, Produits agence CMO Saint-Egrève 38120, Produits agence DMO Chambéry 73000, Produits CMO Saint-Egrève 38120, Produits DMO Chambéry 73000')
+        window.scrollTo(0, document.getElementById('catalogue'))
     },
 }
 </script>

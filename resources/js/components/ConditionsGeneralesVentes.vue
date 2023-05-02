@@ -27,6 +27,7 @@ export default {
         document.querySelector('meta[name="title"]').setAttribute('content', 'CGV - Conditions Générales de ventes du Groupe MO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe MO, retrouvez nos conditions générales de ventes au sein des agences CMO/DMO du Groupe MO.')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'CGV, Conditions générales de ventes, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000')
+        window.scrollTo(0, 0)
     },
     data: () => ({
         preprod: process.env.MIX_APP_URL,

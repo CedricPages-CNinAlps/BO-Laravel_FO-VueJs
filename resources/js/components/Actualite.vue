@@ -32,6 +32,7 @@ export default {
         document.querySelector('meta[name="title"]').setAttribute('content', 'Actualité du Groupe MO et de ses agences CMO DMO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez l\'actualité du Groupe MO et de ses agences CMO DMO sur cette page')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Actualité Groupe MO, Actualité Groupe-MO, Actualité agence CMO, Actualité agence DMO, Actualité Groupe MO Saint-Egrève 38120, Actualité Groupe-MO Saint-Egrève 38120, Actualité agence CMO Saint-Egrève 38120, Actualité agence DMO Chambéry 73000, Actualité CMO Saint-Egrève 38120, Actualité DMO Chambéry 73000')
+        window.scrollTo(0, 0)
     }
 }
 </script>

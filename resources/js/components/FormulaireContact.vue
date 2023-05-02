@@ -7,7 +7,7 @@
 
             <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
                     enctype='multipart/form-data'>
-                <p class="display-1 sous-titre">Informations générales</p>
+                <p id="contact" class="display-1 sous-titre">Informations générales</p>
 
                 <div class="form-group" itemprop="name">
                     <label for="company"><strong><i>Société</i></strong></label>
@@ -411,6 +411,7 @@ export default {
         document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO')
         document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter CMO, Contacter DMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000')
+        window.scrollTo(0, document.getElementById('#contact'))
     }
 }
 </script>

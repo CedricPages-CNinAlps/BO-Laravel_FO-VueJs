@@ -1,6 +1,6 @@
 <template>
     <div class="brand-pages" v-if="selectBrand[0]" itemscope itemtype="https://schema.org/Brand">
-        <JumbotronBrand class="title-article"
+        <JumbotronBrand id="title-brand" class="title-article"
                         :brandSrc="selectBrand[0].src"
                         :brandAlt="selectBrand[0].alt"
                         :brandName="selectBrand[0].name"
@@ -258,6 +258,7 @@ export default {
         document.querySelector('meta[name="title"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences CMO DMO du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence CMO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence DMO, '+ this.selectBrand[0].name+' commercialisée par le Groupe MO, Marque '+ this.selectBrand[0].name+' agence CMO, Marque '+ this.selectBrand[0].name+' agence DMO, Marque '+ this.selectBrand[0].name+' commercialisée CMO, Marque '+ this.selectBrand[0].name+' commercialisée DMO, Marque '+ this.selectBrand[0].name+' Groupe MO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence DMO Chambéry 73000, Marque '+ this.selectBrand[0].name+' CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' DMO Chambéry 73000')
+        window.scrollTo(0, document.getElementById('#title-brand'))
     },
     beforeUpdate() {
         // document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;

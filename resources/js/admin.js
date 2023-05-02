@@ -27,7 +27,8 @@ Vue.use(Vuetify)
 Vue.use(VueMeta)
 document.oncontextmenu = document.body.oncontextmenu = function() {return false;}
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
-Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
+// Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
+Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h));
 // Vue.component('file-upload-component', require('./components/FormulaireContact.vue').default);
 
 const router = new VueRouter({
