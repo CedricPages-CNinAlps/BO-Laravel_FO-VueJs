@@ -42,6 +42,8 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO, article : ' + this.selectArticle[0].name)
         window.scrollTo(0, document.getElementById('#title-article'))
+        this.$vuetify.goTo(0,document.getElementById('#title-article'))
+
     },
     beforeUpdate() {
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
@@ -50,8 +52,12 @@ export default {
             document.title = 'Preprod Groupe MO - ' + this.selectArticle[0].name
         }
         // document.title = 'Groupe MO - ' + this.selectArticle[0].name            document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
-            document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
-            document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO, article : ' + this.selectArticle[0].name)
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO, article : ' + this.selectArticle[0].name)
+        window.scrollTo(0, document.getElementById('#title-article'))
+        this.$vuetify.goTo(0,document.getElementById('#title-article'))
+
     },
     computed: {
         articlesList() {

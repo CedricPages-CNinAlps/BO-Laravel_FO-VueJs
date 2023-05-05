@@ -223,6 +223,7 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit '+ this.selectProduct[0].name +', Produit nom '+ this.selectProduct[0].name +', marque '+ this.selectProduct[0].brand +', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, '+ this.selectProduct[0].name +' commercialisée à l\'agence CMO,  Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence DMO, Produit '+ this.selectProduct[0].name +' commercialisée par le Groupe MO,  Produit nom '+ this.selectProduct[0].name +' agence CMO,  Produit nom '+ this.selectProduct[0].name +' agence DMO,  Produit '+ this.selectProduct[0].name +' commercialisée CMO,  Produit '+ this.selectProduct[0].name +' commercialisée DMO,  Produit '+ this.selectProduct[0].name +' Groupe MO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence DMO Chambéry 73000,  Produit '+ this.selectProduct[0].name +' CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' DMO Chambéry 73000')
         window.scrollTo(0, document.getElementById('#title-product'))
+        this.$vuetify.goTo(0,document.getElementById('#title-product'))
     },
     beforeUpdate() {
         // this.product = this.$route.params.product
@@ -254,8 +255,11 @@ export default {
             document.title = 'Preprod Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         }
         // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit '+ this.selectProduct[0].name +', Produit nom '+ this.selectProduct[0].name +', marque '+ this.selectProduct[0].brand +', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, '+ this.selectProduct[0].name +' commercialisée à l\'agence CMO,  Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence DMO, Produit '+ this.selectProduct[0].name +' commercialisée par le Groupe MO,  Produit nom '+ this.selectProduct[0].name +' agence CMO,  Produit nom '+ this.selectProduct[0].name +' agence DMO,  Produit '+ this.selectProduct[0].name +' commercialisée CMO,  Produit '+ this.selectProduct[0].name +' commercialisée DMO,  Produit '+ this.selectProduct[0].name +' Groupe MO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence DMO Chambéry 73000, Produit '+ this.selectProduct[0].name +' CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' DMO Chambéry 73000')
+        window.scrollTo(0, document.getElementById('#title-product'))
+        this.$vuetify.goTo(0,document.getElementById('#title-product'))
     },
     computed: {
         productsList() {
