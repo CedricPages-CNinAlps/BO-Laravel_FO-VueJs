@@ -164,4 +164,8 @@
     RedirectPermanent /nos-produits/produit/sika-sikatop-145-cuvelage /nos-produits/sika-sikatop-145-cuvelage
     RedirectPermanent /nos-produits/produit/sika-sikaseal-145 /nos-produits/sika-sikaseal-145
 
+    #REDIRECTION PERMANANTE VIDEO SUITE CHANGEMENT EXTENSION
+    RedirectPermanent /videos/post-le-saviez-vous-1-groupe-mo-mp4 /videos/post-le-saviez-vous-1-groupe-mo-mp4.mp4
+    RedirectPermanent /videos/post-groupe-mo-combiwood-mp4 /videos/post-groupe-mo-combiwood-mp4.mp4
+
 </IfModule>

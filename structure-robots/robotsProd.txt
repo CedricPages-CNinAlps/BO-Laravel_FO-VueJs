@@ -6,3 +6,4 @@ Sitemap: https://www.groupe-mo.com/sitemap.xml
 Disallow: https://www.matomo.groupe-mo.fr/bo-groupe-mo/*
 Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
 Disallow: https://www.groupe-mo.fr/data/*
+Disallow: https://www.groupe-mo.fr/login
