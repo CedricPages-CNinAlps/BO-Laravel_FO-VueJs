@@ -30,9 +30,11 @@
                     </v-col>
                 </v-row>
                 <v-fade-transition>
+<!--                    <router-link-->
+<!--                        itemprop="potentialAction"-->
+<!--                        @click.native="$scrollToTop"-->
                     <router-link
                         itemprop="potentialAction"
-                        @click.native="$scrollToTop"
                         class="detail"
                         :to="{
                                 name: 'produit',

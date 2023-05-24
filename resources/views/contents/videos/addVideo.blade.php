@@ -46,7 +46,7 @@
                         <div class="form-group">
                             <strong>Video :</strong>
                             <x-input type="file" name="video" class="form-control"
-                                     accept=".mp4, .webm, .ogv, .ogg, .ogc"
+                                     accept=".mp4, .webm, .ogv, .ogg, .ogc, .mov"
                                      placeholder="Video" required/>
                         </div>
 {{--                        <div class="form-group flex justify-content-center">--}}

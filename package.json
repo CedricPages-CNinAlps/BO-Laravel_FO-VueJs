@@ -38,7 +38,7 @@
         "roboto-font": "^0.1.0",
         "sass": "~1.61.0",
         "sass-loader": "^12.3.0",
-        "tailwindcss": "^2.2.16",
+        "tailwindcss": "^3.1.5",
         "tailwindcss-plugins": "^0.3.0",
         "tarteaucitronjs": "^1.10.0",
         "vue": "^2.7.14",

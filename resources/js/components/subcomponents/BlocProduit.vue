@@ -31,9 +31,11 @@
             </v-card-text>
             <span itemprop="url" v-html="base+'/nos-marques/'+product.urlProduct" hidden></span>
             <v-fade-transition>
+<!--                <router-link-->
+<!--                    itemprop="potentialAction"-->
+<!--                    @click.native="$scrollToTop"-->
                 <router-link
                     itemprop="potentialAction"
-                    @click.native="$scrollToTop"
                     class="detail"
                     :to="{name: 'produit',params: {id: product.id,urlProduct: product.urlProduct},}">
                     <v-overlay

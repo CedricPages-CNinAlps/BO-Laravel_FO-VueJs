@@ -26,9 +26,11 @@
                 </div>
             </v-card-text>
             <v-fade-transition>
+<!--                <router-link-->
+<!--                    class="detail"-->
+<!--                    @click="$scrollToTop"-->
                 <router-link
                     class="detail"
-                    @click.native="$scrollToTop"
                     :to="{name: 'article',params: {id: article.id,urlSEO: article.urlSEO,}}">
                     <v-overlay
                         v-if="hover"
