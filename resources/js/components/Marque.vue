@@ -63,14 +63,16 @@
                             </v-btn>
                         </router-link>
                     </v-col>
-                    <v-col cols="6" align="center">
-                        <router-link class="detail"
-                                     :to="{name: 'catalogue', params: {brandParamSelectValue: selectBrand[0].name}}"
-                                     @click.native="$scrollToTop">
+                    <v-col cols="6" align="center" v-show="electBrand[0].linkshop !== null">
+<!--                        <router-link class="detail"-->
+<!--                                     :to="{name: 'catalogue', params: {brandParamSelectValue: selectBrand[0].name}}"-->
+<!--                                     @click.native="$scrollToTop">-->
+                        <a :href="selectBrand[0].linkshop" target="_blank">
                             <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
                                 Voir les produits
                             </v-btn>
-                        </router-link>
+                        </a>
+<!--                        </router-link>-->
                     </v-col>
 <!--                    <v-col cols="12" align="center" v-if="selectBrand[0].src !== null">-->
 <!--                        <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain-->

@@ -23,7 +23,7 @@
                 Informations générales
             </h2>
             <div class="row g-3">
-                <div class="col-sm-5">
+                <div class="col-sm-3">
                     <h3>Nom du marque</h3>
                     <p class="up rounded-md shadow-md">{{ $showBrand['name'] }}</p>
                 </div>
@@ -34,13 +34,18 @@
                         @if($showBrand['priority'] === 1000)
                             Non
                         @else
-                            Place <strong>{{$showBrand['priority']}}</strong>
+                            <strong>{{$showBrand['priority']}}</strong>
                         @endif</p>
                 </div>
 
-                <div class="col-sm-5">
+                <div class="col-sm-3">
                     <h3>URL de la page marque</h3>
-                    <p class="up rounded-md shadow-md">/nos-marque/{{ $showBrand['urlBrand'] }}</p>
+                    <p class="up rounded-md shadow-md"><a href="/nos-marque/{{ $showBrand['urlBrand'] }}" target="_blank">/nos-marque/{{ $showBrand['urlBrand'] }}</a></p>
+                </div>
+
+                <div class="col-sm-4">
+                    <h3>URL de la page produits sur MO-Shop</h3>
+                    <p class="up rounded-md shadow-md"><a href="{{ $showBrand['linkshop'] }}" target="_blank">{{ $showBrand['linkshop'] }}</a></p>
                 </div>
 
                 <div class="col-sm-12">

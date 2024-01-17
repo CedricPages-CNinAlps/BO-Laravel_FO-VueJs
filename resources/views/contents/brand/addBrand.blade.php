@@ -36,6 +36,12 @@
                             <p><i><strong> &uarr; &uarr; &uarr; Pas de position rien écrire ou 1000 &uarr; &uarr; &uarr;</strong></i></p>
                         </div>
 
+                        <div class="col-sm-12">
+                            <x-label for="linkshop" class="form-label">Url page produit sur le MO-Shop :</x-label>
+                            <x-input type="text" class="form-control" name="linkshop" placeholder="URL MO-Shop" style="text-align:center;"></x-input>
+                            <p><i>S'il n'y a pas de produits disponbile sur le MO-Shop, utiliser l'url suivante : <strong><a target="_blank" href="https://preprod-shop.groupe-mo.fr/fr/content/6-marque-sans-produits-disponible">https://preprod-shop.groupe-mo.fr/fr/content/6-marque-sans-produits-disponible</a></strong></i></p>
+                        </div>
+
                         <div class="col-sm-6">
                             <x-label for="src" class="form-label">Choix image principale téléchargée</x-label>
                             <x-input id="imgSelect" type="text" class="form-control" name="src"

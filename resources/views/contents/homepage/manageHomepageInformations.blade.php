@@ -23,6 +23,7 @@
                     <th>En ligne</th>
                     <th>Condition</th>
                     <th>Valeur du filtre</th>
+                    <th>Produits MO-Shop</th>
                     <th>Description image</th>
                     <th>Visuel</th>
 
@@ -108,6 +109,14 @@
                                     {{$limit['category']}}
                                 @endif
                             </td>
+                                <td>
+                                    @if($limit['linkshop'] !== null)
+                                        <a href="{{$limit['linkshop']}}"
+                                           target="_blank">Produits disponible</a>
+                                    @else
+                                        Pas de produits
+                                    @endif
+                                </td>
                             <td class="text-justify" style="padding-left: 10px;">{{$limit['alt']}}</td>
                             <td align="center"><img src="{{$limit['img']}}" width="60px"></td>
                         </tr>

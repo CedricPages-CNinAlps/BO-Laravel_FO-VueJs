@@ -42,7 +42,14 @@
                             </select>
                         </div>
 
-                        <div class="col-sm-9">
+                        <div class="col-sm-5">
+                            <h5>Url page catégorie sur le MO-Shop :</h5>
+                            <x-input type="text" class="form-control" name="linkshop"
+                                     placeholder="URL MO-Shop"
+                                     value="{{$editLimit['linkshop']}}">{{$editLimit['linkshop']}}</x-input>
+                        </div>
+
+                        <div class="col-sm-4">
                             <h5>Lien de l'image</h5>
                             <x-input id="imgSelect" type="text" class="form-control" name="img"
                                      placeholder="URL image" list="imageList"
