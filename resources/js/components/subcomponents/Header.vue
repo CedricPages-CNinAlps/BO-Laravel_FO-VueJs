@@ -56,7 +56,7 @@
                     </v-btn>
                     <v-btn v-else color="light"
                            class="navigation"
-                           href="https://www.preprod-shop.groupe-mo.fr"
+                           href="https://shop.groupe-mo.fr"
                            target="_blank"
                     >
                         <v-icon

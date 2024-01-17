@@ -81,5 +81,10 @@ export default {
         justify-content: center;
         margin: 20px;
     }
+
+    .content-article{
+        column-count: 2;
+        column-gap: 40px;
+    }
 }
 </style>

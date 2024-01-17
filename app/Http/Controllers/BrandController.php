@@ -125,6 +125,7 @@ class BrandController extends Controller
         $newBrand->trade   = $request->input('trade');
         $newBrand->src           = $request->input('src');
         $newBrand->alt           = $request->input('alt');
+        $newBrand->linkshop           = $request->input('linkshop');
 
         if ($url !== null && $urlCount === 1) {
             echo '<script>alert("La marque existe déjà ! Cliquer sur OK est vous serez redirigez sur la page générale.")</script>';
@@ -148,6 +149,7 @@ class BrandController extends Controller
         $updateBrand->trade   = $request->input('trade');
         $updateBrand->src           = $request->input('src');
         $updateBrand->alt           = $request->input('alt');
+        $updateBrand->linkshop           = $request->input('linkshop');
         $updateBrand->save();
 
         return view('contents.brand.editedBrand', compact('updateBrand'));

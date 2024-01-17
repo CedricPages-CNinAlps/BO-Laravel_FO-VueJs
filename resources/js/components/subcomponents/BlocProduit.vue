@@ -17,23 +17,34 @@
                             <h3 itemprop="name" v-else-if="brand.name === product.brand" v-html="brand.name"></h3>
             </div>
             </span>
-            <v-card-title itemprop="name" class="title-product"><h3 v-html="product.name"></h3></v-card-title>
+<!--            <v-card-title itemprop="name" class="title-product">-->
+            <v-card-title class="title-product">
+<!--                <h3 v-html="product.name"></h3>-->
+<!--                <h3 v-html="product.name | truncate(50, ' ...')"></h3>-->
+                <h3 itemprop="name">{{ product.name | truncate(50, ' ...') }}</h3>
+            </v-card-title>
+            <v-row v-show="product.rating !== null" align="center" class="mx-0 rating" style="max-width: 344px !important;">
+                <v-rating align="center" class="rating" :value="product.rating" color="#FFD51A"
+                          background-color="#FFD51A" dense
+                          half-increments readonly size="20"></v-rating>
+            </v-row>
             <!--            <v-card-text class="description scroller" id="style" v-html="product.description">-->
             <v-card-text itemprop="description" class="description scroller" id="style">
                 {{ description | truncate(320, '  ... En savoir plus') }}
-                <!--                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">-->
-                <!--                    <v-rating align="center" class="rating" v-show="product.rating !== null"  :value="product.rating" color="#FED332" background-color="#F04923" dense-->
-                <!--                              half-increments readonly size="30"></v-rating>-->
-                <!--                    <div align="center" class="grey&#45;&#45;text ms-4 rating" v-show="product.rating !== null">{{ product.rating }} / 5</div>-->
-                <!--                </v-row>-->
+
+                <!--                                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">-->
+                <!--                                    <v-rating align="center" class="rating" v-show="product.rating !== null"  :value="product.rating" color="#FED332" background-color="#F04923" dense-->
+                <!--                                              half-increments readonly size="30"></v-rating>-->
+                <!--                                    <div align="center" class="grey&#45;&#45;text ms-4 rating" v-show="product.rating !== null">{{ product.rating }} / 5</div>-->
+                <!--                                </v-row>-->
                 <!--                <v-card-subtitle class="description scroller text" id="style"-->
                 <!--                     style="max-width: 344px"></v-card-subtitle>-->
             </v-card-text>
             <span itemprop="url" v-html="base+'/nos-marques/'+product.urlProduct" hidden></span>
             <v-fade-transition>
-<!--                <router-link-->
-<!--                    itemprop="potentialAction"-->
-<!--                    @click.native="$scrollToTop"-->
+                <!--                <router-link-->
+                <!--                    itemprop="potentialAction"-->
+                <!--                    @click.native="$scrollToTop"-->
                 <router-link
                     itemprop="potentialAction"
                     class="detail"

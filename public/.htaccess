@@ -45,6 +45,7 @@
     RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
     RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
     RedirectPermanent /nos-produits/sans-marque-offre-speciale-jimo /nos-produits
+    RedirectPermanent /actualite /actualites
 
     #REDIRECTION PERMANANTE SUITE CHANGEMENT STRUCTURE URL
     RedirectPermanent /nos-produits/produit/singer-safety-gants-nitrile-mousse-enduit-3-4 /nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4
@@ -167,5 +168,6 @@
     #REDIRECTION PERMANANTE VIDEO SUITE CHANGEMENT EXTENSION
     RedirectPermanent /videos/post-le-saviez-vous-1-groupe-mo-mp4 /videos/post-le-saviez-vous-1-groupe-mo-mp4.mp4
     RedirectPermanent /videos/post-groupe-mo-combiwood-mp4 /videos/post-groupe-mo-combiwood-mp4.mp4
+    RedirectPermanent /videos/VIDEO-MAGASIN-DMO-AVRIL-23.mov /videos/VIDEO-MAGASIN-DMO-AVRIL-23.webm
 
 </IfModule>

@@ -5,12 +5,19 @@
                     hide-delimiters
                     hide-delimiter-background
                     :show-arrows="false">
-            <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id" >
+            <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id">
                 <v-row itemscope
                        itemtype="https://schema.org/Product"
                        class="slider-row"
                        style="align-content: center; align-items: center">
                     <h3 itemprop="name" class="active transition-swing" v-html="product.name"></h3>
+                    <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope>
+                        <meta itemprop="priceCurrency" content="EUR"/>
+                    </div>
+                    <v-rating v-show="product.rating !== null" align="center" class="rating" :value="product.rating"
+                              color="#FFD51A"
+                              background-color="#FFD51A" dense
+                              half-increments readonly size="20"></v-rating>
                     <v-col class="slider-image">
                         <v-img itemprop="image" contain :src="product.src" :alt="product.alt"
                                max-height="280"
@@ -30,9 +37,9 @@
                     </v-col>
                 </v-row>
                 <v-fade-transition>
-<!--                    <router-link-->
-<!--                        itemprop="potentialAction"-->
-<!--                        @click.native="$scrollToTop"-->
+                    <!--                    <router-link-->
+                    <!--                        itemprop="potentialAction"-->
+                    <!--                        @click.native="$scrollToTop"-->
                     <router-link
                         itemprop="potentialAction"
                         class="detail"
@@ -90,7 +97,7 @@ export default {
 @media (max-width: 530px) {
     .slider {
         height: 500px !important;
-        width: auto ;
+        width: auto;
     }
 }
 
@@ -98,7 +105,7 @@ export default {
     margin-top: 20px;
     margin-bottom: 20px;
     //height: 300px !important;
-    width: auto ;
+    width: auto;
 
     .carousel-items {
         width: 1000px !important;
@@ -151,14 +158,14 @@ export default {
             }
         }
 
-        .slider-row{
+        .slider-row {
             flex-direction: column;
             justify-content: center;
             width: 400px !important;
         }
 
         .slider-image {
-            width:50% !important;
+            width: 50% !important;
         }
     }
 

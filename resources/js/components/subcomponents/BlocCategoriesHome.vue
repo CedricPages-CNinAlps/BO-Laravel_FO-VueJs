@@ -60,6 +60,7 @@
                     :alt="category.alt"
                     height="200">
                     <v-card-text style="position: absolute; bottom: 0% ">
+                        <span itemprop="name" hidden>Catégorie {{ category.category }}</span>
                         <p itemprop="category" class="white--text text-center"
                            style="background-color: #079e39; word-break: break-word">
                             {{ category.category }}

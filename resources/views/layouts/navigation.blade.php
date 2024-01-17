@@ -24,7 +24,7 @@
                    style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
                    padding: 5px 20px 5px 20px; background-color: #FFD51A"
                 >SHOP</a>
-                <a href="https://www.preprod-shop.groupe-mo.fr/admin6269" title="Shop Groupe MO" target="_blank"
+                <a href="https://www.preprod-shop.groupe-mo.fr/wuhkymuyuu023cye" title="Shop Groupe MO" target="_blank"
                    style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
                    padding: 5px 20px 5px 20px; background-color: #FFD51A"
                 >SHOP BO</a>
@@ -38,7 +38,7 @@
                        style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
                    padding: 5px 20px 5px 20px; background-color: #FFD51A"
                     >SHOP</a>
-                    <a href="https://www.preprod-shop.groupe-mo.fr/admin6269" title="Shop Groupe MO" target="_blank"
+                    <a href="https://www.preprod-shop.groupe-mo.fr/wuhkymuyuu023cye" title="Shop Groupe MO" target="_blank"
                        style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
                    padding: 5px 20px 5px 20px; background-color: #FFD51A"
                     >SHOP BO</a>
