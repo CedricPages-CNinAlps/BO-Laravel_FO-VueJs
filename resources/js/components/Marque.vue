@@ -63,7 +63,7 @@
                             </v-btn>
                         </router-link>
                     </v-col>
-                    <v-col cols="6" align="center" v-show="electBrand[0].linkshop !== null">
+                    <v-col cols="6" align="center" v-show="selectBrand[0].linkshop !== null">
 <!--                        <router-link class="detail"-->
 <!--                                     :to="{name: 'catalogue', params: {brandParamSelectValue: selectBrand[0].name}}"-->
 <!--                                     @click.native="$scrollToTop">-->
