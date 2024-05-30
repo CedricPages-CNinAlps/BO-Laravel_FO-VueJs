@@ -166,6 +166,7 @@ Options -MultiViews -Indexes
     RedirectPermanent /nos-produits/produit/sika-sikaseal-145 /nos-produits/sika-sikaseal-145
 
     #REDIRECTION PERMANENTE PRODUITS SUR SHOP
+    RedirectPermanent /nos-produits https://shop.groupe-mo.fr/2-tous-nos-produits
     RedirectPermanent /nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4 https://shop.groupe-mo.fr/protection-main/1649-1875-gant-polyamide-nitrile-gris.html
     RedirectPermanent /nos-produits/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior https://shop.groupe-mo.fr/echelle-echafaudage/2113-echafaudage-roulant-aluxis-junior-80-065x160m-hp-080m-3520290057531.html
     RedirectPermanent /nos-produits/sika-sika-monotop-311fr https://shop.groupe-mo.fr/mortier/1381-sika-monotop-311fr-gris-sac-de-25-kg-7612894278385.html

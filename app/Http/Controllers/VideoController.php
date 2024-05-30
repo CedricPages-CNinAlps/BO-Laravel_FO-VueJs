@@ -54,8 +54,8 @@ class VideoController extends Controller
         $request->validate([
             'name' => 'required',
             'detail' => 'required',
-            'video' => 'required|mimetypes:video/mp4,video/webm,video/ogv,video/ogg,video/ogc,video/quicktime,video/x-msvideo,video/x-flv,video/x-ms-wmv|max:50000',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:8192',
+            'video' => 'required|mimetypes:video/mp4,video/webm,video/ogv,video/ogg,video/ogc,video/quicktime,video/x-msvideo,video/x-flv,video/x-ms-wmv|max:200000000',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg,bmp,webp|max:2000000',
         ]);
 
         $input = $request->all();

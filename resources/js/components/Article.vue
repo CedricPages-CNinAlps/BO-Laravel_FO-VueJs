@@ -8,7 +8,8 @@
                 <v-btn text rounded elevation="1" color="#079e39">Retour à notre actualité</v-btn>
             </router-link>
 
-            <section class="content-article" v-html="selectArticle[0].content" itemprop="text"></section>
+<!--            <section class="content-article" v-html="selectArticle[0].content" itemprop="text"></section>-->
+            <section class="content-article" v-html="selectArticle[0].content" itemprop="text" :style="'column-count:' + selectArticle[0].columncount + '; column-gap:' + selectArticle[0].columngap + 'px'"></section>
 
             <router-link @click.native="$scrollToTop" class="detail" to="/actualites">
                 <v-btn text rounded elevation="1" color="#079e39">Retour à notre actualité</v-btn>
@@ -82,9 +83,11 @@ export default {
         margin: 20px;
     }
 
-    .content-article{
-        column-count: 2;
-        column-gap: 40px;
+    @media (max-width: 750px) {
+        .content-article{
+        column-count: 1 !important;
+        column-gap: 0px !important;
+        }
     }
 }
 </style>
