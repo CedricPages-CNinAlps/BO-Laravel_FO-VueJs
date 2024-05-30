@@ -43,7 +43,7 @@
         "tarteaucitronjs": "^1.10.0",
         "vue": "^2.7.14",
         "vue-cli-plugin-vuetify": "^2.5.8",
-        "vue-loader": "^15.10.1",
+        "vue-loader": "^16.0.0",
         "vue-matomo": "^4.2.0",
         "vue-meta": "^2.4.0",
         "vue-router": "^3.6.5",
