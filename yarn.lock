@@ -5429,10 +5429,10 @@ tapable@^2.1.1, tapable@^2.2.0:
   resolved "https://registry.npmjs.org/tapable/-/tapable-2.2.1.tgz"
   integrity sha512-GNzQvQTOIP6RyTfE2Qxb8ZVlNmw0n88vp1szwWRimP02mnTsx3Wtn5qRdqY9w2XduFNUgvOwhNnQsjwCp+kqaQ==
 
-tarteaucitronjs@^1.10.0:
-  version "1.10.0"
-  resolved "https://registry.npmjs.org/tarteaucitronjs/-/tarteaucitronjs-1.10.0.tgz"
-  integrity sha512-+DcPWPA9VsoT+vGGegcxu9fFrCOdFPtvzmO1P6OXFiF8ngNG1SsCWpxn+05XY0I3B0hNaVJgkSOoGm9cZUMjKA==
+tarteaucitronjs@^1.14.0:
+  version "1.18.0"
+  resolved "https://registry.yarnpkg.com/tarteaucitronjs/-/tarteaucitronjs-1.18.0.tgz#9771092f9a5c0871ab76153e106ad743bf92abc1"
+  integrity sha512-u/n/Ivh16vMotcbQyGz5ofzj7tYNcBv9JKFPSEry/hCRY9IYx5VBFxUKY34ScrJFPjBYWRnKrjUVBoKq0Hlc5Q==
 
 terser-webpack-plugin@^5.1.3, terser-webpack-plugin@^5.2.4:
   version "5.3.7"
@@ -5656,7 +5656,7 @@ vue-hot-reload-api@^2.3.0:
   resolved "https://registry.yarnpkg.com/vue-hot-reload-api/-/vue-hot-reload-api-2.3.4.tgz#532955cc1eb208a3d990b3a9f9a70574657e08f2"
   integrity sha512-BXq3jwIagosjgNVae6tkHzzIk6a8MHFtzAdwhnV5VlvPTFxDCvIttgSiHWjdGoTJvXtmRu5HacExfdarRcFhog==
 
-vue-loader@^15.10.1:
+vue-loader@^15.11.1:
   version "15.11.1"
   resolved "https://registry.yarnpkg.com/vue-loader/-/vue-loader-15.11.1.tgz#dee91169211276ed43c5715caef88a56b1f497b0"
   integrity sha512-0iw4VchYLePqJfJu9s62ACWUXeSqM30SQqlIftbYWM3C+jpPcEHKSPUZBLjSF9au4HTHQ/naF6OGnO3Q/qGR3Q==
