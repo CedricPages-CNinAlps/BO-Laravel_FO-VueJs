@@ -7,7 +7,7 @@
             <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="body-1 grey--text text--darken-1 text-center"><span
                 itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
             <v-fade-transition>
-                <router-link class="detail" to="/agences" itemprop="url" @click.native="$jump(agencyName)">
+                <router-link class="detail" to="/agences" itemprop="url" @click="$jump(agencyName)">
                     <v-overlay
                         v-if="hover"
                         absolute

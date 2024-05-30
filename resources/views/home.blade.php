@@ -12,13 +12,17 @@
     @if( config('app.name') === 'Preprod Groupe MO')
         <meta name="robots" content="noindex">
     @endif
-    <meta name="title" content='Accueil Groupe MO et ses agences CMO, DMO et EMO'>
+    <meta name="title" content='Accueil Groupe MO et ses agences CMO et DMO'>
     <meta name="description"
-          content="Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO EMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !">
+          content="Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !">
     <meta name="keywords"
-          content='Accueil, Groupe MO, Agence CMO, Agence DMO, Agence EMO, Groupe-MO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110'>
+          content='Accueil, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000'>
 
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
+    <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+    <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+
     <link rel="manifest" href="{{ URL::asset('/manifest.json') }}">
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">

@@ -21,6 +21,7 @@ class CreateLimitsTable extends Migration
             $table->string('category',256)->nullable();
             $table->string('alt',256)->nullable();
             $table->string('img',256)->nullable();
+            $table->mediumText('linkshop')->nullable();
             $table->timestamps();
         });
     }

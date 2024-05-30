@@ -93,6 +93,7 @@ class LimitController extends Controller
         $updateLimit->category = $request->get('category');
         $updateLimit->alt = $request->get('alt');
         $updateLimit->img = $request->get('img');
+        $updateLimit->linkshop = $request->input('linkshop');
         $updateLimit->save();
 
         return redirect()->route('homepage-manage');

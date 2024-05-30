@@ -10,9 +10,11 @@
                                 <v-sheet v-if="(+index + i) < brands.length && brands[+index + i].src"
                                          height="100%"
                                          class="blocMarqueHover">
+<!--                                    <router-link-->
+<!--                                        itemprop="potentialAction"-->
+<!--                                        @click.native="$scrollToTop"-->
                                     <router-link
                                         itemprop="potentialAction"
-                                        @click.native="$scrollToTop"
                                         class="detail"
                                         :to="{name: 'marque',params: {id: brands[+index + i].id,urlBrand: brands[+index + i].urlBrand,}}">
                                         <span itemprop="url">

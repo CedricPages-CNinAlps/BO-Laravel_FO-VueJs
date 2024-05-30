@@ -60,6 +60,7 @@
                     :alt="category.alt"
                     height="200">
                     <v-card-text style="position: absolute; bottom: 0% ">
+                        <span itemprop="name" hidden>Catégorie {{ category.category }}</span>
                         <p itemprop="category" class="white--text text-center"
                            style="background-color: #079e39; word-break: break-word">
                             {{ category.category }}
@@ -67,11 +68,12 @@
                     </v-card-text>
                 </v-img>
                 <v-fade-transition>
-                    <router-link
-                        itemprop="potentialAction"
-                        class="detail"
-                        @click.native="$jump('productsList')"
-                        :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">
+<!--                    <router-link-->
+<!--                        itemprop="potentialAction"-->
+<!--                        class="detail"-->
+<!--                        @click.native="$jump('productsList')"-->
+<!--                        :to="{name: 'catalogue', params: {categoryParamSelectValue: category.category}}">-->
+                    <a :href="category.linkshop" target="_blank">
                         <v-overlay
                             v-if="hover"
                             absolute
@@ -80,7 +82,8 @@
 <!--                            <v-btn small itemprop="url" color="#079e39">Voir plus</v-btn>-->
                             <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
                         </v-overlay>
-                    </router-link>
+                    </a>
+<!--                    </router-link>-->
                 </v-fade-transition>
             </v-card>
         </v-hover>

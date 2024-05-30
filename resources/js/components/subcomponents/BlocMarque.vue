@@ -9,8 +9,9 @@
             <span itemprop="name" v-html="brand.name" hidden></span>
             <span itemprop="url" v-html="base+'/nos-marques/'+brand.urlBrand" hidden></span>
             <v-fade-transition>
+<!--                <router-link-->
+<!--                    @click.native="$scrollToTop"-->
                 <router-link
-                    @click.native="$scrollToTop"
                     class="detail btn-brand"
                     :to="{
                 name: 'marque',

@@ -37,6 +37,15 @@
                         </p>
                 </div>
 
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-md-6">
+                        <h5>Nb de colonne article : {{ $updatePost->columncount }}</h5>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-6">
+                        <h5>Espace entre les colonnes : {{ $updatePost->columngap }} px</h5>
+                    </div>
+                </div>
+
                 <div class="col-sm-12">
                     <h3>Résumé de l'article</h3>
                     <textarea class="up rounded-md shadow-md" id="preview"

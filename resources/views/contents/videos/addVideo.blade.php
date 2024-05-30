@@ -45,8 +45,9 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="form-group">
                             <strong>Video :</strong>
+                            <br><i style="font-size: x-small;color: red;font-weight: bold">Poids vidéo admissible maximum 200 Mo</i>
                             <x-input type="file" name="video" class="form-control"
-                                     accept=".mp4, .webm, .ogv, .ogg, .ogc"
+                                     accept=".mp4, .webm, .ogv, .ogg, .ogc, .mov"
                                      placeholder="Video" required/>
                         </div>
 {{--                        <div class="form-group flex justify-content-center">--}}
@@ -58,6 +59,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="form-group">
                             <strong>Image video :</strong>
+                            <br><i style="font-size: x-small;color: red;font-weight: bold">Poids image admissible maximum 2 Mo</i>
                             <x-input type="file" name="image" class="form-control" placeholder="image" required/>
                         </div>
                     </div>

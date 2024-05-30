@@ -29,25 +29,30 @@
                     Informations générales
                 </h2>
                 <div class="row g-3">
-                    <div class="col-sm-5">
+                    <div class="col-sm-3">
                         <h3>Nom du marque</h3>
                         <p class="up rounded-md shadow-md">{{ $updateBrand['name'] }}</p>
                     </div>
 
                     <div class="col-sm-2">
                         <h3>Position</h3>
-                        <p class="up rounded-md shadow-md">
+                        <p class="up rounded-md shadow-md" style="">
                             @if($updateBrand['priority'] === 1000)
                                 Non
                             @else
-                                Place<br><strong>{{$updateBrand['priority']}}</strong>
+                                <strong>{{$updateBrand['priority']}}</strong>
                             @endif
                         </p>
                     </div>
 
-                    <div class="col-sm-5">
+                    <div class="col-sm-3">
                         <h3>URL de la page marque</h3>
                         <p class="up rounded-md shadow-md"><a href="/nos-marques/{{ $updateBrand['urlBrand'] }}" target="_blank">/nos-marques/{{ $updateBrand['urlBrand'] }}</a></p>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <h3>URL de la page produits sur MO-Shop</h3>
+                        <p class="up rounded-md shadow-md"><a href="{{ $updateBrand['linkshop'] }}" target="_blank">{{ $updateBrand['linkshop'] }}</a></p>
                     </div>
 
                     <div class="col-sm-12">

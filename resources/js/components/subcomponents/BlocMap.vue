@@ -43,9 +43,9 @@
                 :key="chantier.id"
                 :lat-lng="[chantier.latitude, chantier.longitude]"
                 :radius="circle.radius"
-                :color="chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : chantier.agence === 'EMO' ? circle.colorEMO : circle.colorMO"
+                :color="chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : circle.colorMO"
                 :fillColor="
-                    chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : chantier.agence === 'EMO' ? circle.colorEMO : circle.colorMO
+                    chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : circle.colorMO
                 "
                 :fillOpacity="1"
             >
@@ -82,7 +82,6 @@ export default {
             bounds: null,
             circle: {
                 radius: 2,
-                colorEMO: '#e63b11',
                 colorCMO: '#ffd51a',
                 colorDMO: '#dc9f2a',
                 colorMO: '#079e39',

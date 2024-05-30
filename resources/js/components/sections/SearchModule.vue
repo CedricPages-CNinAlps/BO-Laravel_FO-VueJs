@@ -113,7 +113,7 @@
                 <a
                     class="detail difMozClass"
                     style="display: flex;justify-content: space-between; align-items: center; align-content: center"
-                    :href="data.item.urlProduct ? path+'/nos-produits/'+data.item.urlProduct : path+'/nos-marques/'+data.item.urlBrand">
+                    :href="data.item.urlProduct ? path+'/nos-produits/'+data.item.urlProduct : path+'/nos-marques/'+data.item.urlBrand" target="_blank">
                     <template>
                         <v-list-item-avatar tile style="height: 60px !important; width: 60px !important;">
                             <v-img contain
@@ -190,6 +190,7 @@ export default {
             this.$data.searchOptions.filter(info => {
                 if (info.searchInformation.includes(this.$data.selectValueSearch)) {
                     document.getElementById('searchModule').style.display = 'none'
+                    window.location.href = this.path;
                 }
             })
         },
@@ -199,7 +200,21 @@ export default {
                 if (event.code === "Enter" && info.searchInformation.includes(this.$data.selectValueSearch)) {
                     href = info.urlProduct ? (this.path + '/nos-produits/' + info.urlProduct) : (this.path + '/nos-marques/' + info.urlBrand)
                     document.getElementById('searchModule').style.display = 'none'
-                    window.location.href = href
+                    // window.location.href = href
+
+
+                    // Créez un nouvel élément d'ancre (lien) et définissez l'attribut target="_blank"
+                    const newAnchor = document.createElement('a');
+                    newAnchor.href = href;
+                    newAnchor.target = '_blank';
+
+                    // Ajoutez le lien à la page et cliquez dessus pour ouvrir dans un nouvel onglet
+                    document.body.appendChild(newAnchor);
+                    newAnchor.click();
+
+                    // Supprimez le lien après l'avoir utilisé (facultatif)
+                    document.body.removeChild(newAnchor);
+                    window.location.href = this.path;
                 }
             })
         },

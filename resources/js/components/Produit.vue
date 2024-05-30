@@ -1,9 +1,12 @@
 <template>
     <div class="product-pages" itemscope itemtype="https://schema.org/Product">
-        <JumbotronProduct :productName="selectProduct[0].name"
+        <JumbotronProduct id="title-product" :productName="selectProduct[0].name"
                           :productBrand="selectProduct[0].brand"/>
         <v-container class="mx-auto productID" max-width="1200">
             <span itemprop="name" hidden>{{ selectProduct[0].name }}</span>
+            <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope>
+                <meta itemprop="priceCurrency" content="EUR"/>
+            </div>
             <div class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
                 <span itemprop="name" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <router-link
@@ -26,11 +29,14 @@
                     </span>
                 </router-link>
             </div>
+            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center"
+                      :value="selectProduct[0].rating" color="#FFD51A"
+                      background-color="#FFD51A" dense
+                      half-increments readonly size="30"></v-rating>
 
-            <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
-            <!--                      background-color="#F04923" dense-->
-            <!--                      half-increments readonly size="30"></v-rating>-->
-
+            <!--                        <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
+            <!--                                  background-color="#F04923" dense-->
+            <!--                                  half-increments readonly size="30"></v-rating>-->
             <!--            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">-->
             <!--                <v-btn class="white&#45;&#45;text" color="#079e39">Retour au catalogue</v-btn>-->
             <!--            </router-link>-->
@@ -71,7 +77,8 @@
                                    :alt="item.alt"></v-img>
                         </div>
                     </v-row>
-                    <p style="font-size: small !important; text-align: center !important;"><i><sup>*</sup> Images non contractuelles</i></p>
+                    <p style="font-size: small !important; text-align: center !important;"><i><sup>*</sup> Images non
+                        contractuelles</i></p>
                 </v-col>
 
                 <v-col cols="12" sm="6">
@@ -85,7 +92,7 @@
                         <!--                        </v-row>-->
 
                         <span itemprop="description" v-show="selectProduct[0].description !== null">
-                            <p class="my-4"v-html="selectProduct[0].description"></p>
+                            <p class="my-4" v-html="selectProduct[0].description"></p>
                         </span>
 
                         <div v-show="selectProduct[0].certification !== null">
@@ -221,7 +228,9 @@ export default {
         // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit '+ this.selectProduct[0].name +', Produit nom '+ this.selectProduct[0].name +', marque '+ this.selectProduct[0].brand +', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée à l\'agence EMO, Commercialisée par le Groupe MO, '+ this.selectProduct[0].name +' commercialisée à l\'agence CMO,  Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence DMO, Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée par le Groupe MO,  Produit nom '+ this.selectProduct[0].name +' agence CMO,  Produit nom '+ this.selectProduct[0].name +' agence DMO,  Produit nom '+ this.selectProduct[0].name +' agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée CMO,  Produit '+ this.selectProduct[0].name +' commercialisée DMO,  Produit '+ this.selectProduct[0].name +' commercialisée EMO,  Produit '+ this.selectProduct[0].name +' Groupe MO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence DMO Chambéry 73000,  Produit '+ this.selectProduct[0].name +' agence EMO Sainte-Blandine 38110,  Produit '+ this.selectProduct[0].name +' CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' DMO Chambéry 73000, Produit '+ this.selectProduct[0].name +' EMO Sainte-Blandine 38110')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000,  Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
+        window.scrollTo(0, document.getElementById('#title-product'))
+        this.$vuetify.goTo(0, document.getElementById('#title-product'))
     },
     beforeUpdate() {
         // this.product = this.$route.params.product
@@ -253,8 +262,11 @@ export default {
             document.title = 'Preprod Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         }
         // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit '+ this.selectProduct[0].name +', Produit nom '+ this.selectProduct[0].name +', marque '+ this.selectProduct[0].brand +', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée à l\'agence EMO, Commercialisée par le Groupe MO, '+ this.selectProduct[0].name +' commercialisée à l\'agence CMO,  Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence DMO, Produit '+ this.selectProduct[0].name +' commercialisée à l\'agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée par le Groupe MO,  Produit nom '+ this.selectProduct[0].name +' agence CMO,  Produit nom '+ this.selectProduct[0].name +' agence DMO,  Produit nom '+ this.selectProduct[0].name +' agence EMO,  Produit '+ this.selectProduct[0].name +' commercialisée CMO,  Produit '+ this.selectProduct[0].name +' commercialisée DMO,  Produit '+ this.selectProduct[0].name +' commercialisée EMO,  Produit '+ this.selectProduct[0].name +' Groupe MO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' agence DMO Chambéry 73000,  Produit '+ this.selectProduct[0].name +' agence EMO Sainte-Blandine 38110,  Produit '+ this.selectProduct[0].name +' CMO Saint-Egrève 38120,  Produit '+ this.selectProduct[0].name +' DMO Chambéry 73000, Produit '+ this.selectProduct[0].name +' EMO Sainte-Blandine 38110')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000, Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
+        window.scrollTo(0, document.getElementById('#title-product'))
+        this.$vuetify.goTo(0, document.getElementById('#title-product'))
     },
     computed: {
         productsList() {

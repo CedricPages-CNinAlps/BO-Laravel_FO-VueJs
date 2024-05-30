@@ -99,14 +99,55 @@
     <!-- URLS IMAGES -->
     @foreach($images as $image)
         @if($image['visibility'] === 'on')
+            @php
+                $url = env('APP_URL') . $image['path'];
+                $folderMappings = [
+                    '/activities/' => '/le-groupe',
+                    '/agencies/' => '/agences',
+                    '/brands/' => '/nos-marques',
+                    '/employees/' => '/le-groupe',
+                    '/networks/' => '/agences',
+                    '/other/' => '/',
+                    '/pillars/' => '/le-groupe',
+                    '/post-articles/' => '/actualites',
+                    '/products/' => '/nos-produits',
+                    '/teams/' => '/le-groupe',
+                ];
+                $newUrl = $url;
+                foreach ($folderMappings as $folder => $mappedUrl) {
+                    if (strpos($url, $folder) !== false) {
+//                        $newUrl = str_replace($folder, $mappedUrl, $url);
+                                            $newUrl = str_replace($url, env('APP_URL') . $mappedUrl, $url);
+                        break;
+                    }
+                }
+            @endphp
             <url>
-                <loc>{{env('APP_URL')}}{{$image['path']}}</loc>
+                <loc>{{ $url }}</loc>
                 <image:image>
-                    <image:loc>{{env('APP_URL')}}{{$image['path']}}</image:loc>
+                    <image:loc>{{ $newUrl }}</image:loc>
                 </image:image>
-                <lastmod>@if( $image['created_at'] !== $image['updated_at'] && $image['updated_at'] !== null){{$image['updated_at']->format('Y-m-d')}}@else{{$image['created_at']->format('Y-m-d')}}@endif</lastmod>
+                <lastmod>
+                    @if($image['created_at'] !== $image['updated_at'] && $image['updated_at'] !== null)
+                        {{ $image['updated_at']->format('Y-m-d') }}
+                    @else
+                        {{ $image['created_at']->format('Y-m-d') }}
+                    @endif
+                </lastmod>
             </url>
         @endif
     @endforeach
+
+{{--    @foreach($images as $image)--}}
+{{--        @if($image['visibility'] === 'on')--}}
+{{--            <url>--}}
+{{--                <loc>{{env('APP_URL')}}{{$image['path']}}</loc>--}}
+{{--                <image:image>--}}
+{{--                    <image:loc>{{env('APP_URL')}}{{$image['path']}}</image:loc>--}}
+{{--                </image:image>--}}
+{{--                <lastmod>@if( $image['created_at'] !== $image['updated_at'] && $image['updated_at'] !== null){{$image['updated_at']->format('Y-m-d')}}@else{{$image['created_at']->format('Y-m-d')}}@endif</lastmod>--}}
+{{--            </url>--}}
+{{--        @endif--}}
+{{--    @endforeach--}}
 </urlset>
 

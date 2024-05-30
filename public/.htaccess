@@ -1,6 +1,6 @@
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
+Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
@@ -45,6 +45,7 @@
     RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
     RedirectPermanent /nos-produits/produit/jelt-nettoyant-bio+ /nos-produits/produit/jelt-nettoyant-bio-plus
     RedirectPermanent /nos-produits/sans-marque-offre-speciale-jimo /nos-produits
+    RedirectPermanent /actualite /actualites
 
     #REDIRECTION PERMANANTE SUITE CHANGEMENT STRUCTURE URL
     RedirectPermanent /nos-produits/produit/singer-safety-gants-nitrile-mousse-enduit-3-4 /nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4
@@ -163,5 +164,129 @@
     RedirectPermanent /nos-produits/produit/sika-sikatop-122-fr /nos-produits/sika-sikatop-122-fr
     RedirectPermanent /nos-produits/produit/sika-sikatop-145-cuvelage /nos-produits/sika-sikatop-145-cuvelage
     RedirectPermanent /nos-produits/produit/sika-sikaseal-145 /nos-produits/sika-sikaseal-145
+
+    #REDIRECTION PERMANENTE PRODUITS SUR SHOP
+    RedirectPermanent /nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4 https://shop.groupe-mo.fr/protection-main/1649-1875-gant-polyamide-nitrile-gris.html
+    RedirectPermanent /nos-produits/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior https://shop.groupe-mo.fr/echelle-echafaudage/2113-echafaudage-roulant-aluxis-junior-80-065x160m-hp-080m-3520290057531.html
+    RedirectPermanent /nos-produits/sika-sika-monotop-311fr https://shop.groupe-mo.fr/mortier/1381-sika-monotop-311fr-gris-sac-de-25-kg-7612894278385.html
+    RedirectPermanent /nos-produits/sika-sikaflex-high-tack https://shop.groupe-mo.fr/mastic-mousse-colle/1408-sikaflex-high-tack-blanc-cartouche-de-300-ml-385-g-7612895086842.html
+    RedirectPermanent /nos-produits/vibra-france-aiguille-vibrante-tne https://shop.groupe-mo.fr/compactage-vibration/2096-aiguille-electrique-d52-13a-gaine-5m-pth-vib.html
+    RedirectPermanent /nos-produits/vibra-france-convertisseur-ct30t-triphase-2-sorties https://shop.groupe-mo.fr/compactage-vibration/2125-convertisseur-ct30t-tri-2-sorties-cadre-avec-roulettes.html
+    RedirectPermanent /nos-produits/sika-sika-monotop-410-r https://shop.groupe-mo.fr/mortier/1402-sika-monotop-410r-gris-clair-sac-de-25-kg-7612895063669.html
+    RedirectPermanent /nos-produits/sika-sikaflex-pro-11-fc-purform https://shop.groupe-mo.fr/mastic-mousse-colle/1419-sikaflex-pro-11-fc-purform-marron-cartouche-de-300-ml-u-3240240014758.html
+    RedirectPermanent /nos-produits/altrad-saint-denis-betonniere-rbt-350 https://shop.groupe-mo.fr/malaxage/2109-betonniere-350l-richier-rbt350-moteur-mono-220v.html
+    RedirectPermanent /nos-produits/spit-paslode-marteau-piqueur-490-sds-max https://shop.groupe-mo.fr/machine/2163-marteau-piqueur-spit-490-10kg-17j-1500w-sds-max-pack-pic-et-burin-avec-coffret-3439510102459.html
+    RedirectPermanent /nos-produits/spit-paslode-cartouche-viper-xtrem https://shop.groupe-mo.fr/scellement/1362-cartouche-scellement-410ml-resine-viper-xtrem-spit-a-l-unite-3439510601884.html
+    RedirectPermanent /nos-produits/secatol-benne-terre-autovid-pa-1500l https://shop.groupe-mo.fr/benne/2100-benne-a-terre-auto-vid-pa-1000l-palonnier-automatique.html
+    RedirectPermanent /nos-produits/cosmos-coffrage-panneau-coffrage-alu-maxima https://shop.groupe-mo.fr/62-coffrage
+    RedirectPermanent /nos-produits/pfeifer-poutrelles-de-coffrage https://shop.groupe-mo.fr/coffrage/1078-poutre-bois-pfeiffer-h20x490m-embout-arrondi-pvc.html
+    RedirectPermanent /nos-produits/vynex-rocket-vis-bois-agglo https://shop.groupe-mo.fr/2-tous-nos-produits
+    RedirectPermanent /nos-produits/topcon-niveau-laser-serie-rl-h5a https://shop.groupe-mo.fr/topographie/2098-niveau-laser-topcon-rlh5a-auto-pack-accus-seul-avec-chargeur-recepteur-et-support-recepteur.html
+    RedirectPermanent /nos-produits/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm https://shop.groupe-mo.fr/mesure/1257-huit-metre-stanley-32mm-fatmax-xl-3253560338923.html
+    RedirectPermanent /nos-produits/u-power-pantalon-de-travail-modele-atom https://shop.groupe-mo.fr/vetement/310-242-pantalon-u-power-atom-gris-vert.html
+    RedirectPermanent /nos-produits/u-power-chaussures-de-securit-modele-l-atitude-uk https://shop.groupe-mo.fr/protection-pied/1625-1829-chaussure-u-power-latitude-s3.html
+    RedirectPermanent /nos-produits/makita-glaciere-rechaud-a-compresseur-18-v-li-ion https://shop.groupe-mo.fr/machine/218-glaciere-rechaud-18-v-li-ion-20-l-produit-seul-cw001gz-makita-0088381726412.html
+    RedirectPermanent /nos-produits/makita-marteau-piqueur-burineur-hm1203c https://shop.groupe-mo.fr/machine/658-marteau-piqueur-makita-97kg-191j-1510w-hm1203c-0088381601986.html
+    RedirectPermanent /nos-produits/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm https://shop.groupe-mo.fr/machine/686-decoupeuse-husqvarna-k1-pace-sur-batterie-14-carter-de-disque-350mm-al-254-vendue-nue-livree-avec-1-disque-7333377028760.html
+    RedirectPermanent /nos-produits/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i https://shop.groupe-mo.fr/decoupe/2149-pulverisateur-wt15i-husqvarna-15l-water-tank-qc-801-batterie-wt15-220v1-chargeur-7392930986947.html
+    RedirectPermanent /nos-produits/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm https://shop.groupe-mo.fr/accessoire-electroportatif/2148-foreuse-batterie-dm540i-forage-maxi-100mm-avec-bati-ds150-et-75mm-sans-bati-970493701-husqvarna-7392930963825.html
+    RedirectPermanent /nos-produits/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i https://shop.groupe-mo.fr/decoupe/1006-decoupeuse-husqvarna-k535i-230mm2-batteries1-chargeur2-disques-diam-7391736436779.html
+    RedirectPermanent /nos-produits/husqvarna-tronconneuse-k7000-chain https://shop.groupe-mo.fr/marque/20-husqvarna
+    RedirectPermanent /nos-produits/husqvarna-moteurs-de-forage-dm700 https://shop.groupe-mo.fr/marque/20-husqvarna
+    RedirectPermanent /nos-produits/husqvarna-decoupeuse-k7000 https://shop.groupe-mo.fr/marque/20-husqvarna
+    RedirectPermanent /nos-produits/husqvarna-groupe-alimentation-pp70 https://shop.groupe-mo.fr/marque/20-husqvarna
+    RedirectPermanent /nos-produits/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro https://shop.groupe-mo.fr/marque/7-leborgne
+    RedirectPermanent /nos-produits/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib https://shop.groupe-mo.fr/outillage-chantier/683-leve-plaque-et-grille-leborgne-toucan-nanovib-3157331444090.html
+    RedirectPermanent /nos-produits/leborgne-pelle-ergonomique-nanovib https://shop.groupe-mo.fr/outillage-chantier/682-pelle-leborgne-ergonomique-27cm-nanovib-3157330054092.html
+    RedirectPermanent /nos-produits/leborgne-tenailles-cisailles-nanovib https://shop.groupe-mo.fr/outillage-chantier/2152-tenaille-cisaille-30cm-nanovib-50-effort-en-moins-3157331583096.html
+    RedirectPermanent /nos-produits/cepovett-safety-blouson-fluo-advanced https://shop.groupe-mo.fr/vetement/1597-1699-blouson-cepovet-advanced-fluo-rouge-charcoal.html
+    RedirectPermanent /nos-produits/cepovett-safety-pantalon-fluo-advanced https://shop.groupe-mo.fr/vetement/11-pant-escorial-atex-hv-300-coloris-404-orange-f-marine.html
+    RedirectPermanent /nos-produits/u-power-chaussure-de-securite-canyon https://shop.groupe-mo.fr/protection-pied/2133-chaussure-canyon-uk-esd-s1p-src-u-power-taille.html
+    RedirectPermanent /nos-produits/u-power-chaussure-de-securite-niagara https://shop.groupe-mo.fr/protection-pied/2136-2595-chaussure-niagara-red-industry-green-s3-src-ci-esd.html
+    RedirectPermanent /nos-produits/u-power-chaussure-de-securite-natural https://shop.groupe-mo.fr/protection-pied/2135-2581-chaussure-natural-uk-esd-s3-ci-src.html
+    RedirectPermanent /nos-produits/u-power-chaussures-de-securite-modele-latitude-uk https://shop.groupe-mo.fr/protection-pied/1625-1829-chaussure-u-power-latitude-s3.html
+    RedirectPermanent /nos-produits/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced https://shop.groupe-mo.fr/vetement/1588-1662-veste-thermique-climascot-mascot-advanced-marine-f.html
+    RedirectPermanent /nos-produits/mascot-polo-coupe-moderne-mascot-crossover https://shop.groupe-mo.fr/vetement/1897-2290-polo-coupe-moderne-mascot-crossover-anthracite-fon.html
+    RedirectPermanent /nos-produits/mascot-sweatshirt-coupe-moderne-mascot-crossover https://shop.groupe-mo.fr/vetement/783-453-sweatshirt-nantes-mascot-crossover-noir.html
+    RedirectPermanent /nos-produits/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate https://shop.groupe-mo.fr/vetement/1936-2418-gilet-thermique-climascot-mascot-advanced-anthraci.html
+    RedirectPermanent /nos-produits/fast-orange-savon https://shop.groupe-mo.fr/produit-entretien/2150-savon-38l-fast-orange-entierement-naturel-et-biodegradable.html
+    RedirectPermanent /nos-produits/bulle-verte-savon-main-biolive https://shop.groupe-mo.fr/31-base-vie
+    RedirectPermanent /nos-produits/sans-marque-poubelle-de-tri https://shop.groupe-mo.fr/31-base-vie
+    RedirectPermanent /nos-produits/lucart-bobines-d-essuyage https://shop.groupe-mo.fr/base-vie/2140-ouate-recycle-econatural-700-formats-lot-de-2-3661679523329.html
+    RedirectPermanent /nos-produits/lucart-distributeur-de-savon https://shop.groupe-mo.fr/base-vie/2139-distributeur-de-savon-recycle-econatural-216x90x102mm-8005892349116.html
+    RedirectPermanent /nos-produits/lucart-papier-toilette-eco-natural https://shop.groupe-mo.fr/base-vie/2141-papier-toilette-recycle-econatural-pm-pqt-12-1000000000593.html
+    RedirectPermanent /nos-produits/lucart-distributeur-de-papier-toilette https://shop.groupe-mo.fr/31-base-vie
+    RedirectPermanent /nos-produits/bulle-verte-desinfectant-sans-rincage https://shop.groupe-mo.fr/31-base-vie
+    RedirectPermanent /nos-produits/bulle-verte-nettoyant-sol-serveine https://shop.groupe-mo.fr/31-base-vie
+    RedirectPermanent /nos-produits/bulle-verte-gel-wc https://shop.groupe-mo.fr/31-base-vie
+    RedirectPermanent /nos-produits/bulle-verte-degraissant-alcanet https://shop.groupe-mo.fr/31-base-vie
+    RedirectPermanent /nos-produits/jelt-bombe-de-peinture-top-h2o https://shop.groupe-mo.fr/produit-entretien/2119-bombe-peinture-top-h20-base-acqueuse-jaune.html
+    RedirectPermanent /nos-produits/talia-plast-cone-de-signalisation https://shop.groupe-mo.fr/signalisation/2099-cone-50cm-signalisation-11kg-materiaux-recycl.html
+    RedirectPermanent /nos-produits/talia-plast-rubans-rubaplast https://shop.groupe-mo.fr/signalisation/906-ruban-sign-rubaplast-rouge-blanc-100mx50mm-biosource-3375555403246.html
+    RedirectPermanent /nos-produits/talia-plast-panneau-signalisation-bk https://shop.groupe-mo.fr/signalisation/2160-panneau-sign-bk-6-defense-stationner-d65cm-as-cl1-3375555244078.html
+    RedirectPermanent /nos-produits/talia-plast-panneau-signalisation-kc1 https://shop.groupe-mo.fr/signalisation/2159-kc1-c2-route-barree-3375555257115.html
+    RedirectPermanent /nos-produits/talia-plast-panneau-signalisation-kd https://shop.groupe-mo.fr/signalisation/2041-panneau-sign-kd22-deviation-fleche-amovible-100x030m-as-cl1-1000000001119.html
+    RedirectPermanent /nos-produits/talia-plast-panneau-signalisation-c https://shop.groupe-mo.fr/signalisation/2162-panneau-sign-ck18-sens-prioritaire-70x70cm-sur-pied-cl1-3375555238015.html
+    RedirectPermanent /nos-produits/talia-plast-panneau-signalisation-ak https://shop.groupe-mo.fr/22-signalisation
+    RedirectPermanent /nos-produits/le-ciment-europeen-cem-I-52.5-rR https://shop.groupe-mo.fr/mortier/2137-ciment-cem-i-b-ll-525r-sac-etanche-sac-25kgs.html
+    RedirectPermanent /nos-produits/le-ciment-europeen-cem-II-b-ll-32.5-r https://shop.groupe-mo.fr/mortier/2138-ciment-cem-ii-b-ll-325r-sac-etanche-sac-35kgs.html
+    RedirectPermanent /nos-produits/sika-sika-monotop-4012-f https://shop.groupe-mo.fr/mortier/438-sika-monotop-4012f-gris-clair-sac-de-25-kg-7612895664668.html
+    RedirectPermanent /nos-produits/sika-sika-monotop-1010 https://shop.groupe-mo.fr/mastic-mousse-colle/429-sika-monotop-1010-gris-seau-de-4-doses-de-08-kg-32kg-7612895670294.html
+    RedirectPermanent /nos-produits/sika-sika-monotop-3020 https://shop.groupe-mo.fr/marque/4-sika
+    RedirectPermanent /nos-produits/sika-sikagrout-234 https://shop.groupe-mo.fr/recherche?controller=search&s=SIKAGROUT
+    RedirectPermanent /nos-produits/jelt-degrip-lub-bio-plus https://shop.groupe-mo.fr/marque/66-jelt
+    RedirectPermanent /nos-produits/jelt-graisse-bio-plus https://shop.groupe-mo.fr/marque/66-jelt
+    RedirectPermanent /nos-produits/jelt-nettoyant-bio-plus https://shop.groupe-mo.fr/marque/66-jelt
+    RedirectPermanent /nos-produits/soppec-l-aerosole-rechargeable-dityspray https://shop.groupe-mo.fr/signalisation/2143-kit-ditypump-compresseur-portable-1-ditybox-chargeur-3598300020172.html
+    RedirectPermanent /nos-produits/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray https://shop.groupe-mo.fr/signalisation/2147-recharge-ditybag-250ml-nettoyant-a-base-d-eau-bio-3598300020158.html
+    RedirectPermanent /nos-produits/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray https://shop.groupe-mo.fr/signalisation/2145-recharge-ditybag-250ml-degrippant-lubrifiant-bio-carton-de-8-3598300020127.html
+    RedirectPermanent /nos-produits/soppec-degraissant-bio-universel-ditybag-pour-dityspray https://shop.groupe-mo.fr/signalisation/2144-recharge-ditybag-250ml-degraissant-universel-bio-carton-de-8-3598300020134.html
+    RedirectPermanent /nos-produits/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray https://shop.groupe-mo.fr/signalisation/2146-recharge-ditybag-250ml-graisse-blanche-bio-carton-de-8-3598300020141.html
+    RedirectPermanent /nos-produits/heras-combi-wood https://shop.groupe-mo.fr/barrierage/799-barriere-semi-bardee-bois-metal-m825-2160x2000mm-sans-plot-7863175543832.html
+    RedirectPermanent /nos-produits/groupe-electrogene-hybride-energen-dual-7500 https://shop.groupe-mo.fr/groupe-electrogene/2164-groupe-electrogene-ayerbe-energen-dual-7500-35-kva-kiotsu-hybrid-essence-gaz.html
+    RedirectPermanent /nos-produits/qwetch-groude-inox https://shop.groupe-mo.fr/marque/46-qwetch
+    RedirectPermanent /nos-produits/vibra-france-convertisseur-ct18m-monophase-1-sortie https://shop.groupe-mo.fr/compactage-vibration/2127-convertisseur-ct18m-metal-18a-mono-1-sortie.html
+    RedirectPermanent /nos-produits/vibra-france-groupes-flexibles-de-vibration-serie-rabbit https://shop.groupe-mo.fr/compactage-vibration/2124-groupe-vibration-electrique-rabbit-48-2800w-seul.html
+    RedirectPermanent /nos-produits/altrad-saint-denis-potelets-a-reservation-a-bloqueurs https://shop.groupe-mo.fr/securite/2107-potelet-diam40-a-bloqueurs-zingue-3700018171675.html
+    RedirectPermanent /nos-produits/altrad-saint-denis-pince-dalles-unimag https://shop.groupe-mo.fr/securite/2106-potelet-diam25-a-planches-zingue-3700018171682.html
+    RedirectPermanent /nos-produits/altrad-saint-denis-tube-galvanise-pour-bloqueurs https://shop.groupe-mo.fr/echelle-echafaudage/2103-tube-echafaudage-49-lg-2-m-galva-3520296900992.html
+    RedirectPermanent /nos-produits/cosmos-coffrage-panneau-de-coffrage-alu-renforce https://shop.groupe-mo.fr/62-coffrage
+    RedirectPermanent /nos-produits/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2 https://shop.groupe-mo.fr/62-coffrage
+    RedirectPermanent /nos-produits/leborgne-marteau-de-coffreur-nanovib https://shop.groupe-mo.fr/outillage-chantier/1039-marteau-coffreur-leborgne-nanovib-3157331002108.html
+    RedirectPermanent /nos-produits/leborgne-marteau-de-coffreur-batipro https://shop.groupe-mo.fr/outillage-chantier/1037-marteau-coffreur-leborgne-batipro-novamax-aimante-37cm-3157331000166.html
+    RedirectPermanent /nos-produits/leborgne-massette-batipro https://shop.groupe-mo.fr/outillage-chantier/1038-massette-leborgne-1200kg-em-novamax-3157331233083.html
+    RedirectPermanent /nos-produits/leborgne-ceinture-avec-porte-marteau-et-accessoires https://shop.groupe-mo.fr/outillage-chantier/304-ceinture-polyet-leborgne-porte-marteau-rigide-3157334940001.html
+    RedirectPermanent /nos-produits/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires https://shop.groupe-mo.fr/coffre/1463-ceinture-porte-marteau-confort-batipro-3157334940209.html
+    RedirectPermanent /nos-produits/leborgne-pelle-batipro https://shop.groupe-mo.fr/outillage-chantier/1854-pelle-leborgne-batipro-28cm-emm-bois-3157330054023.html
+    RedirectPermanent /nos-produits/leborgne-grattoir-manche-telescopique-nanovib https://shop.groupe-mo.fr/outillage-chantier/1060-raclette-tole-30cm-batipro-leborgne-avec-manche-3157331423026.html
+    RedirectPermanent /nos-produits/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro https://shop.groupe-mo.fr/marque/7-leborgne
+    RedirectPermanent /nos-produits/leborgne-pince-a-talon-et-flamme-nanovib https://shop.groupe-mo.fr/outillage-chantier/2097-pince-a-talon-1m50-batipro-3157331465002.html
+    RedirectPermanent /nos-produits/leborgne-decoffreur-longue-portee-nanovib https://shop.groupe-mo.fr/outillage-chantier/1088-decoffreur-leborgne-nanovib-3157330553090.html
+    RedirectPermanent /nos-produits/leborgne-fil-a-plomb-magnetique-batipro https://shop.groupe-mo.fr/mesure/1838-fil-a-plomb-magnetique-batipro-09kg-8m-3157331447725.html
+    RedirectPermanent /nos-produits/sans-marque-vestiaire-demontable-industrie-propre-et-salissante https://shop.groupe-mo.fr/base-vie/2131-vestiaire-multiple-4-casiers-gris-bleu.html
+    RedirectPermanent /nos-produits/sans-marque-banc-pliant-bois https://shop.groupe-mo.fr/base-vie/1631-banc-pliable-bois-160m.html
+    RedirectPermanent /nos-produits/sans-marque-chaise-coque-en-polypropylene https://shop.groupe-mo.fr/base-vie/2130-chaise-empilable-anthracite-noire-brune.html
+    RedirectPermanent /nos-produits/sans-marque-table-brasserie-pliante-en-bois https://shop.groupe-mo.fr/base-vie/1619-table-2000x700-bois-pliante-type-brasserie.html
+    RedirectPermanent /nos-produits/sans-marque-cafetiere-a-dosette-2-tasses-senseo https://shop.groupe-mo.fr/base-vie/2132-cafetiere-a-dosette-senseo-2t-philips.html
+    RedirectPermanent /nos-produits/sans-marque-micro-ondes-800-w-20-l https://shop.groupe-mo.fr/base-vie/322-four-micro-ondes-20l-blanc.html
+    RedirectPermanent /nos-produits/sans-marque-refrigerateur-110-l-avec-freezer https://shop.groupe-mo.fr/base-vie/243-frigo-chantier-freezer-110l-blanc.html
+    RedirectPermanent /nos-produits/sika-sikascreed-chape-50 https://shop.groupe-mo.fr/mortier/1438-sikascreed-chape-50-gris-sac-de-25-kg-7612895307015.html
+    RedirectPermanent /nos-produits/sika-sika-protection-fondation https://shop.groupe-mo.fr/emballage-protection/1058-sika-protection-fondation-rouleau-de-30-m-x-3-m-larg-7612895186634.html
+    RedirectPermanent /nos-produits/sika-sikalatex-360 https://shop.groupe-mo.fr/mastic-mousse-colle/1404-sikalatex-360-blanc-bidon-de-5-l-7612895498850.html
+    RedirectPermanent /nos-produits/sika-sika-carbodur-s https://shop.groupe-mo.fr/marque/4-sika
+    RedirectPermanent /nos-produits/sika-sikadur-30 https://shop.groupe-mo.fr/mastic-mousse-colle/1435-sikadur-30-normal-kit-de-6-kg-7612894275995.html
+    RedirectPermanent /nos-produits/sika-sika-separol-540-vegetale https://shop.groupe-mo.fr/carburant-lubrifiant/2077-sika-separol-540-vegetale-fut-210l-7612895394305.html
+    RedirectPermanent /nos-produits/sika-sika-separol-300-minerale-neuve https://shop.groupe-mo.fr/marque/4-sika
+    RedirectPermanent /nos-produits/sika-sika-mortier-rapide https://shop.groupe-mo.fr/mortier/1393-sika-mortier-rapide-gris-seau-de-5-kg-3240240009815.html
+    RedirectPermanent /nos-produits/sika-sikatop-121-surfacage https://shop.groupe-mo.fr/mortier/1186-sikatop-121-blanc-kit-de-2675-kg-3240240001857.html
+    RedirectPermanent /nos-produits/sika-sikatop-122-fr https://shop.groupe-mo.fr/mortier/1191-sikatop-122-fr-gris-kit-de-35-kg-7612895084930.html
+    RedirectPermanent /nos-produits/sika-sikatop-145-cuvelage https://shop.groupe-mo.fr/mortier/1182-sikatop-145-cuvelage-gris-kit-de-25-kg-3240240015182.html
+    RedirectPermanent /nos-produits/sika-sikaseal-145 https://shop.groupe-mo.fr/mortier/2158-sikaseal-145-gris-sac-de-25-kg-7612895112602.html
+    RedirectPermanent /nos-produits https://shop.groupe-mo.fr/2-tous-nos-produits
+
+    #REDIRECTION PERMANANTE VIDEO SUITE CHANGEMENT EXTENSION
+    RedirectPermanent /videos/post-le-saviez-vous-1-groupe-mo-mp4 /videos/post-le-saviez-vous-1-groupe-mo-mp4.mp4
+    RedirectPermanent /videos/post-groupe-mo-combiwood-mp4 /videos/post-groupe-mo-combiwood-mp4.mp4
+    RedirectPermanent /videos/VIDEO-MAGASIN-DMO-AVRIL-23.mov /videos/VIDEO-MAGASIN-DMO-AVRIL-23.webm
 
 </IfModule>

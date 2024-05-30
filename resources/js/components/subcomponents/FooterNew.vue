@@ -107,7 +107,7 @@
 <!--                            <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
 <!--                                         class="logos"-->
 <!--                                         style="text-decoration: none" @click.native="$jump(logo.agence)">-->
-                            <a :title="logo.altLogo + ' ' + logo.nameLogo" :href="logo.urlLogo" class="logos" style="text-decoration: none" target="_blank"  @click.native="$jump(logo.agence)">
+                            <a :title="logo.altLogo + ' ' + logo.nameLogo" :href="logo.urlLogo" class="logos" style="text-decoration: none" @click="$jump(logo.agence)">
                             <v-img
                                     contain
                                     class="img-footer"
@@ -137,7 +137,7 @@
 
         <div>
             <v-col class="py-4 text-center white--text basFooter" style="font-size: 10pt !important; letter-spacing: .0125em !important;">
-                <router-link to="/" @click.native="$scrollToTop">
+                <router-link to="/" @click="$scrollToTop">
                     <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.svg" width="100"/>
                 </router-link>
                 ©Copyright Groupe MO {{ new Date().getFullYear() }}. Tous droits réservés <br/>

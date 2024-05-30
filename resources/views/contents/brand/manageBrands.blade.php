@@ -116,6 +116,7 @@
                     <th>Position</th>
                     <th>Marque</th>
                     <th>Url marque</th>
+                    <th>Url MO-Shop</th>
                     <th>Description</th>
                     <th>Image principale</th>
                     <th>Description image principale</th>
@@ -195,6 +196,14 @@
                         <td>
                             <a href="/nos-marques/{{$brand['urlBrand']}}"
                                target="_blank">/{{$brand['urlBrand']}}</a>
+                        </td>
+                        <td>
+                            @if($brand['linkshop'] !== null)
+                            <a href="{{$brand['linkshop']}}"
+                               target="_blank">Produits MO-Shop {{$brand['name']}}</a>
+                            @else
+                                Pas de produits MO-Shop
+                            @endif
                         </td>
                         <td class="intro text-left" style="width: 400px !important;">
                             {{ str_limit(strip_tags($brand['description']), 150) }}

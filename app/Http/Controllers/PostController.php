@@ -8,6 +8,7 @@ use App\Models\Picture;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use function PHPUnit\Framework\isEmpty;
 
 class PostController extends Controller
 {
@@ -146,6 +147,8 @@ class PostController extends Controller
         $updatePost->content = $request->input('content');
         $updatePost->img = $request->input('img');
         $updatePost->alt = $request->input('alt');
+        $request->input('columncount') === null ? $updatePost->columncount = 2 : $updatePost->columncount = $request->input('columncount');
+        $request->input('columngap')=== null ? $updatePost->columngap = 40 : $updatePost->columngap = $request->input('columngap');
         $updatePost->save();
 
         return view('contents.posts.editedPost', ['updatePost' => $updatePost, 'editor' => 'tinymce']);

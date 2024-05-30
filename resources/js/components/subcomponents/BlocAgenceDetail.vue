@@ -75,15 +75,6 @@
                            :alt="'Aimez '+ agencyName +' sur Facebook'"></v-img>
                 </a>
             </div>
-
-            <div v-if="agencyName === 'EMO'">
-                <a class="likeFaceBook" href="https://www.facebook.com/EquipementMaterielOutillage38" target="_blank">
-<!--                    <v-img height="50" width="50" src="/images/import/networks/20220309080107.svg"-->
-<!--                           :alt="'Aimez '+ agencyName +' sur Facebook'"></v-img>-->
-                    <v-img height="50" width="50" src="/images/import/networks/20220620153337.svg"
-                           :alt="'Aimez '+ agencyName +' sur Facebook'"></v-img>
-                </a>
-            </div>
         </div>
 
         <!--        <a v-if="agencyName === 'CMO'" class="likeFB" href="https://www.facebook.com/cmo38" target="_blank">-->
