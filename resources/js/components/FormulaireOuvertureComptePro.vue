@@ -142,7 +142,7 @@
                             </div>
                         </v-col>
                         <br>
-                        <p>Avant de poursuivre le formulaire, téléchargé le document suivant :
+                        <p><strong>Avant de poursuivre le formulaire, téléchargé le document suivant :</strong>
                             <v-btn color="light"
                                    class="navigation"
                                    href="/Ouverture-Compte/CMO.pdf"
@@ -181,6 +181,7 @@
                             <li>Un extrait KBIS de moins de 3 mois ;</li>
                             <li>Un relevé d'identité bancaire (RIB).</li>
                         </ul>
+                        <p><strong>Sans l'intégralité des informations, votre demande ne pourras pas être traité par notre équipe administrative.</strong></p>
                         <br>
 
 
