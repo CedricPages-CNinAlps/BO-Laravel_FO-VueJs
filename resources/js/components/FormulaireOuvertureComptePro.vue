@@ -7,7 +7,8 @@
 
             <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
                     enctype='multipart/form-data'>
-                <p id="contact" class="display-1 sous-titre">Informations générales</p>
+
+                <p class="display-1 sous-titre">Votre demande d'ouverture de compte</p>
 
                 <div class="form-group" itemprop="name">
                     <label for="company"><strong><i>Société</i></strong></label>
@@ -76,11 +77,6 @@
                             <div v-if="errors && errors.lastname" class="red--text">{{ errors.lastname[0] }}</div>
                         </div>
                     </v-col>
-                </v-row>
-
-                <p class="display-1 sous-titre">Coordonnées</p>
-
-                <v-row>
                     <v-col cols="12" md="8">
                         <div class="form-group">
                             <label for="email"><strong><i>E-mail</i></strong></label>
@@ -108,106 +104,117 @@
                             <div v-if="errors && errors.mobilePhone" class="red--text">{{ errors.mobilePhone[0] }}</div>
                         </div>
                     </v-col>
-                </v-row>
-
-                <p class="display-1 sous-titre">Votre message</p>
-
-                <v-row>
                     <v-col cols="12" md="4">
                         <div class="form-group">
-                            <label for="agences"><strong><i>Qui voulez-vous contacter ?</i></strong></label>
-                            <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')" name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
-                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
-                                            color="green darken-3"></v-autocomplete>
-                            <v-autocomplete v-else-if="this.$route.params.obj != null || fields.service != null" name="agences" id="agences" v-model="fields.agences" :items="agencesTer"
-                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
-                                            color="green darken-3"></v-autocomplete>
-                            <v-autocomplete v-else name="agences" id="agences" v-model="fields.agences" :items="agences"
+                            <label for="agences"><strong><i>Qu'elle agence voulez-vous contacter ?</i></strong></label>
+                            <v-autocomplete name="agences" id="agences" v-model="fields.agences" :items="agences"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
                             <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
                         </div>
                     </v-col>
+                    <div v-show="fields.agences != null">
+                        <v-col cols="12" md="8" hidden="hidden">
+                            <div class="form-group">
+                                <label for="service"><strong><i>Quel service ?</i></strong></label>
+                                <v-autocomplete name="service" id="service"
+                                                v-model="fields.service" :items="selectServices()"
+                                                :value="autocompleteService()"
+                                                required
+                                                solo
+                                                color="green darken-3"
+                                ></v-autocomplete>
+                                <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
+                            </div>
+                        </v-col>
+                        <v-col cols="12" md="12" hidden="hidden">
+                            <div class="form-group">
+                                <label for="affirmation"><strong><i>Vous êtes intéressé par ...</i></strong></label>
+                                <v-autocomplete name="affirmation" id="affirmation"
+                                                v-model="fields.affirmation" :items="selectAffirmations()"
+                                                :value="autocompleteAffirm()"
+                                                required
+                                                solo
+                                                color="green darken-3"
+                                ></v-autocomplete>
+                                <div v-if="errors && errors.affirmation" class="red--text">{{ errors.affirmation[0] }}
+                                </div>
+                            </div>
+                        </v-col>
+                        <br>
+                        <p>Avant de poursuivre le formulaire, téléchargé le document suivant :
+                            <v-btn color="light"
+                                   class="navigation"
+                                   href="/Ouverture-Compte/CMO.pdf"
+                                   target="_blank"
+                                   v-if="fields.agences === 'Agence CMO - Grenoble'"
+                            >
+                                <v-icon
+                                    color="#079e39"
+                                    class="pr-5"
+                                    large
+                                >
+                                    mdi-file-document
+                                </v-icon>
+                                Demande d'ouverture de compte CMO
+                            </v-btn>
+                            <v-btn color="light"
+                                   class="navigation"
+                                   href="/Ouverture-Compte/DMO.pdf"
+                                   target="_blank"
+                                   v-else-if="fields.agences === 'Agence DMO - Chambéry'"
+                            >
+                                <v-icon
+                                    color="#079e39"
+                                    class="pr-5"
+                                    large
+                                >
+                                    mdi-file-document
+                                </v-icon>
+                                Demande d'ouverture de compte DMO
+                            </v-btn>
+                        </p>
+                        <br>
+                        <p>Merci de compléter et signer le document, puis de nous
+                            retourner celui-ci scanné avec les pièces suivantes :</p>
+                        <ul>
+                            <li>Un extrait KBIS de moins de 3 mois ;</li>
+                            <li>Un relevé d'identité bancaire (RIB).</li>
+                        </ul>
+                        <br>
 
-                    <v-col cols="12" md="8" v-show="fields.agences !== serviceWeb">
+
                         <div class="form-group">
-                            <label for="service"><strong><i>Quel service ?</i></strong></label>
-                            <v-autocomplete name="service" id="service"
-                                            v-model="fields.service" :items="selectServices()"
-                                            :rules="selectRules" clearable required
-                                            :value="autocompleteService()"
-                                            solo
-                                            color="green darken-3"
-                            ></v-autocomplete>
-                            <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
+                            <label for="inputFileUpload"><i>Télécharger vos documents dans un fichier unique
+                                (Max :
+                                2
+                                mo):</i></label>
+                            <input type="file" name="filename" id="inputFileUpload"
+                                   v-on:change="onFileChange"/>
+                            <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
+                            <div v-if="errors && errors.filename" class="red--text">{{ errors.filename[0] }}</div>
                         </div>
-                    </v-col>
-
-                    <v-col cols="12" md="12" v-if="(fields.service != null) && (fields.service !== 'Recrutement')">
+                        <br>
                         <div class="form-group">
-                            <label for="affirmation"><strong><i>Vous êtes intéressé par ...</i></strong></label>
-                            <v-autocomplete name="affirmation" id="affirmation"
-                                            v-model="fields.affirmation" :items="selectAffirmations()"
-                                            :rules="selectRulesAffirmations" clearable required auto-select-first
-                                            :value="autocompleteAffirm()"
-                                            solo
-                                            color="green darken-3"
-                            ></v-autocomplete>
-                            <div v-if="errors && errors.affirmation" class="red--text">{{ errors.affirmation[0] }}</div>
-                        </div>
-                    </v-col>
-
-                    <v-col cols="12" md="12"
-                           v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
-                        <div class="form-group">
-                            <label for="subject"><strong><i>Objet de la demande</i></strong></label>
-                            <v-text-field
-                                type="subject"
-                                name="subject"
-                                id="subject"
-                                :value="autocompleteSubject()"
-                                v-model="fields.subject"
-                                :counter="100"
-                                maxlength="100"
+                            <label for="message"><i>Vous souhaitez compléter votre demande, laisser nous un
+                                message</i></label>
+                            <v-textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                v-model="fields.message"
+                                :value="autocompleteMessage()"
+                                :counter="4000"
+                                maxlength="4000"
                                 clearable
+                                required
                                 solo
-                                color="green darken-3"
-                            />
-                            <div v-if="errors && errors.subject" class="red--text">{{ errors.subject[0] }}</div>
+                            >
+                            </v-textarea>
+                            <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
                         </div>
-                    </v-col>
+                    </div>
                 </v-row>
-
-                <div class="form-group" v-show="fields.service==='Recrutement'">
-                        <label for="inputFileUpload"><strong><i>Télécharger votre CV (Max : 2 mo):</i></strong></label>
-                        <input type="file" name="filename" id="inputFileUpload"
-                               v-on:change="onFileChange"/>
-                        <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
-                    <div v-if="errors && errors.filename" class="red--text">{{ errors.filename[0] }}</div>
-                </div>
-
-                <br>
-
-                <div class="form-group"
-                     v-show="(fields.affirmation!=null)||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
-                    <label for="message" v-if="fields.service==='Recrutement'"><strong><i>Message de
-                        motivation</i></strong></label>
-                    <label for="message" v-else><strong><i>Message</i></strong></label>
-                    <v-textarea
-                        id="message"
-                        name="message"
-                        rows="5"
-                        v-model="fields.message"
-                        :value="autocompleteMessage()"
-                        :counter="4000"
-                        maxlength="4000"
-                        clearable
-                        required
-                        solo
-                    >
-                    </v-textarea>
-                    <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
-                </div>
 
                 <v-divider class="divider-contact"></v-divider>
 
@@ -221,7 +228,6 @@
                         color="green darken-3"
 
                     ></v-checkbox>
-                    <!--                    <div>-->
                     <p style='font-size: x-small !important; font-style: italic; text-align: justify'>
                         <sup>*</sup><a href='/conditions-generales-utilisation'>CGU</a> (Conditions Générales
                         d'Utilisation) :
@@ -251,11 +257,14 @@
                     <!--                    </div>-->
                 </div>
 
-                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
+                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent
+                         type="info"> Le message a été
                     envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
                 </v-alert>
-                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent type="info">
-                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
+                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent
+                         type="info">
+                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre
+                    messagerie, vérifier vos spams.
                 </v-alert>
 
                 <v-btn color="#F04923" class="ma-6 button-contact" @click="reset">Effacer</v-btn>
@@ -272,6 +281,7 @@
 </template>
 
 <script>
+import '@mdi/font/css/materialdesignicons.css'
 import FormMixin from '../FormMixin'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
@@ -287,13 +297,11 @@ export default {
             preprod: process.env.MIX_APP_URL,
             serviceWeb: process.env.MIX_WEB,
             action: '/submit',
-            idPage: 7,
+            idPage: 11,
             valid: true,
             checkbox: false,
             gender: ['Mme', 'M.'],
-            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_WEB],
-            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_GROUPE],
-            agencesTer: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY],
+            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY],
             companyRules: [
                 v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
             ],
@@ -324,7 +332,7 @@ export default {
     },
     methods: {
         onFileChange(e) {
-            if(e.target.files[0].size > 2097152){
+            if (e.target.files[0].size > 2097152) {
                 alert("Le fichier excède le poids max autorisé !");
                 document.getElementById('inputFileUpload').value = "";
             } else {
@@ -347,27 +355,10 @@ export default {
             this.$refs.form.reset()
         },
         selectServices() {
-            if (this.fields.agences === 'Groupe MO - Grenoble') {
-
-                let serviceList = this.servicesContactsList.filter(service =>
-                    service.name === 'Recrutement'
-                )
-                return serviceList.map(element => element.name)
-            }
-            else {
-                return this.servicesContactsList.map(service => service.name)
-            }
-
+            return this.fields.service = "Administration"
         },
         selectAffirmations() {
-            if (this.$route.params.obj != null) {
-                return this.fields.affirmation = this.$route.params.obj
-            } else {
-                let affirmationsList = this.servicesContactsList.filter(affirm =>
-                    affirm.name === this.fields.service
-                )
-                return affirmationsList.map(element => element.affirmation)
-            }
+            return this.fields.affirmation = "Demande d'ouverture de compte"
         },
         autocompleteAgency() {
             if (this.$route.params.agenc != null) {
@@ -375,19 +366,16 @@ export default {
                     return this.fields.agences = process.env.MIX_GRENOBLE
                 } else if (this.agenc === 'Agence DMO') {
                     return this.fields.agences = process.env.MIX_CHAMBERY
-                } else if (this.agenc === 'Groupe MO') {
-                    return this.fields.agences = process.env.MIX_GROUPE
-                } else return this.fields.agences = process.env.MIX_GRENOBLE
-            }
-            else {
+                }
+            } else {
                 return this.fields.agences
             }
         },
         autocompleteService() {
-            return this.$route.params.serv != null ? this.fields.service = this.serv : this.fields.service
+            return this.fields.service === "Administration"
         },
         autocompleteAffirm() {
-            return this.$route.params.obj != null ? this.fields.affirmation = this.obj.toString() : this.fields.affirmation
+            return this.fields.affirmation === "Demande d'ouverture de compte"
         },
         autocompleteMessage() {
             return this.$route.params.msg != null ? this.fields.message = this.msg : this.fields.message
@@ -398,8 +386,10 @@ export default {
     },
     created() {
         this.agenc = this.$route.params.agenc
-        this.serv = this.$route.params.serv
-        this.obj = this.$route.params.obj
+        this.serv = "Administration"
+        // this.serv = this.$route.params.serv
+        this.obj = "Demande d'ouverture de compte"
+        // this.obj = this.$route.params.obj
         this.subj = this.$route.params.subj
         this.msg = this.$route.params.msg
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
