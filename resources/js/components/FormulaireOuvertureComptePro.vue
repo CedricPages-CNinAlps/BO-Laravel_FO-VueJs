@@ -8,7 +8,7 @@
             <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
                     enctype='multipart/form-data'>
 
-                <p class="display-1 sous-titre">Votre demande d'ouverture de compte</p>
+                <p class="display-1 sous-titre">Votre demande</p>
 
                 <div class="form-group" itemprop="name">
                     <label for="company"><strong><i>Société</i></strong></label>
