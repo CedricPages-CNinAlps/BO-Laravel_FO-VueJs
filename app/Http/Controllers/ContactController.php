@@ -26,20 +26,6 @@ class ContactController extends Controller
             'filename' => 'string',
         ]);
 
-        $newContactSave = new ContactSave();
-        $newContactSave->company = $request->input('company');
-        $newContactSave->gender = $request->input('gender');
-        $newContactSave->firstname = $request->input('firstname');
-        $newContactSave->lastname = $request->input('lastname');
-        $newContactSave->email = $request->input('email');
-        $newContactSave->mobilePhone = $request->input('mobilePhone');
-        $newContactSave->agences = $request->input('agences');
-        $newContactSave->service = $request->input('service');
-        $newContactSave->affirmation = $request->input('affirmation');
-        $newContactSave->subject = $request->input('subject');
-        $newContactSave->message = $request->input('message');
-        $newContactSave-> save();
-
         Mail::send('templatesMails.contact', [
             'company' => $request['company'],
             'firstname' => $request['firstname'],
@@ -94,18 +80,18 @@ class ContactController extends Controller
                 elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Recrutement')) {
                     $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_CHAMBERY'));
                 }
-                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc(env('VAR_MAIL_COMMERCE_NORD_ISERE'), 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
-                }
-                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc(env('VAR_MAIL_SAV_GRENOBLE'), 'Service SAV '.env('VAR_GLOB_NORD_ISERE'));
-                }
-                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF_NORD_ISERE'), 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
-                }
-                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_NORD_ISERE'));
-                }
+//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Commercial')) {
+//                    $message->bcc(env('VAR_MAIL_COMMERCE_NORD_ISERE'), 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
+//                }
+//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'SAV')) {
+//                    $message->bcc(env('VAR_MAIL_SAV_GRENOBLE'), 'Service SAV '.env('VAR_GLOB_NORD_ISERE'));
+//                }
+//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Administration')) {
+//                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF_NORD_ISERE'), 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
+//                }
+//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Recrutement')) {
+//                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_NORD_ISERE'));
+//                }
                 else {
                     $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
                 }
