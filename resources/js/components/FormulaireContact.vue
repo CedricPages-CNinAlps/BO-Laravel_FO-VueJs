@@ -160,7 +160,7 @@
                     </v-col>
 
                     <v-col cols="12" md="12"
-                           v-show="(fields.affirmation==='Demande d\'ouverture de compte')">
+                           v-if="(fields.affirmation === 'Demande d\'ouverture de compte' && fields.service === 'Administration')">
                         <p><strong>Avant de poursuivre le formulaire, téléchargé le document suivant :</strong>
                             <v-btn color="light"
                                    class="navigation"
