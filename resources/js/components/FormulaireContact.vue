@@ -116,10 +116,12 @@
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences"><strong><i>Qui voulez-vous contacter ?</i></strong></label>
-                            <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')" name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
+                            <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')"
+                                            name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
-                            <v-autocomplete v-else-if="this.$route.params.obj != null || fields.service != null" name="agences" id="agences" v-model="fields.agences" :items="agencesTer"
+                            <v-autocomplete v-else-if="this.$route.params.obj != null || fields.service != null"
+                                            name="agences" id="agences" v-model="fields.agences" :items="agencesTer"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
                             <v-autocomplete v-else name="agences" id="agences" v-model="fields.agences" :items="agences"
@@ -158,6 +160,51 @@
                     </v-col>
 
                     <v-col cols="12" md="12"
+                           v-show="(fields.affirmation==='Demande d\'ouverture de compte')">
+                        <p><strong>Avant de poursuivre le formulaire, téléchargé le document suivant :</strong>
+                            <v-btn color="light"
+                                   class="navigation"
+                                   href="/Ouverture-Compte/CMO-Demande-Ouverture-Compte.pdf"
+                                   target="_blank"
+                                   v-if="fields.agences === 'Agence CMO - Grenoble'"
+                            >
+                                <v-icon
+                                    color="#079e39"
+                                    class="pr-5"
+                                    large
+                                >
+                                    mdi-file-document
+                                </v-icon>
+                                Demande d'ouverture de compte CMO
+                            </v-btn>
+                            <v-btn color="light"
+                                   class="navigation"
+                                   href="/Ouverture-Compte/DMO-Demande-Ouverture-Compte.pdf"
+                                   target="_blank"
+                                   v-else-if="fields.agences === 'Agence DMO - Chambéry'"
+                            >
+                                <v-icon
+                                    color="#079e39"
+                                    class="pr-5"
+                                    large
+                                >
+                                    mdi-file-document
+                                </v-icon>
+                                Demande d'ouverture de compte DMO
+                            </v-btn>
+                        </p>
+                        <br>
+                        <p>Merci de compléter et signer le document, puis de nous
+                            retourner celui-ci scanné avec les pièces suivantes :</p>
+                        <ul>
+                            <li>Un extrait KBIS de moins de 3 mois ;</li>
+                            <li>Un relevé d'identité bancaire (RIB).</li>
+                        </ul>
+                        <p><strong>Sans l'intégralité des informations, votre demande ne pourras pas être traité par
+                            notre équipe administrative.</strong></p>
+                    </v-col>
+
+                    <v-col cols="12" md="12"
                            v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
                         <div class="form-group">
                             <label for="subject"><strong><i>Objet de la demande</i></strong></label>
@@ -178,11 +225,12 @@
                     </v-col>
                 </v-row>
 
-                <div class="form-group" v-show="fields.service==='Recrutement'">
-                        <label for="inputFileUpload"><strong><i>Télécharger votre CV (Max : 2 mo):</i></strong></label>
-                        <input type="file" name="filename" id="inputFileUpload"
-                               v-on:change="onFileChange"/>
-                        <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
+                <div class="form-group" v-show="(fields.service==='Recrutement'||fields.affirmation==='Demande d\'ouverture de compte')">
+                    <label for="inputFileUpload" v-show="fields.service==='Recrutement'"><strong><i>Télécharger votre CV (Max : 2 mo):</i></strong></label>
+                    <label for="inputFileUpload" v-show="fields.affirmation==='Demande d\'ouverture de compte'"><i>Télécharger vos documents dans un fichier unique (Max : 2 mo):</i></label>
+                    <input type="file" name="filename" id="inputFileUpload"
+                           v-on:change="onFileChange"/>
+                    <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
                     <div v-if="errors && errors.filename" class="red--text">{{ errors.filename[0] }}</div>
                 </div>
 
@@ -251,11 +299,14 @@
                     <!--                    </div>-->
                 </div>
 
-                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
+                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent
+                         type="info"> Le message a été
                     envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
                 </v-alert>
-                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent type="info">
-                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
+                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent
+                         type="info">
+                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre
+                    messagerie, vérifier vos spams.
                 </v-alert>
 
                 <v-btn color="#F04923" class="ma-6 button-contact" @click="reset">Effacer</v-btn>
@@ -324,7 +375,7 @@ export default {
     },
     methods: {
         onFileChange(e) {
-            if(e.target.files[0].size > 2097152){
+            if (e.target.files[0].size > 2097152) {
                 alert("Le fichier excède le poids max autorisé !");
                 document.getElementById('inputFileUpload').value = "";
             } else {
@@ -353,8 +404,7 @@ export default {
                     service.name === 'Recrutement'
                 )
                 return serviceList.map(element => element.name)
-            }
-            else {
+            } else {
                 return this.servicesContactsList.map(service => service.name)
             }
 
@@ -378,8 +428,7 @@ export default {
                 } else if (this.agenc === 'Groupe MO') {
                     return this.fields.agences = process.env.MIX_GROUPE
                 } else return this.fields.agences = process.env.MIX_GRENOBLE
-            }
-            else {
+            } else {
                 return this.fields.agences
             }
         },
