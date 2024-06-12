@@ -145,7 +145,7 @@
                         <p><strong>Avant de poursuivre le formulaire, téléchargé le document suivant :</strong>
                             <v-btn color="light"
                                    class="navigation"
-                                   href="/Ouverture-Compte/CMO.pdf"
+                                   href="/Ouverture-Compte/CMO-Demande-Ouverture-Compte.pdf"
                                    target="_blank"
                                    v-if="fields.agences === 'Agence CMO - Grenoble'"
                             >
@@ -160,7 +160,7 @@
                             </v-btn>
                             <v-btn color="light"
                                    class="navigation"
-                                   href="/Ouverture-Compte/DMO.pdf"
+                                   href="/Ouverture-Compte/DMO-Demande-Ouverture-Compte.pdf"
                                    target="_blank"
                                    v-else-if="fields.agences === 'Agence DMO - Chambéry'"
                             >
