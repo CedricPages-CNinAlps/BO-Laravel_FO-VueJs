@@ -322,7 +322,7 @@ table > tbody > tr > td > a > img {
 .top-button {
     border: solid 0.2rem;
     border-color: white !important;
-    margin-bottom: 50px;
+    /*margin-bottom: 50px;*/
 }
 
 a {
