@@ -30,7 +30,7 @@
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
 {{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}
     <script type="text/javascript"
-            src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js"></script>
+            src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.19.0/tarteaucitron.js"></script>
     <script type="text/javascript">
         tarteaucitron.init({
             "privacyUrl": "/conditions-generales-utilisation", /* Privacy policy url */
@@ -69,6 +69,8 @@
 
             "mandatory": true, /* Show a message about mandatory cookies */
         });
+        (tarteaucitron.job = tarteaucitron.job || []).push('calameo');
+        (tarteaucitron.job = tarteaucitron.job || []).push('calameolibrary');
         (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
         (tarteaucitron.job = tarteaucitron.job || []).push('dailymotion');
         @if( config('app.name') === 'Preprod Groupe MO')
