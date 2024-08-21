@@ -677,14 +677,15 @@
 </body>
 </html>
 {{--<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>--}}
-<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/6/tinymce.min.js"
-        referrerpolicy="origin">
-    // let scriptLoader = new tinymce.dom.ScriptLoader();
-    // scriptLoader.load('/js/tarteaucitron/tarteaucitron.js');
-    // scriptLoader.loadQueue(function () {
-    //     alert('All scripts are now loaded.');
-    // });
-</script>
+{{--<script src="https://cdn.tiny.cloud/1/xacentpr7k6ibg5v0stj7fgxd40v486a7llnrwbknp63fefz/tinymce/6/tinymce.min.js" referrerpolicy="origin">--}}
+{{--    // let scriptLoader = new tinymce.dom.ScriptLoader();--}}
+{{--    // scriptLoader.load('/js/tarteaucitron/tarteaucitron.js');--}}
+{{--    // scriptLoader.loadQueue(function () {--}}
+{{--    //     alert('All scripts are now loaded.');--}}
+{{--    // });--}}
+{{--</script>--}}
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7.3.0/tinymce.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tinymce@7.3.0/skins/ui/oxide/content.min.css">
 {{--<script src="https://scribens.fr/API/tinymce.plugin.js"></script>--}}
 
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
