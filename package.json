@@ -22,7 +22,7 @@
         "alpinejs": "^3.14.0",
         "autoprefixer": "^10.4.19",
         "axios": "^1.7.4",
-        "bootstrap": "^5.2.3",
+        "bootstrap": "^5.3.3",
         "browserslist": "4.23.0",
         "cross-env": "^7.0.3",
         "css-loader": "^6.11.0",
