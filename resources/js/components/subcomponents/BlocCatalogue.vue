@@ -8,28 +8,28 @@
                 <!--                        src="//v.calameo.com/?bkcode=007270896e9e389ff296d&amp;mode=mini&amp;showsharemenu=false&amp;clickto=embed"-->
                 <!--                        frameborder="0" scrolling="no" allowfullscreen="allowfullscreen"></iframe>-->
                 <!--                <iframe src="//v.calameo.com/library/?type=subscription&id=7337724&rows=1&sortBy=latestPublished&theme=any&bgColor=eef1f1&thumbSize=large&showTitle=false&showShadow=true&showGloss=true&showInfo=no&linkTo=view&linkTarget=_blank" width="60%" height="240" frameborder="0" allowfullscreen allowtransparency></iframe>-->
-                <p>Version iframe Calaméo library (OK)</p>
-                <p style="font-size: small;color: darkred">Début</p>
-                <iframe src="//v.calameo.com/library/?type=account&id=7270896&rows=1&sortBy=latestPublished&theme=any&bgColor=eef1f1&thumbSize=large&showTitle=false&showShadow=true&showGloss=true&showInfo=no&linkTo=view&linkTarget=_blank" width="60%" height="240" frameborder="0" allowfullscreen allowtransparency></iframe>
-                <p style="font-size: small;color: darkred">Fin</p>
-                <br>
-                <br>
-                <p>Version Tarteaucitron.io Calaméo library (Pas d'affichage)</p>
-                <p style="font-size: small;color: darkred">Début</p>
-                <div class="calameolibrary-canvas" data-id="7270896" width="60%" height="240"></div>
-                <p style="font-size: small;color: darkred">Fin</p>
-                <br>
-                <br>
-                <p>Version Tarteaucitron.io Calaméo classique (OK)</p>
-                <p style="font-size: small;color: darkred">Début</p>
+<!--                <p>Version iframe Calaméo library (OK)</p>-->
+<!--                <p style="font-size: small;color: darkred">Début</p>-->
+<!--                <iframe src="//v.calameo.com/library/?type=account&id=7270896&rows=1&sortBy=latestPublished&theme=any&bgColor=eef1f1&thumbSize=large&showTitle=false&showShadow=true&showGloss=true&showInfo=no&linkTo=view&linkTarget=_blank" width="60%" height="240" frameborder="0" allowfullscreen allowtransparency></iframe>-->
+<!--                <p style="font-size: small;color: darkred">Fin</p>-->
+<!--                <br>-->
+<!--                <br>-->
+<!--                <p>Version Tarteaucitron.io Calaméo library (Pas d'affichage)</p>-->
+<!--                <p style="font-size: small;color: darkred">Début</p>-->
+<!--                <div class="calameolibrary-canvas" data-id="7270896" width="60%" height="240"></div>-->
+<!--                <p style="font-size: small;color: darkred">Fin</p>-->
+<!--                <br>-->
+<!--                <br>-->
+<!--                <p>Version Tarteaucitron.io Calaméo classique (OK)</p>-->
+<!--                <p style="font-size: small;color: darkred">Début</p>-->
                 <div style="display: flex;flex-wrap: wrap;justify-content:center">
                     <div class="calameo-canvas" data-id="0072708960f21f64da085" width="auto" height="250"></div>
                     <div class="calameo-canvas" data-id="007270896b42fa781ccc8" width="auto" height="250"></div>
                     <div class="calameo-canvas" data-id="007270896e9e389ff296d" width="auto" height="250"></div>
                 </div>
-                <p style="font-size: small;color: darkred">Fin</p>
-                <br>
-                <br>
+<!--                <p style="font-size: small;color: darkred">Fin</p>-->
+<!--                <br>-->
+<!--                <br>-->
                 <i style="font-size: small !important;">Cliquer pour en lire plus</i>
             </div>
         </v-container>
