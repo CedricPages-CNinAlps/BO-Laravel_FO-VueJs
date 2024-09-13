@@ -53,7 +53,7 @@
         "vuetify": "^2.6.14",
         "vuetify-loader": "^1.9.2",
         "vuex": "^3.6.2",
-        "webpack": "^5.94.0",
+        "webpack": "^5.77.0",
         "webpack-cli": "^4.10.0"
     },
     "devDependencies": {
