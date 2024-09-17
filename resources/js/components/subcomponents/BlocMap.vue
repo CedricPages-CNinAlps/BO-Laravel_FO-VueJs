@@ -6,7 +6,7 @@
             <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]" itemscope itemtype="https://schema.org/LocalBusiness">
                 <LTooltip itemprop="name">{{ agency.name }}</LTooltip>
                 <LPopup>
-                    <div class="adresse">
+                    <div class="adresse" v-if="agency.address !== ''">
                         <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
                         <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
                             <span itemprop="streetAddress">{{ agency.address }}, </span>
@@ -29,6 +29,25 @@
                         </v-card-actions>
                         <div class="logos">
                             <v-row class="rowLogo" style="height: 80px;">
+                                <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.svg"
+                                       alt="Groupe MO Logo" itemprop="logo" style="margin-right: 10px"></v-img>
+                                    <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
+                                       :alt="agency.alt" itemprop="logo"></v-img>
+                            </v-row>
+                        </div>
+                    </div>
+                    <div class="adresse" v-else>
+                        <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
+                        <v-card-actions class="button-contact">
+                            <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr">
+                                <v-btn class="btn-contact" color="#079e39"
+                                       text rounded elevation="1" target="_blank"
+                                >Commander sur le MO Shop
+                                </v-btn>
+                            </a>
+                        </v-card-actions>
+                        <div class="logos">
+                            <v-row class="rowLogo" style="height: 80px; margin: unset">
                                 <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.svg"
                                        alt="Groupe MO Logo" itemprop="logo" style="margin-right: 10px"></v-img>
                                     <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
