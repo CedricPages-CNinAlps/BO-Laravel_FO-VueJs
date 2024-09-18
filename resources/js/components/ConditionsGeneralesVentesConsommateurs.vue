@@ -2,18 +2,9 @@
     <div class="CGV-Consommateurs">
         <h2 style="text-align: center !important;">Conditions générales de ventes aux consommateurs non professionnels</h2>
         <p style="text-align: center !important;">En vigueur au 1er janvier 2024</p>
-        <v-btn style="margin-top: 20px"
-               download
-            color="light"
-            href="/cgv/CGV-consommateurs-non-professionnels.pdf"
-            target="_blank"
-        >
-            <v-icon
-                right
-                href="/cgv/CGV-entre-professionnels.pdf"
-                color="#079e39"
-                class="pr-5"
-            >
+        <v-btn style="margin-top: 20px" download color="light"
+            href="/cgv/CGV-consommateurs-non-professionnels.pdf">
+            <v-icon right color="#079e39">
                 mdi-download
             </v-icon>
             Télécharger
