@@ -1,7 +1,23 @@
 <template>
-    <div class="CGU-Consommateurs">
+    <div class="CGV-Consommateurs">
         <h2 style="text-align: center !important;">Conditions générales de ventes aux consommateurs non professionnels</h2>
         <p style="text-align: center !important;">En vigueur au 1er janvier 2024</p>
+        <v-btn style="margin-top: 20px"
+               download
+            color="light"
+            href="/cgv/CGV-consommateurs-non-professionnels.pdf"
+            target="_blank"
+        >
+            <v-icon
+                right
+                href="/cgv/CGV-entre-professionnels.pdf"
+                color="#079e39"
+                class="pr-5"
+            >
+                mdi-download
+            </v-icon>
+            Télécharger
+        </v-btn>
         <v-container>
             <v-card class="my-6" v-for="(article, index) in cgu" :key="index" elevation="8">
                 <v-card-subtitle style="font-size: medium;"><strong>{{ article.subtitle }}</strong></v-card-subtitle>
@@ -190,7 +206,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.CGU {
+.CGV-Consommateurs {
     padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 </style>

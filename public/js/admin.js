@@ -4560,7 +4560,7 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("div", {
-    staticClass: "CGU-Consommateurs"
+    staticClass: "CGV-Consommateurs"
   }, [_c("h2", {
     staticStyle: {
       "text-align": "center !important"
@@ -4569,7 +4569,24 @@ var render = function render() {
     staticStyle: {
       "text-align": "center !important"
     }
-  }, [_vm._v("En vigueur au 1er janvier 2024")]), _vm._v(" "), _c("v-container", _vm._l(_vm.cgu, function (article, index) {
+  }, [_vm._v("En vigueur au 1er janvier 2024")]), _vm._v(" "), _c("v-btn", {
+    staticStyle: {
+      "margin-top": "20px"
+    },
+    attrs: {
+      download: "",
+      color: "light",
+      href: "/cgv/CGV-consommateurs-non-professionnels.pdf",
+      target: "_blank"
+    }
+  }, [_c("v-icon", {
+    staticClass: "pr-5",
+    attrs: {
+      right: "",
+      href: "/cgv/CGV-entre-professionnels.pdf",
+      color: "#079e39"
+    }
+  }, [_vm._v("\n            mdi-download\n        ")]), _vm._v("\n        Télécharger\n    ")], 1), _vm._v(" "), _c("v-container", _vm._l(_vm.cgu, function (article, index) {
     return _c("v-card", {
       key: index,
       staticClass: "my-6",
@@ -4612,7 +4629,7 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("div", {
-    staticClass: "CGU-Professionnels"
+    staticClass: "CGV-Professionnels"
   }, [_c("h2", {
     staticStyle: {
       "text-align": "center !important"
@@ -4621,7 +4638,24 @@ var render = function render() {
     staticStyle: {
       "text-align": "center !important"
     }
-  }, [_vm._v("En vigueur au 1er janvier 2024")]), _vm._v(" "), _c("v-container", _vm._l(_vm.cgu, function (article, index) {
+  }, [_vm._v("En vigueur au 1er janvier 2024")]), _vm._v(" "), _c("v-btn", {
+    staticStyle: {
+      "margin-top": "20px"
+    },
+    attrs: {
+      download: "",
+      color: "light",
+      href: "/cgv/CGV-entre-professionnels.pdf",
+      target: "_blank"
+    }
+  }, [_c("v-icon", {
+    staticClass: "pr-5",
+    attrs: {
+      right: "",
+      href: "/cgv/CGV-entre-professionnels.pdf",
+      color: "#079e39"
+    }
+  }, [_vm._v("\n            mdi-download\n        ")]), _vm._v("\n        Télécharger\n    ")], 1), _vm._v(" "), _c("v-container", _vm._l(_vm.cgu, function (article, index) {
     return _c("v-card", {
       key: index,
       staticClass: "my-6",
@@ -14239,7 +14273,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".CGU[data-v-0c96db68] {\n  padding-bottom: 40px;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/ConditionsGeneralesVentesConsommateurs.vue"],"names":[],"mappings":"AACA;EACI,oBAAA;AAAJ","sourcesContent":["\r\n.CGU {\r\n    padding-bottom: 40px;\r\n}\r\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".CGV-Consommateurs[data-v-0c96db68] {\n  padding-bottom: 40px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/ConditionsGeneralesVentesConsommateurs.vue"],"names":[],"mappings":"AACA;EACI,oBAAA;EACA,aAAA;EACA,sBAAA;EACA,mBAAA;AAAJ","sourcesContent":["\r\n.CGV-Consommateurs {\r\n    padding-bottom: 40px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n}\r\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -14266,7 +14300,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_laravel_mix_node_modules_css_loader_dist_runtime_cssWithMappingToString_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, ".CGU[data-v-117ba780] {\n  padding-bottom: 40px;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/ConditionsGeneralesVentesProfessionnels.vue"],"names":[],"mappings":"AACA;EACI,oBAAA;AAAJ","sourcesContent":["\r\n.CGU {\r\n    padding-bottom: 40px;\r\n}\r\n"],"sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, ".CGV-Professionnels[data-v-117ba780] {\n  padding-bottom: 40px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}", "",{"version":3,"sources":["webpack://./resources/js/components/ConditionsGeneralesVentesProfessionnels.vue"],"names":[],"mappings":"AACA;EACI,oBAAA;EACA,aAAA;EACA,sBAAA;EACA,mBAAA;AAAJ","sourcesContent":["\r\n.CGV-Professionnels {\r\n    padding-bottom: 40px;\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n}\r\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
