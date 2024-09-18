@@ -4,8 +4,8 @@
         <p style="text-align: center !important;">En vigueur au 01/03/2022</p>
         <v-container>
             <v-card class="my-6" v-for="(article, index) in cgu" :key="index" elevation="8">
-                <v-card-subtitle>{{ article.subtitle }}</v-card-subtitle>
-                <v-card-text v-html="article.text"/>
+                <v-card-subtitle style="font-size: medium;"><strong>{{ article.subtitle }}</strong></v-card-subtitle>
+                <v-card-text v-html="article.text" style="text-align: justify"/>
             </v-card>
         </v-container>
     </div>
