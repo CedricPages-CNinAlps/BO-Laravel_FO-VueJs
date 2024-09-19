@@ -1,31 +1,39 @@
 <template>
     <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="agency-bloc-detail" elevation="8"
             :id="agencyName">
+        <span v-if="agencyAddress !== ''">
         <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}" itemprop="contactPoint">
             <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
                    itemprop="logo"></v-img>
         </router-link>
+            </span>
+        <span v-else>
+        <a class="detail" itemprop="contactPoint" href="https://shop.groupe-mo.fr" target="_blank">
+            <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
+                   itemprop="logo"></v-img>
+        </a>
+            </span>
 
         <v-card-title class="name-agency-detail">
             <h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
         </v-card-title>
-<!--        <v-card-text class="body-1 grey&#45;&#45;text text&#45;&#45;darken-1 agency-detail" itemprop="address" itemscope-->
-<!--                     itemtype="https://schema.org/PostalAddress" v-show="agencyAddress !== ''">-->
-<!--            <span itemprop="streetAddress">{{ agencyAddress }}</span>-->
-<!--            <span itemprop="postalCode">{{ agencyZip }}</span>-->
-<!--            <span itemprop="addressLocality">{{ agencyCity }}</span>-->
-<!--            <span>{{ agencyCountry }}</span>-->
-<!--            <br/>-->
-<!--            <address>-->
-<!--                Tél. <a :href="'tel:' + agencyTel"><span itemprop="telephone">{{ agencyTel }}</span></a>-->
-<!--            </address>-->
-<!--        </v-card-text>-->
+        <!--        <v-card-text class="body-1 grey&#45;&#45;text text&#45;&#45;darken-1 agency-detail" itemprop="address" itemscope-->
+        <!--                     itemtype="https://schema.org/PostalAddress" v-show="agencyAddress !== ''">-->
+        <!--            <span itemprop="streetAddress">{{ agencyAddress }}</span>-->
+        <!--            <span itemprop="postalCode">{{ agencyZip }}</span>-->
+        <!--            <span itemprop="addressLocality">{{ agencyCity }}</span>-->
+        <!--            <span>{{ agencyCountry }}</span>-->
+        <!--            <br/>-->
+        <!--            <address>-->
+        <!--                Tél. <a :href="'tel:' + agencyTel"><span itemprop="telephone">{{ agencyTel }}</span></a>-->
+        <!--            </address>-->
+        <!--        </v-card-text>-->
 
-<!--        <v-divider></v-divider>-->
+        <!--        <v-divider></v-divider>-->
 
-        <div class="hors-shop" v-if="agencyHoursWeek !== ''">
+        <div class="hors-shop" v-if="agencyAddress !== ''">
             <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope
-                         itemtype="https://schema.org/PostalAddress" v-show="agencyAddress !== ''">
+                         itemtype="https://schema.org/PostalAddress">
                 <span itemprop="streetAddress">{{ agencyAddress }}</span>
                 <span itemprop="postalCode">{{ agencyZip }}</span>
                 <span itemprop="addressLocality">{{ agencyCity }}</span>
@@ -97,9 +105,9 @@
 
         <div class="shop" v-else>
             <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr" target="_blank">
-                    <div title="Vue et lien vers le e-commerce MO-Shop propulsé par le Groupe MO"
-                        style="height:265px; background-image: url('/images/import/Screenshot-MO-Shop.jpg'); background-size: cover; background-position: top;">
-                    </div>
+                <div title="Vue et lien vers le e-commerce MO-Shop propulsé par le Groupe MO"
+                     style="height:265px; background-image: url('/images/import/Screenshot-MO-Shop.jpg'); background-size: cover; background-position: top;">
+                </div>
             </a>
 
             <v-divider></v-divider>
