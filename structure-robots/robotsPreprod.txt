@@ -7,3 +7,6 @@ Disallow: https://www.preprod.groupe-mo.fr/*
 Disallow: https://www.preprod.groupe-mo.fr/bo-groupe-mo/*
 Disallow: https://www.preprod.groupe-mo.fr/data/*
 Disallow: https://www.preprod.groupe-mo.fr/login
+Disallow: https://www.preprod.groupe-mo.fr/conditions-generales-utilisation
+Disallow: https://www.preprod.groupe-mo.fr/conditions-generales-ventes-professionnels
+Disallow: https://www.preprod.groupe-mo.fr/conditions-generales-ventes-consommateurs
