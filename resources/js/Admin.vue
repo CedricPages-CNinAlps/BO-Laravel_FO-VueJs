@@ -228,7 +228,7 @@ export default {
     -moz-user-select: none; /* Firefox */
     -ms-user-select: none; /* Internet Explorer/Edge */
     user-select: none; /* Standard */
-}
+ }
 
 #app > div.v-application--wrap > div.header > iframe > body > div > div.shelves-inner {
     display: flex !important;

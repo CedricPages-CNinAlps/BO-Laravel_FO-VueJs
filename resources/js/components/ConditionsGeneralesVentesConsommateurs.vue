@@ -161,14 +161,14 @@ export default {
             },
             {
                 subtitle: 'ARTICLE 12 : Résolution du contrat',
-                text: "<strong><u>13.1 – Résolution pour imprévision</u></strong><br>\n" +
+                text: "<strong><u>12.1 – Résolution pour imprévision</u></strong><br>\n" +
                     "La résolution pour l'impossibilité de l'exécution d'une obligation devenue excessivement onéreuse ne pourra, nonobstant la clause « Résolution pour manquement d'une partie à ses obligations » figurant ci-après, intervenir que trente (30) jours calendaires après la réception d'une mise en demeure déclarant l’intention d’appliquer la présente clause, notifiée par lettre recommandée avec demande d'avis de réception.<br><br>\n" +
-                    "<strong><u>13.2 – Résolution pour manquement d’une partie à ses obligations</u></strong><br>\n" +
+                    "<strong><u>12.2 – Résolution pour manquement d’une partie à ses obligations</u></strong><br>\n" +
                     "En cas de non-respect par l'une ou l'autre des parties des obligations résultant des présentes CGV <i>(ex : non-paiement à l’échéance des Produits commandés par le Client)</i> le contrat pourra être résolu au gré de la partie lésée.<br>\n" +
                     "Il est expressément entendu que cette résolution pour manquement d'une partie à ses obligations aura lieu de plein droit trente (30) jours calendaires après la réception d'une mise en demeure de s'exécuter, restée, en tout ou partie, sans effet. La mise en demeure pourra être notifiée par lettre recommandée avec demande d'avis de réception. Cette mise en demeure devra mentionner l'intention d'appliquer la présente clause.<br><br>\n" +
-                    "<strong><u>13.3 – Résolution pour inexécution d’une obligation suffisamment grave</u></strong><br>\n" +
+                    "<strong><u>12.3 – Résolution pour inexécution d’une obligation suffisamment grave</u></strong><br>\n" +
                     "La Partie victime de la défaillance pourra, nonobstant la clause « Résolution pour manquement d'une partie à ses obligations » figurant ci-après, en cas d'inexécution suffisamment grave de l'une quelconque des obligations incombant à l'autre partie, notifier par lettre recommandée avec demande d’avis de réception à la partie Défaillante, la résolution fautive des présentes, trente (30) jours calendaires après la réception d'une mise en demeure de s'exécuter restée infructueuse, et ce en application des dispositions de <a target='_blank' href='https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041482'>l'article 1224 du Code civil</a>.<br><br>\n" +
-                    "<strong><u>13.4 – Résolution pour force majeure</u></strong><br>\n" +
+                    "<strong><u>12.4 – Résolution pour force majeure</u></strong><br>\n" +
                     "La résolution de plein droit pour force majeure, ne pourra, nonobstant la clause « Résolution pour manquement d'une partie à ses obligations » figurant ci-après, avoir lieu que soixante (60) jours calendaires après la réception d'une mise en demeure notifiée par lettre recommandée avec demande d'avis de réception.\n"
             },
             {
@@ -177,8 +177,8 @@ export default {
             },
             {
                 subtitle: 'ARTICLE 14 : Droit applicable – Compétence territoriale en cas de litiges',
-                text: "<strong>15.1</strong> - Les présentes CGV et les opérations qui en découlent sont régies par le droit français.<br><br>\n" +
-                    "<strong>15.2</strong> - TOUS LES LITIGES AUXQUELS LES OPERATIONS D'ACHAT ET DE VENTE CONCLUES EN APPLICATION DES PRESENTES CGV POURRAIENT DONNER LIEU, CONCERNANT TANT LEUR VALIDITE, LEUR INTERPRETATION, LEUR EXECUTION, LEUR RESILIATION, LEURS CONSEQUENCES ET LEURS SUITES ET QUI N'AURAIENT PAS PU ETRE RESOLUS A L'AMIABLE ENTRE LE VENDEUR ET LE CLIENT, SERONT SOUMIS AUX TRIBUNAUX COMPETENTS DANS LES CONDITIONS DE DROIT COMMUN.<br><br>\n" +
+                text: "<strong>14.1</strong> - Les présentes CGV et les opérations qui en découlent sont régies par le droit français.<br><br>\n" +
+                    "<strong>14.2</strong> - TOUS LES LITIGES AUXQUELS LES OPERATIONS D'ACHAT ET DE VENTE CONCLUES EN APPLICATION DES PRESENTES CGV POURRAIENT DONNER LIEU, CONCERNANT TANT LEUR VALIDITE, LEUR INTERPRETATION, LEUR EXECUTION, LEUR RESILIATION, LEURS CONSEQUENCES ET LEURS SUITES ET QUI N'AURAIENT PAS PU ETRE RESOLUS A L'AMIABLE ENTRE LE VENDEUR ET LE CLIENT, SERONT SOUMIS AUX TRIBUNAUX COMPETENTS DANS LES CONDITIONS DE DROIT COMMUN.<br><br>\n" +
                     "Si le litige doit être porté devant les tribunaux, il est rappelé qu'en application de <a target='_blank' href='https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020625546'>l'article L. 141-5 du Code de la consommation</a> : <i>« le consommateur peut saisir à son choix, outre l'une des juridictions territorialement compétentes en vertu du code de la procédure civile, la juridiction du lieu où il demeurait au moment de la conclusion du contrat ou de la survenance du fait dommageable »</i>. Il est également rappelé que, conformément à l'article 14 du Règlement (UE) n°524/2013, la Commission Européenne a mis en place une plateforme de Règlement en Ligne des Litiges, facilitant le règlement indépendant par voie extrajudiciaire des litiges en ligne entre consommateurs et professionnels de l'Union européenne\n"
             },
             {
