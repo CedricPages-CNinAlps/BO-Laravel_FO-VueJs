@@ -223,12 +223,19 @@ export default {
     }
 }
 
+* {
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Standard */
+ }
+
 #app > div.v-application--wrap > div.header > iframe > body > div > div.shelves-inner {
     display: flex !important;
     justify-content: center !important;
 }
 
-#app > div.v-application--wrap > div.header > iframe > body > div > div.branding{
+#app > div.v-application--wrap > div.header > iframe > body > div > div.branding {
     display: none;
 }
 
@@ -239,8 +246,8 @@ export default {
     align-items: center !important;
 }
 
-#recrutment > div > div.section-recrutment > div > div > p > p{
- font-size: medium !important;
+#recrutment > div > div.section-recrutment > div > div > p > p {
+    font-size: medium !important;
 }
 
 .vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content {
@@ -293,7 +300,7 @@ table > tbody > tr > td > img {
     pointer-events: none
 }
 
-.calameoCalatolgue{
+.calameoCalatolgue {
     width: 1000px;
     height: 550px;
 }
@@ -322,7 +329,7 @@ table > tbody > tr > td > a > img {
 .top-button {
     border: solid 0.2rem;
     border-color: white !important;
-    margin-bottom: 50px;
+    /*margin-bottom: 50px;*/
 }
 
 a {
@@ -392,6 +399,7 @@ h3 {
     color: white !important;
     background-color: #079e39 !important;
 }
+
 //div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
 //    color: white;
 //}
@@ -410,7 +418,7 @@ h3 {
         line-height: 4.5rem !important;
     }
 
-    .calameoCalatolgue{
+    .calameoCalatolgue {
         width: 560px;
         height: 350px;
     }
@@ -536,7 +544,7 @@ h3 {
         background-color: white;
     }
 
-    .calameoCalatolgue{
+    .calameoCalatolgue {
         width: 300px;
         height: 194px;
     }

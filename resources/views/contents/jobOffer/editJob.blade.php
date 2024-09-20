@@ -49,14 +49,10 @@
                                     {{--                                    @if($editJob['agency'] === 'Agence DMO')--}}
                                     {{--                                        Agence DMO--}}
                                     {{--                                    @endif--}}
-                                    {{--                                    @if($editJob['agency'] === 'Agence EMO')--}}
-                                    {{--                                        Agence EMO--}}
-                                    {{--                                    @endif--}}
                                 </option>
                                 <option value="Groupe MO">Groupe MO</option>
                                 <option value="Agence CMO">Agence CMO</option>
                                 <option value="Agence DMO">Agence DMO</option>
-                                <option value="Agence EMO">Agence EMO</option>
                             </select>
                         </div>
 

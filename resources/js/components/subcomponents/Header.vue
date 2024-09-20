@@ -56,7 +56,7 @@
                     </v-btn>
                     <v-btn v-else color="light"
                            class="navigation"
-                           href="https://www.preprod-shop.groupe-mo.fr"
+                           :href="witchShop"
                            target="_blank"
                     >
                         <v-icon
@@ -111,7 +111,7 @@
                                    v-else
                                    color="light"
                                    @click.native="drawer = !drawer"
-                                   href="https://www.preprod-shop.groupe-mo.fr"
+                                   :href="witchShop"
                                    target="_blank"
                                    >
                                 <v-icon
@@ -145,6 +145,8 @@ export default {
     components: {SectionBanner, SearchModule},
     data: () => ({
         preprod: process.env.MIX_APP_URL,
+        shop: "https://shop.groupe-mo.fr",
+        preshop: "https://preprod-shop.groupe-mo.fr",
         drawer: false,
         scope: '',
         icons: {
@@ -172,6 +174,9 @@ export default {
             return this.ongletsList.filter(product => {
                 return this.productsList.length != null ? this.ongletsList : product
             })
+        },
+        witchShop() {
+            return this.preprod === 'https://www.preprod.groupe-mo.fr' ? this.preshop : this.shop
         }
     },
     // filters: {

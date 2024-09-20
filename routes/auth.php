@@ -26,6 +26,13 @@ Route::get('login', [AuthenticatedSessionController::class, 'create'])
 Route::post('login', [AuthenticatedSessionController::class, 'store'])
     ->middleware('guest');
 
+//Route::get('bo-groupe-mo', [AuthenticatedSessionController::class, 'create'])
+//    ->middleware('guest')
+//    ->name('login');
+//
+//Route::post('bo-groupe-mo', [AuthenticatedSessionController::class, 'store'])
+//    ->middleware('guest');
+
 Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
     ->middleware('guest')
     ->name('password.request');

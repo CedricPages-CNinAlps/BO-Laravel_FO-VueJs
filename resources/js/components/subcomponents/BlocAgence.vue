@@ -1,22 +1,39 @@
 <template>
     <v-hover v-slot="{ hover }">
-        <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
+        <v-card v-if="agencyName !== 'MO Shop'" itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
             <v-img class="white--text align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img>
             <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
             </v-card-title>
             <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="body-1 grey--text text--darken-1 text-center"><span
                 itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
             <v-fade-transition>
-                <router-link class="detail" to="/agences" itemprop="url" @click.native="$jump(agencyName)">
+                <router-link class="detail" to="/agences" itemprop="url" @click="$jump(agencyName)">
                     <v-overlay
                         v-if="hover"
                         absolute
                         color="#036358"
                     >
                         <v-btn color="#079e39">Voir plus</v-btn>
-<!--                        <v-btn small color="#079e39">Voir plus</v-btn>-->
                     </v-overlay>
                 </router-link>
+            </v-fade-transition>
+        </v-card>
+        <v-card v-else itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
+            <v-img class="white--text align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img>
+            <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
+            </v-card-title>
+            <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="body-1 grey--text text--darken-1 text-center"><span
+                itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
+            <v-fade-transition>
+                <a class="detail" href="https://shop.groupe-mo.fr" target="_blank" itemprop="url" @click="$jump(agencyName)">
+                    <v-overlay
+                        v-if="hover"
+                        absolute
+                        color="#036358"
+                    >
+                        <v-btn color="#079e39">Commander en ligne</v-btn>
+                    </v-overlay>
+                </a>
             </v-fade-transition>
         </v-card>
     </v-hover>

@@ -3,10 +3,11 @@
         <LMap :zoom="zoom" :center="center" :options="{scrollWheelZoom: false}">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
-            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]" itemscope itemtype="https://schema.org/LocalBusiness">
+            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]"
+                     itemscope itemtype="https://schema.org/LocalBusiness">
                 <LTooltip itemprop="name">{{ agency.name }}</LTooltip>
                 <LPopup>
-                    <div class="adresse">
+                    <div class="adresse" v-if="agency.address !== ''">
                         <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
                         <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
                             <span itemprop="streetAddress">{{ agency.address }}, </span>
@@ -21,19 +22,43 @@
                             <!--                            Mail. <a :href="'mailto:' + agency.mail"><span itemprop="email">{{ agency.mail }}</span></a>-->
                         </address>
                         <v-card-actions class="button-contact" itemprop="contactPoint">
-                            <router-link class="detail" :to="{name: 'contact', params: {agenc: agency.name}}" @click.native="$scrollToTop">
+                            <router-link class="detail" :to="{name: 'contact', params: {agenc: agency.name}}"
+                                         @click.native="$scrollToTop">
                                 <v-btn class="btn-contact" color="#079e39" text rounded elevation="1">
                                     Nous contacter
-                                </v-btn><br><br>
+                                </v-btn>
+                                <br><br>
                             </router-link>
                         </v-card-actions>
                         <div class="logos">
                             <v-row class="rowLogo" style="height: 80px;">
+                                <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
+                                       :alt="agency.alt" itemprop="logo" style="margin-right: 10px"></v-img>
                                 <v-img class="white--text align-end" max-width="80px" src="/assets/logos/Groupe_MO.svg"
-                                       alt="Groupe MO Logo" itemprop="logo" style="margin-right: 10px"></v-img>
-                                    <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
-                                       :alt="agency.alt" itemprop="logo"></v-img>
+                                       alt="Groupe MO Logo" itemprop="logo"></v-img>
                             </v-row>
+                        </div>
+                    </div>
+                    <div class="adresse" v-else>
+                        <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
+                        <v-card-actions class="button-contact">
+                            <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr">
+                                <v-btn class="btn-contact" color="#079e39"
+                                       text rounded elevation="1" target="_blank"
+                                >Commander sur le MO Shop
+                                </v-btn>
+                            </a>
+                        </v-card-actions>
+                        <div class="logos">
+                            <a href="https://shop.groupe-mo.fr" target="_blank">
+                                <v-row class="rowLogo" style="height: 80px; margin: unset">
+                                    <v-img class="white--text align-end" height="80px" width="150px" :src="agency.logo"
+                                           :alt="agency.alt" itemprop="logo" style="margin-right: 10px"></v-img>
+                                    <v-img class="white--text align-end" max-width="80px"
+                                           src="/assets/logos/Groupe_MO.svg"
+                                           alt="Groupe MO Logo" itemprop="logo"></v-img>
+                                </v-row>
+                            </a>
                         </div>
                     </div>
                 </LPopup>
@@ -43,9 +68,9 @@
                 :key="chantier.id"
                 :lat-lng="[chantier.latitude, chantier.longitude]"
                 :radius="circle.radius"
-                :color="chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : chantier.agence === 'EMO' ? circle.colorEMO : circle.colorMO"
+                :color="chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : circle.colorMO"
                 :fillColor="
-                    chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : chantier.agence === 'EMO' ? circle.colorEMO : circle.colorMO
+                    chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : circle.colorMO
                 "
                 :fillOpacity="1"
             >
@@ -82,7 +107,6 @@ export default {
             bounds: null,
             circle: {
                 radius: 2,
-                colorEMO: '#e63b11',
                 colorCMO: '#ffd51a',
                 colorDMO: '#dc9f2a',
                 colorMO: '#079e39',
@@ -96,23 +120,25 @@ export default {
 .vue2leaflet-map {
     cursor: zoom-in;
 }
-.adresse{
+
+.adresse {
     display: flex;
     flex-direction: column;
     align-content: center;
     align-items: center;
 }
-.button-contact{
+
+.button-contact {
     display: flex;
     justify-content: center;
     padding-top: 20px;
 }
 
-.logos{
+.logos {
     padding-bottom: 20px;
 }
 
-.rowLogo{
+.rowLogo {
     height: 80px;
     flex-direction: column;
     align-content: center;

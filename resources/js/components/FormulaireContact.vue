@@ -7,7 +7,7 @@
 
             <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
                     enctype='multipart/form-data'>
-                <p class="display-1 sous-titre">Informations générales</p>
+                <p id="contact" class="display-1 sous-titre">Informations générales</p>
 
                 <div class="form-group" itemprop="name">
                     <label for="company"><strong><i>Société</i></strong></label>
@@ -116,10 +116,12 @@
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences"><strong><i>Qui voulez-vous contacter ?</i></strong></label>
-                            <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')" name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
+                            <v-autocomplete v-if="($route.params.agenc != null) || (fields.service === 'Recrutement')"
+                                            name="agences" id="agences" v-model="fields.agences" :items="agencesBis"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
-                            <v-autocomplete v-else-if="this.$route.params.obj != null || fields.service != null" name="agences" id="agences" v-model="fields.agences" :items="agencesTer"
+                            <v-autocomplete v-else-if="this.$route.params.obj != null || fields.service != null"
+                                            name="agences" id="agences" v-model="fields.agences" :items="agencesTer"
                                             :rules="selectRules" :value="autocompleteAgency()" clearable required solo
                                             color="green darken-3"></v-autocomplete>
                             <v-autocomplete v-else name="agences" id="agences" v-model="fields.agences" :items="agences"
@@ -158,6 +160,51 @@
                     </v-col>
 
                     <v-col cols="12" md="12"
+                           v-if="(fields.affirmation === 'Demande d\'ouverture de compte' && fields.service === 'Administration')">
+                        <p><strong>Avant de poursuivre le formulaire, téléchargé le document suivant :</strong>
+                            <v-btn color="light"
+                                   class="navigation"
+                                   href="/Ouverture-Compte/CMO-Demande-Ouverture-Compte.pdf"
+                                   target="_blank"
+                                   v-if="fields.agences === 'Agence CMO - Grenoble'"
+                            >
+                                <v-icon
+                                    color="#079e39"
+                                    class="pr-5"
+                                    large
+                                >
+                                    mdi-file-document
+                                </v-icon>
+                                Demande d'ouverture de compte CMO
+                            </v-btn>
+                            <v-btn color="light"
+                                   class="navigation"
+                                   href="/Ouverture-Compte/DMO-Demande-Ouverture-Compte.pdf"
+                                   target="_blank"
+                                   v-else-if="fields.agences === 'Agence DMO - Chambéry'"
+                            >
+                                <v-icon
+                                    color="#079e39"
+                                    class="pr-5"
+                                    large
+                                >
+                                    mdi-file-document
+                                </v-icon>
+                                Demande d'ouverture de compte DMO
+                            </v-btn>
+                        </p>
+                        <br>
+                        <p>Merci de compléter et signer le document, puis de nous
+                            retourner celui-ci scanné avec les pièces suivantes :</p>
+                        <ul>
+                            <li>Un extrait KBIS de moins de 3 mois ;</li>
+                            <li>Un relevé d'identité bancaire (RIB).</li>
+                        </ul>
+                        <p><strong>Sans l'intégralité des informations, votre demande ne pourras pas être traité par
+                            notre équipe administrative.</strong></p>
+                    </v-col>
+
+                    <v-col cols="12" md="12"
                            v-show="(fields.affirmation==='Autres demandes')||(fields.agences===serviceWeb)||(fields.service==='Recrutement')">
                         <div class="form-group">
                             <label for="subject"><strong><i>Objet de la demande</i></strong></label>
@@ -178,11 +225,12 @@
                     </v-col>
                 </v-row>
 
-                <div class="form-group" v-show="fields.service==='Recrutement'">
-                        <label for="inputFileUpload"><strong><i>Télécharger votre CV (Max : 2 mo):</i></strong></label>
-                        <input type="file" name="filename" id="inputFileUpload"
-                               v-on:change="onFileChange"/>
-                        <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
+                <div class="form-group" v-show="(fields.service==='Recrutement'||fields.affirmation==='Demande d\'ouverture de compte')">
+                    <label for="inputFileUpload" v-show="fields.service==='Recrutement'"><strong><i>Télécharger votre CV (Max : 2 mo):</i></strong></label>
+                    <label for="inputFileUpload" v-show="fields.affirmation==='Demande d\'ouverture de compte'"><i>Télécharger vos documents dans un fichier unique (Max : 2 mo):</i></label>
+                    <input type="file" name="filename" id="inputFileUpload"
+                           v-on:change="onFileChange"/>
+                    <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
                     <div v-if="errors && errors.filename" class="red--text">{{ errors.filename[0] }}</div>
                 </div>
 
@@ -251,11 +299,14 @@
                     <!--                    </div>-->
                 </div>
 
-                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent type="info"> Le message a été
+                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent
+                         type="info"> Le message a été
                     envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
                 </v-alert>
-                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent type="info">
-                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
+                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent
+                         type="info">
+                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre
+                    messagerie, vérifier vos spams.
                 </v-alert>
 
                 <v-btn color="#F04923" class="ma-6 button-contact" @click="reset">Effacer</v-btn>
@@ -324,7 +375,7 @@ export default {
     },
     methods: {
         onFileChange(e) {
-            if(e.target.files[0].size > 2097152){
+            if (e.target.files[0].size > 2097152) {
                 alert("Le fichier excède le poids max autorisé !");
                 document.getElementById('inputFileUpload').value = "";
             } else {
@@ -353,8 +404,7 @@ export default {
                     service.name === 'Recrutement'
                 )
                 return serviceList.map(element => element.name)
-            }
-            else {
+            } else {
                 return this.servicesContactsList.map(service => service.name)
             }
 
@@ -375,13 +425,10 @@ export default {
                     return this.fields.agences = process.env.MIX_GRENOBLE
                 } else if (this.agenc === 'Agence DMO') {
                     return this.fields.agences = process.env.MIX_CHAMBERY
-                } else if (this.agenc === 'Agence EMO') {
-                    return this.fields.agences = process.env.MIX_NORD_ISERE
                 } else if (this.agenc === 'Groupe MO') {
                     return this.fields.agences = process.env.MIX_GROUPE
                 } else return this.fields.agences = process.env.MIX_GRENOBLE
-            }
-            else {
+            } else {
                 return this.fields.agences
             }
         },
@@ -410,9 +457,10 @@ export default {
             document.title = 'Preprod Groupe MO - Nous contacter'
         }
         // document.title = 'Groupe MO - Nous contacter'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO EMO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO EMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter agence EMO, Contacter CMO, Contacter DMO, Contacter EMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter agence EMO Sainte-Blandine 38110, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000, Contacter EMO Sainte-Blandine 38110')
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter CMO, Contacter DMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000')
+        window.scrollTo(0, document.getElementById('#contact'))
     }
 }
 </script>

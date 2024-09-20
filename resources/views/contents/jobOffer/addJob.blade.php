@@ -33,7 +33,6 @@
                                 <option value="Groupe MO">Groupe MO</option>
                                 <option value="Agence CMO">Agence CMO</option>
                                 <option value="Agence DMO">Agence DMO</option>
-                                <option value="Agence EMO">Agence EMO</option>
                             </select>
                         </div>
 
@@ -43,14 +42,11 @@
                                 <option value="" class="local">Choisir la localisation</option>
                                 <option id="Agence CMO" value="Saint-Egrève (38)">Saint-Egrève (38)</option>
                                 <option id="Agence DMO" value="Chambéry (73)">Chambéry (73)</option>
-                                <option id="Agence EMO" value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
                             </select>
 {{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Saint-Egrève (38)"--}}
 {{--                                     id="Agence_CMO" value="Saint-Egrève (38)"></x-input>--}}
 {{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Chambéry (73)"--}}
 {{--                                     id="Agence_DMO" value="Chambéry (73)"></x-input>--}}
-{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Sainte-Blandine (38)"--}}
-{{--                                     id="Agence_EMO" value="Sainte-Blandine (38)"></x-input>--}}
                         </div>
 
                         <div class="col-sm-2">
@@ -128,7 +124,6 @@
 {{--                    $("#Groupe_MO").hide();--}}
 {{--                    $("#Agence_CMO").hide();--}}
 {{--                    $("#Agence_DMO").hide();--}}
-{{--                    $("#Agence_EMO").hide();--}}
 {{--                }--}}
 {{--            </script>--}}
 

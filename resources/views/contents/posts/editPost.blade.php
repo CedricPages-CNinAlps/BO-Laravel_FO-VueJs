@@ -31,6 +31,26 @@
                         <h5>Editer/corriger le contenu de l'article</h5>
                         <p style="color: red"><i>Attention pour l'ajout de medias vidéo, seul le lien fourni dans
                                 l'onglet "Vidéos" est utilisable, import extérieur bloqué</i></p>
+                        <div class="row">
+                            <div class="col-xs-2 col-sm-2 col-md-2">
+                                <h5>Nb de colonne article</h5>
+                                <select name="columncount" id="columncount" class="up rounded-md shadow-md" style="width: 250px; margin-bottom: 10px">
+                                    {{--                            Valeur par défaut sur Other --}}
+                                    @if($editPost->columncount === 1)
+                                        <option value="{{ $editPost->columncount }}">Valeur actuelle {{ $editPost->columncount }} colonne</option>
+                                    @else
+                                        <option value="{{ $editPost->columncount }}">Valeur actuelle {{ $editPost->columncount }} colonnes</option>
+                                    @endif
+                                    <option value="1">1 colonne</option>
+                                    <option value="2">2 colonnes</option>
+                                    <option value="3">3 colonnes</option>
+                                </select>
+                            </div>
+                            <div class="col-xs-10 col-sm-10 col-md-10">
+                                <h5>Espace entre les colonnes</h5>
+                                <x-input type="number" name="columngap" class="form-control" value="{{ $editPost->columngap }}" placeholder="Espace entre colonne ... px, maximum 150px" min="0" max="150">{{ $editPost->columngap }}</x-input>
+                            </div>
+                        </div>
                         <textarea style="height: 1500px"
                                   data-id="{{ $editPost->id }}"
                                   data-type="{{ get_class($editPost) }}"

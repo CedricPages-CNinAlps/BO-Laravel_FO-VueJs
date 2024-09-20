@@ -27,7 +27,8 @@ Vue.use(Vuetify)
 Vue.use(VueMeta)
 document.oncontextmenu = document.body.oncontextmenu = function() {return false;}
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
-Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
+// Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
+Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h));
 // Vue.component('file-upload-component', require('./components/FormulaireContact.vue').default);
 
 const router = new VueRouter({
@@ -38,8 +39,10 @@ const router = new VueRouter({
         {path: '/actualites', component: require('./components/Actualite.vue').default, name: 'actualite'},
         {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
         {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact', props: true},
+        {path: '/ouverture-compte-professionnel', component: require('./components/FormulaireOuvertureComptePro.vue').default, name: 'ouverture-compte', props: true},
         {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
-        {path: '/conditions-generales-ventes', component: require('./components/ConditionsGeneralesVentes.vue').default, name: 'cgv'},
+        {path: '/conditions-generales-ventes-professionnels', component: require('./components/ConditionsGeneralesVentesProfessionnels.vue').default, name: 'cgv-professionnels'},
+        {path: '/conditions-generales-ventes-consommateurs', component: require('./components/ConditionsGeneralesVentesConsommateurs.vue').default, name: 'cgv-consommateurs'},
         {path: '/actualites/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
         {path: '/nos-produits', component: require('./components/Catalogue.vue').default, name: 'catalogue', props: true},
         {path: '/nos-produits/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},

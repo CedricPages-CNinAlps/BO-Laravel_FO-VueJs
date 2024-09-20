@@ -29,7 +29,7 @@ export default {
         categories() {
             this.limitsList.filter(
                 elements => {
-                    elements.name === "categorie" && elements.visibility === 'on' ? this.categoriesList.push(elements) : null
+                    elements.name === "categorie" && elements.visibility === 'on' && elements.linkshop !== null ? this.categoriesList.push(elements) : null
                 }
             )
             return this.categoriesList

@@ -12,21 +12,31 @@
     @if( config('app.name') === 'Preprod Groupe MO')
         <meta name="robots" content="noindex">
     @endif
-    <meta name="title" content='Accueil Groupe MO et ses agences CMO, DMO et EMO'>
+    <meta name="title" content='Accueil Groupe MO et ses agences CMO et DMO'>
     <meta name="description"
-          content="Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO EMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !">
+          content="Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !">
     <meta name="keywords"
-          content='Accueil, Groupe MO, Agence CMO, Agence DMO, Agence EMO, Groupe-MO, Agence-CMO, Agence-DMO, Agence-EMO, CMO, DMO, EMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, Agence EMO Sainte-Blandine 38110, CMO Saint-Egrève 38120, DMO Chambéry 73000, EMO Sainte-Blandine 38110'>
+          content='Accueil, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000'>
 
     <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
+    <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+    <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+
     <link rel="manifest" href="{{ URL::asset('/manifest.json') }}">
     <!-- Fonts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
 {{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}
-    <script type="text/javascript"
-            src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js"></script>
+{{--    <script type="text/javascript"--}}
+{{--            src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.19.0/tarteaucitron.js"></script>--}}
+    <script src="
+https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/tarteaucitron.min.js
+"></script>
+    <link href="
+https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/css/tarteaucitron.min.css
+" rel="stylesheet">
     <script type="text/javascript">
         tarteaucitron.init({
             "privacyUrl": "/conditions-generales-utilisation", /* Privacy policy url */
@@ -35,25 +45,29 @@
             "hashtag": "#tarteaucitron", /* Open the panel with this hashtag */
             "cookieName": "tarteaucitron", /* Cookie name */
 
-            "orientation": "middle", /* Banner position (top - bottom) */
+            "orientation": "bottom", /* Banner position (top - bottom) */
 
             "groupServices": false, /* Group services by category */
+            "showDetailsOnClick": true, /* Click to expand the description */
+            "serviceDefaultState": "wait", /* Default state (true - wait - false) */
 
-            "showAlertSmall": true, /* Show the small banner on bottom right */
+            "showAlertSmall": false, /* Show the small banner on bottom right */
             "cookieslist": false, /* Show the cookie list */
 
-            "closePopup": true, /* Show a close X on the banner */
+            "closePopup": false, /* Show a close X on the banner */
 
-            "showIcon": false, /* Show cookie icon to manage cookies */
-            "iconPosition": "BottomRight", /* BottomRight, BottomLeft, TopRight and TopLeft */
+            "showIcon": true, /* Show cookie icon to manage cookies */
+            //"iconSrc": "", /* Optionnal: URL or base64 encoded image */
+            "iconPosition": "BottomLeft", /* BottomRight, BottomLeft, TopRight and TopLeft */
 
-            "adblocker": true, /* Show a Warning if an adblocker is detected */
+            "adblocker": false, /* Show a Warning if an adblocker is detected */
 
-            "DenyAllCta": true, /* Show the deny all button */
-            "AcceptAllCta": true, /* Show the accept all button when highPrivacy on */
+            "DenyAllCta" : true, /* Show the deny all button */
+            "AcceptAllCta" : true, /* Show the accept all button when highPrivacy on */
             "highPrivacy": true, /* HIGHLY RECOMMANDED Disable auto consent */
+            "alwaysNeedConsent": false, /* Ask the consent for "Privacy by design" services */
 
-            "handleBrowserDNTRequest": true, /* If Do Not Track == 1, disallow all */
+            "handleBrowserDNTRequest": false, /* If Do Not Track == 1, disallow all */
 
             "removeCredit": false, /* Remove credit link */
             "moreInfoLink": true, /* Show more info link */
@@ -61,10 +75,21 @@
             "useExternalCss": false, /* If false, the tarteaucitron.css file will be loaded */
             "useExternalJs": false, /* If false, the tarteaucitron.js file will be loaded */
 
+            //"cookieDomain": ".my-multisite-domaine.fr", /* Shared cookie for multisite */
+
             "readmoreLink": "", /* Change the default readmore link */
 
             "mandatory": true, /* Show a message about mandatory cookies */
+            "mandatoryCta": true, /* Show the disabled accept button when mandatory on */
+
+            //"customCloserId": "", /* Optional a11y: Custom element ID used to open the panel */
+
+            "googleConsentMode": true, /* Enable Google Consent Mode v2 for Google ads and GA4 */
+
+            "partnersList": false /* Show the number of partners on the popup/middle banner */
         });
+        (tarteaucitron.job = tarteaucitron.job || []).push('calameo');
+        (tarteaucitron.job = tarteaucitron.job || []).push('calameolibrary');
         (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
         (tarteaucitron.job = tarteaucitron.job || []).push('dailymotion');
         @if( config('app.name') === 'Preprod Groupe MO')

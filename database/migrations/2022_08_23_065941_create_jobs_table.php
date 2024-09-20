@@ -20,7 +20,7 @@ class CreateJobsTable extends Migration
             $table->mediumText('title');
             $table->string('agency');
             $table->string('localisation');
-            $table->string('salary')->nullable();
+            $table->mediumText('salary')->nullable();
             $table->mediumText('contract')->nullable();
             $table->mediumText('jobtype')->nullable();
             $table->mediumText('workperiods')->nullable();
