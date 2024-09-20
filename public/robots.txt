@@ -1,12 +1,13 @@
 User-agent: *
-Disallow: *
+Allow: *
 
-Sitemap: https://www.preprod.groupe-mo.com/sitemap.xml
+Sitemap: https://www.groupe-mo.com/sitemap.xml
 
-Disallow: https://www.preprod.groupe-mo.fr/*
-Disallow: https://www.preprod.groupe-mo.fr/bo-groupe-mo/*
-Disallow: https://www.preprod.groupe-mo.fr/data/*
-Disallow: https://www.preprod.groupe-mo.fr/login
-Disallow: https://www.preprod.groupe-mo.fr/conditions-generales-utilisation
-Disallow: https://www.preprod.groupe-mo.fr/conditions-generales-ventes-professionnels
-Disallow: https://www.preprod.groupe-mo.fr/conditions-generales-ventes-consommateurs
+Disallow: https://www.matomo.groupe-mo.fr/bo-groupe-mo/*
+Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
+Disallow: https://www.groupe-mo.fr/bo-groupe-mo/login
+Disallow: https://www.groupe-mo.fr/data/*
+Disallow: https://www.groupe-mo.fr/login
+Disallow: https://www.groupe-mo.fr/conditions-generales-utilisation
+Disallow: https://www.groupe-mo.fr/conditions-generales-ventes-professionnels
+Disallow: https://www.groupe-mo.fr/conditions-generales-ventes-consommateurs
