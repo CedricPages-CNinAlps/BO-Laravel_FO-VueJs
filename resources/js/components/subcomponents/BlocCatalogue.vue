@@ -23,6 +23,7 @@
 <!--                <p>Version Tarteaucitron.io Calaméo classique (OK)</p>-->
 <!--                <p style="font-size: small;color: darkred">Début</p>-->
                 <div style="display: flex;flex-wrap: wrap;justify-content:center">
+                    <div class="calameo-canvas" data-id="00727089627ab1fd76f25" width="auto" height="250"></div>
                     <div class="calameo-canvas" data-id="0072708960f21f64da085" width="auto" height="250"></div>
                     <div class="calameo-canvas" data-id="007270896b42fa781ccc8" width="auto" height="250"></div>
                     <div class="calameo-canvas" data-id="007270896e9e389ff296d" width="auto" height="250"></div>
