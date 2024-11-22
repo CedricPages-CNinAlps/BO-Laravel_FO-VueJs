@@ -8,3 +8,6 @@ Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
 Disallow: https://www.groupe-mo.fr/bo-groupe-mo/login
 Disallow: https://www.groupe-mo.fr/data/*
 Disallow: https://www.groupe-mo.fr/login
+Disallow: https://www.groupe-mo.fr/conditions-generales-utilisation
+Disallow: https://www.groupe-mo.fr/conditions-generales-ventes-professionnels
+Disallow: https://www.groupe-mo.fr/conditions-generales-ventes-consommateurs

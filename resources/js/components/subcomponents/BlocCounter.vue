@@ -1,6 +1,6 @@
 <template>
     <div>
-        <SectionSubTitle Title="Nos chiffres clés 2022"></SectionSubTitle>
+        <SectionSubTitle Title="Nos chiffres clés"></SectionSubTitle>
         <v-container class="my-5 section-compteurs">
 
                     <v-card
