@@ -6810,7 +6810,7 @@ vue-loader@^15.11.1:
 
 vue-matomo@^4.2.0:
   version "4.2.0"
-  resolved "https://registry.npmjs.org/vue-matomo/-/vue-matomo-4.2.0.tgz"
+  resolved "https://registry.yarnpkg.com/vue-matomo/-/vue-matomo-4.2.0.tgz#d65e369e4ead1d95ef790bef3627512cac3d25e9"
   integrity sha512-m5hCw7LH3wPDcERaF4sp/ojR9sEx7Rl8TpOyH/4jjQxMF2DuY/q5pO+i9o5Dx+BXLSa9+IQ0qhAbWYRyESQXmA==
 
 vue-meta@^2.4.0:
