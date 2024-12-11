@@ -28,7 +28,7 @@
                 <!--                        <br>-->
                 <!--                        Inscrivez-vous aux JIMO-->
                 <!--                    </v-btn>-->
-                <SearchModule/>
+<!--                <SearchModule/>-->
             </v-row>
         </v-container>
         <!--        <SectionBanner />-->

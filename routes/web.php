@@ -139,6 +139,8 @@ Route::prefix('bo-groupe-mo')
                     ->name('activity-manage');
                 Route::get('add', [ActivityController::class, 'create'])
                     ->name('add-activity');
+//                Route::post('add/{activity}', [ActivityController::class, 'show'])
+//                    ->name('added-activity');
                 Route::post('add', [ActivityController::class, 'added'])
                     ->name('added-activity');
                 Route::put('manage-update/{id}', [ActivityController::class, 'manageUpdate']);
@@ -154,7 +156,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('attachments.store');
             });
 
-/* Routes PILIERS */
+        /* Routes PILIERS */
         Route::prefix('pillar')
             ->group(function () {
                 Route::get('manage', [PillarController::class, 'managePillars'])
@@ -307,6 +309,9 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
                 Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
+
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes BRAND */
@@ -326,6 +331,9 @@ Route::prefix('bo-groupe-mo')
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
                 Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
+
+                Route::post('attachments', [AttachmentController::class, 'store'])
+                    ->name('attachments.store');
             });
 
         /* Routes USERS */
@@ -432,7 +440,10 @@ Route::prefix('bo-groupe-mo')
 | Routes Front Office - Groupe MO
 |--------------------------------------------------------------------------
 */
+//Route::post('/submit', [ContactController::class, 'submit']);
+
 Route::prefix('/')
+    ->middleware(['auth'])
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
 
@@ -466,6 +477,13 @@ Route::prefix('/')
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('submit', [ContactController::class, 'submit']);
         Route::post('store_file', [ContactController::class, 'fileStore']);
+
+//        Route::get('/mail-v1', function () {
+//            return view('templatesMails.contactMailV1');
+//        });
+//        Route::get('/mail-v2', function () {
+//            return view('templatesMails.contactMailV2');
+//        });
 
         Route::get('/{vue_capture?}', HomeController::class)
             ->where('vue_capture', '^(?:(?!api).)[/\w.-]*');
