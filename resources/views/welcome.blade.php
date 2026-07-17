@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>BO Groupe MO</title>
-    <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
-    <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
-    <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
-    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+    <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
+    <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
+    <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
+    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
 
     <!-- Styles -->
     {{--    <link rel="stylesheet" href="{{ mix('css/app.css') }}">--}}

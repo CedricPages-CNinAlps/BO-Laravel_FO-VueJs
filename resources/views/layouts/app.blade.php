@@ -8,7 +8,7 @@
 
     <title>{{ config('app.name', 'Backoffice Preprod Groupe MO') }}</title>
     {{--    Favicon--}}
-    <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
+    <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
 
     <!-- Styles -->
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">

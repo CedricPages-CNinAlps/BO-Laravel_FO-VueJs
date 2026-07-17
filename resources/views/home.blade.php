@@ -18,10 +18,10 @@
     <meta name="keywords"
           content='Accueil, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000'>
 
-    <link rel="icon" href="{{ URL::asset('Groupe-MO.ico') }}" type="image/x-icon"/>
-    <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
-    <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
-    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Groupe-MO.ico') }}"/>
+    <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
+    <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
+    <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
+    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
 
     <link rel="manifest" href="{{ URL::asset('/manifest.json') }}">
     <!-- Fonts & Styles -->
