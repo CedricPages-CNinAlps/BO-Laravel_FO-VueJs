@@ -103,7 +103,8 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
   <span style="color:green">🟢 **Reste à faire, en manuel** : tester un ajout et une modification dans quelques modules du BO. En cas d'erreur, les champs saisis ne sont pas réaffichés (les vues n'utilisent pas `old()`).</span>
 - **B5** : `'200'` passé en chaîne comme statut HTTP (`ContactController::submit`), et des imports inutilisés ou erronés (`PHPUnit\Framework\isEmpty`, `MongoDB\BSON\fromJSON`, `shell_exec`). · ⏱ 20 min  
   <span style="color:red">🔴 **Corrigé** (branche `correctifs-bugs-et-fragilités`) : statut `200` en entier ; 11 imports inutiles retirés dans 10 fichiers (les 4 cités plus 7 trouvés par `php-cs-fixer`, règle `no_unused_imports`). Il n'en reste aucun dans `app/`.</span>
-- **B6** : la même route `attachments.store` est déclarée 5 fois dans des préfixes différents, et seule la dernière garde son nom. · ⏱ 20 min
+- **B6** : la même route `attachments.store` est déclarée 5 fois dans des préfixes différents, et seule la dernière garde son nom. · ⏱ 20 min  
+  <span style="color:red">🔴 **Corrigé** (branche `correctifs-bugs-et-fragilités`) : une seule route `POST bo-groupe-mo/attachments` dans les 3 fichiers de routes (16 doublons retirés : 6 + 6 + 4 en prod). Avant, la page d'édition d'un article envoyait ses images vers `product/attachments` (`content/attachments` en prod). Ajoutée à la matrice des droits : super, admin, éditeur.</span>
 
 ## 3. Dette technique
 - **D1, fin de support** : PHP 7.4, Laravel 8, Vue 2, Vuetify 2, PHPStan 0.12 ne reçoivent plus de correctifs de sécurité. Il y a aussi des dépendances npm en double (bootstrap + tailwind + vuetify, `popper.js` + `@popperjs/core`, jquery).

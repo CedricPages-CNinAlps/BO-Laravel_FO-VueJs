@@ -62,6 +62,10 @@ Route::prefix('bo-groupe-mo')
             return view('dashboard');
         })->name('dashboard');
 
+        // B6 : envoi d'images de TinyMCE, une seule route pour tous les modules (elle était déclarée 4 à 6 fois).
+        Route::post('attachments', [AttachmentController::class, 'store'])
+            ->name('attachments.store');
+
         /* Routes HEADER */
         Route::prefix('header')
             ->group(function () {
@@ -150,8 +154,6 @@ Route::prefix('bo-groupe-mo')
                     ->name('delete-activity');
 
                 //------------------------//
-                Route::post('attachments', [AttachmentController::class, 'store'])
-                    ->name('attachments.store');
             });
 
 /* Routes PILIERS */
@@ -172,8 +174,6 @@ Route::prefix('bo-groupe-mo')
                     ->name('delete-pillar');
 
                 //------------------------//
-                Route::post('attachments', [AttachmentController::class, 'store'])
-                    ->name('attachments.store');
             });
 
         /* Routes TEAMS */
@@ -262,8 +262,6 @@ Route::prefix('bo-groupe-mo')
                 Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
 
                 //------------------------//
-                Route::post('attachments', [AttachmentController::class, 'store'])
-                    ->name('attachments.store');
             });
 
         //Route::resource('posts', PostController::class);
@@ -286,8 +284,6 @@ Route::prefix('bo-groupe-mo')
                     ->name('delete-content');
 //
                 //------------------------//
-                Route::post('attachments', [AttachmentController::class, 'store'])
-                    ->name('attachments.store');
             });
 
         /* Routes PRODUCT */

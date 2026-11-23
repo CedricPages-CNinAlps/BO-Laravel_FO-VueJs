@@ -17,7 +17,7 @@ class LowSeverityTest extends TestCase
     public function test_une_piece_jointe_ne_peut_viser_qu_un_modele_autorise()
     {
         $this->actingAs((new User())->forceFill(['role' => 'superAdmin']))
-            ->postJson('/bo-groupe-mo/activity/attachments', [
+            ->postJson('/bo-groupe-mo/attachments', [
                 'attachable_type' => User::class,
                 'attachable_id'   => 1,
                 'image'           => UploadedFile::fake()->image('a.png'),

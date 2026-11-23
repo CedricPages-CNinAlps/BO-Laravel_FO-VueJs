@@ -69,6 +69,8 @@ return [
         'product'    => $contenu,
         'videos'     => $contenu,
         'pictures'   => ['read' => $all, 'write' => $saeh, 'delete' => $sah],
+        // Envoi d'images dans l'éditeur des contenus (articles, produits, marques, activités, piliers, contenus).
+        'attachments' => ['write' => $sae],
 
         // Recrutement
         'team'       => ['read' => $all, 'write' => $saeh, 'delete' => $sah],

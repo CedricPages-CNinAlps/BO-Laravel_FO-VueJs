@@ -64,6 +64,7 @@ class BackOfficeRoleTest extends TestCase
             'rh ouvre services contacts'    => ['rh', 'GET', 'servicescontacts/manage'],
             'rh modifie une marque'         => ['rh', 'PUT', 'brand/update/1'],
             'éditeur liste les comptes'     => ['editor', 'GET', 'user/manage'],
+            'lecteur envoie une image'      => ['reader', 'POST', 'attachments'],
         ];
     }
 
