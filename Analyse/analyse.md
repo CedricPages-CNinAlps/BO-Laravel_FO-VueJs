@@ -121,7 +121,8 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
 - **D6, assets compilés commités** : conflits permanents sur `public/js` et les lockfiles (cf. le working tree actuel). Le README est celui de Laravel par défaut. · ⏱ 3 h (build au déploiement et scripts)  
   <span style="color:red">🔴 **Corrigé** (branche `correctifs-dette-technique`) : `admin.js`, `backoffice.js`, `app.css`, `mix-manifest.json` et leurs `.map`/`.LICENSE.txt` ne sont plus suivis (ignorés par git, toujours produits par `yarn dev`/`yarn prod`). Un seul fichier de verrouillage : `yarn.lock` (`package-lock.json`, périmé, et `package.old.json` supprimés). Vrai README. `public/js/editor.js`, écrit à la main, reste versionné.</span>  
   <span style="color:green">🟢 **Reste à faire, en manuel** : toujours lancer `yarn prod` avant un envoi en prod (Publication.md §1). Après un `git clone` ou un passage par une ancienne branche, recompiler (`yarn dev`).</span>
-- **D7** : environ 70 branches distantes anciennes, dont des reverts Snyk. · ⏱ 1 h 30 (ménage des branches 30 min et README 1 h)
+- **D7** : environ 70 branches distantes anciennes, dont des reverts Snyk. · ⏱ 1 h 30 (ménage des branches 30 min et README 1 h)  
+  <span style="color:red">🔴 **Annulé** (2026-11-23) : choix de garder toutes les branches et tout l'historique. Le README a été écrit avec D6.</span>
 
 ## 4. Performance
 - **P1** : au chargement de la SPA, ~19 requêtes `/data/*List` qui renvoient chacune une table complète. Tout est chargé avant l'affichage de la première page, même ce qui ne sert pas. · ⏱ 1 j (chargement par page)
