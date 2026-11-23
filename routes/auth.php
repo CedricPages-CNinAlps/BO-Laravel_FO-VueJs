@@ -76,4 +76,5 @@ Route::get('changePassword', [NewPasswordController::class, 'showChangePasswordF
     ->middleware('auth');
 
 Route::post('changePassword', [NewPasswordController::class, 'changePassword'])
+    ->middleware('auth')
     ->name('changePassword');

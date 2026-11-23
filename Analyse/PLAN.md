@@ -14,6 +14,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 ## Phase 0 bis : sécurité moyenne (branche `correctifs-securite-moyenne`)
 - [x] **C6** XSS stockée : DOMPurify à l'affichage (`v-safe-html`), message du visiteur échappé dans le mail, CSP sur les SVG, dossier d'envoi des images validé.
 - [x] **C7** Listes publiques `/data/*List` limitées aux éléments en ligne.
+- [x] **C8** `changePassword` sous `auth`, liste blanche des pièces jointes, clic droit réactivé. **Reste Matomo** : décision RGPD, voir CORRECTIFS-MANUELS.md §8.
 
 ## Phase 1 : Fiabiliser
 - [x] **C5** *(code, branche `correctifs-securite-haute`)* Vérifier en prod si `config:cache` est actif, puis remplacer les `env()` par `config('groupemo.*')`.

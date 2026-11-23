@@ -29,10 +29,10 @@ class AttachmentController extends Controller
                 return $attachment;
             } else {
 
-                return new JsonResponse(['attachable_id' => 'Ce contenu ne peux pas recevoir de fichier attachés', 422]);
+                return new JsonResponse(['attachable_id' => 'Ce contenu ne peux pas recevoir de fichier attachés'], 422);
             }
         } else {
-            return new JsonResponse(['attachable_type' => 'Ce contenu ne peux pas recevoir de fichier attachés', 422]);
+            return new JsonResponse(['attachable_type' => 'Ce contenu ne peux pas recevoir de fichier attachés'], 422);
         }
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class AttachmentRequest extends FormRequest
 {
@@ -30,7 +31,11 @@ class AttachmentRequest extends FormRequest
     {
         return [
             'attachable_id'   => 'required|int',
-            'attachable_type' => 'required',
+            // C8 : liste blanche, sinon le contrôleur charge n'importe quelle classe nommée dans la requête.
+            'attachable_type' => ['required', Rule::in([
+                \App\Models\Activity::class, \App\Models\Brand::class, \App\Models\Content::class,
+                \App\Models\Pillar::class, \App\Models\Post::class, \App\Models\Product::class,
+            ])],
             'image'           => 'required|image',
         ];
     }

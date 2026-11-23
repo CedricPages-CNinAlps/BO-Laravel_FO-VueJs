@@ -119,7 +119,20 @@ Les éléments hors ligne ne sont plus envoyés au navigateur. Ce qui était dé
 - [ ] Vérifier la page d'accueil (sections produits, marques, actualités, catégories), le menu, les pages Équipe et Recrutement.
 - [ ] Si un contenu hors ligne doit rester accessible par lien direct (aperçu avant publication…), le signaler : il faudra une autre solution qu'une liste publique.
 
-## 8. Vérifications sur le serveur
+## 8. C8 : Matomo et RGPD (décision à prendre)
+
+Le site charge Matomo **deux fois** :
+1. Par **tarteaucitron** (`home.blade.php`), seulement après consentement, vers `matomo.groupe-mo.fr`, site 3 (site 5 en preprod).
+2. Par **vue-matomo** (`resources/js/admin.js`), **sans consentement et avec cookies** (`requireConsent: false`, `disableCookies: false`), vers `MIX_APP_URL` (`https://www.groupe-mo.fr/matomo.js`). Cette adresse renvoie **403** au 2026-11-23 : en prod, ce second traceur ne fonctionne sans doute pas du tout.
+
+À choisir :
+- [ ] **A. Retirer vue-matomo** et garder tarteaucitron seul. Conforme, mais le suivi ne voit plus les changements de page internes au site Vue : seule la première page de chaque visite serait comptée.
+- [ ] **B. Corriger vue-matomo en mode exempté CNIL** : `host` vers `https://matomo.groupe-mo.fr`, `disableCookies: true`, retirer le job `matomo` de tarteaucitron (sinon double comptage). Il faut aussi, côté serveur Matomo, anonymiser les IP et respecter les autres conditions de l'exemption (finalité de mesure d'audience uniquement, pas de recoupement). Statistiques complètes sans bannière pour Matomo.
+- [ ] **C. Corriger vue-matomo en le soumettant au consentement** : `host` corrigé, `requireConsent: true`, consentement transmis par tarteaucitron. Statistiques seulement pour les visiteurs qui acceptent.
+
+Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien à changer.
+
+## 9. Vérifications sur le serveur
 
 - [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur **avant** de déployer, et noter le résultat dans JOURNAL.md. S'il existe, la prod tourne aujourd'hui avec des rôles et des adresses de service à `null` (tout le monde voit tout dans le BO, et le formulaire de contact peut planter sur une copie cachée vide). Depuis le correctif C5, `config:cache` est sans danger : le lancer après chaque modification du `.env` (`php artisan config:cache`).
 - [ ] Vérifier dans le `.env` de prod que toutes les adresses `VAR_MAIL_*` sont renseignées : une adresse vide fait échouer l'envoi du formulaire (erreur 500) pour le service concerné.

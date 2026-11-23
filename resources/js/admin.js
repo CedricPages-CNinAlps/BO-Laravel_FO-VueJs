@@ -38,7 +38,6 @@ const setSafeHtml = (el, binding) => {
     el.innerHTML = DOMPurify.sanitize(binding.value == null ? '' : String(binding.value), {ADD_ATTR: ['target']})
 }
 Vue.directive('safe-html', {bind: setSafeHtml, update: setSafeHtml})
-document.oncontextmenu = document.body.oncontextmenu = function() {return false;}
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 // Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
 Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h));
