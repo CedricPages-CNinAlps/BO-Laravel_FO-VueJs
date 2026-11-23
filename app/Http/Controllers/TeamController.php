@@ -17,8 +17,7 @@ class TeamController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.team.addTeam', compact('directories', 'images'));
     }
@@ -44,8 +43,7 @@ class TeamController extends Controller
     public function edit($id)
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editTeam = Team::findOrFail($id);
 
         return view('contents.team.editTeam', compact('editTeam', 'directories', 'images'));
@@ -72,19 +70,7 @@ class TeamController extends Controller
             })
             ->paginate(2);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $employees = Employee::all();
         $countTeams = Team::count();
@@ -133,13 +119,7 @@ class TeamController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateTeam = Team::findOrFail($id);
-        $updateTeam->visibility = $request->input('visibility');
-        $updateTeam->save();
+        $this->toggleVisibility($request, Team::class, $id);
 
         return redirect()->route('teams-manage');
     }

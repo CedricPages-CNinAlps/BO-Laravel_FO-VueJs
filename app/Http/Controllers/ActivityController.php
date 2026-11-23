@@ -15,8 +15,7 @@ class ActivityController extends Controller
     {
 //        $activityAdd = Activity::draft();
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
 //        return view('contents.activity.addActivity', compact('activityAdd', 'images', 'directories'));
         return view('contents.activity.addActivity', compact('images', 'directories'));
@@ -36,8 +35,7 @@ class ActivityController extends Controller
     {
         $editActivity = Activity::findOrFail($id);
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.activity.editActivity', compact('editActivity', 'images', 'directories'));
     }
@@ -74,19 +72,7 @@ class ActivityController extends Controller
             })
             ->paginate(5);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countActivities = Activity::count();
 
@@ -150,13 +136,7 @@ class ActivityController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateActivity = Activity::findOrFail($id);
-        $updateActivity->visibility = $request->input('visibility');
-        $updateActivity->save();
+        $this->toggleVisibility($request, Activity::class, $id);
 
         return redirect()->route('activity-manage');
     }

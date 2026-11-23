@@ -37,19 +37,7 @@ class JobController extends Controller
             })
             ->paginate(5);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countJobsOffer = Job::count();
         return view('contents.jobOffer.manageJobsOffer', compact('jobsOffer', 'query', 'optionVisibility', 'countJobsOffer'))
@@ -58,13 +46,8 @@ class JobController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
+        $this->toggleVisibility($request, Job::class, $id);
 
-        $updateJob = Job::findOrFail($id);
-        $updateJob->visibility = $request->input('visibility');
-        $updateJob->save();
         return redirect()->route('jobs-manage');
     }
 

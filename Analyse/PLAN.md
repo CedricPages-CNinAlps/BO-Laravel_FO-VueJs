@@ -29,6 +29,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **D1** Front : Vue 2 → Vue 3 + Vuetify 3 (ou retrait de Vuetify), Mix → Vite.
 - [ ] **P1/P4** Charger les données à la demande, par page, et découper le bundle par route.
 - [ ] **P3** Évaluer SSR/prérendu (ou retour au Blade) pour le SEO.
+- [~] **D2** *(branche `correctifs-dette-technique`)* Contrôleurs : bascule de visibilité, libellés et listes de dossiers factorisés. Vues Blade par module encore dupliquées (à voir avec D1).
 - [x] **D3** *(branche `correctifs-dette-technique` ; visibilité centralisée, pas de migration booléenne)* Conventions de nommage et visibilité.
 - [x] **D5** *(branche `correctifs-dette-technique` ; `config('groupemo.site_prive')`)* Un seul `routes/web.php` piloté par la config, au lieu de fichiers échangés.
 - [x] **D6** *(branche `correctifs-dette-technique` ; `yarn.lock` seul, README)* Ne plus commiter `public/js` / `public/css`, et construire au déploiement.

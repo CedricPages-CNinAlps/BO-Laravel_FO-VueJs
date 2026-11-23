@@ -132,19 +132,7 @@ class ContentController extends Controller
             $directoriesPosition[$v] = ucfirst($v);
         }
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countContents = Content::count();
 
@@ -192,13 +180,7 @@ class ContentController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateContent = Content::findOrFail($id);
-        $updateContent->visibility = $request->input('visibility');
-        $updateContent->save();
+        $this->toggleVisibility($request, Content::class, $id);
 
         return redirect()->route('contents-manage');
     }

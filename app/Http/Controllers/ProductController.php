@@ -17,8 +17,7 @@ class ProductController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         return view('contents.product.addProduct', compact('directories', 'images'));
     }
 
@@ -42,8 +41,7 @@ class ProductController extends Controller
     public function edit($id)
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editProduct = Product::findOrFail($id);
 
         return view('contents.product.editProduct', compact('editProduct', 'directories', 'images'));
@@ -85,19 +83,7 @@ class ProductController extends Controller
             })
             ->paginate(5);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countProducts = Product::count();
         $countProductsVisible = Product::visible()->count();
@@ -223,13 +209,7 @@ class ProductController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateProduct = Product::findOrFail($id);
-        $updateProduct->visibility = $request->input('visibility');
-        $updateProduct->save();
+        $this->toggleVisibility($request, Product::class, $id);
 
         return redirect()->route('products-manage');
     }

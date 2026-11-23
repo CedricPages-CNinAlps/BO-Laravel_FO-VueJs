@@ -15,4 +15,7 @@ final class Visibility
 
     /** Règle de validation des boutons de bascule du BO. */
     public const RULE = 'required|in:' . self::ON . ',' . self::OFF;
+
+    /** Libellés du filtre « visibilité » des listes du BO (D2 : était reconstruit dans 10 contrôleurs). */
+    public const LABELS = [self::ON => 'En ligne', self::OFF => 'Hors ligne'];
 }

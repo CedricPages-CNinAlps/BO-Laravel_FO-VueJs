@@ -16,8 +16,7 @@ class JumbotronController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $onglets = HeaderOnglet::all();
 
         return view('contents.jumbotron.addJumbotron', compact('onglets', 'directories', 'images'));
@@ -36,8 +35,7 @@ class JumbotronController extends Controller
     public function edit($id)
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editJumbotron = Jumbotron::findOrFail($id);
         $onglets = HeaderOnglet::all();
 

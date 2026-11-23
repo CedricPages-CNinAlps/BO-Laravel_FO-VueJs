@@ -14,8 +14,7 @@ class AgenceController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.agence.addAgence', compact('directories', 'images'));
     }
@@ -33,8 +32,7 @@ class AgenceController extends Controller
     public function edit($id)
     {
         $images      = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editAgence  = Agence::findOrFail($id);
 
         return view('contents.agence.editAgence', compact('editAgence', 'directories', 'images'));

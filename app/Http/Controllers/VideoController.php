@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\Visibility;
 use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -93,13 +92,7 @@ class VideoController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateVideo = Video::findOrFail($id);
-        $updateVideo->visibility = $request->input('visibility');
-        $updateVideo->save();
+        $this->toggleVisibility($request, Video::class, $id);
 
         return redirect()->route('videos.index')->with('success', 'Video mise à jour avec succès');
     }

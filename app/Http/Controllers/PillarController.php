@@ -14,8 +14,7 @@ class PillarController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.pillar.addPillar', compact('images', 'directories'));
     }
@@ -34,8 +33,7 @@ class PillarController extends Controller
     {
         $editPillar = Pillar::findOrFail($id);
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.pillar.editPillar', compact('editPillar', 'images', 'directories'));
     }
@@ -72,19 +70,7 @@ class PillarController extends Controller
             })
             ->paginate(5);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countPillars = Pillar::count();
 
@@ -136,13 +122,7 @@ class PillarController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updatePillar = Pillar::findOrFail($id);
-        $updatePillar->visibility = $request->input('visibility');
-        $updatePillar->save();
+        $this->toggleVisibility($request, Pillar::class, $id);
 
         return redirect()->route('pillars-manage');
     }

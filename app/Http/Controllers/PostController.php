@@ -17,8 +17,7 @@ class PostController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $postAdd = Post::draft();
 
         return view('contents.posts.addPost', compact('postAdd', 'directories', 'images'));
@@ -44,8 +43,7 @@ class PostController extends Controller
     public function edit($id)
     {
         $images = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editPost = Post::findOrFail($id);
 
         return view('contents.posts.editPost', compact('editPost', 'directories', 'images'));
@@ -85,19 +83,7 @@ class PostController extends Controller
             })
             ->paginate(10);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countPosts = Post::count();
         $limitPosts = Limit::all();
@@ -158,13 +144,7 @@ class PostController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updatePost = Post::findOrFail($id);
-        $updatePost->visibility = $request->input('visibility');
-        $updatePost->save();
+        $this->toggleVisibility($request, Post::class, $id);
 
         return redirect()->route('posts-manage');
     }

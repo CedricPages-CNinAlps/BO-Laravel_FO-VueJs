@@ -57,6 +57,27 @@ class BackOfficeValidationTest extends TestCase
     {
         $this->put('/bo-groupe-mo/brand/manage-update/1', ['visibility' => 'peut-etre'])
             ->assertSessionHasErrors('visibility');
+
+        // Les images n'avaient aucune validation avant la bascule commune (D2).
+        $this->put('/bo-groupe-mo/pictures/manage-update/1', ['visibility' => 'peut-etre'])
+            ->assertSessionHasErrors('visibility');
+    }
+
+    public function test_la_bascule_publie_puis_depublie_et_revient_a_la_liste()
+    {
+        Schema::create('brands', function ($t) {
+            $t->id();
+            $t->string('visibility')->nullable();
+            $t->timestamps();
+        });
+        $id = DB::table('brands')->insertGetId(['visibility' => 'null']);
+
+        $this->put('/bo-groupe-mo/brand/manage-update/' . $id, ['visibility' => 'on'])
+            ->assertRedirect(route('brands-manage'));
+        $this->assertSame('on', DB::table('brands')->find($id)->visibility);
+
+        $this->put('/bo-groupe-mo/brand/manage-update/' . $id, ['visibility' => 'null']);
+        $this->assertSame('null', DB::table('brands')->find($id)->visibility);
     }
 
     public function test_une_agence_sans_adresse_ni_horaires_reste_modifiable()

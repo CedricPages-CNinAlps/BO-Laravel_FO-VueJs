@@ -15,8 +15,7 @@ class FooterLogoController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $footers     = Footer::all();
 
         return view('contents.footer.addFooterLogo', ['footers' => $footers, 'directories' => $directories, 'images' => $images]);
@@ -35,8 +34,7 @@ class FooterLogoController extends Controller
     public function edit($id)
     {
         $images         = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editFooterLogo = FooterLogo::findOrFail($id);
         $footers        = Footer::all();
 

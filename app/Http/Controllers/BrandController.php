@@ -17,8 +17,7 @@ class BrandController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.brand.addBrand', compact('directories', 'images'));
     }
@@ -43,8 +42,7 @@ class BrandController extends Controller
     public function edit($id)
     {
         $images      = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editBrand = Brand::findOrFail($id);
 
         return view('contents.brand.editBrand', compact('editBrand', 'directories', 'images'));
@@ -87,19 +85,7 @@ class BrandController extends Controller
             })
             ->paginate(10);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countBrands = Brand::count();
         $countBrandsVisible = Brand::visible()->count();
@@ -180,13 +166,7 @@ class BrandController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateBrand = Brand::findOrFail($id);
-        $updateBrand->visibility = $request->input('visibility');
-        $updateBrand->save();
+        $this->toggleVisibility($request, Brand::class, $id);
 
         return redirect()->route('brands-manage');
     }

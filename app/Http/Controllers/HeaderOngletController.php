@@ -86,13 +86,7 @@ class HeaderOngletController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateTab = HeaderOnglet::findOrFail($id);
-        $updateTab->visibility = $request->input('visibility');
-        $updateTab->save();
+        $this->toggleVisibility($request, HeaderOnglet::class, $id);
 
         return redirect()->route('header-manage');
     }

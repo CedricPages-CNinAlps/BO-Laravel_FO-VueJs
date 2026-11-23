@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use Illuminate\Validation\Rule;
 use App\Support\ImportFolders;
 use App\Models\Brand;
@@ -93,19 +94,7 @@ class PictureController extends Controller
 
         $countPictures = Picture::count();
         $countRHPictures = Picture::where('path', 'like', '%teams%')->orWhere('path', 'like', '%employees%')->count();
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         return view('contents.images.manageImages', compact('pictures','RHPictures', 'directories', 'query', 'countPictures', 'countRHPictures', 'optionVisibility'))
             ->with('i', (request()->input('page', 1) - 1) * 20);
@@ -113,8 +102,7 @@ class PictureController extends Controller
 
     public function create()
     {
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.images.addImage', compact('directories'));
 //        return view('contents.images.resizeImage', compact('directories'));
@@ -321,17 +309,14 @@ class PictureController extends Controller
 
     public function edit(Picture $picture)
     {
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
 
         return view('contents.images.editImage', compact('picture'), ['directories' => $directories]);
     }
 
-    public function manageUpdate (Request $request, $id)
+    public function manageUpdate(Request $request, $id)
     {
-        $updateImage = Picture::findOrFail($id);
-        $updateImage->visibility = $request->input('visibility');
-        $updateImage->save();
+        $this->toggleVisibility($request, Picture::class, $id);
 
         return redirect()->route('pictures.index')->with('success', 'Image mise à jour avec succès');
     }

@@ -31,19 +31,7 @@ class EmployeeController extends Controller
             })
             ->paginate(10);
 
-        $optionVisibilityList = ['on','null'];
-        $optionVisibility = [];
-
-        foreach ($optionVisibilityList as $v) {
-            switch ($v) {
-                case 'on':
-                    $optionVisibility[$v] = 'En ligne';
-                    break;
-                case 'null':
-                    $optionVisibility[$v] = 'Hors ligne';
-                    break;
-            }
-        }
+        $optionVisibility = Visibility::LABELS;
 
         $countEmployees = Employee::count();
 
@@ -55,8 +43,7 @@ class EmployeeController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $teams       = Team::all();
 
         return view('contents.employee.addEmployee', compact('teams', 'directories', 'images'));
@@ -66,8 +53,7 @@ class EmployeeController extends Controller
     public function edit($id)
     {
         $images       = Picture::all();
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "", $directoriesList);
+        $directories = ImportFolders::names();
         $editEmployee = Employee::findOrFail($id);
         $teams        = Team::all();
 
@@ -132,13 +118,7 @@ class EmployeeController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $request->validate([
-            'visibility' => Visibility::RULE,
-        ]);
-
-        $updateEmployee = Employee::findOrFail($id);
-        $updateEmployee->visibility = $request->input('visibility');
-        $updateEmployee->save();
+        $this->toggleVisibility($request, Employee::class, $id);
 
         return redirect()->route('employees-manage');
     }
