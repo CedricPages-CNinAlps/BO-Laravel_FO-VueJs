@@ -93,7 +93,7 @@ class VideoController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateVideo = Video::find($id);
+        $updateVideo = Video::findOrFail($id);
         $updateVideo->visibility = $request->input('visibility');
         $updateVideo->save();
 

@@ -38,13 +38,13 @@ class ServicesContactsController extends Controller
 
     public function edit($id)
     {
-        $editServicesContacts = ServicesContact::find($id);
+        $editServicesContacts = ServicesContact::findOrFail($id);
         return view('contents.servicesContacts.editServicesContacts', compact('editServicesContacts'));
     }
 
     public function update(Request $request, $id)
     {
-        $updateServicesContacts = ServicesContact::find($id);
+        $updateServicesContacts = ServicesContact::findOrFail($id);
         $updateServicesContacts->name = $request->input('name');
         $updateServicesContacts->affirmation = $request->input('affirmation');
         $updateServicesContacts->save();
@@ -53,7 +53,7 @@ class ServicesContactsController extends Controller
 
     public function destroy($id)
     {
-        $deleteServicesContacts = ServicesContact::find($id);
+        $deleteServicesContacts = ServicesContact::findOrFail($id);
         $deleteServicesContacts->delete();
 
         return redirect()->route('servicescontacts-manage', compact('id'));

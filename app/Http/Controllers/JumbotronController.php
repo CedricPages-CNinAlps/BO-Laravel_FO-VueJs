@@ -26,7 +26,7 @@ class JumbotronController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteJumbotron = Jumbotron::find($id);
+        $deleteJumbotron = Jumbotron::findOrFail($id);
         $deleteJumbotron->delete();
 
         return view('contents.jumbotron.jumbotronDelete', compact('id'));
@@ -38,7 +38,7 @@ class JumbotronController extends Controller
         $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editJumbotron = Jumbotron::find($id);
+        $editJumbotron = Jumbotron::findOrFail($id);
         $onglets = HeaderOnglet::all();
 
         return view('contents.jumbotron.editJumbotron', compact('editJumbotron', 'onglets', 'directories', 'images'));
@@ -46,7 +46,7 @@ class JumbotronController extends Controller
 
     public function view($id)
     {
-        $showJumbotron = Jumbotron::find($id);
+        $showJumbotron = Jumbotron::findOrFail($id);
 
         return view('contents.jumbotron.showJumbotron', compact('showJumbotron'));
     }
@@ -127,7 +127,7 @@ class JumbotronController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateJumbotron = Jumbotron::find($id);
+        $updateJumbotron = Jumbotron::findOrFail($id);
         $updateJumbotron->header_onglets_id = $request->input('header_onglets_id');
         $updateJumbotron->title = $request->input('title');
 //        $updateJumbotron->content = $request->input('content');

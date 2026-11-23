@@ -26,7 +26,7 @@ class PostController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deletePost = Post::find($id);
+        $deletePost = Post::findOrFail($id);
 
         $newDeletedURL = new DeletedUrl();
         $newDeletedURL->pageOrigine = 'Actualités';
@@ -45,14 +45,14 @@ class PostController extends Controller
         $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editPost = Post::find($id);
+        $editPost = Post::findOrFail($id);
 
         return view('contents.posts.editPost', compact('editPost', 'directories', 'images'));
     }
 
     public function view($id)
     {
-        $showPost = Post::find($id);
+        $showPost = Post::findOrFail($id);
 
         return view('contents.posts.showPost', compact('showPost'));
     }
@@ -141,7 +141,7 @@ class PostController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updatePost = Post::find($id);
+        $updatePost = Post::findOrFail($id);
         $updatePost->visibility = $updatePost->visibility;
         $updatePost->abstract = $request->input('abstract');
         $updatePost->content = $request->input('content');
@@ -156,7 +156,7 @@ class PostController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updatePost = Post::find($id);
+        $updatePost = Post::findOrFail($id);
         $updatePost->visibility = $request->input('visibility');
         $updatePost->save();
 

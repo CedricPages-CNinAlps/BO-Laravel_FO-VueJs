@@ -46,7 +46,7 @@ class LimitController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $update = Limit::find($id);
+        $update = Limit::findOrFail($id);
         $update->category = $request->get('category');
         $update->save();
 
@@ -55,7 +55,7 @@ class LimitController extends Controller
 
     public function manageUpdateVisibility(Request $request, $id)
     {
-        $updateCategoryVisibility = Limit::find($id);
+        $updateCategoryVisibility = Limit::findOrFail($id);
         $updateCategoryVisibility->visibility = $request->input('visibility');
         $updateCategoryVisibility->save();
 
@@ -69,7 +69,7 @@ class LimitController extends Controller
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
 
-        $editLimit = Limit::find($id);
+        $editLimit = Limit::findOrFail($id);
 //        $products = Product::select('category')->whereNotNull('category')->get()->unique('category');
         $products = Product::select('category')->whereNotNull('category')->get();
         $categories = [];
@@ -89,7 +89,7 @@ class LimitController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request,$id)
     {
-        $updateLimit = Limit::find($id);
+        $updateLimit = Limit::findOrFail($id);
         $updateLimit->category = $request->get('category');
         $updateLimit->alt = $request->get('alt');
         $updateLimit->img = $request->get('img');
@@ -101,7 +101,7 @@ class LimitController extends Controller
 
     public function productLimitUpdate(Request $request,$id)
     {
-        $updateLimit = Limit::find($id);
+        $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
 
@@ -110,7 +110,7 @@ class LimitController extends Controller
 
     public function brandLimitUpdate(Request $request,$id)
     {
-        $updateLimit = Limit::find($id);
+        $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
 
@@ -119,7 +119,7 @@ class LimitController extends Controller
 
     public function postLimitUpdate(Request $request,$id)
     {
-        $updateLimit = Limit::find($id);
+        $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
 
@@ -128,7 +128,7 @@ class LimitController extends Controller
 
     public function homeProductLimitUpdate(Request $request,$id)
     {
-        $updateLimit = Limit::find($id);
+        $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
 
@@ -137,7 +137,7 @@ class LimitController extends Controller
 
     public function homeBrandLimitUpdate(Request $request,$id)
     {
-        $updateLimit = Limit::find($id);
+        $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
 
@@ -146,7 +146,7 @@ class LimitController extends Controller
 
     public function homePostLimitUpdate(Request $request,$id)
     {
-        $updateLimit = Limit::find($id);
+        $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
 

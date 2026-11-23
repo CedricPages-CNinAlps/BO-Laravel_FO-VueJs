@@ -57,7 +57,7 @@ class JobController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateJob = Job::find($id);
+        $updateJob = Job::findOrFail($id);
         $updateJob->visibility = $request->input('visibility');
         $updateJob->save();
         return redirect()->route('jobs-manage');
@@ -94,19 +94,19 @@ class JobController extends Controller
 
     public function show($id)
     {
-        $showJob = Job::find($id);
+        $showJob = Job::findOrFail($id);
         return view('contents.jobOffer.showJob', compact('showJob'));
     }
 
     public function edit($id)
     {
-        $editJob = Job::find($id);
+        $editJob = Job::findOrFail($id);
         return view('contents.jobOffer.editJob', compact('editJob'));
     }
 
     public function update(Request $request, $id)
     {
-        $updateJob = Job::find($id);
+        $updateJob = Job::findOrFail($id);
         $updateJob->visibility = $updateJob->visibility;
         $updateJob->refoffer = $updateJob->refoffer;
         $updateJob->title = $request->input('title');
@@ -129,7 +129,7 @@ class JobController extends Controller
 
     public function destroy($id)
     {
-        $deleteJob = Job::find($id);
+        $deleteJob = Job::findOrFail($id);
         $deleteJob->delete();
         return redirect()->route('jobs-manage', compact('id'));
     }

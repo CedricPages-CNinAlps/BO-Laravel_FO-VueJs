@@ -67,7 +67,7 @@ class EmployeeController extends Controller
         $images       = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editEmployee = Employee::find($id);
+        $editEmployee = Employee::findOrFail($id);
         $teams        = Team::all();
 
         return view('contents.employee.editEmployee', compact('editEmployee', 'teams', 'directories', 'images'));
@@ -99,7 +99,7 @@ class EmployeeController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateEmployee             = Employee::find($id);
+        $updateEmployee             = Employee::findOrFail($id);
         $updateEmployee->teams_id   = $request->input('teams_id');
         $updateEmployee->visibility = $updateEmployee->visibility;
         $updateEmployee->first_name = $request->input('first_name');
@@ -114,7 +114,7 @@ class EmployeeController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateEmployee = Employee::find($id);
+        $updateEmployee = Employee::findOrFail($id);
         $updateEmployee->visibility = $request->input('visibility');
         $updateEmployee->save();
 
@@ -124,7 +124,7 @@ class EmployeeController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteEmployee = Employee::find($id);
+        $deleteEmployee = Employee::findOrFail($id);
         $deleteEmployee->delete();
         return redirect()->route('employees-manage');
     }

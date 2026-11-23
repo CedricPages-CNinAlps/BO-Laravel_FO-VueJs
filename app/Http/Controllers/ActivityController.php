@@ -24,7 +24,7 @@ class ActivityController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteActivity = Activity::find($id);
+        $deleteActivity = Activity::findOrFail($id);
         $deleteActivity->delete();
 
         return view('contents.activity.activityDelete', compact('id'));
@@ -33,7 +33,7 @@ class ActivityController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $editActivity = Activity::find($id);
+        $editActivity = Activity::findOrFail($id);
         $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
@@ -44,7 +44,7 @@ class ActivityController extends Controller
     // Méthode pour appeler la page de vue du lecteur
     public function view($id)
     {
-        $showActivity = Activity::find($id);
+        $showActivity = Activity::findOrFail($id);
 
         return view('contents.activity.showActivity', compact('showActivity'));
     }
@@ -122,7 +122,7 @@ class ActivityController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateActivity = Activity::find($id);
+        $updateActivity = Activity::findOrFail($id);
         $updateActivity->visibility = $updateActivity->visibility;
         $updateActivity->name = $request->input('name');
         $updateActivity->description = $request->input('description');
@@ -138,7 +138,7 @@ class ActivityController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateActivity = Activity::find($id);
+        $updateActivity = Activity::findOrFail($id);
         $updateActivity->visibility = $request->input('visibility');
         $updateActivity->save();
 

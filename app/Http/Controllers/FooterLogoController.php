@@ -25,7 +25,7 @@ class FooterLogoController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteFooterLogo = FooterLogo::find($id);
+        $deleteFooterLogo = FooterLogo::findOrFail($id);
         $deleteFooterLogo->delete();
 
         return view('contents.footer.manageFooter', ['id' => $id]);
@@ -37,7 +37,7 @@ class FooterLogoController extends Controller
         $images         = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editFooterLogo = FooterLogo::find($id);
+        $editFooterLogo = FooterLogo::findOrFail($id);
         $footers        = Footer::all();
 
         return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo, 'footers' => $footers, 'directories' => $directories, 'images' => $images]);
@@ -70,7 +70,7 @@ class FooterLogoController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateFooterLogo             = FooterLogo::find($id);
+        $updateFooterLogo             = FooterLogo::findOrFail($id);
         $updateFooterLogo->footers_id = $request->input('footers_id');
         $updateFooterLogo->agence   = $request->input('agence');
         $updateFooterLogo->nameLogo   = $request->input('nameLogo');

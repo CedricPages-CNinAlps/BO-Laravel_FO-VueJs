@@ -25,7 +25,7 @@ class FooterNetworkController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteFooterNetwork = FooterNetwork::find($id);
+        $deleteFooterNetwork = FooterNetwork::findOrFail($id);
         $deleteFooterNetwork->delete();
 
         return view('contents.footer.manageFooter', ['id' => $id]);
@@ -37,7 +37,7 @@ class FooterNetworkController extends Controller
         $images            = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editFooterNetwork = FooterNetwork::find($id);
+        $editFooterNetwork = FooterNetwork::findOrFail($id);
         $footers           = Footer::all();
 
         return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork, 'footers' => $footers, 'directories' => $directories, 'images' => $images]);
@@ -67,7 +67,7 @@ class FooterNetworkController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateFooterNetwork              = FooterNetwork::find($id);
+        $updateFooterNetwork              = FooterNetwork::findOrFail($id);
         $updateFooterNetwork->footers_id  = $request->input('footers_id');
         $updateFooterNetwork->nameNetwork = $request->input('nameNetwork');
         $updateFooterNetwork->altNetwork  = $request->input('altNetwork');

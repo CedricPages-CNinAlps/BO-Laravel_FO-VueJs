@@ -19,7 +19,7 @@ class ConstructionController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteChantier = Construction::find($id);
+        $deleteChantier = Construction::findOrFail($id);
         $deleteChantier->delete();
 
         return view('contents.chantier.chantierDelete', compact('id'));
@@ -28,7 +28,7 @@ class ConstructionController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $editChantier = Construction::find($id);
+        $editChantier = Construction::findOrFail($id);
         $agences      = Agence::all();
 
         return view('contents.chantier.editChantier', compact('editChantier', 'agences'));
@@ -83,7 +83,7 @@ class ConstructionController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateChantier               = Construction::find($id);
+        $updateChantier               = Construction::findOrFail($id);
         $updateChantier->agence       = $request->input('agence');
         $updateChantier->localisation = $request->input('localisation');
         $updateChantier->latitude     = $request->input('latitude');

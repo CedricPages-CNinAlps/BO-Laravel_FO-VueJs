@@ -20,7 +20,7 @@ class ContentController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteContent = Content::find($id);
+        $deleteContent = Content::findOrFail($id);
         $deleteContent->delete();
 
         return view('contents.content.contentDelete', compact('id'));
@@ -29,7 +29,7 @@ class ContentController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $editContent = Content::find($id);
+        $editContent = Content::findOrFail($id);
         $onglets     = HeaderOnglet::all();
 
         return view('contents.content.editContent', compact('editContent', 'onglets'));
@@ -37,7 +37,7 @@ class ContentController extends Controller
 
     public function view($id)
     {
-        $showContent = Content::find($id);
+        $showContent = Content::findOrFail($id);
         $onglets     = HeaderOnglet::all();
 
         return view('contents.content.showContent', compact('showContent', 'onglets'));
@@ -163,7 +163,7 @@ class ContentController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateContent                    = Content::find($id);
+        $updateContent                    = Content::findOrFail($id);
         $updateContent->header_onglets_id = $request->input('header_onglets_id');
         $updateContent->visibility = $updateContent->visibility;
         $updateContent->titre_h2          = $request->input('titre_h2');
@@ -178,7 +178,7 @@ class ContentController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateContent = Content::find($id);
+        $updateContent = Content::findOrFail($id);
         $updateContent->visibility = $request->input('visibility');
         $updateContent->save();
 

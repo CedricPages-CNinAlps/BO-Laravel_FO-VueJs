@@ -328,7 +328,7 @@ class PictureController extends Controller
 
     public function manageUpdate (Request $request, $id)
     {
-        $updateImage = Picture::find($id);
+        $updateImage = Picture::findOrFail($id);
         $updateImage->visibility = $request->input('visibility');
         $updateImage->save();
 

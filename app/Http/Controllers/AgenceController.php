@@ -23,7 +23,7 @@ class AgenceController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteAgence = Agence::find($id);
+        $deleteAgence = Agence::findOrFail($id);
         $deleteAgence->delete();
 
         return view('contents.agence.agenceDelete', compact('id'));
@@ -35,7 +35,7 @@ class AgenceController extends Controller
         $images      = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editAgence  = Agence::find($id);
+        $editAgence  = Agence::findOrFail($id);
 
         return view('contents.agence.editAgence', compact('editAgence', 'directories', 'images'));
     }
@@ -83,7 +83,7 @@ class AgenceController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateAgence                 = Agence::find($id);
+        $updateAgence                 = Agence::findOrFail($id);
         $updateAgence->name           = $request->input('name');
         $updateAgence->localisation   = $request->input('localisation');
         $updateAgence->latitude       = $request->input('latitude');

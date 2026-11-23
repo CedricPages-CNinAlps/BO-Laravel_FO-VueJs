@@ -16,7 +16,7 @@ class FooterController extends Controller
 
     public function destroy($id)
     {
-        $deleteItemFooter = Footer::find($id);
+        $deleteItemFooter = Footer::findOrFail($id);
         $deleteItemFooter->delete();
 
         return view('contents.footer.itemFooterDelete', ['id' => $id]);
@@ -24,7 +24,7 @@ class FooterController extends Controller
 
     public function destroyLogo($id)
     {
-        $deleteFooterLogo = FooterLogo::find($id);
+        $deleteFooterLogo = FooterLogo::findOrFail($id);
         $deleteFooterLogo->delete();
 
         return redirect()->route('footer-manage');
@@ -32,7 +32,7 @@ class FooterController extends Controller
 
     public function destroyNetwork($id)
     {
-        $deleteFooterNetwork = FooterNetwork::find($id);
+        $deleteFooterNetwork = FooterNetwork::findOrFail($id);
         $deleteFooterNetwork->delete();
 
         return redirect()->route('footer-manage');
@@ -40,7 +40,7 @@ class FooterController extends Controller
 
     public function edit($id)
     {
-        $editFooterItem = Footer::find($id);
+        $editFooterItem = Footer::findOrFail($id);
 
         return view('contents.footer.editFooterItem', ['editFooterItem' => $editFooterItem]);
     }
@@ -85,7 +85,7 @@ class FooterController extends Controller
 
     public function update(Request $request, $id)
     {
-        $updateFooterItem            = Footer::find($id);
+        $updateFooterItem            = Footer::findOrFail($id);
         $updateFooterItem->item      = $request->input('item');
         $updateFooterItem->content   = $request->input('content');
         $updateFooterItem->champs_1  = $request->input('champs_1');

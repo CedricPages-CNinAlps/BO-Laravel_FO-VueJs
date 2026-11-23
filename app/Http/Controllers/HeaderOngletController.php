@@ -16,7 +16,7 @@ class HeaderOngletController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteTab = HeaderOnglet::find($id);
+        $deleteTab = HeaderOnglet::findOrFail($id);
         $deleteTab->delete();
 
         return view('contents.header.tabDelete', ['id' => $id]);
@@ -25,7 +25,7 @@ class HeaderOngletController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $editTab = HeaderOnglet::find($id);
+        $editTab = HeaderOnglet::findOrFail($id);
 
         return view('contents.header.editTab', ['editTab' => $editTab]);
     }
@@ -62,7 +62,7 @@ class HeaderOngletController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateTab         = HeaderOnglet::find($id);
+        $updateTab         = HeaderOnglet::findOrFail($id);
         $updateTab->visibility = $updateTab->visibility;
         $updateTab->onglet = $request->input('onglet');
         $updateTab->route  = $request->input('route');
@@ -74,7 +74,7 @@ class HeaderOngletController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateTab = HeaderOnglet::find($id);
+        $updateTab = HeaderOnglet::findOrFail($id);
         $updateTab->visibility = $request->input('visibility');
         $updateTab->save();
 

@@ -23,7 +23,7 @@ class ProductController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteProduct = Product::find($id);
+        $deleteProduct = Product::findOrFail($id);
 
         $newDeletedURL = new DeletedUrl();
         $newDeletedURL->pageOrigine = 'Catalogue produits';
@@ -42,14 +42,14 @@ class ProductController extends Controller
         $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editProduct = Product::find($id);
+        $editProduct = Product::findOrFail($id);
 
         return view('contents.product.editProduct', compact('editProduct', 'directories', 'images'));
     }
 
     public function view($id)
     {
-        $showProduct = Product::find($id);
+        $showProduct = Product::findOrFail($id);
 
 
         return view('contents.product.showProduct', compact('showProduct'));
@@ -158,7 +158,7 @@ class ProductController extends Controller
 // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateProduct = Product::find($id);
+        $updateProduct = Product::findOrFail($id);
         ($request->input('priority') !== null) ? $updateProduct->priority = $request->input('priority') : $updateProduct->priority = 1000;
         $updateProduct->visibility = $updateProduct->visibility;
         $updateProduct->name = $request->input('name');
@@ -188,7 +188,7 @@ class ProductController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateProduct = Product::find($id);
+        $updateProduct = Product::findOrFail($id);
         $updateProduct->visibility = $request->input('visibility');
         $updateProduct->save();
 

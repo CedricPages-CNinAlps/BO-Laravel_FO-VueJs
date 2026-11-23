@@ -22,7 +22,7 @@ class PillarController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deletePillar = Pillar::find($id);
+        $deletePillar = Pillar::findOrFail($id);
         $deletePillar->delete();
 
         return view('contents.pillar.PillarDelete', compact('id'));
@@ -31,7 +31,7 @@ class PillarController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $editPillar = Pillar::find($id);
+        $editPillar = Pillar::findOrFail($id);
         $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
@@ -42,7 +42,7 @@ class PillarController extends Controller
     // Méthode pour appeler la page de vue du lecteur
     public function view($id)
     {
-        $showPillar = Pillar::find($id);
+        $showPillar = Pillar::findOrFail($id);
 
         return view('contents.pillar.showPillar', compact('showPillar'));
     }
@@ -115,7 +115,7 @@ class PillarController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updatePillar = Pillar::find($id);
+        $updatePillar = Pillar::findOrFail($id);
         $updatePillar->visibility = $updatePillar->visibility;
         $updatePillar->name = $request->input('name');
         $updatePillar->description = $request->input('description');
@@ -128,7 +128,7 @@ class PillarController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updatePillar = Pillar::find($id);
+        $updatePillar = Pillar::findOrFail($id);
         $updatePillar->visibility = $request->input('visibility');
         $updatePillar->save();
 

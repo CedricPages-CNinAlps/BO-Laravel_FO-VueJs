@@ -25,7 +25,7 @@ class TeamController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteTeam = Team::find($id);
+        $deleteTeam = Team::findOrFail($id);
         $deleteTeam->delete();
 
         return view('contents.team.teamDelete', compact('id'));
@@ -33,7 +33,7 @@ class TeamController extends Controller
 
     public function destroyEmployee($id)
     {
-        $deleteEmployee = Employee::find($id);
+        $deleteEmployee = Employee::findOrFail($id);
         $deleteEmployee->delete();
 
         return redirect()->route('teams-manage');
@@ -45,7 +45,7 @@ class TeamController extends Controller
         $images = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editTeam = Team::find($id);
+        $editTeam = Team::findOrFail($id);
 
         return view('contents.team.editTeam', compact('editTeam', 'directories', 'images'));
     }
@@ -109,7 +109,7 @@ class TeamController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateTeam = Team::find($id);
+        $updateTeam = Team::findOrFail($id);
         $updateTeam->visibility = $updateTeam->visibility;
         $updateTeam->name = $request->input('name');
         $updateTeam->img = $request->input('img');
@@ -121,7 +121,7 @@ class TeamController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateTeam = Team::find($id);
+        $updateTeam = Team::findOrFail($id);
         $updateTeam->visibility = $request->input('visibility');
         $updateTeam->save();
 

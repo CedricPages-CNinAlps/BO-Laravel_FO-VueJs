@@ -24,7 +24,7 @@ class BrandController extends Controller
     // Méthode de confirmation de suppression
     public function destroy($id)
     {
-        $deleteBrand = Brand::find($id);
+        $deleteBrand = Brand::findOrFail($id);
 
         $newDeletedURL = new DeletedUrl();
         $newDeletedURL->pageOrigine = 'Liste marques';
@@ -43,14 +43,14 @@ class BrandController extends Controller
         $images      = Picture::all();
         $directoriesList = Storage::directories('public/assets');
         $directories = str_replace("public/assets/", "", $directoriesList);
-        $editBrand = Brand::find($id);
+        $editBrand = Brand::findOrFail($id);
 
         return view('contents.brand.editBrand', compact('editBrand', 'directories', 'images'));
     }
 
     public function view($id)
     {
-        $showBrand = Brand::find($id);
+        $showBrand = Brand::findOrFail($id);
 
         return view('contents.brand.showBrand', compact('showBrand'));
     }
@@ -140,7 +140,7 @@ class BrandController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
-        $updateBrand        = Brand::find($id);
+        $updateBrand        = Brand::findOrFail($id);
         ($request->input('priority') !== null) ? $updateBrand->priority = $request->input('priority') : $updateBrand->priority = 1000;
         $updateBrand->visibility = $updateBrand->visibility;
         $updateBrand->name         = $request->input('name');
@@ -157,7 +157,7 @@ class BrandController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
-        $updateBrand = Brand::find($id);
+        $updateBrand = Brand::findOrFail($id);
         $updateBrand->visibility = $request->input('visibility');
         $updateBrand->save();
 

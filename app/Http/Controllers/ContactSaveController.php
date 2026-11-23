@@ -115,7 +115,7 @@ class ContactSaveController extends Controller
     public function show($id)
     {
         $users = User::all();
-        $showArchive = ContactSave::find($id);
+        $showArchive = ContactSave::findOrFail($id);
         return view('contents.contactsSave.showContactSave', compact('showArchive','users'));
     }
 
@@ -144,7 +144,7 @@ class ContactSaveController extends Controller
 
     public function destroy($id)
     {
-        $deleteContactSave = ContactSave::find($id);
+        $deleteContactSave = ContactSave::findOrFail($id);
         $deleteContactSave->delete();
 
         return redirect()->route('archives-manage', compact('id'));

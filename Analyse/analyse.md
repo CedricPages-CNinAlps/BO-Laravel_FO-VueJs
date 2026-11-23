@@ -94,7 +94,8 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
 - **B1** : `public/.htaccess` déplacé vers `structure-robots/` (modification indexée, non commitée). Si c'est commité en l'état, les URL de la SPA donneront des 404 sous Apache. · ⏱ 10 min  
   <span style="color:red">🔴 **Corrigé** (`0fec37d`) : version prod rangée dans `structure-robots/.htaccess`, version locale non versionnée.</span>  
   <span style="color:green">🟢 **Reste à faire, en manuel** : sur le serveur, garder le `public/.htaccess` de prod (copie dans `structure-robots/.htaccess`), ne jamais déployer sans.</span>
-- **B2** : `find($id)` sans `OrFail` partout : un id inexistant donne une erreur 500 au lieu d'une 404 (ex. `PostController::destroy` lit `$deletePost['urlSEO']` sur `null`). · ⏱ 1 h
+- **B2** : `find($id)` sans `OrFail` partout : un id inexistant donne une erreur 500 au lieu d'une 404 (ex. `PostController::destroy` lit `$deletePost['urlSEO']` sur `null`). · ⏱ 1 h  
+  <span style="color:red">🔴 **Corrigé** (branche `correctifs-bugs-et-fragilités`) : 86 `find($id)` remplacés par `findOrFail($id)` dans 21 contrôleurs. Seul `AttachmentController` garde `find`, car il gère lui-même l'absence (réponse 422).</span>
 - **B3** : génération de slug (`PostController::show` et les 3 copies) : boucle de 25 essais avec 50 requêtes. Au-delà de 25 doublons, `urlSEO` reste vide. · ⏱ 45 min (factorisation incluse)
 - **B4** : quasiment aucune validation dans le BO (15 `validate()` pour plus de 20 contrôleurs). Une valeur vide peut casser le front. · ⏱ 1 j (FormRequest pour 20 modules)
 - **B5** : `'200'` passé en chaîne comme statut HTTP (`ContactController::submit`), et des imports inutilisés ou erronés (`PHPUnit\Framework\isEmpty`, `MongoDB\BSON\fromJSON`, `shell_exec`). · ⏱ 20 min
