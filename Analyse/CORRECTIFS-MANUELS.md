@@ -1,0 +1,75 @@
+# Correctifs manuels
+
+Actions que le code ne peut pas faire. Elles se font chez l'hébergeur, sur le serveur, ou sur GitHub.
+Les références (C1, C2…) renvoient à [analyse.md](analyse.md). Cocher au fur et à mesure et noter la date dans [JOURNAL.md](JOURNAL.md).
+
+**Ordre impératif :** §1 (changer les secrets) avant §2 (historique). Purger l'historique sans changer les secrets ne protège rien, car ils ont pu être copiés.
+
+---
+
+## 1. C1 : changer les secrets exposés (urgent)
+
+Fichiers en cause dans l'historique public : `structure-robots/.env.prod`, `.env.preprod`, `.env.local`, `.env.bak`, `.env.save`.
+Secrets **réellement renseignés**, en prod et en preprod : `DB_PASSWORD`, `MAIL_PASSWORD`, `APP_KEY`. Les clés AWS, Pusher et Redis sont vides : rien à faire de ce côté.
+
+### 1.1 Mot de passe de la base de données (prod puis preprod)
+- [ ] Espace client de l'hébergeur → Bases de données → utilisateur MySQL de la **prod** → changer le mot de passe (long, aléatoire, généré par le gestionnaire de mots de passe).
+- [ ] Sur le serveur, dans le `.env` de prod : mettre à jour `DB_PASSWORD`.
+- [ ] Même chose pour la **preprod**, avec un mot de passe **différent**.
+- [ ] Si `config:cache` est actif sur le serveur (voir §4) : lancer `php artisan config:clear` puis `php artisan config:cache`, sinon l'ancien mot de passe reste en cache.
+- [ ] Vérifier que le site s'affiche (prod et preprod).
+- [ ] Vérifier chez l'hébergeur que MySQL n'accepte **pas** de connexion depuis l'extérieur (accès distant désactivé ou limité à des IP).
+
+### 1.2 Mot de passe SMTP
+- [ ] Changer le mot de passe du compte mail utilisé par `MAIL_USERNAME`, dans le webmail ou l'espace client de l'hébergeur.
+- [ ] Mettre à jour `MAIL_PASSWORD` dans le `.env` de prod et de preprod, puis vider le cache de config comme au §1.1.
+- [ ] Tester le formulaire de contact : le mail doit bien arriver.
+- [ ] Regarder dans les éléments envoyés et les journaux SMTP de l'hébergeur s'il y a eu des envois suspects.
+
+### 1.3 `APP_KEY`
+⚠️ Effets : toutes les sessions sont déconnectées et les cookies chiffrés deviennent invalides. Le site ne chiffre pas de données en base avec cette clé (aucun `encrypt()` ni cast `encrypted` dans le code), donc **aucune donnée n'est perdue**.
+- [ ] Sur le serveur de **prod** : `php artisan key:generate --force`. La commande réécrit `APP_KEY` dans `.env`.
+- [ ] Vider puis reconstruire le cache de config (§1.1).
+- [ ] Même chose en **preprod**. Les deux clés doivent être **différentes**.
+- [ ] Se reconnecter au BO pour vérifier.
+
+### 1.4 Comptes du BO exposés (`users.csv`)
+`database/seeders/data/users.csv` contenait l'email et le hash du mot de passe de 3 comptes. Un hash bcrypt peut être cassé si le mot de passe est faible.
+- [ ] Dans le BO, faire changer le mot de passe de ces 3 comptes. La liste est dans le fichier local `database/seeders/data/users.csv`, qui n'est plus versionné.
+- [ ] Si l'un de ces mots de passe sert ailleurs (messagerie, hébergeur…), le changer aussi.
+
+---
+
+## 2. C1 : historique git (une fois le §1 terminé)
+
+Les fichiers ne sont plus suivis depuis le commit `16a0570` (branche `correctifs-securite-haute`), mais ils restent lisibles dans les anciens commits sur GitHub. Il faut choisir **une** option.
+
+### Option A : passer le dépôt en privé (simple, 2 min)
+- [ ] GitHub → dépôt `BO-Laravel_FO-VueJs` → Settings → General → Danger Zone → **Change visibility** → Private.
+- Limite : ce qui a déjà été copié ou indexé reste dehors. C'est pour ça que le §1 est obligatoire dans tous les cas.
+
+### Option B : purger l'historique (complet, environ 30 min, irréversible)
+À faire avec Claude, en séance, car c'est une opération destructive.
+- [ ] Prévenir toute personne qui a un clone du dépôt : elle devra **recloner**.
+- [ ] Faire une sauvegarde : `git clone --mirror` dans un dossier à part.
+- [ ] Lancer `git filter-repo` sur `structure-robots/.env*` et `database/seeders/data/users.csv`.
+- [ ] Faire un force-push de **toutes** les branches et des tags (133 branches locales et distantes à ce jour : faire le ménage avant, voir D7).
+- [ ] Demander à GitHub Support de purger les vues en cache des anciens commits.
+
+---
+
+## 3. C2 : vérifier les fichiers déjà envoyés en prod
+
+Avant le correctif, `/store_file` acceptait n'importe quel fichier et le rangeait dans `public/`, donc accessible et exécutable.
+- [ ] Sur le serveur de prod, lister `public/uploads/filereceived/`, par FTP ou en SSH avec `ls -la public/uploads/filereceived/`.
+- [ ] Chercher les fichiers suspects : extensions `.php`, `.phtml`, `.phar`, `.htaccess`, `.js`, `.html`, `.svg`, ou une double extension du type `cv.pdf.php`.
+- [ ] Si un fichier suspect est trouvé : **ne pas l'ouvrir dans le navigateur**. Le télécharger pour analyse, le supprimer du serveur, puis consulter les logs d'accès de l'hébergeur pour savoir s'il a été appelé. Dans ce cas, considérer le serveur comme compromis : en parler avant toute autre action.
+- [ ] Après le déploiement du correctif C2 : déplacer les CV légitimes vers le nouvel emplacement privé (la procédure sera précisée avec le correctif).
+
+---
+
+## 4. Vérifications sur le serveur
+
+- [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur. S'il existe, `config:cache` est actif, et les `env()` appelés hors de `config/` renvoient `null`. Noter le résultat dans JOURNAL.md.
+- [ ] Supprimer du serveur le dossier `structure-robots/` et les copies `.env.*` à la racine, s'ils y sont (voir [Publication.md](Publication.md) §4).
+- [ ] Vérifier que `https://<domaine>/.env` et `https://<domaine>/structure-robots/.env.prod` renvoient bien une erreur 403 ou 404.
