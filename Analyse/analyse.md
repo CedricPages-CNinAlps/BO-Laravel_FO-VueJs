@@ -1,0 +1,97 @@
+# Analyse du site
+
+Gravité : **CRITIQUE** = exploitable aujourd'hui · **HAUTE** = bug ou faille sérieuse · **MOYENNE** = dette qui coûte · **BASSE** = confort.
+Les constats marqués *(à confirmer)* sont déduits de la lecture du code, sans exécution.
+
+**⏱ Temps de développement avec Claude** : Claude écrit le code et les tests, tu relis, testes en local et valides.
+Ces temps ne comprennent pas : la recette client, le déploiement, l'attente de l'hébergeur, ni les arbitrages fonctionnels. 1 j = 7 h.
+
+## Synthèse des temps
+
+| Bloc | Points | Temps estimé |
+|---|---|---|
+| Phase 0 : urgences sécurité | C1, C2, C3, C4, B1 | **≈ 1 j** (8 h) |
+| Phase 1 : fiabiliser | C5, C6, C7, C8, B2 à B6, D4 | **≈ 4 j** |
+| Phase 2 : moderniser le back | D1 back, D2, D3, D5, D6, D7 | **≈ 7 j** |
+| Phase 2 : moderniser le front | D1 front, P1 à P4 | **≈ 13 à 18 j** |
+| **Total** | | **≈ 25 à 30 j** |
+
+## 1. Sécurité
+
+### C1. CRITIQUE : secrets réels commités dans un dépôt public · ⏱ 2 h
+`structure-robots/.env.prod`, `.env.preprod`, `.env.local`, `.env.bak` et `.env.save` sont suivis par git (depuis `cc83eda`). Ils contiennent l'`APP_KEY`, les identifiants de la BDD de prod et de preprod, et les identifiants SMTP. Le dépôt GitHub est public.
+- **Conséquences** : accès BDD si le port est joignable, envoi de mails au nom du domaine, et forge de cookies et de sessions avec l'`APP_KEY`.
+- **À faire** : changer **tous** ces secrets (le mot de passe BDD, SMTP et l'APP_KEY doivent être régénérés). Puis retirer les fichiers du suivi, les ajouter au `.gitignore`, et purger l'historique (git filter-repo) ou passer le dépôt en privé. Supprimer les fichiers ne suffit pas : ils restent dans l'historique.
+- **Également exposé** : `database/seeders/data/users.csv` (emails et hashs bcrypt de 3 comptes) est commité dans le même dépôt public. À retirer, et à purger de l'historique en même temps.
+- ⏱ Retrait du suivi et `.gitignore` : 15 min · purge de l'historique et force-push : 30 min · changement des secrets chez l'hébergeur (fait par toi, Claude guide) : 1 h.
+
+### C2. CRITIQUE : envoi de fichier public sans aucun contrôle → exécution de code · ⏱ 1 h
+`app/Http/Controllers/ContactController.php` (`fileStore`) : en prod, `POST /store_file` est public (`webProd.php`). Le fichier est déplacé dans `public/uploads/filereceived/` **sous son nom d'origine**, sans validation de type ni de taille.
+- **Scénario** : un visiteur envoie `x.php`, puis l'ouvre via `/uploads/filereceived/x.php` : PHP l'exécute sur le serveur. On peut aussi écraser un fichier existant, ou viser un autre dossier par traversée de chemin dans le nom.
+- **À faire** : valider (`mimes:pdf,jpg,png,doc,docx|max:…`), stocker hors de `public/` sous un nom aléatoire, et ajouter un throttle.
+- ⏱ Correctif et test : 40 min · contrôle du dossier en prod : 20 min.
+
+### C3. HAUTE : formulaire de contact = relais de spam · ⏱ 45 min
+`ContactController::submit` envoie le mail **à l'adresse saisie** (`$message->to($request->email)`) avec le sujet et le message saisis. Il n'y a pas de throttle, et le honeypot n'est appliqué que sur l'enregistrement d'utilisateur.
+- **Scénario** : un robot envoie des milliers de mails depuis `noreply@groupe-mo.fr` vers des tiers, et la réputation du domaine est détruite.
+- **À faire** : `throttle` sur `/submit` et `/store_file`, `ProtectAgainstSpam`, et pas de copie libre vers l'expéditeur (ou un accusé de réception au texte fixe).
+
+### C4. HAUTE : les rôles ne sont vérifiés que dans les vues · ⏱ 4 h
+Aucun contrôleur ne vérifie le rôle : il n'y a ni policy ni gate (`AuthServiceProvider` vide), et les `@if(Auth::user()->role !== env(...))` ne font que masquer des boutons.
+- **Scénario** : un compte « lecteur » envoie `PUT /bo-groupe-mo/user/manage-update/{son id}` avec `role=<admin>` et devient administrateur. Il peut aussi supprimer n'importe quel utilisateur (`DELETE user/delete/{id}`) ou modifier l'email d'un autre compte (`update-my-information/{id}` ne vérifie pas que `{id}` est bien lui).
+- **À faire** : un middleware `role:` ou des Gates sur les groupes de routes, plus `abort_unless($id == auth()->id())` sur les routes « mes informations ».
+- ⏱ Matrice rôles × modules, extraite des vues et validée avec toi : 1 h · middleware et routes : 2 h · tests : 1 h.
+
+### C5. HAUTE : `env()` hors des fichiers de config alors que la prod lance `config:cache` *(à confirmer en prod)* · ⏱ 3 h
+367 appels à `env()` dans `app/`, `resources/views` et `routes`. Or `preprare-prod.sh` lance `php artisan config:cache`, et après ça `env()` renvoie `null` hors de `config/`.
+- **Conséquences probables** : toutes les comparaisons de rôle valent `role !== null`, donc tout le monde voit tout. Les copies cachées du formulaire de contact (`VAR_MAIL_*`) sont vides : les demandes n'arrivent qu'à l'expéditeur, pas aux agences.
+- **À faire** : déclarer ces valeurs dans un `config/groupemo.php` et remplacer les `env()` par `config()`.
+- ⏱ Vérification en prod : 15 min · création de `config/groupemo.php` et remplacement : 2 h · contrôle des pages BO et du mail : 45 min.
+
+### C6. MOYENNE : XSS stockée · ⏱ 3 h
+- 98 `v-html` côté Vue et 37 `{!! !!}` côté Blade affichent du contenu du back-office sans filtrage (contenu riche TinyMCE). Le risque vient des comptes BO, faible si ces comptes sont de confiance.
+- Les SVG sont acceptés à l'envoi (`PictureController::store`, enregistrés tels quels) : un SVG peut contenir du JS, exécuté si on l'ouvre directement.
+- **À faire** : purifier le HTML à l'enregistrement (HTMLPurifier) et refuser ou nettoyer les SVG.
+- ⏱ Purification à l'enregistrement : 2 h · SVG : 30 min · nettoyage des contenus existants (commande artisan) : 30 min.
+
+### C7. MOYENNE : les endpoints `/data/*List` exposent tout · ⏱ 1 h 30
+Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibility='null'`) : brouillons d'articles, offres d'emploi non publiées, etc. Le filtrage se fait dans le navigateur.
+- **À faire** : `where('visibility','on')` côté serveur, et ne sélectionner que les colonnes utiles.
+
+### C8. BASSE · ⏱ 1 h au total
+- `POST /changePassword` sans middleware `auth` (`routes/auth.php`) : erreur 500 si on l'appelle sans session. Pas exploitable, mais à corriger. ⏱ 5 min
+- `AttachmentController::store` instancie une classe donnée par la requête (`attachable_type`). Accessible seulement aux comptes BO, et limité aux classes qui ont `attachments()`. À restreindre par une liste blanche (morph map). ⏱ 20 min
+- Le clic droit est désactivé (`document.oncontextmenu`) : nuisible pour l'accessibilité, et ne protège rien. ⏱ 5 min
+- Matomo est configuré avec `requireConsent: false` alors que tarteaucitron est présent : à vérifier côté RGPD. ⏱ 30 min
+
+## 2. Bugs et fragilités
+- **B1** : `public/.htaccess` déplacé vers `structure-robots/` (modification indexée, non commitée). Si c'est commité en l'état, les URL de la SPA donneront des 404 sous Apache. · ⏱ 10 min
+- **B2** : `find($id)` sans `OrFail` partout : un id inexistant donne une erreur 500 au lieu d'une 404 (ex. `PostController::destroy` lit `$deletePost['urlSEO']` sur `null`). · ⏱ 1 h
+- **B3** : génération de slug (`PostController::show` et les 3 copies) : boucle de 25 essais avec 50 requêtes. Au-delà de 25 doublons, `urlSEO` reste vide. · ⏱ 45 min (factorisation incluse)
+- **B4** : quasiment aucune validation dans le BO (15 `validate()` pour plus de 20 contrôleurs). Une valeur vide peut casser le front. · ⏱ 1 j (FormRequest pour 20 modules)
+- **B5** : `'200'` passé en chaîne comme statut HTTP (`ContactController::submit`), et des imports inutilisés ou erronés (`PHPUnit\Framework\isEmpty`, `MongoDB\BSON\fromJSON`, `shell_exec`). · ⏱ 20 min
+- **B6** : la même route `attachments.store` est déclarée 5 fois dans des préfixes différents, et seule la dernière garde son nom. · ⏱ 20 min
+
+## 3. Dette technique
+- **D1, fin de support** : PHP 7.4, Laravel 8, Vue 2, Vuetify 2, PHPStan 0.12 ne reçoivent plus de correctifs de sécurité. Il y a aussi des dépendances npm en double (bootstrap + tailwind + vuetify, `popper.js` + `@popperjs/core`, jquery).
+  - ⏱ Back (PHP 8.2+, Laravel 8 → 10 → 11, image Docker, PHPStan) : **3 j**
+  - ⏱ Front (Vue 3, Vuetify 3, Vite, ~8 200 lignes de composants) : **10 à 15 j**. C'est le plus gros poste, à arbitrer face à une réécriture en Blade.
+  - ⏱ Ménage des dépendances npm : 2 h
+- **D2, duplication** : 20 modules CRUD copiés-collés (contrôleur de 130 à 220 lignes et 6 à 7 vues chacun), `Url_Rewriting` en 4 exemplaires, la chaîne de visibilité recopiée partout. · ⏱ 2 j (factorisation progressive, sans tout réécrire)
+- **D3, conventions trompeuses** : `show()` crée, `view()` affiche, `admin.js` désigne le front public. Visibilité stockée en chaînes `'on'`/`'null'`. · ⏱ 1 j (renommages, migration booléenne)
+- **D4, tests** : seuls les tests Breeze par défaut existent. Aucun test métier (contact, slugs, visibilité, rôles). · ⏱ 1 j (socle de tests métier)
+- **D5, config par copie de fichiers** : routes et `.env` différents par environnement, échangés par script (`structure-robots/`). La preprod n'exécute donc pas les mêmes routes que la prod. · ⏱ 2 h
+- **D6, assets compilés commités** : conflits permanents sur `public/js` et les lockfiles (cf. le working tree actuel). Le README est celui de Laravel par défaut. · ⏱ 3 h (build au déploiement et scripts)
+- **D7** : environ 70 branches distantes anciennes, dont des reverts Snyk. · ⏱ 1 h 30 (ménage des branches 30 min et README 1 h)
+
+## 4. Performance
+- **P1** : au chargement de la SPA, ~19 requêtes `/data/*List` qui renvoient chacune une table complète. Tout est chargé avant l'affichage de la première page, même ce qui ne sert pas. · ⏱ 1 j (chargement par page)
+- **P2** : `Picture::all()` est chargé dans chaque formulaire d'édition (posts, produits…). Ça grossira avec la médiathèque. · ⏱ 2 h
+- **P3** : le rendu côté client seul (SPA sans SSR) pèse sur le SEO d'un site vitrine, même avec vue-meta et le sitemap. · ⏱ 2 h pour l'évaluation · 2 à 3 j pour la mise en place d'un prérendu
+- **P4** : tous les composants de page sont dans un seul bundle (`require()` sans découpage par route). · ⏱ 30 min
+
+## 5. Points positifs
+- Structure BO homogène : une fois un module compris, on les comprend tous.
+- Gestion des URL supprimées (`DeletedUrl`) pour le SEO, sitemap, honeypot, activitylog.
+- Outillage présent (Makefile, Docker, PHPStan, CS-Fixer) même s'il est peu exploité.
+- Règles de commit documentées.

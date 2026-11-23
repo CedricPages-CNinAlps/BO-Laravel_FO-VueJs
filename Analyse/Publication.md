@@ -1,0 +1,248 @@
+# Publication en production
+
+Liste établie le 2026-11-23 à partir du code (branche `Analyse`, base `PREPRODUCTION` `e5a9278`).
+
+**Hypothèses**, à corriger si besoin :
+- La prod tourne sous **Apache** (présence de `.htaccess`). Le Docker/nginx du dépôt ne sert qu'en local.
+- La racine web (DocumentRoot) pointe sur `public/`.
+- L'envoi se fait par FTP/SFTP, avec un accès SSH pour lancer `php artisan`.
+
+Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le code et le `.env` sont téléchargeables. Il faut alors corriger ça avant tout le reste.
+
+---
+
+## 1. Préparation en local (avant envoi)
+
+1. `npm ci && npm run prod` : compile `public/js/admin.js`, `backoffice.js`, `editor.js`, `public/css/app.css`, `mix-manifest.json` (versionnés) et recopie `public/images`, `public/fonts` et `public/videos`.
+2. Remplacer les fichiers propres à la preprod par leur variante prod :
+   | Source | Destination |
+   |---|---|
+   | `structure-robots/webProd.php` | `routes/web.php` |
+   | `structure-robots/robotsProd.txt` | `public/robots.txt` |
+   | `structure-robots/.htaccess` | `public/.htaccess` |
+   | `structure-robots/sitemapProd.xml` | `public/sitemap.xml` *(si un sitemap statique est encore utilisé : la route `/sitemap.xml` le génère déjà)* |
+3. `composer install --no-dev --optimize-autoloader` si `vendor/` est envoyé depuis le poste.
+   ⚠️ **Prérequis** : `app/Support/Helpers.php` est déclaré dans `autoload-dev` (`composer.json`). Avec `--no-dev`, la fonction `recursive_array_replace()` disparaît et **`/trans` renvoie une erreur 500**. Il faut déplacer cette entrée dans `autoload.files` avant (correction de 2 min), ou installer sans `--no-dev`.
+
+---
+
+## 2. À POUSSER sur le serveur
+
+### Racine du projet
+| Élément | Remarque |
+|---|---|
+| `app/` | complet |
+| `bootstrap/app.php` | |
+| `bootstrap/cache/` | **dossier vide** (inscriptible). Ne **pas** envoyer `packages.php` / `services.php` locaux : ils référencent debugbar et ide-helper, absents en `--no-dev`, d'où une erreur 500 au démarrage. |
+| `config/` | complet |
+| `database/migrations/` | uniquement les migrations |
+| `resources/views/` | complet |
+| `resources/lang/` | lu par `/trans` |
+| `routes/` | `web.php` (version **prod**), `auth.php`, `api.php`, `channels.php`, `console.php` |
+| `storage/` | **structure seulement**, à créer si absente : `app/public/`, `framework/cache/data/`, `framework/sessions/`, `framework/views/`, `logs/` (inscriptibles) |
+| `vendor/` | si pas de `composer install` sur le serveur (voir le prérequis du §1) |
+| `artisan` | |
+| `composer.json`, `composer.lock` | seulement si `composer install` est lancé sur le serveur |
+
+### Dossier `public/`
+| Élément | Remarque |
+|---|---|
+| `index.php` | |
+| `.htaccess` | version **prod** (`structure-robots/.htaccess`) : HTTPS, www, redirections 301 |
+| `css/app.css` | sans `app.css.map` |
+| `js/admin.js`, `js/backoffice.js`, `js/editor.js` | + leurs `*.LICENSE.txt`, sans les `*.map` |
+| `js/tinymce/` | utilisé par l'éditeur du BO (langue `fr_FR`) |
+| `mix-manifest.json` | indispensable pour `mix()` et le versionnage |
+| `fonts/` | complet (Fira, MDI, vendor) |
+| `images/pictos/`, `images/vendor/`, `images/marker-*.png` | assets du code |
+| `assets/` | logos, icônes, réseaux |
+| `favicon.ico`, `Cedevium_CS_Logotype.ico` | |
+| `manifest.json` | référencé par `home.blade.php` |
+| `robots.txt` | version **prod** |
+| `.well-known/security.txt` | |
+
+---
+
+## 3. NE JAMAIS ÉCRASER NI SUPPRIMER sur le serveur
+Ces fichiers sont créés par le site en production. Les remplacer par la copie locale fait perdre des données.
+
+| Élément | Pourquoi |
+|---|---|
+| `.env` | configuration prod, à maintenir **sur le serveur uniquement** |
+| `public/images/import/` | images envoyées depuis le BO (médiathèque). La copie locale (752 fichiers suivis par git) peut être en retard sur la prod. |
+| `public/videos/` | vidéos envoyées depuis le BO (`VideoController`) |
+| `public/uploads/filereceived/` | pièces jointes du formulaire de contact. ⚠️ À **contrôler** : voir C2 dans analyse.md. |
+| `storage/app/`, `storage/logs/` | fichiers applicatifs et journaux |
+| `public/storage` | lien symbolique (`php artisan storage:link`), s'il existe |
+
+Envoi FTP : désactiver l'option « supprimer les fichiers distants absents en local » sur `public/`.
+
+---
+
+## 4. À SUPPRIMER du serveur (s'ils y sont) et ne pas envoyer
+
+### Secrets et données sensibles (priorité)
+| Élément | Raison |
+|---|---|
+| `structure-robots/` (tout le dossier, dont `.env.prod`, `.env.preprod`, `.env.local`, `.env.bak`, `.env.save`) | contient des mots de passe en clair |
+| `.env.example`, `.env.bak`, `.env.local`, `.env.prod`, `.env.*` à la racine | copies créées par `preprare-prod.sh` (`.env.local`, `.env.bak`) |
+| `database/seeders/` (dont `data/*.csv`) | `users.csv` contient emails et hashs de mots de passe |
+| `.git/` | tout l'historique, secrets compris |
+| `.scripts/` (dont `tmp-data/`, `store-access-database.sh`, `export-all-data-of-database.sh`) | scripts d'accès et d'export de la BDD |
+
+### Outillage de dev / build
+`.docker/`, `docker-compose.yml`, `Makefile`, `Makefile.bak`, `Makefile.dockerSave`, `node_modules/`, `package.json`, `package-lock.json`, `package.old.json`, `yarn.lock`, `webpack.mix.js`, `tailwind.config.js`, `vue.config.js`, `.babelrc`, `.prettierrc`, `.editorconfig`, `.styleci.yml`, `.php-cs-fixer.php`, `phpstan.neon`, `phpunit.xml`, `.phpunit.result.cache`, `_ide_helper.php`, `.phpstorm.meta.php`, `.idea/`, `.vscode/`, `.claude/`, `.docs/`, `.todo`, `tests/`, `src/` (plugin Vuetify, sert seulement au build), `resources/js/`, `resources/css/`, `resources/sass/`, `resources/images/`, `resources/videos/` (sources déjà compilées ou copiées dans `public/`), `server.php` (sert seulement à `artisan serve`), `README.md`, `SECURITY.md`, `manifest.json` **à la racine** (doublon, celui de `public/` est le bon), `Analyse/`, `storage/debugbar/`.
+
+### Fichiers inutiles dans `public/`
+| Élément | Raison |
+|---|---|
+| `public/js/*.map`, `public/css/*.map` | source maps : exposent le code source |
+| `public/hot` | fichier du mode `mix watch --hot`, casse les URL d'assets s'il est présent |
+| `public/main.js` | bundle webpack vide, référencé nulle part |
+| `public/js/tarteaucitron/` | init faite en ligne dans `home.blade.php`, fichier non référencé |
+| `public/web.config` | configuration IIS, inutile sous Apache |
+| `routes/admin-bo.php` | non chargé (commenté dans `RouteServiceProvider`) |
+
+---
+
+## 5. Après l'envoi (SSH, dans le dossier du projet)
+
+```bash
+php artisan down                      # facultatif, si migrations
+php artisan migrate --force           # seulement s'il y a de nouvelles migrations
+php artisan storage:link              # une seule fois, si public/storage absent
+php artisan optimize:clear
+php artisan config:cache              # ⚠️ voir C5 dans analyse.md : casse les env() hors config
+php artisan route:cache
+php artisan view:cache
+php artisan up
+```
+Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
+
+**Note C5** : tant que les `env()` n'ont pas été remplacés par `config()`, il vaut mieux **ne pas lancer `config:cache`**. Sinon les rôles BO et les destinataires des mails de contact sont perdus. Utiliser `php artisan optimize:clear` seul.
+
+## 6. Vérifications après mise en ligne
+- [ ] Page d'accueil publique sans connexion (preuve que c'est bien `webProd.php`)
+- [ ] `/trans` et `/icons` renvoient du JSON (pas d'erreur 500)
+- [ ] `/sitemap.xml` et `/robots.txt` sont les versions prod
+- [ ] HTTPS forcé, redirection www OK
+- [ ] Connexion au BO, envoi d'une image
+- [ ] Formulaire de contact : mail reçu par l'agence et le service
+- [ ] `https://<domaine>/.env`, `/structure-robots/.env.prod`, `/js/admin.js.map` → **404**
+
+---
+
+## 7. Travailler sur le site en local
+
+### Ce qu'il faut savoir avant
+- **Version de PHP : 8.1 ou 8.2 obligatoire.** Le `composer.lock` actuel contient des paquets qui exigent PHP ≥ 8.1, et `nette/schema` refuse PHP 8.3. Vérifié avec `composer check-platform-reqs` : ça échoue en PHP 8.3.1, la version par défaut de MAMP.
+- **Le Docker du dépôt n'est plus utilisable en l'état.** Son image PHP est en 7.4, incompatible avec le lock. Le service `app` pointe vers un service `redis` qui n'existe pas dans `docker-compose.yml`, et les images sont sur le registre GitLab `groupemo` (probablement privé). Le `Makefile` actuel (`make start`) lance de toute façon les commandes directement sur la machine, sans Docker.
+- **La méthode recommandée est donc MAMP** (déjà installé : Apache + MySQL + PHP 8.2.14), avec Node et Yarn installés sur la machine.
+
+### Installation (une seule fois)
+1. **Code**
+   ```bash
+   git clone https://github.com/CedricPages-CNinAlps/BO-Laravel_FO-VueJs.git
+   cd BO-Laravel_FO-VueJs
+   git switch PREPRODUCTION        # ou la branche de travail
+   ```
+2. **MAMP**
+   - Préférences → PHP : **8.2.14**.
+   - Serveur web Apache, **Document Root = `<projet>/public`** (ou un vhost `groupemo.local` → `public/`).
+   - Activer l'extension `imagick` (ou mettre `IMAGE_DRIVER=gd` dans `.env`).
+   - Ajouter `C:\MAMP\bin\php\php8.2.14` **avant** `php8.3.1` dans le PATH du terminal (`php -v` doit afficher 8.2).
+3. **`public/.htaccess` en local** : ne pas utiliser la version prod, qui force HTTPS et `www` et rend le site injoignable en local. Créer celui-ci, la version standard de Laravel :
+   ```apache
+   <IfModule mod_rewrite.c>
+       <IfModule mod_negotiation.c>
+           Options -MultiViews -Indexes
+       </IfModule>
+       RewriteEngine On
+       RewriteCond %{HTTP:Authorization} .
+       RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+       RewriteCond %{REQUEST_FILENAME} !-d
+       RewriteCond %{REQUEST_URI} (.+)/$
+       RewriteRule ^ %1 [L,R=301]
+       RewriteCond %{REQUEST_FILENAME} !-f
+       RewriteCond %{REQUEST_FILENAME} !-d
+       RewriteRule ^ index.php [L]
+   </IfModule>
+   ```
+4. **`.env`** : `cp .env.example .env`, puis compléter. `.env.example` ne contient pas les variables propres au projet, sans lesquelles les rôles et le formulaire de contact ne fonctionnent pas :
+   ```dotenv
+   APP_NAME="Groupe MO"
+   APP_URL=http://localhost:8888          # port MAMP
+   DB_HOST=127.0.0.1
+   DB_PORT=8889                           # MySQL MAMP (3306 si modifié)
+   DB_DATABASE=groupe-mo-laravel-vue
+   DB_USERNAME=root
+   DB_PASSWORD=root
+   MAIL_HOST=127.0.0.1                    # ou Mailtrap / MailHog : ne jamais mettre le SMTP de prod en local
+   MAIL_PORT=1025
+   APP_LOCALE=fr
+   APP_TIMEZONE=Europe/Paris
+   IMAGE_DRIVER=gd                        # ou imagick si l'extension est active
+   SESSION_SECURE_COOKIE=false
+   DEBUGBAR_ENABLED=true
+
+   USER_SUPER='superAdmin'
+   USER_ADMIN='admin'
+   USER_COMMERCE='commerce'
+   USER_EDITOR='editor'
+   USER_READER='reader'
+   USER_RH='rh'                           # utilisé dans le code mais absent de tous les .env existants
+
+   VAR_GLOB_GRENOBLE="Agence CMO - Grenoble"
+   VAR_GLOB_CHAMBERY="Agence DMO - Chambéry"
+   VAR_GLOB_NORD_ISERE="Agence EMO - Nord Isère"
+   VAR_GLOB_WEB="Service Web"
+   VAR_MAIL_WEB=dev@localhost             # en local : toutes les adresses de test
+   VAR_MAIL_RH=dev@localhost
+   VAR_MAIL_COMMERCE_GRENOBLE=dev@localhost
+   VAR_MAIL_SAV_GRENOBLE=dev@localhost
+   VAR_MAIL_ADMINISTRATIF_GRENOBLE=dev@localhost
+   VAR_MAIL_COMMERCE_CHAMBERY=dev@localhost
+   VAR_MAIL_SAV_CHAMBERY=dev@localhost
+   VAR_MAIL_ADMINISTRATIF_CHAMBERY=dev@localhost
+
+   MIX_APP_NAME="${APP_NAME}"
+   MIX_APP_ENV="${APP_ENV}"
+   MIX_APP_URL="${APP_URL}"
+   MIX_GRENOBLE="${VAR_GLOB_GRENOBLE}"
+   MIX_CHAMBERY="${VAR_GLOB_CHAMBERY}"
+   MIX_NORD_ISERE="${VAR_GLOB_NORD_ISERE}"
+   MIX_WEB="${VAR_GLOB_WEB}"
+   ```
+5. **Dépendances et clé**
+   ```bash
+   composer install
+   php artisan key:generate
+   php artisan storage:link
+   yarn install --frozen-lockfile      # Node 18 ou 20 LTS conseillé (Node 25 non testé avec Laravel Mix 6)
+   yarn dev
+   ```
+6. **Base de données** : créer la base `groupe-mo-laravel-vue` (utf8mb4) dans phpMyAdmin (MAMP), puis au choix :
+   - **Recommandé** : importer un **dump de la prod** (phpMyAdmin → Exporter). Les seeders datent de 2021 et ne reflètent plus le contenu réel. Après import, `php artisan migrate` pour les éventuelles nouvelles migrations.
+   - **À défaut** : `php artisan migrate:fresh --seed` (données de 2021).
+7. **Médias** : récupérer depuis la prod `public/images/import/` et `public/videos/`, sinon les images du site seront cassées.
+8. **Compte BO** : en preprod/local, **tout le site est derrière une connexion** (`routes/web.php`). Créer un compte :
+   ```bash
+   php artisan tinker
+   >>> \App\Models\User::create(['name'=>'Dev','email'=>'dev@localhost','password'=>bcrypt('motdepasse'),'role'=>'superAdmin']);
+   ```
+   Se connecter sur `http://localhost:8888/login`. Le BO est sous `/bo-groupe-mo/dashboard`.
+
+### Au quotidien
+| Besoin | Commande |
+|---|---|
+| Recompiler à chaque modification JS/CSS | `yarn watch` |
+| Vider les caches après un changement de `.env`, de config ou de routes | `php artisan optimize:clear` |
+| Ne **pas** lancer en local | `config:cache`, `route:cache` (voir C5 : ça masque les `env()`) |
+| Logs | `storage/logs/laravel.log` |
+| Tests / qualité | `php artisan test` · `vendor/bin/phpstan analyse` · `vendor/bin/php-cs-fixer fix --dry-run` |
+| Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, ni les `*.map`. Pour `public/js` et `public/css` : compiler avec `yarn prod` juste avant (voir D6). |
+
+### Passer une évolution en production
+1. Développer sur une branche issue de `PREPRODUCTION`, puis fusionner dans `PREPRODUCTION`.
+2. Tester sur le serveur de preprod.
+3. Fusionner dans `PRODUCTION`, puis suivre les §1 à §6 de ce document.

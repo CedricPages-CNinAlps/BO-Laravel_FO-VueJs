@@ -1,0 +1,32 @@
+# Plan d'évolution
+
+Ordre : d'abord ce qui est exploitable aujourd'hui, ensuite ce qui fiabilise, enfin ce qui modernise.
+Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases sont à ajuster quand l'évolution visée sera précisée.
+
+## Phase 0 : Urgences sécurité (avant toute autre chose)
+- [ ] **C1** Changer les secrets exposés : mot de passe BDD prod et preprod, SMTP, `APP_KEY`. *(action côté hébergeur, hors code)*
+- [ ] **C1** Retirer `structure-robots/.env.*` du suivi, compléter `.gitignore`, purger l'historique ou passer le dépôt en privé.
+- [ ] **C2** Sécuriser `/store_file` : validation type/taille, stockage hors `public/`, nom aléatoire, throttle. Vérifier qu'aucun fichier suspect n'est déjà présent dans `public/uploads/filereceived/` en prod.
+- [ ] **C3** Throttle et honeypot sur `/submit`, et plus de mail libre envoyé à l'adresse saisie.
+- [ ] **C4** Autorisation côté serveur : middleware de rôle sur les routes BO, contrôle de propriété sur « mes informations ».
+- [ ] **B1** Décider du sort de `public/.htaccess` (restaurer ou non) avant de commiter le working tree.
+
+## Phase 1 : Fiabiliser
+- [ ] **C5** Vérifier en prod si `config:cache` est actif, puis remplacer les `env()` par `config('groupemo.*')`.
+- [ ] **C7** Filtrer `visibility` côté serveur dans les endpoints `/data/*List`.
+- [ ] **B2** `findOrFail` partout.
+- [ ] **B4** Validation (FormRequest) sur les créations et modifications du BO.
+- [ ] **D4** Tests de base : contact (envoi, validation), upload, rôles, visibilité.
+- [ ] **D2/B3** Factoriser `Url_Rewriting` avec `Str::slug()` et un suffixe incrémental sans limite.
+
+## Phase 2 : Moderniser (à arbitrer selon l'évolution visée)
+- [ ] **D1** Passer à PHP 8.2+ et Laravel 10, puis 11 (montée par étapes de version).
+- [ ] **D1** Front : Vue 2 → Vue 3 + Vuetify 3 (ou retrait de Vuetify), Mix → Vite.
+- [ ] **P1/P4** Charger les données à la demande, par page, et découper le bundle par route.
+- [ ] **P3** Évaluer SSR/prérendu (ou retour au Blade) pour le SEO.
+- [ ] **D5** Un seul `routes/web.php` piloté par la config, au lieu de fichiers échangés.
+- [ ] **D6** Ne plus commiter `public/js` / `public/css`, et construire au déploiement.
+- [ ] **D7** Faire le ménage dans les branches, écrire un vrai README.
+
+## Évolution demandée
+*(à compléter quand l'évolution à mettre en place sera définie)*

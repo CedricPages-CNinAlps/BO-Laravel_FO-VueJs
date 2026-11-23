@@ -1,0 +1,59 @@
+# Contexte du projet
+
+## Identité
+- **Site** : site vitrine du Groupe MO (agences Grenoble / Chambéry, Nord-Isère en commentaire), avec catalogue produits/marques, actualités, recrutement et formulaires de contact. Logo et favicon récemment remplacés par les assets Cedevium (commit `e5a9278`).
+- **Dépôt** : https://github.com/CedricPages-CNinAlps/BO-Laravel_FO-VueJs (**public**, pas un fork). Premier commit le 2021-06-16. Environ 910 commits, environ 70 branches de fonctionnalités, dont des reverts Snyk.
+- **Branches clés** : `main` (par défaut), `PREPRODUCTION` (travail courant), `PRODUCTION`, `PRODUCTION-DONE`.
+- **Images Docker** sur `registry.gitlab.com/groupemo/docker/*` (GitLab d'origine du projet).
+
+## Stack
+| Couche | Techno | Version | État |
+|---|---|---|---|
+| Back | Laravel | 8.83.27 | Fin de support (janv. 2023) |
+| Runtime | PHP (Docker) | 7.4-fpm | Fin de support (nov. 2022) |
+| Front public | Vue 2 + Vue Router 3 + Vuex 3 + Vuetify 2 | 2.7.16 | Fin de support (déc. 2023) |
+| Back-office | Blade + Tailwind 3 + Alpine 3 (Breeze) | - | OK |
+| Build | Laravel Mix 6 / Webpack 5 | - | Maintenu a minima |
+| BDD | MySQL (Docker) | - | - |
+| Divers | Matomo (vue-matomo, siteId 3), tarteaucitron (cookies), Leaflet (carte), Intervention Image, spatie/activitylog, spatie/honeypot, page-speed | | |
+| Qualité | PHPStan 0.12 + Larastan 0.7, PHP-CS-Fixer, Prettier, PHPUnit 9 | | Tests = squelette Breeze |
+
+## Architecture
+
+```
+Navigateur ──► routes/web.php
+   │            ├─ /login, /forgot-password…  (routes/auth.php, Breeze)
+   │            ├─ /bo-groupe-mo/*   [auth]  ──► Controllers ──► Blade (resources/views/contents/<module>/*)
+   │            ├─ /data/<xxx>List   ──► Controllers::index() ──► JSON (Model::all())
+   │            ├─ /submit, /store_file          (formulaire de contact)
+   │            ├─ /trans, /icons                (traductions + SVG en JSON, publics)
+   │            └─ /{vue_capture?}   ──► HomeController ──► home.blade.php ──► SPA Vue
+   │
+   └─ SPA Vue (resources/js/admin.js → Admin.vue)
+        └─ au démarrage, Admin.vue appelle ~19 endpoints /data/*List et remplit le store Vuex (resources/js/stores/)
+        └─ pages : resources/js/components/*.vue → sections/ → subcomponents/
+```
+
+- **Nommage trompeur** : `resources/js/admin.js` et `Admin.vue` sont le **front public**. Le back-office est en Blade, avec `resources/js/backoffice.js`. `resources/js/app.js` est vide et n'est pas compilé.
+- **Modules BO** (un contrôleur, un modèle et un dossier de vues chacun) : header (onglets), footer (+ logos, réseaux), agence, activity, pillar, team, employee, chantier (Construction), jumbotron, posts (+ attachments), content, product, brand, user, pictures, videos, servicescontacts, contactsaved (archives des contacts), home-page (Limit), job-offer.
+- **Convention de routes BO** (pas de `Route::resource`, sauf pictures/videos) :
+  `GET manage` (liste) · `GET add` · `POST add` → méthode `show()` (**qui crée**) · `GET edit/{id}` · `PUT update/{id}` · `PUT manage-update/{id}` (visibilité) · `GET show/{id}` → `view()` · `DELETE delete/{id}`.
+- **Visibilité** : colonne `visibility` = chaîne `'on'` / `'null'`, et non un booléen.
+- **SEO** : slug généré par `Url_Rewriting()`, copié dans 4 contrôleurs. À la suppression, une ligne `DeletedUrl` est créée pour les redirections. Sitemap via `SitemapsController`.
+- **Rôles** : `users.role` est comparé à `env('USER_READER'|'USER_EDITOR'|'USER_ADMIN'|'USER_COMMERCE'|'USER_RH')`, **uniquement dans les vues Blade**.
+- **Médias** : `PictureController` redimensionne avec Intervention (plusieurs largeurs) dans `storage/app/public/assets/<dossier>`. `Attachment` est polymorphe (`attachable_type` / `attachable_id`).
+- **Contact** : `ContactController::submit` envoie le mail et choisit les destinataires en copie cachée selon l'agence et le service (variables `VAR_MAIL_*` lues via `env()`), puis archive dans `contacts_save`.
+
+## Environnements et déploiement
+- `structure-robots/` contient les variantes par environnement : `webPreprod.php` / `webProd.php` (routes), `robots*.txt`, `sitemap*.xml`, `.env.{local,preprod,prod,bak,save}`.
+- **Différence preprod / prod** : en preprod, **tout le front est derrière `auth`** (site fermé). En prod (`webProd.php`), le front est public.
+- `Makefile` (cibles docker-compose) et `.scripts/make/project/preprare-{local,preprod,prod}.sh` : copie de `.env.<env>` vers `.env`, puis `config:cache`, `route:cache`, `view:cache`, puis `yarn prod`.
+- Assets compilés **commités** dans `public/js`, `public/css` et `mix-manifest.json`.
+
+## État du working tree au moment de l'analyse
+Modifications non commitées héritées de `PREPRODUCTION`, que je n'ai pas touchées : assets recompilés, lockfiles, et un **renommage indexé `public/.htaccess` → `structure-robots/.htaccess`**. Sans `public/.htaccess`, la réécriture d'URL sous Apache tombe : à vérifier avant tout commit.
+
+## Commandes utiles
+- `make help` : liste les cibles. `make start`, `make ssh`, `make ci` (cs + phpstan + phpunit).
+- `npm run dev` / `npm run prod` : build Mix.
+- Conventions de commit : `.docs/Git-commit-rules.md` (`type(scope): sujet`).
