@@ -12,3 +12,9 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+
+# Secrets (C1) : ne jamais versionner
+.env.*
+!.env.example
+structure-robots/.env*
+database/seeders/data/users.csv

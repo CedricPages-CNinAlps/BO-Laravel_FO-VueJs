@@ -14,6 +14,13 @@ class UsersTableSeeder extends Seeder
      */
     public function run()
     {
+        // users.csv n'est plus versionné (comptes réels) : on le saute s'il est absent.
+        if (! file_exists(base_path('database/seeders/data/users.csv'))) {
+            $this->command->warn('users.csv absent : aucun utilisateur importé.');
+
+            return;
+        }
+
         DB::unprepared(csvToSql('users', 'database/seeders/data/users.csv'));
     }
 }
