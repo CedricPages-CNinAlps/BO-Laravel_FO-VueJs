@@ -64,7 +64,9 @@ Avant le correctif, `/store_file` acceptait n'importe quel fichier et le rangeai
 - [ ] Sur le serveur de prod, lister `public/uploads/filereceived/`, par FTP ou en SSH avec `ls -la public/uploads/filereceived/`.
 - [ ] Chercher les fichiers suspects : extensions `.php`, `.phtml`, `.phar`, `.htaccess`, `.js`, `.html`, `.svg`, ou une double extension du type `cv.pdf.php`.
 - [ ] Si un fichier suspect est trouvé : **ne pas l'ouvrir dans le navigateur**. Le télécharger pour analyse, le supprimer du serveur, puis consulter les logs d'accès de l'hébergeur pour savoir s'il a été appelé. Dans ce cas, considérer le serveur comme compromis : en parler avant toute autre action.
-- [ ] Après le déploiement du correctif C2 : déplacer les CV légitimes vers le nouvel emplacement privé (la procédure sera précisée avec le correctif).
+- [ ] Au déploiement du correctif C2 : envoyer `public/uploads/filereceived/.htaccess` (bloque tout accès direct au dossier) et créer `storage/app/filereceived/` (inscriptible). Les nouveaux envois y sont rangés.
+- [ ] Après le déploiement, vérifier que `https://<domaine>/uploads/filereceived/<un fichier existant>` renvoie **403**, et que le pictogramme PDF du BO (Archives contacts) ouvre bien le fichier.
+- Les anciens CV n'ont **pas** besoin d'être déplacés : le BO les lit encore dans l'ancien dossier, via une route protégée.
 
 ---
 

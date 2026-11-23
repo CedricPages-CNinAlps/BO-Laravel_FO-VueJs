@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ContactSave;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\JsonResponse;
 
 class ContactController extends Controller
@@ -23,7 +24,8 @@ class ContactController extends Controller
             'affirmation' => 'string',
             'subject' => 'string',
             'message' => 'required|string',
-            'filename' => 'string',
+            // Seul un nom renvoyé par fileStore est accepté : empêche de joindre un fichier du serveur (../../.env).
+            'filename' => ['nullable', 'regex:/^[A-Za-z0-9]{40}(\.[a-z0-9]{2,4})?$/'],
         ]);
 
         Mail::send('templatesMails.contact', [
@@ -46,8 +48,8 @@ class ContactController extends Controller
                 $message->AddReplyTo($request->email);
                 $message->to($request->email);
                 $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
-                if ($request->filename != null) {
-                    $message->attach('uploads/filereceived/'.$request->filename);
+                if ($request->filename != null && Storage::disk('local')->exists('filereceived/'.$request->filename)) {
+                    $message->attach(Storage::disk('local')->path('filereceived/'.$request->filename));
                 }
 
                 if ($request->affirmation != null) {
@@ -111,7 +113,7 @@ class ContactController extends Controller
         $newContactSave->subject = $request->input('subject');
         $newContactSave->message = $request->input('message');
         if ($request->input('filename') !== null) {
-            $newContactSave->filename = env('APP_URL') . '/uploads/filereceived/' . $request->input('filename');
+            $newContactSave->filename = $request->input('filename');
         }
         $newContactSave-> save();
 
@@ -120,11 +122,16 @@ class ContactController extends Controller
 
     public function fileStore(Request $request): JsonResponse
     {
+        $request->validate([
+            'file' => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:2048',
+        ]);
 
-            $upload_path = public_path('uploads/filereceived/');
-            $file_name = $request->file->getClientOriginalName();
-            $request->file->move($upload_path, $file_name);
+        // Hors de public/ et sous un nom aléatoire : jamais exécutable, ni accessible par URL.
+        $stored = $request->file('file')->store('filereceived', 'local');
 
-        return response()->json(['successUpload' => 'Vous avez téléchargé avec succès " ' . $file_name . ' "']);
+        return response()->json([
+            'successUpload' => 'Vous avez téléchargé avec succès " ' . $request->file('file')->getClientOriginalName() . ' "',
+            'filename' => basename($stored),
+        ]);
     }
 }

@@ -39,7 +39,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 | `resources/views/` | complet |
 | `resources/lang/` | lu par `/trans` |
 | `routes/` | `web.php` (version **prod**), `auth.php`, `api.php`, `channels.php`, `console.php` |
-| `storage/` | **structure seulement**, à créer si absente : `app/public/`, `framework/cache/data/`, `framework/sessions/`, `framework/views/`, `logs/` (inscriptibles) |
+| `storage/` | **structure seulement**, à créer si absente : `app/public/`, `app/filereceived/` (pièces jointes du formulaire, depuis C2), `framework/cache/data/`, `framework/sessions/`, `framework/views/`, `logs/` (inscriptibles) |
 | `vendor/` | si pas de `composer install` sur le serveur (voir le prérequis du §1) |
 | `artisan` | |
 | `composer.json`, `composer.lock` | seulement si `composer install` est lancé sur le serveur |
@@ -71,7 +71,7 @@ Ces fichiers sont créés par le site en production. Les remplacer par la copie 
 | `.env` | configuration prod, à maintenir **sur le serveur uniquement** |
 | `public/images/import/` | images envoyées depuis le BO (médiathèque). La copie locale (752 fichiers suivis par git) peut être en retard sur la prod. |
 | `public/videos/` | vidéos envoyées depuis le BO (`VideoController`) |
-| `public/uploads/filereceived/` | pièces jointes du formulaire de contact. ⚠️ À **contrôler** : voir C2 dans analyse.md. |
+| `public/uploads/filereceived/` | anciennes pièces jointes du formulaire (avant C2). Ne pas supprimer : le BO les lit encore. **Seule exception : y envoyer le `.htaccess` du dépôt**, qui bloque tout accès direct. Contrôle à faire : voir CORRECTIFS-MANUELS.md §3. |
 | `storage/app/`, `storage/logs/` | fichiers applicatifs et journaux |
 | `public/storage` | lien symbolique (`php artisan storage:link`), s'il existe |
 

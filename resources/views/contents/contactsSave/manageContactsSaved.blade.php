@@ -86,8 +86,8 @@
                                     <td>
                                         @if ($contact['filename'] !== null)
                                             <a class="btn show-archive" role="button" type="button"
-                                               title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $contact['filename'])}}"
-                                               href="{{$contact['filename']}}" target="_blank">
+                                               title="{{ basename($contact['filename']) }}"
+                                               href="{{ route('file-archive', $contact['id']) }}" target="_blank">
                                                 @svg('images/pictos/PDF.svg', '')
                                             </a>
                                         @else
@@ -155,8 +155,8 @@
                                     <td>
                                         @if ($contact['filename'] !== null)
                                             <a class="btn show-archive" role="button" type="button"
-                                               title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $contact['filename'])}}"
-                                               href="{{$contact['filename']}}" target="_blank">
+                                               title="{{ basename($contact['filename']) }}"
+                                               href="{{ route('file-archive', $contact['id']) }}" target="_blank">
                                                 @svg('images/pictos/PDF.svg', '')
                                             </a>
                                         @else

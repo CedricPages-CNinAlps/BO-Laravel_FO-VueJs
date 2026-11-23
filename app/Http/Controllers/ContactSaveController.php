@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ContactSave;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\JsonResponse;
 
 class ContactSaveController extends Controller
@@ -116,6 +117,29 @@ class ContactSaveController extends Controller
         $users = User::all();
         $showArchive = ContactSave::find($id);
         return view('contents.contactsSave.showContactSave', compact('showArchive','users'));
+    }
+
+    public function file($id)
+    {
+        $contact = ContactSave::findOrFail($id);
+        abort_if($contact->filename === null, 404);
+
+        $name = basename($contact->filename);
+        $path = Storage::disk('local')->path('filereceived/' . $name);
+        if (! is_file($path)) {
+            // Anciens envois : restés dans public/uploads/filereceived (URL complète en base).
+            $path = public_path('uploads/filereceived/' . $name);
+        }
+        abort_unless(is_file($path), 404);
+
+        // Type imposé d'après l'extension (pas d'après le contenu) : un faux .pdf contenant du HTML ne s'exécute pas.
+        $types = ['pdf' => 'application/pdf', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png'];
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        if (isset($types[$ext])) {
+            return response()->file($path, ['Content-Type' => $types[$ext], 'X-Content-Type-Options' => 'nosniff']);
+        }
+
+        return response()->download($path);
     }
 
     public function destroy($id)

@@ -81,7 +81,7 @@
             @if($showArchive['filename'] !== null)
                 <div class="col-sm-12">
                     <h3>PDF :</h3>
-                    <iframe src="{{ $showArchive['filename'] }}" width="100%" height="1500px"></iframe>
+                    <iframe src="{{ route('file-archive', $showArchive['id']) }}" width="100%" height="1500px"></iframe>
                 </div>
             @endif
 

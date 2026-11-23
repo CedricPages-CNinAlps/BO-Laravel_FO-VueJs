@@ -391,6 +391,8 @@ Route::prefix('bo-groupe-mo')
                     ->name('archives-manage');
                 Route::get('show/{id}', [ContactSaveController::class, 'show'])
                     ->name('show-archive');
+                Route::get('file/{id}', [ContactSaveController::class, 'file'])
+                    ->name('file-archive');
                 Route::delete('delete/{id}', [ContactSaveController::class, 'destroy'])
                     ->name('delete-archive');
                 Route::post('save-form', [ContactSaveController::class, 'create'])
@@ -476,7 +478,8 @@ Route::prefix('/')
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('submit', [ContactController::class, 'submit']);
-        Route::post('store_file', [ContactController::class, 'fileStore']);
+        Route::post('store_file', [ContactController::class, 'fileStore'])
+            ->middleware('throttle:5,1');
 
 //        Route::get('/mail-v1', function () {
 //            return view('templatesMails.contactMailV1');

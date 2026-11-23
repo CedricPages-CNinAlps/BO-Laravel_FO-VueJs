@@ -1,0 +1,8 @@
+# C2 : anciens envois du formulaire. Rien n'y est servi directement (ni exécuté) ;
+# le BO les lit via /bo-groupe-mo/contactsaved/file/{id}.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>
