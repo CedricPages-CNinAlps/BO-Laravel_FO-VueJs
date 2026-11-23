@@ -75,7 +75,7 @@ class EmployeeController extends Controller
 
     public function index()
     {
-        $employees = Employee::all();
+        $employees = Employee::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($employees);
     }

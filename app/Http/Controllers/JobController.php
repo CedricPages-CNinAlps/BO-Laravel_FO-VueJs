@@ -10,7 +10,7 @@ class JobController extends Controller
 
     public function index()
     {
-        $jobs = Job::all();
+        $jobs = Job::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
         return response()->json($jobs);
     }
 

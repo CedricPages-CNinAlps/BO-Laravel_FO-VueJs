@@ -51,7 +51,7 @@ class ActivityController extends Controller
 
     public function index()
     {
-        $activities = Activity::all();
+        $activities = Activity::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($activities);
     }

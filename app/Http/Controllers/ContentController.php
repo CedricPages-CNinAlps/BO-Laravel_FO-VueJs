@@ -45,7 +45,7 @@ class ContentController extends Controller
 
     public function index()
     {
-        $contents = Content::all();
+        $contents = Content::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($contents);
     }

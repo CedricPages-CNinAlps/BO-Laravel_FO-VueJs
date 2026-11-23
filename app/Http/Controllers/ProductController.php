@@ -57,7 +57,7 @@ class ProductController extends Controller
 
     public function index()
     {
-        $products = Product::all();
+        $products = Product::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($products);
     }

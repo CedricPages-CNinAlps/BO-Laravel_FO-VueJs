@@ -16,7 +16,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 
 ## Phase 1 : Fiabiliser
 - [x] **C5** *(code, branche `correctifs-securite-haute`)* Vérifier en prod si `config:cache` est actif, puis remplacer les `env()` par `config('groupemo.*')`.
-- [ ] **C7** Filtrer `visibility` côté serveur dans les endpoints `/data/*List`.
+- [x] **C7** *(branche `correctifs-securite-moyenne` ; colonnes : rien de sensible, reporté à P1)* Filtrer `visibility` côté serveur dans les endpoints `/data/*List`.
 - [ ] **B2** `findOrFail` partout.
 - [ ] **B4** Validation (FormRequest) sur les créations et modifications du BO.
 - [ ] **D4** Tests de base : contact (envoi, validation), upload, rôles, visibilité.

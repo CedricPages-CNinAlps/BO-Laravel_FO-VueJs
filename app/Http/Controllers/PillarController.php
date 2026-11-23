@@ -49,7 +49,7 @@ class PillarController extends Controller
 
     public function index()
     {
-        $pillars = Pillar::all();
+        $pillars = Pillar::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($pillars);
     }
