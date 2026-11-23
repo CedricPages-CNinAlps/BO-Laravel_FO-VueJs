@@ -14,7 +14,7 @@ class ContactSubmitTest extends TestCase
     {
         parent::setUp();
         // En local et en preprod, tout le site est derrière une connexion (en prod, /submit est public).
-        $this->actingAs(new User(['role' => 'superAdmin']));
+        $this->actingAs((new User())->forceFill(['role' => 'superAdmin']));
         // Mail::fake() ignore les mails sans Mailable (Laravel 8) : on lit les vrais messages construits.
         config(['mail.default' => 'array']);
         Schema::create('contact_saves', function ($table) {

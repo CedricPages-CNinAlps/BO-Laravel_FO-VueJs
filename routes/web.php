@@ -53,7 +53,7 @@ Route::get('/icons', IconsController::class);
 |--------------------------------------------------------------------------
 */
 Route::prefix('bo-groupe-mo')
-    ->middleware(['auth'])
+    ->middleware(['auth', 'bo.role'])
     ->group(function () {
         Route::get('/', function () {
             return view('welcome');

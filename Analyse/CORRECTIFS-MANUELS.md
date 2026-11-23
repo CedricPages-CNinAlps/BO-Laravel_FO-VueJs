@@ -78,7 +78,35 @@ Le visiteur ne reçoit plus une copie de son message, seulement un accusé de r�
 - [ ] Si les services veulent répondre directement : le bouton « Répondre » vise bien le visiteur (en-tête Reply-To).
 - [ ] Prévenir les services : au-delà de 5 envois en 10 minutes depuis la même adresse IP, le formulaire refuse temporairement. Une entreprise dont tous les postes sortent par une seule IP peut être concernée.
 
-## 5. Vérifications sur le serveur
+## 5. C4 : valider la matrice des droits du BO
+
+Les droits sont maintenant vérifiés côté serveur, d'après une matrice unique : `config/groupemo.php` (clé `permissions`). Un refus renvoie une erreur **403**. La matrice reprend ce que montraient les vues et le menu.
+
+| Module | Lecture | Création / modification | Suppression |
+|---|---|---|---|
+| Contenus : activités, agences, marques, chantiers, contenus, page d'accueil, jumbotrons, piliers, actualités, produits, vidéos | tous | super, admin, éditeur | super, admin |
+| Médiathèque images | tous | super, admin, éditeur, rh | super, admin, rh |
+| Équipes, salariés, offres d'emploi | tous | super, admin, éditeur, rh | super, admin, rh |
+| Header, footer (logos, réseaux) | super, admin | super, admin | super, admin |
+| Services contacts | super, admin, commerce | super, admin | super, admin |
+| Archives contacts | super, admin, commerce, rh | — | super, admin |
+| Utilisateurs | super, admin | super, admin | super, admin |
+| Mes informations, mot de passe | chacun pour **son** compte uniquement | | |
+
+Comptes utilisateurs : un super admin gère tous les comptes sauf les super admins ; un admin gère tous les comptes sauf les super admins et les admins. Le rôle `superAdmin` ne peut être attribué par personne depuis le BO.
+
+**Écarts avec les vues, à confirmer :**
+- [ ] Le rôle **rh** voyait un bouton « Supprimer » sur les contenus du site (marques, produits, vidéos…) alors qu'il ne peut ni les créer ni les modifier, et qu'ils n'apparaissent pas dans son menu. Ce droit est **retiré**.
+- [ ] Un **admin** pouvait nommer un autre compte admin, mais ne pouvait plus le gérer ensuite. Ce droit est **retiré** : seul un super admin nomme des admins.
+- [ ] La **lecture** des contenus reste ouverte à tous les rôles, comme avant, même pour les modules absents de leur menu. À restreindre ?
+- [ ] Le rôle **rh** accède aux archives contacts : il voit le détail de **tous** les contacts, pas seulement ceux du recrutement. C'était déjà le cas, sauf dans la liste. À restreindre ?
+
+Au déploiement :
+- [ ] Ajouter `USER_RH='rh'` dans le `.env` de prod (absent jusqu'ici ; `config/groupemo.php` prend `rh` par défaut, mais les vues lisent encore `env('USER_RH')`).
+- [ ] Lancer `php artisan config:clear`, puis `config:cache` si la prod l'utilise : `config/groupemo.php` est un nouveau fichier.
+- [ ] Se connecter avec un compte de chaque rôle et vérifier son menu.
+
+## 6. Vérifications sur le serveur
 
 - [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur. S'il existe, `config:cache` est actif, et les `env()` appelés hors de `config/` renvoient `null`. Noter le résultat dans JOURNAL.md.
 - [ ] Supprimer du serveur le dossier `structure-robots/` et les copies `.env.*` à la racine, s'ils y sont (voir [Publication.md](Publication.md) §4).

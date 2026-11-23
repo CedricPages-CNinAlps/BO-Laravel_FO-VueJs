@@ -20,7 +20,7 @@ class ContactUploadTest extends TestCase
         parent::setUp();
         // En local et en preprod, tout le site est derrière une connexion (en prod, ces routes sont publiques).
         if (! str_contains($this->getName(), 'anonymes')) {
-            $this->actingAs(new User(['role' => 'superAdmin']));
+            $this->actingAs((new User())->forceFill(['role' => 'superAdmin']));
         }
     }
 
@@ -86,7 +86,7 @@ class ContactUploadTest extends TestCase
 
         $this->get('/bo-groupe-mo/contactsaved/file/' . $contact->id)->assertRedirect();
 
-        $this->actingAs(new User(['role' => 'superAdmin']))
+        $this->actingAs((new User())->forceFill(['role' => 'superAdmin']))
             ->get('/bo-groupe-mo/contactsaved/file/' . $contact->id)
             ->assertOk()
             ->assertHeader('Content-Type', 'application/pdf');
