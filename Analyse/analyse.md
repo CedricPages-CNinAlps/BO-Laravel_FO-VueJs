@@ -6,6 +6,8 @@ Les constats marqués *(à confirmer)* sont déduits de la lecture du code, sans
 **⏱ Temps de développement avec Claude** : Claude écrit le code et les tests, tu relis, testes en local et valides.
 Ces temps ne comprennent pas : la recette client, le déploiement, l'attente de l'hébergeur, ni les arbitrages fonctionnels. 1 j = 7 h.
 
+**Suivi au 2026-11-23** (branche `Analyse`) : <span style="color:red">🔴 en rouge, ce qui a été corrigé dans le code</span> · <span style="color:green">🟢 en vert, ce qui reste à faire à la main</span> (détail dans [CORRECTIFS-MANUELS.md](CORRECTIFS-MANUELS.md)).
+
 ## Synthèse des temps
 
 | Bloc | Points | Temps estimé |
@@ -25,16 +27,25 @@ Ces temps ne comprennent pas : la recette client, le déploiement, l'attente de 
 - **Également exposé** : `database/seeders/data/users.csv` (emails et hashs bcrypt de 3 comptes) est commité dans le même dépôt public. À retirer, et à purger de l'historique en même temps.
 - ⏱ Retrait du suivi et `.gitignore` : 15 min · purge de l'historique et force-push : 30 min · changement des secrets chez l'hébergeur (fait par toi, Claude guide) : 1 h.
 
+<span style="color:red">🔴 **Corrigé** (`16a0570`) : `structure-robots/.env.*` et `users.csv` retirés du suivi git, `.gitignore` complété, seeder des utilisateurs tolérant l'absence de `users.csv`.</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : changer les secrets de prod et de preprod (`DB_PASSWORD`, `MAIL_PASSWORD`, `APP_KEY`) et les mots de passe des 3 comptes de `users.csv`, puis purger l'historique git ou passer le dépôt en privé. Voir CORRECTIFS-MANUELS.md §1 et §2.</span>
+
 ### C2. CRITIQUE : envoi de fichier public sans aucun contrôle → exécution de code · ⏱ 1 h
 `app/Http/Controllers/ContactController.php` (`fileStore`) : en prod, `POST /store_file` est public (`webProd.php`). Le fichier est déplacé dans `public/uploads/filereceived/` **sous son nom d'origine**, sans validation de type ni de taille.
 - **Scénario** : un visiteur envoie `x.php`, puis l'ouvre via `/uploads/filereceived/x.php` : PHP l'exécute sur le serveur. On peut aussi écraser un fichier existant, ou viser un autre dossier par traversée de chemin dans le nom.
 - **À faire** : valider (`mimes:pdf,jpg,png,doc,docx|max:…`), stocker hors de `public/` sous un nom aléatoire, et ajouter un throttle.
 - ⏱ Correctif et test : 40 min · contrôle du dossier en prod : 20 min.
 
+<span style="color:red">🔴 **Corrigé** (`95a896a`) : validation (pdf, jpg, png, doc, docx, 2 Mo), stockage hors de `public/` sous un nom aléatoire, 5 envois par minute maximum, `.htaccess` qui bloque l'ancien dossier, téléchargement protégé dans le BO. **En plus** : `submit` pouvait joindre n'importe quel fichier du serveur au mail (`../../.env`), c'est fermé.</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : contrôler `public/uploads/filereceived/` sur le serveur de prod (fichiers suspects), y envoyer le `.htaccess` et créer `storage/app/filereceived/`. Voir CORRECTIFS-MANUELS.md §3.</span>
+
 ### C3. HAUTE : formulaire de contact = relais de spam · ⏱ 45 min
 `ContactController::submit` envoie le mail **à l'adresse saisie** (`$message->to($request->email)`) avec le sujet et le message saisis. Il n'y a pas de throttle, et le honeypot n'est appliqué que sur l'enregistrement d'utilisateur.
 - **Scénario** : un robot envoie des milliers de mails depuis `noreply@groupe-mo.fr` vers des tiers, et la réputation du domaine est détruite.
 - **À faire** : `throttle` sur `/submit` et `/store_file`, `ProtectAgainstSpam`, et pas de copie libre vers l'expéditeur (ou un accusé de réception au texte fixe).
+
+<span style="color:red">🔴 **Corrigé** (`4199f9b`) : le message complet ne part plus qu'en interne, le visiteur reçoit un accusé au texte fixe ; 5 envois max par IP en 10 minutes ; honeypot.</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : vérifier `VAR_MAIL_WEB` dans le `.env` de prod et envoyer un message de test. Voir CORRECTIFS-MANUELS.md §4.</span>
 
 ### C4. HAUTE : les rôles ne sont vérifiés que dans les vues · ⏱ 4 h
 Aucun contrôleur ne vérifie le rôle : il n'y a ni policy ni gate (`AuthServiceProvider` vide), et les `@if(Auth::user()->role !== env(...))` ne font que masquer des boutons.
@@ -42,11 +53,17 @@ Aucun contrôleur ne vérifie le rôle : il n'y a ni policy ni gate (`AuthServic
 - **À faire** : un middleware `role:` ou des Gates sur les groupes de routes, plus `abort_unless($id == auth()->id())` sur les routes « mes informations ».
 - ⏱ Matrice rôles × modules, extraite des vues et validée avec toi : 1 h · middleware et routes : 2 h · tests : 1 h.
 
+<span style="color:red">🔴 **Corrigé** (`b1d6757`) : middleware `bo.role` sur tout le BO, matrice des droits dans `config/groupemo.php` ; « mes informations » limité à son propre compte ; hiérarchie admin / super admin ; rôle `superAdmin` non attribuable.</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : valider la matrice et les 4 écarts avec les anciennes vues, ajouter `USER_RH` au `.env` de prod, tester un compte de chaque rôle. Voir CORRECTIFS-MANUELS.md §5.</span>
+
 ### C5. HAUTE : `env()` hors des fichiers de config alors que la prod lance `config:cache` *(à confirmer en prod)* · ⏱ 3 h
 367 appels à `env()` dans `app/`, `resources/views` et `routes`. Or `preprare-prod.sh` lance `php artisan config:cache`, et après ça `env()` renvoie `null` hors de `config/`.
 - **Conséquences probables** : toutes les comparaisons de rôle valent `role !== null`, donc tout le monde voit tout. Les copies cachées du formulaire de contact (`VAR_MAIL_*`) sont vides : les demandes n'arrivent qu'à l'expéditeur, pas aux agences.
 - **À faire** : déclarer ces valeurs dans un `config/groupemo.php` et remplacer les `env()` par `config()`.
 - ⏱ Vérification en prod : 15 min · création de `config/groupemo.php` et remplacement : 2 h · contrôle des pages BO et du mail : 45 min.
+
+<span style="color:red">🔴 **Corrigé** (`5ac42c9`) : 777 appels `env()` remplacés par `config()` dans 98 fichiers ; vérifié avec `config:cache` actif (rôles, menus, mails par service).</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : avant de déployer, regarder si `bootstrap/cache/config.php` existe en prod et noter le résultat ; vérifier que toutes les `VAR_MAIL_*` sont renseignées. Voir CORRECTIFS-MANUELS.md §9.</span>
 
 ### C6. MOYENNE : XSS stockée · ⏱ 3 h
 - 98 `v-html` côté Vue et 37 `{!! !!}` côté Blade affichent du contenu du back-office sans filtrage (contenu riche TinyMCE). Le risque vient des comptes BO, faible si ces comptes sont de confiance.
@@ -54,9 +71,15 @@ Aucun contrôleur ne vérifie le rôle : il n'y a ni policy ni gate (`AuthServic
 - **À faire** : purifier le HTML à l'enregistrement (HTMLPurifier) et refuser ou nettoyer les SVG.
 - ⏱ Purification à l'enregistrement : 2 h · SVG : 30 min · nettoyage des contenus existants (commande artisan) : 30 min.
 
+<span style="color:red">🔴 **Corrigé** (`d42401c`) : DOMPurify à l'affichage (directive `v-safe-html` à la place des 98 `v-html`), CSP sur les SVG de `public/images/import`, dossier d'envoi des images validé. **En plus** : le message du visiteur était inséré sans échappement dans le mail interne, c'est corrigé.</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : envoyer `public/images/import/.htaccess`, vérifier que `mod_headers` est actif, parcourir le site public pour contrôler la mise en forme. Voir CORRECTIFS-MANUELS.md §6.</span>
+
 ### C7. MOYENNE : les endpoints `/data/*List` exposent tout · ⏱ 1 h 30
 Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibility='null'`) : brouillons d'articles, offres d'emploi non publiées, etc. Le filtrage se fait dans le navigateur.
 - **À faire** : `where('visibility','on')` côté serveur, et ne sélectionner que les colonnes utiles.
+
+<span style="color:red">🔴 **Corrigé** (`e027abd`) : les 10 listes publiques qui ont une colonne `visibility` ne renvoient plus que les éléments en ligne (`limitsList` volontairement inchangée). Colonnes : rien de sensible, réduction reportée à P1.</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : vérifier la page d'accueil, le menu, les pages Équipe et Recrutement. Voir CORRECTIFS-MANUELS.md §7.</span>
 
 ### C8. BASSE · ⏱ 1 h au total
 - `POST /changePassword` sans middleware `auth` (`routes/auth.php`) : erreur 500 si on l'appelle sans session. Pas exploitable, mais à corriger. ⏱ 5 min
@@ -64,8 +87,13 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
 - Le clic droit est désactivé (`document.oncontextmenu`) : nuisible pour l'accessibilité, et ne protège rien. ⏱ 5 min
 - Matomo est configuré avec `requireConsent: false` alors que tarteaucitron est présent : à vérifier côté RGPD. ⏱ 30 min
 
+<span style="color:red">🔴 **Corrigé** (`997fde6`) : `POST /changePassword` sous `auth`, liste blanche des pièces jointes (et vrai statut 422), clic droit réactivé.</span>  
+<span style="color:green">🟢 **Reste à faire, en manuel** : **décider pour Matomo** (option A, B ou C) : vue-matomo traque sans consentement. Voir CORRECTIFS-MANUELS.md §8.</span>
+
 ## 2. Bugs et fragilités
-- **B1** : `public/.htaccess` déplacé vers `structure-robots/` (modification indexée, non commitée). Si c'est commité en l'état, les URL de la SPA donneront des 404 sous Apache. · ⏱ 10 min
+- **B1** : `public/.htaccess` déplacé vers `structure-robots/` (modification indexée, non commitée). Si c'est commité en l'état, les URL de la SPA donneront des 404 sous Apache. · ⏱ 10 min  
+  <span style="color:red">🔴 **Corrigé** (`0fec37d`) : version prod rangée dans `structure-robots/.htaccess`, version locale non versionnée.</span>  
+  <span style="color:green">🟢 **Reste à faire, en manuel** : sur le serveur, garder le `public/.htaccess` de prod (copie dans `structure-robots/.htaccess`), ne jamais déployer sans.</span>
 - **B2** : `find($id)` sans `OrFail` partout : un id inexistant donne une erreur 500 au lieu d'une 404 (ex. `PostController::destroy` lit `$deletePost['urlSEO']` sur `null`). · ⏱ 1 h
 - **B3** : génération de slug (`PostController::show` et les 3 copies) : boucle de 25 essais avec 50 requêtes. Au-delà de 25 doublons, `urlSEO` reste vide. · ⏱ 45 min (factorisation incluse)
 - **B4** : quasiment aucune validation dans le BO (15 `validate()` pour plus de 20 contrôleurs). Une valeur vide peut casser le front. · ⏱ 1 j (FormRequest pour 20 modules)
