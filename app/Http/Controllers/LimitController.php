@@ -9,7 +9,6 @@ use App\Models\Post;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use function React\Promise\map;
 
 class LimitController extends Controller
 {

@@ -8,7 +8,6 @@ use App\Models\Picture;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Video;
-use Illuminate\Http\Request;
 
 class SitemapsController extends Controller
 {

@@ -129,7 +129,7 @@ class ContactController extends Controller
         }
         $newContactSave-> save();
 
-        return response()->json(null,'200');
+        return response()->json(null, 200);
     }
 
     public function fileStore(Request $request): JsonResponse

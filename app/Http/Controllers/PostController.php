@@ -9,7 +9,6 @@ use App\Models\Post;
 use App\Support\Slug;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use function PHPUnit\Framework\isEmpty;
 
 class PostController extends Controller
 {

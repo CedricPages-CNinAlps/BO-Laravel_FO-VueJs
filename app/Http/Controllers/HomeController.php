@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\HeaderOnglet;
-use function shell_exec;
 
 class HomeController extends Controller
 {

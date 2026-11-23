@@ -4,9 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\Product;
-use DB;
-use Illuminate\Http\Request;
-use function MongoDB\BSON\fromJSON;
 
 class SearchController extends Controller
 {

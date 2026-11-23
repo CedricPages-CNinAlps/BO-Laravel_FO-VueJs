@@ -101,7 +101,8 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
 - **B4** : quasiment aucune validation dans le BO (15 `validate()` pour plus de 20 contrôleurs). Une valeur vide peut casser le front. · ⏱ 1 j (FormRequest pour 20 modules)  
   <span style="color:red">🔴 **Corrigé** (branche `correctifs-bugs-et-fragilités`) : validation dans 54 méthodes de 19 contrôleurs, règles tirées du schéma de la base (obligatoire, longueur, type, clé étrangère existante, visibilité `on`/`null`). Messages en français, affichés en haut de chaque page du BO. Les 1 108 lignes de la base locale passent les règles. Agence « MO Shop » : adresse, horaires, téléphone et mail facultatifs.</span>  
   <span style="color:green">🟢 **Reste à faire, en manuel** : tester un ajout et une modification dans quelques modules du BO. En cas d'erreur, les champs saisis ne sont pas réaffichés (les vues n'utilisent pas `old()`).</span>
-- **B5** : `'200'` passé en chaîne comme statut HTTP (`ContactController::submit`), et des imports inutilisés ou erronés (`PHPUnit\Framework\isEmpty`, `MongoDB\BSON\fromJSON`, `shell_exec`). · ⏱ 20 min
+- **B5** : `'200'` passé en chaîne comme statut HTTP (`ContactController::submit`), et des imports inutilisés ou erronés (`PHPUnit\Framework\isEmpty`, `MongoDB\BSON\fromJSON`, `shell_exec`). · ⏱ 20 min  
+  <span style="color:red">🔴 **Corrigé** (branche `correctifs-bugs-et-fragilités`) : statut `200` en entier ; 11 imports inutiles retirés dans 10 fichiers (les 4 cités plus 7 trouvés par `php-cs-fixer`, règle `no_unused_imports`). Il n'en reste aucun dans `app/`.</span>
 - **B6** : la même route `attachments.store` est déclarée 5 fois dans des préfixes différents, et seule la dernière garde son nom. · ⏱ 20 min
 
 ## 3. Dette technique
