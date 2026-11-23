@@ -44,7 +44,7 @@ class JumbotronController extends Controller
         return view('contents.jumbotron.editJumbotron', compact('editJumbotron', 'onglets', 'directories', 'images'));
     }
 
-    public function view($id)
+    public function show($id)
     {
         $showJumbotron = Jumbotron::findOrFail($id);
 
@@ -111,7 +111,7 @@ class JumbotronController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'header_onglets_id' => 'required|integer|exists:header_onglets,id',

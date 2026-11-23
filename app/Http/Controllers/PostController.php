@@ -50,7 +50,7 @@ class PostController extends Controller
         return view('contents.posts.editPost', compact('editPost', 'directories', 'images'));
     }
 
-    public function view($id)
+    public function show($id)
     {
         $showPost = Post::findOrFail($id);
 
@@ -106,7 +106,7 @@ class PostController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'name'     => 'required|string|max:191',

@@ -49,7 +49,7 @@ class BrandController extends Controller
         return view('contents.brand.editBrand', compact('editBrand', 'directories', 'images'));
     }
 
-    public function view($id)
+    public function show($id)
     {
         $showBrand = Brand::findOrFail($id);
 
@@ -110,7 +110,7 @@ class BrandController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'priority'    => 'nullable|integer',

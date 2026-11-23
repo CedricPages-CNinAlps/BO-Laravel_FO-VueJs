@@ -121,7 +121,7 @@ https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/css/tarteaucitron.min.css
 <body>
 
 <div id="app"></div>
-<script src="{{ mix('js/admin.js') }}"></script>
+<script src="{{ mix('js/front.js') }}"></script>
 
 <!-- Matomo -->
 {{--@if( config('app.name') !== 'Preprod Groupe MO')--}}

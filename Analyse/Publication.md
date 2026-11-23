@@ -13,7 +13,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 
 ## 1. Préparation en local (avant envoi)
 
-1. `yarn install --frozen-lockfile && yarn prod` : compile `public/js/admin.js`, `backoffice.js`, `public/css/app.css` et `mix-manifest.json`, et recopie `public/images`, `public/fonts` et `public/videos`. **Depuis D6, ces fichiers compilés ne sont plus dans git** : ce build est obligatoire avant chaque envoi. `public/js/editor.js` n'est pas compilé, il est écrit à la main et reste versionné.
+1. `yarn install --frozen-lockfile && yarn prod` : compile `public/js/front.js` (site public, ex-`admin.js`), `backoffice.js`, `public/css/app.css` et `mix-manifest.json`, et recopie `public/images`, `public/fonts` et `public/videos`. **Depuis D6, ces fichiers compilés ne sont plus dans git** : ce build est obligatoire avant chaque envoi. `public/js/editor.js` n'est pas compilé, il est écrit à la main et reste versionné.
 2. Remplacer les fichiers propres à la preprod par leur variante prod. `routes/web.php` n'en fait plus partie (D5) : un seul fichier sert partout, et le site public s'ouvre automatiquement quand `APP_ENV=production`.
    | Source | Destination |
    |---|---|
@@ -49,7 +49,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 | `index.php` | |
 | `.htaccess` | version **prod** (`structure-robots/.htaccess`) : HTTPS, www, redirections 301 |
 | `css/app.css` | sans `app.css.map` |
-| `js/admin.js`, `js/backoffice.js`, `js/editor.js` | + leurs `*.LICENSE.txt`, sans les `*.map` |
+| `js/front.js`, `js/backoffice.js`, `js/editor.js` | + leurs `*.LICENSE.txt`, sans les `*.map` |
 | `js/tinymce/` | utilisé par l'éditeur du BO (langue `fr_FR`) |
 | `mix-manifest.json` | indispensable pour `mix()` et le versionnage |
 | `fonts/` | complet (Fira, MDI, vendor) |
@@ -127,7 +127,7 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 - [ ] HTTPS forcé, redirection www OK
 - [ ] Connexion au BO, envoi d'une image
 - [ ] Formulaire de contact : mail reçu par l'agence et le service
-- [ ] `https://<domaine>/.env`, `/structure-robots/.env.prod`, `/js/admin.js.map` → **404**
+- [ ] `https://<domaine>/.env`, `/structure-robots/.env.prod`, `/js/front.js.map` → **404**
 
 ---
 
@@ -242,7 +242,7 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 | Ne **pas** lancer en local | `config:cache`, `route:cache` (voir C5 : ça masque les `env()`) |
 | Logs | `storage/logs/laravel.log` |
 | Tests / qualité | `php artisan test` · `vendor/bin/phpstan analyse` · `vendor/bin/php-cs-fixer fix --dry-run` |
-| Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, Les fichiers compilés (`public/js/admin.js`, `backoffice.js`, `public/css/app.css`, `mix-manifest.json`, `*.map`) sont ignorés par git depuis D6 : plus besoin d'y penser. |
+| Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, Les fichiers compilés (`public/js/front.js`, `backoffice.js`, `public/css/app.css`, `mix-manifest.json`, `*.map`) sont ignorés par git depuis D6 : plus besoin d'y penser. |
 
 ### Passer une évolution en production
 1. Développer sur une branche issue de `PREPRODUCTION`, puis fusionner dans `PREPRODUCTION`.

@@ -27,7 +27,7 @@ class ServicesContactsController extends Controller
         return view('contents.servicesContacts.manageServicesContacts', compact('ServicesContacts', 'countServicesContacts'));
     }
 
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'name'        => 'required|string|max:100',

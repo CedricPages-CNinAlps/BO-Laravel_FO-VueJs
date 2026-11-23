@@ -40,7 +40,7 @@ class PillarController extends Controller
     }
 
     // Méthode pour appeler la page de vue du lecteur
-    public function view($id)
+    public function show($id)
     {
         $showPillar = Pillar::findOrFail($id);
 
@@ -92,7 +92,7 @@ class PillarController extends Controller
 
     }
 
-    public function added(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'name'        => 'required|string|max:255',
@@ -113,12 +113,6 @@ class PillarController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request, Pillar $pillar)
-    {
-        $pillar->update($request->except(['_token']));
-        return redirect()->route('Pillars-manage');
-    }
-
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {

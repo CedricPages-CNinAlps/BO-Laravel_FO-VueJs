@@ -123,7 +123,7 @@ Les éléments hors ligne ne sont plus envoyés au navigateur. Ce qui était dé
 
 Le site charge Matomo **deux fois** :
 1. Par **tarteaucitron** (`home.blade.php`), seulement après consentement, vers `matomo.groupe-mo.fr`, site 3 (site 5 en preprod).
-2. Par **vue-matomo** (`resources/js/admin.js`), **sans consentement et avec cookies** (`requireConsent: false`, `disableCookies: false`), vers `MIX_APP_URL` (`https://www.groupe-mo.fr/matomo.js`). Cette adresse renvoie **403** au 2026-11-23 : en prod, ce second traceur ne fonctionne sans doute pas du tout.
+2. Par **vue-matomo** (`resources/js/front.js`), **sans consentement et avec cookies** (`requireConsent: false`, `disableCookies: false`), vers `MIX_APP_URL` (`https://www.groupe-mo.fr/matomo.js`). Cette adresse renvoie **403** au 2026-11-23 : en prod, ce second traceur ne fonctionne sans doute pas du tout.
 
 À choisir :
 - [ ] **A. Retirer vue-matomo** et garder tarteaucitron seul. Conforme, mais le suivi ne voit plus les changements de page internes au site Vue : seule la première page de chaque visite serait comptée.

@@ -42,7 +42,7 @@ class ActivityController extends Controller
     }
 
     // Méthode pour appeler la page de vue du lecteur
-    public function view($id)
+    public function show($id)
     {
         $showActivity = Activity::findOrFail($id);
 
@@ -94,7 +94,7 @@ class ActivityController extends Controller
 
     }
 
-    public function added(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'name'        => 'required|string|max:255',
@@ -121,14 +121,6 @@ class ActivityController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request, Activity $activity)
-    {
-        $activity->update($request->except(['_token']));
-//        $newActivity->img = $request->input('img');
-//        $newActivity->alt = $request->input('alt');
-        return redirect()->route('activity-manage');
-    }
-
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {

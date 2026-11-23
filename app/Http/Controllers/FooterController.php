@@ -61,7 +61,7 @@ class FooterController extends Controller
         return view('contents.footer.manageFooter', ['footerItems' => $footerItems, 'footerLogosList' => $footerLogosList, 'footerNetworks' => $footerNetworks]);
     }
 
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'item'      => 'required|string|max:191',

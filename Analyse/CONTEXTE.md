@@ -29,12 +29,12 @@ Navigateur ──► routes/web.php
    │            ├─ /trans, /icons                (traductions + SVG en JSON, publics)
    │            └─ /{vue_capture?}   ──► HomeController ──► home.blade.php ──► SPA Vue
    │
-   └─ SPA Vue (resources/js/admin.js → Admin.vue)
-        └─ au démarrage, Admin.vue appelle ~19 endpoints /data/*List et remplit le store Vuex (resources/js/stores/)
+   └─ SPA Vue (resources/js/front.js → Front.vue)
+        └─ au démarrage, Front.vue appelle ~19 endpoints /data/*List et remplit le store Vuex (resources/js/stores/)
         └─ pages : resources/js/components/*.vue → sections/ → subcomponents/
 ```
 
-- **Nommage trompeur** : `resources/js/admin.js` et `Admin.vue` sont le **front public**. Le back-office est en Blade, avec `resources/js/backoffice.js`. `resources/js/app.js` est vide et n'est pas compilé.
+- **Nommage** : `resources/js/front.js` et `Front.vue` sont le **front public** (renommés en D3, ex-`admin.js` / `Admin.vue`). Le back-office est en Blade, avec `resources/js/backoffice.js`. `resources/js/app.js` est vide et n'est pas compilé.
 - **Modules BO** (un contrôleur, un modèle et un dossier de vues chacun) : header (onglets), footer (+ logos, réseaux), agence, activity, pillar, team, employee, chantier (Construction), jumbotron, posts (+ attachments), content, product, brand, user, pictures, videos, servicescontacts, contactsaved (archives des contacts), home-page (Limit), job-offer.
 - **Convention de routes BO** (pas de `Route::resource`, sauf pictures/videos) :
   `GET manage` (liste) · `GET add` · `POST add` → méthode `show()` (**qui crée**) · `GET edit/{id}` · `PUT update/{id}` · `PUT manage-update/{id}` (visibilité) · `GET show/{id}` → `view()` · `DELETE delete/{id}`.

@@ -68,7 +68,7 @@ class ConstructionController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'agence'       => 'nullable|string|max:45',

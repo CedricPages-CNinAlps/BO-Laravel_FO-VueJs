@@ -81,7 +81,7 @@ class EmployeeController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'teams_id'   => 'required|integer|exists:teams,id',

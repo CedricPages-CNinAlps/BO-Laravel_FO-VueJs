@@ -35,7 +35,7 @@ class ContentController extends Controller
         return view('contents.content.editContent', compact('editContent', 'onglets'));
     }
 
-    public function view($id)
+    public function show($id)
     {
         $showContent = Content::findOrFail($id);
         $onglets     = HeaderOnglet::all();
@@ -153,7 +153,7 @@ class ContentController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request, Content $content)
+    public function store(Request $request, Content $content)
     {
         $request->validate([
             'header_onglets_id' => 'required|integer|exists:header_onglets,id',

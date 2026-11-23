@@ -47,7 +47,7 @@ class HeaderOngletController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'onglet' => 'required|string|max:191',

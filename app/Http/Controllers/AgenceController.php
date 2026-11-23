@@ -58,7 +58,7 @@ class AgenceController extends Controller
 
     // Méthode montrant l'ajout
     // Champs facultatifs : « MO Shop » (boutique en ligne) n'a ni adresse, ni horaires, ni téléphone.
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'name'           => 'required|string|max:45',

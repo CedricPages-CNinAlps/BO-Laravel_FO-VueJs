@@ -48,7 +48,7 @@ class ProductController extends Controller
         return view('contents.product.editProduct', compact('editProduct', 'directories', 'images'));
     }
 
-    public function view($id)
+    public function show($id)
     {
         $showProduct = Product::findOrFail($id);
 
@@ -108,7 +108,7 @@ class ProductController extends Controller
     }
 
     // Méthode montrant l'ajout
-    public function show(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'priority'      => 'nullable|integer',

@@ -96,5 +96,5 @@ const app = new Vue({
     mounted() {
         this.$matomo
     },
-    render: h => h(require('./Admin.vue').default),
+    render: h => h(require('./Front.vue').default),
 });

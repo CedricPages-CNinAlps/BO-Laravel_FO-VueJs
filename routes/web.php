@@ -73,7 +73,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('header-manage');
                 Route::get('add', [HeaderOngletController::class, 'create'])
                     ->name('add-tab');
-                Route::post('add', [HeaderOngletController::class, 'show'])
+                Route::post('add', [HeaderOngletController::class, 'store'])
                     ->name('added-tab');
                 Route::put('manage-update/{id}', [HeaderOngletController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [HeaderOngletController::class, 'edit'])
@@ -90,15 +90,15 @@ Route::prefix('bo-groupe-mo')
         /*---- Ajout ----*/
         Route::get('footer/add', [FooterController::class, 'create'])
             ->name('add-item');
-        Route::post('footer/add', [FooterController::class, 'show'])
+        Route::post('footer/add', [FooterController::class, 'store'])
             ->name('added-item');
         Route::get('footer-logo/add', [FooterLogoController::class, 'create'])
             ->name('add-logo');
-        Route::post('footer-logo/add', [FooterLogoController::class, 'show'])
+        Route::post('footer-logo/add', [FooterLogoController::class, 'store'])
             ->name('added-logo');
         Route::get('footer-network/add', [FooterNetworkController::class, 'create'])
             ->name('add-network');
-        Route::post('footer-network/add', [FooterNetworkController::class, 'show'])
+        Route::post('footer-network/add', [FooterNetworkController::class, 'store'])
             ->name('added-network');
 
         /*---- Edition ----*/
@@ -127,7 +127,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('agence-manage');
                 Route::get('add', [AgenceController::class, 'create'])
                     ->name('add-agence');
-                Route::post('add', [AgenceController::class, 'show'])
+                Route::post('add', [AgenceController::class, 'store'])
                     ->name('added-agence');
                 Route::get('edit/{id}', [AgenceController::class, 'edit'])
                     ->name('edit-agence');
@@ -145,13 +145,13 @@ Route::prefix('bo-groupe-mo')
                     ->name('add-activity');
 //                Route::post('add/{activity}', [ActivityController::class, 'show'])
 //                    ->name('added-activity');
-                Route::post('add', [ActivityController::class, 'added'])
+                Route::post('add', [ActivityController::class, 'store'])
                     ->name('added-activity');
                 Route::put('manage-update/{id}', [ActivityController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [ActivityController::class, 'edit'])
                     ->name('edit-activity');
                 Route::put('update/{id}', [ActivityController::class, 'update']);
-                Route::get('show/{id}', [ActivityController::class, 'view']);
+                Route::get('show/{id}', [ActivityController::class, 'show']);
                 Route::delete('delete/{id}', [ActivityController::class, 'destroy'])
                     ->name('delete-activity');
 
@@ -165,13 +165,13 @@ Route::prefix('bo-groupe-mo')
                     ->name('pillars-manage');
                 Route::get('add', [PillarController::class, 'create'])
                     ->name('add-pillar');
-                Route::post('add', [PillarController::class, 'added'])
+                Route::post('add', [PillarController::class, 'store'])
                     ->name('added-pillar');
                 Route::put('manage-update/{id}', [PillarController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [PillarController::class, 'edit'])
                     ->name('edit-pillar');
                 Route::put('update/{id}', [PillarController::class, 'update']);
-                Route::get('show/{id}', [PillarController::class, 'view']);
+                Route::get('show/{id}', [PillarController::class, 'show']);
                 Route::delete('delete/{id}', [PillarController::class, 'destroy'])
                     ->name('delete-pillar');
 
@@ -185,7 +185,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('teams-manage');
                 Route::get('add', [TeamController::class, 'create'])
                     ->name('add-team');
-                Route::post('add', [TeamController::class, 'show'])
+                Route::post('add', [TeamController::class, 'store'])
                     ->name('added-team');
                 Route::put('manage-update/{id}', [TeamController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [TeamController::class, 'edit'])
@@ -202,7 +202,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('employees-manage');
                 Route::get('add', [EmployeeController::class, 'create'])
                     ->name('add-employee');
-                Route::post('add', [EmployeeController::class, 'show'])
+                Route::post('add', [EmployeeController::class, 'store'])
                     ->name('added-employee');
                 Route::put('manage-update/{id}', [EmployeeController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [EmployeeController::class, 'edit'])
@@ -219,7 +219,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('chantiers-manage');
                 Route::get('add', [ConstructionController::class, 'create'])
                     ->name('add-chantier');
-                Route::post('add', [ConstructionController::class, 'show'])
+                Route::post('add', [ConstructionController::class, 'store'])
                     ->name('added-chantier');
                 Route::get('edit/{id}', [ConstructionController::class, 'edit'])
                     ->name('edit-chantier');
@@ -235,12 +235,12 @@ Route::prefix('bo-groupe-mo')
                     ->name('jumbotrons-manage');
                 Route::get('add', [JumbotronController::class, 'create'])
                     ->name('add-jumbotron');
-                Route::post('add', [JumbotronController::class, 'show'])
+                Route::post('add', [JumbotronController::class, 'store'])
                     ->name('added-jumbotron');
                 Route::get('edit/{id}', [JumbotronController::class, 'edit'])
                     ->name('edit-jumbotron');
                 Route::put('update/{id}', [JumbotronController::class, 'update']);
-                Route::get('show/{id}', [JumbotronController::class, 'view']);
+                Route::get('show/{id}', [JumbotronController::class, 'show']);
                 Route::delete('delete/{id}', [JumbotronController::class, 'destroy'])
                     ->name('delete-jumbotron');
             });
@@ -252,13 +252,13 @@ Route::prefix('bo-groupe-mo')
                     ->name('posts-manage');
                 Route::get('add', [PostController::class, 'create'])
                     ->name('add-post');
-                Route::post('add', [PostController::class, 'show'])
+                Route::post('add', [PostController::class, 'store'])
                     ->name('added-article');
                 Route::put('manage-update/{id}', [PostController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [PostController::class, 'edit'])
                     ->name('edit-post');
                 Route::put('update/{id}', [PostController::class, 'update']);
-                Route::get('show/{id}', [PostController::class, 'view']);
+                Route::get('show/{id}', [PostController::class, 'show']);
                 Route::delete('delete/{id}', [PostController::class, 'destroy'])
                     ->name('delete-post');
                 Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
@@ -275,13 +275,13 @@ Route::prefix('bo-groupe-mo')
                     ->name('contents-manage');
                 Route::get('add', [ContentController::class, 'create'])
                     ->name('add-content');
-                Route::post('add/{content}', [ContentController::class, 'show'])
+                Route::post('add/{content}', [ContentController::class, 'store'])
                     ->name('added-content');
                 Route::put('manage-update/{id}', [ContentController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [ContentController::class, 'edit'])
                     ->name('edit-content');
                 Route::put('update/{id}', [ContentController::class, 'update']);
-                Route::get('show/{id}', [ContentController::class, 'view']);
+                Route::get('show/{id}', [ContentController::class, 'show']);
                 Route::delete('delete/{id}', [ContentController::class, 'destroy'])
                     ->name('delete-content');
 //
@@ -295,13 +295,13 @@ Route::prefix('bo-groupe-mo')
                     ->name('products-manage');
                 Route::get('add', [ProductController::class, 'create'])
                     ->name('add-product');
-                Route::post('add', [ProductController::class, 'show'])
+                Route::post('add', [ProductController::class, 'store'])
                     ->name('added-product');
                 Route::put('manage-update/{id}', [ProductController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [ProductController::class, 'edit'])
                     ->name('edit-product');
                 Route::put('update/{id}', [ProductController::class, 'update']);
-                Route::get('show/{id}', [ProductController::class, 'view']);
+                Route::get('show/{id}', [ProductController::class, 'show']);
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
                 Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
@@ -315,13 +315,13 @@ Route::prefix('bo-groupe-mo')
                     ->name('brands-manage');
                 Route::get('add', [BrandController::class, 'create'])
                     ->name('add-brand');
-                Route::post('add', [BrandController::class, 'show'])
+                Route::post('add', [BrandController::class, 'store'])
                     ->name('added-brand');
                 Route::put('manage-update/{id}', [BrandController::class, 'manageUpdate']);
                 Route::get('edit/{id}', [BrandController::class, 'edit'])
                     ->name('edit-brand');
                 Route::put('update/{id}', [BrandController::class, 'update']);
-                Route::get('show/{id}', [BrandController::class, 'view']);
+                Route::get('show/{id}', [BrandController::class, 'show']);
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
                 Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
@@ -368,7 +368,7 @@ Route::prefix('bo-groupe-mo')
                     ->name('servicescontacts-manage');
                 Route::get('add', [ServicesContactsController::class, 'create'])
                     ->name('add-servicescontacts');
-                Route::post('add', [ServicesContactsController::class, 'show'])
+                Route::post('add', [ServicesContactsController::class, 'store'])
                     ->name('added-servicescontacts');
                 Route::get('edit/{id}', [ServicesContactsController::class, 'edit'])
                     ->name('edit-servicescontacts');
