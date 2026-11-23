@@ -4,7 +4,7 @@
             <v-col>
 <!--                <v-img :src="img" :alt="alt" class="img white&#45;&#45;text align-end"-->
 <!--                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">-->
-                        <h1 style="text-align: center !important; justify-content: center !important;" v-html="articleTitle"></h1>
+                        <h1 style="text-align: center !important; justify-content: center !important;" v-safe-html="articleTitle"></h1>
 <!--                </v-img>-->
             </v-col>
         </v-row>

@@ -11,6 +11,9 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **C4** *(code, branche `correctifs-securite-haute` ; matrice à valider, voir CORRECTIFS-MANUELS.md §5)* Autorisation côté serveur : middleware de rôle sur les routes BO, contrôle de propriété sur « mes informations ».
 - [x] **B1** *(version prod déplacée dans `structure-robots/`, version locale non versionnée)* Décider du sort de `public/.htaccess` (restaurer ou non) avant de commiter le working tree.
 
+## Phase 0 bis : sécurité moyenne (branche `correctifs-securite-moyenne`)
+- [x] **C6** XSS stockée : DOMPurify à l'affichage (`v-safe-html`), message du visiteur échappé dans le mail, CSP sur les SVG, dossier d'envoi des images validé.
+
 ## Phase 1 : Fiabiliser
 - [x] **C5** *(code, branche `correctifs-securite-haute`)* Vérifier en prod si `config:cache` est actif, puis remplacer les `env()` par `config('groupemo.*')`.
 - [ ] **C7** Filtrer `visibility` côté serveur dans les endpoints `/data/*List`.

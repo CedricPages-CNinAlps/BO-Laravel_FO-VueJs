@@ -106,7 +106,14 @@ Au déploiement :
 - [ ] Lancer `php artisan config:clear`, puis `config:cache` si la prod l'utilise : `config/groupemo.php` est un nouveau fichier.
 - [ ] Se connecter avec un compte de chaque rôle et vérifier son menu.
 
-## 6. Vérifications sur le serveur
+## 6. C6 : après le déploiement
+
+- [ ] Envoyer `public/images/import/.htaccess` sur le serveur (sans toucher aux images du dossier).
+- [ ] Vérifier que le module Apache `mod_headers` est actif : `curl -I https://<domaine>/images/import/brands/<un fichier>.svg` doit afficher `Content-Security-Policy: default-src 'none'…`. Sinon, demander à l'hébergeur d'activer `mod_headers`.
+- [ ] Parcourir le site public : pages produits, marques, articles, offres d'emploi, CGU/CGV, footer. La mise en forme (gras, listes, tableaux, liens, couleurs) doit être identique. Seuls disparaissent les scripts et attributs `on…=`, absents de la base au 2026-11-23.
+- [ ] Les liens « nouvel onglet » (`target="_blank"`, 55 en base) doivent toujours s'ouvrir dans un nouvel onglet.
+
+## 7. Vérifications sur le serveur
 
 - [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur **avant** de déployer, et noter le résultat dans JOURNAL.md. S'il existe, la prod tourne aujourd'hui avec des rôles et des adresses de service à `null` (tout le monde voit tout dans le BO, et le formulaire de contact peut planter sur une copie cachée vide). Depuis le correctif C5, `config:cache` est sans danger : le lancer après chaque modification du `.env` (`php artisan config:cache`).
 - [ ] Vérifier dans le `.env` de prod que toutes les adresses `VAR_MAIL_*` sont renseignées : une adresse vide fait échouer l'envoi du formulaire (erreur 500) pour le service concerné.

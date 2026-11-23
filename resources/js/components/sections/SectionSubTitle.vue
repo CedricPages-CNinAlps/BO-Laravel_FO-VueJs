@@ -1,6 +1,6 @@
 <template>
     <v-container>
-        <h2 v-html="Title"></h2>
+        <h2 v-safe-html="Title"></h2>
     </v-container>
 </template>
 

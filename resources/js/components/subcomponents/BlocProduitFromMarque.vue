@@ -13,7 +13,7 @@
         >
             <v-img center contain height="250" :src="product.src" :alt="product.alt" style="max-width: 374px !important;"></v-img>
 
-<!--            <v-card-title center class="title-product" v-html="product.name"/>-->
+<!--            <v-card-title center class="title-product" v-safe-html="product.name"/>-->
 
             <v-card-text>
 <!--                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">-->
@@ -28,11 +28,11 @@
                        v-show="brand.name === product.brand"
                        center contain height="50" :src="brand.src" :alt="'Logo marque ' + brand.alt" style="max-width: 374px !important;"></v-img>
 
-                <v-card-title center class="title-product" v-html="product.name"/>
+                <v-card-title center class="title-product" v-safe-html="product.name"/>
 
                 <!--                <div class="my-4 text-subtitle-1 brand" style="max-width: 344px">Marque : {{ product.brand }}</div>-->
 
-                <div class="description scroller" id="style" v-html="product.description" style="max-width: 344px"></div>
+                <div class="description scroller" id="style" v-safe-html="product.description" style="max-width: 344px"></div>
             </v-card-text>
         </router-link>
 

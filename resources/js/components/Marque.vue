@@ -7,7 +7,7 @@
         />
 
         <v-container class="mx-auto brandID" max-width="1200">
-            <span itemprop="name" v-html="selectBrand[0].name" hidden></span>
+            <span itemprop="name" v-safe-html="selectBrand[0].name" hidden></span>
 
             <v-card-text>
                 <!--                <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">-->
@@ -19,7 +19,7 @@
                 <!--                </h2>-->
 
                 <span itemprop="description" v-show="selectBrand[0].description !== null">
-                    <p class="my-4" v-html="selectBrand[0].description"></p>
+                    <p class="my-4" v-safe-html="selectBrand[0].description"></p>
                 </span>
 
                 <!--                <v-row v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">-->

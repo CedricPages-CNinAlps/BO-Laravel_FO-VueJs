@@ -11,7 +11,7 @@
                         <v-img v-if="brandSrc !== null" contain :src="brandSrc" :alt="brandAlt"
                                style="max-width: 400px; max-height: 250px !important;">
                         </v-img>
-                    <h1 v-else v-html="'Marque '+brandName" style="padding-bottom: 0px !important;"></h1>
+                    <h1 v-else v-safe-html="'Marque '+brandName" style="padding-bottom: 0px !important;"></h1>
                 </v-container>
                 <!--                <v-divider></v-divider>-->
                 <!--                </v-img>-->

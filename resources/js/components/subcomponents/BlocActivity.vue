@@ -43,7 +43,7 @@
                                 v-if="reveal"
                                 class="transition-fast-in-fast-out v-card--reveal sub-card"
                             >
-                                <v-card-text class="pb-0" v-html="activity.description"></v-card-text>
+                                <v-card-text class="pb-0" v-safe-html="activity.description"></v-card-text>
                                 <v-card-actions style="justify-content: center">
                                     <v-btn text rounded color="#079e39" @click="reveal = false" elevation="1" >
                                         Fermer

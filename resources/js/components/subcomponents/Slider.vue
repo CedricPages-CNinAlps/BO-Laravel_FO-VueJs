@@ -10,7 +10,7 @@
                        itemtype="https://schema.org/Product"
                        class="slider-row"
                        style="align-content: center; align-items: center">
-                    <h3 itemprop="name" class="active transition-swing" v-html="product.name"></h3>
+                    <h3 itemprop="name" class="active transition-swing" v-safe-html="product.name"></h3>
                     <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope>
                         <meta itemprop="priceCurrency" content="EUR"/>
                     </div>

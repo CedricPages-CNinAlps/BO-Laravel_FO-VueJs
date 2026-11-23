@@ -20,19 +20,19 @@
         <!--                                                   justify-content: center;">-->
         <!--                            <div class="showBlock">-->
         <!--                                <v-col v-if="item.content !== null">-->
-        <!--                                    <div v-html="item.content"></div>-->
-        <!--                                    <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>-->
-        <!--                                    <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>-->
-        <!--                                    <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>-->
-        <!--                                    <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>-->
-        <!--                                    <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>-->
-        <!--                                    <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>-->
-        <!--                                    <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>-->
-        <!--                                    <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>-->
-        <!--                                    <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>-->
-        <!--                                    <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>-->
-        <!--                                    <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>-->
-        <!--                                    <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>-->
+        <!--                                    <div v-safe-html="item.content"></div>-->
+        <!--                                    <div v-if="item.champs_1 !== null" v-safe-html="item.champs_1"></div>-->
+        <!--                                    <div v-if="item.champs_2 !== null" v-safe-html="item.champs_2"></div>-->
+        <!--                                    <div v-if="item.champs_3 !== null" v-safe-html="item.champs_3"></div>-->
+        <!--                                    <div v-if="item.champs_4 !== null" v-safe-html="item.champs_4"></div>-->
+        <!--                                    <div v-if="item.champs_5 !== null" v-safe-html="item.champs_5"></div>-->
+        <!--                                    <div v-if="item.champs_6 !== null" v-safe-html="item.champs_6"></div>-->
+        <!--                                    <div v-if="item.champs_7 !== null" v-safe-html="item.champs_7"></div>-->
+        <!--                                    <div v-if="item.champs_8 !== null" v-safe-html="item.champs_8"></div>-->
+        <!--                                    <div v-if="item.champs_9 !== null" v-safe-html="item.champs_9"></div>-->
+        <!--                                    <div v-if="item.champs_10 !== null" v-safe-html="item.champs_10"></div>-->
+        <!--                                    <div v-if="item.champs_11 !== null" v-safe-html="item.champs_11"></div>-->
+        <!--                                    <div v-if="item.champs_12 !== null" v-safe-html="item.champs_12"></div>-->
         <!--                                </v-col>-->
         <!--                                <div class="logos-line2">-->
         <!--                                    <div align="center" v-for="logo in footerLogosList" :key="logo.id">-->
@@ -49,7 +49,7 @@
         <!--                                                :alt="logo.altLogo"-->
         <!--                                            />-->
         <!--                                            <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"-->
-        <!--                                               v-html="logo.nameLogo"></p>-->
+        <!--                                               v-safe-html="logo.nameLogo"></p>-->
         <!--                                        </router-link>-->
         <!--                                    </div>-->
         <!--                                </div>-->
@@ -88,19 +88,19 @@
                 </v-card-title>
                 <v-card-text style="color: white">
                     <v-col v-if="item.content !== null">
-                        <div v-html="item.content" style="font-size: 10px !important;"></div>
-                        <div v-if="item.champs_1 !== null" v-html="item.champs_1"></div>
-                        <div v-if="item.champs_2 !== null" v-html="item.champs_2"></div>
-                        <div v-if="item.champs_3 !== null" v-html="item.champs_3"></div>
-                        <div v-if="item.champs_4 !== null" v-html="item.champs_4"></div>
-                        <div v-if="item.champs_5 !== null" v-html="item.champs_5"></div>
-                        <div v-if="item.champs_6 !== null" v-html="item.champs_6"></div>
-                        <div v-if="item.champs_7 !== null" v-html="item.champs_7"></div>
-                        <div v-if="item.champs_8 !== null" v-html="item.champs_8"></div>
-                        <div v-if="item.champs_9 !== null" v-html="item.champs_9"></div>
-                        <div v-if="item.champs_10 !== null" v-html="item.champs_10"></div>
-                        <div v-if="item.champs_11 !== null" v-html="item.champs_11"></div>
-                        <div v-if="item.champs_12 !== null" v-html="item.champs_12"></div>
+                        <div v-safe-html="item.content" style="font-size: 10px !important;"></div>
+                        <div v-if="item.champs_1 !== null" v-safe-html="item.champs_1"></div>
+                        <div v-if="item.champs_2 !== null" v-safe-html="item.champs_2"></div>
+                        <div v-if="item.champs_3 !== null" v-safe-html="item.champs_3"></div>
+                        <div v-if="item.champs_4 !== null" v-safe-html="item.champs_4"></div>
+                        <div v-if="item.champs_5 !== null" v-safe-html="item.champs_5"></div>
+                        <div v-if="item.champs_6 !== null" v-safe-html="item.champs_6"></div>
+                        <div v-if="item.champs_7 !== null" v-safe-html="item.champs_7"></div>
+                        <div v-if="item.champs_8 !== null" v-safe-html="item.champs_8"></div>
+                        <div v-if="item.champs_9 !== null" v-safe-html="item.champs_9"></div>
+                        <div v-if="item.champs_10 !== null" v-safe-html="item.champs_10"></div>
+                        <div v-if="item.champs_11 !== null" v-safe-html="item.champs_11"></div>
+                        <div v-if="item.champs_12 !== null" v-safe-html="item.champs_12"></div>
                     </v-col>
                     <div class="logos-line2">
                         <div align="center" v-for="logo in footerLogosList" :key="logo.id">

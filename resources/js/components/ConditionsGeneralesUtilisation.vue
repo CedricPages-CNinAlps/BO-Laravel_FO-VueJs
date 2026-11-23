@@ -5,7 +5,7 @@
         <v-container>
             <v-card class="my-6" v-for="(article, index) in cgu" :key="index" elevation="8">
                 <v-card-subtitle style="font-size: medium;"><strong>{{ article.subtitle }}</strong></v-card-subtitle>
-                <v-card-text v-html="article.text" style="text-align: justify"/>
+                <v-card-text v-safe-html="article.text" style="text-align: justify"/>
             </v-card>
         </v-container>
     </div>

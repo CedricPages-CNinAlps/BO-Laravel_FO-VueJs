@@ -14,13 +14,13 @@
                        style="width: 150px">
                     <span itemprop="name" hidden>{{ product.brand }}</span>
                 </v-img>
-                            <h3 itemprop="name" v-else-if="brand.name === product.brand" v-html="brand.name"></h3>
+                            <h3 itemprop="name" v-else-if="brand.name === product.brand" v-safe-html="brand.name"></h3>
             </div>
             </span>
 <!--            <v-card-title itemprop="name" class="title-product">-->
             <v-card-title class="title-product">
-<!--                <h3 v-html="product.name"></h3>-->
-<!--                <h3 v-html="product.name | truncate(50, ' ...')"></h3>-->
+<!--                <h3 v-safe-html="product.name"></h3>-->
+<!--                <h3 v-safe-html="product.name | truncate(50, ' ...')"></h3>-->
                 <h3 itemprop="name">{{ product.name | truncate(50, ' ...') }}</h3>
             </v-card-title>
             <v-row v-show="product.rating !== null" align="center" class="mx-0 rating" style="max-width: 344px !important;">
@@ -28,7 +28,7 @@
                           background-color="#FFD51A" dense
                           half-increments readonly size="20"></v-rating>
             </v-row>
-            <!--            <v-card-text class="description scroller" id="style" v-html="product.description">-->
+            <!--            <v-card-text class="description scroller" id="style" v-safe-html="product.description">-->
             <v-card-text itemprop="description" class="description scroller" id="style">
                 {{ description | truncate(320, '  ... En savoir plus') }}
 
@@ -40,7 +40,7 @@
                 <!--                <v-card-subtitle class="description scroller text" id="style"-->
                 <!--                     style="max-width: 344px"></v-card-subtitle>-->
             </v-card-text>
-            <span itemprop="url" v-html="base+'/nos-marques/'+product.urlProduct" hidden></span>
+            <span itemprop="url" v-safe-html="base+'/nos-marques/'+product.urlProduct" hidden></span>
             <v-fade-transition>
                 <!--                <router-link-->
                 <!--                    itemprop="potentialAction"-->

@@ -25,7 +25,7 @@
                         center contain width="150" height="100" :src="brand.src"
                         :alt="'Logo marque ' + brand.alt"></v-img>
                         <span v-else-if="brand.name === selectProduct[0].brand"
-                              v-html="'Marque '+selectProduct[0].brand"></span>
+                              v-safe-html="'Marque '+selectProduct[0].brand"></span>
                     </span>
                 </router-link>
             </div>
@@ -92,14 +92,14 @@
                         <!--                        </v-row>-->
 
                         <span itemprop="description" v-show="selectProduct[0].description !== null">
-                            <p class="my-4" v-html="selectProduct[0].description"></p>
+                            <p class="my-4" v-safe-html="selectProduct[0].description"></p>
                         </span>
 
                         <div v-show="selectProduct[0].certification !== null">
                             <v-card-title class="separtingTitle"> Certifications, normes et
                                 agréments
                             </v-card-title>
-                            <p v-html="selectProduct[0].certification"></p>
+                            <p v-safe-html="selectProduct[0].certification"></p>
                         </div>
                         <!--                        <h4 class="my-3"><span itemprop="award" v-show="selectProduct[0].price !== null">A partir de {{ selectProduct[0].price }} €ht</span></h4>-->
 
@@ -148,7 +148,7 @@
                 <v-card-text>
                     <v-card-title class="separtingTitle">Informations complémentaires</v-card-title>
                     <span itemprop="disambiguatingDescription"><p
-                        class="my-4" v-html="selectProduct[0].detail"></p></span>
+                        class="my-4" v-safe-html="selectProduct[0].detail"></p></span>
                 </v-card-text>
 
                 <v-card-actions class="button-contact" style="width: auto;" itemscrope

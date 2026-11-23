@@ -5,9 +5,9 @@
             <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain :src="brand.src" :alt="brand.alt"
                    style="width: 150px !important; max-height: 130px !important;"></v-img>
             </div>
-            <h3 v-else v-html="brand.name"></h3>
-            <span itemprop="name" v-html="brand.name" hidden></span>
-            <span itemprop="url" v-html="base+'/nos-marques/'+brand.urlBrand" hidden></span>
+            <h3 v-else v-safe-html="brand.name"></h3>
+            <span itemprop="name" v-safe-html="brand.name" hidden></span>
+            <span itemprop="url" v-safe-html="base+'/nos-marques/'+brand.urlBrand" hidden></span>
             <v-fade-transition>
 <!--                <router-link-->
 <!--                    @click.native="$scrollToTop"-->

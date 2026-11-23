@@ -73,4 +73,14 @@ class ContactSubmitTest extends TestCase
 
         $this->postJson('/submit', $this->fields())->assertStatus(429);
     }
+
+    public function test_le_html_du_visiteur_est_echappe_dans_le_mail_interne()
+    {
+        $this->postJson('/submit', $this->fields(['message' => '<a href="http://phishing.example">Cliquez</a>']))->assertOk();
+
+        $internal = array_values(array_filter($this->sentMessages(), fn ($m) => str_contains($m->getBody(), 'phishing')));
+        $this->assertCount(1, $internal);
+        $this->assertStringContainsString('&lt;a href=', $internal[0]->getBody());
+        $this->assertStringNotContainsString('<a href="http://phishing', $internal[0]->getBody());
+    }
 }

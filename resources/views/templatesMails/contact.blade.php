@@ -145,7 +145,7 @@
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; width: 680px">
                                         <tr>
                                             <td style="text-align:center;width:680px;">
-                                                <p style="color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 150%; text-align: center; margin : 10px 5px 10px 5px;"> {!! $form_message !!}</p>
+                                                <p style="color: #050606; direction: ltr; font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 150%; text-align: center; margin : 10px 5px 10px 5px;"> {!! nl2br(e($form_message)) !!}</p>
                                             </td>
                                         </tr>
                                     </table>

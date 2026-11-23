@@ -69,7 +69,7 @@ Ces fichiers sont créés par le site en production. Les remplacer par la copie 
 | Élément | Pourquoi |
 |---|---|
 | `.env` | configuration prod, à maintenir **sur le serveur uniquement** |
-| `public/images/import/` | images envoyées depuis le BO (médiathèque). La copie locale (752 fichiers suivis par git) peut être en retard sur la prod. |
+| `public/images/import/` | images envoyées depuis le BO (médiathèque). La copie locale (752 fichiers suivis par git) peut être en retard sur la prod. **Seule exception : y envoyer le `.htaccess` du dépôt** (C6, protège les SVG). |
 | `public/videos/` | vidéos envoyées depuis le BO (`VideoController`) |
 | `public/uploads/filereceived/` | anciennes pièces jointes du formulaire (avant C2). Ne pas supprimer : le BO les lit encore. **Seule exception : y envoyer le `.htaccess` du dépôt**, qui bloque tout accès direct. Contrôle à faire : voir CORRECTIFS-MANUELS.md §3. |
 | `storage/app/`, `storage/logs/` | fichiers applicatifs et journaux |

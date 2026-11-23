@@ -42,7 +42,7 @@
                 v-if="reveal"
                 class="transition-fast-in-fast-out v-card--reveal sub-card"
             >
-                <v-card-text class="pb-0" v-html="pillar.description"></v-card-text>
+                <v-card-text class="pb-0" v-safe-html="pillar.description"></v-card-text>
                 <v-card-actions style="justify-content: center">
                     <v-btn
                         text rounded

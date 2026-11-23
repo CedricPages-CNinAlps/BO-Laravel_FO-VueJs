@@ -25,6 +25,19 @@ Vue.use(VueRouter)
 Vue.use(Vuex)
 Vue.use(Vuetify)
 Vue.use(VueMeta)
+
+// C6 : le HTML saisi dans le BO est nettoyé avant affichage (scripts, on*=, javascript: retirés).
+// À utiliser à la place de v-html partout.
+import DOMPurify from 'dompurify'
+DOMPurify.addHook('afterSanitizeAttributes', node => {
+    if (node.getAttribute('target') === '_blank') {
+        node.setAttribute('rel', 'noopener noreferrer')
+    }
+})
+const setSafeHtml = (el, binding) => {
+    el.innerHTML = DOMPurify.sanitize(binding.value == null ? '' : String(binding.value), {ADD_ATTR: ['target']})
+}
+Vue.directive('safe-html', {bind: setSafeHtml, update: setSafeHtml})
 document.oncontextmenu = document.body.oncontextmenu = function() {return false;}
 Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 // Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);

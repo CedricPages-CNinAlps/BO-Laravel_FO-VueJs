@@ -1,0 +1,8 @@
+# C6 : un SVG peut contenir du JavaScript. Ouvert directement, il ne peut plus en exécuter.
+# (Dans une balise <img>, le navigateur n'exécute jamais les scripts d'un SVG.)
+<IfModule mod_headers.c>
+    <FilesMatch "\.svgz?$">
+        Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>

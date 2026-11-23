@@ -176,6 +176,8 @@ class PictureController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:8192',
+            // Nom de dossier simple (lettres, chiffres, espace, virgule, - et _) : empêche d'écrire hors de images/import (../).
+            'folder' => ['required', 'string', 'regex:/^[\pL\pN ,_-]+$/u'],
         ]);
 
         $input = $request->all();

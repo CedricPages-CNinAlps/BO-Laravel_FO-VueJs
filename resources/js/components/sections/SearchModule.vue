@@ -57,11 +57,11 @@
                                    :alt="data.item.alt ? data.item.alt : 'Pas de logo'"></v-img>
                         </v-list-item-avatar>
                         <v-list-item-content>
-                            <v-list-item-title v-html="data.item.name"></v-list-item-title>
-                            <v-list-item-subtitle v-html="data.item.brand"></v-list-item-subtitle>
+                            <v-list-item-title v-safe-html="data.item.name"></v-list-item-title>
+                            <v-list-item-subtitle v-safe-html="data.item.brand"></v-list-item-subtitle>
                             <v-list-item-subtitle style="font-size: x-small; font-style: italic"
-                                                  v-html="'Marque'"></v-list-item-subtitle>
-<!--                                                  v-html="data.item.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>-->
+                                                  v-safe-html="'Marque'"></v-list-item-subtitle>
+<!--                                                  v-safe-html="data.item.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>-->
                         </v-list-item-content>
                         <v-list-item-avatar
                             tile v-for="(brand,index) in brandsReco" :key="index"

@@ -72,10 +72,10 @@
                                 <a :href="selectProduct[0].pdf" target="_blank" style="color:#079e39 !important;">Fiche fournisseur</a></span>
                         </v-chip>
 
-                        <span itemprop="description" v-show="selectProduct[0].description !== null"><p class="my-4" v-html="selectProduct[0].description"></p></span>
+                        <span itemprop="description" v-show="selectProduct[0].description !== null"><p class="my-4" v-safe-html="selectProduct[0].description"></p></span>
 
                         <v-card-title v-show="selectProduct[0].certication !== null"> Certifications, normes et agréments</v-card-title>
-                        <p v-html="selectProduct[0].certification" v-show="selectProduct[0].certification !== null"></p>
+                        <p v-safe-html="selectProduct[0].certification" v-show="selectProduct[0].certification !== null"></p>
 
 <!--                        <h4 class="my-3"><span itemprop="award" v-show="selectProduct[0].price !== null">A partir de {{ selectProduct[0].price }} €ht</span></h4>-->
                     </v-card-text>
@@ -98,7 +98,7 @@
 
                     <v-card-text>
                         <v-card-title>Informations complémentaires</v-card-title>
-                        <span itemprop="disambiguatingDescription" v-show="selectProduct[0].detail !== null"><p class="my-4" v-html="selectProduct[0].detail" v-show="selectProduct[0].detail !== null"></p></span>
+                        <span itemprop="disambiguatingDescription" v-show="selectProduct[0].detail !== null"><p class="my-4" v-safe-html="selectProduct[0].detail" v-show="selectProduct[0].detail !== null"></p></span>
                     </v-card-text>
 
                     <v-card-actions class="button-contact" style="max-width: 344px !important;">
