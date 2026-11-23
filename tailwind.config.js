@@ -7,6 +7,9 @@ module.exports = {
         './resources/views/**/*.blade.php',
     ],
 
+    // Bootstrap utilise .collapse pour le menu : la version Tailwind (visibility: collapse) le rendait invisible.
+    blocklist: ['collapse'],
+
     theme: {
         extend: {
             fontFamily: {

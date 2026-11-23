@@ -137,8 +137,9 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 ### Ce qu'il faut savoir avant
 - **Version de PHP : 8.1 ou 8.2 obligatoire.** Le `composer.lock` actuel contient des paquets qui exigent PHP ≥ 8.1, et `nette/schema` refuse PHP 8.3. Vérifié avec `composer check-platform-reqs` : ça échoue en PHP 8.3.1, la version par défaut de MAMP.
 - **Le Docker du dépôt n'est plus utilisable en l'état.** Son image PHP est en 7.4, incompatible avec le lock. Le service `app` pointe vers un service `redis` qui n'existe pas dans `docker-compose.yml`, et les images sont sur le registre GitLab `groupemo` (probablement privé). Le `Makefile` actuel (`make start`) lance de toute façon les commandes directement sur la machine, sans Docker.
-- **Version retenue : PHP 8.2.35**, la dernière de la branche 8.2 (MAMP 5.0.7, 23/10/2026). PHP 8.5.12 est la plus récente tout court, mais le projet ne l'accepte pas en l'état : il faut d'abord la montée de version Laravel prévue en D1 (analyse.md). On passera alors directement à PHP 8.5.
-- **La méthode recommandée est donc MAMP ≥ 5.0.7** (Apache + MySQL + PHP 8.2.35), avec Node et Yarn installés sur la machine. MAMP 5.0.6 ne propose que PHP 8.2.14 : faire la mise à jour d'abord, après avoir sauvegardé `C:\MAMP\db\mysql`.
+- **Version retenue : PHP 8.5.12**, la dernière (MAMP 5.0.7, 23/10/2026). Testé le 2026-11-23 : Laravel démarre avec le `vendor/` existant (`artisan`, `route:list` OK, aucune erreur).
+  ⚠️ **Limite** : `composer install` / `composer update` **refusent** PHP 8.5, car `nette/schema` exige PHP < 8.3. Tant que la montée de version Laravel (D1 dans analyse.md) n'est pas faite, deux contournements possibles : ne pas toucher à `vendor/`, ou lancer `composer install --ignore-platform-req=php` en connaissance de cause. Le serveur de prod doit tourner dans la même version de PHP.
+- **La méthode recommandée est donc MAMP ≥ 5.0.7** (Apache + MySQL + PHP 8.5.12), avec Node et Yarn installés sur la machine. MAMP 5.0.6 ne propose pas PHP 8.5 : faire la mise à jour d'abord, après avoir sauvegardé `C:\MAMP\db\mysql`.
 
 ### Installation (une seule fois)
 1. **Code**
@@ -148,10 +149,11 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
    git switch PREPRODUCTION        # ou la branche de travail
    ```
 2. **MAMP**
-   - Préférences → PHP : **8.2.35**.
+   - Préférences → PHP : **8.5.12**, puis **OK**. MAMP ne garde sans préfixe que le dossier de la version active, les autres prennent un `_` devant.
+   - Dans `C:\MAMP\conf\php8.5.12\php.ini`, ajouter `extension=php_fileinfo.dll` : cette extension n'est pas activée par défaut, alors que `intervention/image` en a besoin.
    - Serveur web Apache, **Document Root = `<projet>/public`** (ou un vhost `groupemo.local` → `public/`).
    - Activer l'extension `imagick` (ou mettre `IMAGE_DRIVER=gd` dans `.env`).
-   - Ajouter le dossier PHP 8.2.35 de MAMP (`C:\MAMP\bin\php\php8.2.35`, avec un `_` devant le nom si MAMP ne l'a pas activé) **avant** tout autre PHP dans le PATH du terminal. `php -v` doit afficher `8.2.35`.
+   - PATH utilisateur : `C:\MAMP\bin\php\php8.5.12` **avant** tout autre PHP. Variable `PHPRC=C:\MAMP\conf\php8.5.12` pour que le terminal utilise le même `php.ini` qu'Apache. `php -v` doit afficher `8.5.12`.
 3. **`public/.htaccess` en local** : ne pas utiliser la version prod, qui force HTTPS et `www` et rend le site injoignable en local. Créer celui-ci, la version standard de Laravel :
    ```apache
    <IfModule mod_rewrite.c>
