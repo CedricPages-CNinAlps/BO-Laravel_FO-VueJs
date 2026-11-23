@@ -466,7 +466,8 @@ Route::prefix('/')
         Route::get('sitemap.xml', [SitemapsController::class, 'index']);
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
-        Route::post('submit', [ContactController::class, 'submit']);
+        Route::post('submit', [ContactController::class, 'submit'])
+            ->middleware('throttle:5,10');
         Route::post('store_file', [ContactController::class, 'fileStore'])
             ->middleware('throttle:5,1');
 

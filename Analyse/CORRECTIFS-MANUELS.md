@@ -70,7 +70,15 @@ Avant le correctif, `/store_file` acceptait n'importe quel fichier et le rangeai
 
 ---
 
-## 4. Vérifications sur le serveur
+## 4. C3 : après le déploiement du formulaire de contact
+
+Le visiteur ne reçoit plus une copie de son message, seulement un accusé de réception au texte fixe. Le message complet part à `VAR_MAIL_WEB` (destinataire principal), avec en copie cachée le service choisi, comme avant.
+- [ ] Vérifier que `VAR_MAIL_WEB` est bien renseigné dans le `.env` de prod, sinon le message complet ne part vers personne.
+- [ ] Envoyer un message de test depuis le site : il doit arriver à `VAR_MAIL_WEB` et au service choisi, et l'accusé de réception à l'adresse saisie.
+- [ ] Si les services veulent répondre directement : le bouton « Répondre » vise bien le visiteur (en-tête Reply-To).
+- [ ] Prévenir les services : au-delà de 5 envois en 10 minutes depuis la même adresse IP, le formulaire refuse temporairement. Une entreprise dont tous les postes sortent par une seule IP peut être concernée.
+
+## 5. Vérifications sur le serveur
 
 - [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur. S'il existe, `config:cache` est actif, et les `env()` appelés hors de `config/` renvoient `null`. Noter le résultat dans JOURNAL.md.
 - [ ] Supprimer du serveur le dossier `structure-robots/` et les copies `.env.*` à la racine, s'ils y sont (voir [Publication.md](Publication.md) §4).

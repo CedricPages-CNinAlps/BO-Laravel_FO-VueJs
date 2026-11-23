@@ -7,6 +7,9 @@
 
             <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
                     enctype='multipart/form-data'>
+                <!-- Honeypot : invisible pour les visiteurs, rempli par les robots -->
+                <input type="text" name="website" v-model="fields.website" tabindex="-1" autocomplete="off"
+                       aria-hidden="true" style="position: absolute; left: -9999px;">
 
                 <p class="display-1 sous-titre">Completer vos informations</p>
 
@@ -260,11 +263,11 @@
 
                 <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent
                          type="info"> Le message a été
-                    envoyé au destinataire, vous recevrez une copie sur votre messagerie, vérifier vos spams.
+                    envoyé au destinataire, vous recevrez un accusé de réception sur votre messagerie, vérifier vos spams.
                 </v-alert>
                 <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent
                          type="info">
-                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez une copie sur votre
+                    {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez un accusé de réception sur votre
                     messagerie, vérifier vos spams.
                 </v-alert>
 

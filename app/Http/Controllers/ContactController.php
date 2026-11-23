@@ -12,6 +12,11 @@ class ContactController extends Controller
 {
     public function submit(Request $request): JsonResponse
     {
+        // Honeypot : champ caché, rempli seulement par les robots. On répond OK sans rien envoyer.
+        if ($request->filled('website')) {
+            return response()->json(null, 200);
+        }
+
         $request->validate([
             'company' => 'required|string',
             'firstname' => 'required|string',
@@ -46,8 +51,8 @@ class ContactController extends Controller
             function ($message) use ($request) {
                 $message->from('noreply@groupe-mo.fr');
                 $message->AddReplyTo($request->email);
-                $message->to($request->email);
-                $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
+                // Le mail complet ne part plus qu'en interne : le visiteur reçoit un accusé au texte fixe (plus bas).
+                $message->to(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
                 if ($request->filename != null && Storage::disk('local')->exists('filereceived/'.$request->filename)) {
                     $message->attach(Storage::disk('local')->path('filereceived/'.$request->filename));
                 }
@@ -94,11 +99,18 @@ class ContactController extends Controller
 //                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Recrutement')) {
 //                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_NORD_ISERE'));
 //                }
-                else {
-                    $message->bcc(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
-                }
 
             });
+
+        // Texte fixe, sans rien de saisi : le formulaire ne peut plus servir à envoyer un message choisi à un tiers.
+        Mail::raw(
+            "Bonjour,\n\nNous avons bien reçu votre message et nous vous répondrons dans les meilleurs délais.\n\nGroupe MO\nhttps://www.groupe-mo.fr",
+            function ($message) use ($request) {
+                $message->from('noreply@groupe-mo.fr');
+                $message->to($request->email);
+                $message->subject('Groupe MO : message bien reçu');
+            }
+        );
 
         $newContactSave = new ContactSave();
         $newContactSave->company = $request->input('company');

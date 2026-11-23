@@ -7,7 +7,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **C1** Changer les secrets exposés : mot de passe BDD prod et preprod, SMTP, `APP_KEY`. *(action côté hébergeur, hors code)*
 - [x] **C1** *(code ; reste l'historique, voir CORRECTIFS-MANUELS.md)* Retirer `structure-robots/.env.*` du suivi, compléter `.gitignore`, purger l'historique ou passer le dépôt en privé.
 - [x] **C2** *(code, branche `correctifs-securite-haute`)* Sécuriser `/store_file` : validation type/taille, stockage hors `public/`, nom aléatoire, throttle. Vérifier qu'aucun fichier suspect n'est déjà présent dans `public/uploads/filereceived/` en prod.
-- [ ] **C3** Throttle et honeypot sur `/submit`, et plus de mail libre envoyé à l'adresse saisie.
+- [x] **C3** *(code, branche `correctifs-securite-haute`)* Throttle et honeypot sur `/submit`, et plus de mail libre envoyé à l'adresse saisie.
 - [ ] **C4** Autorisation côté serveur : middleware de rôle sur les routes BO, contrôle de propriété sur « mes informations ».
 - [x] **B1** *(version prod déplacée dans `structure-robots/`, version locale non versionnée)* Décider du sort de `public/.htaccess` (restaurer ou non) avant de commiter le working tree.
 

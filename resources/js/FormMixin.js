@@ -63,6 +63,8 @@ export default {
                     this.loaded = true
                     if (error.response.status === 422) {
                         this.errors = error.response.data.errors || {}
+                    } else if (error.response.status === 429) {
+                        this.errors = {message: ["Trop d'envois en peu de temps, réessayez dans quelques minutes."]}
                     }
                 })
 
