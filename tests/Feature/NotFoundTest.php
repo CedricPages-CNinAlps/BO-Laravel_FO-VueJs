@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class NotFoundTest extends TestCase
 {
-    // Pas de RefreshDatabase : la migration header_onglets (date() sans colonne) casse la base de test.
+    // Chaque test crée seulement les tables dont il a besoin (SQLite en mémoire, vidée entre deux tests).
 
     /** @dataProvider missing */
     public function test_un_identifiant_inexistant_donne_une_404(string $method, string $uri, string $table, array $data = [])

@@ -25,7 +25,7 @@ class CreateBrandsTable extends Migration
             $table->string('src');
             $table->string('alt');
             $table->mediumText('linkshop')->nullable();
-            $table->date();
+            $table->timestamps(); // D4 : était $table->date() sans nom de colonne
         });
     }
 

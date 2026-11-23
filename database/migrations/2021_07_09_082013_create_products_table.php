@@ -48,7 +48,7 @@ class CreateProductsTable extends Migration
             $table->string('alt3')->nullable();
             $table->string('src4')->nullable();
             $table->string('alt4')->nullable();
-            $table->date();
+            $table->timestamps(); // D4 : était $table->date() sans nom de colonne
         });
     }
 }

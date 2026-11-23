@@ -34,7 +34,7 @@ class CreatePostsTable extends Migration
             $table->string('alt');
             $table->integer('columncount')->nullable();
             $table->integer('columngap')->nullable();
-            $table->date();
+            $table->timestamps(); // D4 : était $table->date() sans nom de colonne
         });
     }
 }

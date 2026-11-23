@@ -113,7 +113,8 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
   - ⏱ Ménage des dépendances npm : 2 h
 - **D2, duplication** : 20 modules CRUD copiés-collés (contrôleur de 130 à 220 lignes et 6 à 7 vues chacun), `Url_Rewriting` en 4 exemplaires, la chaîne de visibilité recopiée partout. · ⏱ 2 j (factorisation progressive, sans tout réécrire)
 - **D3, conventions trompeuses** : `show()` crée, `view()` affiche, `admin.js` désigne le front public. Visibilité stockée en chaînes `'on'`/`'null'`. · ⏱ 1 j (renommages, migration booléenne)
-- **D4, tests** : seuls les tests Breeze par défaut existent. Aucun test métier (contact, slugs, visibilité, rôles). · ⏱ 1 j (socle de tests métier)
+- **D4, tests** : seuls les tests Breeze par défaut existent. Aucun test métier (contact, slugs, visibilité, rôles). · ⏱ 1 j (socle de tests métier)  
+  <span style="color:red">🔴 **Corrigé** (branche `correctifs-dette-technique`) : `php artisan test` lance toute la suite, **67 tests au vert** (contact, envoi de fichiers, rôles, validation, visibilité, slugs, 404, inscription fermée, plus les tests Breeze). Débloqué en réparant 4 migrations (`$table->date()` sans nom de colonne, au lieu de `timestamps()`), en créant `tests/Unit` (déclaré mais absent) et en supprimant `AttachmentTest`, qui testait un système de pièces jointes jamais écrit. Les migrations reproduisent désormais la base réelle, colonne par colonne.</span>
 - **D5, config par copie de fichiers** : routes et `.env` différents par environnement, échangés par script (`structure-robots/`). La preprod n'exécute donc pas les mêmes routes que la prod. · ⏱ 2 h
 - **D6, assets compilés commités** : conflits permanents sur `public/js` et les lockfiles (cf. le working tree actuel). Le README est celui de Laravel par défaut. · ⏱ 3 h (build au déploiement et scripts)
 - **D7** : environ 70 branches distantes anciennes, dont des reverts Snyk. · ⏱ 1 h 30 (ménage des branches 30 min et README 1 h)

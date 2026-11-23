@@ -9,7 +9,7 @@ use Tests\TestCase;
 
 class DataListTest extends TestCase
 {
-    // Pas de RefreshDatabase : la migration header_onglets (date() sans colonne) casse la base de test.
+    // Chaque test crée seulement les tables dont il a besoin (SQLite en mémoire, vidée entre deux tests).
 
     protected function setUp(): void
     {

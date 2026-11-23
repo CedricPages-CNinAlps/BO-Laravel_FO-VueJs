@@ -19,7 +19,7 @@ class CreateHeaderOngletsTable extends Migration
             $table->string('onglet');
             $table->string('route');
             $table->string('icon');
-            $table->date();
+            $table->timestamps(); // D4 : était $table->date() sans nom de colonne (base neuve impossible)
         });
     }
 }

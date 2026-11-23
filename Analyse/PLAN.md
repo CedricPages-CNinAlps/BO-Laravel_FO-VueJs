@@ -21,7 +21,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **C7** *(branche `correctifs-securite-moyenne` ; colonnes : rien de sensible, reporté à P1)* Filtrer `visibility` côté serveur dans les endpoints `/data/*List`.
 - [x] **B2** *(branche `correctifs-bugs-et-fragilités`)* `findOrFail` partout.
 - [x] **B4** *(branche `correctifs-bugs-et-fragilités` ; `validate()` dans chaque méthode plutôt que 20 FormRequest)* Validation sur les créations et modifications du BO.
-- [ ] **D4** Tests de base : contact (envoi, validation), upload, rôles, visibilité.
+- [x] **D4** *(branche `correctifs-dette-technique` ; 67 tests, `php artisan test`)* Tests de base : contact (envoi, validation), upload, rôles, visibilité.
 - [x] **D2/B3** *(branche `correctifs-bugs-et-fragilités` ; format historique conservé plutôt que `Str::slug()`)* Factoriser `Url_Rewriting` avec `Str::slug()` et un suffixe incrémental sans limite.
 
 ## Phase 2 : Moderniser (à arbitrer selon l'évolution visée)
