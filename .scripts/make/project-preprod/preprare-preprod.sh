@@ -12,7 +12,6 @@ cp structure-robots/.env.preprod .env
 cp .env structure-robots/.env.save
 #cp structure-robots/sitemapPreprod.xml public/sitemap.xml
 cp structure-robots/robotsPreprod.txt public/robots.txt
-cp structure-robots/webPreprod.php routes/web.php
 
 php artisan optimize:clear
 

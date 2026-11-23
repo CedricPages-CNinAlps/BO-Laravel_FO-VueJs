@@ -23,6 +23,10 @@ return [
 
     'roles' => $roles,
 
+    // D5 : site public réservé aux comptes connectés (preprod, local). Fermé partout sauf en production,
+    // pour qu'une preprod mal configurée ne s'ouvre pas aux moteurs de recherche. SITE_PRIVE force l'un ou l'autre.
+    'site_prive' => (bool) env('SITE_PRIVE', env('APP_ENV') !== 'production'),
+
     // C5 : lus ici et non par env() dans le code, sinon ils valent null dès que la prod lance config:cache.
     'agences' => [
         'groupe'     => env('VAR_GLOB_GROUPE'),

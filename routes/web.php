@@ -436,8 +436,10 @@ Route::prefix('bo-groupe-mo')
 */
 //Route::post('/submit', [ContactController::class, 'submit']);
 
+// D5 : un seul fichier de routes pour tous les environnements (avant : webProd.php / webPreprod.php copiés par script).
+// Le site public n'est fermé que si config('groupemo.site_prive') : preprod et local, jamais en production.
 Route::prefix('/')
-    ->middleware(['auth'])
+    ->middleware(config('groupemo.site_prive') ? ['auth'] : [])
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
 

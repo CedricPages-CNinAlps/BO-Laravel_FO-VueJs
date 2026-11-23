@@ -45,8 +45,8 @@ Navigateur ──► routes/web.php
 - **Contact** : `ContactController::submit` envoie le mail et choisit les destinataires en copie cachée selon l'agence et le service (variables `VAR_MAIL_*` lues via `env()`), puis archive dans `contacts_save`.
 
 ## Environnements et déploiement
-- `structure-robots/` contient les variantes par environnement : `webPreprod.php` / `webProd.php` (routes), `robots*.txt`, `sitemap*.xml`, `.env.{local,preprod,prod,bak,save}`.
-- **Différence preprod / prod** : en preprod, **tout le front est derrière `auth`** (site fermé). En prod (`webProd.php`), le front est public.
+- `structure-robots/` contient les variantes par environnement : `robots*.txt`, `sitemap*.xml`, `.env.{local,preprod,prod,bak,save}`. Les routes `webPreprod.php` / `webProd.php` ont été supprimées (D5) : un seul `routes/web.php`.
+- **Différence preprod / prod** : en preprod et en local, **tout le front est derrière `auth`** (site fermé). En prod (`APP_ENV=production`), le front est public. Réglage : `config('groupemo.site_prive')`, forçable par `SITE_PRIVE` dans le `.env`.
 - `Makefile` (cibles docker-compose) et `.scripts/make/project/preprare-{local,preprod,prod}.sh` : copie de `.env.<env>` vers `.env`, puis `config:cache`, `route:cache`, `view:cache`, puis `yarn prod`.
 - Assets compilés **commités** dans `public/js`, `public/css` et `mix-manifest.json`.
 

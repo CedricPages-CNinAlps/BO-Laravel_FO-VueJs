@@ -14,10 +14,9 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 ## 1. Préparation en local (avant envoi)
 
 1. `npm ci && npm run prod` : compile `public/js/admin.js`, `backoffice.js`, `editor.js`, `public/css/app.css`, `mix-manifest.json` (versionnés) et recopie `public/images`, `public/fonts` et `public/videos`.
-2. Remplacer les fichiers propres à la preprod par leur variante prod :
+2. Remplacer les fichiers propres à la preprod par leur variante prod. `routes/web.php` n'en fait plus partie (D5) : un seul fichier sert partout, et le site public s'ouvre automatiquement quand `APP_ENV=production`.
    | Source | Destination |
    |---|---|
-   | `structure-robots/webProd.php` | `routes/web.php` |
    | `structure-robots/robotsProd.txt` | `public/robots.txt` |
    | `structure-robots/.htaccess` | `public/.htaccess` |
    | `structure-robots/sitemapProd.xml` | `public/sitemap.xml` *(si un sitemap statique est encore utilisé : la route `/sitemap.xml` le génère déjà)* |
@@ -119,10 +118,10 @@ php artisan up
 ```
 Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 
-**Note C5** : tant que les `env()` n'ont pas été remplacés par `config()`, il vaut mieux **ne pas lancer `config:cache`**. Sinon les rôles BO et les destinataires des mails de contact sont perdus. Utiliser `php artisan optimize:clear` seul.
+**Note C5** : les `env()` ont été remplacés par `config()` (C5), `config:cache` est donc sans danger. Le relancer après chaque modification du `.env`.
 
 ## 6. Vérifications après mise en ligne
-- [ ] Page d'accueil publique sans connexion (preuve que c'est bien `webProd.php`)
+- [ ] Page d'accueil publique sans connexion (preuve que `APP_ENV=production` et qu'aucun `SITE_PRIVE=true` ne traîne dans le `.env`)
 - [ ] `/trans` et `/icons` renvoient du JSON (pas d'erreur 500)
 - [ ] `/sitemap.xml` et `/robots.txt` sont les versions prod
 - [ ] HTTPS forcé, redirection www OK
