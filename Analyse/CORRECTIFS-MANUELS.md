@@ -113,7 +113,13 @@ Au déploiement :
 - [ ] Parcourir le site public : pages produits, marques, articles, offres d'emploi, CGU/CGV, footer. La mise en forme (gras, listes, tableaux, liens, couleurs) doit être identique. Seuls disparaissent les scripts et attributs `on…=`, absents de la base au 2026-11-23.
 - [ ] Les liens « nouvel onglet » (`target="_blank"`, 55 en base) doivent toujours s'ouvrir dans un nouvel onglet.
 
-## 7. Vérifications sur le serveur
+## 7. C7 : après le déploiement
+
+Les éléments hors ligne ne sont plus envoyés au navigateur. Ce qui était déjà invisible à l'écran le reste. Seule différence visible : l'adresse directe d'un article, d'une marque ou d'un produit hors ligne n'affiche plus son contenu.
+- [ ] Vérifier la page d'accueil (sections produits, marques, actualités, catégories), le menu, les pages Équipe et Recrutement.
+- [ ] Si un contenu hors ligne doit rester accessible par lien direct (aperçu avant publication…), le signaler : il faudra une autre solution qu'une liste publique.
+
+## 8. Vérifications sur le serveur
 
 - [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur **avant** de déployer, et noter le résultat dans JOURNAL.md. S'il existe, la prod tourne aujourd'hui avec des rôles et des adresses de service à `null` (tout le monde voit tout dans le BO, et le formulaire de contact peut planter sur une copie cachée vide). Depuis le correctif C5, `config:cache` est sans danger : le lancer après chaque modification du `.env` (`php artisan config:cache`).
 - [ ] Vérifier dans le `.env` de prod que toutes les adresses `VAR_MAIL_*` sont renseignées : une adresse vide fait échouer l'envoi du formulaire (erreur 500) pour le service concerné.
