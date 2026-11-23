@@ -13,7 +13,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 
 ## 1. Préparation en local (avant envoi)
 
-1. `npm ci && npm run prod` : compile `public/js/admin.js`, `backoffice.js`, `editor.js`, `public/css/app.css`, `mix-manifest.json` (versionnés) et recopie `public/images`, `public/fonts` et `public/videos`.
+1. `yarn install --frozen-lockfile && yarn prod` : compile `public/js/admin.js`, `backoffice.js`, `public/css/app.css` et `mix-manifest.json`, et recopie `public/images`, `public/fonts` et `public/videos`. **Depuis D6, ces fichiers compilés ne sont plus dans git** : ce build est obligatoire avant chaque envoi. `public/js/editor.js` n'est pas compilé, il est écrit à la main et reste versionné.
 2. Remplacer les fichiers propres à la preprod par leur variante prod. `routes/web.php` n'en fait plus partie (D5) : un seul fichier sert partout, et le site public s'ouvre automatiquement quand `APP_ENV=production`.
    | Source | Destination |
    |---|---|
@@ -90,7 +90,7 @@ Envoi FTP : désactiver l'option « supprimer les fichiers distants absents en l
 | `.scripts/` (dont `tmp-data/`, `store-access-database.sh`, `export-all-data-of-database.sh`) | scripts d'accès et d'export de la BDD |
 
 ### Outillage de dev / build
-`.docker/`, `docker-compose.yml`, `Makefile`, `Makefile.bak`, `Makefile.dockerSave`, `node_modules/`, `package.json`, `package-lock.json`, `package.old.json`, `yarn.lock`, `webpack.mix.js`, `tailwind.config.js`, `vue.config.js`, `.babelrc`, `.prettierrc`, `.editorconfig`, `.styleci.yml`, `.php-cs-fixer.php`, `phpstan.neon`, `phpunit.xml`, `.phpunit.result.cache`, `_ide_helper.php`, `.phpstorm.meta.php`, `.idea/`, `.vscode/`, `.claude/`, `.docs/`, `.todo`, `tests/`, `src/` (plugin Vuetify, sert seulement au build), `resources/js/`, `resources/css/`, `resources/sass/`, `resources/images/`, `resources/videos/` (sources déjà compilées ou copiées dans `public/`), `server.php` (sert seulement à `artisan serve`), `README.md`, `SECURITY.md`, `manifest.json` **à la racine** (doublon, celui de `public/` est le bon), `Analyse/`, `storage/debugbar/`.
+`.docker/`, `docker-compose.yml`, `Makefile`, `Makefile.bak`, `Makefile.dockerSave`, `node_modules/`, `package.json`, `yarn.lock`, `webpack.mix.js`, `tailwind.config.js`, `vue.config.js`, `.babelrc`, `.prettierrc`, `.editorconfig`, `.styleci.yml`, `.php-cs-fixer.php`, `phpstan.neon`, `phpunit.xml`, `.phpunit.result.cache`, `_ide_helper.php`, `.phpstorm.meta.php`, `.idea/`, `.vscode/`, `.claude/`, `.docs/`, `.todo`, `tests/`, `src/` (plugin Vuetify, sert seulement au build), `resources/js/`, `resources/css/`, `resources/sass/`, `resources/images/`, `resources/videos/` (sources déjà compilées ou copiées dans `public/`), `server.php` (sert seulement à `artisan serve`), `README.md`, `SECURITY.md`, `manifest.json` **à la racine** (doublon, celui de `public/` est le bon), `Analyse/`, `storage/debugbar/`.
 
 ### Fichiers inutiles dans `public/`
 | Élément | Raison |
@@ -242,7 +242,7 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 | Ne **pas** lancer en local | `config:cache`, `route:cache` (voir C5 : ça masque les `env()`) |
 | Logs | `storage/logs/laravel.log` |
 | Tests / qualité | `php artisan test` · `vendor/bin/phpstan analyse` · `vendor/bin/php-cs-fixer fix --dry-run` |
-| Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, ni les `*.map`. Pour `public/js` et `public/css` : compiler avec `yarn prod` juste avant (voir D6). |
+| Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, Les fichiers compilés (`public/js/admin.js`, `backoffice.js`, `public/css/app.css`, `mix-manifest.json`, `*.map`) sont ignorés par git depuis D6 : plus besoin d'y penser. |
 
 ### Passer une évolution en production
 1. Développer sur une branche issue de `PREPRODUCTION`, puis fusionner dans `PREPRODUCTION`.

@@ -30,7 +30,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **P1/P4** Charger les données à la demande, par page, et découper le bundle par route.
 - [ ] **P3** Évaluer SSR/prérendu (ou retour au Blade) pour le SEO.
 - [x] **D5** *(branche `correctifs-dette-technique` ; `config('groupemo.site_prive')`)* Un seul `routes/web.php` piloté par la config, au lieu de fichiers échangés.
-- [ ] **D6** Ne plus commiter `public/js` / `public/css`, et construire au déploiement.
+- [x] **D6** *(branche `correctifs-dette-technique` ; `yarn.lock` seul, README)* Ne plus commiter `public/js` / `public/css`, et construire au déploiement.
 - [ ] **D7** Faire le ménage dans les branches, écrire un vrai README.
 
 ## Évolution demandée

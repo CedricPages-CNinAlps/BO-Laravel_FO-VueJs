@@ -18,3 +18,11 @@ yarn-error.log
 !.env.example
 structure-robots/.env*
 database/seeders/data/users.csv
+
+# D6 : fichiers produits par le build (yarn dev / yarn prod, webpack.mix.js), reconstruits à chaque fois
+/public/js/admin.js*
+/public/js/backoffice.js*
+/public/css/app.css*
+/public/mix-manifest.json
+# Yarn est le gestionnaire du projet : yarn.lock seul fait foi
+/package-lock.json

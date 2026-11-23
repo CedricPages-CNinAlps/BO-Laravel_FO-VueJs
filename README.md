@@ -1,62 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Groupe MO : site vitrine et back-office
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Site public du Groupe MO (agences CMO Grenoble, DMO Chambéry, EMO Nord Isère) et son back-office de gestion des contenus.
 
-## About Laravel
+- **Site public** : application Vue 2 + Vuetify (`resources/js/admin.js`, malgré son nom), qui lit ses données dans `/data/*List`.
+- **Back-office** : Laravel 8 + Blade + Bootstrap/Tailwind, sous `/bo-groupe-mo` (connexion obligatoire, droits par rôle).
+- **Base** : MySQL.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Le dossier [`Analyse/`](Analyse/) contient l'analyse du code, le plan de travail, le journal des modifications, la procédure de mise en ligne et la liste des actions manuelles.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Démarrer en local
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Procédure complète (MAMP, PHP, `.env`, base, compte BO) : [Analyse/Publication.md §7](Analyse/Publication.md).
 
-## Learning Laravel
+En bref :
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+composer install                # sous PHP 8.5 : --ignore-platform-req=php (voir Publication.md §7)
+cp .env.example .env            # puis compléter : voir Publication.md §7
+php artisan key:generate
+yarn install --frozen-lockfile
+yarn dev                        # ou `yarn watch` pendant le développement
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Le site public est fermé (connexion obligatoire) partout sauf en production : voir `config('groupemo.site_prive')`.
 
-## Laravel Sponsors
+## Commandes utiles
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+| Besoin | Commande |
+|---|---|
+| Compiler JS et CSS (développement) | `yarn dev` ou `yarn watch` |
+| Compiler pour la mise en ligne | `yarn prod` |
+| Lancer les tests | `php artisan test` |
+| Vider les caches | `php artisan optimize:clear` |
 
-### Premium Partners
+## À savoir
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
+- **Fichiers compilés non versionnés** : `public/js/admin.js`, `public/js/backoffice.js`, `public/css/app.css`, `public/mix-manifest.json` et les `*.map` sont produits par `yarn dev` / `yarn prod`. Après un `git clone`, ou après être passé par une branche ancienne qui les versionnait, il faut recompiler.
+- **`public/js/editor.js` est écrit à la main** (configuration TinyMCE du BO) : il n'est pas compilé et reste versionné. Ce n'est pas une copie de `resources/js/editor.js`.
+- **Gestionnaire JS : Yarn** (`yarn.lock`). Ne pas utiliser `npm install`, qui créerait un `package-lock.json` concurrent.
+- **Secrets hors dépôt** : `.env`, `structure-robots/.env.*` et `database/seeders/data/users.csv` ne sont pas versionnés. Les garder ailleurs que dans le dépôt.
+- **Un seul fichier de routes** (`routes/web.php`) pour tous les environnements.
+- **Droits du BO** : matrice rôles × modules dans `config/groupemo.php`. Toute nouvelle page du BO doit y être ajoutée, sinon elle est refusée à tous.
 
-## Contributing
+## Mise en ligne
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Liste des fichiers à envoyer, à ne pas écraser et à supprimer : [Analyse/Publication.md](Analyse/Publication.md).
