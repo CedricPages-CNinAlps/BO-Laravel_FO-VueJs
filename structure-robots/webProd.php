@@ -350,11 +350,11 @@ Route::prefix('bo-groupe-mo')
             });
 
         /* Routes IMPORT IMAGE */
-        Route::resource('pictures', PictureController::class);
+        Route::resource('pictures', PictureController::class)->except(['show']); // pas de page détail : la méthode show n'existe pas (erreur 500)
         Route::put('pictures/manage-update/{id}', [PictureController::class, 'manageUpdate']);
 
         /* Routes IMPORT VIDEO */
-        Route::resource('videos', VideoController::class);
+        Route::resource('videos', VideoController::class)->except(['show']); // pas de page détail : la méthode show n'existe pas (erreur 500)
         Route::put('videos/manage-update/{id}', [VideoController::class, 'manageUpdate']);
 
         /* Routes ServicesContact */
