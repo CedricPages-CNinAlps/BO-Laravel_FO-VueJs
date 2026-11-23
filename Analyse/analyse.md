@@ -16,6 +16,7 @@ Ces temps ne comprennent pas : la recette client, le déploiement, l'attente de 
 | Phase 1 : fiabiliser | C5, C6, C7, C8, B2 à B6, D4 | **≈ 4 j** |
 | Phase 2 : moderniser le back | D1 back, D2, D3, D5, D6, D7 | **≈ 7 j** |
 | Phase 2 : moderniser le front | D1 front, P1 à P4 | **≈ 13 à 18 j** |
+| Deuxième audit (§6) | N1 à N14 | **≈ 3 h 30** |
 | **Total** | | **≈ 25 à 30 j** |
 
 ## 1. Sécurité
@@ -138,3 +139,29 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
 - Gestion des URL supprimées (`DeletedUrl`) pour le SEO, sitemap, honeypot, activitylog.
 - Outillage présent (Makefile, Docker, PHPStan, CS-Fixer) même s'il est peu exploité.
 - Règles de commit documentées.
+
+## 6. Deuxième audit (2026-11-23, après les correctifs C1 à D6)
+
+Points nouveaux, absents de la première analyse. Vérifiés dans le code ou sur la base locale. Tous sont <span style="color:green">🟢 **à faire**</span>.
+
+### À corriger en priorité
+- **N1. HAUTE : l'envoi de vidéos permet d'exécuter du code** (`VideoController::store`). Vidéo et image d'aperçu sont enregistrées dans `public/videos/` avec **l'extension donnée par le client** (seul le contenu est contrôlé). Un compte éditeur peut envoyer une vraie vidéo nommée `x.php`, qu'Apache exécute via `/videos/x.php`. Même faille que C2, côté BO. **À faire** : `hashName()` (nom aléatoire, extension tirée du contenu) et `.htaccess` qui interdit PHP dans `public/videos/`. · ⏱ 30 min
+- **N2. HAUTE : supprimer une image peut effacer le fichier d'une autre** (`PictureController::destroy`). Le fichier est supprimé par son **nom** dans tous les dossiers d'import, sans vérifier qu'une autre image l'utilise. Cas réels en base : 651/652, 653/654, 655/656 partagent chacune leur fichier. **À faire** : supprimer `public_path($picture->path)` seulement si aucune autre ligne n'a le même `path`. · ⏱ 20 min
+- **N3. MOYENNE : deux envois d'image dans la même seconde s'écrasent** (`PictureController::store`, nom = `date('YmdHis')`). Un double-clic crée deux lignes pour un seul fichier : c'est l'origine des doublons de N2. **À faire** : ajouter une partie aléatoire au nom. · ⏱ 10 min
+- **N4. MOYENNE : la description d'une image n'est jamais enregistrée** (`Picture::$fillable` = `name`, `image`). Le formulaire envoie `detail`, ignoré en silence, alors que le BO affiche « mise à jour avec succès ». **À faire** : `detail` à la place de `image` dans `$fillable`. · ⏱ 5 min
+- **N5. MOYENNE : le sitemap publie les contenus hors ligne** (`SitemapsController`, `Modele::all()`). Brouillons, 93 marques et 72 images masquées sont proposés à Google, qui indexe des pages désormais vides (C7). **À faire** : `Modele::visible()->get()`. · ⏱ 15 min
+- **N6. MOYENNE : cookie de session de prod sans l'option `Secure`** (`SESSION_SECURE_COOKIE=false` dans `.env.prod`). Le cookie part en clair sur la première requête `http://`, avant la redirection HTTPS. **À faire** (manuel, serveur) : `SESSION_SECURE_COOKIE=true` puis `php artisan config:cache`. Garder `false` en local (MAMP en `http`). · ⏱ 5 min
+
+### À corriger ensuite
+- **N7. Modification d'image ou de vidéo** (`PictureController::update`, `VideoController::update`) : `update($request->all())` écrirait le **chemin temporaire PHP** d'un fichier envoyé. Branche inactive aujourd'hui (champ fichier commenté), mais piégée. **À faire** : `$request->only('name', 'detail')`. · ⏱ 10 min
+- **N8. Aucun test sur l'envoi et la suppression d'images et de vidéos** : N1 à N4 n'ont été trouvés qu'à la lecture. **À faire** : un test par cas, sur le modèle de `ContactUploadTest`. · ⏱ 1 h
+- **N9. Changement de mot de passe à 6 caractères** (`NewPasswordController::changePassword`, `min:6`) alors que la création de compte exige `Password::defaults()` (8). **À faire** : même règle partout. · ⏱ 5 min
+- **N10. 6 méthodes `…LimitUpdate` identiques** (`LimitController`), qui ne diffèrent que par la page de retour ; route `post-update` déclarée 3 fois. **À faire** : une méthode, `return back()`. · ⏱ 20 min
+- **N11. Appel `save-form` inutile à chaque contact** (`FormMixin.js`, `ContactSaveController::create`) : n'enregistre rien (code commenté), refusé aux visiteurs en prod (route du BO), et fait une vérification DNS. `submit` fait le vrai travail. **À faire** : supprimer l'appel, la route et la méthode. · ⏱ 15 min
+- **N12. Code mort : `ImageController`, `ImageRepository`, modèle `Image`** (133 lignes) : aucune route, table `images` absente de la base. **À faire** : supprimer, avec une migration pour la table. · ⏱ 15 min
+
+### Confort
+- **N13. Références d'offres d'emploi en double possibles** (`JobController`, `'MO-'.date('dmYis')` sans l'heure). **À faire** : `date('dmYHis')`. · ⏱ 2 min
+- **N14. Restes** : `HomeController` charge `HeaderOnglet::all()` sans s'en servir (une requête par page publique) ; `VideoController::Name_Rewriting`, 5ᵉ copie du code des slugs oubliée en B3, disparaît avec N1. · ⏱ 10 min
+
+⏱ Total du deuxième audit : **≈ 3 h 30**. Non vérifiés : composants Vue en détail, `public/js/editor.js`, vues Blade une par une, configuration réelle du serveur de prod.
