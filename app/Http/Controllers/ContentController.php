@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Models\Content;
 use App\Models\HeaderOnglet;
 use Illuminate\Http\Request;
@@ -45,7 +46,7 @@ class ContentController extends Controller
 
     public function index()
     {
-        $contents = Content::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $contents = Content::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($contents);
     }
@@ -179,7 +180,6 @@ class ContentController extends Controller
 
         $updateContent                    = Content::findOrFail($id);
         $updateContent->header_onglets_id = $request->input('header_onglets_id');
-        $updateContent->visibility = $updateContent->visibility;
         $updateContent->titre_h2          = $request->input('titre_h2');
         $updateContent->content           = $request->input('content');
         $updateContent->position          = $request->input('position');
@@ -193,7 +193,7 @@ class ContentController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateContent = Content::findOrFail($id);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\Picture;
 use App\Models\Pillar;
@@ -49,7 +50,7 @@ class PillarController extends Controller
 
     public function index()
     {
-        $pillars = Pillar::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $pillars = Pillar::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($pillars);
     }
@@ -102,7 +103,7 @@ class PillarController extends Controller
         ]);
 
         $newPillar = new Pillar();
-        $newPillar->visibility = 'null';
+        $newPillar->visibility = Visibility::OFF;
         $newPillar->name = $request->input('name');
         $newPillar->description = $request->input('description');
         $newPillar->img = $request->input('img');
@@ -124,7 +125,6 @@ class PillarController extends Controller
         ]);
 
         $updatePillar = Pillar::findOrFail($id);
-        $updatePillar->visibility = $updatePillar->visibility;
         $updatePillar->name = $request->input('name');
         $updatePillar->description = $request->input('description');
         $updatePillar->img = $request->input('img');
@@ -137,7 +137,7 @@ class PillarController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updatePillar = Pillar::findOrFail($id);

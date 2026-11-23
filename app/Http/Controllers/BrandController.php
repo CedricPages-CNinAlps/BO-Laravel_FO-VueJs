@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\Brand;
 use App\Support\Slug;
@@ -58,7 +59,7 @@ class BrandController extends Controller
 
     public function index()
     {
-        $brands = Brand::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $brands = Brand::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($brands);
     }
@@ -101,7 +102,7 @@ class BrandController extends Controller
         }
 
         $countBrands = Brand::count();
-        $countBrandsVisible = Brand::where('visibility', 'like', '%on%')->count();
+        $countBrandsVisible = Brand::visible()->count();
         $allBrands = Brand::orderBy('priority','asc')->get();
         $limitBrand = Limit::all();
 
@@ -125,7 +126,7 @@ class BrandController extends Controller
 
         $newBrand                = new Brand();
         ($request->input('priority') !== null) ? $newBrand->priority = $request->input('priority') : $newBrand->priority = 1000;
-        $newBrand->visibility = 'null';
+        $newBrand->visibility = Visibility::OFF;
         $newBrand->name         = $request->input('name');
 
         $urlBrandGenerate = Slug::make($newBrand->name, '-plus');
@@ -165,7 +166,6 @@ class BrandController extends Controller
 
         $updateBrand        = Brand::findOrFail($id);
         ($request->input('priority') !== null) ? $updateBrand->priority = $request->input('priority') : $updateBrand->priority = 1000;
-        $updateBrand->visibility = $updateBrand->visibility;
         $updateBrand->name         = $request->input('name');
         $updateBrand->description   = $request->input('description');
         $updateBrand->category   = $request->input('category');
@@ -181,7 +181,7 @@ class BrandController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateBrand = Brand::findOrFail($id);

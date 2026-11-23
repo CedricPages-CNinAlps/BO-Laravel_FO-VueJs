@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\Brand;
 use App\Models\Limit;
@@ -59,7 +60,7 @@ class LimitController extends Controller
     public function manageUpdateVisibility(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateCategoryVisibility = Limit::findOrFail($id);

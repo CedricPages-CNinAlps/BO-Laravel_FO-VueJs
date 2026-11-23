@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\Employee;
 
@@ -52,7 +53,7 @@ class TeamController extends Controller
 
     public function index()
     {
-        $teams = Team::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $teams = Team::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($teams);
     }
@@ -103,7 +104,7 @@ class TeamController extends Controller
         ]);
 
         $newTeam = new Team();
-        $newTeam->visibility = 'null';
+        $newTeam->visibility = Visibility::OFF;
         $newTeam->name = $request->input('name');
         $newTeam->img = $request->input('img');
         $newTeam->alt = $request->input('alt');
@@ -122,7 +123,6 @@ class TeamController extends Controller
         ]);
 
         $updateTeam = Team::findOrFail($id);
-        $updateTeam->visibility = $updateTeam->visibility;
         $updateTeam->name = $request->input('name');
         $updateTeam->img = $request->input('img');
         $updateTeam->alt = $request->input('alt');
@@ -134,7 +134,7 @@ class TeamController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateTeam = Team::findOrFail($id);

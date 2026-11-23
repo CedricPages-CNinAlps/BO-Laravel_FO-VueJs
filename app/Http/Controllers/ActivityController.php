@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\Activity;
 use App\Models\Picture;
@@ -51,7 +52,7 @@ class ActivityController extends Controller
 
     public function index()
     {
-        $activities = Activity::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $activities = Activity::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($activities);
     }
@@ -107,7 +108,7 @@ class ActivityController extends Controller
         ]);
 
         $newActivity = new Activity();
-        $newActivity->visibility = 'null';
+        $newActivity->visibility = Visibility::OFF;
         $newActivity->name = $request->input('name');
         $newActivity->description = $request->input('description');
         $newActivity->img = $request->input('img');
@@ -135,7 +136,6 @@ class ActivityController extends Controller
         ]);
 
         $updateActivity = Activity::findOrFail($id);
-        $updateActivity->visibility = $updateActivity->visibility;
         $updateActivity->name = $request->input('name');
         $updateActivity->description = $request->input('description');
         $updateActivity->img = $request->input('img');
@@ -151,7 +151,7 @@ class ActivityController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateActivity = Activity::findOrFail($id);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Models\Job;
 use Illuminate\Http\Request;
 
@@ -10,7 +11,7 @@ class JobController extends Controller
 
     public function index()
     {
-        $jobs = Job::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $jobs = Job::visible()->get(); // C7 : seuls les éléments en ligne sont publics
         return response()->json($jobs);
     }
 
@@ -58,7 +59,7 @@ class JobController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateJob = Job::findOrFail($id);
@@ -90,7 +91,7 @@ class JobController extends Controller
         ]);
 
         $newJob = new Job();
-        $newJob->visibility = 'null';
+        $newJob->visibility = Visibility::OFF;
         $newJob->refoffer = 'MO-'.date('dmYis');
         $newJob->title = $request->input('title');
         $newJob->agency = $request->input('agency');
@@ -139,7 +140,6 @@ class JobController extends Controller
         ]);
 
         $updateJob = Job::findOrFail($id);
-        $updateJob->visibility = $updateJob->visibility;
         $updateJob->refoffer = $updateJob->refoffer;
         $updateJob->title = $request->input('title');
         $updateJob->agency = $request->input('agency');

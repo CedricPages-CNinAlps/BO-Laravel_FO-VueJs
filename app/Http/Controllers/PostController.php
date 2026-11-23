@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\DeletedUrl;
 use App\Models\Limit;
@@ -59,7 +60,7 @@ class PostController extends Controller
 
     public function indexPost()
     {
-        $posts = Post::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $posts = Post::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($posts);
     }
@@ -117,7 +118,7 @@ class PostController extends Controller
         ]);
 
         $newPost = new Post();
-        $newPost->visibility = 'null';
+        $newPost->visibility = Visibility::OFF;
         $newPost->name = $request->input('name');
 
         $newPost->urlSEO = Slug::unique(Slug::make($newPost->name), Post::class, 'urlSEO');
@@ -144,7 +145,6 @@ class PostController extends Controller
         ]);
 
         $updatePost = Post::findOrFail($id);
-        $updatePost->visibility = $updatePost->visibility;
         $updatePost->abstract = $request->input('abstract');
         $updatePost->content = $request->input('content');
         $updatePost->img = $request->input('img');
@@ -159,7 +159,7 @@ class PostController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updatePost = Post::findOrFail($id);

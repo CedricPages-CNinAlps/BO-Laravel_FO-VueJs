@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Models\HeaderOnglet;
 use Illuminate\Http\Request;
 
@@ -33,7 +34,7 @@ class HeaderOngletController extends Controller
     // Méthode pour le front-office
     public function index()
     {
-        $onglets = HeaderOnglet::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $onglets = HeaderOnglet::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($onglets);
     }
@@ -56,7 +57,7 @@ class HeaderOngletController extends Controller
         ]);
 
         $newTab         = new HeaderOnglet();
-        $newTab->visibility = null;
+        $newTab->visibility = Visibility::OFF;
         $newTab->onglet = $request->input('onglet');
         $newTab->route  = $request->input('route');
         $newTab->icon  = $request->input('icon');
@@ -75,7 +76,6 @@ class HeaderOngletController extends Controller
         ]);
 
         $updateTab         = HeaderOnglet::findOrFail($id);
-        $updateTab->visibility = $updateTab->visibility;
         $updateTab->onglet = $request->input('onglet');
         $updateTab->route  = $request->input('route');
         $updateTab->icon  = $request->input('icon');
@@ -87,7 +87,7 @@ class HeaderOngletController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateTab = HeaderOnglet::findOrFail($id);

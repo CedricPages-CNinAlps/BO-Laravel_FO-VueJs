@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasVisibility;
 use App\Concerns\AttachableConcern;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
-    use AttachableConcern;
+    use AttachableConcern, HasVisibility;
     use HasFactory;
 
     public $fillable = ['name', 'content'];

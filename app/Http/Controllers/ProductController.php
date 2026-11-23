@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\DeletedUrl;
 use App\Models\Limit;
@@ -58,7 +59,7 @@ class ProductController extends Controller
 
     public function index()
     {
-        $products = Product::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $products = Product::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($products);
     }
@@ -99,7 +100,7 @@ class ProductController extends Controller
         }
 
         $countProducts = Product::count();
-        $countProductsVisible = Product::where('visibility', 'like', '%on%')->count();
+        $countProductsVisible = Product::visible()->count();
         $allProducts = Product::all();
         $limitProduct = Limit::all();
 
@@ -136,7 +137,7 @@ class ProductController extends Controller
 
         $newProduct = new Product();
         ($request->input('priority') !== null) ? $newProduct->priority = $request->input('priority') : $newProduct->priority = 1000;
-        $newProduct->visibility = 'null';
+        $newProduct->visibility = Visibility::OFF;
         $newProduct->name = $request->input('name');
         $newProduct->brand = $request->input('brand');
         $newProduct->description = $request->input('description');
@@ -195,7 +196,6 @@ class ProductController extends Controller
 
         $updateProduct = Product::findOrFail($id);
         ($request->input('priority') !== null) ? $updateProduct->priority = $request->input('priority') : $updateProduct->priority = 1000;
-        $updateProduct->visibility = $updateProduct->visibility;
         $updateProduct->name = $request->input('name');
         $updateProduct->brand = $request->input('brand');
         $updateProduct->description = $request->input('description');
@@ -224,7 +224,7 @@ class ProductController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateProduct = Product::findOrFail($id);

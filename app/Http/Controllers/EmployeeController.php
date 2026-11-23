@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\Employee;
 //use App\Models\Image;
@@ -75,7 +76,7 @@ class EmployeeController extends Controller
 
     public function index()
     {
-        $employees = Employee::where('visibility', 'on')->get(); // C7 : seuls les éléments en ligne sont publics
+        $employees = Employee::visible()->get(); // C7 : seuls les éléments en ligne sont publics
 
         return response()->json($employees);
     }
@@ -94,7 +95,7 @@ class EmployeeController extends Controller
 
         $newEmployee             = new Employee();
         $newEmployee->teams_id   = $request->input('teams_id');
-        $newEmployee->visibility = 'null';
+        $newEmployee->visibility = Visibility::OFF;
         $newEmployee->first_name = $request->input('first_name');
         $newEmployee->last_name  = $request->input('last_name');
         $newEmployee->function   = $request->input('function');
@@ -119,7 +120,6 @@ class EmployeeController extends Controller
 
         $updateEmployee             = Employee::findOrFail($id);
         $updateEmployee->teams_id   = $request->input('teams_id');
-        $updateEmployee->visibility = $updateEmployee->visibility;
         $updateEmployee->first_name = $request->input('first_name');
         $updateEmployee->last_name  = $request->input('last_name');
         $updateEmployee->function   = $request->input('function');
@@ -133,7 +133,7 @@ class EmployeeController extends Controller
     public function manageUpdate(Request $request, $id)
     {
         $request->validate([
-            'visibility' => 'required|in:on,null',
+            'visibility' => Visibility::RULE,
         ]);
 
         $updateEmployee = Employee::findOrFail($id);
