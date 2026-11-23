@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Agence;
 //use App\Models\Image;
 use App\Models\Picture;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class AgenceController extends Controller
 {
@@ -14,7 +14,7 @@ class AgenceController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.agence.addAgence', compact('directories', 'images'));
@@ -33,7 +33,7 @@ class AgenceController extends Controller
     public function edit($id)
     {
         $images      = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editAgence  = Agence::findOrFail($id);
 

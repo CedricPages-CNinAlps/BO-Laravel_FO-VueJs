@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Footer;
 use App\Models\FooterLogo;
 //use App\Models\Image;
 use App\Models\Picture;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class FooterLogoController extends Controller
 {
@@ -15,7 +15,7 @@ class FooterLogoController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $footers     = Footer::all();
 
@@ -35,7 +35,7 @@ class FooterLogoController extends Controller
     public function edit($id)
     {
         $images         = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editFooterLogo = FooterLogo::findOrFail($id);
         $footers        = Footer::all();

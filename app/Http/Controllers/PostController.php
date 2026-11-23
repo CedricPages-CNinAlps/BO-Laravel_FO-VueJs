@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Post;
 use App\Support\Slug;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -16,7 +16,7 @@ class PostController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $postAdd = Post::draft();
 
@@ -43,7 +43,7 @@ class PostController extends Controller
     public function edit($id)
     {
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editPost = Post::findOrFail($id);
 

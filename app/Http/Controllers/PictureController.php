@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Validation\Rule;
+use App\Support\ImportFolders;
 use App\Models\Brand;
 use App\Models\Picture;
 use Illuminate\Http\Request;
@@ -41,7 +43,7 @@ class PictureController extends Controller
             })
             ->paginate(20);
 
-        $directoriesList = str_replace("public/assets/", "", Storage::directories('public/assets'));
+        $directoriesList = str_replace("public/assets/", "", ImportFolders::all());
         $directories = [];
 
         foreach ($directoriesList as $v) {
@@ -111,7 +113,7 @@ class PictureController extends Controller
 
     public function create()
     {
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.images.addImage', compact('directories'));
@@ -175,8 +177,8 @@ class PictureController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:8192',
-            // Nom de dossier simple (lettres, chiffres, espace, virgule, - et _) : empêche d'écrire hors de images/import (../).
-            'folder' => ['required', 'string', 'regex:/^[\pL\pN ,_-]+$/u'],
+            // Un des dossiers réels de public/images/import : empêche aussi d'écrire ailleurs (../).
+            'folder' => ['required', Rule::in(ImportFolders::names())],
         ]);
 
         $input = $request->all();
@@ -319,7 +321,7 @@ class PictureController extends Controller
 
     public function edit(Picture $picture)
     {
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.images.editImage', compact('picture'), ['directories' => $directories]);
@@ -358,7 +360,7 @@ class PictureController extends Controller
 
     public function destroy(Picture $picture)
     {
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "images/import/", $directoriesList);
 
         foreach ($directories as $directory) {

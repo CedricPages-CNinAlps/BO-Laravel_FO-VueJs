@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\HeaderOnglet;
 
 //use App\Models\Image;
 use App\Models\Jumbotron;
 use App\Models\Picture;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class JumbotronController extends Controller
 {
@@ -16,7 +16,7 @@ class JumbotronController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $onglets = HeaderOnglet::all();
 
@@ -36,7 +36,7 @@ class JumbotronController extends Controller
     public function edit($id)
     {
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editJumbotron = Jumbotron::findOrFail($id);
         $onglets = HeaderOnglet::all();

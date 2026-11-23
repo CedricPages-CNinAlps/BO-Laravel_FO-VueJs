@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Image;
 use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 class ImageController extends Controller
 {
@@ -19,7 +19,7 @@ class ImageController extends Controller
 
     public function create()
     {
-        $directories = Storage::directories('public/assets');
+        $directories = ImportFolders::all();
 
         return view('contents.images.addImage', ['directories' => $directories]);
     }
@@ -27,7 +27,7 @@ class ImageController extends Controller
     public function destroy($id)
     {
         $deleteImage = Image::findOrFail($id);
-        $directories = Storage::directories('public/assets');
+        $directories = ImportFolders::all();
 
         foreach ($directories as $directory) {
             $directory_folder = str_replace('public', 'storage', $directory);
@@ -46,7 +46,7 @@ class ImageController extends Controller
     public function manageImages()
     {
         $images      = Image::all();
-        $directories = Storage::directories('public/assets');
+        $directories = ImportFolders::all();
 
         return view('contents.images.manageImages', ['images' => $images, 'directories' => $directories]);
     }

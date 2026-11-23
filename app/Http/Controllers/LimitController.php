@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Brand;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Post;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class LimitController extends Controller
 {
@@ -73,7 +73,7 @@ class LimitController extends Controller
     public function edit($id)
     {
         $images      = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         $editLimit = Limit::findOrFail($id);

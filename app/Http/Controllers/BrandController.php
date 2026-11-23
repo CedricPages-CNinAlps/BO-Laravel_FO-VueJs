@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Brand;
 use App\Support\Slug;
 use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class BrandController extends Controller
 {
@@ -16,7 +16,7 @@ class BrandController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.brand.addBrand', compact('directories', 'images'));
@@ -42,7 +42,7 @@ class BrandController extends Controller
     public function edit($id)
     {
         $images      = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editBrand = Brand::findOrFail($id);
 

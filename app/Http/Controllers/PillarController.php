@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Picture;
 use App\Models\Pillar;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class PillarController extends Controller
 {
@@ -13,7 +13,7 @@ class PillarController extends Controller
     public function create()
     {
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.pillar.addPillar', compact('images', 'directories'));
@@ -33,7 +33,7 @@ class PillarController extends Controller
     {
         $editPillar = Pillar::findOrFail($id);
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.pillar.editPillar', compact('editPillar', 'images', 'directories'));

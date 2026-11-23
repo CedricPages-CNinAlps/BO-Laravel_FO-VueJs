@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Activity;
 use App\Models\Picture;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class ActivityController extends Controller
 {
@@ -14,7 +14,7 @@ class ActivityController extends Controller
     {
 //        $activityAdd = Activity::draft();
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
 //        return view('contents.activity.addActivity', compact('activityAdd', 'images', 'directories'));
@@ -35,7 +35,7 @@ class ActivityController extends Controller
     {
         $editActivity = Activity::findOrFail($id);
         $images = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
 
         return view('contents.activity.editActivity', compact('editActivity', 'images', 'directories'));

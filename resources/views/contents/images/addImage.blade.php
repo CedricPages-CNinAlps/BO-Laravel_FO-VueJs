@@ -76,6 +76,8 @@
                                             @case('Qrcode')
                                                 QR-Codes
                                                 @break
+                                            @default
+                                                {{ $directory }}
                                         @endswitch
                                     </option>
                                 @else

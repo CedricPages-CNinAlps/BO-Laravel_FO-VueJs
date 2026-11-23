@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportFolders;
 use App\Models\Employee;
 //use App\Models\Image;
 use App\Models\Picture;
 use App\Models\Team;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class EmployeeController extends Controller
 {
@@ -54,7 +54,7 @@ class EmployeeController extends Controller
     public function create()
     {
         $images      = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $teams       = Team::all();
 
@@ -65,7 +65,7 @@ class EmployeeController extends Controller
     public function edit($id)
     {
         $images       = Picture::all();
-        $directoriesList = Storage::directories('public/assets');
+        $directoriesList = ImportFolders::all();
         $directories = str_replace("public/assets/", "", $directoriesList);
         $editEmployee = Employee::findOrFail($id);
         $teams        = Team::all();

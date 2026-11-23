@@ -42,6 +42,17 @@ class BackOfficeValidationTest extends TestCase
             ->assertSessionHasErrors(['price', 'rating']);
     }
 
+    public function test_le_dossier_d_import_doit_etre_un_dossier_reel_de_public_images_import()
+    {
+        $this->post('/bo-groupe-mo/pictures', ['name' => 'x', 'folder' => 'brands'])
+            ->assertSessionDoesntHaveErrors('folder');
+
+        foreach (['../../', 'inexistant', 'brands/../..'] as $folder) {
+            $this->post('/bo-groupe-mo/pictures', ['name' => 'x', 'folder' => $folder])
+                ->assertSessionHasErrors('folder');
+        }
+    }
+
     public function test_la_visibilite_n_accepte_que_on_ou_null()
     {
         $this->put('/bo-groupe-mo/brand/manage-update/1', ['visibility' => 'peut-etre'])
