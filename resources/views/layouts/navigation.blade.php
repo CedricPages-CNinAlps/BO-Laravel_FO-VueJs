@@ -16,7 +16,7 @@
             @endif
             Utilisateur : {{ Auth::user()->name }} -
             @switch(Auth::user()->role)
-                @case(env('USER_SUPER'))
+                @case(config('groupemo.roles.super'))
                 Super administrateur
                 <div style="color: #079e39; font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits sans restriction
                 </div>
@@ -36,7 +36,7 @@
                            style="color: #079e39; font-weight: bold">MO-SHOP BO</a>
                     @endif
                 @break
-                @case(env('USER_ADMIN'))
+                @case(config('groupemo.roles.admin'))
                 Administrateur
                 <div style="color: #FFD51A; font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits, unique restriction
                     sur la gestion des administrateurs existants
@@ -57,7 +57,7 @@
                            style="color: #079e39; font-weight: bold">MO-SHOP BO</a>
                     @endif
                 @break
-                @case(env('USER_EDITOR'))
+                @case(config('groupemo.roles.editor'))
                 Editeur
                 <div style="color: #DC9F2A; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement d'écriture</div>
                     @if( config('app.name') === 'Preprod Groupe MO')
@@ -76,7 +76,7 @@
                            style="color: #079e39; font-weight: bold">MO-SHOP BO</a>
                     @endif
                 @break
-                @case(env('USER_RH'))
+                @case(config('groupemo.roles.rh'))
                 RH
                 <div style="color: #DC9F2A; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement d'écriture</div>
                     @if( config('app.name') === 'Preprod Groupe MO')
@@ -89,7 +89,7 @@
                            style="color: #079e39; font-weight: bold">MO-SHOP</a>
                     @endif
                 @break
-                @case(env('USER_READER'))
+                @case(config('groupemo.roles.reader'))
                 Lecteur
                 <div style="color: #E63B11; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement de consultation
                 </div>
@@ -103,7 +103,7 @@
                            style="color: #079e39; font-weight: bold">MO-SHOP</a>
                     @endif
                 @break
-                @case(env('USER_COMMERCE'))
+                @case(config('groupemo.roles.commerce'))
                 Commercial
                 <div style="color: #E63B11; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement de consultation
                 </div>

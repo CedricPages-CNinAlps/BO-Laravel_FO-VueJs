@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
             <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('pictures.index') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
@@ -33,7 +33,7 @@
                             {{--                            Valeur par défaut sur Other --}}
                             <option value="other">Choisir le dossier de rattachement .....</option>
                             @foreach($directories as $directory)
-                                @if(Auth::user()->role !== env('USER_RH'))
+                                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                                     <option
                                         value="{{$directory}}">
                                         @switch(ucfirst($directory))
@@ -114,7 +114,7 @@
                                 <option value="" class="selected">Orientation .....</option>
                                 <option value="paysage">Paysage/Horizontale</option>
                                 <option value="portrait">Portrait/Verticale</option>
-                                @if(Auth::user()->role !== env('USER_RH'))
+                                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                                     <option value="personalized">Personnalisé</option>
                                 @endif
                             </select>
@@ -126,7 +126,7 @@
                             <strong>Taille voulue test</strong>
                             <select name="tallpaysage" id="tallpaysage" class="up rounded-md shadow-md">
                                 <option>Taille (l*h) ...</option>
-                                @if(Auth::user()->role !== env('USER_RH'))
+                                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                                     <option value="xs">X-small (120 * 90 px)</option>
                                     <option value="s">Small (240 * 180 px)</option>
                                     <option value="m">Medium (480 * 360 px)</option>
@@ -147,7 +147,7 @@
                             <strong>Taille voulue test</strong>
                             <select name="tallportrait" id="tallportrait" class="up rounded-md shadow-md">
                                 <option>Taille (l*h) ...</option>
-                                @if(Auth::user()->role !== env('USER_RH'))
+                                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                                     <option value="xs">X-small (120 * 90 px)</option>
                                     <option value="s">Small (240 * 180 px)</option>
                                     <option value="m">Medium (480 * 360 px)</option>

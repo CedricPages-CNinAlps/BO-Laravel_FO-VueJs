@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouvel article : {{ $newPost['name'] }}
@@ -24,7 +24,7 @@
                 <div class="col-sm-12">
                     <h3>URL de l'article</h3>
                     <p class="up rounded-md shadow-md">
-                        <a href="{{env('APP_URL')}}/actualites/{{$newPost->urlSEO}}" target="_blank">{{env('APP_URL')}}/actualites/{{ $newPost['urlSEO'] }}</a>
+                        <a href="{{config('app.url')}}/actualites/{{$newPost->urlSEO}}" target="_blank">{{config('app.url')}}/actualites/{{ $newPost['urlSEO'] }}</a>
                     </p>
                 </div>
 
@@ -40,7 +40,7 @@
                 <a class="comeback btn btn-success" role="button" type="button"
                    href="/bo-groupe-mo/posts/edit/{{$newPost['id']}}" style="margin-bottom: 40px"> Continuer l'édition
                     de l'article</a>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                     <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$newPost['id']}}"
                           method="post">
                         @method('DELETE')

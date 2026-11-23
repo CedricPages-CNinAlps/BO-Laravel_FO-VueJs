@@ -61,7 +61,7 @@
 {{--                <h3>Pièce jointe :</h3>--}}
 {{--                @if ($showArchive['filename'] !== null)--}}
 {{--                    <a class="btn show-archive" role="button" type="button"--}}
-{{--                       title="{{str_replace(env('APP_URL').'/uploads/filereceived/', '', $showArchive['filename'])}}"--}}
+{{--                       title="{{str_replace(config('app.url').'/uploads/filereceived/', '', $showArchive['filename'])}}"--}}
 {{--                       href="{{$showArchive['filename']}}" target="_blank">--}}
 {{--                        @svg('images/pictos/PDF.svg', '')--}}
 {{--                    </a>--}}
@@ -89,7 +89,7 @@
 
         <hr class="my-5">
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
             <div class="container text-center">
                 <p class="caution"><strong>Si vous voulez supprimer définitivement le contact à la suite d'une requête
                         client, cliquez sur "Supprimer".</strong></p>

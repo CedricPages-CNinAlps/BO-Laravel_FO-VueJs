@@ -11,7 +11,7 @@
         <a class="comeback btn btn-primary ml-3" role="button" type="button" href="{{ route('jobs-manage') }}"
            style="margin-bottom: 40px">Retour à la synthèse</a>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
             <h1 class="font-bold text-xl text-gray-800 leading-tight mb-3">Nouvelle offre d'emploi</h1>
 
             <form class="newJob" method="POST" action="{{ route('added-job') }}">

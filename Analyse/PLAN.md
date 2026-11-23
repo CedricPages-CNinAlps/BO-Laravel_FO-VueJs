@@ -12,7 +12,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **B1** *(version prod déplacée dans `structure-robots/`, version locale non versionnée)* Décider du sort de `public/.htaccess` (restaurer ou non) avant de commiter le working tree.
 
 ## Phase 1 : Fiabiliser
-- [ ] **C5** Vérifier en prod si `config:cache` est actif, puis remplacer les `env()` par `config('groupemo.*')`.
+- [x] **C5** *(code, branche `correctifs-securite-haute`)* Vérifier en prod si `config:cache` est actif, puis remplacer les `env()` par `config('groupemo.*')`.
 - [ ] **C7** Filtrer `visibility` côté serveur dans les endpoints `/data/*List`.
 - [ ] **B2** `findOrFail` partout.
 - [ ] **B4** Validation (FormRequest) sur les créations et modifications du BO.

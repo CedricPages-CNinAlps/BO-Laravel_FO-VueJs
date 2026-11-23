@@ -6,12 +6,12 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_READER'))
+        @if(Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.reader'))
 
             <p class="intro text-justify">Interface permettant la gestion des images, ajouter, éditer ou
                 supprimer.</p>
 
-            @if(Auth::user()->role !== env('USER_READER'))
+            @if(Auth::user()->role !== config('groupemo.roles.reader'))
                 <a class="btn btn-success add" role="button" type="button" href="{{ route('pictures.create') }}">Nouvelle
                     image</a>
                 {{--                    image (Max 1 Mo)</a>--}}
@@ -41,7 +41,7 @@
                 {{ Form::close() }}
 
                 {{ Form::select('queryVisibility', $optionVisibility, (isset($query['queryVisibility']) ? $query['queryVisibility'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Visibilité sur le site ___' ]) }}
-                @if(Auth::user()->role !== env('USER_RH'))
+                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                     {{ Form::select('queryDirectory', $directories, (isset($query) && isset($query['queryDirectory']) ? $query['queryDirectory'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Choisir le dossier de recherche ___' ]) }}
                 @endif
                 {{ Form::text('queryName', (isset($query) && isset($query['queryName']) ? $query['queryName'] : null), ['form' => 'formSearch', 'class' => 'up rounded-md shadow-md', 'style' => 'margin-bottom: 20px', 'placeholder' => 'Nom image' ]) }}
@@ -53,7 +53,7 @@
                     <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
                 </a>
 
-                @if(Auth::user()->role !== env('USER_RH'))
+                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                     <h4 class="py-3">Nombre total d'images : {{ $countPictures }}</h4>
                 @else
                     <h4 class="py-3">Nombre total d'images : {{ $countRHPictures }}</h4>
@@ -63,10 +63,10 @@
                        id="imageTable">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                             <th>EDITER</th>
                         @endif
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                             <th>SUPPRIMER</th>
                         @endif
                         <th>En ligne</th>
@@ -75,11 +75,11 @@
                         <th>Name</th>
                         <th>Details</th>
                     </tr>
-                    @if(Auth::user()->role !== env('USER_RH'))
+                    @if(Auth::user()->role !== config('groupemo.roles.rh'))
                         @foreach ($pictures as $pic)
                             <tr>
                                 <td>{{ $pic->id }}</td>
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <td>
                                         <form action="{{ route('pictures.edit',$pic->id) }}">
                                             @csrf
@@ -88,7 +88,7 @@
                                         </form>
                                     </td>
                                 @endif
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <td>
                                         <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
                                             @csrf
@@ -100,7 +100,7 @@
                                     </td>
                                 @endif
                                 <td>
-                                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                         <form class="manage-image"
                                               action="/bo-groupe-mo/pictures/manage-update/{{$pic->id}}"
                                               method="post"
@@ -148,7 +148,7 @@
                         @foreach($RHPictures as $pic)
                             <tr>
                                 <td>{{ $pic->id }}</td>
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <td>
                                         <form action="{{ route('pictures.edit',$pic->id) }}">
                                             @csrf
@@ -157,7 +157,7 @@
                                         </form>
                                     </td>
                                 @endif
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <td>
                                         <form action="{{ route('pictures.destroy',$pic->id) }}" method="POST">
                                             @csrf
@@ -203,7 +203,7 @@
                     @endif
                 </table>
 
-                @if(Auth::user()->role !== env('USER_RH'))
+                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                     @if(!empty($query))
                         {!!$pictures->appends($query)->links()!!}
                     @else

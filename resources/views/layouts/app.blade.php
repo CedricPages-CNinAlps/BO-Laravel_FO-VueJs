@@ -299,7 +299,7 @@
                             <li class="nav-item bg-lg PositionNav">
                                 @if( config('app.name') === 'Preprod Groupe MO')
                                     <a class="nav-link menuPosition" aria-current="page"
-                                       href={{ env('APP_URL') }}
+                                       href={{ config('app.url') }}
                                        target="_blank">
                                         @else
                                             <a class="nav-link menuPosition" aria-current="page"
@@ -313,7 +313,7 @@
                                             </a>
                             </li>
 
-                            @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
+                            @if(Auth::user()->role === config('groupemo.roles.super') || Auth::user()->role === config('groupemo.roles.admin'))
                                 <div class="vr"></div>
 
                                 <!-- Nav Users -->
@@ -329,9 +329,9 @@
 
                             <div class="vr"></div>
 
-                            @if(Auth::user()->role !== env('USER_RH'))
-                                @if(Auth::user()->role !== env('USER_COMMERCE'))
-                                    @if(Auth::user()->role !== env('USER_READER'))
+                            @if(Auth::user()->role !== config('groupemo.roles.rh'))
+                                @if(Auth::user()->role !== config('groupemo.roles.commerce'))
+                                    @if(Auth::user()->role !== config('groupemo.roles.reader'))
                                         <!-- Nav Images -->
 {{--                                        <li class="nav-item bg-lg PositionNav">--}}
 {{--                                            <a class="nav-link menuPosition" aria-current="page"--}}
@@ -381,7 +381,7 @@
                                     </a>
                                 </li>
 
-                                @if(Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <!-- Nav Jumbotrons -->
                                     <li class="nav-item bg-lg PositionNav">
                                         <a class="nav-link menuPosition" aria-current="page"
@@ -485,7 +485,7 @@
                                 </li>
                             @endif
 
-                            @if(Auth::user()->role === env('USER_RH'))
+                            @if(Auth::user()->role === config('groupemo.roles.rh'))
                                 <!-- Nav Images -->
                                 <li class="nav-item bg-lg PositionNav">
                                     <a class="nav-link menuPosition" aria-current="page"
@@ -536,7 +536,7 @@
                                 </li>
                             @endif
 
-                            @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_COMMERCE'))
+                            @if(Auth::user()->role === config('groupemo.roles.super') || Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.commerce'))
                                 <div class="vr"></div>
 
                                 <!-- Nav Affirmations Contacts -->
@@ -558,7 +558,7 @@
                                 </li>
                             @endif
 
-                            @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
+                            @if(Auth::user()->role === config('groupemo.roles.super') || Auth::user()->role === config('groupemo.roles.admin'))
                                 <div class="vr"></div>
 
                                 <!-- Nav Header -->
@@ -626,7 +626,7 @@
                 <div class="feature col" style="display: flex;justify-content: flex-start;">
                     {{ $header }}
                 </div>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_RH'))
+                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.rh'))
                     <div class="feature col" style="display: flex;justify-content: flex-end;">
                         <div class="row" style="align-items: center !important;">
                             <div class="feature col" style="display: flex;justify-content: flex-end;">
@@ -640,7 +640,7 @@
                                         @svg('images/pictos/matomo.svg', '')
                                     </button>
                                 </a>
-                                @if(Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <a href="https://login.qr-code-generator.com/?lang=fr" class="icon-link"
                                        target="_blank">
                                         <button type="button" class="btn btn-sm btn-outline-info">

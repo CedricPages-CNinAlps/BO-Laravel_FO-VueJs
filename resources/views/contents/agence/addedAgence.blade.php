@@ -8,7 +8,7 @@
     <!-- Espace code -->
     <section class="text-center boGroupe">
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouvel agence : {{ $newAgence['name'] }}
@@ -138,7 +138,7 @@
                            href="/bo-groupe-mo/agence/edit/{{$newAgence['id']}}" style="color: white">Modifier le nouvel
                             ajout</a>
                     </div>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <div class="col-sm-12">
                             <form class="delete-agence" action="/bo-groupe-mo/agence/delete/{{$newAgence['id']}}"
                                   method="post">

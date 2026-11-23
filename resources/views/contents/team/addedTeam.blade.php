@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
 
             <h1 class="font-semibold text-xl text-gray-800 leading-tight mb-3">
                 Nouvelle équipe : {{ $newTeam['name'] }}
@@ -52,7 +52,7 @@
                        href="/bo-groupe-mo/team/edit/{{$newTeam['id']}}" style="color: white">Modifier le nouvel
                         ajout</a>
                 </div>
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                     <div class="col-sm-12">
                         <form class="delete-team" action="/bo-groupe-mo/team/delete/{{$newTeam['id']}}"
                               method="post">

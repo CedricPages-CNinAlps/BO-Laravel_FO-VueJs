@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-post') }}">Nouvel article</a>
         @endif
 
@@ -33,7 +33,7 @@
             <h4 class="py-3">Nombre total d'articles : {{ $countPosts }}</h4>
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                 <p style="margin-top: 18px">Affichage des X derniers articles sur la page d'accueil :&nbsp</p>
                 <form class="manage-limit-post" action="/bo-groupe-mo/posts/post-update/3"
                       method="post">
@@ -91,12 +91,12 @@
             <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>EDITER</th>
                     @else
                         <th>VOIR</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>En ligne</th>
@@ -112,7 +112,7 @@
                     <tr>
                         <td class="text-center" style="width: 60px">{{$post['id']}}</td>
                         <td style="width: 60px">
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/posts/edit/{{$post['id']}}">
                                     @svg('images/pictos/edit.svg', '')
@@ -124,7 +124,7 @@
                                 </a>
                             @endif
                         </td>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                             <td style="width: 60px">
                                 <form class="delete-post" action="/bo-groupe-mo/posts/delete/{{$post['id']}}"
                                       method="post">
@@ -137,7 +137,7 @@
                             </td>
                         @endif
                         <td>
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <form class="manage-post"
                                       action="/bo-groupe-mo/posts/manage-update/{{$post['id']}}"
                                       method="post"
@@ -170,12 +170,12 @@
                             @endif
                         </td>
                         <td class="intro text-left">{{$post['name']}}</td>
-                        <td><a href="{{env('APP_URL')}}/actualites/{{$post->urlSEO}}"
+                        <td><a href="{{config('app.url')}}/actualites/{{$post->urlSEO}}"
                                target="_blank">/{{$post['urlSEO']}}</a></td>
                         <td class="intro text-left">
                             {{ str_limit(strip_tags($post['abstract']), 150) }}
                             @if (strlen(strip_tags($post['abstract'])) > 150)
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/posts/edit/{{$post['id']}}" class="btn btn-link btn-sm">Voir
                                         plus</a>
                                 @else
@@ -187,7 +187,7 @@
                         <td class="intro text-left">
                             {{ str_limit(strip_tags($post['content']), 150) }}
                             @if (strlen(strip_tags($post['content'])) > 150)
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/posts/edit/{{$post['id']}}" class="btn btn-link btn-sm">Voir
                                         plus</a>
                                 @else

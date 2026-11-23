@@ -6,12 +6,12 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
 
-            @if(Auth::user()->role === env('USER_SUPER') || Auth::user()->role === env('USER_ADMIN'))
+            @if(Auth::user()->role === config('groupemo.roles.super') || Auth::user()->role === config('groupemo.roles.admin'))
                 <a class="btn btn-success add" role="button" type="button"
                    href="{{ route('user-register', Auth::user()->role) }}">Ajout d'utilisateur</a>
             @endif
@@ -20,7 +20,7 @@
                 <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
-                        @if(Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                        @if(Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.super'))
                             <th>EDITER</th>
                         @endif
                         <th>DELETE</th>
@@ -36,12 +36,12 @@
                         <tr>
                             <td class="text-center" style="width: 60px">{{$user['id']}}</td>
                             <td style="width: 60px">
-                                @if(Auth::user()->role === env('USER_SUPER') && $user['role'] !== env('USER_SUPER'))
+                                @if(Auth::user()->role === config('groupemo.roles.super') && $user['role'] !== config('groupemo.roles.super'))
                                     <a class="btn edit-header" role="button" type="button"
                                        href="/bo-groupe-mo/user/edit/{{$user['id']}}">
                                         @svg('images/pictos/edit.svg', '')
                                     </a>
-                                @elseif( Auth::user()->role === env('USER_ADMIN') && $user['role'] !== env('USER_SUPER'))
+                                @elseif( Auth::user()->role === config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.super'))
                                     <a class="btn edit-header" role="button" type="button"
                                        href="/bo-groupe-mo/user/edit/{{$user['id']}}">
                                         @svg('images/pictos/edit.svg', '')
@@ -49,7 +49,7 @@
                                 @endif
                             </td>
                             <td style="width: 60px">
-                                @if($user['role'] !== env('USER_SUPER'))
+                                @if($user['role'] !== config('groupemo.roles.super'))
                                     <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
                                           method="post">
                                         @method('DELETE')
@@ -58,7 +58,7 @@
                                             @svg('images/pictos/delete.svg', '')
                                         </button>
                                     </form>
-                                @elseif( Auth::user()->role === env('USER_ADMIN') && $user['role'] !== env('USER_SUPER') && $user['role'] !== env('USER_ADMIN'))
+                                @elseif( Auth::user()->role === config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.super') && $user['role'] !== config('groupemo.roles.admin'))
                                     <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
                                           method="post">
                                         @method('DELETE')
@@ -72,7 +72,7 @@
                             <td>{{$user['name']}}</td>
                             <td>{{$user['email']}}</td>
                             <td>
-                                @if((Auth::user()->role === env('USER_ADMIN') && $user['role'] !== env('USER_ADMIN') && $user['role'] !== env('USER_SUPER')) || (Auth::user()->role === env('USER_SUPER') && $user['role'] !== env('USER_SUPER')))
+                                @if((Auth::user()->role === config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.super')) || (Auth::user()->role === config('groupemo.roles.super') && $user['role'] !== config('groupemo.roles.super')))
                                     <form class="manage-user" action="/bo-groupe-mo/user/manage-update/{{$user['id']}}"
                                           method="post">
                                         {{ method_field('PUT') }}
@@ -83,19 +83,19 @@
                                                         style="width: 190px !important; height: 42px !important;">
                                                     <option value="{{$user['role']}}">
                                                         @switch($user['role'])
-                                                            @case(env('USER_ADMIN'))
+                                                            @case(config('groupemo.roles.admin'))
                                                             Act : Administrateur
                                                             @break
-                                                            @case(env('USER_EDITOR'))
+                                                            @case(config('groupemo.roles.editor'))
                                                             Act : Editeur
                                                             @break
-                                                            @case(env('USER_COMMERCE'))
+                                                            @case(config('groupemo.roles.commerce'))
                                                             Act : Commercial
                                                             @break
-                                                            @case(env('USER_READER'))
+                                                            @case(config('groupemo.roles.reader'))
                                                             Act : Lecteur
                                                             @break
-                                                            @case(env('USER_RH'))
+                                                            @case(config('groupemo.roles.rh'))
                                                             Act : RH
                                                             @break
                                                         @endswitch
@@ -103,19 +103,19 @@
                                                     @foreach($userRoles as $role)
                                                         <option value="{{$role}}" style="width: 230px !important;">
                                                             @switch($role)
-                                                                @case(env('USER_ADMIN'))
+                                                                @case(config('groupemo.roles.admin'))
                                                                 Administrateur
                                                                 @break
-                                                                @case(env('USER_EDITOR'))
+                                                                @case(config('groupemo.roles.editor'))
                                                                 Editeur
                                                                 @break
-                                                                @case(env('USER_COMMERCE'))
+                                                                @case(config('groupemo.roles.commerce'))
                                                                 Commercial
                                                                 @break
-                                                                @case(env('USER_READER'))
+                                                                @case(config('groupemo.roles.reader'))
                                                                 Lecteur
                                                                 @break
-                                                                @case(env('USER_RH'))
+                                                                @case(config('groupemo.roles.rh'))
                                                                 RH
                                                                 @break
                                                             @endswitch
@@ -133,10 +133,10 @@
                                     </form>
                                 @else
                                     @switch($user['role'])
-                                        @case(env('USER_SUPER'))
+                                        @case(config('groupemo.roles.super'))
                                         Super administrateur
                                         @break
-                                        @case(env('USER_ADMIN'))
+                                        @case(config('groupemo.roles.admin'))
                                         Administrateur
                                         @break
                                     @endswitch

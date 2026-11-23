@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-                @if(Auth::user()->role !== env('USER_RH'))
+                @if(Auth::user()->role !== config('groupemo.roles.rh'))
 
         <h3>Interphase blocs catégories produits</h3>
         <p class="intro text-justify">Interface permettant la gestion des contenus des blocs catégories produits
@@ -17,7 +17,7 @@
             <table class="table  table-light table-striped table-hover table-bordered table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     {{--                        <th>ID</th>--}}
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>EDITER</th>
                     @endif
                     <th>En ligne</th>
@@ -32,7 +32,7 @@
                 @foreach ($limits as $limit)
                     @if($limit['name'] === 'categorie')
                         <tr class="align-middle">
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <td style="width: 60px">
                                     <a class="btn edit-header" role="button" type="button"
                                        href="/bo-groupe-mo/home-page/edit/{{$limit['id']}}">
@@ -41,7 +41,7 @@
                                 </td>
                             @endif
                             <td>
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <form class="manage-category-visibility"
                                           action="/bo-groupe-mo/home-page/manage-update-visibility/{{$limit['id']}}"
                                           method="post"
@@ -75,7 +75,7 @@
                             </td>
                             <td>{{ 'Bloc '.$limit['name'] }}</td>
                             <td>
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <form class="manage-user"
                                           action="/bo-groupe-mo/home-page/manage-update/{{$limit['id']}}"
                                           method="post">
@@ -142,7 +142,7 @@
                     <tr class="align-middle">
                         <td>
                             <p>Slider marques, prise en compte des marques avec une position maximum :&nbsp</p>
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <form class="manage-limit-brand" action="/bo-groupe-mo/home-page/brand-update/2"
                                       method="post">
                                     {{ method_field('PUT') }}
@@ -192,7 +192,7 @@
                                 @endforeach
                             @endif</td>
                         <td><p>Slider produits, prise en compte des produits avec une position maximum :&nbsp</p>
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <form class="manage-limit-product" action="/bo-groupe-mo/home-page/product-update/1"
                                       method="post">
                                     {{ method_field('PUT') }}
@@ -243,7 +243,7 @@
                             @endif</td>
                         <td>
                             <p>Affichage des X derniers articles sur la page d'accueil :&nbsp</p>
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <form class="manage-limit-post" action="/bo-groupe-mo/home-page/post-update/3"
                                       method="post">
                                     {{ method_field('PUT') }}

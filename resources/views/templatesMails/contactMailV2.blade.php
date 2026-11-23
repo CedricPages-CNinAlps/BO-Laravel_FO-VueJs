@@ -21,12 +21,12 @@
                                             <td style="width:100%;padding-right:0px;padding-left:0px;">
                                                 <a href="https://www.groupe-mo.fr" target="_blank">
                                                     <div align="center" style="line-height:10px">
-                                                        @if( $agences == env('VAR_GLOB_GRENOBLE'))
+                                                        @if( $agences == config('groupemo.agences.grenoble'))
                                                             <img src="{{ config('app.url') }}/assets/logos/CMO.jpg"
                                                                  alt="Agence CMO"
                                                                  height="180"
                                                                  style="display: block;">
-                                                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
+                                                        @elseif ($agences == config('groupemo.agences.chambery'))
                                                             <img src="{{ config('app.url') }}/assets/logos/DMO.jpg"
                                                                  alt="Agence DMO"
                                                                  height="180"
@@ -103,7 +103,7 @@
                                                     Merci pour votre message, ci-dessous, nous avons transmis <br>celui-ci
                                                     à
                                                     notre <u>{{ $agences }}
-                                                        @if($agences != env('VAR_GLOB_WEB'))
+                                                        @if($agences != config('groupemo.agences.web'))
                                                             pour le service {{ $service }}
                                                         @endif
                                                     </u>
@@ -200,17 +200,17 @@
                                                 <div style="font-family: sans-serif">
                                                     <div
                                                         style="font-size: 12px; mso-line-height-alt: 14.399999999999999px; color: #079e39; line-height: 1.2; font-family: 'Roboto', sans-serif;">
-                                                        @if($agences == env('VAR_GLOB_GRENOBLE'))
+                                                        @if($agences == config('groupemo.agences.grenoble'))
                                                             <p style="margin: 0; font-size: 14px; text-align: center;">
                                                                 Agence CMO - 94
                                                                 rue des Moutonnées - 38120 Saint-Egrève - France</p>
-                                                        @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
+                                                        @elseif ($agences == config('groupemo.agences.chambery'))
                                                             <p style="margin: 0; font-size: 14px; text-align: center;">
                                                                 Agence DMO - 130
                                                                 Rue François Pollet - 73000 Chambéry - France</p>
                                                         @else
                                                             <p style="margin: 0; font-size: 14px; text-align: center;">
-                                                                Groupe MO {{env('VAR_GLOB_WEB')}} - 94
+                                                                Groupe MO {{config('groupemo.agences.web')}} - 94
                                                                 rue des Moutonnées - 381120 Saint-Egrève - France</p>
                                                         @endif
                                                     </div>
@@ -230,7 +230,7 @@
                                                     <tr>
                                                         <td style="width:100%;padding-right:0px;padding-left:0px;">
                                                             <div align="center" style="line-height:10px">
-                                                                @if( $agences == env('VAR_GLOB_GRENOBLE'))
+                                                                @if( $agences == config('groupemo.agences.grenoble'))
                                                                     <a href="https://qrco.de/CMO38" target="_blank">
                                                                         <img
                                                                             src="{{ config('app.url') }}/images/import/qrcode/20220309095748.png"
@@ -238,7 +238,7 @@
                                                                             alt="QR-Code Agence CMO"
                                                                             style="display: block;"/>
                                                                     </a>
-                                                                @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
+                                                                @elseif ($agences == config('groupemo.agences.chambery'))
                                                                     <a href="https://qrco.de/DMO73" target="_blank">
                                                                         <img
                                                                             src="{{ config('app.url') }}/images/import/qrcode/20220309095816.png"
@@ -278,7 +278,7 @@
                                                                     style="padding-right: 10px; padding-left: 10px"
                                                                     title="linkedin" width="32"/></a></td>
                                                         <td align="center">
-                                                            @if( $agences == env('VAR_GLOB_GRENOBLE'))
+                                                            @if( $agences == config('groupemo.agences.grenoble'))
                                                                 <a
                                                                     href="https://www.facebook.com/cmo38"
                                                                     target="_blank"><img
@@ -286,7 +286,7 @@
                                                                         src="{{ config('app.url') }}/images/import/networks/20220309080107.svg"
                                                                         style="padding-right: 10px; padding-left: 10px"
                                                                         title="facebook" width="32"/></a>
-                                                            @elseif ($agences == env('VAR_GLOB_CHAMBERY'))
+                                                            @elseif ($agences == config('groupemo.agences.chambery'))
                                                                 <a
                                                                     href="https://www.facebook.com/DistributionMaterielOutillage73"
                                                                     target="_blank"><img

@@ -23,6 +23,28 @@ return [
 
     'roles' => $roles,
 
+    // C5 : lus ici et non par env() dans le code, sinon ils valent null dès que la prod lance config:cache.
+    'agences' => [
+        'groupe'     => env('VAR_GLOB_GROUPE'),
+        'grenoble'   => env('VAR_GLOB_GRENOBLE'),
+        'chambery'   => env('VAR_GLOB_CHAMBERY'),
+        'nord_isere' => env('VAR_GLOB_NORD_ISERE'),
+        'web'        => env('VAR_GLOB_WEB'),
+    ],
+
+    'mails' => [
+        'web'                        => env('VAR_MAIL_WEB'),
+        'rh'                         => env('VAR_MAIL_RH'),
+        'commerce_grenoble'          => env('VAR_MAIL_COMMERCE_GRENOBLE'),
+        'sav_grenoble'               => env('VAR_MAIL_SAV_GRENOBLE'),
+        'administratif_grenoble'     => env('VAR_MAIL_ADMINISTRATIF_GRENOBLE'),
+        'commerce_chambery'          => env('VAR_MAIL_COMMERCE_CHAMBERY'),
+        'sav_chambery'               => env('VAR_MAIL_SAV_CHAMBERY'),
+        'administratif_chambery'     => env('VAR_MAIL_ADMINISTRATIF_CHAMBERY'),
+        'commerce_nord_isere'        => env('VAR_MAIL_COMMERCE_NORD_ISERE'),
+        'administratif_nord_isere'   => env('VAR_MAIL_ADMINISTRATIF_NORD_ISERE'),
+    ],
+
     /*
      * C4 : droits du back-office, appliqués par le middleware CheckBackOfficeRole.
      * Clé = 1er segment après /bo-groupe-mo/. Une route dont le module est absent ici est refusée (403).

@@ -101,7 +101,7 @@ class ContactSaveController extends Controller
 //        $newContactSave->affirmation = $request->input('affirmation');
 //        $newContactSave->subject = $request->input('subject');
 //        $newContactSave->message = $request->input('message');
-//        $newContactSave->filename = env('APP_URL') . '/uploads/filereceived/' . $request->input('filename');
+//        $newContactSave->filename = config('app.url') . '/uploads/filereceived/' . $request->input('filename');
 //        $newContactSave-> save();
 
         return response()->json(

@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('pictures.index') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
 
@@ -57,7 +57,7 @@
                 </div>
 
             </form>
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                 <form action="{{ route('pictures.destroy',$picture->id) }}" method="POST">
                     @csrf
                     @method('DELETE')

@@ -6,12 +6,12 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if (Auth::user()->role !== env('USER_RH'))
+        @if (Auth::user()->role !== config('groupemo.roles.rh'))
 
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-chantier') }}">Nouveau
                 chantier</a>
         @endif
@@ -36,10 +36,10 @@
             <table class="table  table-light table-striped table-bordered table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>EDITER</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>Agence distributrice</th>
@@ -52,7 +52,7 @@
                 @foreach ($chantiers as $chantier)
                     <tr>
                         <td class="text-center" style="width: 60px">{{$chantier['id']}}</td>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                             <td style="width: 60px">
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/chantier/edit/{{$chantier['id']}}">
@@ -60,7 +60,7 @@
                                 </a>
                         </td>
                         @endif
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                             <td style="width: 60px">
                                 <form class="delete-chantier" action="/bo-groupe-mo/chantier/delete/{{$chantier['id']}}"
                                       method="post">

@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-product') }}">Nouveau
                 produit</a>
         @endif
@@ -39,7 +39,7 @@
             @endif
 
             <div class="py-3" style="display: flex; flex-direction: row;justify-content: center;align-items: center">
-                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                     <p style="margin-top: 18px">Slider produits, prise en compte des produits avec une position maximum
                         :&nbsp</p>
                     <form class="manage-limit-product" action="/bo-groupe-mo/product/product-update/1"
@@ -103,12 +103,12 @@
             <table class="table  table-light table-striped table-bordered table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>EDITER</th>
                     @else
                         <th>VOIR</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>En ligne</th>
@@ -137,7 +137,7 @@
                     <tr class="align-top">
                         <td class="text-center" style="width: 60px">{{$product['id']}}</td>
                         <td style="width: 60px">
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/product/edit/{{$product['id']}}">
                                     @svg('images/pictos/edit.svg', '')
@@ -149,7 +149,7 @@
                                 </a>
                             @endif
                         </td>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                             <td style="width: 60px">
                                 <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$product['id']}}"
                                       method="post">
@@ -162,7 +162,7 @@
                             </td>
                         @endif
                         <td>
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <form class="manage-product"
                                       action="/bo-groupe-mo/product/manage-update/{{$product['id']}}"
                                       method="post"
@@ -213,7 +213,7 @@
                         <td>
                             {{ str_limit(strip_tags($product['description']), 150) }}
                             @if (strlen(strip_tags($product['description'])) > 150)
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/product/edit/{{$product['id']}}"
                                            class="btn btn-link btn-sm">Voir
                                         plus</a>
@@ -226,7 +226,7 @@
                         <td>
                             {{ str_limit(strip_tags($product['detail']), 150) }}
                             @if (strlen(strip_tags($product['detail'])) > 150)
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/product/edit/{{$product['id']}}"
                                            class="btn btn-link btn-sm">Voir
                                         plus</a>

@@ -10,7 +10,7 @@
         <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
             supprimer des informations.</p>
 
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
             <a class="btn btn-success add" role="button" type="button" href="{{ route('add-job') }}">Nouvelle offre
                 d'emploi</a>
         @endif
@@ -37,12 +37,12 @@
             <table class="table  table-light table-striped table-bordered table-hover table-sm  align-middle">
                 <tr class="align-middle table-secondary text-center">
                     <th>ID</th>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>EDITER</th>
                     @else
                         <th>VOIR</th>
                     @endif
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <th>SUPPRIMER</th>
                     @endif
                     <th>En ligne</th>
@@ -64,7 +64,7 @@
                     <tr class="align-top">
                         <td class="text-center" style="width: 60px">{{$job['id']}}</td>
                         <td style="width: 60px">
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <a class="btn edit-header" role="button" type="button"
                                    href="/bo-groupe-mo/job-offer/edit/{{$job['id']}}">
                                     @svg('images/pictos/edit.svg', '')
@@ -76,7 +76,7 @@
                                 </a>
                             @endif
                         </td>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                             <td style="width: 60px">
                                 <form class="delete-pillar" action="/bo-groupe-mo/job-offer/delete/{{$job['id']}}"
                                       method="post">
@@ -89,7 +89,7 @@
                             </td>
                         @endif
                         <td>
-                            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                 <form class="manage-pillar"
                                       action="/bo-groupe-mo/job-offer/manage-update/{{$job['id']}}"
                                       method="post"
@@ -126,7 +126,7 @@
                         <td>
                             {{ str_limit(strip_tags($job['abstract']), 150) }}
                             @if (strlen(strip_tags($job['abstract'])) > 150)
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/job-offer/edit/{{$job['id']}}"
                                            class="btn btn-link btn-sm">Voir plus</a>
                                 @else
@@ -138,7 +138,7 @@
                         <td>
                             {{ str_limit(strip_tags($job['description']), 150) }}
                             @if (strlen(strip_tags($job['description'])) > 150)
-                                @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE'))
+                                @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/job-offer/edit/{{$job['id']}}"
                                            class="btn btn-link btn-sm">Voir plus</a>
                                 @else

@@ -56,7 +56,7 @@
                 </div>
             </div>
 
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_RH'))
+            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.rh'))
                 <div style="display: flex; flex-direction: column; align-items: center">
                     <h3>Données statistiques du site en plus de Matomo</h3>
                     <iframe class="rapportGoogle"

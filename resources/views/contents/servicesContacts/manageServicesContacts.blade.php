@@ -6,12 +6,12 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.rh'))
 
             <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
                 supprimer des informations.</p>
 
-            @if(Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+            @if(Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.super'))
                 <a class="btn btn-success add" role="button" type="button" href="{{ route('add-servicescontacts') }}">Nouvelle
                     affirmation de contact</a>
             @endif
@@ -23,7 +23,7 @@
                 <table class="table  table-light table-striped table-bordered table-hover table-sm  align-middle">
                     <tr class="align-middle table-secondary text-center">
                         <th>ID</th>
-                        @if(Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                        @if(Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.super'))
                             <th>EDITER</th>
                             <th>DELETE</th>
                         @endif
@@ -34,7 +34,7 @@
                     @foreach ($ServicesContacts as $ServiceContact)
                         <tr class="align-top">
                             <td class="text-center" style="width: 60px">{{$ServiceContact['id']}}</td>
-                            @if(Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                            @if(Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.super'))
                                 <td style="width: 60px">
                                     <a class="btn edit-header" role="button" type="button"
                                        href="/bo-groupe-mo/servicescontacts/edit/{{$ServiceContact['id']}}">

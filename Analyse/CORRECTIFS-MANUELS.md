@@ -108,6 +108,7 @@ Au déploiement :
 
 ## 6. Vérifications sur le serveur
 
-- [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur. S'il existe, `config:cache` est actif, et les `env()` appelés hors de `config/` renvoient `null`. Noter le résultat dans JOURNAL.md.
+- [ ] **C5** : regarder si `bootstrap/cache/config.php` existe sur le serveur **avant** de déployer, et noter le résultat dans JOURNAL.md. S'il existe, la prod tourne aujourd'hui avec des rôles et des adresses de service à `null` (tout le monde voit tout dans le BO, et le formulaire de contact peut planter sur une copie cachée vide). Depuis le correctif C5, `config:cache` est sans danger : le lancer après chaque modification du `.env` (`php artisan config:cache`).
+- [ ] Vérifier dans le `.env` de prod que toutes les adresses `VAR_MAIL_*` sont renseignées : une adresse vide fait échouer l'envoi du formulaire (erreur 500) pour le service concerné.
 - [ ] Supprimer du serveur le dossier `structure-robots/` et les copies `.env.*` à la racine, s'ils y sont (voir [Publication.md](Publication.md) §4).
 - [ ] Vérifier que `https://<domaine>/.env` et `https://<domaine>/structure-robots/.env.prod` renvoient bien une erreur 403 ou 404.

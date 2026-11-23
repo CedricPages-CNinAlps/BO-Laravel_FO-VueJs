@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
 
             <div class="row g-3">
                 <div class="col-sm-6">
@@ -33,7 +33,7 @@
                 <div class="col-sm-12">
                     <h3>URL de l'article</h3>
                     <p class="up rounded-md shadow-md">
-                        <a href="{{env('APP_URL')}}/actualites/{{$updatePost->urlSEO}}" target="_blank">{{env('APP_URL')}}/actualites/{{ $updatePost['urlSEO'] }}</a>
+                        <a href="{{config('app.url')}}/actualites/{{$updatePost->urlSEO}}" target="_blank">{{config('app.url')}}/actualites/{{ $updatePost['urlSEO'] }}</a>
                         </p>
                 </div>
 
@@ -98,7 +98,7 @@
                         <a class="btn comeback btn-success" role="button" type="button"
                            href="/bo-groupe-mo/posts/edit/{{$updatePost['id']}}">Modifier l'édition</a>
                     </div>
-                    @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <div class="col-sm-12">
                             <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur
                                     "Supprimer".</strong>

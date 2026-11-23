@@ -52,7 +52,7 @@ class ContactController extends Controller
                 $message->from('noreply@groupe-mo.fr');
                 $message->AddReplyTo($request->email);
                 // Le mail complet ne part plus qu'en interne : le visiteur reçoit un accusé au texte fixe (plus bas).
-                $message->to(env('VAR_MAIL_WEB'), env('VAR_GLOB_WEB'));
+                $message->to(config('groupemo.mails.web'), config('groupemo.agences.web'));
                 if ($request->filename != null && Storage::disk('local')->exists('filereceived/'.$request->filename)) {
                     $message->attach(Storage::disk('local')->path('filereceived/'.$request->filename));
                 }
@@ -63,41 +63,41 @@ class ContactController extends Controller
                     $message->subject($request->subject);
                 }
 
-                if ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc(env('VAR_MAIL_COMMERCE_GRENOBLE'), 'Service commercial '.env('VAR_GLOB_GRENOBLE'));
+                if ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'Commercial')) {
+                    $message->bcc(config('groupemo.mails.commerce_grenoble'), 'Service commercial '.config('groupemo.agences.grenoble'));
                 }
-                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc(env('VAR_MAIL_SAV_GRENOBLE'), 'Service SAV '.env('VAR_GLOB_GRENOBLE'));
+                elseif ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'SAV')) {
+                    $message->bcc(config('groupemo.mails.sav_grenoble'), 'Service SAV '.config('groupemo.agences.grenoble'));
                 }
-                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF_GRENOBLE'), 'Service administratif '.env('VAR_GLOB_GRENOBLE'));
+                elseif ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'Administration')) {
+                    $message->bcc(config('groupemo.mails.administratif_grenoble'), 'Service administratif '.config('groupemo.agences.grenoble'));
                 }
-                elseif ((env('VAR_GLOB_GRENOBLE') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_GRENOBLE'));
+                elseif ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'Recrutement')) {
+                    $message->bcc(config('groupemo.mails.rh'), 'Service recrutement '.config('groupemo.agences.grenoble'));
                 }
-                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc(env('VAR_MAIL_COMMERCE_CHAMBERY'), 'Service commercial '.env('VAR_GLOB_CHAMBERY'));
+                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'Commercial')) {
+                    $message->bcc(config('groupemo.mails.commerce_chambery'), 'Service commercial '.config('groupemo.agences.chambery'));
                 }
-                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc(env('VAR_MAIL_SAV_CHAMBERY'), 'Service SAV '.env('VAR_GLOB_CHAMBERY'));
+                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'SAV')) {
+                    $message->bcc(config('groupemo.mails.sav_chambery'), 'Service SAV '.config('groupemo.agences.chambery'));
                 }
-                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF_CHAMBERY'), 'Service administratif '.env('VAR_GLOB_CHAMBERY'));
+                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'Administration')) {
+                    $message->bcc(config('groupemo.mails.administratif_chambery'), 'Service administratif '.config('groupemo.agences.chambery'));
                 }
-                elseif ((env('VAR_GLOB_CHAMBERY') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_CHAMBERY'));
+                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'Recrutement')) {
+                    $message->bcc(config('groupemo.mails.rh'), 'Service recrutement '.config('groupemo.agences.chambery'));
                 }
-//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Commercial')) {
-//                    $message->bcc(env('VAR_MAIL_COMMERCE_NORD_ISERE'), 'Service commercial '.env('VAR_GLOB_NORD_ISERE'));
+//                elseif ((config('groupemo.agences.nord_isere') === $request->agences) && ($request->service === 'Commercial')) {
+//                    $message->bcc(config('groupemo.mails.commerce_nord_isere'), 'Service commercial '.config('groupemo.agences.nord_isere'));
 //                }
-//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'SAV')) {
-//                    $message->bcc(env('VAR_MAIL_SAV_GRENOBLE'), 'Service SAV '.env('VAR_GLOB_NORD_ISERE'));
+//                elseif ((config('groupemo.agences.nord_isere') === $request->agences) && ($request->service === 'SAV')) {
+//                    $message->bcc(config('groupemo.mails.sav_grenoble'), 'Service SAV '.config('groupemo.agences.nord_isere'));
 //                }
-//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Administration')) {
-//                    $message->bcc(env('VAR_MAIL_ADMINISTRATIF_NORD_ISERE'), 'Service administratif '.env('VAR_GLOB_NORD_ISERE'));
+//                elseif ((config('groupemo.agences.nord_isere') === $request->agences) && ($request->service === 'Administration')) {
+//                    $message->bcc(config('groupemo.mails.administratif_nord_isere'), 'Service administratif '.config('groupemo.agences.nord_isere'));
 //                }
-//                elseif ((env('VAR_GLOB_NORD_ISERE') === $request->agences) && ($request->service === 'Recrutement')) {
-//                    $message->bcc(env('VAR_MAIL_RH'), 'Service recrutement '.env('VAR_GLOB_NORD_ISERE'));
+//                elseif ((config('groupemo.agences.nord_isere') === $request->agences) && ($request->service === 'Recrutement')) {
+//                    $message->bcc(config('groupemo.mails.rh'), 'Service recrutement '.config('groupemo.agences.nord_isere'));
 //                }
 
             });

@@ -7,7 +7,7 @@
 
     <!-- Espace code -->
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && $editUser['role'] !== 'superAdmin' && Auth::user()->role !== env('USER_RH'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && $editUser['role'] !== 'superAdmin' && Auth::user()->role !== config('groupemo.roles.rh'))
 
             <a class="comeback btn btn-primary" role="button" type="button" href="{{ route('users-manage') }}"
                style="margin-bottom: 40px">Retour à la synthèse</a>
@@ -53,7 +53,7 @@
                 </div>
             </form>
 
-            @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE'))
+            @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                 <div class="container text-center">
                     <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
                     <form class="delete-user" action="/bo-groupe-mo/user/delete/{{$editUser['id']}}"

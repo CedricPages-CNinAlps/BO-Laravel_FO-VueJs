@@ -6,7 +6,7 @@
     </x-slot>
 
     <section class="text-center boGroupe">
-        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR'))
+        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor'))
 
             <p class="intro text-justify">Interface permettant la gestion des contacts reçu via le formulaire web.</p>
             <br>
@@ -29,7 +29,7 @@
                     <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
                 </a>
 
-                @if(Auth::user()->role !== env('USER_RH'))
+                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                     <h4 class="py-3">Nombre total de contenus de page : {{ $countArchive }}</h4>
                 @else
                     <h4 class="py-3">Nombre total de contenus de page : {{ $countRHArchive }}</h4>
@@ -37,11 +37,11 @@
 
                 <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
                     <tr class="align-middle table-secondary text-center">
-                        @if(Auth::user()->role !== env('USER_RH'))
+                        @if(Auth::user()->role !== config('groupemo.roles.rh'))
                             <th>ID</th>
                         @endif
                         <th>Lire</th>
-                        @if(Auth::user()->role !== env('USER_READER') && Auth::user()->role !== env('USER_EDITOR') && Auth::user()->role !== env('USER_COMMERCE') && Auth::user()->role !== env('USER_RH'))
+                        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
                             <th>DELETE</th>
                         @endif
                         <th>PJ</th>
@@ -58,9 +58,9 @@
                         <th>Message</th>
                     </tr>
 
-                    @if(Auth::user()->role !== env('USER_RH'))
+                    @if(Auth::user()->role !== config('groupemo.roles.rh'))
                         @foreach ($archives as $contact)
-                            @if(Auth::user()->role !== env('USER_RH'))
+                            @if(Auth::user()->role !== config('groupemo.roles.rh'))
                                 <tr>
                                     <td class="text-center" style="width: 60px">{{$contact['id']}}</td>
                                     <td style="width: 60px">
@@ -69,7 +69,7 @@
                                             @svg('images/pictos/eye.svg', '')
                                         </a>
                                     </td>
-                                    @if( Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                                    @if( Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.super'))
                                         <td style="width: 60px">
 
                                             <form class="delete-activity"
@@ -130,7 +130,7 @@
                         @endforeach
                     @else
                         @foreach ($RHArchives as $contact)
-                            @if(Auth::user()->role === env('USER_RH'))
+                            @if(Auth::user()->role === config('groupemo.roles.rh'))
                                 <tr>
                                     <td style="width: 60px">
                                         <a class="btn show-archive" role="button" type="button"
@@ -138,7 +138,7 @@
                                             @svg('images/pictos/eye.svg', '')
                                         </a>
                                     </td>
-                                    @if( Auth::user()->role === env('USER_ADMIN') || Auth::user()->role === env('USER_SUPER'))
+                                    @if( Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.super'))
                                         <td style="width: 60px">
 
                                             <form class="delete-activity"
@@ -200,7 +200,7 @@
                     @endif
                 </table>
 
-                @if(Auth::user()->role !== env('USER_RH'))
+                @if(Auth::user()->role !== config('groupemo.roles.rh'))
                     @if(!empty($query))
                         {!!$archives->appends($query)->links()!!}
                     @else

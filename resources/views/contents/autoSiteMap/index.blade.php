@@ -6,7 +6,7 @@
     <!-- URLS PRINCIPALES -->
     @foreach($headers as $header)
         <url>
-            <loc>{{env('APP_URL')}}{{$header['route']}}</loc>
+            <loc>{{config('app.url')}}{{$header['route']}}</loc>
             <lastmod>@if( $header['created_at'] !== $header['updated_at'] && $header->updated_at !== null){{$header->updated_at->format('Y-m-d')}}@else{{$header->created_at->format('Y-m-d')}}@endif</lastmod>
             @switch($header['route'])
                 @case('/')
@@ -35,7 +35,7 @@
         </url>
     @endforeach
     <url>
-        <loc>{{env('APP_URL')}}/bo-groupe-mo/login</loc>
+        <loc>{{config('app.url')}}/bo-groupe-mo/login</loc>
         <lastmod>2022-05-31</lastmod>
     </url>
 
@@ -43,7 +43,7 @@
     @foreach($posts as $post)
         @if ($post['visibility'] === 'on')
             <url>
-                <loc>{{env('APP_URL')}}/actualites/{{$post['urlSEO']}}</loc>
+                <loc>{{config('app.url')}}/actualites/{{$post['urlSEO']}}</loc>
                 <news:news>
                     <news:publication>
                         <news:name>{{$post['name']}}</news:name>
@@ -60,7 +60,7 @@
     @foreach($brands as $brand)
         @if($brand['visibility'] === 'on')
         <url>
-            <loc>{{env('APP_URL')}}/nos-marques/{{$brand['urlBrand']}}</loc>
+            <loc>{{config('app.url')}}/nos-marques/{{$brand['urlBrand']}}</loc>
             <lastmod>@if( $brand['created_at'] !== $brand['updated_at'] && $brand['updated_at'] !== null){{$brand['updated_at']->format('Y-m-d')}}@else{{$brand['created_at']->format('Y-m-d')}}@endif</lastmod>
         </url>
         @endif
@@ -70,7 +70,7 @@
     @foreach($products as $product)
         @if($product['visibility'] === 'on')
         <url>
-            <loc>{{env('APP_URL')}}/nos-produits/{{$product['urlProduct']}}</loc>
+            <loc>{{config('app.url')}}/nos-produits/{{$product['urlProduct']}}</loc>
             <lastmod>@if( $product['created_at'] !== $product['updated_at'] && $product['updated_at'] !== null){{$product['updated_at']->format('Y-m-d')}}@else{{$product['created_at']->format('Y-m-d')}}@endif</lastmod>
         </url>
         @endif
@@ -80,10 +80,10 @@
     @foreach($videos as $video)
         @if($video['visibility'] === 'on')
             <url>
-                <loc>{{env('APP_URL')}}{{$video['path']}}</loc>
+                <loc>{{config('app.url')}}{{$video['path']}}</loc>
                 <lastmod>@if( $video['created_at'] !== $video['updated_at'] && $video['updated_at'] !== null){{$video['updated_at']->format('Y-m-d')}}@else{{$video['created_at']->format('Y-m-d')}}@endif</lastmod>
                 <video:video>
-                    <video:thumbnail_loc>{{env('APP_URL')}}{{$video['pathimage']}}</video:thumbnail_loc>
+                    <video:thumbnail_loc>{{config('app.url')}}{{$video['pathimage']}}</video:thumbnail_loc>
                     <video:title>{{$video['name']}}</video:title>
                     <video:description>{{$video['detail']}}</video:description>
                     <video:platform relationship="allow">web mobile tv</video:platform>
@@ -100,7 +100,7 @@
     @foreach($images as $image)
         @if($image['visibility'] === 'on')
             @php
-                $url = env('APP_URL') . $image['path'];
+                $url = config('app.url') . $image['path'];
                 $folderMappings = [
                     '/activities/' => '/le-groupe',
                     '/agencies/' => '/agences',
@@ -117,7 +117,7 @@
                 foreach ($folderMappings as $folder => $mappedUrl) {
                     if (strpos($url, $folder) !== false) {
 //                        $newUrl = str_replace($folder, $mappedUrl, $url);
-                                            $newUrl = str_replace($url, env('APP_URL') . $mappedUrl, $url);
+                                            $newUrl = str_replace($url, config('app.url') . $mappedUrl, $url);
                         break;
                     }
                 }
@@ -141,9 +141,9 @@
 {{--    @foreach($images as $image)--}}
 {{--        @if($image['visibility'] === 'on')--}}
 {{--            <url>--}}
-{{--                <loc>{{env('APP_URL')}}{{$image['path']}}</loc>--}}
+{{--                <loc>{{config('app.url')}}{{$image['path']}}</loc>--}}
 {{--                <image:image>--}}
-{{--                    <image:loc>{{env('APP_URL')}}{{$image['path']}}</image:loc>--}}
+{{--                    <image:loc>{{config('app.url')}}{{$image['path']}}</image:loc>--}}
 {{--                </image:image>--}}
 {{--                <lastmod>@if( $image['created_at'] !== $image['updated_at'] && $image['updated_at'] !== null){{$image['updated_at']->format('Y-m-d')}}@else{{$image['created_at']->format('Y-m-d')}}@endif</lastmod>--}}
 {{--            </url>--}}
