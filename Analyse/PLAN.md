@@ -22,7 +22,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **B2** *(branche `correctifs-bugs-et-fragilités`)* `findOrFail` partout.
 - [ ] **B4** Validation (FormRequest) sur les créations et modifications du BO.
 - [ ] **D4** Tests de base : contact (envoi, validation), upload, rôles, visibilité.
-- [ ] **D2/B3** Factoriser `Url_Rewriting` avec `Str::slug()` et un suffixe incrémental sans limite.
+- [x] **D2/B3** *(branche `correctifs-bugs-et-fragilités` ; format historique conservé plutôt que `Str::slug()`)* Factoriser `Url_Rewriting` avec `Str::slug()` et un suffixe incrémental sans limite.
 
 ## Phase 2 : Moderniser (à arbitrer selon l'évolution visée)
 - [ ] **D1** Passer à PHP 8.2+ et Laravel 10, puis 11 (montée par étapes de version).

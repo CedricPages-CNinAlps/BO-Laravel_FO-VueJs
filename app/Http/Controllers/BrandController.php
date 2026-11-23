@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brand;
+use App\Support\Slug;
 use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
@@ -116,7 +117,7 @@ class BrandController extends Controller
         $newBrand->visibility = 'null';
         $newBrand->name         = $request->input('name');
 
-        $urlBrandGenerate = $this->Url_Rewriting($newBrand->name);
+        $urlBrandGenerate = Slug::make($newBrand->name, '-plus');
         $url = Brand::select('urlBrand')->where('urlBrand', '=', $urlBrandGenerate)->value('urlBrand');
         $urlCount = Brand::select('urlBrand')->where('urlBrand', '=', $urlBrandGenerate)->count();
 
@@ -164,23 +165,4 @@ class BrandController extends Controller
         return redirect()->route('brands-manage');
     }
 
-    public function Url_Rewriting($name)
-    {
-        // On remplace les accents par des lettres sans
-        $deletAccents=str_replace(
-            array('Æ','æ','Œ','œ','À','Á','Â','Ä','Å','à','á','â','à','ä','å','Ò','Ó','Ô','Õ','Ö','Ø','ò','ó','ô','õ','ö','ø','È','É','Ê','Ë','è','é','ê','ë','Ç','ç','Ì','Í','Î','Ï','ì','í','î','ï','Ù','Ú','Û','Ü','ù','ú','û','ü','ÿ','Ñ','ñ','+'),
-            array('ae','ae','oe','oe','a','a','a','a','a','a','a','a','a','a','a','o','o','o','o','o','o','o','o','o','o','o','o','e','e','e','e','e','e','e','e','c','c','i','i','i','i','i','i','i','i','u','u','u','u','u','u','u','u','y','n','n','-plus'),
-            trim($name)
-        );
-
-        $name=preg_replace('#[^0-9a-z]+#i', '-', trim($deletAccents));
-
-        // On remplace les tirets multiples qui se suivent par un seul tiret
-        $name = preg_replace('#-{2,3}#', '-', trim($name));
-
-        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
-        $name = strtolower(preg_replace('#[[:space:]]+#', '-', trim($name)));
-
-        return $name;
-    }
 }

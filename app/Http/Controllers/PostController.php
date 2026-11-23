@@ -6,6 +6,7 @@ use App\Models\DeletedUrl;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Post;
+use App\Support\Slug;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use function PHPUnit\Framework\isEmpty;
@@ -112,22 +113,7 @@ class PostController extends Controller
         $newPost->visibility = 'null';
         $newPost->name = $request->input('name');
 
-        $urlPostGenerate = $this->Url_Rewriting($newPost->name);
-
-        $url = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate)->value('urlSEO');
-        $urlCount = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate)->count();
-        if ($url !== null && $urlCount === 1) {
-            for ($i = 1; $i <= 25; $i++) {
-                $j = 25 - ($i - 1);
-                $urlIncrement = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate . '-' . $j)->value('urlSEO');
-                $urlCountIncrement = Post::select('urlSEO')->where('urlSEO', '=', $urlPostGenerate . '-' . $j)->count();
-                if ($urlIncrement === null && $urlCountIncrement !== $i) {
-                    $newPost->urlSEO = $urlPostGenerate . '-' . $j;
-                }
-            }
-        } else {
-            $newPost->urlSEO = $urlPostGenerate;
-        }
+        $newPost->urlSEO = Slug::unique(Slug::make($newPost->name), Post::class, 'urlSEO');
 
         $newPost->abstract = $request->input('abstract');
         $newPost->content = $request->input('content');
@@ -163,23 +149,4 @@ class PostController extends Controller
         return redirect()->route('posts-manage');
     }
 
-    public function Url_Rewriting($name)
-    {
-        // On remplace les accents par des lettres sans
-        $deletAccents = str_replace(
-            array('Æ', 'æ', 'Œ', 'œ', 'À', 'Á', 'Â', 'Ä', 'Å', 'à', 'á', 'â', 'à', 'ä', 'å', 'Ò', 'Ó', 'Ô', 'Õ', 'Ö', 'Ø', 'ò', 'ó', 'ô', 'õ', 'ö', 'ø', 'È', 'É', 'Ê', 'Ë', 'è', 'é', 'ê', 'ë', 'Ç', 'ç', 'Ì', 'Í', 'Î', 'Ï', 'ì', 'í', 'î', 'ï', 'Ù', 'Ú', 'Û', 'Ü', 'ù', 'ú', 'û', 'ü', 'ÿ', 'Ñ', 'ñ', '+'),
-            array('ae', 'ae', 'oe', 'oe', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'e', 'e', 'e', 'e', 'e', 'e', 'e', 'e', 'c', 'c', 'i', 'i', 'i', 'i', 'i', 'i', 'i', 'i', 'u', 'u', 'u', 'u', 'u', 'u', 'u', 'u', 'y', 'n', 'n', 'plus'),
-            trim($name)
-        );
-
-        $name = preg_replace('#[^0-9a-z]+#i', '-', trim($deletAccents));
-
-        // On remplace les tirets multiples qui se suivent par un seul tiret
-        $name = preg_replace('#-{2,3}#', '-', trim($name));
-
-        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
-        $name = strtolower(preg_replace('#[[:space:]]+#', '-', trim($name)));
-
-        return $name;
-    }
 }
