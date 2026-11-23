@@ -155,6 +155,13 @@ class ContentController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request, Content $content)
     {
+        $request->validate([
+            'header_onglets_id' => 'required|integer|exists:header_onglets,id',
+            'titre_h2'          => 'nullable|string|max:255',
+            'content'           => 'nullable|string',
+            'position'          => 'required|string|max:255',
+        ]);
+
         $content->update($request->except(['_token']));
 
         return redirect()->route('contents-manage');
@@ -163,6 +170,13 @@ class ContentController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'header_onglets_id' => 'required|integer|exists:header_onglets,id',
+            'titre_h2'          => 'nullable|string|max:255',
+            'content'           => 'nullable|string',
+            'position'          => 'required|string|max:255',
+        ]);
+
         $updateContent                    = Content::findOrFail($id);
         $updateContent->header_onglets_id = $request->input('header_onglets_id');
         $updateContent->visibility = $updateContent->visibility;
@@ -178,6 +192,10 @@ class ContentController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateContent = Content::findOrFail($id);
         $updateContent->visibility = $request->input('visibility');
         $updateContent->save();

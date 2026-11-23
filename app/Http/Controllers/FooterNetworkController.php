@@ -53,6 +53,14 @@ class FooterNetworkController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'footers_id'  => 'required|integer|exists:footers,id',
+            'nameNetwork' => 'nullable|string|max:255',
+            'altNetwork'  => 'nullable|string|max:255',
+            'srcNetwork'  => 'nullable|string|max:255',
+            'urlNetwork'  => 'nullable|string|max:255',
+        ]);
+
         $newFooterNetwork              = new FooterNetwork();
         $newFooterNetwork->footers_id  = $request->input('footers_id');
         $newFooterNetwork->nameNetwork = $request->input('nameNetwork');
@@ -67,6 +75,14 @@ class FooterNetworkController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'footers_id'  => 'required|integer|exists:footers,id',
+            'nameNetwork' => 'nullable|string|max:255',
+            'altNetwork'  => 'nullable|string|max:255',
+            'srcNetwork'  => 'nullable|string|max:255',
+            'urlNetwork'  => 'nullable|string|max:255',
+        ]);
+
         $updateFooterNetwork              = FooterNetwork::findOrFail($id);
         $updateFooterNetwork->footers_id  = $request->input('footers_id');
         $updateFooterNetwork->nameNetwork = $request->input('nameNetwork');

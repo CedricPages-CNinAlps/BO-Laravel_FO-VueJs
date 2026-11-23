@@ -112,6 +112,17 @@ class BrandController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'priority'    => 'nullable|integer',
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string',
+            'category'    => 'nullable|string|max:510',
+            'trade'       => 'nullable|string|max:510',
+            'src'         => 'nullable|string|max:255',
+            'alt'         => 'nullable|string|max:255',
+            'linkshop'    => 'nullable|string',
+        ]);
+
         $newBrand                = new Brand();
         ($request->input('priority') !== null) ? $newBrand->priority = $request->input('priority') : $newBrand->priority = 1000;
         $newBrand->visibility = 'null';
@@ -141,6 +152,17 @@ class BrandController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'priority'    => 'nullable|integer',
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string',
+            'category'    => 'nullable|string|max:510',
+            'trade'       => 'nullable|string|max:510',
+            'src'         => 'nullable|string|max:255',
+            'alt'         => 'nullable|string|max:255',
+            'linkshop'    => 'nullable|string',
+        ]);
+
         $updateBrand        = Brand::findOrFail($id);
         ($request->input('priority') !== null) ? $updateBrand->priority = $request->input('priority') : $updateBrand->priority = 1000;
         $updateBrand->visibility = $updateBrand->visibility;
@@ -158,6 +180,10 @@ class BrandController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateBrand = Brand::findOrFail($id);
         $updateBrand->visibility = $request->input('visibility');
         $updateBrand->save();

@@ -57,8 +57,27 @@ class AgenceController extends Controller
     }
 
     // Méthode montrant l'ajout
+    // Champs facultatifs : « MO Shop » (boutique en ligne) n'a ni adresse, ni horaires, ni téléphone.
     public function show(Request $request)
     {
+        $request->validate([
+            'name'           => 'required|string|max:45',
+            'localisation'   => 'required|string|max:255',
+            'latitude'       => 'required|numeric|between:-90,90',
+            'longitude'      => 'required|numeric|between:-180,180',
+            'logo'           => 'required|string|max:255',
+            'alt'            => 'required|string|max:90',
+            'address'        => 'nullable|string|max:255',
+            'postal_code'    => 'required|integer',
+            'city'           => 'nullable|string|max:255',
+            'country'        => 'nullable|string|max:90',
+            'hours_week'     => 'nullable|string|max:45',
+            'hours_end_week' => 'nullable|string|max:45',
+            'hours_weekend'  => 'nullable|string|max:45',
+            'phone'          => 'nullable|string|max:45',
+            'mail'           => 'nullable|email|max:45',
+        ]);
+
         $newAgence                 = new Agence();
         $newAgence->name           = $request->input('name');
         $newAgence->localisation   = $request->input('localisation');
@@ -66,15 +85,15 @@ class AgenceController extends Controller
         $newAgence->longitude      = $request->input('longitude');
         $newAgence->logo           = $request->input('logo');
         $newAgence->alt            = $request->input('alt');
-        $newAgence->address        = $request->input('address');
+        $newAgence->address        = (string) $request->input('address');
         $newAgence->postal_code    = $request->input('postal_code');
-        $newAgence->city           = $request->input('city');
-        $newAgence->country        = $request->input('country');
-        $newAgence->hours_week     = $request->input('hours_week');
-        $newAgence->hours_end_week = $request->input('hours_end_week');
-        $newAgence->hours_weekend  = $request->input('hours_weekend');
-        $newAgence->phone          = $request->input('phone');
-        $newAgence->mail           = $request->input('mail');
+        $newAgence->city           = (string) $request->input('city');
+        $newAgence->country        = (string) $request->input('country');
+        $newAgence->hours_week     = (string) $request->input('hours_week');
+        $newAgence->hours_end_week = (string) $request->input('hours_end_week');
+        $newAgence->hours_weekend  = (string) $request->input('hours_weekend');
+        $newAgence->phone          = (string) $request->input('phone');
+        $newAgence->mail           = (string) $request->input('mail');
         $newAgence->save();
 
         return view('contents.agence.addedAgence', compact('newAgence'));
@@ -83,6 +102,24 @@ class AgenceController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'name'           => 'required|string|max:45',
+            'localisation'   => 'required|string|max:255',
+            'latitude'       => 'required|numeric|between:-90,90',
+            'longitude'      => 'required|numeric|between:-180,180',
+            'logo'           => 'required|string|max:255',
+            'alt'            => 'required|string|max:90',
+            'address'        => 'nullable|string|max:255',
+            'postal_code'    => 'required|integer',
+            'city'           => 'nullable|string|max:255',
+            'country'        => 'nullable|string|max:90',
+            'hours_week'     => 'nullable|string|max:45',
+            'hours_end_week' => 'nullable|string|max:45',
+            'hours_weekend'  => 'nullable|string|max:45',
+            'phone'          => 'nullable|string|max:45',
+            'mail'           => 'nullable|email|max:45',
+        ]);
+
         $updateAgence                 = Agence::findOrFail($id);
         $updateAgence->name           = $request->input('name');
         $updateAgence->localisation   = $request->input('localisation');
@@ -90,15 +127,15 @@ class AgenceController extends Controller
         $updateAgence->longitude      = $request->input('longitude');
         $updateAgence->logo           = $request->input('logo');
         $updateAgence->alt            = $request->input('alt');
-        $updateAgence->address        = $request->input('address');
+        $updateAgence->address        = (string) $request->input('address');
         $updateAgence->postal_code    = $request->input('postal_code');
-        $updateAgence->city           = $request->input('city');
-        $updateAgence->country        = $request->input('country');
-        $updateAgence->hours_week     = $request->input('hours_week');
-        $updateAgence->hours_end_week = $request->input('hours_end_week');
-        $updateAgence->hours_weekend  = $request->input('hours_weekend');
-        $updateAgence->phone          = $request->input('phone');
-        $updateAgence->mail           = $request->input('mail');
+        $updateAgence->city           = (string) $request->input('city');
+        $updateAgence->country        = (string) $request->input('country');
+        $updateAgence->hours_week     = (string) $request->input('hours_week');
+        $updateAgence->hours_end_week = (string) $request->input('hours_end_week');
+        $updateAgence->hours_weekend  = (string) $request->input('hours_weekend');
+        $updateAgence->phone          = (string) $request->input('phone');
+        $updateAgence->mail           = (string) $request->input('mail');
         $updateAgence->save();
 
         return view('contents.agence.editedAgence', compact('updateAgence'));

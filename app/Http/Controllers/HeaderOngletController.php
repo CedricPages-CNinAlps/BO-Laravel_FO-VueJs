@@ -49,6 +49,12 @@ class HeaderOngletController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'onglet' => 'required|string|max:191',
+            'route'  => 'required|string|max:191',
+            'icon'   => 'required|string|max:191',
+        ]);
+
         $newTab         = new HeaderOnglet();
         $newTab->visibility = null;
         $newTab->onglet = $request->input('onglet');
@@ -62,6 +68,12 @@ class HeaderOngletController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'onglet' => 'required|string|max:191',
+            'route'  => 'required|string|max:191',
+            'icon'   => 'required|string|max:191',
+        ]);
+
         $updateTab         = HeaderOnglet::findOrFail($id);
         $updateTab->visibility = $updateTab->visibility;
         $updateTab->onglet = $request->input('onglet');
@@ -74,6 +86,10 @@ class HeaderOngletController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateTab = HeaderOnglet::findOrFail($id);
         $updateTab->visibility = $request->input('visibility');
         $updateTab->save();

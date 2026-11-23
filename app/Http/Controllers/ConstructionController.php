@@ -70,6 +70,13 @@ class ConstructionController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'agence'       => 'nullable|string|max:45',
+            'localisation' => 'required|string|max:255',
+            'latitude'     => 'required|numeric|between:-90,90',
+            'longitude'    => 'required|numeric|between:-180,180',
+        ]);
+
         $newChantier               = new Construction();
         $newChantier->agence       = $request->input('agence');
         $newChantier->localisation = $request->input('localisation');
@@ -83,6 +90,13 @@ class ConstructionController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'agence'       => 'nullable|string|max:45',
+            'localisation' => 'required|string|max:255',
+            'latitude'     => 'required|numeric|between:-90,90',
+            'longitude'    => 'required|numeric|between:-180,180',
+        ]);
+
         $updateChantier               = Construction::findOrFail($id);
         $updateChantier->agence       = $request->input('agence');
         $updateChantier->localisation = $request->input('localisation');

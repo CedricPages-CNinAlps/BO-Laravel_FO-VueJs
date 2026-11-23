@@ -63,6 +63,23 @@ class FooterController extends Controller
 
     public function show(Request $request)
     {
+        $request->validate([
+            'item'      => 'required|string|max:191',
+            'content'   => 'nullable|string',
+            'champs_1'  => 'nullable|string|max:191',
+            'champs_2'  => 'nullable|string|max:191',
+            'champs_3'  => 'nullable|string|max:191',
+            'champs_4'  => 'nullable|string|max:191',
+            'champs_5'  => 'nullable|string|max:191',
+            'champs_6'  => 'nullable|string|max:191',
+            'champs_7'  => 'nullable|string|max:191',
+            'champs_8'  => 'nullable|string|max:191',
+            'champs_9'  => 'nullable|string|max:191',
+            'champs_10' => 'nullable|string|max:191',
+            'champs_11' => 'nullable|string|max:191',
+            'champs_12' => 'nullable|string|max:191',
+        ]);
+
         $newFooterItem            = new Footer();
         $newFooterItem->item      = $request->input('item');
         $newFooterItem->content   = $request->input('content');
@@ -85,6 +102,23 @@ class FooterController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'item'      => 'required|string|max:191',
+            'content'   => 'nullable|string',
+            'champs_1'  => 'nullable|string|max:191',
+            'champs_2'  => 'nullable|string|max:191',
+            'champs_3'  => 'nullable|string|max:191',
+            'champs_4'  => 'nullable|string|max:191',
+            'champs_5'  => 'nullable|string|max:191',
+            'champs_6'  => 'nullable|string|max:191',
+            'champs_7'  => 'nullable|string|max:191',
+            'champs_8'  => 'nullable|string|max:191',
+            'champs_9'  => 'nullable|string|max:191',
+            'champs_10' => 'nullable|string|max:191',
+            'champs_11' => 'nullable|string|max:191',
+            'champs_12' => 'nullable|string|max:191',
+        ]);
+
         $updateFooterItem            = Footer::findOrFail($id);
         $updateFooterItem->item      = $request->input('item');
         $updateFooterItem->content   = $request->input('content');

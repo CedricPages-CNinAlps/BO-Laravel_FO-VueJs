@@ -94,6 +94,13 @@ class PillarController extends Controller
 
     public function added(Request $request)
     {
+        $request->validate([
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string',
+            'img'         => 'required|string|max:191',
+            'alt'         => 'required|string|max:191',
+        ]);
+
         $newPillar = new Pillar();
         $newPillar->visibility = 'null';
         $newPillar->name = $request->input('name');
@@ -115,6 +122,13 @@ class PillarController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string',
+            'img'         => 'required|string|max:191',
+            'alt'         => 'required|string|max:191',
+        ]);
+
         $updatePillar = Pillar::findOrFail($id);
         $updatePillar->visibility = $updatePillar->visibility;
         $updatePillar->name = $request->input('name');
@@ -128,6 +142,10 @@ class PillarController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updatePillar = Pillar::findOrFail($id);
         $updatePillar->visibility = $request->input('visibility');
         $updatePillar->save();

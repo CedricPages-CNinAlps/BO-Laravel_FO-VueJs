@@ -109,6 +109,14 @@ class PostController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'name'     => 'required|string|max:191',
+            'abstract' => 'required|string',
+            'content'  => 'nullable|string',
+            'img'      => 'required|string|max:191',
+            'alt'      => 'required|string|max:191',
+        ]);
+
         $newPost = new Post();
         $newPost->visibility = 'null';
         $newPost->name = $request->input('name');
@@ -127,6 +135,15 @@ class PostController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'abstract'    => 'required|string',
+            'content'     => 'nullable|string',
+            'img'         => 'required|string|max:191',
+            'alt'         => 'required|string|max:191',
+            'columncount' => 'nullable|integer|min:0',
+            'columngap'   => 'nullable|integer|min:0',
+        ]);
+
         $updatePost = Post::findOrFail($id);
         $updatePost->visibility = $updatePost->visibility;
         $updatePost->abstract = $request->input('abstract');
@@ -142,6 +159,10 @@ class PostController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updatePost = Post::findOrFail($id);
         $updatePost->visibility = $request->input('visibility');
         $updatePost->save();

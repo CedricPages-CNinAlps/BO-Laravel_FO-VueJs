@@ -661,6 +661,17 @@
     <main>
         <div class="py-4">
             <section class="text-center">
+                {{-- B4 : erreurs de validation du BO (les pages d'images ont déjà leur propre bloc) --}}
+                @if ($errors->any() && ! request()->routeIs('pictures.*'))
+                    <div class="alert alert-danger container text-left" role="alert">
+                        <strong>L'enregistrement n'a pas été fait :</strong>
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 {{ $slot }}
             </section>
         </div>

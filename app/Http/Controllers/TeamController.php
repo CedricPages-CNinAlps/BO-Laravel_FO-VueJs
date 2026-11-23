@@ -96,6 +96,12 @@ class TeamController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'img'  => 'nullable|string|max:255',
+            'alt'  => 'nullable|string|max:255',
+        ]);
+
         $newTeam = new Team();
         $newTeam->visibility = 'null';
         $newTeam->name = $request->input('name');
@@ -109,6 +115,12 @@ class TeamController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'img'  => 'nullable|string|max:255',
+            'alt'  => 'nullable|string|max:255',
+        ]);
+
         $updateTeam = Team::findOrFail($id);
         $updateTeam->visibility = $updateTeam->visibility;
         $updateTeam->name = $request->input('name');
@@ -121,6 +133,10 @@ class TeamController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateTeam = Team::findOrFail($id);
         $updateTeam->visibility = $request->input('visibility');
         $updateTeam->save();

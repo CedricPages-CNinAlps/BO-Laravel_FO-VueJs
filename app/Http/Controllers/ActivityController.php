@@ -96,6 +96,16 @@ class ActivityController extends Controller
 
     public function added(Request $request)
     {
+        $request->validate([
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string',
+            'img'         => 'required|string|max:256',
+            'alt'         => 'required|string|max:256',
+            'homeName'    => 'nullable|string|max:256',
+            'homeImg'     => 'nullable|string|max:256',
+            'homeAlt'     => 'nullable|string|max:256',
+        ]);
+
         $newActivity = new Activity();
         $newActivity->visibility = 'null';
         $newActivity->name = $request->input('name');
@@ -122,6 +132,16 @@ class ActivityController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string',
+            'img'         => 'required|string|max:256',
+            'alt'         => 'required|string|max:256',
+            'homeName'    => 'nullable|string|max:256',
+            'homeImg'     => 'nullable|string|max:256',
+            'homeAlt'     => 'nullable|string|max:256',
+        ]);
+
         $updateActivity = Activity::findOrFail($id);
         $updateActivity->visibility = $updateActivity->visibility;
         $updateActivity->name = $request->input('name');
@@ -138,6 +158,10 @@ class ActivityController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateActivity = Activity::findOrFail($id);
         $updateActivity->visibility = $request->input('visibility');
         $updateActivity->save();

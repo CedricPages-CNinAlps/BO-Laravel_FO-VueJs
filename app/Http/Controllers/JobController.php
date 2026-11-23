@@ -57,6 +57,10 @@ class JobController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateJob = Job::findOrFail($id);
         $updateJob->visibility = $request->input('visibility');
         $updateJob->save();
@@ -71,6 +75,20 @@ class JobController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'title'          => 'required|string',
+            'agency'         => 'required|string|max:191',
+            'localisation'   => 'required|string|max:191',
+            'salary'         => 'nullable|string',
+            'contract'       => 'nullable|string',
+            'jobtype'        => 'nullable|string',
+            'workperiods'    => 'nullable|string',
+            'abstract'       => 'required|string',
+            'description'    => 'required|string',
+            'qualifications' => 'nullable|string',
+            'advantage'      => 'nullable|string',
+        ]);
+
         $newJob = new Job();
         $newJob->visibility = 'null';
         $newJob->refoffer = 'MO-'.date('dmYis');
@@ -106,6 +124,20 @@ class JobController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'title'          => 'required|string',
+            'agency'         => 'required|string|max:191',
+            'localisation'   => 'required|string|max:191',
+            'salary'         => 'nullable|string',
+            'contract'       => 'nullable|string',
+            'jobtype'        => 'nullable|string',
+            'workperiods'    => 'nullable|string',
+            'abstract'       => 'required|string',
+            'description'    => 'required|string',
+            'qualifications' => 'nullable|string',
+            'advantage'      => 'nullable|string',
+        ]);
+
         $updateJob = Job::findOrFail($id);
         $updateJob->visibility = $updateJob->visibility;
         $updateJob->refoffer = $updateJob->refoffer;

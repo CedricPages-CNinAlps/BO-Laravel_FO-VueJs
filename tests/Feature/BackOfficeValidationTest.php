@@ -1,0 +1,76 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Tests\TestCase;
+
+class BackOfficeValidationTest extends TestCase
+{
+    // Pas de RefreshDatabase : la migration header_onglets (date() sans colonne) casse la base de test.
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAs((new User())->forceFill(['id' => 1, 'role' => 'superAdmin']));
+    }
+
+    public function test_un_champ_obligatoire_vide_est_refuse_avec_un_message_en_francais()
+    {
+        $this->from('/bo-groupe-mo/team/edit/1')
+            ->put('/bo-groupe-mo/team/update/1', ['name' => '', 'img' => 'x.jpg', 'alt' => 'x'])
+            ->assertRedirect('/bo-groupe-mo/team/edit/1')
+            ->assertSessionHasErrors(['name' => 'Le champ nom est obligatoire.']);
+    }
+
+    public function test_les_longueurs_et_les_types_sont_controles()
+    {
+        Schema::create('teams', function ($t) {
+            $t->id();
+            $t->timestamps();
+        });
+
+        $this->put('/bo-groupe-mo/employee/update/1', [
+            'teams_id' => 1, 'first_name' => str_repeat('a', 46), 'last_name' => 'B',
+            'img' => 'x.jpg', 'alt' => 'x',
+        ])->assertSessionHasErrors(['first_name', 'teams_id']); // trop long ; équipe inexistante
+
+        $this->put('/bo-groupe-mo/product/update/1', ['name' => 'P', 'brand' => 'B', 'description' => 'D',
+            'src' => 's', 'alt' => 'a', 'price' => 'gratuit', 'rating' => 12])
+            ->assertSessionHasErrors(['price', 'rating']);
+    }
+
+    public function test_la_visibilite_n_accepte_que_on_ou_null()
+    {
+        $this->put('/bo-groupe-mo/brand/manage-update/1', ['visibility' => 'peut-etre'])
+            ->assertSessionHasErrors('visibility');
+    }
+
+    public function test_une_agence_sans_adresse_ni_horaires_reste_modifiable()
+    {
+        // Cas réel : « MO Shop », la boutique en ligne.
+        Schema::create('agences', function ($t) {
+            $t->id();
+            foreach (['name', 'localisation', 'logo', 'alt', 'address', 'city', 'country', 'hours_week',
+                         'hours_end_week', 'hours_weekend', 'phone', 'mail'] as $c) {
+                $t->string($c); // NOT NULL, comme en base
+            }
+            $t->double('latitude');
+            $t->double('longitude');
+            $t->integer('postal_code');
+            $t->timestamps();
+        });
+        $id = DB::table('agences')->insertGetId(array_fill_keys(['name', 'localisation', 'logo', 'alt', 'address',
+            'city', 'country', 'hours_week', 'hours_end_week', 'hours_weekend', 'phone', 'mail'], 'x')
+            + ['latitude' => 45, 'longitude' => 5, 'postal_code' => 38000]);
+
+        $this->put('/bo-groupe-mo/agence/update/' . $id, [
+            'name' => 'MO Shop', 'localisation' => 'En ligne', 'latitude' => 45.1, 'longitude' => 5.7,
+            'logo' => 'shop.png', 'alt' => 'MO Shop', 'postal_code' => 38000,
+        ])->assertSessionHasNoErrors()->assertOk(); // la page « agence modifiée » s'affiche
+
+        $this->assertSame('', DB::table('agences')->find($id)->address);
+    }
+}

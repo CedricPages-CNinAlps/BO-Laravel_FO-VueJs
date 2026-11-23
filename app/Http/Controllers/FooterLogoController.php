@@ -53,6 +53,17 @@ class FooterLogoController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'footers_id' => 'required|integer|exists:footers,id',
+            'agence'     => 'nullable|string|max:256',
+            'nameLogo'   => 'nullable|string|max:191',
+            'altLogo'    => 'nullable|string|max:191',
+            'srcLogo'    => 'nullable|string|max:191',
+            'widthLogo'  => 'nullable|integer',
+            'heightLogo' => 'nullable|integer',
+            'urlLogo'    => 'nullable|string|max:191',
+        ]);
+
         $newFooterLogo             = new FooterLogo();
         $newFooterLogo->footers_id = $request->input('footers_id');
         $newFooterLogo->agence   = $request->input('agence');
@@ -70,6 +81,17 @@ class FooterLogoController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'footers_id' => 'required|integer|exists:footers,id',
+            'agence'     => 'nullable|string|max:256',
+            'nameLogo'   => 'nullable|string|max:191',
+            'altLogo'    => 'nullable|string|max:191',
+            'srcLogo'    => 'nullable|string|max:191',
+            'widthLogo'  => 'nullable|integer',
+            'heightLogo' => 'nullable|integer',
+            'urlLogo'    => 'nullable|string|max:191',
+        ]);
+
         $updateFooterLogo             = FooterLogo::findOrFail($id);
         $updateFooterLogo->footers_id = $request->input('footers_id');
         $updateFooterLogo->agence   = $request->input('agence');

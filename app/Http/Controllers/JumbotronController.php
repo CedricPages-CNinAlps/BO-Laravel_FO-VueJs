@@ -113,6 +113,14 @@ class JumbotronController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'header_onglets_id' => 'required|integer|exists:header_onglets,id',
+            'title'             => 'required|string',
+            'content'           => 'nullable|string',
+            'img'               => 'required|string|max:255',
+            'alt'               => 'required|string|max:255',
+        ]);
+
         $newJumbotron = new Jumbotron();
         $newJumbotron->header_onglets_id = $request->input('header_onglets_id');
         $newJumbotron->title = $request->input('title');
@@ -127,6 +135,14 @@ class JumbotronController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'header_onglets_id' => 'required|integer|exists:header_onglets,id',
+            'title'             => 'required|string',
+            'content'           => 'nullable|string',
+            'img'               => 'required|string|max:255',
+            'alt'               => 'required|string|max:255',
+        ]);
+
         $updateJumbotron = Jumbotron::findOrFail($id);
         $updateJumbotron->header_onglets_id = $request->input('header_onglets_id');
         $updateJumbotron->title = $request->input('title');

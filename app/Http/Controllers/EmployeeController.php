@@ -83,6 +83,15 @@ class EmployeeController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'teams_id'   => 'required|integer|exists:teams,id',
+            'first_name' => 'required|string|max:45',
+            'last_name'  => 'required|string|max:45',
+            'function'   => 'nullable|string|max:45',
+            'img'        => 'required|string|max:255',
+            'alt'        => 'required|string|max:45',
+        ]);
+
         $newEmployee             = new Employee();
         $newEmployee->teams_id   = $request->input('teams_id');
         $newEmployee->visibility = 'null';
@@ -99,6 +108,15 @@ class EmployeeController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'teams_id'   => 'required|integer|exists:teams,id',
+            'first_name' => 'required|string|max:45',
+            'last_name'  => 'required|string|max:45',
+            'function'   => 'nullable|string|max:45',
+            'img'        => 'required|string|max:255',
+            'alt'        => 'required|string|max:45',
+        ]);
+
         $updateEmployee             = Employee::findOrFail($id);
         $updateEmployee->teams_id   = $request->input('teams_id');
         $updateEmployee->visibility = $updateEmployee->visibility;
@@ -114,6 +132,10 @@ class EmployeeController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateEmployee = Employee::findOrFail($id);
         $updateEmployee->visibility = $request->input('visibility');
         $updateEmployee->save();

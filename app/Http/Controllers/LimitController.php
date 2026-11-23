@@ -46,6 +46,10 @@ class LimitController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'category' => 'nullable|string|max:256',
+        ]);
+
         $update = Limit::findOrFail($id);
         $update->category = $request->get('category');
         $update->save();
@@ -55,6 +59,10 @@ class LimitController extends Controller
 
     public function manageUpdateVisibility(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateCategoryVisibility = Limit::findOrFail($id);
         $updateCategoryVisibility->visibility = $request->input('visibility');
         $updateCategoryVisibility->save();
@@ -89,6 +97,13 @@ class LimitController extends Controller
     // Méthode montrant la mise à jour
     public function update(Request $request,$id)
     {
+        $request->validate([
+            'category' => 'nullable|string|max:256',
+            'alt'      => 'nullable|string|max:256',
+            'img'      => 'nullable|string|max:256',
+            'linkshop' => 'nullable|string',
+        ]);
+
         $updateLimit = Limit::findOrFail($id);
         $updateLimit->category = $request->get('category');
         $updateLimit->alt = $request->get('alt');
@@ -101,6 +116,10 @@ class LimitController extends Controller
 
     public function productLimitUpdate(Request $request,$id)
     {
+        $request->validate([
+            'limitvalue' => 'required|integer|min:0',
+        ]);
+
         $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
@@ -110,6 +129,10 @@ class LimitController extends Controller
 
     public function brandLimitUpdate(Request $request,$id)
     {
+        $request->validate([
+            'limitvalue' => 'required|integer|min:0',
+        ]);
+
         $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
@@ -119,6 +142,10 @@ class LimitController extends Controller
 
     public function postLimitUpdate(Request $request,$id)
     {
+        $request->validate([
+            'limitvalue' => 'required|integer|min:0',
+        ]);
+
         $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
@@ -128,6 +155,10 @@ class LimitController extends Controller
 
     public function homeProductLimitUpdate(Request $request,$id)
     {
+        $request->validate([
+            'limitvalue' => 'required|integer|min:0',
+        ]);
+
         $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
@@ -137,6 +168,10 @@ class LimitController extends Controller
 
     public function homeBrandLimitUpdate(Request $request,$id)
     {
+        $request->validate([
+            'limitvalue' => 'required|integer|min:0',
+        ]);
+
         $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
@@ -146,6 +181,10 @@ class LimitController extends Controller
 
     public function homePostLimitUpdate(Request $request,$id)
     {
+        $request->validate([
+            'limitvalue' => 'required|integer|min:0',
+        ]);
+
         $updateLimit = Limit::findOrFail($id);
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();

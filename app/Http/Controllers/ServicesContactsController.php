@@ -29,6 +29,11 @@ class ServicesContactsController extends Controller
 
     public function show(Request $request)
     {
+        $request->validate([
+            'name'        => 'required|string|max:100',
+            'affirmation' => 'required|string',
+        ]);
+
         $newServicesContacts = new ServicesContact();
         $newServicesContacts->name = $request->input('name');
         $newServicesContacts->affirmation = $request->input('affirmation');
@@ -44,6 +49,11 @@ class ServicesContactsController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'name'        => 'required|string|max:100',
+            'affirmation' => 'required|string',
+        ]);
+
         $updateServicesContacts = ServicesContact::findOrFail($id);
         $updateServicesContacts->name = $request->input('name');
         $updateServicesContacts->affirmation = $request->input('affirmation');

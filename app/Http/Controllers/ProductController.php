@@ -110,6 +110,30 @@ class ProductController extends Controller
     // Méthode montrant l'ajout
     public function show(Request $request)
     {
+        $request->validate([
+            'priority'      => 'nullable|integer',
+            'name'          => 'required|string|max:255',
+            'brand'         => 'required|string|max:255',
+            'description'   => 'required|string',
+            'category'      => 'nullable|string|max:256',
+            'trade'         => 'nullable|string|max:256',
+            'src'           => 'required|string|max:255',
+            'alt'           => 'required|string|max:255',
+            'pdf'           => 'nullable|string|max:255',
+            'rating'        => 'nullable|numeric|between:0,9.9',
+            'price'         => 'nullable|numeric|between:0,999999.99',
+            'certification' => 'nullable|string',
+            'detail'        => 'nullable|string',
+            'src1'          => 'nullable|string|max:255',
+            'alt1'          => 'nullable|string|max:255',
+            'src2'          => 'nullable|string|max:255',
+            'alt2'          => 'nullable|string|max:255',
+            'src3'          => 'nullable|string|max:255',
+            'alt3'          => 'nullable|string|max:255',
+            'src4'          => 'nullable|string|max:255',
+            'alt4'          => 'nullable|string|max:255',
+        ]);
+
         $newProduct = new Product();
         ($request->input('priority') !== null) ? $newProduct->priority = $request->input('priority') : $newProduct->priority = 1000;
         $newProduct->visibility = 'null';
@@ -145,6 +169,30 @@ class ProductController extends Controller
 // Méthode montrant la mise à jour
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'priority'      => 'nullable|integer',
+            'name'          => 'required|string|max:255',
+            'brand'         => 'required|string|max:255',
+            'description'   => 'required|string',
+            'category'      => 'nullable|string|max:256',
+            'trade'         => 'nullable|string|max:256',
+            'src'           => 'required|string|max:255',
+            'alt'           => 'required|string|max:255',
+            'pdf'           => 'nullable|string|max:255',
+            'rating'        => 'nullable|numeric|between:0,9.9',
+            'price'         => 'nullable|numeric|between:0,999999.99',
+            'certification' => 'nullable|string',
+            'detail'        => 'nullable|string',
+            'src1'          => 'nullable|string|max:255',
+            'alt1'          => 'nullable|string|max:255',
+            'src2'          => 'nullable|string|max:255',
+            'alt2'          => 'nullable|string|max:255',
+            'src3'          => 'nullable|string|max:255',
+            'alt3'          => 'nullable|string|max:255',
+            'src4'          => 'nullable|string|max:255',
+            'alt4'          => 'nullable|string|max:255',
+        ]);
+
         $updateProduct = Product::findOrFail($id);
         ($request->input('priority') !== null) ? $updateProduct->priority = $request->input('priority') : $updateProduct->priority = 1000;
         $updateProduct->visibility = $updateProduct->visibility;
@@ -175,6 +223,10 @@ class ProductController extends Controller
 
     public function manageUpdate(Request $request, $id)
     {
+        $request->validate([
+            'visibility' => 'required|in:on,null',
+        ]);
+
         $updateProduct = Product::findOrFail($id);
         $updateProduct->visibility = $request->input('visibility');
         $updateProduct->save();
