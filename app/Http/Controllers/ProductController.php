@@ -16,7 +16,7 @@ class ProductController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images = Picture::all();
+        $images = Picture::forPicker(['products'])->get();
         $directories = ImportFolders::names();
         return view('contents.product.addProduct', compact('directories', 'images'));
     }
@@ -40,9 +40,9 @@ class ProductController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images = Picture::all();
-        $directories = ImportFolders::names();
         $editProduct = Product::findOrFail($id);
+        $images = Picture::forPicker(['products'], $editProduct->only(['src', 'src1', 'src2', 'src3', 'src4']))->get();
+        $directories = ImportFolders::names();
 
         return view('contents.product.editProduct', compact('editProduct', 'directories', 'images'));
     }

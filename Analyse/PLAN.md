@@ -27,8 +27,9 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 ## Phase 2 : Moderniser (à arbitrer selon l'évolution visée)
 - [ ] **D1** Passer à PHP 8.2+ et Laravel 10, puis 11 (montée par étapes de version).
 - [ ] **D1** Front : Vue 2 → Vue 3 + Vuetify 3 (ou retrait de Vuetify), Mix → Vite.
-- [ ] **P1/P4** Charger les données à la demande, par page, et découper le bundle par route.
-- [ ] **P3** Évaluer SSR/prérendu (ou retour au Blade) pour le SEO.
+- [x] **P1/P4** *(branche `Analyse-Performance` ; listes chargées à leur première lecture, une page = un fichier JS)* Charger les données à la demande, par page, et découper le bundle par route.
+- [x] **P2** *(branche `Analyse-Performance` ; `Picture::forPicker()`)* Ne charger que les images utiles dans les formulaires du BO.
+- [~] **P3** *(évalué ; option recommandée : méta par URL côté Laravel, ≈ 1 j, à arbitrer)* Évaluer SSR/prérendu (ou retour au Blade) pour le SEO.
 - [~] **D2** *(branche `correctifs-dette-technique`)* Contrôleurs : bascule de visibilité, libellés et listes de dossiers factorisés. Vues Blade par module encore dupliquées (à voir avec D1).
 - [x] **D3** *(branche `correctifs-dette-technique` ; visibilité centralisée, pas de migration booléenne)* Conventions de nommage et visibilité.
 - [x] **D5** *(branche `correctifs-dette-technique` ; `config('groupemo.site_prive')`)* Un seul `routes/web.php` piloté par la config, au lieu de fichiers échangés.

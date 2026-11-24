@@ -6,7 +6,7 @@ Les constats marqués *(à confirmer)* sont déduits de la lecture du code, sans
 **⏱ Temps de développement avec Claude** : Claude écrit le code et les tests, tu relis, testes en local et valides.
 Ces temps ne comprennent pas : la recette client, le déploiement, l'attente de l'hébergeur, ni les arbitrages fonctionnels. 1 j = 7 h.
 
-**Suivi au 2026-11-23** (branche `Analyse`) : <span style="color:red">🔴 en rouge, ce qui a été corrigé dans le code</span> · <span style="color:green">🟢 en vert, ce qui reste à faire à la main</span> (détail dans [CORRECTIFS-MANUELS.md](CORRECTIFS-MANUELS.md)).
+**Suivi au 2026-11-24** (branche `Analyse`) : <span style="color:red">🔴 en rouge, ce qui a été corrigé dans le code</span> · <span style="color:green">🟢 en vert, ce qui reste à faire à la main</span> (détail dans [CORRECTIFS-MANUELS.md](CORRECTIFS-MANUELS.md)).
 
 ## Synthèse des temps
 
@@ -129,10 +129,17 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
   <span style="color:red">🔴 **Annulé** (2026-11-23) : choix de garder toutes les branches et tout l'historique. Le README a été écrit avec D6.</span>
 
 ## 4. Performance
-- **P1** : au chargement de la SPA, ~19 requêtes `/data/*List` qui renvoient chacune une table complète. Tout est chargé avant l'affichage de la première page, même ce qui ne sert pas. · ⏱ 1 j (chargement par page)
-- **P2** : `Picture::all()` est chargé dans chaque formulaire d'édition (posts, produits…). Ça grossira avec la médiathèque. · ⏱ 2 h
-- **P3** : le rendu côté client seul (SPA sans SSR) pèse sur le SEO d'un site vitrine, même avec vue-meta et le sitemap. · ⏱ 2 h pour l'évaluation · 2 à 3 j pour la mise en place d'un prérendu
-- **P4** : tous les composants de page sont dans un seul bundle (`require()` sans découpage par route). · ⏱ 30 min
+- **P1** : au chargement de la SPA, ~19 requêtes `/data/*List` qui renvoient chacune une table complète. Tout est chargé avant l'affichage de la première page, même ce qui ne sert pas. · ⏱ 1 j (chargement par page)  
+  <span style="color:red">🔴 **Corrigé** (branche `Analyse-Performance`) : plus aucun chargement global au démarrage. Chaque liste est demandée au serveur à sa première lecture par un composant, puis gardée en mémoire (`resources/js/stores/lazyList.js`) ; les ~35 composants n'ont pas changé, ils lisent toujours `store.getters[...]`. D'après le code, une page en demande de 9 à 13 au lieu de 19, en parallèle et non plus à la file. Les pages de détail (article, produit, marque) attendent leurs listes avant de s'afficher (`meta.lists` sur la route), ce qui répare au passage l'arrivée directe sur leur URL, qui plantait (`selectBrand[0]` indéfini). `Header.vue` chargeait tous les produits sur chaque page pour un calcul jamais affiché : supprimé. Colonnes renvoyées inchangées.</span>  
+  <span style="color:green">🟢 **Reste à faire, en manuel** : vérifier en local (MAMP lancé) l'accueil, une marque, un produit et un article, en ouvrant l'URL directement puis en naviguant depuis l'accueil ; onglet Réseau : seules les listes `/data/*` utiles à la page doivent partir.</span>
+- **P2** : `Picture::all()` est chargé dans chaque formulaire d'édition (posts, produits…). Ça grossira avec la médiathèque. · ⏱ 2 h  
+  <span style="color:red">🔴 **Corrigé** (branche `Analyse-Performance`) : scope `Picture::forPicker($dossiers, $imagesActuelles)` dans 12 contrôleurs (22 formulaires d'ajout et d'édition). Seuls `name` et `path` sont lus, et seulement pour les dossiers que le formulaire propose (ceux déjà testés par la vue), plus les images déjà choisies, dont le nom s'affiche sous « Image actuelle ». Les vues Blade n'ont pas changé. Le sitemap garde `Picture::all()` : il a besoin de toutes les images. Test : `tests/Feature/PicturePickerTest.php`.</span>
+- **P3** : le rendu côté client seul (SPA sans SSR) pèse sur le SEO d'un site vitrine, même avec vue-meta et le sitemap. · ⏱ 2 h pour l'évaluation · 2 à 3 j pour la mise en place d'un prérendu  
+  <span style="color:red">🔴 **Évalué** (branche `Analyse-Performance`). Constat : le serveur renvoie la même page pour toutes les URL, un `<div id="app">` vide avec le titre et la description de l'accueil ; le vrai titre n'est posé qu'ensuite, en JavaScript (`document.title`). Google exécute le JavaScript et finit par indexer les pages, mais en différé. En revanche, les aperçus de lien (LinkedIn, Facebook, messageries) et les autres moteurs voient tous l'accueil : partager un article affiche « Accueil Groupe MO ». Options : (a) **prérendu au build** : écarté, car le contenu change depuis le BO sans nouveau build ; (b) **SSR Vue 2** : écarté, car il faut Node sur le serveur et Vue 2 n'est plus maintenu (D1) ; (c) **méta par URL côté Laravel** : `HomeController` lit l'URL et remplit, dans `home.blade.php`, `<title>`, description, `og:*` et `canonical` à partir de l'article, du produit ou de la marque en base, ce qui couvre les aperçus et les autres moteurs pour ≈ 1 j ; (d) **rendu Blade complet** (contenu HTML servi par Laravel) : à décider avec la refonte du front (D1).</span>  
+  <span style="color:green">🟢 **Reste, à arbitrer** : option (c) recommandée maintenant ; (d) à trancher avec D1.</span>
+- **P4** : tous les composants de page sont dans un seul bundle (`require()` sans découpage par route). · ⏱ 30 min  
+  <span style="color:red">🔴 **Corrigé** (branche `Analyse-Performance`) : les 16 pages sont chargées à la demande (`import()` par route), dans `public/js/chunks/` (ignoré par git, comme `front.js`). `front.js` en prod : 2,13 Mo au lieu d'environ 2,7 Mo (pages comprises) ; Leaflet (200 Ko) n'est plus téléchargé que sur `/agences`. Le reste de `front.js` est surtout Vuetify, chargé en entier : à traiter avec D1.</span>  
+  <span style="color:green">🟢 **Reste à faire, en manuel** : au déploiement, envoyer aussi `public/js/chunks/` avec `front.js` et `mix-manifest.json` (Publication.md).</span>
 
 ## 5. Points positifs
 - Structure BO homogène : une fois un module compris, on les comprend tous.

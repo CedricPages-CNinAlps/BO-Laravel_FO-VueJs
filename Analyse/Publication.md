@@ -13,7 +13,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 
 ## 1. Préparation en local (avant envoi)
 
-1. `yarn install --frozen-lockfile && yarn prod` : compile `public/js/front.js` (site public, ex-`admin.js`), `backoffice.js`, `public/css/app.css` et `mix-manifest.json`, et recopie `public/images`, `public/fonts` et `public/videos`. **Depuis D6, ces fichiers compilés ne sont plus dans git** : ce build est obligatoire avant chaque envoi. `public/js/editor.js` n'est pas compilé, il est écrit à la main et reste versionné.
+1. `yarn install --frozen-lockfile && yarn prod` : compile `public/js/front.js` (site public, ex-`admin.js`) et ses pages `public/js/chunks/*.js` (P4), `backoffice.js`, `public/css/app.css` et `mix-manifest.json`, et recopie `public/images`, `public/fonts` et `public/videos`. **Depuis D6, ces fichiers compilés ne sont plus dans git** : ce build est obligatoire avant chaque envoi. `public/js/editor.js` n'est pas compilé, il est écrit à la main et reste versionné.
 2. Remplacer les fichiers propres à la preprod par leur variante prod. `routes/web.php` n'en fait plus partie (D5) : un seul fichier sert partout, et le site public s'ouvre automatiquement quand `APP_ENV=production`.
    | Source | Destination |
    |---|---|
@@ -49,7 +49,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 | `index.php` | |
 | `.htaccess` | version **prod** (`structure-robots/.htaccess`) : HTTPS, www, redirections 301 |
 | `css/app.css` | sans `app.css.map` |
-| `js/front.js`, `js/backoffice.js`, `js/editor.js` | + leurs `*.LICENSE.txt`, sans les `*.map` |
+| `js/front.js`, `js/backoffice.js`, `js/editor.js`, `js/chunks/` | + leurs `*.LICENSE.txt`, sans les `*.map` ; sans `js/chunks/`, les pages du site ne s'ouvrent plus (P4) |
 | `js/tinymce/` | utilisé par l'éditeur du BO (langue `fr_FR`) |
 | `mix-manifest.json` | indispensable pour `mix()` et le versionnage |
 | `fonts/` | complet (Fira, MDI, vendor) |

@@ -21,7 +21,6 @@
 </template>
 
 <script>
-import axios from "axios";
 import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
@@ -39,130 +38,13 @@ export default {
     },
     data: () => ({
         fab: false,
-        api_uri: process.env.MIX_APP_URL + '/',
-        loaded: false,
-        nbr: {
-            loaded: 0,
-            total: 0,
-        },
-        ready: {
-            ongletsList: false,
-            jumbotronsList: false,
-            footerItemsList: false,
-            footerLogosList: false,
-            footerNetworksList: false,
-            activitiesList: false,
-            agencesList: false,
-            teamsList: false,
-            employeesList: false,
-            chantiersList: false,
-            articlesList: false,
-            contentsList: false,
-            productsList: false,
-            brandsList: false,
-            servicesContactsList: false,
-            limitsList: false,
-            pillarsList: false,
-            jobsOfferList: false,
-            searchList: false
-        },
     }),
     components: {
         MenuHeader,
         FooterNew,
     },
-    watch: {
-        ready: {
-            deep: true,
-            handler: 'isFullLoaded',
-        },
-    },
+    // P1 : plus de chargement global au démarrage, chaque liste est chargée à sa première lecture (stores/lazyList.js).
     methods: {
-        storeOngletsList(ongletsList) {
-            store.dispatch('general/storeOngletsList', ongletsList)
-            this.ready.ongletsList = true
-        },
-        storeJumbotronsList(jumbotronsList) {
-            store.dispatch('general/storeJumbotronsList', jumbotronsList)
-            this.ready.jumbotronsList = true
-        },
-        storeFooterItemsList(footerItemsList) {
-            store.dispatch('general/storeFooterItemsList', footerItemsList)
-            this.ready.footerItemsList = true
-        },
-        storeFooterLogosList(footerLogosList) {
-            store.dispatch('general/storeFooterLogosList', footerLogosList)
-            this.ready.footerLogosList = true
-        },
-        storeFooterNetworksList(footerNetworksList) {
-            store.dispatch('general/storeFooterNetworksList', footerNetworksList)
-            this.ready.footerNetworksList = true
-        },
-        storeLimitsList(limitsList) {
-            store.dispatch('general/storeLimitsList', limitsList)
-            this.ready.limitsList = true
-        },
-        storeSearchList(searchList) {
-            store.dispatch('general/storeSearchList', searchList)
-            this.ready.searchList = true
-        },
-        storeActivitiesList(activitiesList) {
-            store.dispatch('content/storeActivitiesList', activitiesList)
-            this.ready.activitiesList = true
-        },
-        storeAgencesList(agencesList) {
-            store.dispatch('content/storeAgencesList', agencesList)
-            this.ready.agencesList = true
-        },
-        storeTeamsList(teamsList) {
-            store.dispatch('content/storeTeamsList', teamsList)
-            this.ready.teamsList = true
-        },
-        storeEmployeesList(employeesList) {
-            store.dispatch('content/storeEmployeesList', employeesList)
-            this.ready.employeesList = true
-        },
-        storeChantiersList(chantiersList) {
-            store.dispatch('content/storeChantiersList', chantiersList)
-            this.ready.chantiersList = true
-        },
-        storeArticlesList(articlesList) {
-            store.dispatch('content/storeArticlesList', articlesList)
-            this.ready.articlesList = true
-        },
-        storeContentsList(contentsList) {
-            store.dispatch('content/storeContentsList', contentsList)
-            this.ready.contentsList = true
-        },
-        storeProductsList(productsList) {
-            store.dispatch('content/storeProductsList', productsList)
-            this.ready.productsList = true
-        },
-        storeBrandsList(brandsList) {
-            store.dispatch('content/storeBrandsList', brandsList)
-            this.ready.brandsList = true
-        },
-        storeServicesContactsList(servicesContactsList) {
-            store.dispatch('content/storeServicesContactsList', servicesContactsList)
-            this.ready.servicesContactsList = true
-        },
-        storePillarsList(pillarsList) {
-            store.dispatch('content/storePillarsList', pillarsList)
-            this.ready.pillarsList = true
-        },
-        storeJobsOfferList(jobsOfferList) {
-            store.dispatch('content/storeJobsOfferList', jobsOfferList)
-            this.ready.jobsOfferList = true
-        },
-        isFullLoaded() {
-            this.nbr.loaded = Object.values(this.ready).reduce((a, item) => a + item, 0)
-
-            if (this.nbr.loaded === this.nbr.total) {
-                this.loaded = true
-            } else {
-                this.loaded = false
-            }
-        },
         onScroll(e) {
             if (typeof window === 'undefined') return
             const top = window.pageYOffset || e.target.scrollTop || 0
@@ -172,38 +54,6 @@ export default {
             this.$vuetify.goTo(0)
         },
     },
-    // mounted() {
-    //     window._paq.push(['trackPageView'])
-    // },
-    created:
-        async function () {
-            this.nbr.total = Object.keys(this.ready).length
-
-            axios.get(this.api_uri + 'data/ongletsList').then(response => this.storeOngletsList(response.data))
-            axios.get(this.api_uri + 'data/jumbotronsList').then(response => this.storeJumbotronsList(response.data))
-            axios.get(this.api_uri + 'data/limitsList').then(response => this.storeLimitsList(response.data))
-            axios.get(this.api_uri + 'data/agencesList').then(response => this.storeAgencesList(response.data))
-            axios.get(this.api_uri + 'data/searchList').then(response => this.storeSearchList(response.data))
-            axios.get(this.api_uri + 'data/contentsList').then(response => this.storeContentsList(response.data))
-
-            await axios.get(this.api_uri + 'data/productsList').then(response => this.storeProductsList(response.data))
-            await axios.get(this.api_uri + 'data/brandsList').then(response => this.storeBrandsList(response.data))
-            await axios.get(this.api_uri + 'data/articlesList').then(response => this.storeArticlesList(response.data))
-
-            await axios.get(this.api_uri + 'data/footerItemsList').then(response => this.storeFooterItemsList(response.data))
-            await axios.get(this.api_uri + 'data/footerLogosList').then(response => this.storeFooterLogosList(response.data))
-            await axios.get(this.api_uri + 'data/footerNetworksList').then(response => this.storeFooterNetworksList(response.data))
-
-            await axios.get(this.api_uri + 'data/teamsList').then(response => this.storeTeamsList(response.data))
-            await axios.get(this.api_uri + 'data/pillarsList').then(response => this.storePillarsList(response.data))
-            await axios.get(this.api_uri + 'data/activitiesList').then(response => this.storeActivitiesList(response.data))
-            await axios.get(this.api_uri + 'data/employeesList').then(response => this.storeEmployeesList(response.data))
-
-            await axios.get(this.api_uri + 'data/chantiersList').then(response => this.storeChantiersList(response.data))
-
-            await axios.get(this.api_uri + 'data/servicesContactsList').then(response => this.storeServicesContactsList(response.data))
-            await axios.get(this.api_uri + 'data/jobsOfferList').then(response => this.storeJobsOfferList(response.data))
-        },
 }
 </script>
 

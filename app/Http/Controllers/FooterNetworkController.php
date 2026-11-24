@@ -14,7 +14,7 @@ class FooterNetworkController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Picture::all();
+        $images      = Picture::forPicker(['networks'])->get();
         $directories = ImportFolders::names();
         $footers     = Footer::all();
 
@@ -33,9 +33,9 @@ class FooterNetworkController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images            = Picture::all();
-        $directories = ImportFolders::names();
         $editFooterNetwork = FooterNetwork::findOrFail($id);
+        $images            = Picture::forPicker(['networks'], $editFooterNetwork->only(['srcNetwork']))->get();
+        $directories = ImportFolders::names();
         $footers           = Footer::all();
 
         return view('contents.footer.editFooterNetwork', ['editFooterNetwork' => $editFooterNetwork, 'footers' => $footers, 'directories' => $directories, 'images' => $images]);

@@ -164,17 +164,6 @@ export default {
                 }
             })
         },
-        productsList() {
-            return store.getters['content/productsList']
-        },
-        numberOfProduct() {
-            return this.productsList.length
-        },
-        filterOnglet() {
-            return this.ongletsList.filter(product => {
-                return this.productsList.length != null ? this.ongletsList : product
-            })
-        },
         witchShop() {
             return this.preprod === 'https://www.preprod.groupe-mo.fr' ? this.preshop : this.shop
         }

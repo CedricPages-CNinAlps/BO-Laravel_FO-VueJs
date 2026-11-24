@@ -11,6 +11,7 @@ import 'vuetify/dist/vuetify.min.css'
 import '@mdi/font/css/materialdesignicons.css'
 import 'leaflet/dist/leaflet.css'
 import VueMeta from 'vue-meta'
+import {loadList} from './stores/lazyList'
 
 window.Vue = require('vue').default
 window.axios = require('axios');
@@ -43,29 +44,36 @@ Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
 Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h));
 // Vue.component('file-upload-component', require('./components/FormulaireContact.vue').default);
 
+// P4 : chaque page est un fichier JS à part (public/js/chunks/), téléchargé à la première visite de la route.
+// P1 : listes à charger avant d'afficher la page (les pages de détail les lisent dès leur création).
+const products = ['content/productsList', 'content/brandsList']
+
 const router = new VueRouter({
     mode: 'history',
     routes: [
-        {path: '/', component: require('./components/HomePage.vue').default, name: 'home'},
-        {path: '/le-groupe', component: require('./components/Groupe.vue').default, name: 'le-groupe'},
-        {path: '/actualites', component: require('./components/Actualite.vue').default, name: 'actualite'},
-        {path: '/agences', component: require('./components/Agences.vue').default, name: 'agences'},
-        {path: '/contact-prenons-un-cafe', component: require('./components/FormulaireContact.vue').default, name: 'contact', props: true},
-        {path: '/ouverture-compte-professionnel', component: require('./components/FormulaireOuvertureComptePro.vue').default, name: 'ouverture-compte', props: true},
-        {path: '/conditions-generales-utilisation', component: require('./components/ConditionsGeneralesUtilisation.vue').default, name: 'cgu'},
-        {path: '/conditions-generales-ventes-professionnels', component: require('./components/ConditionsGeneralesVentesProfessionnels.vue').default, name: 'cgv-professionnels'},
-        {path: '/conditions-generales-ventes-consommateurs', component: require('./components/ConditionsGeneralesVentesConsommateurs.vue').default, name: 'cgv-consommateurs'},
-        {path: '/actualites/:urlSEO', component: require('./components/Article.vue').default, name: 'article', props: true},
-        {path: '/nos-produits', component: require('./components/Catalogue.vue').default, name: 'catalogue', props: true},
-        {path: '/nos-produits/:urlProduct', component: require('./components/Produit.vue').default, name: 'produit', props: true},
-        {path: '/nos-marques', component: require('./components/NosMarques.vue').default, name: 'nos-marques'},
-        {path: '/nos-marques/:urlBrand', component: require('./components/Marque.vue').default, name: 'marque', props: true},
-        {path: '/nos-marques/:urlBrand/:urlProduct', component: require('./components/ProduitFromMarque.vue').default, name: 'produitMarque', props: true},
-        {path: '/nous-rejoindre', component: require('./components/Recrutement.vue').default, name: 'recrutement', props: true},
+        {path: '/', component: () => import(/* webpackChunkName: "HomePage" */ './components/HomePage.vue'), name: 'home'},
+        {path: '/le-groupe', component: () => import(/* webpackChunkName: "Groupe" */ './components/Groupe.vue'), name: 'le-groupe'},
+        {path: '/actualites', component: () => import(/* webpackChunkName: "Actualite" */ './components/Actualite.vue'), name: 'actualite'},
+        {path: '/agences', component: () => import(/* webpackChunkName: "Agences" */ './components/Agences.vue'), name: 'agences'},
+        {path: '/contact-prenons-un-cafe', component: () => import(/* webpackChunkName: "FormulaireContact" */ './components/FormulaireContact.vue'), name: 'contact', props: true},
+        {path: '/ouverture-compte-professionnel', component: () => import(/* webpackChunkName: "FormulaireOuvertureComptePro" */ './components/FormulaireOuvertureComptePro.vue'), name: 'ouverture-compte', props: true},
+        {path: '/conditions-generales-utilisation', component: () => import(/* webpackChunkName: "ConditionsGeneralesUtilisation" */ './components/ConditionsGeneralesUtilisation.vue'), name: 'cgu'},
+        {path: '/conditions-generales-ventes-professionnels', component: () => import(/* webpackChunkName: "ConditionsGeneralesVentesProfessionnels" */ './components/ConditionsGeneralesVentesProfessionnels.vue'), name: 'cgv-professionnels'},
+        {path: '/conditions-generales-ventes-consommateurs', component: () => import(/* webpackChunkName: "ConditionsGeneralesVentesConsommateurs" */ './components/ConditionsGeneralesVentesConsommateurs.vue'), name: 'cgv-consommateurs'},
+        {path: '/actualites/:urlSEO', component: () => import(/* webpackChunkName: "Article" */ './components/Article.vue'), name: 'article', props: true, meta: {lists: ['content/articlesList']}},
+        {path: '/nos-produits', component: () => import(/* webpackChunkName: "Catalogue" */ './components/Catalogue.vue'), name: 'catalogue', props: true},
+        {path: '/nos-produits/:urlProduct', component: () => import(/* webpackChunkName: "Produit" */ './components/Produit.vue'), name: 'produit', props: true, meta: {lists: products}},
+        {path: '/nos-marques', component: () => import(/* webpackChunkName: "NosMarques" */ './components/NosMarques.vue'), name: 'nos-marques'},
+        {path: '/nos-marques/:urlBrand', component: () => import(/* webpackChunkName: "Marque" */ './components/Marque.vue'), name: 'marque', props: true, meta: {lists: products}},
+        {path: '/nos-marques/:urlBrand/:urlProduct', component: () => import(/* webpackChunkName: "ProduitFromMarque" */ './components/ProduitFromMarque.vue'), name: 'produitMarque', props: true, meta: {lists: products}},
+        {path: '/nous-rejoindre', component: () => import(/* webpackChunkName: "Recrutement" */ './components/Recrutement.vue'), name: 'recrutement', props: true},
         {path: '/shop'},
         {path: '*', redirect: '/'},
     ],
 });
+router.beforeEach((to, from, next) => {
+    Promise.all((to.meta.lists || []).map(loadList)).finally(() => next())
+})
 
 import VueMatomo from 'vue-matomo'
 

@@ -16,7 +16,7 @@ class PostController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images = Picture::all();
+        $images = Picture::forPicker(['post-articles'])->get();
         $directories = ImportFolders::names();
         $postAdd = Post::draft();
 
@@ -42,9 +42,9 @@ class PostController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images = Picture::all();
-        $directories = ImportFolders::names();
         $editPost = Post::findOrFail($id);
+        $images = Picture::forPicker(['post-articles'], $editPost->only(['img']))->get();
+        $directories = ImportFolders::names();
 
         return view('contents.posts.editPost', compact('editPost', 'directories', 'images'));
     }

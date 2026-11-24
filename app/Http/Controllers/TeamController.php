@@ -16,7 +16,7 @@ class TeamController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images = Picture::all();
+        $images = Picture::forPicker(['teams'])->get();
         $directories = ImportFolders::names();
 
         return view('contents.team.addTeam', compact('directories', 'images'));
@@ -42,9 +42,9 @@ class TeamController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images = Picture::all();
-        $directories = ImportFolders::names();
         $editTeam = Team::findOrFail($id);
+        $images = Picture::forPicker(['teams'], $editTeam->only(['img']))->get();
+        $directories = ImportFolders::names();
 
         return view('contents.team.editTeam', compact('editTeam', 'directories', 'images'));
     }

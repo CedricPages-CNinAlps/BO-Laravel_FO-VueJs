@@ -16,7 +16,7 @@ class BrandController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Picture::all();
+        $images      = Picture::forPicker(['brands'])->get();
         $directories = ImportFolders::names();
 
         return view('contents.brand.addBrand', compact('directories', 'images'));
@@ -41,9 +41,9 @@ class BrandController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images      = Picture::all();
-        $directories = ImportFolders::names();
         $editBrand = Brand::findOrFail($id);
+        $images      = Picture::forPicker(['brands'], $editBrand->only(['src']))->get();
+        $directories = ImportFolders::names();
 
         return view('contents.brand.editBrand', compact('editBrand', 'directories', 'images'));
     }

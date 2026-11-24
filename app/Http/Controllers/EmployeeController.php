@@ -42,7 +42,7 @@ class EmployeeController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Picture::all();
+        $images      = Picture::forPicker(['employees'])->get();
         $directories = ImportFolders::names();
         $teams       = Team::all();
 
@@ -52,9 +52,9 @@ class EmployeeController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images       = Picture::all();
-        $directories = ImportFolders::names();
         $editEmployee = Employee::findOrFail($id);
+        $images       = Picture::forPicker(['employees'], $editEmployee->only(['img']))->get();
+        $directories = ImportFolders::names();
         $teams        = Team::all();
 
         return view('contents.employee.editEmployee', compact('editEmployee', 'teams', 'directories', 'images'));

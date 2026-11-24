@@ -14,7 +14,7 @@ class ActivityController extends Controller
     public function create()
     {
 //        $activityAdd = Activity::draft();
-        $images = Picture::all();
+        $images = Picture::forPicker(['activities', 'other'])->get();
         $directories = ImportFolders::names();
 
 //        return view('contents.activity.addActivity', compact('activityAdd', 'images', 'directories'));
@@ -34,7 +34,7 @@ class ActivityController extends Controller
     public function edit($id)
     {
         $editActivity = Activity::findOrFail($id);
-        $images = Picture::all();
+        $images = Picture::forPicker(['activities', 'other'], $editActivity->only(['img', 'homeImg']))->get();
         $directories = ImportFolders::names();
 
         return view('contents.activity.editActivity', compact('editActivity', 'images', 'directories'));

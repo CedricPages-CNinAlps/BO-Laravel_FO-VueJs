@@ -13,7 +13,7 @@ class PillarController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images = Picture::all();
+        $images = Picture::forPicker(['pillars', 'other'])->get();
         $directories = ImportFolders::names();
 
         return view('contents.pillar.addPillar', compact('images', 'directories'));
@@ -32,7 +32,7 @@ class PillarController extends Controller
     public function edit($id)
     {
         $editPillar = Pillar::findOrFail($id);
-        $images = Picture::all();
+        $images = Picture::forPicker(['pillars', 'other'], $editPillar->only(['img']))->get();
         $directories = ImportFolders::names();
 
         return view('contents.pillar.editPillar', compact('editPillar', 'images', 'directories'));

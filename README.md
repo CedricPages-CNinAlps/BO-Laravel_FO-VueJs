@@ -2,7 +2,7 @@
 
 Site public du Groupe MO (agences CMO Grenoble, DMO Chambéry, EMO Nord Isère) et son back-office de gestion des contenus.
 
-- **Site public** : application Vue 2 + Vuetify (`resources/js/front.js`, composant racine `Front.vue`), qui lit ses données dans `/data/*List`.
+- **Site public** : application Vue 2 + Vuetify (`resources/js/front.js`, composant racine `Front.vue`), qui lit ses données dans `/data/*List`, chacune chargée à sa première lecture (`resources/js/stores/lazyList.js`). Chaque page est un fichier JS à part (`public/js/chunks/`).
 - **Back-office** : Laravel 8 + Blade + Bootstrap/Tailwind, sous `/bo-groupe-mo` (connexion obligatoire, droits par rôle).
 - **Base** : MySQL.
 
@@ -35,7 +35,7 @@ Le site public est fermé (connexion obligatoire) partout sauf en production : v
 
 ## À savoir
 
-- **Fichiers compilés non versionnés** : `public/js/front.js`, `public/js/backoffice.js`, `public/css/app.css`, `public/mix-manifest.json` et les `*.map` sont produits par `yarn dev` / `yarn prod`. Après un `git clone`, ou après être passé par une branche ancienne qui les versionnait, il faut recompiler.
+- **Fichiers compilés non versionnés** : `public/js/front.js`, `public/js/chunks/`, `public/js/backoffice.js`, `public/css/app.css`, `public/mix-manifest.json` et les `*.map` sont produits par `yarn dev` / `yarn prod`. Après un `git clone`, ou après être passé par une branche ancienne qui les versionnait, il faut recompiler.
 - **`public/js/editor.js` est écrit à la main** (configuration TinyMCE du BO) : il n'est pas compilé et reste versionné. Ce n'est pas une copie de `resources/js/editor.js`.
 - **Gestionnaire JS : Yarn** (`yarn.lock`). Ne pas utiliser `npm install`, qui créerait un `package-lock.json` concurrent.
 - **Secrets hors dépôt** : `.env`, `structure-robots/.env.*` et `database/seeders/data/users.csv` ne sont pas versionnés. Les garder ailleurs que dans le dépôt.

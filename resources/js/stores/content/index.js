@@ -1,13 +1,9 @@
 import state from './state'
-import mutations from './mutations'
-import getters from './getter'
-import actions from './actions'
+import {lazyGetters, SET_LIST} from '../lazyList'
 
 export default {
     state,
-    mutations,
-    actions,
-    getters,
-    strict: true,
+    mutations: {SET_LIST},
+    getters: lazyGetters('content', Object.keys(state)),
     namespaced: true,
 }

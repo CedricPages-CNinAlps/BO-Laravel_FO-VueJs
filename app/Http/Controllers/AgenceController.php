@@ -13,7 +13,7 @@ class AgenceController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Picture::all();
+        $images      = Picture::forPicker(['agencies', 'logos'])->get();
         $directories = ImportFolders::names();
 
         return view('contents.agence.addAgence', compact('directories', 'images'));
@@ -31,9 +31,9 @@ class AgenceController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images      = Picture::all();
-        $directories = ImportFolders::names();
         $editAgence  = Agence::findOrFail($id);
+        $images      = Picture::forPicker(['agencies', 'logos'], $editAgence->only(['logo']))->get();
+        $directories = ImportFolders::names();
 
         return view('contents.agence.editAgence', compact('editAgence', 'directories', 'images'));
     }

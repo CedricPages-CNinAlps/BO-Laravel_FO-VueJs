@@ -55,6 +55,8 @@ mix.copy('resources/images', 'public/images')
     .copy('resources/videos', 'public/videos')
 
 // Front-end
+// P4 : les pages chargées à la demande (import() dans front.js) vont dans public/js/chunks/.
+mix.webpackConfig({output: {chunkFilename: 'js/chunks/[name].js?id=[chunkhash]'}})
 // mix.vue({ version: 2 }).js('resources/js/app.js', 'public/js')
 mix.vue({ version: 2 }).js('resources/js/front.js', 'public/js'); // site public (D3 : était admin.js)
 

@@ -14,7 +14,7 @@ class FooterLogoController extends Controller
     // Méthode pour appeler la page d'ajout
     public function create()
     {
-        $images      = Picture::all();
+        $images      = Picture::forPicker(['logos'])->get();
         $directories = ImportFolders::names();
         $footers     = Footer::all();
 
@@ -33,9 +33,9 @@ class FooterLogoController extends Controller
     // Méthode pour appeler la page d'édition
     public function edit($id)
     {
-        $images         = Picture::all();
-        $directories = ImportFolders::names();
         $editFooterLogo = FooterLogo::findOrFail($id);
+        $images         = Picture::forPicker(['logos'], $editFooterLogo->only(['srcLogo']))->get();
+        $directories = ImportFolders::names();
         $footers        = Footer::all();
 
         return view('contents.footer.editFooterLogo', ['editFooterLogo' => $editFooterLogo, 'footers' => $footers, 'directories' => $directories, 'images' => $images]);
