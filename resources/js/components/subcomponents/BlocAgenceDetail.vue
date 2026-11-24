@@ -2,15 +2,15 @@
     <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="agency-bloc-detail" elevation="8"
             :id="agencyName">
         <span v-if="agencyAddress !== ''">
-        <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}" itemprop="contactPoint">
-            <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
-                   itemprop="logo"></v-img>
+        <router-link class="detail" :to="{name: 'contact',state: {agenc: agencyName}}" itemprop="contactPoint">
+            <v-img class="text-white align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
+                   itemprop="logo" cover></v-img>
         </router-link>
             </span>
         <span v-else>
         <a class="detail" itemprop="contactPoint" href="https://shop.groupe-mo.fr" target="_blank">
-            <v-img class="white--text align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
-                   itemprop="logo"></v-img>
+            <v-img class="text-white align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
+                   itemprop="logo" cover></v-img>
         </a>
             </span>
 
@@ -32,7 +32,7 @@
         <!--        <v-divider></v-divider>-->
 
         <div class="hors-shop" v-if="agencyAddress !== ''">
-            <v-card-text class="body-1 grey--text text--darken-1 agency-detail" itemprop="address" itemscope
+            <v-card-text class="text-body-1 text-grey-darken-1 agency-detail" itemprop="address" itemscope
                          itemtype="https://schema.org/PostalAddress">
                 <span itemprop="streetAddress">{{ agencyAddress }}</span>
                 <span itemprop="postalCode">{{ agencyZip }}</span>
@@ -46,7 +46,7 @@
 
             <v-divider></v-divider>
 
-            <v-card-text class="body-1 grey--text text--darken-1">
+            <v-card-text class="text-body-1 text-grey-darken-1">
                 <h4 class="agency-hours">Horaires d'ouverture :</h4>
                 <time itemprop="openingHours" :datetime="'Mo-Th '+agencyHoursWeek">Lundi au jeudi : {{
                         agencyHoursWeek
@@ -67,10 +67,10 @@
             </v-card-text>
 
             <v-card-actions class="button-contact" itemprop="contactPoint">
-                <router-link class="detail" :to="{name: 'contact',params: {agenc: agencyName}}"
-                             @click.native="$scrollToTop">
+                <router-link class="detail" :to="{name: 'contact',state: {agenc: agencyName}}"
+                             @click="$scrollToTop">
                     <v-btn class="btn-contact" color="#079e39"
-                           text rounded elevation="1"
+                           variant="text" rounded elevation="1"
                     >Nous contacter
                     </v-btn>
                 </router-link>
@@ -79,17 +79,17 @@
             <div class="likeSocialsMedias">
                 <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-mo" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309080136.svg"
-                           :alt="'Aimez '+ agencyName +' sur LinkedIn'"></v-img>
+                           :alt="'Aimez '+ agencyName +' sur LinkedIn'" cover></v-img>
                 </a>
                 <a class="likeInstagram" href="https://www.instagram.com/groupe_mo" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309112252.svg"
-                           :alt="'Aimez '+ agencyName +' sur Instagram'"></v-img>
+                           :alt="'Aimez '+ agencyName +' sur Instagram'" cover></v-img>
                 </a>
 
                 <div v-if="agencyName === 'CMO'">
                     <a class="likeFaceBook" href="https://www.facebook.com/cmo38" target="_blank">
                         <v-img height="50" width="50" src="/images/import/networks/20220620153256.svg"
-                               :alt="'Aimez '+ agencyName +' sur Facebook'"></v-img>
+                               :alt="'Aimez '+ agencyName +' sur Facebook'" cover></v-img>
                     </a>
                 </div>
 
@@ -97,7 +97,7 @@
                     <a class="likeFaceBook" href="https://www.facebook.com/DistributionMaterielOutillage73"
                        target="_blank">
                         <v-img height="50" width="50" src="/images/import/networks/20220620153318.svg"
-                               :alt="'Aimez '+ agencyName +' sur Facebook'"></v-img>
+                               :alt="'Aimez '+ agencyName +' sur Facebook'" cover></v-img>
                     </a>
                 </div>
             </div>
@@ -112,7 +112,7 @@
 
             <v-divider></v-divider>
 
-            <v-card-text class="body-1 grey--text text--darken-1">
+            <v-card-text class="text-body-1 text-grey-darken-1">
                 <h4 class="agency-hours">Horaires d'ouverture :</h4>
                 <time itemprop="openingHours" datetime="Mo-Su">Lundi au dimanche : 24H/24, 7J/7</time>
             </v-card-text>
@@ -120,7 +120,7 @@
             <v-card-actions class="button-contact button-shop">
                 <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr">
                     <v-btn class="btn-contact" color="#079e39"
-                           text rounded elevation="1" target="_blank"
+                           variant="text" rounded elevation="1" target="_blank"
                     >Commander sur le MO Shop
                     </v-btn>
                 </a>
@@ -129,11 +129,11 @@
             <div class="likeSocialsMedias">
                 <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-mo" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309080136.svg"
-                           :alt="'Aimez '+ agencyName +' sur LinkedIn'"></v-img>
+                           :alt="'Aimez '+ agencyName +' sur LinkedIn'" cover></v-img>
                 </a>
                 <a class="likeInstagram" href="https://www.instagram.com/groupe_mo" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309112252.svg"
-                           :alt="'Aimez '+ agencyName +' sur Instagram'"></v-img>
+                           :alt="'Aimez '+ agencyName +' sur Instagram'" cover></v-img>
                 </a>
             </div>
         </div>

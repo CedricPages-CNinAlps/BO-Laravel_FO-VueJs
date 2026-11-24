@@ -1,9 +1,8 @@
 <template>
     <div class="jumbotron">
         <Jumbotron
-            v-for="jumbotron in jumbotronsList"
+            v-for="jumbotron in jumbotronsList.filter(jumbotron => jumbotron.header_onglets_id === idPage)"
             :key="jumbotron.id"
-            v-if="jumbotron.header_onglets_id === idPage"
             :img="jumbotron.img"
             :alt="jumbotron.alt"
             :title="jumbotron.title"

@@ -5,10 +5,10 @@
         <SectionContent :idPage="idPage" position="top"/>
         <router-link class="buttonRecrutment" :to="{
                     name: 'contact',
-                    params: {
+                    state: {
                         serv: 'Recrutement',
                         subj: 'Candidature spontanée',
-                    },}" @click.native="$scrollToTop">
+                    },}" @click="$scrollToTop">
             <v-btn
                 color="#079e39" style="color: white !important;">
                 Candidature spontanée

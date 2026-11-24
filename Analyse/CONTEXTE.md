@@ -11,7 +11,7 @@
 |---|---|---|---|
 | Back | Laravel | 13.43 *(Refonte-Laravel13, 2026-11-24 ; avant : 8.83.27)* | Maintenu |
 | Runtime | PHP | ≥ 8.3 (prod), 8.5 en local, image Docker 8.3-fpm | Maintenu |
-| Front public | Vue 2 + Vue Router 3 + Vuex 3 + Vuetify 2 | 2.7.16 | Fin de support (déc. 2023) |
+| Front public | Vue 3 + Vue Router 4 + Vuex 4 + Vuetify 3 *(Refonte-Vue3, 2026-11-24 ; avant : Vue 2.7, Vuetify 2)* | 3.5 / 3.13 | Maintenu |
 | Back-office | Blade + Tailwind 3 + Alpine 3 (Breeze) | - | OK |
 | Build | Vite 7 + laravel-vite-plugin 2 *(Refonte-Vite ; avant : Laravel Mix 6 / Webpack 5)* | 7.3 | Maintenu |
 | BDD | MySQL (Docker) | - | - |

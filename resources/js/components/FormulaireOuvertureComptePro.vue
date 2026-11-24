@@ -5,13 +5,13 @@
         <v-container>
             <SectionContent :idPage="idPage" position="top"/>
 
-            <v-form @submit.prevent="submit" class="form-contact" lazy-validation ref="form" v-model="valid"
+            <v-form @submit.prevent="submit" class="form-contact" ref="form" v-model="valid"
                     enctype='multipart/form-data'>
                 <!-- Honeypot : invisible pour les visiteurs, rempli par les robots -->
                 <input type="text" name="website" v-model="fields.website" tabindex="-1" autocomplete="off"
                        aria-hidden="true" style="position: absolute; left: -9999px;">
 
-                <p class="display-1 sous-titre">Completer vos informations</p>
+                <p class="text-h4 sous-titre">Completer vos informations</p>
 
                 <div class="form-group" itemprop="name">
                     <label for="company"><strong><i>Société</i></strong></label>
@@ -20,15 +20,15 @@
                         name="company"
                         id="company"
                         v-model="fields.company"
-                        :counter="100"
+                        persistent-counter :counter="100"
                         maxlength="100"
                         :rules="companyRules"
                         clearable
                         required
-                        solo
+                        variant="solo"
                         color="green darken-3"
                     />
-                    <div v-if="errors && errors.company" class="red--text">{{ errors.company[0] }}</div>
+                    <div v-if="errors && errors.company" class="text-red">{{ errors.company[0] }}</div>
                 </div>
 
                 <v-row>
@@ -36,9 +36,9 @@
                         <div class="form-group">
                             <label for="gender"><strong><i>Mme./M.</i></strong></label>
                             <v-autocomplete name="gender" id="gender" v-model="fields.gender" :items="gender"
-                                            :rules="selectRules" clearable required solo
+                                            :rules="selectRules" clearable required variant="solo"
                                             color="green darken-3"></v-autocomplete>
-                            <div v-if="errors && errors.gender" class="red--text">{{ errors.gender[0] }}</div>
+                            <div v-if="errors && errors.gender" class="text-red">{{ errors.gender[0] }}</div>
                         </div>
                     </v-col>
 
@@ -50,15 +50,15 @@
                                 name="firstname"
                                 id="firstname"
                                 v-model="fields.firstname"
-                                :counter="50"
+                                persistent-counter :counter="50"
                                 maxlength="50"
                                 :rules="nameRules"
                                 clearable
                                 required
-                                solo
+                                variant="solo"
                                 color="green darken-3"
                             />
-                            <div v-if="errors && errors.firstname" class="red--text">{{ errors.firstname[0] }}</div>
+                            <div v-if="errors && errors.firstname" class="text-red">{{ errors.firstname[0] }}</div>
                         </div>
                     </v-col>
                     <v-col cols="12" md="5">
@@ -69,23 +69,23 @@
                                 name="lastname"
                                 id="lastname"
                                 v-model="fields.lastname"
-                                :counter="50"
+                                persistent-counter :counter="50"
                                 maxlength="50"
                                 :rules="nameRules"
                                 clearable
                                 required
-                                solo
+                                variant="solo"
                                 color="green darken-3"
                             />
-                            <div v-if="errors && errors.lastname" class="red--text">{{ errors.lastname[0] }}</div>
+                            <div v-if="errors && errors.lastname" class="text-red">{{ errors.lastname[0] }}</div>
                         </div>
                     </v-col>
                     <v-col cols="12" md="8">
                         <div class="form-group">
                             <label for="email"><strong><i>E-mail</i></strong></label>
                             <v-text-field type="email" name="email" id="email" v-model="fields.email"
-                                          :rules="emailRules" clearable required solo/>
-                            <div v-if="errors && errors.email" class="red--text">{{ errors.email[0] }}</div>
+                                          :rules="emailRules" clearable required variant="solo"/>
+                            <div v-if="errors && errors.email" class="text-red">{{ errors.email[0] }}</div>
                         </div>
                     </v-col>
                     <v-col cols="12" md="4">
@@ -97,23 +97,23 @@
                                 id="mobilePhone"
                                 v-model="fields.mobilePhone"
                                 :rules="phoneRules"
-                                :counter="20"
+                                persistent-counter :counter="20"
                                 maxlength="20"
                                 clearable
                                 required
-                                solo
+                                variant="solo"
                                 color="green darken-3"
                             />
-                            <div v-if="errors && errors.mobilePhone" class="red--text">{{ errors.mobilePhone[0] }}</div>
+                            <div v-if="errors && errors.mobilePhone" class="text-red">{{ errors.mobilePhone[0] }}</div>
                         </div>
                     </v-col>
                     <v-col cols="12" md="4">
                         <div class="form-group">
                             <label for="agences"><strong><i>Qu'elle agence voulez-vous contacter ?</i></strong></label>
                             <v-autocomplete name="agences" id="agences" v-model="fields.agences" :items="agences"
-                                            :rules="selectRules" :value="autocompleteAgency()" clearable required solo
+                                            :rules="selectRules" clearable required variant="solo"
                                             color="green darken-3"></v-autocomplete>
-                            <div v-if="errors && errors.agences" class="red--text">{{ errors.agences[0] }}</div>
+                            <div v-if="errors && errors.agences" class="text-red">{{ errors.agences[0] }}</div>
                         </div>
                     </v-col>
                     <div v-show="fields.agences != null">
@@ -122,12 +122,11 @@
                                 <label for="service"><strong><i>Quel service ?</i></strong></label>
                                 <v-autocomplete name="service" id="service"
                                                 v-model="fields.service" :items="selectServices()"
-                                                :value="autocompleteService()"
                                                 required
-                                                solo
+                                                variant="solo"
                                                 color="green darken-3"
                                 ></v-autocomplete>
-                                <div v-if="errors && errors.service" class="red--text">{{ errors.service[0] }}</div>
+                                <div v-if="errors && errors.service" class="text-red">{{ errors.service[0] }}</div>
                             </div>
                         </v-col>
                         <v-col cols="12" md="12" hidden="hidden">
@@ -135,18 +134,17 @@
                                 <label for="affirmation"><strong><i>Vous êtes intéressé par ...</i></strong></label>
                                 <v-autocomplete name="affirmation" id="affirmation"
                                                 v-model="fields.affirmation" :items="selectAffirmations()"
-                                                :value="autocompleteAffirm()"
                                                 required
-                                                solo
+                                                variant="solo"
                                                 color="green darken-3"
                                 ></v-autocomplete>
-                                <div v-if="errors && errors.affirmation" class="red--text">{{ errors.affirmation[0] }}
+                                <div v-if="errors && errors.affirmation" class="text-red">{{ errors.affirmation[0] }}
                                 </div>
                             </div>
                         </v-col>
                         <br>
                         <p><strong>Avant de poursuivre le formulaire, téléchargé le document suivant :</strong>
-                            <v-btn color="light"
+                            <v-btn color="grey-lighten-4"
                                    class="navigation"
                                    href="/Ouverture-Compte/CMO-Demande-Ouverture-Compte.pdf"
                                    target="_blank"
@@ -155,13 +153,13 @@
                                 <v-icon
                                     color="#079e39"
                                     class="pr-5"
-                                    large
+                                    size="36"
                                 >
                                     mdi-file-document
                                 </v-icon>
                                 Demande d'ouverture de compte CMO
                             </v-btn>
-                            <v-btn color="light"
+                            <v-btn color="grey-lighten-4"
                                    class="navigation"
                                    href="/Ouverture-Compte/DMO-Demande-Ouverture-Compte.pdf"
                                    target="_blank"
@@ -170,7 +168,7 @@
                                 <v-icon
                                     color="#079e39"
                                     class="pr-5"
-                                    large
+                                    size="36"
                                 >
                                     mdi-file-document
                                 </v-icon>
@@ -196,7 +194,7 @@
                             <input type="file" name="filename" id="inputFileUpload"
                                    v-on:change="onFileChange"/>
                             <p class="text-success" v-if="filename !== null">{{ fileselected }}</p>
-                            <div v-if="errors && errors.filename" class="red--text">{{ errors.filename[0] }}</div>
+                            <div v-if="errors && errors.filename" class="text-red">{{ errors.filename[0] }}</div>
                         </div>
                         <br>
                         <div class="form-group">
@@ -207,15 +205,14 @@
                                 name="message"
                                 rows="5"
                                 v-model="fields.message"
-                                :value="autocompleteMessage()"
-                                :counter="4000"
+                                persistent-counter :counter="4000"
                                 maxlength="4000"
                                 clearable
                                 required
-                                solo
+                                variant="solo"
                             >
                             </v-textarea>
-                            <div v-if="errors && errors.message" class="red--text">{{ errors.message[0] }}</div>
+                            <div v-if="errors && errors.message" class="text-red">{{ errors.message[0] }}</div>
                         </div>
                     </div>
                 </v-row>
@@ -261,11 +258,11 @@
                     <!--                    </div>-->
                 </div>
 
-                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" dismissible prominent
+                <v-alert v-if="success && successUpload === ''" class="ma-10" color="green" closable prominent
                          type="info"> Le message a été
                     envoyé au destinataire, vous recevrez un accusé de réception sur votre messagerie, vérifier vos spams.
                 </v-alert>
-                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" dismissible prominent
+                <v-alert v-else-if="success && successUpload !== ''" class="ma-10" color="green" closable prominent
                          type="info">
                     {{ successUpload }}. Le message a été envoyé au destinataire, vous recevrez un accusé de réception sur votre
                     messagerie, vérifier vos spams.
@@ -298,6 +295,8 @@ export default {
     mixins: [FormMixin],
     data() {
         return {
+            // Router 4 : valeurs de pré-remplissage passées par le lien dans history.state (ex-$route.params)
+            routeParams: {...(window.history.state ?? {})},
             preprod: import.meta.env.MIX_APP_URL,
             serviceWeb: import.meta.env.MIX_WEB,
             action: '/submit',
@@ -351,11 +350,11 @@ export default {
             this.file = null
             this.filename = null
             this.fileselected = null
-            this.$route.params.agenc = null
-            this.$route.params.serv = null
-            this.$route.params.obj = null
-            this.$route.params.subj = null
-            this.$route.params.msg = null
+            this.routeParams.agenc = null
+            this.routeParams.serv = null
+            this.routeParams.obj = null
+            this.routeParams.subj = null
+            this.routeParams.msg = null
             this.$refs.form.reset()
         },
         selectServices() {
@@ -365,7 +364,7 @@ export default {
             return this.fields.affirmation = "Demande d'ouverture de compte"
         },
         autocompleteAgency() {
-            if (this.$route.params.agenc != null) {
+            if (this.routeParams.agenc != null) {
                 if (this.agenc === 'Agence CMO') {
                     return this.fields.agences = import.meta.env.MIX_GRENOBLE
                 } else if (this.agenc === 'Agence DMO') {
@@ -382,20 +381,20 @@ export default {
             return this.fields.affirmation === "Demande d'ouverture de compte"
         },
         autocompleteMessage() {
-            return this.$route.params.msg != null ? this.fields.message = this.msg : this.fields.message
+            return this.routeParams.msg != null ? this.fields.message = this.msg : this.fields.message
         },
         autocompleteSubject() {
-            return this.$route.params.subj != null ? this.fields.subject = this.subj : this.fields.subject
+            return this.routeParams.subj != null ? this.fields.subject = this.subj : this.fields.subject
         }
     },
     created() {
-        this.agenc = this.$route.params.agenc
+        this.agenc = this.routeParams.agenc
         this.serv = "Administration"
-        // this.serv = this.$route.params.serv
+        // this.serv = this.routeParams.serv
         this.obj = "Demande d'ouverture de compte"
-        // this.obj = this.$route.params.obj
-        this.subj = this.$route.params.subj
-        this.msg = this.$route.params.msg
+        // this.obj = this.routeParams.obj
+        this.subj = this.routeParams.subj
+        this.msg = this.routeParams.msg
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - Nous contacter'
         } else {
@@ -406,6 +405,10 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter CMO, Contacter DMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000')
         window.scrollTo(0, document.getElementById('#contact'))
+        // Pré-remplissage depuis le lien d'origine, une seule fois (avant Vue 3 : :value="autocomplete…()" à chaque rendu)
+        this.autocompleteAgency()
+        this.autocompleteMessage()
+        this.autocompleteSubject()
     }
 }
 </script>

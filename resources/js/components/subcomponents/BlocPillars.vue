@@ -4,7 +4,7 @@
             class="mx-auto card-global"
             elevation="8"
         >
-            <v-img contain class="white--text align-end" max-height="200px"
+            <v-img class="text-white align-end" max-height="200px"
                    :src="pillar.img"
                    :alt="pillar.alt"
             ></v-img>
@@ -16,7 +16,7 @@
             </v-card-title>
             <v-card-actions>
                 <v-btn
-                    text rounded
+                    variant="text" rounded
                     v-if="reveal === false"
                     color="#079e39"
                     @click="reveal = true"
@@ -26,7 +26,7 @@
                 </v-btn>
                 <v-btn
                     v-else
-                    text rounded
+                    variant="text" rounded
                     color="#079e39"
                     @click="reveal = false"
                     elevation="1"
@@ -45,7 +45,7 @@
                 <v-card-text class="pb-0" v-safe-html="pillar.description"></v-card-text>
                 <v-card-actions style="justify-content: center">
                     <v-btn
-                        text rounded
+                        variant="text" rounded
                         color="#079e39"
                         @click="reveal = false"
                         elevation="1"

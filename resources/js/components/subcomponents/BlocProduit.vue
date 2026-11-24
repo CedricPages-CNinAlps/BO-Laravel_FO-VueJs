@@ -1,16 +1,16 @@
 <template>
-    <v-hover v-slot="{ hover }">
-        <v-card class="product-bloc my-6" width="374" height="720" elevation="8" itemscope
+    <v-hover v-slot="{ isHovering: hover, props: hoverProps }">
+        <v-card v-bind="hoverProps" class="product-bloc my-6" width="374" height="720" elevation="8" itemscope
                 itemtype="https://schema.org/Product">
             <span itemprop="offers" itemtype="https://schema.org/Offer" itemscope></span>
-            <v-img itemprop="image" class="px-3" center contain height="250" :src="product.src"
+            <v-img itemprop="image" class="px-3" center height="250" :src="product.src"
                    :alt="product.alt"></v-img>
             <span itemprop="brand" itemscope itemtype="https://schema.org/Brand">
                 <div v-for="brand in brandsList"
                      :key="brand.id">
                 <v-img itemprop="logo" class="my-6"
                        v-if="brand.name === product.brand && brand.src !== null"
-                       center contain height="75" :src="brand.src" :alt="'Logo marque ' + brand.alt"
+                       center height="75" :src="brand.src" :alt="'Logo marque ' + brand.alt"
                        style="width: 150px">
                     <span itemprop="name" hidden>{{ product.brand }}</span>
                 </v-img>
@@ -21,16 +21,16 @@
             <v-card-title class="title-product">
 <!--                <h3 v-safe-html="product.name"></h3>-->
 <!--                <h3 v-safe-html="product.name | truncate(50, ' ...')"></h3>-->
-                <h3 itemprop="name">{{ product.name | truncate(50, ' ...') }}</h3>
+                <h3 itemprop="name">{{ truncate(product.name, 50, ' ...') }}</h3>
             </v-card-title>
             <v-row v-show="product.rating !== null" align="center" class="mx-0 rating" style="max-width: 344px !important;">
-                <v-rating align="center" class="rating" :value="product.rating" color="#FFD51A"
-                          background-color="#FFD51A" dense
+                <v-rating align="center" class="rating" :model-value="product.rating" active-color="#FFD51A"
+                          color="#FFD51A" density="compact"
                           half-increments readonly size="20"></v-rating>
             </v-row>
             <!--            <v-card-text class="description scroller" id="style" v-safe-html="product.description">-->
             <v-card-text itemprop="description" class="description scroller" id="style">
-                {{ description | truncate(320, '  ... En savoir plus') }}
+                {{ truncate(description, 320, '  ... En savoir plus') }}
 
                 <!--                                <v-row align="center" class="mx-0 rating" style="max-width: 344px !important;">-->
                 <!--                                    <v-rating align="center" class="rating" v-show="product.rating !== null"  :value="product.rating" color="#FED332" background-color="#F04923" dense-->
@@ -44,15 +44,15 @@
             <v-fade-transition>
                 <!--                <router-link-->
                 <!--                    itemprop="potentialAction"-->
-                <!--                    @click.native="$scrollToTop"-->
+                <!--                    @click="$scrollToTop"-->
                 <router-link
                     itemprop="potentialAction"
                     class="detail"
-                    :to="{name: 'produit',params: {id: product.id,urlProduct: product.urlProduct},}">
+                    :to="{name: 'produit',params: {urlProduct: product.urlProduct},}">
                     <v-overlay
                         v-if="hover"
-                        absolute
-                        color="#036358"
+                        contained :model-value="true" persistent class="align-center justify-center"
+                        scrim="#036358" opacity="0.46"
                     >
                         <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
                     </v-overlay>
@@ -91,8 +91,6 @@ export default {
             tempDivElement.innerHTML = html
             return tempDivElement.textContent || tempDivElement.innerText || ""
         },
-    },
-    filters: {
         truncate: function (text, length, suffix) {
             if (text.length > length) {
                 return text.substring(0, length) + suffix;
@@ -100,7 +98,7 @@ export default {
                 return text;
             }
         },
-    }
+    },
 }
 </script>
 

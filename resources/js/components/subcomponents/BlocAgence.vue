@@ -1,35 +1,35 @@
 <template>
-    <v-hover v-slot="{ hover }">
-        <v-card v-if="agencyName !== 'MO Shop'" itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
-            <v-img class="white--text align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img>
+    <v-hover v-slot="{ isHovering: hover, props: hoverProps }">
+        <v-card v-bind="hoverProps" v-if="agencyName !== 'MO Shop'" itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
+            <v-img class="text-white align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo" cover></v-img>
             <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
             </v-card-title>
-            <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="body-1 grey--text text--darken-1 text-center"><span
+            <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="text-body-1 text-grey-darken-1 text-center"><span
                 itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
             <v-fade-transition>
                 <router-link class="detail" to="/agences" itemprop="url" @click="$jump(agencyName)">
                     <v-overlay
                         v-if="hover"
-                        absolute
-                        color="#036358"
+                        contained :model-value="true" persistent class="align-center justify-center"
+                        scrim="#036358" opacity="0.46"
                     >
                         <v-btn color="#079e39">Voir plus</v-btn>
                     </v-overlay>
                 </router-link>
             </v-fade-transition>
         </v-card>
-        <v-card v-else itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
-            <v-img class="white--text align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo"></v-img>
+        <v-card v-bind="hoverProps" v-else itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
+            <v-img class="text-white align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo" cover></v-img>
             <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
             </v-card-title>
-            <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="body-1 grey--text text--darken-1 text-center"><span
+            <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="text-body-1 text-grey-darken-1 text-center"><span
                 itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
             <v-fade-transition>
                 <a class="detail" href="https://shop.groupe-mo.fr" target="_blank" itemprop="url" @click="$jump(agencyName)">
                     <v-overlay
                         v-if="hover"
-                        absolute
-                        color="#036358"
+                        contained :model-value="true" persistent class="align-center justify-center"
+                        scrim="#036358" opacity="0.46"
                     >
                         <v-btn color="#079e39">Commander en ligne</v-btn>
                     </v-overlay>

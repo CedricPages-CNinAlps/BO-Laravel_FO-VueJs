@@ -6,36 +6,25 @@
             class="top-button"
             v-scroll="onScroll"
             v-show="fab"
-            fab
-            dark
-            fixed
-            bottom
-            right
+            icon
+            position="fixed"
+            location="bottom right"
+            style="margin: 16px; z-index: 5"
             color="#079e39"
             @click="toTop"
         >
-            <v-icon x-large>mdi-chevron-up</v-icon>
+            <v-icon size="40">mdi-chevron-up</v-icon>
         </v-btn>
         <footer-new></footer-new>
     </v-app>
 </template>
 
 <script>
-import store from './stores/app.js'
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
 import '@mdi/font/css/materialdesignicons.css';
 
 export default {
-    store,
-    metaInfo: {
-        htmlAttrs: {
-            lang: 'fr-FR'
-        },
-        meta: [
-            {charset: 'utf-8'},
-        ]
-    },
     data: () => ({
         fab: false,
     }),
@@ -51,7 +40,7 @@ export default {
             this.fab = top > 20
         },
         toTop() {
-            this.$vuetify.goTo(0)
+            this.$goTop()
         },
     },
 }
@@ -80,17 +69,17 @@ export default {
     user-select: none; /* Standard */
  }
 
-#app > div.v-application--wrap > div.header > iframe > body > div > div.shelves-inner {
+#app > div.v-application__wrap > div.header > iframe > body > div > div.shelves-inner {
     display: flex !important;
     justify-content: center !important;
 }
 
-#app > div.v-application--wrap > div.header > iframe > body > div > div.branding {
+#app > div.v-application__wrap > div.header > iframe > body > div > div.branding {
     display: none;
 }
 
 // Gestion du bouton voir plus du Slider Marque en hover
-#home > div > div.container.section-slider-brands > div > div > div > div > div > div > div > div > a > span > div > div.v-responsive__content {
+#home .section-slider-brands a .v-responsive__content { // Vuetify 3 : le chemin exact du DOM a changé
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
@@ -105,16 +94,29 @@ export default {
     word-break: break-word !important;
 }
 
-.container {
+.v-container {
     max-width: 1320px !important;
 }
 
-#app > div.v-dialog__content.v-dialog__content--active > div {
-    display: contents !important;
+// Vuetify 3 : .v-dialog est la couche plein écran, la boîte est son .v-overlay__content
+.v-dialog:not(.v-dialog--fullscreen) > .v-overlay__content {
+    max-width: 260px;
 }
 
-.v-dialog:not(.v-dialog--fullscreen) {
-    max-width: 260px;
+// Vuetify 3 : un titre de carte est coupé par « … » ; Vuetify 2 le passait à la ligne
+.v-card-title {
+    white-space: normal;
+    word-break: break-word;
+}
+
+// Vuetify 2 donnait toute la largeur à .v-card__text (ex. libellés en bas des cartes catégories)
+.v-card-text {
+    width: 100%;
+}
+
+// Vuetify 3 coupe ce qui dépasse d'une carte ; Vuetify 2 le laissait visible (ex. chiffres clés)
+.v-card {
+    overflow: visible;
 }
 
 ul {
@@ -245,7 +247,7 @@ h3 {
     text-decoration: none;
 }
 
-#contact > div.container > form > div:nth-child(8) > form > div > div.v-input__control > div.v-input__slot > div.v-text-field__slot > div > span.v-chip {
+#contact .v-file-input .v-chip, #contact form .v-chip { // Vuetify 3 : le chemin exact du DOM a changé
     color: white !important;
     background-color: #079e39 !important;
 }
@@ -345,7 +347,7 @@ h3 {
         text-align: left !important;
     }
 
-    .section-footer > footer > div > div.v-card__text > div.col > div > p {
+    .section-footer > footer > div > div.v-card-text > div.v-col > div > p {
         text-align: center !important;
     }
 }

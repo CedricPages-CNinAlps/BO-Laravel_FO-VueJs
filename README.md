@@ -2,7 +2,7 @@
 
 Site public du Groupe MO (agences CMO Grenoble, DMO Chambéry, EMO Nord Isère) et son back-office de gestion des contenus.
 
-- **Site public** : application Vue 2 + Vuetify (`resources/js/front.js`, composant racine `Front.vue`), qui lit ses données dans `/data/*List`, chacune chargée à sa première lecture (`resources/js/stores/lazyList.js`). Chaque page est un fichier JS à part (`public/js/chunks/`).
+- **Site public** : application Vue 3 + Vuetify 3 (`resources/js/front.js`, composant racine `Front.vue`), qui lit ses données dans `/data/*List`, chacune chargée à sa première lecture (`resources/js/stores/lazyList.js`). Chaque page est un fichier JS à part (`public/js/chunks/`).
 - **Back-office** : Laravel 13 (PHP ≥ 8.3) + Blade + Bootstrap/Tailwind, sous `/bo-groupe-mo` (connexion obligatoire, droits par rôle).
 - **Base** : MySQL.
 

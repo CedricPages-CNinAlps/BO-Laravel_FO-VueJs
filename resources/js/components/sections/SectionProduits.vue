@@ -11,11 +11,11 @@
                         :items="optionsCategories"
                         placeholder="Écrivez ou sélectionnez une catégorie"
                         auto-select-first
-                        dense
+                        density="compact"
                         eager
                         color="green darken-3"
                         clearable
-                        @change="goToFirstPage"
+                        @update:model-value="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
 <!--                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr' && categorySelectValue === null">-->
@@ -28,11 +28,11 @@
                         :items="optionsTrades"
                         placeholder="Écrivez ou sélectionnez un métier"
                         auto-select-first
-                        dense
+                        density="compact"
                         eager
                         color="green darken-3"
                         clearable
-                        @change="goToFirstPage"
+                        @update:model-value="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
 <!--                <v-col cols="4">-->
@@ -44,11 +44,11 @@
                         :items="optionsBrands"
                         placeholder="Écrivez ou sélectionnez une marque"
                         auto-select-first
-                        dense
+                        density="compact"
                         eager
                         color="green darken-3"
                         clearable
-                        @change="goToFirstPage"
+                        @update:model-value="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
             </v-row>
@@ -69,7 +69,6 @@
                 v-model="alert"
                 align="center"
                 @click="alert = false"
-                shaped
                 prominent
                 type="warning">
                 Nous sommes désolé, les produits de la marque <strong
@@ -78,10 +77,10 @@
                 <br><strong style="font-size: x-large">Retrouvez toutes nos références dès aujourd’hui en magasin !<br>Nous
                 serons ravis de vous conseiller autour d’un bon café.</strong>
                 <v-card-actions style="justify-content: center">
-                    <router-link to="/agences" itemprop="targetUrl" @click.native="$scrollToTop" target="_blank">
+                    <router-link to="/agences" itemprop="targetUrl" @click="$scrollToTop" target="_blank">
                         <v-btn style="color: #fb8c00; text-decoration: none"
                                elevation="2"
-                               small
+                               size="small"
                                color="grey lighten-5"
                                rounded> Nos agences
                         </v-btn>
@@ -385,7 +384,7 @@ export default {
         flex-direction: column;
     }
 
-    .col {
+    .v-col {
         max-width: 100% !important;
     }
 }

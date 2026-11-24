@@ -10,11 +10,11 @@
                         :items="optionsCategories"
                         placeholder="Écrivez ou sélectionnez une catégorie"
                         auto-select-first
-                        dense
+                        density="compact"
                         eager
                         color="green darken-3"
                         clearable
-                        @change="goToFirstPage"
+                        @update:model-value="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
 
@@ -27,11 +27,11 @@
                         :items="optionsTrades"
                         placeholder="Écrivez ou sélectionnez un métier"
                         auto-select-first
-                        dense
+                        density="compact"
                         eager
                         color="green darken-3"
                         clearable
-                        @change="goToFirstPage"
+                        @update:model-value="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
 
@@ -43,11 +43,11 @@
                         :items="optionsBrands"
                         placeholder="Écrivez ou sélectionnez une marque"
                         auto-select-first
-                        dense
+                        density="compact"
                         eager
                         color="green darken-3"
                         clearable
-                        @change="goToFirstPage"
+                        @update:model-value="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
             </v-row>
@@ -352,7 +352,7 @@ export default {
         flex-direction: column;
     }
 
-    .col {
+    .v-col {
         max-width: 100% !important;
     }
 }

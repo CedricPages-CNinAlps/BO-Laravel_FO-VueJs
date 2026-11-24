@@ -10,10 +10,9 @@
             <div class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
                 <span itemprop="name" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <router-link
-                    v-for="brand in brandsList"
+                    v-for="brand in brandsList.filter(brand => brand.name === selectProduct[0].brand)"
                     :key="brand.id"
-                    v-if="brand.name === selectProduct[0].brand"
-                    @click.native="$scrollToTop"
+                    @click="$scrollToTop"
                     class="detail btn-brand"
                     :to="'/nos-marques/'+brand.urlBrand"
                     itemprop="potentialAction"
@@ -22,7 +21,7 @@
                     <v-img
                         itemprop="logo"
                         v-if="brand.name === selectProduct[0].brand && brand.src !== null"
-                        center contain width="150" height="100" :src="brand.src"
+                        center width="150" height="100" :src="brand.src"
                         :alt="'Logo marque ' + brand.alt"></v-img>
                         <span v-else-if="brand.name === selectProduct[0].brand"
                               v-safe-html="'Marque '+selectProduct[0].brand"></span>
@@ -30,14 +29,14 @@
                 </router-link>
             </div>
             <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center"
-                      :value="selectProduct[0].rating" color="#FFD51A"
-                      background-color="#FFD51A" dense
+                      :model-value="selectProduct[0].rating" active-color="#FFD51A"
+                      color="#FFD51A" density="compact"
                       half-increments readonly size="30"></v-rating>
 
             <!--                        <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
             <!--                                  background-color="#F04923" dense-->
             <!--                                  half-increments readonly size="30"></v-rating>-->
-            <!--            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">-->
+            <!--            <router-link @click="$scrollToTop" class="detail" to="/nos-produits">-->
             <!--                <v-btn class="white&#45;&#45;text" color="#079e39">Retour au catalogue</v-btn>-->
             <!--            </router-link>-->
 
@@ -49,7 +48,6 @@
                         hide-delimiters
                         hide-delimiter-background
                         :show-arrows="false"
-                        show-arrows-on-hover
                         interval="2000"
                     >
                         <div v-for="(item,i) in items"
@@ -61,7 +59,6 @@
                                 v-if="item.src !== null"
                                 :src="item.src"
                                 :alt="item.alt"
-                                contain
                                 style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
                             ></v-carousel-item>
                         </div>
@@ -72,7 +69,7 @@
                              v-show="item.src !== null"
                              style="width: 140px"
                         >
-                            <v-img itemprop="image" contain height="110" width="90"
+                            <v-img itemprop="image" height="110" width="90"
                                    :src="item.src"
                                    :alt="item.alt"></v-img>
                         </div>
@@ -105,7 +102,7 @@
 
                         <div v-show="selectProduct[0].pdf !== null"
                              style="display: flex;justify-content: center; margin-top: 20px">
-                            <v-btn color="#079e39" rounded text large>
+                            <v-btn color="#079e39" rounded variant="text" size="large">
                             <span itemprop="potentialAction">
                                 <a :href="selectProduct[0].pdf" target="_blank"
                                    style="color:#079e39 !important; text-decoration: none">
@@ -113,7 +110,7 @@
                                     <v-icon
                                         color="#079e39"
                                         class="pr-5"
-                                        large
+                                        size="36"
                                     >mdi-file-document</v-icon>
                                     Fiche fournisseur</a>
                             </span>
@@ -127,13 +124,13 @@
                                     itemtype="https://schema.org/ContactPoint">
                         <router-link class="detail" :to="{
                     name: 'contact',
-                    params: {
+                    state: {
                         serv: 'Commercial',
                         obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click.native="$scrollToTop" itemprop="potentialAction">
+                    },}" @click="$scrollToTop" itemprop="potentialAction">
                             <v-btn class="btn-contact" color="#079e39"
-                                   elevation="2" large dark outlined rounded
+                                   elevation="2" size="large" variant="outlined" rounded
                                    itemprop="url"
                             >Demande de devis
                             </v-btn>
@@ -155,13 +152,13 @@
                                 itemtype="https://schema.org/ContactPoint">
                     <router-link class="detail" :to="{
                     name: 'contact',
-                    params: {
+                    state: {
                         serv: 'Commercial',
                         obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click.native="$scrollToTop" itemprop="potentialAction">
+                    },}" @click="$scrollToTop" itemprop="potentialAction">
                         <v-btn class="btn-contact" color="#079e39"
-                               elevation="2" large dark outlined rounded
+                               elevation="2" size="large" variant="outlined" rounded
                                itemprop="url"
                         >Demande de devis
                         </v-btn>
@@ -169,8 +166,8 @@
                 </v-card-actions>
             </div>
 
-            <router-link @click.native="$scrollToTop" class="detail" to="/nos-produits">
-                <v-btn text rounded elevation="1" color="#079e39">Retour au catalogue</v-btn>
+            <router-link @click="$scrollToTop" class="detail" to="/nos-produits">
+                <v-btn variant="text" rounded elevation="1" color="#079e39">Retour au catalogue</v-btn>
             </router-link>
         </v-container>
     </div>
@@ -230,7 +227,7 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000,  Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
         window.scrollTo(0, document.getElementById('#title-product'))
-        this.$vuetify.goTo(0, document.getElementById('#title-product'))
+        this.$goTop()
     },
     beforeUpdate() {
         // this.product = this.$route.params.product
@@ -266,7 +263,7 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000, Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
         window.scrollTo(0, document.getElementById('#title-product'))
-        this.$vuetify.goTo(0, document.getElementById('#title-product'))
+        this.$goTop()
     },
     computed: {
         productsList() {

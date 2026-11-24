@@ -10,7 +10,7 @@
             <span itemprop="name" v-safe-html="selectBrand[0].name" hidden></span>
 
             <v-card-text>
-                <!--                <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">-->
+                <!--                <router-link @click="$scrollToTop" class="detail" to="/nos-marques">-->
                 <!--                    <v-btn class="white&#45;&#45;text" color="#079e39">Retour aux marques</v-btn>-->
                 <!--                </router-link>-->
 
@@ -53,22 +53,22 @@
                     <v-col cols="6" align="center">
                         <router-link class="detail" :to="{
                     name: 'contact',
-                    params: {
+                    state: {
                         serv: 'Commercial',
                         obj: ['Demande d\'information pour la marque ' + selectBrand[0].name + '.'],
                         msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + selectBrand[0].name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click.native="$scrollToTop">
-                            <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
+                    },}" @click="$scrollToTop">
+                            <v-btn class="btn-contact" color="#079e39" elevation="2" size="large" variant="outlined" rounded>
                                 Demande d'information
                             </v-btn>
                         </router-link>
                     </v-col>
                     <v-col cols="6" align="center" v-show="selectBrand[0].linkshop !== null">
 <!--                        <router-link class="detail"-->
-<!--                                     :to="{name: 'catalogue', params: {brandParamSelectValue: selectBrand[0].name}}"-->
-<!--                                     @click.native="$scrollToTop">-->
+<!--                                     :to="{name: 'catalogue', state: {brandParamSelectValue: selectBrand[0].name}}"-->
+<!--                                     @click="$scrollToTop">-->
                         <a :href="selectBrand[0].linkshop" target="_blank">
-                            <v-btn class="btn-contact" color="#079e39" elevation="2" large dark outlined rounded>
+                            <v-btn class="btn-contact" color="#079e39" elevation="2" size="large" variant="outlined" rounded>
                                 Voir les produits
                             </v-btn>
                         </a>
@@ -84,9 +84,9 @@
         </div>
 
         <v-container>
-            <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">
+            <router-link @click="$scrollToTop" class="detail" to="/nos-marques">
 <!--                class="white&#45;&#45;text"-->
-                <v-btn text rounded elevation="1"
+                <v-btn variant="text" rounded elevation="1"
                        color="#079e39">Retour aux marques</v-btn>
             </router-link>
 
@@ -148,7 +148,7 @@
         <!--            </v-container>-->
 
         <!--            <v-container>-->
-        <!--                <router-link @click.native="$scrollToTop" class="detail" to="/nos-marques">-->
+        <!--                <router-link @click="$scrollToTop" class="detail" to="/nos-marques">-->
         <!--                    <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>-->
         <!--                </router-link>-->
         <!--            </v-container>-->
@@ -261,7 +261,7 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences CMO DMO du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence CMO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence DMO, '+ this.selectBrand[0].name+' commercialisée par le Groupe MO, Marque '+ this.selectBrand[0].name+' agence CMO, Marque '+ this.selectBrand[0].name+' agence DMO, Marque '+ this.selectBrand[0].name+' commercialisée CMO, Marque '+ this.selectBrand[0].name+' commercialisée DMO, Marque '+ this.selectBrand[0].name+' Groupe MO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence DMO Chambéry 73000, Marque '+ this.selectBrand[0].name+' CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' DMO Chambéry 73000')
         window.scrollTo(0, document.getElementById('#title-brand'))
-        this.$vuetify.goTo(0,document.getElementById('#title-brand'))
+        this.$goTop()
     },
     beforeUpdate() {
         // document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
@@ -274,7 +274,7 @@ export default {
         document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences CMO DMO du Groupe MO')
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence CMO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence DMO, '+ this.selectBrand[0].name+' commercialisée par le Groupe MO, Marque '+ this.selectBrand[0].name+' agence CMO, Marque '+ this.selectBrand[0].name+' agence DMO, Marque '+ this.selectBrand[0].name+' commercialisée CMO, Marque '+ this.selectBrand[0].name+' commercialisée DMO, Marque '+ this.selectBrand[0].name+' Groupe MO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence DMO Chambéry 73000, Marque '+ this.selectBrand[0].name+' CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' DMO Chambéry 73000')
         window.scrollTo(0, document.getElementById('#title-brand'))
-        this.$vuetify.goTo(0,document.getElementById('#title-brand'))
+        this.$goTop()
     },
     computed: {
         productsList() {

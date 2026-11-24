@@ -1,9 +1,8 @@
 <template>
     <v-container class="section-content">
         <BlocContent
-            v-for="content in activateContentsList"
+            v-for="content in activateContentsList.filter(content => content.header_onglets_id === idPage && content.position === position)"
             :key="content.titre_h2"
-            v-if="content.header_onglets_id === idPage && content.position === position"
             :content="content.content"
             :title="content.titre_h2"
         />

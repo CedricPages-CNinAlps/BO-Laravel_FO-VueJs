@@ -3,7 +3,7 @@
             class="mx-auto card-global"
             elevation="0"
         >
-            <v-img contain max-height="150px"
+            <v-img max-height="150px"
                    :src="counter.img"
                    :alt="counter.alt"
             ></v-img>

@@ -1,6 +1,6 @@
 <template>
-    <v-hover v-slot="{ hover }">
-        <v-carousel class="carousel" align="center" cycle interval="2500"
+    <v-hover v-slot="{ isHovering: hover, props: hoverProps }">
+        <v-carousel v-bind="hoverProps" class="carousel" align="center" cycle interval="2500"
                     elevation="8"
                     hide-delimiters
                     hide-delimiter-background
@@ -14,12 +14,12 @@
                     <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope>
                         <meta itemprop="priceCurrency" content="EUR"/>
                     </div>
-                    <v-rating v-show="product.rating !== null" align="center" class="rating" :value="product.rating"
-                              color="#FFD51A"
-                              background-color="#FFD51A" dense
+                    <v-rating v-show="product.rating !== null" align="center" class="rating" :model-value="product.rating"
+                              active-color="#FFD51A"
+                              color="#FFD51A" density="compact"
                               half-increments readonly size="20"></v-rating>
                     <v-col class="slider-image">
-                        <v-img itemprop="image" contain :src="product.src" :alt="product.alt"
+                        <v-img itemprop="image" :src="product.src" :alt="product.alt"
                                max-height="280"
                                align="center"/>
                     </v-col>
@@ -29,33 +29,28 @@
                         <v-img
                             itemprop="logo"
                             class="slider-image"
-                            v-for="brand in brandsList"
+                            v-for="brand in brandsList.filter(brand => brand.name === product.brand)"
                             :key="brand.id"
-                            v-if="brand.name === product.brand"
-                            center contain max-height="100" :src="brand.src"
+                            center max-height="100" :src="brand.src"
                             :alt="'Logo marque ' + brand.alt"></v-img>
                     </v-col>
                 </v-row>
                 <v-fade-transition>
                     <!--                    <router-link-->
                     <!--                        itemprop="potentialAction"-->
-                    <!--                        @click.native="$scrollToTop"-->
+                    <!--                        @click="$scrollToTop"-->
                     <router-link
                         itemprop="potentialAction"
                         class="detail"
                         :to="{
                                 name: 'produit',
-                                params: {
-                                    id: product.id,
-                                    urlProduct: product.urlProduct,
-                                    product: product
-                                }
+                                params: {urlProduct: product.urlProduct}
                             }"
                     >
                         <v-overlay
                             v-if="hover"
-                            absolute
-                            color="#036358"
+                            contained :model-value="true" persistent class="align-center justify-center"
+                            scrim="#036358" opacity="0.46"
                         >
                             <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
                         </v-overlay>

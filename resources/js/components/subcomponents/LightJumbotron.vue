@@ -1,11 +1,11 @@
 <template>
     <div class="jumbotron-light">
         <v-container fill-height>
-            <v-layout>
-                <v-flex class="justify-center">
+            <v-row>
+                <v-col class="justify-center">
                     <h2 class="text-h2">{{ subTitle }}</h2>
-                </v-flex>
-            </v-layout>
+                </v-col>
+            </v-row>
         </v-container>
     </div>
 </template>

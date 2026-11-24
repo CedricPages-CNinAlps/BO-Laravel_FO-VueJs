@@ -7,7 +7,7 @@
                         class="mx-auto card-global"
                         elevation="0"
                     >
-                        <v-img contain :max-height="heightImage"
+                        <v-img :max-height="heightImage"
                                src="/images/import/other/20220520100845.jpg"
                                :alt="'Retrouver nous dans nos '+agencesList.length+' magasins'"
                                :title="'Retrouver nous dans nos '+agencesList.length+' magasins'"
@@ -24,7 +24,7 @@
                         class="mx-auto card-global"
                         elevation="0"
                     >
-                        <v-img contain :max-height="heightImage"
+                        <v-img :max-height="heightImage"
                                src="/images/import/other/20230324105405.png"
                                alt="Retrouver 25 collaborateurs à votre écoute"
                                title="Retrouver 25 équipiers à votre écoute"
@@ -40,7 +40,7 @@
                         class="mx-auto card-global"
                         elevation="0"
                     >
-                        <v-img contain :max-height="heightImage"
+                        <v-img :max-height="heightImage"
                                src="/images/import/other/20230324105129.png"
                                alt="Nos clients partagent 30000 cafés avec nous"
                                title="Nos clients partagent 30000 cafés avec nous"
@@ -56,7 +56,7 @@
                         class="mx-auto card-global"
                         elevation="0"
                     >
-                        <v-img contain :max-height="heightImage"
+                        <v-img :max-height="heightImage"
                                src="/images/import/other/20230324105333.png"
                                alt="Retrouver nos 18000 références dans nos magasins"
                                title="Retrouver nos 18000 références dans nos magasins"
@@ -72,7 +72,7 @@
                         class="mx-auto card-global"
                         elevation="0"
                     >
-                        <v-img contain :max-height="heightImage"
+                        <v-img :max-height="heightImage"
                                src="/images/import/other/20230324105300.png"
                                alt="Plus de 126 corps de métiers répresentés dans nos magasins"
                                title="Plus de 126 corps de métiers répresentés dans nos magasins"
@@ -88,7 +88,7 @@
                         class="mx-auto card-global"
                         elevation="0"
                     >
-                        <v-img contain :max-height="heightImage"
+                        <v-img :max-height="heightImage"
                                src="/images/import/other/20230324105618.png"
                                alt="Retrouver nos 330 marques de confiance dans nos magasins"
                                title="Retrouver nos 330 marques de confiance dans nos magasins"
@@ -104,7 +104,7 @@
                 class="mx-auto card-global"
                 elevation="0"
             >
-                <v-img contain :max-height="heightImage"
+                <v-img :max-height="heightImage"
                        src="/images/import/other/20230324105044.png"
                        alt="Plus de 2500 clients ravis de nos produits, marques et services"
                        title="Plus de 2500 clients ravis de nos produits, marques et services"
@@ -120,7 +120,7 @@
                         class="mx-auto card-global"
                         elevation="0"
                     >
-                        <v-img contain :max-height="heightImage"
+                        <v-img :max-height="heightImage"
                                src="/images/import/other/20230324105232.png"
                                alt="Plus de 2000 machines réparées par an dans nos magasins"
                                title="Plus de 2000 machines réparées par an dans nos magasins"

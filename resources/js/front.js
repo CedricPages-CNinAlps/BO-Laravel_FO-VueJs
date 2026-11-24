@@ -1,57 +1,30 @@
-import Vue from 'vue'
-
-Vue.config.devtools = 'production' !== import.meta.env.MIX_APP_ENV
-Vue.config.productionTip = false
-
-import VueRouter from 'vue-router'
-import Vuex from 'vuex'
-import vuetify from '../../src/plugins/vuetify'
-import Vuetify from 'vuetify'
-import 'vuetify/dist/vuetify.min.css'
+import {createApp} from 'vue'
+import {createRouter, createWebHistory} from 'vue-router'
+import {createVuetify} from 'vuetify'
+import 'vuetify/styles'
 import '@mdi/font/css/materialdesignicons.css'
 import 'leaflet/dist/leaflet.css'
-import VueMeta from 'vue-meta'
 import axios from 'axios'
+import DOMPurify from 'dompurify'
+import VueMatomo from 'vue-matomo'
 import Front from './Front.vue'
+import store from './stores/app.js'
 import {loadList} from './stores/lazyList'
 
-window.Vue = Vue
 window.axios = axios
 window.axios.defaults.headers.common = {
     'X-Requested-With': 'XMLHttpRequest',
     'X-CSRF-TOKEN' : document.querySelector('meta[name="csrf-token"]').getAttribute('content')
 };
 
-// export const EventBus = new Vue();
-
-Vue.use(VueRouter)
-Vue.use(Vuex)
-Vue.use(Vuetify)
-Vue.use(VueMeta)
-
-// C6 : le HTML saisi dans le BO est nettoyé avant affichage (scripts, on*=, javascript: retirés).
-// À utiliser à la place de v-html partout.
-import DOMPurify from 'dompurify'
-DOMPurify.addHook('afterSanitizeAttributes', node => {
-    if (node.getAttribute('target') === '_blank') {
-        node.setAttribute('rel', 'noopener noreferrer')
-    }
-})
-const setSafeHtml = (el, binding) => {
-    el.innerHTML = DOMPurify.sanitize(binding.value == null ? '' : String(binding.value), {ADD_ATTR: ['target']})
-}
-Vue.directive('safe-html', {bind: setSafeHtml, update: setSafeHtml})
-Vue.prototype.$scrollToTop = () => window.scrollTo(0, 0)
-// Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h).offsetTop);
-Vue.prototype.$jump = (h) => window.scrollTo(0, document.getElementById(h));
-// Vue.component('file-upload-component', require('./components/FormulaireContact.vue').default);
-
 // P4 : chaque page est un fichier JS à part (public/build/assets/), téléchargé à la première visite de la route.
 // P1 : listes à charger avant d'afficher la page (les pages de détail les lisent dès leur création).
 const products = ['content/productsList', 'content/brandsList']
+// Router 4 ne transmet plus les paramètres absents de l'URL : les liens les passent dans history.state (option state).
+const fromState = (...keys) => () => Object.fromEntries(keys.map(key => [key, window.history.state?.[key] ?? null]))
 
-const router = new VueRouter({
-    mode: 'history',
+const router = createRouter({
+    history: createWebHistory(),
     routes: [
         {path: '/', component: () => import('./components/HomePage.vue'), name: 'home'},
         {path: '/le-groupe', component: () => import('./components/Groupe.vue'), name: 'le-groupe'},
@@ -63,23 +36,44 @@ const router = new VueRouter({
         {path: '/conditions-generales-ventes-professionnels', component: () => import('./components/ConditionsGeneralesVentesProfessionnels.vue'), name: 'cgv-professionnels'},
         {path: '/conditions-generales-ventes-consommateurs', component: () => import('./components/ConditionsGeneralesVentesConsommateurs.vue'), name: 'cgv-consommateurs'},
         {path: '/actualites/:urlSEO', component: () => import('./components/Article.vue'), name: 'article', props: true, meta: {lists: ['content/articlesList']}},
-        {path: '/nos-produits', component: () => import('./components/Catalogue.vue'), name: 'catalogue', props: true},
+        {path: '/nos-produits', component: () => import('./components/Catalogue.vue'), name: 'catalogue', props: fromState('brandParamSelectValue', 'categoryParamSelectValue')},
         {path: '/nos-produits/:urlProduct', component: () => import('./components/Produit.vue'), name: 'produit', props: true, meta: {lists: products}},
         {path: '/nos-marques', component: () => import('./components/NosMarques.vue'), name: 'nos-marques'},
         {path: '/nos-marques/:urlBrand', component: () => import('./components/Marque.vue'), name: 'marque', props: true, meta: {lists: products}},
         {path: '/nos-marques/:urlBrand/:urlProduct', component: () => import('./components/ProduitFromMarque.vue'), name: 'produitMarque', props: true, meta: {lists: products}},
         {path: '/nous-rejoindre', component: () => import('./components/Recrutement.vue'), name: 'recrutement', props: true},
-        {path: '/shop'},
-        {path: '*', redirect: '/'},
+        {path: '/shop', component: {render: () => null}}, // lien vers la boutique externe : la route n'affiche rien, comme avant
+        {path: '/:pathMatch(.*)*', redirect: '/'},
     ],
 });
 router.beforeEach((to, from, next) => {
     Promise.all((to.meta.lists || []).map(loadList)).finally(() => next())
 })
 
-import VueMatomo from 'vue-matomo'
+const app = createApp(Front)
+app.config.devtools = 'production' !== import.meta.env.MIX_APP_ENV
 
-Vue.use(VueMatomo, {
+// C6 : le HTML saisi dans le BO est nettoyé avant affichage (scripts, on*=, javascript: retirés).
+// À utiliser à la place de v-html partout.
+DOMPurify.addHook('afterSanitizeAttributes', node => {
+    if (node.getAttribute('target') === '_blank') {
+        node.setAttribute('rel', 'noopener noreferrer')
+    }
+})
+const setSafeHtml = (el, binding) => {
+    el.innerHTML = DOMPurify.sanitize(binding.value == null ? '' : String(binding.value), {ADD_ATTR: ['target']})
+}
+app.directive('safe-html', {mounted: setSafeHtml, updated: setSafeHtml})
+app.config.globalProperties.$scrollToTop = () => window.scrollTo(0, 0)
+// Reproduit l'ancien comportement : un élément passé comme ordonnée revient à remonter en haut de page.
+app.config.globalProperties.$jump = () => window.scrollTo(0, 0)
+// Remplace this.$vuetify.goTo(0) de Vuetify 2.
+app.config.globalProperties.$goTop = () => window.scrollTo({top: 0, behavior: 'smooth'})
+
+app.use(router)
+app.use(store)
+app.use(createVuetify())
+app.use(VueMatomo, {
     // Configure your matomo server and site by providing
     host: import.meta.env.MIX_APP_URL,
     siteId: 3,
@@ -97,13 +91,4 @@ Vue.use(VueMatomo, {
     preInitActions: [],
     trackSiteSearch: false,
 })
-
-const app = new Vue({
-    el: '#app',
-    vuetify,
-    router,
-    mounted() {
-        this.$matomo
-    },
-    render: h => h(Front),
-});
+app.mount('#app')

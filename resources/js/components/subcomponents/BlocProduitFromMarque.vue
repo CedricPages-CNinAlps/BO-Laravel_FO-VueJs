@@ -1,17 +1,14 @@
 <template>
     <v-card class="product-bloc" max-width="374" height="760" elevation="8">
         <router-link
-            @click.native="$scrollToTop"
+            @click="$scrollToTop"
             class="detail"
             :to="{
                 name: 'produitMarque',
-                params: {
-                    id: product.id,
-                    urlProduct: product.urlProduct,
-                },
+                params: {urlProduct: product.urlProduct},
             }"
         >
-            <v-img center contain height="250" :src="product.src" :alt="product.alt" style="max-width: 374px !important;"></v-img>
+            <v-img center height="250" :src="product.src" :alt="product.alt" style="max-width: 374px !important;"></v-img>
 
 <!--            <v-card-title center class="title-product" v-safe-html="product.name"/>-->
 
@@ -26,7 +23,7 @@
                        v-for="brand in brandsList"
                        :key="brand.id"
                        v-show="brand.name === product.brand"
-                       center contain height="50" :src="brand.src" :alt="'Logo marque ' + brand.alt" style="max-width: 374px !important;"></v-img>
+                       center height="50" :src="brand.src" :alt="'Logo marque ' + brand.alt" style="max-width: 374px !important;"></v-img>
 
                 <v-card-title center class="title-product" v-safe-html="product.name"/>
 
@@ -38,17 +35,14 @@
 
         <v-card-actions class="button-product">
             <router-link
-                @click.native="$scrollToTop"
+                @click="$scrollToTop"
                 class="detail"
                 :to="{
                     name: 'produitMarque',
-                    params: {
-                        id: product.id,
-                        urlProduct: product.urlProduct,
-                    },
+                    params: {urlProduct: product.urlProduct},
                 }"
             >
-                <v-btn class="btn-product" color="#079e39" text> Plus d'information</v-btn>
+                <v-btn class="btn-product" color="#079e39" variant="text"> Plus d'information</v-btn>
             </router-link>
         </v-card-actions>
     </v-card>

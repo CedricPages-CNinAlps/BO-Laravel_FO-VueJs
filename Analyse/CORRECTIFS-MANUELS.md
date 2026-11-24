@@ -154,3 +154,9 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 - [ ] Le BO charge jQuery 3.6.4 depuis jsDelivr (avec contrôle d'intégrité), comme Bootstrap et TinyMCE : si la prod bloque les CDN, il faudra l'héberger dans `public/js/`.
 - [ ] Vérifier dans Matomo la part de visiteurs sur des navigateurs antérieurs à 2020 (IE11, iOS 13 ou moins) : le site ne les vise plus. S'il y en a, ajouter `@vitejs/plugin-legacy`.
 - [ ] Constat sans rapport avec Vite (déjà vrai avant) : vue-matomo charge `matomo.js` depuis l'adresse du site (`MIX_APP_URL`) et non depuis le serveur Matomo. Il reçoit donc une page HTML (« Unexpected token '<' ») et ne suit pas les changements de page. À traiter avec C8 (§8).
+
+## 12. D1 front : Vue 3 + Vuetify 3 (branche `Refonte-Vue3`)
+
+- [ ] Après déploiement, faire le tour du site public sur un vrai téléphone et un ordinateur, avec les vraies images (absentes en local, elles n'ont pas pu être comparées) : logo de l'en-tête, cartes agences, marques et produits, carrousels.
+- [ ] Tester sur la prod : « Demander un devis » depuis un produit, « Nous contacter » depuis une agence et « Postuler » depuis une offre d'emploi, qui doivent pré-remplir le formulaire de contact (ces données passent maintenant par `history.state`). La fenêtre d'une offre d'emploi n'a pas pu être testée : aucune offre en ligne dans la base locale.
+- [ ] Constat sans rapport avec la migration (déjà vrai avant) : le formulaire « Ouverture de compte » passe une chaîne (« Administration ») là où la liste attend un tableau (avertissement Vue dans la console).

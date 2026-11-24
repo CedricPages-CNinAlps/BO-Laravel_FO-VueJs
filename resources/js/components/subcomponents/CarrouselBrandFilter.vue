@@ -13,8 +13,7 @@
                 >
                     <v-img
                         :src=brand.src
-                        height="100px"
-                    >
+                        height="100px" cover>
                     </v-img>
                 </v-row>
         </v-carousel-item>

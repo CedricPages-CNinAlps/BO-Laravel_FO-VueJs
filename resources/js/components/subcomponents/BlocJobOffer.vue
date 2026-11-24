@@ -3,17 +3,17 @@
         <v-card-title class="name-agency-detail">
             <h3 v-safe-html="job.title" style="text-align: center !important"></h3>
         </v-card-title>
-        <v-card-text class="body-1 grey--text text--darken-1 agency-detail">
+        <v-card-text class="text-body-1 text-grey-darken-1 agency-detail">
             <p style="font-size: small !important; text-align: center !important;"
                v-safe-html="'Ref. ' + job.refoffer"></p>
             <p style="font-size: small !important; font-weight: bold; text-align: center !important;"
                v-safe-html="job.agency + ' - ' + job.localisation"></p>
         </v-card-text>
-        <v-card-text class="body-1 grey--text text--darken-1 agency-detail" style="font-size: medium !important;">
+        <v-card-text class="text-body-1 text-grey-darken-1 agency-detail" style="font-size: medium !important;">
             <p style="font-size: medium !important;"
-               v-safe-html="this.$options.filters.truncate(job.abstract, 400, '  ... En savoir plus')"></p>
+               v-safe-html="truncate(job.abstract, 400, '  ... En savoir plus')"></p>
         </v-card-text>
-        <v-card-text class="body-1 grey--text text--darken-1 agency-detail">
+        <v-card-text class="text-body-1 text-grey-darken-1 agency-detail">
 
             <p v-if="job.contract !== null && job.jobtype !== null"
             style="font-size: small !important; font-weight: bold; text-align: center !important;"
@@ -47,15 +47,13 @@
                 <v-dialog
                     v-model="dialog"
                     fullscreen
-                    hide-overlay
+                    :scrim="false"
                     transition="dialog-bottom-transition"
                 >
-                    <template v-slot:activator="{ on, attrs }">
+                    <template v-slot:activator="{ props }">
                         <v-btn
                             color="#079e39"
-                            dark
-                            v-bind="attrs"
-                            v-on="on"
+                            v-bind="props"
                             width="140"
                         >
                             En savoir plus
@@ -63,12 +61,10 @@
                     </template>
                     <v-card style="overflow:auto !important; max-height: 600px !important;">
                         <v-toolbar
-                            dark
                             color="#079e39"
                         >
                             <v-btn
                                 icon
-                                dark
                                 @click="dialog = false"
                             >
                                 <v-icon>mdi-close</v-icon>
@@ -77,22 +73,20 @@
                             <v-spacer></v-spacer>
                             <v-toolbar-items style="align-items: center !important;">
                                 <v-btn
-                                    dark
-                                    text
+                                    variant="text"
                                     @click="dialog = false"
                                 >
                                     Fermer
                                 </v-btn>
                                 <router-link class="detail" :to="{
                                                     name: 'contact',
-                                                    params: {
+                                                    state: {
                                                         agenc: job.agency,
                                                         serv: 'Recrutement',
                                                         subj: 'Candidature à l\'offre ' + job.refoffer + ' - ' + job.title,
-                                                    },}" @click.native="$scrollToTop" itemprop="potentialAction">
+                                                    },}" @click="$scrollToTop" itemprop="potentialAction">
                                     <v-btn
-                                        dark
-                                        text
+                                        variant="text"
                                         @click="dialog = false"
                                     >
                                         Candidater
@@ -186,22 +180,22 @@
                             <v-spacer></v-spacer>
                             <v-btn
                                 color="#079e39"
-                                text
+                                variant="text"
                                 @click="dialog = false"
                             >
                                 Fermer
                             </v-btn>
                             <router-link class="detail" :to="{
                                                             name: 'contact',
-                                                            params: {
+                                                            state: {
                                                                 agenc: job.agency,
                                                                 serv: 'Recrutement',
                                                                 subj: 'Candidature à l\'offre ' + job.refoffer + ' - ' + job.title,
-                                                            },}" @click.native="$scrollToTop"
+                                                            },}" @click="$scrollToTop"
                                          itemprop="potentialAction">
                                 <v-btn
                                     color="#079e39"
-                                    text
+                                    variant="text"
                                     @click="dialog = false"
                                 >
                                     Candidater
@@ -226,7 +220,7 @@ export default {
             dialog: false,
         }
     },
-    filters: {
+    methods: {
         truncate: function (text, length, suffix) {
             if (text.length > length) {
                 return text.substring(0, length) + suffix;

@@ -38,7 +38,7 @@
         <!--                                    <div align="center" v-for="logo in footerLogosList" :key="logo.id">-->
         <!--                                        <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
         <!--                                                     class="logos"-->
-        <!--                                                     style="text-decoration: none" @click.native="$jump(logo.agence)">-->
+        <!--                                                     style="text-decoration: none" @click="$jump(logo.agence)">-->
         <!--                                            <v-img-->
         <!--                                                contain-->
         <!--                                                class="img-footer"-->
@@ -69,9 +69,8 @@
         <!--        </v-footer>-->
 
         <v-footer
-            padless
             color="#11A84B"
-            class="footer"
+            class="pa-0 footer"
             style="color: white"
         >
             <v-card
@@ -106,10 +105,9 @@
                         <div align="center" v-for="logo in footerLogosList" :key="logo.id">
 <!--                            <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
 <!--                                         class="logos"-->
-<!--                                         style="text-decoration: none" @click.native="$jump(logo.agence)">-->
+<!--                                         style="text-decoration: none" @click="$jump(logo.agence)">-->
                             <a :title="logo.altLogo + ' ' + logo.nameLogo" :href="logo.urlLogo" class="logos" style="text-decoration: none" @click="$jump(logo.agence)">
                             <v-img
-                                    contain
                                     class="img-footer"
                                     v-if="logo.footers_id === item.id"
                                     :src="logo.srcLogo"
@@ -126,7 +124,7 @@
                     <div class="networks-line">
                         <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
                             <a :title="reseau.nameNetwork" :href="reseau.urlNetwork" target="_blank" class="network">
-                                <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"
+                                <v-img class="icon-footer" v-if="reseau.footers_id === item.id"
                                        :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
                             </a>
                         </div>
@@ -136,9 +134,9 @@
         </v-footer>
 
         <div>
-            <v-col class="py-4 text-center white--text basFooter" style="font-size: 10pt !important; letter-spacing: .0125em !important;">
+            <v-col class="py-4 text-center text-white basFooter" style="font-size: 10pt !important; letter-spacing: .0125em !important;">
                 <router-link to="/" @click="$scrollToTop">
-                    <v-img class="pb-4" alt="Groupe MO Logo" contain src="/assets/logos/Groupe_MO.svg" width="100"/>
+                    <v-img class="pb-4" alt="Groupe MO Logo" src="/assets/logos/Groupe_MO.svg" width="100"/>
                 </router-link>
                 ©Copyright Groupe MO {{ new Date().getFullYear() }}. Tous droits réservés <br/>
             </v-col>
@@ -172,10 +170,11 @@ export default {
 <style lang="scss" scoped>
 .v-footer {
     display: flex;
+    flex-wrap: wrap; // implicite en Vuetify 2 : sans lui, les colonnes s'écrasent en mobile
     align-items: flex-start;
     justify-content: space-evenly !important;
 
-    .v-card__text{
+    .v-card-text{
         //padding: unset !important;
         //padding-top: 10px;
         padding-left: 10px !important;
@@ -215,7 +214,7 @@ export default {
         color: white;
     }
 
-    ::v-deep .v-expansion-panel-content__wrap {
+    :deep(.v-expansion-panel-text__wrapper) {
         display: flex;
     }
 

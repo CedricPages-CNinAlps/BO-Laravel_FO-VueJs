@@ -1,5 +1,5 @@
 <template>
-    <v-carousel hide-delimiters show-arrows-on-hover cycle height="150" interval="2000" itemscope :show-arrows="false"
+    <v-carousel hide-delimiters cycle height="150" interval="2000" itemscope :show-arrows="false"
                 itemtype="https://schema.org/Brand">
         <template v-for="(item, index) in brands">
             <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
@@ -12,15 +12,14 @@
                                          class="blocMarqueHover">
 <!--                                    <router-link-->
 <!--                                        itemprop="potentialAction"-->
-<!--                                        @click.native="$scrollToTop"-->
+<!--                                        @click="$scrollToTop"-->
                                     <router-link
                                         itemprop="potentialAction"
                                         class="detail"
-                                        :to="{name: 'marque',params: {id: brands[+index + i].id,urlBrand: brands[+index + i].urlBrand,}}">
+                                        :to="{name: 'marque',params: {urlBrand: brands[+index + i].urlBrand}}">
                                         <span itemprop="url">
                                             <v-img
                                                 itemprop="logo"
-                                                contain
                                                 align="center"
                                                 justify="center"
                                                 height="120"
@@ -29,7 +28,7 @@
                                                 :alt="brands[+index + i].alt"
                                             >
                                                                             <v-btn class="bouton"
-                                                                                small color="#079e39" style="color: white">Voir plus</v-btn>
+                                                                                size="small" color="#079e39" style="color: white">Voir plus</v-btn>
                                             </v-img></span>
                                         <v-row class="fill-height"
                                                align="center"
@@ -54,16 +53,16 @@ export default {
     },
     computed: {
         columns() {
-            if (this.$vuetify.breakpoint.xl) {
+            if (this.$vuetify.display.xl) {
                 return 8;
             }
-            if (this.$vuetify.breakpoint.lg) {
+            if (this.$vuetify.display.lg) {
                 return 6;
             }
-            if (this.$vuetify.breakpoint.md) {
+            if (this.$vuetify.display.md) {
                 return 4;
             }
-            if (this.$vuetify.breakpoint.sm) {
+            if (this.$vuetify.display.sm) {
                 return 3;
             }
             return 2;

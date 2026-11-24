@@ -8,7 +8,7 @@
                 <!--                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">-->
                 <!--                <v-divider></v-divider>-->
                 <v-container class="contentJumbotron">
-                        <v-img v-if="brandSrc !== null" contain :src="brandSrc" :alt="brandAlt"
+                        <v-img v-if="brandSrc !== null" :src="brandSrc" :alt="brandAlt"
                                style="max-width: 400px; max-height: 250px !important;">
                         </v-img>
                     <h1 v-else v-safe-html="'Marque '+brandName" style="padding-bottom: 0px !important;"></h1>

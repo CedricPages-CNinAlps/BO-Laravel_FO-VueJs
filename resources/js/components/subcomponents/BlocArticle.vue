@@ -1,6 +1,6 @@
 <template>
-    <v-hover v-slot="{ hover }">
-        <v-card
+    <v-hover v-slot="{ isHovering: hover, props: hoverProps }">
+        <v-card v-bind="hoverProps"
             itemscope itemtype="https://schema.org/Article"
             class="my-8"
             color="grey lighten-4"
@@ -10,15 +10,14 @@
             <v-img
                 height="200px"
                 :aspect-ratio="16/9"
-                :src="article.img" :alt="article.alt" itemprop="image"
-            >
+                :src="article.img" :alt="article.alt" itemprop="image" cover>
             </v-img>
             <!--            <v-card-title><span itemprop="name">{{ article.name }}</span></v-card-title>-->
             <v-card-text
                 class="pt-6"
                 style="position: relative;"
             >
-                <h3 class="text-center black--text">
+                <h3 class="text-center text-black">
                     <span itemprop="name">{{ article.name }}</span>
                 </h3>
                 <div class="font-weight-light text mb-2 scroller" id="style">
@@ -31,11 +30,11 @@
 <!--                    @click="$scrollToTop"-->
                 <router-link
                     class="detail"
-                    :to="{name: 'article',params: {id: article.id,urlSEO: article.urlSEO,}}">
+                    :to="{name: 'article',params: {urlSEO: article.urlSEO}}">
                     <v-overlay
                         v-if="hover"
-                        absolute
-                        color="#036358"
+                        contained :model-value="true" persistent class="align-center justify-center"
+                        scrim="#036358" opacity="0.46"
                     >
                         <v-btn color="#079e39">Voir plus</v-btn>
 <!--                        <v-btn small color="#079e39">Voir plus</v-btn>-->

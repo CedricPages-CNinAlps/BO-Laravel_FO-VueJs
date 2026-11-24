@@ -110,7 +110,7 @@ php artisan down                      # facultatif, si migrations
 php artisan migrate --force           # seulement s'il y a de nouvelles migrations (Refonte-Laravel13 : colonnes activity_log)
 php artisan storage:link              # une seule fois, si public/storage absent
 php artisan optimize:clear
-php artisan config:cache              # ⚠️ voir C5 dans analyse.md : casse les env() hors config
+php artisan config:cache              # sans danger depuis C5 (plus aucun env() hors de config/)
 php artisan route:cache
 php artisan view:cache
 php artisan up
@@ -238,7 +238,7 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 |---|---|
 | Recompiler à chaque modification JS/CSS | `yarn dev` (serveur Vite à laisser tourner ; sinon `yarn build` après chaque modification) |
 | Vider les caches après un changement de `.env`, de config ou de routes | `php artisan optimize:clear` |
-| Ne **pas** lancer en local | `config:cache`, `route:cache` (voir C5 : ça masque les `env()`) |
+| Sous MAMP (Windows) | lancer `php artisan config:cache` (et le relancer après chaque modification du `.env`) : sans cache, Apache multithread lit mal le `.env` quand plusieurs requêtes arrivent en même temps, ce qui donne des erreurs 500 et 401 aléatoires sur `/data/*` (constaté le 2026-11-24 : 6 sur 40 en parallèle, 0 sur 60 avec le cache). `php artisan config:clear` pour revenir en arrière. |
 | Logs | `storage/logs/laravel.log` |
 | Tests / qualité | `php artisan test` · `vendor/bin/phpstan analyse` · `vendor/bin/php-cs-fixer fix --dry-run` |
 | Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, Les fichiers compilés (`public/build/`, `public/hot`) sont ignorés par git depuis D6 : plus besoin d'y penser. |

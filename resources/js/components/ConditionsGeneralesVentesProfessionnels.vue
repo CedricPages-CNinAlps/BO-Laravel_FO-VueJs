@@ -2,9 +2,9 @@
     <div class="CGV-Professionnels">
         <h2 style="text-align: center !important;">Conditions générales de ventes aux professionnels</h2>
         <p style="text-align: center !important;">En vigueur au 1er janvier 2024</p>
-        <v-btn style="margin-top: 20px" download color="light"
+        <v-btn style="margin-top: 20px" download color="grey-lighten-4"
                href="/cgv/CGV-entre-professionnels.pdf">
-            <v-icon right color="#079e39">
+            <v-icon end color="#079e39">
                 mdi-download
             </v-icon>
             Télécharger

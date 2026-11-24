@@ -2,8 +2,8 @@
     <div class="jumbotron-style">
         <v-row dense elevation="8">
             <v-col>
-                <v-img :src="img" :alt="alt" class="img white--text align-end"
-                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)">
+                <v-img :src="img" :alt="alt" class="img text-white align-end"
+                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)" cover>
                     <v-container class="contentJumbotron">
                         <h1 v-safe-html="title"></h1>
                         <!--                                                <p class="content scroller" id="style" v-safe-html="content"></p>-->

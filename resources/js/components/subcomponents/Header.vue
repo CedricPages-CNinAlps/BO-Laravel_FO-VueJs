@@ -7,9 +7,9 @@
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important; margin-top: 20px; padding-bottom: unset">
             <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
-                <router-link to="/" @click.native="$scrollToTop">
+                <router-link to="/" @click="$scrollToTop">
                     <span itemprop="name" hidden>Groupe MO logo</span>
-                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe" contain
+                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe"
                            src="/assets/logos/Groupe_MO.svg"/>
                     <!--                    transition="scale-transition"-->
                 </router-link>
@@ -32,15 +32,15 @@
             </v-row>
         </v-container>
         <!--        <SectionBanner />-->
-        <v-toolbar flat class="nav-toolbar" height="auto">
+        <v-toolbar flat color="white" class="nav-toolbar" height="auto">
             <!--MENU DESKTOP-->
-            <v-app-bar-nav-icon @click=" drawer = !drawer " x-large
-                                class="green--text burger-icon">
+            <v-app-bar-nav-icon @click=" drawer = !drawer " size="x-large"
+                                class="text-green burger-icon">
             </v-app-bar-nav-icon>
             <div class="movingButton">
                 <div v-for="tab in activateOngletsList"
                      :key="tab.id">
-                    <v-btn color="light"
+                    <v-btn color="grey-lighten-4" variant="elevated"
                            class="navigation"
                            :to="tab.route"
                            v-if="tab.route !== '/shop'"
@@ -48,13 +48,13 @@
                         <v-icon
                             color="#079e39"
                             class="pr-5"
-                            large
+                            size="36"
                         >
                             {{ tab.icon }}
                         </v-icon>
                         {{ tab.onglet }}
                     </v-btn>
-                    <v-btn v-else color="light"
+                    <v-btn v-else color="grey-lighten-4" variant="elevated"
                            class="navigation"
                            :href="witchShop"
                            target="_blank"
@@ -62,7 +62,7 @@
                         <v-icon
                             color="#079e39"
                             class="pr-5"
-                            large
+                            size="36"
                         >
                             {{ tab.icon }}
                         </v-icon>
@@ -76,30 +76,29 @@
         <!--        transition="dialog-bottom-transition center"-->
         <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;"
                   transition="dialog-bottom-transition center">
-            <v-card v-on="scope" style="width: 260px !important;">
+            <v-card style="width: 260px !important;">
                 <v-row class="pa-6">
                     <v-spacer></v-spacer>
                     <router-link to="/" class="logo-mobile">
                         <v-img
-                            @click.native="drawer = !drawer"
-                            alt="Groupe MO Logo" class="shrink"
-                            contain src="/images/import/logos/20220323094635.svg"
+                            @click="drawer = !drawer"
+                            alt="Groupe MO Logo" class="shrink" src="/images/import/logos/20220323094635.svg"
                             width="100"></v-img>
                     </router-link>
                 </v-row>
 
                 <v-list style="display: grid; justify-content: center">
                     <v-list-item-title style="width: 220px !important">
-                        <v-list-item-content>
+                        <div>
                             <div v-for="tab in activateOngletsList"
                                  :key="tab.id">
                             <v-btn style="margin-bottom: 20px"
-                                   color="light"
-                                   @click.native="drawer = !drawer"
+                                   color="grey-lighten-4" variant="elevated"
+                                   @click="drawer = !drawer"
                                    v-if="tab.route !== '/shop'"
                                    :to="tab.route">
                                 <v-icon
-                                    right
+                                    end
                                     color="#079e39"
                                     class="pr-5"
                                 >
@@ -109,13 +108,13 @@
                             </v-btn>
                             <v-btn style="margin-bottom: 20px"
                                    v-else
-                                   color="light"
-                                   @click.native="drawer = !drawer"
+                                   color="grey-lighten-4" variant="elevated"
+                                   @click="drawer = !drawer"
                                    :href="witchShop"
                                    target="_blank"
                                    >
                                 <v-icon
-                                    right
+                                    end
                                     color="#079e39"
                                     class="pr-5"
                                 >
@@ -124,7 +123,7 @@
                                 {{ tab.onglet }}
                             </v-btn>
                             </div>
-                        </v-list-item-content>
+                        </div>
                     </v-list-item-title>
                 </v-list>
             </v-card>
@@ -235,9 +234,6 @@ export default {
     display: none;
 }
 
-#app > div.v-dialog__content.v-dialog__content--active > div {
-    display: contents !important;
-}
 
 .logo-mobile {
     display: flex;

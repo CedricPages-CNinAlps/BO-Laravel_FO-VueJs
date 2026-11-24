@@ -5,23 +5,22 @@
         v-click-outside="onSelect"
         v-model="selectValueSearch"
         :items="searchOptions"
-        :search-input.sync="searchInput"
-        item-text="searchInformation"
+        v-model:search="searchInput"
+        item-title="searchInformation"
         placeholder="Recherche"
         prepend-icon="mdi-magnify"
         @focusout="clearData"
         color="#079e39"
-        clearable dense
+        clearable density="compact"
         rounded eager
     >
         <template v-slot:selection="data">
             <v-alert
-                outlined
-                text
-                dense
+                variant="outlined"
+                density="compact"
                 color="#079e39"
             >
-                Redirection vers la page {{ data.item.name }}&nbsp;&nbsp;
+                Redirection vers la page {{ data.item.raw.name }}&nbsp;&nbsp;
                 <v-progress-circular
                     indeterminate
                     :size="20"
@@ -43,36 +42,34 @@
                 </v-list-item-title>
             </v-list-item>
         </template>
-        <template v-slot:item="data">
-            <template>
-                <a
-                    class="detail difMozClass"
-                    style="display: flex;justify-content: space-between; align-items: center; align-content: center"
-                    :href="path+'/nos-marques/'+data.item.urlBrand" target="_blank">
-<!--                    :href="data.item.urlProduct ? path+'/nos-produits/'+data.item.urlProduct : path+'/nos-marques/'+data.item.urlBrand" target="_blank">-->
-                    <template>
-                        <v-list-item-avatar tile style="height: 60px !important; width: 60px !important;">
-                            <v-img contain
-                                   :src="data.item.src ? data.item.src : '/images/import/other/20220105161852.png'"
-                                   :alt="data.item.alt ? data.item.alt : 'Pas de logo'"></v-img>
-                        </v-list-item-avatar>
-                        <v-list-item-content>
-                            <v-list-item-title v-safe-html="data.item.name"></v-list-item-title>
-                            <v-list-item-subtitle v-safe-html="data.item.brand"></v-list-item-subtitle>
-                            <v-list-item-subtitle style="font-size: x-small; font-style: italic"
-                                                  v-safe-html="'Marque'"></v-list-item-subtitle>
-<!--                                                  v-safe-html="data.item.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>-->
-                        </v-list-item-content>
-                        <v-list-item-avatar
-                            tile v-for="(brand,index) in brandsReco" :key="index"
-                            v-if="brand.name === data.item.brand"
-                            id="avatarBrands" style="height: 60px !important; width: 60px !important;">
-                            <v-img contain :src="brand.src ? brand.src : '/images/import/other/20220105161852.png'"
-                                   :alt="brand.alt ? brand.alt : 'Pas de logo'"></v-img>
-                        </v-list-item-avatar>
+        <template v-slot:item="{ item, props }">
+            <a
+                class="detail difMozClass"
+                style="display: block"
+                :href="path+'/nos-marques/'+item.raw.urlBrand" target="_blank">
+<!--                    :href="item.raw.urlProduct ? path+'/nos-produits/'+item.raw.urlProduct : path+'/nos-marques/'+item.raw.urlBrand" target="_blank">-->
+                <v-list-item v-bind="props" :title="null">
+                    <template #prepend>
+                        <v-avatar rounded="0" size="60">
+                            <v-img :src="item.raw.src ? item.raw.src : '/images/import/other/20220105161852.png'"
+                                   :alt="item.raw.alt ? item.raw.alt : 'Pas de logo'"></v-img>
+                        </v-avatar>
                     </template>
-                </a>
-            </template>
+                    <v-list-item-title v-safe-html="item.raw.name"></v-list-item-title>
+                    <v-list-item-subtitle v-safe-html="item.raw.brand"></v-list-item-subtitle>
+                    <v-list-item-subtitle style="font-size: x-small; font-style: italic"
+                                          v-safe-html="'Marque'"></v-list-item-subtitle>
+<!--                                          v-safe-html="item.raw.urlProduct ? 'Produit' :  'Marque'"></v-list-item-subtitle>-->
+                    <template #append>
+                        <template v-for="(brand,index) in brandsReco" :key="index">
+                            <v-avatar v-if="brand.name === item.raw.brand" id="avatarBrands" rounded="0" size="60">
+                                <v-img :src="brand.src ? brand.src : '/images/import/other/20220105161852.png'"
+                                       :alt="brand.alt ? brand.alt : 'Pas de logo'"></v-img>
+                            </v-avatar>
+                        </template>
+                    </template>
+                </v-list-item>
+            </a>
         </template>
     </v-autocomplete>
     <!--    </v-container>-->

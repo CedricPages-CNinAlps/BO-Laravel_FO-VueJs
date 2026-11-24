@@ -6,18 +6,17 @@
             <h3 class="text-center">
                 <span itemprop="brand" hidden>Marque : {{ selectProduct[0].brand }}</span>
                 <v-img
-                    v-for="brand in brandsList"
+                    v-for="brand in brandsList.filter(brand => brand.name === selectProduct[0].brand)"
                     :key="brand.id"
-                    v-if="brand.name === selectProduct[0].brand"
-                    center contain height="200" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
+                    center height="200" :src="brand.src" :alt="'Logo marque ' + brand.alt"></v-img>
             </h3>
 
 <!--            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
 <!--                      background-color="#F04923" dense-->
 <!--                      half-increments readonly size="30"></v-rating>-->
 
-            <router-link @click.native="$scrollToTop" class="detail" :to="'/nos-marques/'+urlBrand">
-                <v-btn class="btn-product" type="button" color="#079e39" text> Retour à la marque {{ selectProduct[0].brand }}</v-btn>
+            <router-link @click="$scrollToTop" class="detail" :to="'/nos-marques/'+urlBrand">
+                <v-btn class="btn-product" type="button" color="#079e39" variant="text"> Retour à la marque {{ selectProduct[0].brand }}</v-btn>
             </router-link>
 
             <v-row>
@@ -26,7 +25,7 @@
                             class="sliderImg"
                             cycle
                             hide-delimiters
-                            show-arrows-on-hover
+                            show-arrows="hover"
                             interval="2000"
                         >
                             <div v-for="(item,i) in items"
@@ -38,7 +37,6 @@
                                     v-if="item.src !== null"
                                     :src="item.src"
                                     :alt="item.alt"
-                                    contain
                                     style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
                                 ></v-carousel-item>
                             </div>
@@ -50,7 +48,7 @@
                              v-show="item.src !== null"
                              style="width: 140px"
                         >
-                            <v-img itemprop="image" contain height="125" width="125"
+                            <v-img itemprop="image" height="125" width="125"
                                    :src="item.src"
                                    :alt="item.alt"></v-img>
                         </div>
@@ -67,7 +65,7 @@
 <!--                            </p>-->
 <!--                        </v-row>-->
 
-                        <v-chip color="#079e39" outlined v-show="selectProduct[0].pdf !== null">
+                        <v-chip color="#079e39" variant="outlined" v-show="selectProduct[0].pdf !== null">
                             <span itemprop="potentialAction">
                                 <a :href="selectProduct[0].pdf" target="_blank" style="color:#079e39 !important;">Fiche fournisseur</a></span>
                         </v-chip>
@@ -83,13 +81,13 @@
                     <v-card-actions class="button-contact" style="max-width: 344px !important;">
                         <router-link class="detail" :to="{
                     name: 'contact',
-                    params: {
+                    state: {
                         serv: 'Commercial',
                         obj: 'Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.',
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click.native="$scrollToTop">
+                    },}" @click="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39"
-                                elevation="2" large dark outlined rounded
+                                elevation="2" size="large" variant="outlined" rounded
                             >Demande de devis</v-btn>
                         </router-link>
                     </v-card-actions>
@@ -104,21 +102,21 @@
                     <v-card-actions class="button-contact" style="max-width: 344px !important;">
                         <router-link class="detail" :to="{
                     name: 'contact',
-                    params: {
+                    state: {
                         serv: 'Commercial',
                         obj: 'Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.',
                         msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + 'pour une quantité de _ _ _ _ _ _. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click.native="$scrollToTop">
+                    },}" @click="$scrollToTop">
                             <v-btn class="btn-contact" color="#079e39"
-                                   elevation="2" large dark outlined rounded
+                                   elevation="2" size="large" variant="outlined" rounded
                             >Demande de devis</v-btn>
                         </router-link>
                     </v-card-actions>
                 </v-col>
             </v-row>
 
-            <router-link @click.native="$scrollToTop" class="detail" :to="'/nos-marques/'+urlBrand">
-                <v-btn class="btn-product" type="button" color="#079e39" text> Retour à la marque {{ selectProduct[0].brand }}</v-btn>
+            <router-link @click="$scrollToTop" class="detail" :to="'/nos-marques/'+urlBrand">
+                <v-btn class="btn-product" type="button" color="#079e39" variant="text"> Retour à la marque {{ selectProduct[0].brand }}</v-btn>
             </router-link>
 
         </v-container>

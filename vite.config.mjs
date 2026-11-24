@@ -1,6 +1,7 @@
 import {defineConfig} from 'vite'
 import laravel from 'laravel-vite-plugin'
-import vue from '@vitejs/plugin-vue2'
+import vue from '@vitejs/plugin-vue'
+import vuetify from 'vite-plugin-vuetify'
 
 // Remplace Laravel Mix (Refonte-Vite). Sortie : public/build/ + manifest, lus par @vite() dans les vues Blade.
 export default defineConfig({
@@ -10,6 +11,7 @@ export default defineConfig({
             refresh: true,
         }),
         vue(),
+        vuetify({autoImport: true}), // composants Vuetify importés à la demande
     ],
     // Les variables MIX_* du .env restent lues telles quelles (import.meta.env.MIX_…) : rien à renommer sur les serveurs.
     envPrefix: ['VITE_', 'MIX_'],
