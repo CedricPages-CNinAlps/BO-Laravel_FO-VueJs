@@ -75,43 +75,6 @@ class ContactSaveController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
-    public function create(Request $request): JsonResponse
-    {
-        $this->validate($request, [
-            'company' => 'required',
-            'gender' => 'required',
-            'firstname' => 'required',
-            'lastname' => 'required',
-            'email' => 'required|email:rfc,dns',
-            'mobilePhone' => 'required',
-            'agences' => 'required',
-            'message' => 'required',
-            //            'filename' => 'string',
-        ]);
-
-//        $newContactSave = new ContactSave();
-//        $newContactSave->company = $request->input('company');
-//        $newContactSave->gender = $request->input('gender');
-//        $newContactSave->firstname = $request->input('firstname');
-//        $newContactSave->lastname = $request->input('lastname');
-//        $newContactSave->email = $request->input('email');
-//        $newContactSave->mobilePhone = $request->input('mobilePhone');
-//        $newContactSave->agences = $request->input('agences');
-//        $newContactSave->service = $request->input('service');
-//        $newContactSave->affirmation = $request->input('affirmation');
-//        $newContactSave->subject = $request->input('subject');
-//        $newContactSave->message = $request->input('message');
-//        $newContactSave->filename = config('app.url') . '/uploads/filereceived/' . $request->input('filename');
-//        $newContactSave-> save();
-
-        return response()->json(
-            [
-                'success' => true,
-                'comeback' => 'Form is saved'
-            ]
-        );
-    }
-
     public function show($id)
     {
         $users = User::all();

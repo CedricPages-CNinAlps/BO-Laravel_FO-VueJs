@@ -90,4 +90,13 @@ class ContactSubmitTest extends TestCase
         $this->assertStringContainsString('&lt;a href=', $internal[0]['body']);
         $this->assertStringNotContainsString('<a href="http://phishing', $internal[0]['body']);
     }
+
+    // N11 : /submit archive seul le contact (une ligne) ; l'ancien appel « save-form » n'existe plus.
+    public function test_submit_archive_le_contact_et_save_form_n_existe_plus()
+    {
+        $this->post('/submit', $this->fields())->assertOk();
+        $this->assertSame(1, \App\Models\ContactSave::count());
+
+        $this->assertNotSame(200, $this->post('/bo-groupe-mo/contactsaved/save-form', $this->fields())->status());
+    }
 }

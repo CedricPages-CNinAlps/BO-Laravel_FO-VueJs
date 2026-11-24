@@ -67,12 +67,7 @@ export default {
                         this.errors = {message: ["Trop d'envois en peu de temps, réessayez dans quelques minutes."]}
                     }
                 })
-
-            axios
-                .post('bo-groupe-mo/contactsaved/save-form', this.fields)
-                .then(responseBis => {
-                    this.fields = {}
-                })
+            // N11 : plus d'appel à « save-form » (il n'enregistrait rien) ; /submit archive le contact.
         },
     },
 }
