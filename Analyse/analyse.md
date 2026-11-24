@@ -188,7 +188,8 @@ Points nouveaux, absents de la première analyse. Vérifiés dans le code ou sur
   <span style="color:red">🔴 **Corrigé** (branche `Analyse-Audit2`). `ImageController`, `ImageRepository` et le modèle `Image` supprimés (99 lignes, plus aucune référence). Migration `2026_11_24_000001_drop_unused_images_table` : la table n'est supprimée **que si elle est vide** ; si la prod y a des lignes, elle est conservée et la migration l'affiche (rien n'est détruit). En local, la table était déjà absente alors que sa migration de création est marquée « Ran ». Test : `DropImagesTableTest` (vide → supprimée, remplie → conservée).</span>
 
 ### Confort
-- **N13. Références d'offres d'emploi en double possibles** (`JobController`, `'MO-'.date('dmYis')` sans l'heure). **À faire** : `date('dmYHis')`. · ⏱ 2 min
+- **N13. Références d'offres d'emploi en double possibles** (`JobController`, `'MO-'.date('dmYis')` sans l'heure). **À faire** : `date('dmYHis')`. · ⏱ 2 min  
+  <span style="color:red">🔴 **Corrigé** (branche `Analyse-Audit2`). Référence `MO-` + `dmYHis` (heure ajoutée), date lue par `now()` pour que le test la fige. Les références existantes ne changent pas (aucun doublon en base). Test : `JobReferenceTest`, en échec sur l'ancien format.</span>
 - **N14. Restes** : `HomeController` charge `HeaderOnglet::all()` sans s'en servir (une requête par page publique) ; `VideoController::Name_Rewriting`, 5ᵉ copie du code des slugs oubliée en B3, disparaît avec N1. · ⏱ 10 min
 
 ⏱ Total du deuxième audit : **≈ 3 h 30**. Non vérifiés : composants Vue en détail, `public/js/editor.js`, vues Blade une par une, configuration réelle du serveur de prod.
