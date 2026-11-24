@@ -176,3 +176,7 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 
 - [ ] Après déploiement, coller l'adresse d'un article et d'un produit dans l'inspecteur de publication de LinkedIn (https://www.linkedin.com/post-inspector/) ou le débogueur de partage de Facebook : le titre, la description et l'image doivent être ceux de la page, plus « Accueil Groupe MO ». Ces outils gardent l'ancien aperçu en cache : demander un nouveau passage.
 - [ ] Dans la Search Console de Google, inspecter une URL de produit : le titre indexé doit être le bon.
+
+## 16. N5 : sitemap
+
+- [ ] Après déploiement, soumettre de nouveau `https://<domaine>/sitemap.xml` dans la Search Console de Google (Sitemaps) et vérifier qu'il est lu sans erreur. Les anciennes « pages » qui étaient des images disparaîtront d'elles-mêmes.
