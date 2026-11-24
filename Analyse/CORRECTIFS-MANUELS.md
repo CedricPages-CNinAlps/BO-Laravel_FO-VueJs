@@ -180,3 +180,7 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 ## 16. N5 : sitemap
 
 - [ ] Après déploiement, soumettre de nouveau `https://<domaine>/sitemap.xml` dans la Search Console de Google (Sitemaps) et vérifier qu'il est lu sans erreur. Les anciennes « pages » qui étaient des images disparaîtront d'elles-mêmes.
+
+## 17. N12 : table `images`
+
+- [ ] Au déploiement, `php artisan migrate --force` supprime la table `images` de l'ancien module, **seulement si elle est vide**. Si la commande affiche « la table `images` n'est pas vide, elle est conservée », regarder son contenu (`SELECT * FROM images`) avant de la supprimer à la main : le site n'utilise que `pictures`.

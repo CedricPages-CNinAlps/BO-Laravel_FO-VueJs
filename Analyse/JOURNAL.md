@@ -55,3 +55,4 @@
 | 2026-11-24 | N9 | `NewPasswordController::changePassword` : `min:6` → `Password::defaults()`. `ChangePasswordTest`. |
 | 2026-11-24 | N10 | `LimitController` : 6 méthodes → `limitValueUpdate($request, $id, $back)`, `back` en paramètre de route ; route `limits/post-update` (inutilisée) retirée. −61 lignes. `LimitUpdateTest`. |
 | 2026-11-24 | N11 | `FormMixin.js` : second `axios.post` retiré ; route et méthode `create` supprimées. Build OK. |
+| 2026-11-24 | N12 | 3 fichiers supprimés, migration de suppression prudente (table vide seulement). Appliquée en local. Suite : 92 OK + 1 ignoré ; PHPStan inchangé (31, déjà présentes). |
