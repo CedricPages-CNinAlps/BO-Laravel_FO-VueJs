@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Brand;
 use App\Models\Picture;
 use App\Models\Post;
+use App\Models\Product;
 use App\Models\User;
 use App\Models\Video;
 use App\Support\Visibility;
@@ -27,9 +28,13 @@ class SitemapTest extends TestCase
         Post::forceCreate($off + ['name' => 'Brouillon', 'urlSEO' => 'brouillon', 'abstract' => 'a', 'content' => 'x', 'img' => '', 'alt' => '']);
         Brand::forceCreate($on + ['name' => 'Bosch', 'urlBrand' => 'bosch', 'description' => 'd', 'src' => '', 'alt' => 'a']);
         Brand::forceCreate($off + ['name' => 'Cachee', 'urlBrand' => 'cachee', 'description' => 'd', 'src' => '', 'alt' => 'a']);
-        Picture::forceCreate($on + ['name' => 'p', 'image' => 'p.png', 'path' => '/images/import/products/p.png']);
-        Picture::forceCreate($on + ['name' => 'p bis', 'image' => 'p.png', 'path' => '/images/import/products/p.png']); // même fichier
-        Picture::forceCreate($off + ['name' => 'q', 'image' => 'q.png', 'path' => '/images/import/products/q.png']);
+        Picture::forceCreate($on + ['name' => 'p', 'image' => 'p.png', 'path' => '/images/import/agencies/p.png']);
+        Picture::forceCreate($on + ['name' => 'p bis', 'image' => 'p.png', 'path' => '/images/import/agencies/p.png']); // même fichier
+        Picture::forceCreate($off + ['name' => 'q', 'image' => 'q.png', 'path' => '/images/import/agencies/q.png']);
+        Picture::forceCreate($on + ['name' => 'r', 'image' => 'r.png', 'path' => '/images/import/products/r.png']); // page redirigée
+        Product::forceCreate($on + ['name' => 'Gants', 'brand' => 'Bosch', 'urlProduct' => 'gants', 'description' => 'd', 'src' => '', 'alt' => 'a']);
+        \App\Models\HeaderOnglet::forceCreate(['onglet' => 'Nos produits', 'route' => '/nos-produits', 'icon' => '']);
+        \App\Models\HeaderOnglet::forceCreate(['onglet' => 'Agences', 'route' => '/agences', 'icon' => '']);
         Video::forceCreate($on + ['name' => 'Film', 'detail' => 'd', 'video' => 'film.mp4', 'path' => '/videos/film.mp4', 'pathimage' => '/videos/film.png']);
 
         $response = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'text/xml; charset=utf-8');
@@ -46,11 +51,12 @@ class SitemapTest extends TestCase
 
         $this->assertArrayHasKey('https://site.test/actualites/article', $urls);
         $this->assertArrayHasKey('https://site.test/nos-marques/bosch', $urls);
-        $this->assertSame(['https://site.test/images/import/products/p.png'], $urls['https://site.test/nos-produits']['images']);
+        $this->assertSame(['https://site.test/images/import/agencies/p.png'], $urls['https://site.test/agences']['images']);
         $this->assertSame(['https://site.test/videos/film.mp4'], $urls['https://site.test/actualites/article']['videos']);
 
         $xmlText = $response->getContent();
-        foreach (['brouillon', 'cachee', 'q.png', 'bo-groupe-mo'] as $absent) {
+        // /nos-produits et ses fiches redirigent vers la boutique (.htaccess de prod) : ni la page, ni les fiches, ni leurs images
+        foreach (['brouillon', 'cachee', 'q.png', 'bo-groupe-mo', '/nos-produits', 'r.png'] as $absent) {
             $this->assertStringNotContainsString($absent, $xmlText);
         }
         foreach (array_keys($urls) as $loc) {

@@ -23,6 +23,10 @@ class SitemapsController extends Controller
         'products' => '/nos-produits', 'teams' => '/le-groupe',
     ];
 
+    // Redirigées en 301 vers la boutique par le .htaccess de prod (gardées pour le référencement) : un sitemap ne liste
+    // que des adresses finales, Google ignore et signale celles qui redirigent.
+    private const REDIRECTED = '/nos-produits';
+
     private const PRIORITIES = [
         '/' => 1, '/le-groupe' => 1, '/agences' => 0.9, '/nos-produits' => 0.8,
         '/nos-marques' => 0.7, '/actualites' => 0.6, '/contact-prenons-un-cafe' => 0.5,
@@ -66,6 +70,8 @@ class SitemapsController extends Controller
                 $pages["/actualites/{$post->urlSEO}"]['videos'][] = $video;
             }
         }
+
+        $pages = array_filter($pages, fn ($path) => $path !== self::REDIRECTED && ! str_starts_with($path, self::REDIRECTED . '/'), ARRAY_FILTER_USE_KEY);
 
         return response()->view('contents.autoSiteMap.index', ['pages' => $pages])->header('Content-Type', 'text/xml');
     }

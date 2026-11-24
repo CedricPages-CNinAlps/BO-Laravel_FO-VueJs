@@ -58,3 +58,4 @@
 | 2026-11-24 | N12 | 3 fichiers supprimés, migration de suppression prudente (table vide seulement). Appliquée en local. Suite : 92 OK + 1 ignoré ; PHPStan inchangé (31, déjà présentes). |
 | 2026-11-24 | N13 | `JobController::store` : `date('dmYis')` → `now()->format('dmYHis')`. `JobReferenceTest`. |
 | 2026-11-24 | N14 et documentation | N14 déjà réglé (P3, N1) : marqué. `analyse.md` : consignes de l'époque Laravel Mix corrigées (D6 : `yarn prod` → `yarn build` ; P4 : `public/js/chunks/`, `mix-manifest.json` → `public/build/`) ; en-tête du second audit : tous les points traités. |
+| 2026-11-24 | Sitemap sans `/nos-produits` | Précision de l'utilisateur : les redirections 301 vers la boutique sont gardées pour le référencement. `/nos-produits` et tout ce qui est dessous retirés du sitemap (adresses qui redirigent) ; `.htaccess` inchangé. `SitemapTest` mis à jour (échoue sans le filtre). Base locale : 154 pages, 303 images, 11 vidéos. |
