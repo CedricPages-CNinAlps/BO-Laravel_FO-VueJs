@@ -53,3 +53,4 @@
 | 2026-11-24 | N7 (vidéos) | `VideoController::update` → `$request->only('name', 'detail')`, `Video::$fillable` = `name`, `detail`. Ancien code : `BadMethodCallException` (le modèle était remplacé par le fichier envoyé). Suite : 87 OK + 1 ignoré. |
 | 2026-11-24 | N8 | Test des envois piégés ajouté (`MediaFilesTest`), avec de vrais fichiers temporaires : le faux `UploadedFile` de Laravel déduit son type du nom, la validation l'aurait accepté. Total N8 : 9 tests images/vidéos. |
 | 2026-11-24 | N9 | `NewPasswordController::changePassword` : `min:6` → `Password::defaults()`. `ChangePasswordTest`. |
+| 2026-11-24 | N10 | `LimitController` : 6 méthodes → `limitValueUpdate($request, $id, $back)`, `back` en paramètre de route ; route `limits/post-update` (inutilisée) retirée. −61 lignes. `LimitUpdateTest`. |

@@ -261,7 +261,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [PostController::class, 'show']);
                 Route::delete('delete/{id}', [PostController::class, 'destroy'])
                     ->name('delete-post');
-                Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
+                Route::put('post-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'posts-manage');
 
                 //------------------------//
             });
@@ -304,7 +304,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [ProductController::class, 'show']);
                 Route::delete('delete/{id}', [ProductController::class, 'destroy'])
                     ->name('delete-product');
-                Route::put('product-update/{id}', [LimitController::class, 'productLimitUpdate']);
+                Route::put('product-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'products-manage');
 
             });
 
@@ -324,7 +324,7 @@ Route::prefix('bo-groupe-mo')
                 Route::get('show/{id}', [BrandController::class, 'show']);
                 Route::delete('delete/{id}', [BrandController::class, 'destroy'])
                     ->name('delete-brand');
-                Route::put('brand-update/{id}', [LimitController::class, 'brandLimitUpdate']);
+                Route::put('brand-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'brands-manage');
 
             });
 
@@ -391,11 +391,6 @@ Route::prefix('bo-groupe-mo')
                     ->name('save-form-contact');
             });
 
-        Route::prefix('limits')
-            ->group(function () {
-                Route::put('post-update/{id}', [LimitController::class, 'postLimitUpdate']);
-            });
-
         Route::prefix('home-page')
             ->group(function () {
                 Route::get('manage', [LimitController::class, 'manageLimits'])
@@ -405,9 +400,9 @@ Route::prefix('bo-groupe-mo')
                 Route::get('edit/{id}', [LimitController::class, 'edit'])
                     ->name('edit-homepage');
                 Route::put('update/{id}', [LimitController::class, 'update']);
-                Route::put('product-update/{id}', [LimitController::class, 'homeProductLimitUpdate']);
-                Route::put('brand-update/{id}', [LimitController::class, 'homeBrandLimitUpdate']);
-                Route::put('post-update/{id}', [LimitController::class, 'homePostLimitUpdate']);
+                Route::put('product-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'homepage-manage');
+                Route::put('brand-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'homepage-manage');
+                Route::put('post-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'homepage-manage');
             });
 
         Route::prefix('job-offer')

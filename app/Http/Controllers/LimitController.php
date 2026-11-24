@@ -107,7 +107,9 @@ class LimitController extends Controller
         return redirect()->route('homepage-manage');
     }
 
-    public function productLimitUpdate(Request $request,$id)
+    // N10 : nombre d'éléments affichés (produits, marques, articles), depuis leur liste ou la page d'accueil du BO.
+    // Avant : 6 méthodes identiques ; la page de retour vient de la route (->defaults('back', …)).
+    public function limitValueUpdate(Request $request, $id, string $back)
     {
         $request->validate([
             'limitvalue' => 'required|integer|min:0',
@@ -117,71 +119,6 @@ class LimitController extends Controller
         $updateLimit->limitvalue = $request->get('limitvalue');
         $updateLimit->save();
 
-        return redirect()->route('products-manage');
-    }
-
-    public function brandLimitUpdate(Request $request,$id)
-    {
-        $request->validate([
-            'limitvalue' => 'required|integer|min:0',
-        ]);
-
-        $updateLimit = Limit::findOrFail($id);
-        $updateLimit->limitvalue = $request->get('limitvalue');
-        $updateLimit->save();
-
-        return redirect()->route('brands-manage');
-    }
-
-    public function postLimitUpdate(Request $request,$id)
-    {
-        $request->validate([
-            'limitvalue' => 'required|integer|min:0',
-        ]);
-
-        $updateLimit = Limit::findOrFail($id);
-        $updateLimit->limitvalue = $request->get('limitvalue');
-        $updateLimit->save();
-
-        return redirect()->route('posts-manage');
-    }
-
-    public function homeProductLimitUpdate(Request $request,$id)
-    {
-        $request->validate([
-            'limitvalue' => 'required|integer|min:0',
-        ]);
-
-        $updateLimit = Limit::findOrFail($id);
-        $updateLimit->limitvalue = $request->get('limitvalue');
-        $updateLimit->save();
-
-        return redirect()->route('homepage-manage');
-    }
-
-    public function homeBrandLimitUpdate(Request $request,$id)
-    {
-        $request->validate([
-            'limitvalue' => 'required|integer|min:0',
-        ]);
-
-        $updateLimit = Limit::findOrFail($id);
-        $updateLimit->limitvalue = $request->get('limitvalue');
-        $updateLimit->save();
-
-        return redirect()->route('homepage-manage');
-    }
-
-    public function homePostLimitUpdate(Request $request,$id)
-    {
-        $request->validate([
-            'limitvalue' => 'required|integer|min:0',
-        ]);
-
-        $updateLimit = Limit::findOrFail($id);
-        $updateLimit->limitvalue = $request->get('limitvalue');
-        $updateLimit->save();
-
-        return redirect()->route('homepage-manage');
+        return redirect()->route($back);
     }
 }
