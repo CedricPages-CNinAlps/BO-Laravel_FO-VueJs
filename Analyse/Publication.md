@@ -169,7 +169,7 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
        RewriteRule ^ index.php [L]
    </IfModule>
    ```
-4. **`.env`** : `cp .env.example .env`, puis compléter. `.env.example` ne contient pas les variables propres au projet, sans lesquelles les rôles et le formulaire de contact ne fonctionnent pas :
+4. **`.env`** : `cp .env.example .env`. Depuis le 2026-11-24, `.env.example` contient toutes les variables du projet, avec des valeurs locales pour MAMP (détail : [documentation.md §8](../documentation.md#8-configuration)). Pour mémoire, l'essentiel :
    ```dotenv
    APP_NAME="Groupe MO"
    APP_URL=http://localhost:8888          # port MAMP
