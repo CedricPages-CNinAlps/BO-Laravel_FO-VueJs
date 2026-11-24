@@ -168,7 +168,8 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    // N6 : toujours Secure si le site est en https (prod, preprod), même si le .env dit false ; en local (http) : le .env.
+    'secure' => (bool) env('SESSION_SECURE_COOKIE') || str_starts_with((string) env('APP_URL'), 'https://'),
 
     /*
     |--------------------------------------------------------------------------
