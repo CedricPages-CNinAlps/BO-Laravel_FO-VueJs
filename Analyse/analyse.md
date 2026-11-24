@@ -130,7 +130,7 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
   <span style="color:green">🟢 **Reste à faire, en manuel** : au premier déploiement, vérifier que la prod a bien `APP_ENV=production` (sinon le site public serait fermé) et la preprod `APP_ENV=local` ; lancer `php artisan route:clear` (ou `route:cache`) sur chaque serveur.</span>
 - **D6, assets compilés commités** : conflits permanents sur `public/js` et les lockfiles (cf. le working tree actuel). Le README est celui de Laravel par défaut. · ⏱ 3 h (build au déploiement et scripts)  
   <span style="color:red">🔴 **Corrigé** (branche `correctifs-dette-technique`) : `admin.js`, `backoffice.js`, `app.css`, `mix-manifest.json` et leurs `.map`/`.LICENSE.txt` ne sont plus suivis (ignorés par git, toujours produits par `yarn dev`/`yarn prod`). Un seul fichier de verrouillage : `yarn.lock` (`package-lock.json`, périmé, et `package.old.json` supprimés). Vrai README. `public/js/editor.js`, écrit à la main, reste versionné.</span>  
-  <span style="color:green">🟢 **Reste à faire, en manuel** : toujours lancer `yarn prod` avant un envoi en prod (Publication.md §1). Après un `git clone` ou un passage par une ancienne branche, recompiler (`yarn dev`).</span>
+  <span style="color:green">🟢 **Reste à faire, en manuel** : toujours lancer `yarn build` avant un envoi en prod et envoyer `public/build/` (Publication.md §1). Après un `git clone` ou un passage par une ancienne branche, recompiler (`yarn build`, ou `yarn dev` pendant le développement). *(Mis à jour après Refonte-Vite : `yarn prod` et Laravel Mix n'existent plus.)*</span>
 - **D7** : environ 70 branches distantes anciennes, dont des reverts Snyk. · ⏱ 1 h 30 (ménage des branches 30 min et README 1 h)  
   <span style="color:red">🔴 **Annulé** (2026-11-23) : choix de garder toutes les branches et tout l'historique. Le README a été écrit avec D6.</span>
 
@@ -146,7 +146,7 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
   <span style="color:green">🟢 **Reste** : (d) rendu Blade complet, seulement si le référencement le demande encore. Une URL inconnue renvoie toujours 200 avec les méta de l'accueil (le site Vue redirige) : un vrai 404 serait mieux pour Google.</span>
 - **P4** : tous les composants de page sont dans un seul bundle (`require()` sans découpage par route). · ⏱ 30 min  
   <span style="color:red">🔴 **Corrigé** (branche `Analyse-Performance`) : les 16 pages sont chargées à la demande (`import()` par route), dans `public/js/chunks/` (ignoré par git, comme `front.js`). `front.js` en prod : 2,13 Mo au lieu d'environ 2,7 Mo (pages comprises) ; Leaflet (200 Ko) n'est plus téléchargé que sur `/agences`. Le reste de `front.js` est surtout Vuetify, chargé en entier : à traiter avec D1.</span>  
-  <span style="color:green">🟢 **Reste à faire, en manuel** : au déploiement, envoyer aussi `public/js/chunks/` avec `front.js` et `mix-manifest.json` (Publication.md).</span>
+  <span style="color:green">🟢 **Reste à faire, en manuel** : au déploiement, envoyer `public/build/` en entier (pages découpées comprises, `manifest.json`) ; `public/js/chunks/` et `mix-manifest.json` n'existent plus depuis Refonte-Vite (Publication.md §1).</span>
 
 ## 5. Points positifs
 - Structure BO homogène : une fois un module compris, on les comprend tous.
@@ -156,7 +156,7 @@ Ils renvoient `Model::all()`, **y compris les éléments hors ligne** (`visibili
 
 ## 6. Deuxième audit (2026-11-23, après les correctifs C1 à D6)
 
-Points nouveaux, absents de la première analyse. Vérifiés dans le code ou sur la base locale. Tous sont <span style="color:green">🟢 **à faire**</span>.
+Points nouveaux, absents de la première analyse. Vérifiés dans le code ou sur la base locale. <span style="color:red">🔴 **Tous traités**</span> (N1, N2 : branche `Analyse-Securite-N1-N2` ; N3 à N14 : branche `Analyse-Audit2`). N5 a été revu : son constat initial était faux.
 
 ### À corriger en priorité
 - **N1. HAUTE : l'envoi de vidéos permet d'exécuter du code** (`VideoController::store`). Vidéo et image d'aperçu sont enregistrées dans `public/videos/` avec **l'extension donnée par le client** (seul le contenu est contrôlé). Un compte éditeur peut envoyer une vraie vidéo nommée `x.php`, qu'Apache exécute via `/videos/x.php`. Même faille que C2, côté BO. **À faire** : `hashName()` (nom aléatoire, extension tirée du contenu) et `.htaccess` qui interdit PHP dans `public/videos/`. · ⏱ 30 min  
@@ -190,6 +190,7 @@ Points nouveaux, absents de la première analyse. Vérifiés dans le code ou sur
 ### Confort
 - **N13. Références d'offres d'emploi en double possibles** (`JobController`, `'MO-'.date('dmYis')` sans l'heure). **À faire** : `date('dmYHis')`. · ⏱ 2 min  
   <span style="color:red">🔴 **Corrigé** (branche `Analyse-Audit2`). Référence `MO-` + `dmYHis` (heure ajoutée), date lue par `now()` pour que le test la fige. Les références existantes ne changent pas (aucun doublon en base). Test : `JobReferenceTest`, en échec sur l'ancien format.</span>
-- **N14. Restes** : `HomeController` charge `HeaderOnglet::all()` sans s'en servir (une requête par page publique) ; `VideoController::Name_Rewriting`, 5ᵉ copie du code des slugs oubliée en B3, disparaît avec N1. · ⏱ 10 min
+- **N14. Restes** : `HomeController` charge `HeaderOnglet::all()` sans s'en servir (une requête par page publique) ; `VideoController::Name_Rewriting`, 5ᵉ copie du code des slugs oubliée en B3, disparaît avec N1. · ⏱ 10 min  
+  <span style="color:red">🔴 **Fait** : `HeaderOnglet::all()` retiré avec P3, `Name_Rewriting` avec N1.</span>
 
 ⏱ Total du deuxième audit : **≈ 3 h 30**. Non vérifiés : composants Vue en détail, `public/js/editor.js`, vues Blade une par une, configuration réelle du serveur de prod.

@@ -57,3 +57,4 @@
 | 2026-11-24 | N11 | `FormMixin.js` : second `axios.post` retiré ; route et méthode `create` supprimées. Build OK. |
 | 2026-11-24 | N12 | 3 fichiers supprimés, migration de suppression prudente (table vide seulement). Appliquée en local. Suite : 92 OK + 1 ignoré ; PHPStan inchangé (31, déjà présentes). |
 | 2026-11-24 | N13 | `JobController::store` : `date('dmYis')` → `now()->format('dmYHis')`. `JobReferenceTest`. |
+| 2026-11-24 | N14 et documentation | N14 déjà réglé (P3, N1) : marqué. `analyse.md` : consignes de l'époque Laravel Mix corrigées (D6 : `yarn prod` → `yarn build` ; P4 : `public/js/chunks/`, `mix-manifest.json` → `public/build/`) ; en-tête du second audit : tous les points traités. |
