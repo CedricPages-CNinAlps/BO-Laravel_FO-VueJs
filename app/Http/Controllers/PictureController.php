@@ -297,16 +297,10 @@ class PictureController extends Controller
             'detail' => 'required'
         ]);
 
-        $input = $request->all();
-
-        if ($request->has('image')) {
-            $image = $request->file('image');
-            $input['image'] = "$image";
-        } else {
-            unset($input['image']);
-        }
-
-        $picture->update($input);
+        // N4 : la description n'était jamais enregistrée (absente de $fillable).
+        // N7 : on ne remplace plus le fichier ici (le formulaire n'en envoie pas) ; avant, un fichier envoyé
+        // aurait écrit son chemin temporaire PHP dans la colonne `image`.
+        $picture->update($request->only('name', 'detail'));
 
         return redirect()->route('pictures.index')
             ->with('success', 'Image mise à jour avec succès');

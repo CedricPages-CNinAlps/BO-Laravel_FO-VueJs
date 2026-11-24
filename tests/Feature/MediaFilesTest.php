@@ -86,6 +86,21 @@ class MediaFilesTest extends TestCase
         $this->assertSame(0, Picture::count());
     }
 
+    // N4 : la description n'était jamais enregistrée ; N7 : un fichier envoyé écrivait son chemin temporaire dans `image`.
+    public function test_modifier_une_image_enregistre_nom_et_description_et_ignore_un_fichier()
+    {
+        $picture = Picture::forceCreate(['name' => 'avant', 'detail' => 'ancienne', 'image' => 'x.png', 'path' => '/images/import/brands/x.png']);
+
+        $this->put("/bo-groupe-mo/pictures/{$picture->id}", [
+            'name' => 'après', 'detail' => 'nouvelle description',
+            'image' => UploadedFile::fake()->image('autre.png'), 'path' => '/ailleurs.png',
+        ])->assertRedirect(route('pictures.index'));
+
+        $picture->refresh();
+        $this->assertSame(['après', 'nouvelle description', 'x.png', '/images/import/brands/x.png'],
+            [$picture->name, $picture->detail, $picture->image, $picture->path]);
+    }
+
     public function test_supprimer_une_video_n_efface_pas_l_image_de_la_mediatheque_qui_lui_sert_d_apercu()
     {
         $poster = $this->file('images/import/post-articles/n2-apercu.png');

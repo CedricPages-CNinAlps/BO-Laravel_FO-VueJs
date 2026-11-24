@@ -10,8 +10,9 @@ class Picture extends Model
 {
     use HasFactory, HasVisibility;
 
+    // N4 : `detail` (le formulaire d'édition l'envoie) ; `image` et `path` ne sont écrits que par store()
     protected $fillable = [
-        'name', 'image'
+        'name', 'detail'
     ];
 
     /**
