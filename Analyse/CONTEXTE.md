@@ -12,7 +12,7 @@
 | Back | Laravel | 13.43 *(Refonte-Laravel13, 2026-11-24 ; avant : 8.83.27)* | Maintenu |
 | Runtime | PHP | ≥ 8.3 (prod), 8.5 en local, image Docker 8.3-fpm | Maintenu |
 | Front public | Vue 3 + Vue Router 4 + Vuex 4 + Vuetify 3 *(Refonte-Vue3, 2026-11-24 ; avant : Vue 2.7, Vuetify 2)* | 3.5 / 3.13 | Maintenu |
-| Back-office | Blade + Tailwind 3 + Alpine 3 (Breeze) | - | OK |
+| Back-office | Blade + Tailwind 3 + Bootstrap 5 + jQuery (CDN) *(Refonte-NPM, 2026-11-24 : un seul Bootstrap, Alpine retiré car inutilisé)* | 3.4 / 5.3 | OK |
 | Build | Vite 7 + laravel-vite-plugin 2 *(Refonte-Vite ; avant : Laravel Mix 6 / Webpack 5)* | 7.3 | Maintenu |
 | BDD | MySQL (Docker) | - | - |
 | Divers | Matomo (vue-matomo, siteId 3), tarteaucitron (cookies), Leaflet (carte), Intervention Image 3, spatie/activitylog 4, spatie/honeypot 4 | | |

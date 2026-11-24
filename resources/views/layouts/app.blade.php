@@ -356,7 +356,7 @@
                                         <li class="nav-item bg-lg dropdown show">
                                             <a class="btn btn-none dropdown-toggle menuPosition"
                                                href="#"
-                                               role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                               role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true"
                                                aria-expanded="false">
                                                 @svg('images/pictos/medias.svg', '')
                                                 <div class="Account"
@@ -470,7 +470,7 @@
                                 <li class="nav-item bg-lg dropdown show">
                                     <a class="btn btn-none dropdown-toggle menuPosition"
                                        href="{{ route('teams-manage') }}"
-                                       role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                       role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true"
                                        aria-expanded="false">
                                         @svg('images/pictos/teams-manage.svg', '')
                                         <div class="Account"
@@ -681,12 +681,6 @@
     </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
-        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
-        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-        crossorigin="anonymous"></script>
 
 </body>
 </html>
@@ -702,6 +696,5 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tinymce@7.3.0/skins/ui/oxide/content.min.css">
 {{--<script src="https://scribens.fr/API/tinymce.plugin.js"></script>--}}
 
-<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 <script src="/js/editor.js"></script>
 

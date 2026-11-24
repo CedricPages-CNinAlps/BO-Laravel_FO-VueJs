@@ -151,7 +151,7 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 ## 11. D1 front : Vite (branche `Refonte-Vite`)
 
 - [ ] Au déploiement, envoyer `public/build/` en entier (produit par `yarn build`) ; ne jamais envoyer `public/hot`. Les anciens `public/js/front.js`, `public/js/backoffice.js`, `public/js/chunks/`, `public/css/app.css` et `public/mix-manifest.json` ne servent plus et peuvent être supprimés du serveur (garder `public/js/editor.js`).
-- [ ] Le BO charge jQuery 3.6.4 depuis jsDelivr (avec contrôle d'intégrité), comme Bootstrap et TinyMCE : si la prod bloque les CDN, il faudra l'héberger dans `public/js/`.
+- [ ] Le BO charge jQuery 3.6.4 depuis jsDelivr (avec contrôle d’intégrité), comme TinyMCE : si la prod bloque les CDN, il faudra l'héberger dans `public/js/`.
 - [ ] Vérifier dans Matomo la part de visiteurs sur des navigateurs antérieurs à 2020 (IE11, iOS 13 ou moins) : le site ne les vise plus. S'il y en a, ajouter `@vitejs/plugin-legacy`.
 - [ ] Constat sans rapport avec Vite (déjà vrai avant) : vue-matomo charge `matomo.js` depuis l'adresse du site (`MIX_APP_URL`) et non depuis le serveur Matomo. Il reçoit donc une page HTML (« Unexpected token '<' ») et ne suit pas les changements de page. À traiter avec C8 (§8).
 
@@ -160,3 +160,8 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 - [ ] Après déploiement, faire le tour du site public sur un vrai téléphone et un ordinateur, avec les vraies images (absentes en local, elles n'ont pas pu être comparées) : logo de l'en-tête, cartes agences, marques et produits, carrousels.
 - [ ] Tester sur la prod : « Demander un devis » depuis un produit, « Nous contacter » depuis une agence et « Postuler » depuis une offre d'emploi, qui doivent pré-remplir le formulaire de contact (ces données passent maintenant par `history.state`). La fenêtre d'une offre d'emploi n'a pas pu être testée : aucune offre en ligne dans la base locale.
 - [ ] Constat sans rapport avec la migration (déjà vrai avant) : le formulaire « Ouverture de compte » passe une chaîne (« Administration ») là où la liste attend un tableau (avertissement Vue dans la console).
+
+## 13. Ménage npm (branche `Refonte-NPM`)
+
+- [ ] Après déploiement, ouvrir les menus « Médias » et « Équipes » du BO, et le menu replié sur téléphone : ils passent de Bootstrap 4 (CDN) à Bootstrap 5.
+- [ ] Sur le serveur, `yarn install` puis `yarn build` (le `yarn.lock` a été régénéré).

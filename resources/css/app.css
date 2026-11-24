@@ -6,4 +6,4 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-@import './resources/bootstrap.css';
+@import 'bootstrap/dist/css/bootstrap.css';

@@ -26,7 +26,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 
 ## Phase 2 : Moderniser (à arbitrer selon l'évolution visée)
 - [x] **D1** *(branche `Refonte-Laravel13` ; Laravel 13, PHP ≥ 8.3, décision du 2026-11-24)* Passer à PHP 8.2+ et Laravel 10, puis 11 (montée par étapes de version).
-- [x] **D1** Front : Vue 2 → Vue 3 + Vuetify 3 (ou retrait de Vuetify), Mix → Vite. *(branches `Refonte-Vite` et `Refonte-Vue3` ; reste le ménage npm : `Refonte-NPM`)*
+- [x] **D1** Front : Vue 2 → Vue 3 + Vuetify 3 (ou retrait de Vuetify), Mix → Vite. *(branches `Refonte-Vite`, `Refonte-Vue3` et `Refonte-NPM`)*
 - [x] **P1/P4** *(branche `Analyse-Performance` ; listes chargées à leur première lecture, une page = un fichier JS)* Charger les données à la demande, par page, et découper le bundle par route.
 - [x] **P2** *(branche `Analyse-Performance` ; `Picture::forPicker()`)* Ne charger que les images utiles dans les formulaires du BO.
 - [~] **P3** *(évalué ; option recommandée : méta par URL côté Laravel, ≈ 1 j, à arbitrer)* Évaluer SSR/prérendu (ou retour au Blade) pour le SEO.
