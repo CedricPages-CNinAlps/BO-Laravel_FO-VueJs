@@ -1,1 +1,1 @@
-<img src="/assets/logos/Groupe_MO.svg" alt="Logo du Groupe MO" height="60px" width="60px">
+<img src="/assets/logos/logo-groupe.svg" alt="Logo du Groupe Démo" height="60px" width="60px">

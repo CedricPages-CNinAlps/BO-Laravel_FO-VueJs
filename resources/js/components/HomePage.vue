@@ -12,7 +12,7 @@
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionArticles :limit="true"/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
-        <!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
+        <!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-demo.example'" style="background-color: #EEF1F1" />-->
     </div>
 </template>
 
@@ -53,14 +53,14 @@ export default {
         }
     },
     created() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Accueil'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Accueil'
         } else {
-            document.title = 'Preprod Groupe MO - Accueil'
+            document.title = 'Preprod Groupe Démo - Accueil'
         }
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Accueil Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe MO, retrouvez nos produits d\'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Accueil, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000')
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Accueil Groupe Démo')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe Démo, retrouvez nos produits d\'outillage et matériel pour les professionnels du BTP, nos agences AMN AMS sur la région Région Démo, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Accueil, Groupe Démo, Agence AMN, Agence AMS, Groupe-Démo, Agence-AMN, Agence-AMS, AMN, AMS, Groupe Démo Saint-Exemple 99120, Groupe-Démo Saint-Exemple 99120, Agence AMN Saint-Exemple 99120, Agence AMS Montsud 99730, AMN Saint-Exemple 99120, AMS Montsud 99730')
     }
 }
 </script>

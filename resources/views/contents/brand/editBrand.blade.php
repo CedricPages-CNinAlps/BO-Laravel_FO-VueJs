@@ -44,10 +44,10 @@
                         </div>
 
                         <div class="col-sm-12">
-                            <h5>Url page produit sur le MO-Shop :</h5>
-                            <x-input type="text" class="form-control" name="linkshop" placeholder="URL MO-Shop"
+                            <h5>Url page produit sur le Démo-Shop :</h5>
+                            <x-input type="text" class="form-control" name="linkshop" placeholder="URL Démo-Shop"
                                      value="{{$editBrand['linkshop']}}" style="text-align:center;"></x-input>
-                            <p><i>S'il n'y a pas de produits disponbile sur le MO-Shop, utiliser l'url suivante : <strong><a target="_blank" href="https://preprod-shop.groupe-mo.fr/fr/content/6-marque-sans-produits-disponible">https://preprod-shop.groupe-mo.fr/fr/content/6-marque-sans-produits-disponible</a></strong></i></p>
+                            <p><i>S'il n'y a pas de produits disponbile sur le Démo-Shop, utiliser l'url suivante : <strong><a target="_blank" href="https://preprod-boutique.groupe-demo.example/fr/content/6-marque-sans-produits-disponible">https://preprod-boutique.groupe-demo.example/fr/content/6-marque-sans-produits-disponible</a></strong></i></p>
                         </div>
 
 {{--                        <div class="col-sm-2">--}}

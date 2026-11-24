@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Backoffice Preprod Groupe MO') }}</title>
+    <title>{{ config('app.name', 'Backoffice Preprod Groupe Démo') }}</title>
     {{--    Favicon--}}
     <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
 
@@ -306,7 +306,7 @@
                                        target="_blank">
                                         @else
                                             <a class="nav-link menuPosition" aria-current="page"
-                                               href="https://www.groupe-mo.fr/"
+                                               href="https://www.groupe-demo.example/"
                                                target="_blank">
                                                 @endif
                                                 <div style="height: 48px; width: 48px">@svg('images/pictos/web.svg',
@@ -637,7 +637,7 @@
                             </div>
                             <div class="feature col"
                                  style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                <a href="https://matomo.groupe-mo.fr/" class="icon-link" target="_blank"
+                                <a href="https://matomo.groupe-demo.example/" class="icon-link" target="_blank"
                                    style="margin-bottom: 5px">
                                     <button type="button" class="btn btn-sm btn-outline-info">
                                         @svg('images/pictos/matomo.svg', '')

@@ -49,7 +49,7 @@ class ContactController extends Controller
         ],
 
             function ($message) use ($request) {
-                $message->from('noreply@groupe-mo.fr');
+                $message->from('noreply@groupe-demo.example');
                 $message->AddReplyTo($request->email);
                 // Le mail complet ne part plus qu'en interne : le visiteur reçoit un accusé au texte fixe (plus bas).
                 $message->to(config('groupemo.mails.web'), config('groupemo.agences.web'));
@@ -63,29 +63,29 @@ class ContactController extends Controller
                     $message->subject($request->subject);
                 }
 
-                if ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc(config('groupemo.mails.commerce_grenoble'), 'Service commercial '.config('groupemo.agences.grenoble'));
+                if ((config('groupemo.agences.villenord') === $request->agences) && ($request->service === 'Commercial')) {
+                    $message->bcc(config('groupemo.mails.commerce_grenoble'), 'Service commercial '.config('groupemo.agences.villenord'));
                 }
-                elseif ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc(config('groupemo.mails.sav_grenoble'), 'Service SAV '.config('groupemo.agences.grenoble'));
+                elseif ((config('groupemo.agences.villenord') === $request->agences) && ($request->service === 'SAV')) {
+                    $message->bcc(config('groupemo.mails.sav_grenoble'), 'Service SAV '.config('groupemo.agences.villenord'));
                 }
-                elseif ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc(config('groupemo.mails.administratif_grenoble'), 'Service administratif '.config('groupemo.agences.grenoble'));
+                elseif ((config('groupemo.agences.villenord') === $request->agences) && ($request->service === 'Administration')) {
+                    $message->bcc(config('groupemo.mails.administratif_grenoble'), 'Service administratif '.config('groupemo.agences.villenord'));
                 }
-                elseif ((config('groupemo.agences.grenoble') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(config('groupemo.mails.rh'), 'Service recrutement '.config('groupemo.agences.grenoble'));
+                elseif ((config('groupemo.agences.villenord') === $request->agences) && ($request->service === 'Recrutement')) {
+                    $message->bcc(config('groupemo.mails.rh'), 'Service recrutement '.config('groupemo.agences.villenord'));
                 }
-                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'Commercial')) {
-                    $message->bcc(config('groupemo.mails.commerce_chambery'), 'Service commercial '.config('groupemo.agences.chambery'));
+                elseif ((config('groupemo.agences.montsud') === $request->agences) && ($request->service === 'Commercial')) {
+                    $message->bcc(config('groupemo.mails.commerce_chambery'), 'Service commercial '.config('groupemo.agences.montsud'));
                 }
-                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'SAV')) {
-                    $message->bcc(config('groupemo.mails.sav_chambery'), 'Service SAV '.config('groupemo.agences.chambery'));
+                elseif ((config('groupemo.agences.montsud') === $request->agences) && ($request->service === 'SAV')) {
+                    $message->bcc(config('groupemo.mails.sav_chambery'), 'Service SAV '.config('groupemo.agences.montsud'));
                 }
-                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'Administration')) {
-                    $message->bcc(config('groupemo.mails.administratif_chambery'), 'Service administratif '.config('groupemo.agences.chambery'));
+                elseif ((config('groupemo.agences.montsud') === $request->agences) && ($request->service === 'Administration')) {
+                    $message->bcc(config('groupemo.mails.administratif_chambery'), 'Service administratif '.config('groupemo.agences.montsud'));
                 }
-                elseif ((config('groupemo.agences.chambery') === $request->agences) && ($request->service === 'Recrutement')) {
-                    $message->bcc(config('groupemo.mails.rh'), 'Service recrutement '.config('groupemo.agences.chambery'));
+                elseif ((config('groupemo.agences.montsud') === $request->agences) && ($request->service === 'Recrutement')) {
+                    $message->bcc(config('groupemo.mails.rh'), 'Service recrutement '.config('groupemo.agences.montsud'));
                 }
 //                elseif ((config('groupemo.agences.nord_isere') === $request->agences) && ($request->service === 'Commercial')) {
 //                    $message->bcc(config('groupemo.mails.commerce_nord_isere'), 'Service commercial '.config('groupemo.agences.nord_isere'));
@@ -104,11 +104,11 @@ class ContactController extends Controller
 
         // Texte fixe, sans rien de saisi : le formulaire ne peut plus servir à envoyer un message choisi à un tiers.
         Mail::raw(
-            "Bonjour,\n\nNous avons bien reçu votre message et nous vous répondrons dans les meilleurs délais.\n\nGroupe MO\nhttps://www.groupe-mo.fr",
+            "Bonjour,\n\nNous avons bien reçu votre message et nous vous répondrons dans les meilleurs délais.\n\nGroupe Démo\nhttps://www.groupe-demo.example",
             function ($message) use ($request) {
-                $message->from('noreply@groupe-mo.fr');
+                $message->from('noreply@groupe-demo.example');
                 $message->to($request->email);
-                $message->subject('Groupe MO : message bien reçu');
+                $message->subject('Groupe Démo : message bien reçu');
             }
         );
 

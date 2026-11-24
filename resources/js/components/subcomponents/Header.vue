@@ -1,30 +1,30 @@
 <template>
     <div class="header" itemscope itemtype="https://schema.org/Organization">
-        <span itemprop="name" hidden>Groupe MO</span>
-        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'"
+        <span itemprop="name" hidden>Groupe Démo</span>
+        <h2 v-if="preprod === 'https://www.preprod.groupe-demo.example'"
             style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">
             PREPRODUCTION --> <a href="/bo-groupe-mo" target="_blank">Backoffice Preprod</a></h2>
         <v-container
             style="display: flex !important; flex-direction: column !important; align-items: center !important; margin-top: 20px; padding-bottom: unset">
             <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
                 <router-link to="/" @click="$scrollToTop">
-                    <span itemprop="name" hidden>Groupe MO logo</span>
-                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe"
-                           src="/assets/logos/Groupe_MO.svg"/>
+                    <span itemprop="name" hidden>Groupe Démo logo</span>
+                    <v-img itemprop="logo" alt="Groupe Démo Logo" class="shrink logo-groupe"
+                           src="/assets/logos/logo-groupe.svg"/>
                     <!--                    transition="scale-transition"-->
                 </router-link>
             </v-row>
             <v-row>
                 <!--                    <v-btn large color="#ffd51A" style="margin-top: 20px"-->
-                <!--                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"-->
-                <!--                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">-->
+                <!--                           href="https://my.weezevent.com/evenement-demo-2022-amn-saint-exemple" target="_blank"-->
+                <!--                           title="1ères journées de l'innovation du Groupe Démo à Saint-Exemple">-->
                 <!--                        <v-icon-->
                 <!--                            color="black"-->
                 <!--                            class="pr-5"-->
                 <!--                            large-->
                 <!--                        >mdi-calendar-->
                 <!--                        </v-icon>-->
-                <!--                        30 juin 2022 - CMO St-Egrève-->
+                <!--                        30 juin 2022 - AMN Saint-Exemple-->
                 <!--                        <br>-->
                 <!--                        Inscrivez-vous aux JIMO-->
                 <!--                    </v-btn>-->
@@ -82,7 +82,7 @@
                     <router-link to="/" class="logo-mobile">
                         <v-img
                             @click="drawer = !drawer"
-                            alt="Groupe MO Logo" class="shrink" src="/images/import/logos/20220323094635.svg"
+                            alt="Groupe Démo Logo" class="shrink" src="/images/import/logos/20220323094635.svg"
                             width="100"></v-img>
                     </router-link>
                 </v-row>
@@ -144,8 +144,8 @@ export default {
     components: {SectionBanner, SearchModule},
     data: () => ({
         preprod: import.meta.env.MIX_APP_URL,
-        shop: "https://shop.groupe-mo.fr",
-        preshop: "https://preprod-shop.groupe-mo.fr",
+        shop: "https://boutique.groupe-demo.example",
+        preshop: "https://preprod-boutique.groupe-demo.example",
         drawer: false,
         scope: '',
         icons: {
@@ -164,7 +164,7 @@ export default {
             })
         },
         witchShop() {
-            return this.preprod === 'https://www.preprod.groupe-mo.fr' ? this.preshop : this.shop
+            return this.preprod === 'https://www.preprod.groupe-demo.example' ? this.preshop : this.shop
         }
     },
     // filters: {

@@ -1,6 +1,6 @@
-# Groupe MO : site vitrine et back-office
+# Groupe Démo : site vitrine et back-office
 
-Site public du Groupe MO (agences CMO Grenoble, DMO Chambéry, EMO Nord Isère) et back-office de gestion de ses contenus.
+Site public du Groupe Démo (agences AMN Villenord, AMS Montsud, AME Valest) et back-office de gestion de ses contenus.
 
 | Partie | Technologie | Où |
 |---|---|---|
@@ -9,6 +9,48 @@ Site public du Groupe MO (agences CMO Grenoble, DMO Chambéry, EMO Nord Isère) 
 | Base de données | MySQL | `database/migrations/` |
 
 La stack complète (versions, architecture, données, sécurité, services externes) est décrite dans [documentation.md](documentation.md). Le dossier [`Analyse/`](Analyse/) contient l'audit du code, le plan de travail, le journal des modifications, la procédure de mise en ligne et les actions manuelles restantes.
+
+> **Branche de démonstration** (`Demo-Contenu-Fictif`) : tout le contenu est fictif. Groupe, agences, villes, marques, produits, articles, collaborateurs, comptes, messages et images ont été remplacés ; le logo et le favicon sont ceux de Cedevium Services. Voir [§0](#0-démo--contenu-fictif).
+
+---
+
+## 0. Démo : contenu fictif
+
+### Ce qui a été remplacé
+
+| Élément | Remplacé par |
+|---|---|
+| Textes (articles, marques, produits, pages, CGU, CGV, offres d'emploi, messages de contact) | faux texte français (Faker, `fr_FR`), structure HTML conservée |
+| Groupe, agences, villes, domaines | « Groupe Démo », agences AMN / AMS / AME, villes fictives (Villenord, Montsud…), domaines en `.example` |
+| Marques et produits | noms fictifs (« Mercier Matériaux », « Perceuse pro AB-123 »), adresses régénérées, liens internes mis à jour |
+| Collaborateurs, comptes du BO, messages reçus | noms, e-mails et téléphones fictifs |
+| Coordonnées des agences et chantiers | décalées (la carte garde sa forme, aucun point n'est un lieu réel) |
+| Images (`public/images/import/`) | images de mêmes noms et dimensions, au libellé fictif ; logos de marques en SVG au nom fictif |
+| Logos du groupe et des agences, favicon | logo Cedevium Services (`resources/demo/`) |
+
+Les catégories, métiers et services (vocabulaire générique du BTP) sont conservés : les filtres du site en dépendent. Les identifiants techniques (préfixe `/bo-groupe-mo`, fichier `config/groupemo.php`, nom de base) aussi. Le dossier `Analyse/` (audit du projet d'origine) n'a pas été modifié.
+
+### Installer la démo
+
+1. Suivre l'installation du §2, avec ces différences :
+   - `.env` : partir de `.env.example` (noms de variables d'agences de la démo : `VAR_GLOB_VILLENORD`, `MIX_VILLENORD`…) ;
+   - base : créer la base indiquée par `DB_DATABASE`, puis y importer [`database/demo/groupe-demo.sql`](database/demo/groupe-demo.sql) (au lieu d'un dump de prod) ;
+   - pas besoin de récupérer les médias : les images fictives sont dans le dépôt (les vidéos ne le sont pas).
+2. Se connecter au BO avec `utilisateur1@demo.example` (super admin), mot de passe `demo-cedevium`. Les 9 comptes `utilisateurN@demo.example` ont le même mot de passe.
+
+### Régénérer le contenu fictif
+
+```bash
+php artisan demo:contenu-fictif --csv=.     # base (+ images, logos, favicon), CSV des seeders ; refuse de tourner en production
+```
+
+- La commande sauvegarde d'abord la base dans `storage/app/demo/` (non versionné, **contient les données réelles**), puis vérifie qu'aucun nom réel ne reste (groupe, agences, villes, marques).
+- Le résultat est reproductible (graine Faker fixe). Le dictionnaire des noms réels est dans `App\Console\Commands\DemoContenuFictif::DICTIONARY`.
+- Si un antivirus interdit à PHP de modifier les images du projet (constaté sous Windows), générer ailleurs puis recopier : `php artisan demo:images-fictives --sortie=C:/Temp/demo-images`.
+
+> **Avant de publier la démo** :
+> - l'historique git de la branche contient toujours les contenus et images réels des commits précédents : créer un nouveau dépôt à partir de l'état actuel des fichiers, sans l'historique ;
+> - les fichiers qui servent à faire le remplacement citent forcément les noms réels (`app/Console/Commands/DemoContenuFictif.php`, `DemoImagesFictives.php`, `tests/Feature/DemoContenuFictifTest.php`) : les retirer du dépôt publié, de même que le dossier `Analyse/`.
 
 ---
 
@@ -203,7 +245,7 @@ Détails : [documentation.md](documentation.md).
 
 | Branche | Rôle |
 |---|---|
-| `PRODUCTION` | code en ligne sur www.groupe-mo.fr |
+| `PRODUCTION` | code en ligne sur www.groupe-demo.example |
 | `PREPRODUCTION` | code de la preprod ; base des nouvelles évolutions |
 | `Analyse` | audit et corrections (performance, refonte Laravel 13 / Vue 3, sécurité), à fusionner vers `PREPRODUCTION` |
 

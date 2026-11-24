@@ -33,29 +33,29 @@ export default {
         }
     },
     created() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectArticle[0].name
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - ' + this.selectArticle[0].name
         } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectArticle[0].name
+            document.title = 'Preprod Groupe Démo - ' + this.selectArticle[0].name
         }
-        // document.title = 'Groupe MO - ' + this.selectArticle[0].name
+        // document.title = 'Groupe Démo - ' + this.selectArticle[0].name
         document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO, article : ' + this.selectArticle[0].name)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe Démo et ses agences AMN AMS, article : ' + this.selectArticle[0].name)
         window.scrollTo(0, document.getElementById('#title-article'))
         this.$goTop()
 
     },
     beforeUpdate() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectArticle[0].name
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - ' + this.selectArticle[0].name
         } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectArticle[0].name
+            document.title = 'Preprod Groupe Démo - ' + this.selectArticle[0].name
         }
-        // document.title = 'Groupe MO - ' + this.selectArticle[0].name            document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
+        // document.title = 'Groupe Démo - ' + this.selectArticle[0].name            document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
         document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO, article : ' + this.selectArticle[0].name)
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe Démo et ses agences AMN AMS, article : ' + this.selectArticle[0].name)
         window.scrollTo(0, document.getElementById('#title-article'))
         this.$goTop()
 

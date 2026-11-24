@@ -23,15 +23,15 @@ export default {
         }
     },
     created() {
-        // document.title = 'Groupe MO - Notre actualité'
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Notre actualité'
+        // document.title = 'Groupe Démo - Notre actualité'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Notre actualité'
         } else {
-            document.title = 'Preprod Groupe MO - Notre actualité'
+            document.title = 'Preprod Groupe Démo - Notre actualité'
         }
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Actualité du Groupe MO et de ses agences CMO DMO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez l\'actualité du Groupe MO et de ses agences CMO DMO sur cette page')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Actualité Groupe MO, Actualité Groupe-MO, Actualité agence CMO, Actualité agence DMO, Actualité Groupe MO Saint-Egrève 38120, Actualité Groupe-MO Saint-Egrève 38120, Actualité agence CMO Saint-Egrève 38120, Actualité agence DMO Chambéry 73000, Actualité CMO Saint-Egrève 38120, Actualité DMO Chambéry 73000')
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Actualité du Groupe Démo et de ses agences AMN AMS')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez l\'actualité du Groupe Démo et de ses agences AMN AMS sur cette page')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Actualité Groupe Démo, Actualité Groupe-Démo, Actualité agence AMN, Actualité agence AMS, Actualité Groupe Démo Saint-Exemple 99120, Actualité Groupe-Démo Saint-Exemple 99120, Actualité agence AMN Saint-Exemple 99120, Actualité agence AMS Montsud 99730, Actualité AMN Saint-Exemple 99120, Actualité AMS Montsud 99730')
         window.scrollTo(0, 0)
     }
 }

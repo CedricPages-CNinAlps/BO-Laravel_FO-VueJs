@@ -1,7 +1,7 @@
 <template>
     <div class="section-agencies" itemscope itemtype="https://schema.org/Organization" v-if="agencesList.length !== 0">
-        <SectionSubTitle v-if="pathname !== '/le-groupe' && agencesList.length > 1" :Title='agencesList.length + " AGENCES EN RHÔNE-ALPES"'/>
-        <SectionSubTitle v-else-if="pathname !== '/le-groupe' && agencesList.length === 1" :Title='agencesList.length + " AGENCE EN RHÔNE-ALPES"'/>
+        <SectionSubTitle v-if="pathname !== '/le-groupe' && agencesList.length > 1" :Title='agencesList.length + " AGENCES EN RÉGION DÉMO"'/>
+        <SectionSubTitle v-else-if="pathname !== '/le-groupe' && agencesList.length === 1" :Title='agencesList.length + " AGENCE EN RÉGION DÉMO"'/>
         <v-container itemprop="branchOf" class="section-agency">
             <BlocAgence
                 v-for="agence in agencesList"

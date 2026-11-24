@@ -98,8 +98,8 @@ return [
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'noreply@'.env('APP_DOMAIN', 'localhost')),
         'name'    => env('MAIL_FROM_NAME', 'No-reply '.env('APP_NAME', 'Laravel')),
-//        'address' => 'noreply@groupe-mo.fr',
-//        'name' => 'noreply Groupe MO',
+//        'address' => 'noreply@groupe-demo.example',
+//        'name' => 'noreply Groupe Démo',
     ],
 
     /*

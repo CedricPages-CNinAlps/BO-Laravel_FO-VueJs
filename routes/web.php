@@ -49,7 +49,7 @@ Route::get('/icons', IconsController::class);
 
 /*
 |--------------------------------------------------------------------------
-| Routes Back Office - Groupe MO avec authentification
+| Routes Back Office - Groupe Démo avec authentification
 |--------------------------------------------------------------------------
 */
 Route::prefix('bo-groupe-mo')
@@ -424,7 +424,7 @@ Route::prefix('bo-groupe-mo')
 
 /*
 |--------------------------------------------------------------------------
-| Routes Front Office - Groupe MO
+| Routes Front Office - Groupe Démo
 |--------------------------------------------------------------------------
 */
 //Route::post('/submit', [ContactController::class, 'submit']);

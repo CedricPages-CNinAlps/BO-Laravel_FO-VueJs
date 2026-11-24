@@ -136,9 +136,9 @@
         <div>
             <v-col class="py-4 text-center text-white basFooter" style="font-size: 10pt !important; letter-spacing: .0125em !important;">
                 <router-link to="/" @click="$scrollToTop">
-                    <v-img class="pb-4" alt="Groupe MO Logo" src="/assets/logos/Groupe_MO.svg" width="100"/>
+                    <v-img class="pb-4" alt="Groupe Démo Logo" src="/assets/logos/logo-groupe.svg" width="100"/>
                 </router-link>
-                ©Copyright Groupe MO {{ new Date().getFullYear() }}. Tous droits réservés <br/>
+                ©Copyright Groupe Démo {{ new Date().getFullYear() }}. Tous droits réservés <br/>
             </v-col>
         </div>
     </div>

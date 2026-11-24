@@ -4,7 +4,7 @@
         <SectionContent :idPage="idPage" position="top"/>
         <SectionProduits id="catalogue" itemprop="makesOffer" :brandParamSelectValue="brandParamSelectValue" :categoryParamSelectValue="categoryParamSelectValue"/>
         <SectionContent :idPage="idPage" position="center"/>
-<!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
+<!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-demo.example'" style="background-color: #EEF1F1" />-->
         <SectionContent :idPage="idPage" position="bottom"/>
     </div>
 </template>
@@ -35,15 +35,15 @@ export default {
     //     },
     // },
     created() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Catalogue'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Catalogue'
         } else {
-            document.title = 'Preprod Groupe MO - Catalogue'
+            document.title = 'Preprod Groupe Démo - Catalogue'
         }
-        // document.title = 'Groupe MO - Catalogue'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez nos produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences CMO DMO du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, Groupe-MO, catalogue, produits, catalogue produits, nos produits, promotions, catalogue promotion, Produits Groupe MO, Produits Groupe-MO, Produits agence CMO, Produits agence DMO, CMO, DMO, Produits Groupe MO Saint-Egrève 38120, Produits Groupe-MO Saint-Egrève 38120, Produits agence CMO Saint-Egrève 38120, Produits agence DMO Chambéry 73000, Produits CMO Saint-Egrève 38120, Produits DMO Chambéry 73000')
+        // document.title = 'Groupe Démo - Catalogue'
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Catalogue produits et promotion du Groupe Démo')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez nos produits et promotions du moment dans notre catalogue de nos produits les plus demandés au sein des agences AMN AMS du Groupe Démo')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe Démo, Groupe-Démo, catalogue, produits, catalogue produits, nos produits, promotions, catalogue promotion, Produits Groupe Démo, Produits Groupe-Démo, Produits agence AMN, Produits agence AMS, AMN, AMS, Produits Groupe Démo Saint-Exemple 99120, Produits Groupe-Démo Saint-Exemple 99120, Produits agence AMN Saint-Exemple 99120, Produits agence AMS Montsud 99730, Produits AMN Saint-Exemple 99120, Produits AMS Montsud 99730')
         window.scrollTo(0, document.getElementById('catalogue'))
     },
 }

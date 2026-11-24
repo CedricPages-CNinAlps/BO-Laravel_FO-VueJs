@@ -1,4 +1,4 @@
-# Documentation technique : Groupe MO
+# Documentation technique : Groupe Démo
 
 État au **2026-11-24** (branche `Analyse`). Installation et commandes : [README.md](README.md). Historique des choix : [Analyse/JOURNAL.md](Analyse/JOURNAL.md).
 
@@ -270,11 +270,11 @@ En prod, `php artisan config:cache` fige la configuration : le code ne lit plus 
 
 | Service | Usage | Où |
 |---|---|---|
-| **Matomo** (`matomo.groupe-mo.fr`) | audience du site public | `vue-matomo` (`front.js`) et tarteaucitron (`home.blade.php`) — conformité RGPD à décider ([CORRECTIFS-MANUELS.md](Analyse/CORRECTIFS-MANUELS.md) §8) |
+| **Matomo** (`matomo.groupe-demo.example`) | audience du site public | `vue-matomo` (`front.js`) et tarteaucitron (`home.blade.php`) — conformité RGPD à décider ([CORRECTIFS-MANUELS.md](Analyse/CORRECTIFS-MANUELS.md) §8) |
 | **Google Analytics** (gtag) | audience, via tarteaucitron | `home.blade.php` |
 | **tarteaucitron** | consentement aux cookies (Matomo, GA, YouTube, Dailymotion, Facebook, Calaméo) | `home.blade.php` |
 | **OpenStreetMap** | fonds de carte de la page Agences | `BlocMap.vue` |
-| **Boutique** `shop.groupe-mo.fr` | e-commerce ; reçoit les redirections 301 de `/nos-produits/*` | `.htaccess` de prod |
+| **Boutique** `boutique.groupe-demo.example` | e-commerce ; reçoit les redirections 301 de `/nos-produits/*` | `.htaccess` de prod |
 | **jsDelivr** | jQuery, TinyMCE, tarteaucitron | vues Blade |
 | **Google Fonts** | police Fira Sans | `app.css` |
 | **SMTP de l'hébergeur** | envoi des mails | `.env` (`MAIL_*`) |
@@ -285,7 +285,7 @@ En prod, `php artisan config:cache` fige la configuration : le code ne lit plus 
 
 - **Méta par URL** : `HomeController` remplit, dans le HTML servi par le serveur, `<title>`, `description`, `canonical`, `og:*` et `twitter:card` pour les articles, produits, marques et pages fixes. Les aperçus de lien (LinkedIn, Facebook, messageries) et les moteurs qui n'exécutent pas le JavaScript voient ainsi le bon contenu. Les composants Vue mettent ensuite à jour le titre lors de la navigation.
 - **Sitemap** (`/sitemap.xml`, `SitemapsController`) : une entrée par page publique en ligne, avec ses images et vidéos. Sans `/nos-produits` ni ses fiches, qui redirigent vers la boutique.
-- **Redirections** : le `.htaccess` de prod (copie : `structure-robots/.htaccess`) redirige en 301 `/nos-produits` et les anciennes fiches produit vers `shop.groupe-mo.fr`. Volontaire : ces adresses transmettent leur référencement à la boutique.
+- **Redirections** : le `.htaccess` de prod (copie : `structure-robots/.htaccess`) redirige en 301 `/nos-produits` et les anciennes fiches produit vers `boutique.groupe-demo.example`. Volontaire : ces adresses transmettent leur référencement à la boutique.
 - **robots.txt** : `structure-robots/robotsProd.txt` (prod) et `robotsPreprod.txt`. Voir §14.
 - **Preprod** : `noindex` et site fermé.
 
@@ -308,7 +308,7 @@ Les images envoyées dans le BO sont redimensionnées (taille choisie dans le fo
 
 | | Local | Preprod | Prod |
 |---|---|---|---|
-| Adresse | `http://localhost:8888` | `https://www.preprod.groupe-mo.fr` | `https://www.groupe-mo.fr` |
+| Adresse | `http://localhost:8888` | `https://www.preprod.groupe-demo.example` | `https://www.groupe-demo.example` |
 | `APP_ENV` | `local` | `local` | `production` |
 | Site public | fermé (connexion) | fermé (connexion) + `noindex` | ouvert |
 | `.htaccess` | version Laravel standard | version prod | version prod (HTTPS, `www`, redirections) |
@@ -334,7 +334,7 @@ Mise en ligne : [Analyse/Publication.md](Analyse/Publication.md).
 ## 14. Points d'attention
 
 - **Journal d'activité inutilisé** : `spatie/laravel-activitylog` est installé et sa table migrée, mais le trait `App\Traits\TraceActivities` n'est utilisé par aucun modèle : rien n'est journalisé. À brancher sur les modèles du BO, ou à retirer.
-- **robots.txt de prod** (`structure-robots/robotsProd.txt`) : la ligne `Sitemap:` pointe vers `groupe-mo.com` au lieu de `groupe-mo.fr`, et les `Disallow:` contiennent des URL complètes, ignorées par les moteurs (ils attendent un chemin, ex. `Disallow: /bo-groupe-mo/`).
+- **robots.txt de prod** (`structure-robots/robotsProd.txt`) : la ligne `Sitemap:` pointe vers `groupe-demo.example` au lieu de `groupe-demo.example`, et les `Disallow:` contiennent des URL complètes, ignorées par les moteurs (ils attendent un chemin, ex. `Disallow: /bo-groupe-mo/`).
 - **Docker** : service `redis` manquant, images sur un registre privé, image PHP non reconstruite depuis le passage en 8.3. Le `Makefile` lance ses commandes sur la machine. À réparer ou à supprimer.
 - **Matomo** : suivi sans consentement par `vue-matomo` ; décision RGPD à prendre (CORRECTIFS-MANUELS.md §8).
 - **Actions manuelles en attente** (changement des secrets exposés, déploiement de Laravel 13, vérifications après mise en ligne) : [Analyse/CORRECTIFS-MANUELS.md](Analyse/CORRECTIFS-MANUELS.md).

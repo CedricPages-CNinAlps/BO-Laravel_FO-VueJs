@@ -21,6 +21,6 @@
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ index-groupe-mo.html [L]
+    RewriteRule ^ index-groupe-demo.html [L]
 
 </IfModule>

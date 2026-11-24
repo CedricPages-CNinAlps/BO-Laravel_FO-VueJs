@@ -5,7 +5,7 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>BO Groupe MO</title>
+    <title>BO Groupe Démo</title>
     <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
     <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
     <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
@@ -71,9 +71,9 @@
 
 <main class="form-signin">
     @if (Route::has('login'))
-        <img class="mb-6 logo-welcome" src="/assets/logos/Groupe_MO.svg" alt="Logo du Groupe MO" height="250px"
+        <img class="mb-6 logo-welcome" src="/assets/logos/logo-groupe.svg" alt="Logo du Groupe Démo" height="250px"
              width="250px">
-        <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe MO</h1>
+        <h1 class="h3 mb-3 fw-normal">Bienvenue sur le backoffice du Groupe Démo</h1>
         <div class="form-floating">
             @auth
                 <a href="{{ url('/bo-groupe-mo/dashboard') }}" class="btn button-dashboard">Dashboard</a>
@@ -86,7 +86,7 @@
             @endauth
         </div>
 
-        <p class="mt-10 mb-3 pt-5 text-muted">Backoffice de gestion du site SPA du Groupe MO</p>
+        <p class="mt-10 mb-3 pt-5 text-muted">Backoffice de gestion du site SPA du Groupe Démo</p>
     @endif
 </main>
 

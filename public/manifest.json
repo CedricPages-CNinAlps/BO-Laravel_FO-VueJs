@@ -1,17 +1,17 @@
 {
     "lang": "fr",
     "dir": "ltr",
-    "name": "Application du Groupe M0",
-    "short_name": "Groupe MO",
-    "description": "Retrouvez toutes les informations du Groupe MO, de ses agences CMO à Saint-Egrève (38) et DMO à CHambéry (73).",
+    "name": "Application du Groupe Démo",
+    "short_name": "Groupe Démo",
+    "description": "Retrouvez toutes les informations du Groupe Démo, de ses agences AMN à Saint-Exemple  et AMS à montsud .",
     "icons": [
         {
-            "src": "/assets/logos/Groupe_MO.png",
+            "src": "/assets/logos/logo-groupe.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/assets/logos/Groupe_MO.png",
+            "src": "/assets/logos/logo-groupe.png",
             "sizes": "512x512",
             "type": "image/png"
         }

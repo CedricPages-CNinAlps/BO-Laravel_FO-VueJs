@@ -1,6 +1,6 @@
 <template>
     <v-hover v-slot="{ isHovering: hover, props: hoverProps }">
-        <v-card v-bind="hoverProps" v-if="agencyName !== 'MO Shop'" itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
+        <v-card v-bind="hoverProps" v-if="agencyName !== 'Démo Shop'" itemscope itemtype="https://schema.org/LocalBusiness" class="my-12 agency-bloc" elevation="8" :id="agencyName">
             <v-img class="text-white align-end" max-height="150px" :src="agencyImg" :alt="agencyAlt" itemprop="logo" cover></v-img>
             <v-card-title class="localisation-agency"><h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
             </v-card-title>
@@ -25,7 +25,7 @@
             <v-card-text itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" class="text-body-1 text-grey-darken-1 text-center"><span
                 itemprop="addressLocality">{{ agencyLocalisation }}</span></v-card-text>
             <v-fade-transition>
-                <a class="detail" href="https://shop.groupe-mo.fr" target="_blank" itemprop="url" @click="$jump(agencyName)">
+                <a class="detail" href="https://boutique.groupe-demo.example" target="_blank" itemprop="url" @click="$jump(agencyName)">
                     <v-overlay
                         v-if="hover"
                         contained :model-value="true" persistent class="align-center justify-center"

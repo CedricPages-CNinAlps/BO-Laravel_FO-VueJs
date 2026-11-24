@@ -7,7 +7,7 @@
             :alt="jumbotron.alt"
             :title="jumbotron.title"
             :content="jumbotron.content"/>
-<!--        <video v-if="preprod === 'https://www.preprod.groupe-mo.fr'" autoplay="true" loop="true" height="280px" width="1920px" muted="" style="z-index: -1;">-->
+<!--        <video v-if="preprod === 'https://www.preprod.groupe-demo.example'" autoplay="true" loop="true" height="280px" width="1920px" muted="" style="z-index: -1;">-->
 <!--            <source src="https://www.pfeifergroup.com/uploads/tx_bh/pfeifer_imst_drohnenflug_2022.mp4" type="video/mp4">-->
 <!--            Your browser does not support the video tag.-->
 <!--        </video>-->

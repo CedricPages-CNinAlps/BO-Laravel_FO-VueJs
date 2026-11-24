@@ -43,9 +43,9 @@
                         </div>
 
                         <div class="col-sm-5">
-                            <h5>Url page catégorie sur le MO-Shop :</h5>
+                            <h5>Url page catégorie sur le Démo-Shop :</h5>
                             <x-input type="text" class="form-control" name="linkshop"
-                                     placeholder="URL MO-Shop"
+                                     placeholder="URL Démo-Shop"
                                      value="{{$editLimit['linkshop']}}">{{$editLimit['linkshop']}}</x-input>
                         </div>
 

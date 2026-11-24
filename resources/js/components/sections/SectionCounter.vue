@@ -1,5 +1,5 @@
 <template>
-    <div v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: darkorange;">
+    <div v-if="preprod === 'https://www.preprod.groupe-demo.example'" style="background-color: darkorange;">
         <SectionSubTitle Title="Bloc TEST --- Nos chiffres clés"></SectionSubTitle>
         <v-container class="my-5 section-compteurs">
             <BlocBisCounter v-for="(compteur,index) in compteurs" :key="index" :counter="compteur"></BlocBisCounter>

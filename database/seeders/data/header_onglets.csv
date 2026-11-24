@@ -1,7 +1,7 @@
 id,onglet,route,icon,created_at,updated_at
-1,Accueil,/,mdi-home,NULL,NULL
-2,Groupe,/le-groupe,mdi-information,NULL,NULL
-3,Catalogue,/catalogue,mdi-barcode-scan,NULL,2021-07-12 07:08:21
-4,Actualité,/actualite,mdi-post,NULL,2021-07-09 06:26:22
-5,Agences,/agences,mdi-map-marker-multiple,NULL,2021-07-09 06:26:38
-6,Prenons un café,/contact-prenons-un-cafe,mdi-coffee,2021-07-09 06:26:56,2021-07-09 06:26:56
+1,Accueil,/,mdi-home,"2022-04-27 10:56:26",
+2,Groupe,/le-groupe,mdi-information,"2022-04-27 10:56:32","2022-07-07 15:50:25"
+3,"Nos marques",/nos-marques,mdi-palette,"2022-02-11 10:30:26",
+4,"Démo Shop",/shop,mdi-store,"2023-12-08 15:21:02","2024-01-22 10:42:33"
+5,Actualités,/actualites,mdi-post,"2022-04-27 10:56:43",
+6,Agences,/agences,mdi-map-marker-multiple,"2022-04-27 10:56:44",

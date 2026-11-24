@@ -29,7 +29,7 @@
                             <h5>Agence distributrice</h5>
                             <select name="agence" id="agence" class="up rounded-md shadow-md">
                                 <option value="{{$editChantier['agence']}}">{{$editChantier['agence']}}</option>
-                                <option value="Groupe MO">Groupe MO</option>
+                                <option value="Groupe Démo">Groupe Démo</option>
                                 @foreach($agences as $agence)
                                     <option value="{{ $agence['name'] }}">{{ $agence['name'] }}</option>
                                 @endforeach

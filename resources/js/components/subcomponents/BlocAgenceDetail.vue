@@ -8,7 +8,7 @@
         </router-link>
             </span>
         <span v-else>
-        <a class="detail" itemprop="contactPoint" href="https://shop.groupe-mo.fr" target="_blank">
+        <a class="detail" itemprop="contactPoint" href="https://boutique.groupe-demo.example" target="_blank">
             <v-img class="text-white align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
                    itemprop="logo" cover></v-img>
         </a>
@@ -77,24 +77,24 @@
             </v-card-actions>
 
             <div class="likeSocialsMedias">
-                <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-mo" target="_blank">
+                <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-demo-exemple" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309080136.svg"
                            :alt="'Aimez '+ agencyName +' sur LinkedIn'" cover></v-img>
                 </a>
-                <a class="likeInstagram" href="https://www.instagram.com/groupe_mo" target="_blank">
+                <a class="likeInstagram" href="https://www.instagram.com/groupe_demo_exemple" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309112252.svg"
                            :alt="'Aimez '+ agencyName +' sur Instagram'" cover></v-img>
                 </a>
 
-                <div v-if="agencyName === 'CMO'">
-                    <a class="likeFaceBook" href="https://www.facebook.com/cmo38" target="_blank">
+                <div v-if="agencyName === 'AMN'">
+                    <a class="likeFaceBook" href="https://www.facebook.com/exemple-agence-nord" target="_blank">
                         <v-img height="50" width="50" src="/images/import/networks/20220620153256.svg"
                                :alt="'Aimez '+ agencyName +' sur Facebook'" cover></v-img>
                     </a>
                 </div>
 
-                <div v-if="agencyName === 'DMO'">
-                    <a class="likeFaceBook" href="https://www.facebook.com/DistributionMaterielOutillage73"
+                <div v-if="agencyName === 'AMS'">
+                    <a class="likeFaceBook" href="https://www.facebook.com/exemple-agence-sud"
                        target="_blank">
                         <v-img height="50" width="50" src="/images/import/networks/20220620153318.svg"
                                :alt="'Aimez '+ agencyName +' sur Facebook'" cover></v-img>
@@ -104,9 +104,9 @@
         </div>
 
         <div class="shop" v-else>
-            <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr" target="_blank">
-                <div title="Vue et lien vers le e-commerce MO-Shop propulsé par le Groupe MO"
-                     style="height:265px; background-image: url('/images/import/Screenshot-MO-Shop.jpg'); background-size: cover; background-position: top;">
+            <a class="mo-shop e-commerce groupe-mo" href="https://boutique.groupe-demo.example" target="_blank">
+                <div title="Vue et lien vers le e-commerce Démo-Shop propulsé par le Groupe Démo"
+                     style="height:265px; background-image: url('/images/import/apercu-boutique-demo.jpg'); background-size: cover; background-position: top;">
                 </div>
             </a>
 
@@ -118,20 +118,20 @@
             </v-card-text>
 
             <v-card-actions class="button-contact button-shop">
-                <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr">
+                <a class="mo-shop e-commerce groupe-mo" href="https://boutique.groupe-demo.example">
                     <v-btn class="btn-contact" color="#079e39"
                            variant="text" rounded elevation="1" target="_blank"
-                    >Commander sur le MO Shop
+                    >Commander sur le Démo Shop
                     </v-btn>
                 </a>
             </v-card-actions>
 
             <div class="likeSocialsMedias">
-                <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-mo" target="_blank">
+                <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-demo-exemple" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309080136.svg"
                            :alt="'Aimez '+ agencyName +' sur LinkedIn'" cover></v-img>
                 </a>
-                <a class="likeInstagram" href="https://www.instagram.com/groupe_mo" target="_blank">
+                <a class="likeInstagram" href="https://www.instagram.com/groupe_demo_exemple" target="_blank">
                     <v-img height="50" width="50" src="/images/import/networks/20220309112252.svg"
                            :alt="'Aimez '+ agencyName +' sur Instagram'" cover></v-img>
                 </a>

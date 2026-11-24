@@ -123,8 +123,8 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
-    'GRENOBLE' => env('GRENOBLE'),
-    'CHAMBERY' => env('CHAMBERY'),
+    'VILLENORD' => env('VILLENORD'),
+    'MONTSUD' => env('MONTSUD'),
     'NORD_ISERE' => env('NORD_ISERE'),
     'WEB' => env('WEB'),
     /*

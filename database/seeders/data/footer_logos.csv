@@ -1,5 +1,5 @@
 id,footers_id,nameLogo,srcLogo,altLogo,widthLogo,heightLogo,urlLogo,created_at,updated_at
-1,2,Prix 2015,/assets/reseau/logo-laureat-entreprendre.png,Lauréat du réseau entreprendre Isère,150,NULL,https://www.reseau-entreprendre.org/isere/,2021-07-16 07:32:35,2021-11-09 17:48:14
-2,5,St-Egrève (Sud 38),/assets/logos/CMO.jpg,Logo de l'agence CMO de St Egrève Sud Isère,NULL,50,/#/agences,2021-07-16 07:44:19,2021-11-18 08:46:43
-3,5,Chambéry (73),/assets/logos/DMO.jpg,Logo agence DMO Chambéry Les Savoies,NULL,50,/#/agences,2021-07-16 07:44:54,2021-11-18 09:11:42
-4,5,St-Blandine (Nord 38),/assets/logos/EMO.jpg,Logo agence EMO à Sainte Blandine Nord Isère Rhône,NULL,50,/#/agences,2021-07-16 07:45:16,2021-11-18 09:11:52
+1,2,"Prix 2015",/assets/reseau/logo-prix-demo.png,"Lauréat du réseau démo Valdémo",150,,https://www.example.org/rodolphe-quand,"2021-11-25 07:42:07","2022-08-16 11:47:37"
+2,5,"Saint-Exemple (Valnord)",/images/import/logos/20220323094833.svg,"Logo de l'agence AMN",,50,/agences,"2021-11-18 07:42:07","2022-03-23 10:05:16"
+3,5,"Montsud (Montdémo)",/images/import/logos/20220323095910.svg,"Logo de l'agence AMS",,50,/agences,"2021-11-29 07:42:07","2022-03-23 10:05:03"
+4,5,"Auvergne Région Démo",/images/import/activities/20240909134207.png,"Logo de l'agence digitale Démo Shop site e-commerce propulsé par le Groupe Démo",,70,https://boutique.groupe-demo.example/rouennaise-manches,"2024-09-16 15:50:23","2024-09-16 15:51:12"

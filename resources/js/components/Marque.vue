@@ -251,28 +251,28 @@ export default {
         },
     },
     created() {
-        // document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
+        // document.title = 'Groupe Démo - Marque ' + this.selectBrand[0].name;
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Marque ' + this.selectBrand[0].name;
         } else {
-            document.title = 'Preprod Groupe MO - Marque ' + this.selectBrand[0].name;
+            document.title = 'Preprod Groupe Démo - Marque ' + this.selectBrand[0].name;
         }
         document.querySelector('meta[name="title"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences CMO DMO du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence CMO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence DMO, '+ this.selectBrand[0].name+' commercialisée par le Groupe MO, Marque '+ this.selectBrand[0].name+' agence CMO, Marque '+ this.selectBrand[0].name+' agence DMO, Marque '+ this.selectBrand[0].name+' commercialisée CMO, Marque '+ this.selectBrand[0].name+' commercialisée DMO, Marque '+ this.selectBrand[0].name+' Groupe MO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence DMO Chambéry 73000, Marque '+ this.selectBrand[0].name+' CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' DMO Chambéry 73000')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences AMN AMS du Groupe Démo')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence AMN, Commercialisée à l\'agence AMS, Commercialisée par le Groupe Démo,  '+ this.selectBrand[0].name+' commercialisée à l\'agence AMN,  '+ this.selectBrand[0].name+' commercialisée à l\'agence AMS, '+ this.selectBrand[0].name+' commercialisée par le Groupe Démo, Marque '+ this.selectBrand[0].name+' agence AMN, Marque '+ this.selectBrand[0].name+' agence AMS, Marque '+ this.selectBrand[0].name+' commercialisée AMN, Marque '+ this.selectBrand[0].name+' commercialisée AMS, Marque '+ this.selectBrand[0].name+' Groupe Démo Saint-Exemple 99120, Marque '+ this.selectBrand[0].name+' agence AMN Saint-Exemple 99120, Marque '+ this.selectBrand[0].name+' agence AMS Montsud 99730, Marque '+ this.selectBrand[0].name+' AMN Saint-Exemple 99120, Marque '+ this.selectBrand[0].name+' AMS Montsud 99730')
         window.scrollTo(0, document.getElementById('#title-brand'))
         this.$goTop()
     },
     beforeUpdate() {
-        // document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Le Groupe MO'
+        // document.title = 'Groupe Démo - Marque ' + this.selectBrand[0].name;
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Le Groupe Démo'
         } else {
-            document.title = 'Preprod Groupe MO - Le Groupe MO'
+            document.title = 'Preprod Groupe Démo - Le Groupe Démo'
         }
         document.querySelector('meta[name="title"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences CMO DMO du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence CMO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence DMO, '+ this.selectBrand[0].name+' commercialisée par le Groupe MO, Marque '+ this.selectBrand[0].name+' agence CMO, Marque '+ this.selectBrand[0].name+' agence DMO, Marque '+ this.selectBrand[0].name+' commercialisée CMO, Marque '+ this.selectBrand[0].name+' commercialisée DMO, Marque '+ this.selectBrand[0].name+' Groupe MO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence DMO Chambéry 73000, Marque '+ this.selectBrand[0].name+' CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' DMO Chambéry 73000')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences AMN AMS du Groupe Démo')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence AMN, Commercialisée à l\'agence AMS, Commercialisée par le Groupe Démo,  '+ this.selectBrand[0].name+' commercialisée à l\'agence AMN,  '+ this.selectBrand[0].name+' commercialisée à l\'agence AMS, '+ this.selectBrand[0].name+' commercialisée par le Groupe Démo, Marque '+ this.selectBrand[0].name+' agence AMN, Marque '+ this.selectBrand[0].name+' agence AMS, Marque '+ this.selectBrand[0].name+' commercialisée AMN, Marque '+ this.selectBrand[0].name+' commercialisée AMS, Marque '+ this.selectBrand[0].name+' Groupe Démo Saint-Exemple 99120, Marque '+ this.selectBrand[0].name+' agence AMN Saint-Exemple 99120, Marque '+ this.selectBrand[0].name+' agence AMS Montsud 99730, Marque '+ this.selectBrand[0].name+' AMN Saint-Exemple 99120, Marque '+ this.selectBrand[0].name+' AMS Montsud 99730')
         window.scrollTo(0, document.getElementById('#title-brand'))
         this.$goTop()
     },

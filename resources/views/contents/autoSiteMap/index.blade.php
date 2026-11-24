@@ -35,7 +35,7 @@
             <video:content_loc>{{ config('app.url') }}{{ $video->path }}</video:content_loc>
             <video:platform relationship="allow">web mobile tv</video:platform>
             <video:requires_subscription>no</video:requires_subscription>
-            <video:uploader info="https://www.groupe-mo.fr">Groupe MO</video:uploader>
+            <video:uploader info="https://www.groupe-demo.example">Groupe Démo</video:uploader>
             <video:live>no</video:live>
             <video:family_friendly>yes</video:family_friendly>
         </video:video>

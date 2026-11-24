@@ -2,7 +2,7 @@
     <div id="groupe">
         <SectionJumbotron :idPage="idPage"/>
         <BlocCounter/>
-<!--        <SectionCounter v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>-->
+<!--        <SectionCounter v-if="preprod === 'https://www.preprod.groupe-demo.example'"/>-->
         <SectionContent :idPage="idPage" position="top"/>
         <SectionButtonRecrutment />
         <SectionTeam/>
@@ -46,14 +46,14 @@ export default {
         }
     },
     created() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Le Groupe MO'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Le Groupe Démo'
         } else {
-            document.title = 'Preprod Groupe MO - Le Groupe MO'
+            document.title = 'Preprod Groupe Démo - Le Groupe Démo'
         }
-        document.querySelector('meta[name="title"]').setAttribute('content', 'A propos du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez l\'histoire de la création du Groupe MO, avec ses activités, ses équipes et ses agences CMO DMO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, Groupe-MO, activités, équipes, agences, Agence CMO, Agence DMO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000')
+        document.querySelector('meta[name="title"]').setAttribute('content', 'A propos du Groupe Démo')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez l\'histoire de la création du Groupe Démo, avec ses activités, ses équipes et ses agences AMN AMS')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe Démo, Groupe-Démo, activités, équipes, agences, Agence AMN, Agence AMS, Agence-AMN, Agence-AMS, AMN, AMS, Groupe Démo Saint-Exemple 99120, Groupe-Démo Saint-Exemple 99120, Agence AMN Saint-Exemple 99120, Agence AMS Montsud 99730, AMN Saint-Exemple 99120, AMS Montsud 99730')
     }
 }
 </script>

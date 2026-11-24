@@ -19,22 +19,22 @@
                                            style="mso-table-lspace: 0; mso-table-rspace: 0; height: 120px">
                                         <tr>
                                             <td style="width:100%;padding-right:0px;padding-left:0px;">
-                                                <a href="https://www.groupe-mo.fr" target="_blank">
+                                                <a href="https://www.groupe-demo.example" target="_blank">
                                                     <div align="center" style="line-height:10px">
-                                                        {{--                                                        @if( $agences == config('groupemo.agences.grenoble'))--}}
-                                                        {{--                                                            <img src="{{ config('app.url') }}/assets/logos/CMO.jpg"--}}
-                                                        {{--                                                                 alt="Agence CMO"--}}
+                                                        {{--                                                        @if( $agences == config('groupemo.agences.villenord'))--}}
+                                                        {{--                                                            <img src="{{ config('app.url') }}/assets/logos/logo-agence-nord.jpg"--}}
+                                                        {{--                                                                 alt="Agence AMN"--}}
                                                         {{--                                                                 height="100"--}}
                                                         {{--                                                                 style="display: block;">--}}
-                                                        {{--                                                        @elseif ($agences == config('groupemo.agences.chambery'))--}}
-                                                        {{--                                                            <img src="{{ config('app.url') }}/assets/logos/DMO.jpg"--}}
-                                                        {{--                                                                 alt="Agence DMO"--}}
+                                                        {{--                                                        @elseif ($agences == config('groupemo.agences.montsud'))--}}
+                                                        {{--                                                            <img src="{{ config('app.url') }}/assets/logos/logo-agence-sud.jpg"--}}
+                                                        {{--                                                                 alt="Agence AMS"--}}
                                                         {{--                                                                 height="100"--}}
                                                         {{--                                                                 style="display: block;">--}}
                                                         {{--                                                        @else--}}
                                                         <img
-                                                            src="{{ config('app.url') }}/assets/logos/Groupe_MO.svg"
-                                                            alt="Groupe MO"
+                                                            src="{{ config('app.url') }}/assets/logos/logo-groupe.svg"
+                                                            alt="Groupe Démo"
                                                             height="100"
                                                             width="100"
                                                             style="display: block">
@@ -171,12 +171,12 @@
                                                              PREMON NOM</p>
                                                         <p style="margin:0; color:#333333; font-size:11px; line-height:18px;text-align:center">
                                                             Tel : <a
-                                                                href="tel:04 76 56 15 15" target="_blank"
+                                                                href="tel:01 23 45 67 89" target="_blank"
                                                                 style="margin-bottom:20; color:#333333">04 76 56 15
                                                                 15</a>
                                                             - Mail : <a
-                                                                href="mailto:web@groupe-mo.fr" target="_blank"
-                                                                style="margin-bottom:20; color:#333333">web@groupe-mo.fr</a>
+                                                                href="mailto:web@groupe-demo.example" target="_blank"
+                                                                style="margin-bottom:20; color:#333333">web@groupe-demo.example</a>
                                                         </p>
                                                         {{--                                                        <p style="margin:0 0 4px; font-weight:bold; color:#333333; font-size:14px; line-height:22px;">--}}
                                                         {{--                                                            {{ $company }}, {{ $gender }}--}}
@@ -222,18 +222,18 @@
                                                 <div style="font-family: sans-serif">
                                                     <div
                                                         style="font-size: 12px; mso-line-height-alt: 14.399999999999999px; color: #079e39; line-height: 1.2; font-family: 'Roboto', sans-serif;">
-                                                        {{--                                                        @if($agences == config('groupemo.agences.grenoble'))--}}
+                                                        {{--                                                        @if($agences == config('groupemo.agences.villenord'))--}}
                                                         {{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
-                                                        {{--                                                                Agence CMO - 94--}}
-                                                        {{--                                                                rue des Moutonnées - 38120 Saint-Egrève - France</p>--}}
-                                                        {{--                                                        @elseif ($agences == config('groupemo.agences.chambery'))--}}
+                                                        {{--                                                                Agence AMN - 94--}}
+                                                        {{--                                                                rue des Moutonnées - 99120 Saint-Exemple - France</p>--}}
+                                                        {{--                                                        @elseif ($agences == config('groupemo.agences.montsud'))--}}
                                                         {{--                                                            <p style="margin: 0; font-size: 14px; text-align: center;">--}}
-                                                        {{--                                                                Agence DMO - 130--}}
-                                                        {{--                                                                Rue François Pollet - 73000 Chambéry - France</p>--}}
+                                                        {{--                                                                Agence AMS - 130--}}
+                                                        {{--                                                                Rue François Pollet - 99730 Montsud - France</p>--}}
                                                         {{--                                                        @else--}}
                                                         <p style="margin: 0; font-size: 14px; text-align: center;">
-                                                            Groupe MO {{config('groupemo.agences.web')}} - 94
-                                                            rue des Moutonnées - 381120 Saint-Egrève - France</p>
+                                                            Groupe Démo {{config('groupemo.agences.web')}} - 94
+                                                            rue des Moutonnées - 381120 Saint-Exemple - France</p>
                                                         {{--                                                        @endif--}}
                                                     </div>
                                                 </div>
@@ -252,28 +252,28 @@
                                                     <tr>
                                                         <td style="width:100%;padding-right:0px;padding-left:0px;">
                                                             <div align="center" style="line-height:10px">
-                                                                {{--                                                                @if( $agences == config('groupemo.agences.grenoble'))--}}
-                                                                {{--                                                                    <a href="https://qrco.de/CMO38" target="_blank">--}}
+                                                                {{--                                                                @if( $agences == config('groupemo.agences.villenord'))--}}
+                                                                {{--                                                                    <a href="https://www.example.org/qr-agence-nord" target="_blank">--}}
                                                                 {{--                                                                        <img--}}
                                                                 {{--                                                                            src="{{ config('app.url') }}/images/import/qrcode/20220309095748.png"--}}
                                                                 {{--                                                                            height="120"--}}
-                                                                {{--                                                                            alt="QR-Code Agence CMO"--}}
+                                                                {{--                                                                            alt="QR-Code Agence AMN"--}}
                                                                 {{--                                                                            style="display: block;"/>--}}
                                                                 {{--                                                                    </a>--}}
-                                                                {{--                                                                @elseif ($agences == config('groupemo.agences.chambery'))--}}
-                                                                {{--                                                                    <a href="https://qrco.de/DMO73" target="_blank">--}}
+                                                                {{--                                                                @elseif ($agences == config('groupemo.agences.montsud'))--}}
+                                                                {{--                                                                    <a href="https://www.example.org/qr-agence-sud" target="_blank">--}}
                                                                 {{--                                                                        <img--}}
                                                                 {{--                                                                            src="{{ config('app.url') }}/images/import/qrcode/20220309095816.png"--}}
                                                                 {{--                                                                            height="120"--}}
-                                                                {{--                                                                            alt="QR-Code Agence DMO"--}}
+                                                                {{--                                                                            alt="QR-Code Agence AMS"--}}
                                                                 {{--                                                                            style="display: block;"/>--}}
                                                                 {{--                                                                    </a>--}}
                                                                 {{--                                                                @else--}}
-                                                                <a href="https://qrco.de/GroupeMO" target="_blank">
+                                                                <a href="https://qrco.de/GroupeDemo" target="_blank">
                                                                     <img
                                                                         src="{{ config('app.url') }}/images/import/qrcode/20220309095859.png"
                                                                         height="120"
-                                                                        alt="QR-Code Groupe MO"
+                                                                        alt="QR-Code Groupe Démo"
                                                                         style="display: block;"/>
                                                                 </a>
                                                                 {{--                                                                @endif--}}
@@ -293,41 +293,41 @@
                                                        style="display: table; padding-right: 5px; padding-left: 5px">
                                                     <tr>
                                                         <td align="center"><a
-                                                                href="https://www.linkedin.com/company/groupe-mo"
+                                                                href="https://www.linkedin.com/company/groupe-demo-exemple"
                                                                 target="_blank"><img
                                                                     alt="Linkedin" height="32"
                                                                     src="{{ config('app.url') }}/images/import/networks/20220309080136.svg"
                                                                     style="padding-right: 10px; padding-left: 10px"
                                                                     title="linkedin" width="32"/></a></td>
                                                         <td align="center">
-                                                            {{--                                                            @if( $agences == config('groupemo.agences.grenoble'))--}}
+                                                            {{--                                                            @if( $agences == config('groupemo.agences.villenord'))--}}
                                                             {{--                                                                <a--}}
-                                                            {{--                                                                    href="https://www.facebook.com/cmo38"--}}
+                                                            {{--                                                                    href="https://www.facebook.com/exemple-agence-nord"--}}
                                                             {{--                                                                    target="_blank"><img--}}
-                                                            {{--                                                                        alt="Facebook CMO38" height="32"--}}
+                                                            {{--                                                                        alt="Facebook AMN" height="32"--}}
                                                             {{--                                                                        src="{{ config('app.url') }}/images/import/networks/20220309080107.svg"--}}
                                                             {{--                                                                        style="padding-right: 10px; padding-left: 10px"--}}
                                                             {{--                                                                        title="facebook" width="32"/></a>--}}
-                                                            {{--                                                            @elseif ($agences == config('groupemo.agences.chambery'))--}}
+                                                            {{--                                                            @elseif ($agences == config('groupemo.agences.montsud'))--}}
                                                             {{--                                                                <a--}}
-                                                            {{--                                                                    href="https://www.facebook.com/DistributionMaterielOutillage73"--}}
+                                                            {{--                                                                    href="https://www.facebook.com/exemple-agence-sud"--}}
                                                             {{--                                                                    target="_blank"><img--}}
-                                                            {{--                                                                        alt="Facebook DMO73" height="32"--}}
+                                                            {{--                                                                        alt="Facebook AMS" height="32"--}}
                                                             {{--                                                                        src="{{ config('app.url') }}/images/import/networks/20220309080107.svg"--}}
                                                             {{--                                                                        style="padding-right: 10px; padding-left: 10px"--}}
                                                             {{--                                                                        title="facebook" width="32"/></a>--}}
                                                             {{--                                                            @else--}}
                                                             <a
-                                                                href="https://www.facebook.com/cmo38"
+                                                                href="https://www.facebook.com/exemple-agence-nord"
                                                                 target="_blank"><img
-                                                                    alt="Facebook Groupe MO" height="32"
+                                                                    alt="Facebook Groupe Démo" height="32"
                                                                     src="{{ config('app.url') }}/images/import/networks/20220309080107.svg"
                                                                     style="padding-right: 10px; padding-left: 10px"
                                                                     title="facebook" width="32"/></a>
                                                             {{--                                                            @endif--}}
                                                         </td>
                                                         <td align="center"><a
-                                                                href="https://www.instagram.com/groupe_mo/"
+                                                                href="https://www.instagram.com/groupe_demo_exemple/"
                                                                 target="_blank"><img
                                                                     alt="Instagram" height="32"
                                                                     src="{{ config('app.url') }}/images/import/networks/20220309112252.svg"

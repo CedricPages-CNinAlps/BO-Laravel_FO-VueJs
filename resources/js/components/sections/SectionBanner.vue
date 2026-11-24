@@ -17,7 +17,7 @@
         <!--        :auto-draw-duration="duration"-->
         <!--        ></v-sparkline></div>-->
         <!--        <h4 class="txt2"><i>Une nouvelle année pour continuer à bâtir ensemble notre patrimoine de demain !</i></h4>-->
-        <!--        <h2 class="txt"><i>Toute l’équipe du Groupe MO, vous souhaite ses meilleurs vœux pour l’année 2023 !-->
+        <!--        <h2 class="txt"><i>Toute l’équipe du Groupe Démo, vous souhaite ses meilleurs vœux pour l’année 2023 !-->
         <!--        </i></h2>-->
         <!--&lt;!&ndash;        <h2 class="txt"><i>{{ message }}</i></h2>&ndash;&gt;-->
         <!--        <div class="line">-->
@@ -37,9 +37,9 @@
         <!--                :auto-draw-duration="duration"-->
         <!--            ></v-sparkline></div>-->
 
-        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'" class="pb-2">Catalogue du moment</h2>
+        <h2 v-if="preprod === 'https://www.preprod.groupe-demo.example'" class="pb-2">Catalogue du moment</h2>
         <v-container>
-            <iframe v-if="preprod === 'https://www.preprod.groupe-mo.fr'"
+            <iframe v-if="preprod === 'https://www.preprod.groupe-demo.example'"
                     src="//v.calameo.com/library/?type=account&id=7270896&rows=1&sortBy=latestPublished&theme=any&bgColor=EEF1F1&thumbSize=large&showTitle=true&showShadow=true&showGloss=true&showInfo=no&linkTo=view&linkTarget=_blank"
                     width="100%" height="240" frameborder="0" allowfullscreen allowtransparency></iframe>
         </v-container>
@@ -68,7 +68,7 @@ export default {
         type: 'trend',
         autoLineWidth: true,
         duration: 6000,
-        // message:'Le Groupe MO, ses agences CMO et DMO, vous souhaitent tous leurs voeux pour 2023 !'
+        // message:'Le Groupe Démo, ses agences AMN et AMS, vous souhaitent tous leurs voeux pour 2023 !'
     }),
 }
 </script>

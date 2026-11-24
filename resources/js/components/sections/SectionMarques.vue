@@ -19,7 +19,7 @@
                 </v-col>
 
                 <v-col v-if="brandSelectValue === null || categorySelectValue === null" cols="4">
-<!--                       v-show="preprod === 'https://www.preprod.groupe-mo.fr'">-->
+<!--                       v-show="preprod === 'https://www.preprod.groupe-demo.example'">-->
                     <label><i>Rechercher un métier :</i></label>
                     <v-autocomplete
                         id="trade-our-brands"
@@ -52,7 +52,7 @@
                 </v-col>
             </v-row>
         </v-container>
-        <!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
+        <!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-demo.example'" v-show="numberOfPage !== 1">-->
         <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"
@@ -71,7 +71,7 @@
                 />
 <!--                v-if="brand.src !== '/images/import/other/20220105161852.png'"/>-->
         </v-container>
-        <!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
+        <!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-demo.example'" v-show="numberOfPage !== 1">-->
         <div class="text-center" v-show="numberOfPage !== 1">
             <v-pagination
                 color="#079e39"

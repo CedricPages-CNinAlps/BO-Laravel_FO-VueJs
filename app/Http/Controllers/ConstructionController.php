@@ -55,7 +55,7 @@ class ConstructionController extends Controller
             })
             ->paginate(25);
 
-        $directoriesListAgences = ['CMO','DMO','EMO', 'Groupe MO'];
+        $directoriesListAgences = ['AMN','AMS','AME', 'Groupe Démo'];
         $directoriesAgences = [];
         foreach ($directoriesListAgences as $v){
             $directoriesAgences[$v] = $v;

@@ -17,7 +17,7 @@ class HomeController extends Controller
     // Mêmes titres que ceux posés par les composants Vue (document.title)
     private const PAGES = [
         '' => 'Accueil',
-        'le-groupe' => 'Le Groupe MO',
+        'le-groupe' => 'Le Groupe Démo',
         'actualites' => 'Notre actualité',
         'agences' => 'Nos agences',
         'contact-prenons-un-cafe' => 'Nous contacter',
@@ -30,7 +30,7 @@ class HomeController extends Controller
         'nous-rejoindre' => 'Recrutement',
     ];
 
-    public const DESCRIPTION = "Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !";
+    public const DESCRIPTION = "Bienvenue sur le site du Groupe Démo, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences AMN AMS sur la région Région Démo, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !";
 
     public function __invoke(Request $request)
     {
@@ -57,7 +57,7 @@ class HomeController extends Controller
         $description = Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode($text, ENT_QUOTES | ENT_HTML5))), 200);
 
         return [
-            'title' => (config('app.name') === 'Preprod Groupe MO' ? 'Preprod ' : '') . 'Groupe MO - ' . $title,
+            'title' => (config('app.name') === 'Preprod Groupe Démo' ? 'Preprod ' : '') . 'Groupe Démo - ' . $title,
             'description' => $description !== '' ? $description : self::DESCRIPTION,
             // Facebook, LinkedIn et les messageries n'affichent pas les SVG (logos des marques)
             'image' => $image && ! str_ends_with(strtolower($image), '.svg') ? url($image) : null,

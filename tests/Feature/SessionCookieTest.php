@@ -45,7 +45,7 @@ class SessionCookieTest extends TestCase
 
     public function test_site_en_https_cookie_secure_malgre_le_env()
     {
-        $this->bootWith(['APP_URL' => 'https://www.groupe-mo.fr', 'SESSION_SECURE_COOKIE' => 'false']);
+        $this->bootWith(['APP_URL' => 'https://www.groupe-demo.example', 'SESSION_SECURE_COOKIE' => 'false']);
         $this->assertTrue(config('session.secure'));
 
         $cookie = collect($this->get('/login')->headers->getCookies())->first(fn ($c) => $c->getName() === config('session.cookie'));

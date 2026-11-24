@@ -167,7 +167,7 @@ export default {
                 alt: this.selectProduct[0].alt4,
             },
         ]
-        document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+        document.title = 'Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,Prix de ' + this.selectProduct[0].price + '€ ,description : ' + this.selectProduct[0].description)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' ,Marque ' + this.selectProduct[0].brand + ' ,Prix ' + this.selectProduct[0].price + '€ ,Evaluation client ' + this.selectProduct[0].rating + '/5')
@@ -195,7 +195,7 @@ export default {
                 alt: this.selectProduct[0].alt4,
             },
         ]
-        document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+        document.title = 'Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,Prix de ' + this.selectProduct[0].price + '€ ,description : ' + this.selectProduct[0].description)
         document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' ,Marque ' + this.selectProduct[0].brand + ' ,Prix ' + this.selectProduct[0].price + '€ ,Evaluation client ' + this.selectProduct[0].rating + '/5')

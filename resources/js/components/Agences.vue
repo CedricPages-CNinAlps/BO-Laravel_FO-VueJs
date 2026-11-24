@@ -33,15 +33,15 @@ export default {
         }
     },
     created() {
-        // document.title = 'Groupe MO - Nos agences'
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Nos agences'
+        // document.title = 'Groupe Démo - Nos agences'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Nos agences'
         } else {
-            document.title = 'Preprod Groupe MO - Nos agences'
+            document.title = 'Preprod Groupe Démo - Nos agences'
         }
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Agences commerciales CMO DMO du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez les agences commerciales CMO DMO du Groupe MO sur la région Auvergne-Rhône-Alpes, pour venir acheter les produits d\'outillage et matériel pour les professionnels du BTP qu\'il vous faut.')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Localisation agence CMO - Centre Matériel et Outillage, Localisation agence DMO - Distribution Matériel et Outillage, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000,CMO Saint-Egrève 38120, DMO Chambéry 73000')
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Agences commerciales AMN AMS du Groupe Démo')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez les agences commerciales AMN AMS du Groupe Démo sur la région Région Démo, pour venir acheter les produits d\'outillage et matériel pour les professionnels du BTP qu\'il vous faut.')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Localisation agence AMN - Centre Matériel et Outillage, Localisation agence AMS - Distribution Matériel et Outillage, Groupe Démo, Agence AMN, Agence AMS, Groupe-Démo, Agence-AMN, Agence-AMS, AMN, AMS, Groupe Démo Saint-Exemple 99120, Groupe-Démo Saint-Exemple 99120, Agence AMN Saint-Exemple 99120, Agence AMS Montsud 99730,AMN Saint-Exemple 99120, AMS Montsud 99730')
     }
 }
 </script>

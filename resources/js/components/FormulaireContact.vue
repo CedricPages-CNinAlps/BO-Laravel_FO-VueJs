@@ -165,9 +165,9 @@
                         <p><strong>Avant de poursuivre le formulaire, téléchargé le document suivant :</strong>
                             <v-btn color="grey-lighten-4"
                                    class="navigation"
-                                   href="/Ouverture-Compte/CMO-Demande-Ouverture-Compte.pdf"
+                                   href="/Ouverture-Compte/AMN-Demande-Ouverture-Compte.pdf"
                                    target="_blank"
-                                   v-if="fields.agences === 'Agence CMO - Grenoble'"
+                                   v-if="fields.agences === 'Agence AMN - Villenord'"
                             >
                                 <v-icon
                                     color="#079e39"
@@ -176,13 +176,13 @@
                                 >
                                     mdi-file-document
                                 </v-icon>
-                                Demande d'ouverture de compte CMO
+                                Demande d'ouverture de compte AMN
                             </v-btn>
                             <v-btn color="grey-lighten-4"
                                    class="navigation"
-                                   href="/Ouverture-Compte/DMO-Demande-Ouverture-Compte.pdf"
+                                   href="/Ouverture-Compte/AMS-Demande-Ouverture-Compte.pdf"
                                    target="_blank"
-                                   v-else-if="fields.agences === 'Agence DMO - Chambéry'"
+                                   v-else-if="fields.agences === 'Agence AMS - Montsud'"
                             >
                                 <v-icon
                                     color="#079e39"
@@ -191,7 +191,7 @@
                                 >
                                     mdi-file-document
                                 </v-icon>
-                                Demande d'ouverture de compte DMO
+                                Demande d'ouverture de compte AMS
                             </v-btn>
                         </p>
                         <br>
@@ -263,7 +263,7 @@
                         class="checkbox"
                         v-model="checkbox"
                         :rules="[v => !!v || 'Vous devez accepter de continuer !']"
-                        label="En cochant cette case, vous reconnaissez avoir pris connaissance des CGU (*), donnez votre accord sur la transmission de vos informations, ci-dessus, par mail et le stockage des données transmises au Groupe MO ?"
+                        label="En cochant cette case, vous reconnaissez avoir pris connaissance des CGU (*), donnez votre accord sur la transmission de vos informations, ci-dessus, par mail et le stockage des données transmises au Groupe Démo ?"
                         required
                         color="green darken-3"
 
@@ -273,7 +273,7 @@
                         <sup>*</sup><a href='/conditions-generales-utilisation'>CGU</a> (Conditions Générales
                         d'Utilisation) :
                         Les informations recueillies sur ce formulaire sont transmisses et enregistrées dans un
-                        fichier mail informatisé par Microsoft Mail pour contacter le Groupe MO.
+                        fichier mail informatisé par Microsoft Mail pour contacter le Groupe Démo.
 
                         La base légale du
                         traitement est pour objectif commercial, service-aprés-vente ou administratif.
@@ -343,9 +343,9 @@ export default {
             valid: true,
             checkbox: false,
             gender: ['Mme', 'M.'],
-            agences: [import.meta.env.MIX_GRENOBLE, import.meta.env.MIX_CHAMBERY, import.meta.env.MIX_WEB],
-            agencesBis: [import.meta.env.MIX_GRENOBLE, import.meta.env.MIX_CHAMBERY, import.meta.env.MIX_GROUPE],
-            agencesTer: [import.meta.env.MIX_GRENOBLE, import.meta.env.MIX_CHAMBERY],
+            agences: [import.meta.env.MIX_VILLENORD, import.meta.env.MIX_MONTSUD, import.meta.env.MIX_WEB],
+            agencesBis: [import.meta.env.MIX_VILLENORD, import.meta.env.MIX_MONTSUD, import.meta.env.MIX_GROUPE],
+            agencesTer: [import.meta.env.MIX_VILLENORD, import.meta.env.MIX_MONTSUD],
             companyRules: [
                 v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
             ],
@@ -399,7 +399,7 @@ export default {
             this.$refs.form.reset()
         },
         selectServices() {
-            if (this.fields.agences === 'Groupe MO - Grenoble') {
+            if (this.fields.agences === 'Groupe Démo - Villenord') {
 
                 let serviceList = this.servicesContactsList.filter(service =>
                     service.name === 'Recrutement'
@@ -422,13 +422,13 @@ export default {
         },
         autocompleteAgency() {
             if (this.routeParams.agenc != null) {
-                if (this.agenc === 'Agence CMO') {
-                    return this.fields.agences = import.meta.env.MIX_GRENOBLE
-                } else if (this.agenc === 'Agence DMO') {
-                    return this.fields.agences = import.meta.env.MIX_CHAMBERY
-                } else if (this.agenc === 'Groupe MO') {
+                if (this.agenc === 'Agence AMN') {
+                    return this.fields.agences = import.meta.env.MIX_VILLENORD
+                } else if (this.agenc === 'Agence AMS') {
+                    return this.fields.agences = import.meta.env.MIX_MONTSUD
+                } else if (this.agenc === 'Groupe Démo') {
                     return this.fields.agences = import.meta.env.MIX_GROUPE
-                } else return this.fields.agences = import.meta.env.MIX_GRENOBLE
+                } else return this.fields.agences = import.meta.env.MIX_VILLENORD
             } else {
                 return this.fields.agences
             }
@@ -452,15 +452,15 @@ export default {
         this.obj = this.routeParams.obj
         this.subj = this.routeParams.subj
         this.msg = this.routeParams.msg
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Nous contacter'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Nous contacter'
         } else {
-            document.title = 'Preprod Groupe MO - Nous contacter'
+            document.title = 'Preprod Groupe Démo - Nous contacter'
         }
-        // document.title = 'Groupe MO - Nous contacter'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter CMO, Contacter DMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000')
+        // document.title = 'Groupe Démo - Nous contacter'
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe Démo dans l\'une des agences AMN AMS')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences AMN AMS et nous vous aiderons à répondre à vos besoins avec la force du Groupe Démo')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe Démo, Contacter Groupe-Démo, Contacter agence AMN, Contacter agence AMS, Contacter AMN, Contacter AMS, Contacter Groupe Démo Saint-Exemple 99120, Contacter Groupe-Démo Saint-Exemple 99120, Contacter agence AMN Saint-Exemple 99120, Contacter agence AMS Montsud 99730, Contacter AMN Saint-Exemple 99120, Contacter AMS Montsud 99730')
         window.scrollTo(0, document.getElementById('#contact'))
         // Pré-remplissage depuis le lien d'origine, une seule fois (avant Vue 3 : :value="autocomplete…()" à chaque rendu)
         this.autocompleteAgency()

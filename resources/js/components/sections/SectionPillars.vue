@@ -1,6 +1,6 @@
 <template>
     <div v-if="activatePillarsList.length !== 0">
-        <SectionSubTitle Title="Les piliers du Groupe MO"/>
+        <SectionSubTitle Title="Les piliers du Groupe Démo"/>
         <v-container class="section-pillars">
             <h3>Nous souhaitons accompagner les professionnels de la construction selon plusieurs piliers :</h3>
             <BlocPillars

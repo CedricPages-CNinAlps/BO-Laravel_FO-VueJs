@@ -44,7 +44,7 @@
                 </div>
 
                 <div class="col-sm-4">
-                    <h3>URL de la page produits sur MO-Shop</h3>
+                    <h3>URL de la page produits sur Démo-Shop</h3>
                     <p class="up rounded-md shadow-md"><a href="{{ $showBrand['linkshop'] }}" target="_blank">{{ $showBrand['linkshop'] }}</a></p>
                 </div>
 

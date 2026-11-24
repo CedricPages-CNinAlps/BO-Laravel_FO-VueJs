@@ -18,7 +18,7 @@
     <meta name="description" content="{{ $meta['description'] }}">
     <link rel="canonical" href="{{ $meta['url'] }}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Groupe MO">
+    <meta property="og:site_name" content="Groupe Démo">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="{{ $meta['title'] }}">
     <meta property="og:description" content="{{ $meta['description'] }}">
@@ -28,7 +28,7 @@
     @endif
     <meta name="twitter:card" content="{{ $meta['image'] ? 'summary_large_image' : 'summary' }}">
     <meta name="keywords"
-          content='Accueil, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000'>
+          content='Accueil, Groupe Démo, Agence AMN, Agence AMS, Groupe-Démo, Agence-AMN, Agence-AMS, AMN, AMS, Groupe Démo Saint-Exemple 99120, Groupe-Démo Saint-Exemple 99120, Agence AMN Saint-Exemple 99120, Agence AMS Montsud 99730, AMN Saint-Exemple 99120, AMS Montsud 99730'>
 
     <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
     <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
@@ -136,7 +136,7 @@ https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/css/tarteaucitron.min.css
 
 <!-- Matomo -->
 {{--@if( config('app.name') !== 'Preprod Groupe MO')--}}
-<script>tarteaucitron.user.matomoHost = '//matomo.groupe-mo.fr/';</script>
+<script>tarteaucitron.user.matomoHost = '//matomo.groupe-demo.example/';</script>
 {{--@endif--}}
 
 </body>

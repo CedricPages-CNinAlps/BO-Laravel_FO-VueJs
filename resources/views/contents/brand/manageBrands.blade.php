@@ -116,7 +116,7 @@
                     <th>Position</th>
                     <th>Marque</th>
                     <th>Url marque</th>
-                    <th>Url MO-Shop</th>
+                    <th>Url Démo-Shop</th>
                     <th>Description</th>
                     <th>Image principale</th>
                     <th>Description image principale</th>
@@ -180,9 +180,9 @@
                         <td>
                             @if($brand['linkshop'] !== null)
                             <a href="{{$brand['linkshop']}}"
-                               target="_blank">Produits MO-Shop {{$brand['name']}}</a>
+                               target="_blank">Produits Démo-Shop {{$brand['name']}}</a>
                             @else
-                                Pas de produits MO-Shop
+                                Pas de produits Démo-Shop
                             @endif
                         </td>
                         <td class="intro text-left" style="width: 400px !important;">

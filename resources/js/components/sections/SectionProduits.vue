@@ -18,9 +18,9 @@
                         @update:model-value="goToFirstPage"
                     ></v-autocomplete>
                 </v-col>
-<!--                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr' && categorySelectValue === null">-->
+<!--                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-demo.example' && categorySelectValue === null">-->
                 <v-col cols="4" v-if="(brandSelectValue === null && categorySelectValue === null) || (brandSelectValue === null && categorySelectValue !== null) || (brandSelectValue !== null && categorySelectValue === null)">
-<!--                v-show="preprod === 'https://www.preprod.groupe-mo.fr'">-->
+<!--                v-show="preprod === 'https://www.preprod.groupe-demo.example'">-->
                     <label><i>Rechercher un métier :</i></label>
                     <v-autocomplete
                         id="trade-our-brands"

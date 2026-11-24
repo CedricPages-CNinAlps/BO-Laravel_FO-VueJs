@@ -1,7 +1,7 @@
 <template>
     <div id="catalogue">
         <!--        <SectionSubTitle Title="Les cahiers du chantier durable"/>-->
-        <SectionSubTitle Title="Les cahiers du Groupe MO"/>
+        <SectionSubTitle Title="Les cahiers du Groupe Démo"/>
         <v-container>
             <div id="calameo-style">
                 <!--                <iframe class="calameoCalatolgue" style="margin: 0 auto"-->

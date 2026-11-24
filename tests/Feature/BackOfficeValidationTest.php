@@ -82,7 +82,7 @@ class BackOfficeValidationTest extends TestCase
 
     public function test_une_agence_sans_adresse_ni_horaires_reste_modifiable()
     {
-        // Cas réel : « MO Shop », la boutique en ligne.
+        // Cas réel : « Démo Shop », la boutique en ligne.
         Schema::create('agences', function ($t) {
             $t->id();
             foreach (['name', 'localisation', 'logo', 'alt', 'address', 'city', 'country', 'hours_week',
@@ -99,8 +99,8 @@ class BackOfficeValidationTest extends TestCase
             + ['latitude' => 45, 'longitude' => 5, 'postal_code' => 38000]);
 
         $this->put('/bo-groupe-mo/agence/update/' . $id, [
-            'name' => 'MO Shop', 'localisation' => 'En ligne', 'latitude' => 45.1, 'longitude' => 5.7,
-            'logo' => 'shop.png', 'alt' => 'MO Shop', 'postal_code' => 38000,
+            'name' => 'Démo Shop', 'localisation' => 'En ligne', 'latitude' => 45.1, 'longitude' => 5.7,
+            'logo' => 'shop.png', 'alt' => 'Démo Shop', 'postal_code' => 38000,
         ])->assertSessionHasNoErrors()->assertOk(); // la page « agence modifiée » s'affiche
 
         $this->assertSame('', DB::table('agences')->find($id)->address);

@@ -1,5 +1,5 @@
 <template>
-<!--    <div id="recrutment" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">-->
+<!--    <div id="recrutment" v-if="preprod === 'https://www.preprod.groupe-demo.example'">-->
     <div id="recrutment">
         <SectionJumbotron :idPage="idPage" id="recrutement"/>
         <SectionContent :idPage="idPage" position="top"/>
@@ -33,15 +33,15 @@ export default {
         }
     },
     created() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Recrutement'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - Recrutement'
         } else {
-            document.title = 'Preprod Groupe MO - Recrutement'
+            document.title = 'Preprod Groupe Démo - Recrutement'
         }
-        // document.title = 'Groupe MO - Nos marques'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Nos offres d\'emplois au sein du Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez nos offres d\'emplois au sein des agences du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe MO, Groupe-MO, marques, nos offres d\'emplois, Offres d\'emplois Groupe MO, Offres d\'emplois agence CMO, Offres d\'emplois agence DMO, CMO, DMO, Offres d\'emplois Groupe MO Saint-Egrève 38120, Offres d\'emplois agence CMO Saint-Egrève 38120, Offres d\'emplois agence DMO Chambéry 73000, Offres d\'emplois CMO Saint-Egrève 38120, Offres d\'emplois DMO Chambéry 73000')
+        // document.title = 'Groupe Démo - Nos marques'
+        document.querySelector('meta[name="title"]').setAttribute('content', 'Nos offres d\'emplois au sein du Groupe Démo')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Retrouvez nos offres d\'emplois au sein des agences du Groupe Démo')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Groupe Démo, Groupe-Démo, marques, nos offres d\'emplois, Offres d\'emplois Groupe Démo, Offres d\'emplois agence AMN, Offres d\'emplois agence AMS, AMN, AMS, Offres d\'emplois Groupe Démo Saint-Exemple 99120, Offres d\'emplois agence AMN Saint-Exemple 99120, Offres d\'emplois agence AMS Montsud 99730, Offres d\'emplois AMN Saint-Exemple 99120, Offres d\'emplois AMS Montsud 99730')
         // this.formDefault = { ...this.formOriginal } // Copy of formOriginal into formDefault
         window.scrollTo(0, 0)
     },

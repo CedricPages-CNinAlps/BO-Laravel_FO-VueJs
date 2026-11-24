@@ -106,7 +106,7 @@
                             <span itemprop="potentialAction">
                                 <a :href="selectProduct[0].pdf" target="_blank"
                                    style="color:#079e39 !important; text-decoration: none">
-<!--                                   :download="'Produit_Groupe-MO_'+selectProduct[0].brand+'_'+selectProduct[0].name+'.pdf'">-->
+<!--                                   :download="'Produit_Groupe-Démo_'+selectProduct[0].brand+'_'+selectProduct[0].name+'.pdf'">-->
                                     <v-icon
                                         color="#079e39"
                                         class="pr-5"
@@ -217,15 +217,15 @@ export default {
                 alt: this.selectProduct[0].alt4,
             },
         ]
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+            document.title = 'Preprod Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         }
-        // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+        // document.title = 'Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000,  Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence AMN, Commercialisée à l\'agence AMS, Commercialisée par le Groupe Démo, ' + this.selectProduct[0].name + ' commercialisée à l\'agence AMN,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence AMS, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe Démo,  Produit nom ' + this.selectProduct[0].name + ' agence AMN,  Produit nom ' + this.selectProduct[0].name + ' agence AMS,  Produit ' + this.selectProduct[0].name + ' commercialisée AMN,  Produit ' + this.selectProduct[0].name + ' commercialisée AMS,  Produit ' + this.selectProduct[0].name + ' Groupe Démo Saint-Exemple 99120,  Produit ' + this.selectProduct[0].name + ' agence AMN Saint-Exemple 99120,  Produit ' + this.selectProduct[0].name + ' agence AMS Montsud 99730,  Produit ' + this.selectProduct[0].name + ' AMN Saint-Exemple 99120,  Produit ' + this.selectProduct[0].name + ' AMS Montsud 99730')
         window.scrollTo(0, document.getElementById('#title-product'))
         this.$goTop()
     },
@@ -253,15 +253,15 @@ export default {
                 alt: this.selectProduct[0].alt4,
             },
         ]
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
+            document.title = 'Preprod Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
         }
-        // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
+        // document.title = 'Groupe Démo - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
         document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000, Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence AMN, Commercialisée à l\'agence AMS, Commercialisée par le Groupe Démo, ' + this.selectProduct[0].name + ' commercialisée à l\'agence AMN,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence AMS, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe Démo,  Produit nom ' + this.selectProduct[0].name + ' agence AMN,  Produit nom ' + this.selectProduct[0].name + ' agence AMS,  Produit ' + this.selectProduct[0].name + ' commercialisée AMN,  Produit ' + this.selectProduct[0].name + ' commercialisée AMS,  Produit ' + this.selectProduct[0].name + ' Groupe Démo Saint-Exemple 99120,  Produit ' + this.selectProduct[0].name + ' agence AMN Saint-Exemple 99120,  Produit ' + this.selectProduct[0].name + ' agence AMS Montsud 99730, Produit ' + this.selectProduct[0].name + ' AMN Saint-Exemple 99120,  Produit ' + this.selectProduct[0].name + ' AMS Montsud 99730')
         window.scrollTo(0, document.getElementById('#title-product'))
         this.$goTop()
     },

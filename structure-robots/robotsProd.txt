@@ -1,13 +1,13 @@
 User-agent: *
 Allow: *
 
-Sitemap: https://www.groupe-mo.com/sitemap.xml
+Sitemap: https://www.groupe-demo.example/sitemap.xml
 
-Disallow: https://www.matomo.groupe-mo.fr/bo-groupe-mo/*
-Disallow: https://www.groupe-mo.fr/bo-groupe-mo/*
-Disallow: https://www.groupe-mo.fr/bo-groupe-mo/login
-Disallow: https://www.groupe-mo.fr/data/*
-Disallow: https://www.groupe-mo.fr/login
-Disallow: https://www.groupe-mo.fr/conditions-generales-utilisation
-Disallow: https://www.groupe-mo.fr/conditions-generales-ventes-professionnels
-Disallow: https://www.groupe-mo.fr/conditions-generales-ventes-consommateurs
+Disallow: https://www.matomo.groupe-demo.example/bo-groupe-mo/*
+Disallow: https://www.groupe-demo.example/bo-groupe-mo/*
+Disallow: https://www.groupe-demo.example/bo-groupe-mo/login
+Disallow: https://www.groupe-demo.example/data/*
+Disallow: https://www.groupe-demo.example/login
+Disallow: https://www.groupe-demo.example/conditions-generales-utilisation
+Disallow: https://www.groupe-demo.example/conditions-generales-ventes-professionnels
+Disallow: https://www.groupe-demo.example/conditions-generales-ventes-consommateurs

@@ -23,7 +23,7 @@
                     <th>En ligne</th>
                     <th>Condition</th>
                     <th>Valeur du filtre</th>
-                    <th>Produits MO-Shop</th>
+                    <th>Produits Démo-Shop</th>
                     <th>Description image</th>
                     <th>Visuel</th>
 

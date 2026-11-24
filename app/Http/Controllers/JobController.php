@@ -75,7 +75,7 @@ class JobController extends Controller
 
         $newJob = new Job();
         $newJob->visibility = Visibility::OFF;
-        $newJob->refoffer = 'MO-' . now()->format('dmYHis'); // N13 : avec l'heure (avant 'dmYis' : même référence à une heure d'écart)
+        $newJob->refoffer = 'DEMO-' . now()->format('dmYHis'); // N13 : avec l'heure (avant 'dmYis' : même référence à une heure d'écart)
         $newJob->title = $request->input('title');
         $newJob->agency = $request->input('agency');
         $newJob->localisation = $request->input('localisation');

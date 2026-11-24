@@ -37,7 +37,7 @@ Route::get('/icons', IconsController::class);
 
 /*
 |--------------------------------------------------------------------------
-| Routes Back Office - Groupe MO avec authentification
+| Routes Back Office - Groupe Démo avec authentification
 |--------------------------------------------------------------------------
 */
 Route::prefix('bo-groupe-mo')

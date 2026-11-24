@@ -110,7 +110,7 @@
                                         <li><h5 style="margin-top: 20px">
                                             Entreprise</h5>
                                         </li>
-                                        <p v-if="job.agency !== 'Groupe MO'"
+                                        <p v-if="job.agency !== 'Groupe Démo'"
                                            v-safe-html="job.agency"></p>
                                         <p v-else v-safe-html="job.agency"></p>
                                             </span>

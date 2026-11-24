@@ -30,23 +30,23 @@
                             <x-label for="agency" class="form-label">Agence</x-label>
                             <select name="agency" id="choosen" class="up rounded-md shadow-md" style="width: 260px">
                                 <option value="" class="selected">Choisir l'agence</option>
-                                <option value="Groupe MO">Groupe MO</option>
-                                <option value="Agence CMO">Agence CMO</option>
-                                <option value="Agence DMO">Agence DMO</option>
+                                <option value="Groupe Démo">Groupe Démo</option>
+                                <option value="Agence AMN">Agence AMN</option>
+                                <option value="Agence AMS">Agence AMS</option>
                             </select>
                         </div>
 
                         <div class="col-sm-2">
                             <x-label for="localisation" class="form-label">Localisation</x-label>
-                            <select name="localisation" id="Groupe MO" class="up rounded-md shadow-md" style="width: 260px">
+                            <select name="localisation" id="Groupe Démo" class="up rounded-md shadow-md" style="width: 260px">
                                 <option value="" class="local">Choisir la localisation</option>
-                                <option id="Agence CMO" value="Saint-Egrève (38)">Saint-Egrève (38)</option>
-                                <option id="Agence DMO" value="Chambéry (73)">Chambéry (73)</option>
+                                <option id="Agence AMN" value="Saint-Exemple ">Saint-Exemple </option>
+                                <option id="Agence AMS" value="Montsud ">Montsud </option>
                             </select>
-{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Saint-Egrève (38)"--}}
-{{--                                     id="Agence_CMO" value="Saint-Egrève (38)"></x-input>--}}
-{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Chambéry (73)"--}}
-{{--                                     id="Agence_DMO" value="Chambéry (73)"></x-input>--}}
+{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Saint-Exemple "--}}
+{{--                                     id="Agence_CMO" value="Saint-Exemple "></x-input>--}}
+{{--                            <x-input type="text" class="form-control" name="localisation" placeholder="Montsud "--}}
+{{--                                     id="Agence_DMO" value="Montsud "></x-input>--}}
                         </div>
 
                         <div class="col-sm-2">
@@ -116,7 +116,7 @@
 {{--                });--}}
 
 {{--                function hideAll() {--}}
-{{--                    $("#Groupe_MO").hide();--}}
+{{--                    $("#Groupe_Demo").hide();--}}
 {{--                    $("#Agence_CMO").hide();--}}
 {{--                    $("#Agence_DMO").hide();--}}
 {{--                }--}}

@@ -37,9 +37,9 @@
                         </div>
 
                         <div class="col-sm-12">
-                            <x-label for="linkshop" class="form-label">Url page produit sur le MO-Shop :</x-label>
-                            <x-input type="text" class="form-control" name="linkshop" placeholder="URL MO-Shop" style="text-align:center;"></x-input>
-                            <p><i>S'il n'y a pas de produits disponbile sur le MO-Shop, utiliser l'url suivante : <strong><a target="_blank" href="https://preprod-shop.groupe-mo.fr/fr/content/6-marque-sans-produits-disponible">https://preprod-shop.groupe-mo.fr/fr/content/6-marque-sans-produits-disponible</a></strong></i></p>
+                            <x-label for="linkshop" class="form-label">Url page produit sur le Démo-Shop :</x-label>
+                            <x-input type="text" class="form-control" name="linkshop" placeholder="URL Démo-Shop" style="text-align:center;"></x-input>
+                            <p><i>S'il n'y a pas de produits disponbile sur le Démo-Shop, utiliser l'url suivante : <strong><a target="_blank" href="https://preprod-boutique.groupe-demo.example/fr/content/6-marque-sans-produits-disponible">https://preprod-boutique.groupe-demo.example/fr/content/6-marque-sans-produits-disponible</a></strong></i></p>
                         </div>
 
                         <div class="col-sm-6">

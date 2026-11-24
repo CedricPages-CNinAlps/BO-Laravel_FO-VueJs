@@ -34,29 +34,29 @@
                             <v-row class="rowLogo" style="height: 80px;">
                                 <v-img class="text-white align-end" height="80px" width="150px" :src="agency.logo"
                                        :alt="agency.alt" itemprop="logo" style="margin-right: 10px" cover></v-img>
-                                <v-img class="text-white align-end" max-width="80px" src="/assets/logos/Groupe_MO.svg"
-                                       alt="Groupe MO Logo" itemprop="logo" cover></v-img>
+                                <v-img class="text-white align-end" max-width="80px" src="/assets/logos/logo-groupe.svg"
+                                       alt="Groupe Démo Logo" itemprop="logo" cover></v-img>
                             </v-row>
                         </div>
                     </div>
                     <div class="adresse" v-else>
                         <h3><span itemprop="name">Agence {{ agency.name }}</span></h3>
                         <v-card-actions class="button-contact">
-                            <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr">
+                            <a class="mo-shop e-commerce groupe-mo" href="https://boutique.groupe-demo.example">
                                 <v-btn class="btn-contact" color="#079e39"
                                        variant="text" rounded elevation="1" target="_blank"
-                                >Commander sur le MO Shop
+                                >Commander sur le Démo Shop
                                 </v-btn>
                             </a>
                         </v-card-actions>
                         <div class="logos">
-                            <a href="https://shop.groupe-mo.fr" target="_blank">
+                            <a href="https://boutique.groupe-demo.example" target="_blank">
                                 <v-row class="rowLogo" style="height: 80px; margin: unset">
                                     <v-img class="text-white align-end" height="80px" width="150px" :src="agency.logo"
                                            :alt="agency.alt" itemprop="logo" style="margin-right: 10px" cover></v-img>
                                     <v-img class="text-white align-end" max-width="80px"
-                                           src="/assets/logos/Groupe_MO.svg"
-                                           alt="Groupe MO Logo" itemprop="logo" cover></v-img>
+                                           src="/assets/logos/logo-groupe.svg"
+                                           alt="Groupe Démo Logo" itemprop="logo" cover></v-img>
                                 </v-row>
                             </a>
                         </div>
@@ -68,9 +68,9 @@
                 :key="chantier.id"
                 :lat-lng="[chantier.latitude, chantier.longitude]"
                 :radius="circle.radius"
-                :color="chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : circle.colorMO"
+                :color="chantier.agence === 'AMN' ? circle.colorCMO : chantier.agence === 'AMS' ? circle.colorDMO : circle.colorMO"
                 :fillColor="
-                    chantier.agence === 'CMO' ? circle.colorCMO : chantier.agence === 'DMO' ? circle.colorDMO : circle.colorMO
+                    chantier.agence === 'AMN' ? circle.colorCMO : chantier.agence === 'AMS' ? circle.colorDMO : circle.colorMO
                 "
                 :fillOpacity="1"
             >
@@ -103,7 +103,7 @@ export default {
             url: 'https://{s}.tile.osm.org/{z}/{x}/{y}.png',
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             zoom: 9,
-            center: [45.45511834963353, 5.6355365193666],
+            center: [44.25511834963353, 4.0355365193666], // démo : décalé comme les agences et chantiers (DemoContenuFictif::SHIFT)
             bounds: null,
             circle: {
                 radius: 2,

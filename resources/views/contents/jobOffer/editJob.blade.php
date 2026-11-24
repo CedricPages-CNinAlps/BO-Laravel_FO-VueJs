@@ -40,19 +40,19 @@
                                     required>
                                 <option value="{{$editJob['agency']}}">Actuelle :
                                     {{$editJob['agency']}}
-                                    {{--                                    @if( $editJob['agency'] === 'Groupe MO')--}}
-                                    {{--                                        Groupe MO--}}
+                                    {{--                                    @if( $editJob['agency'] === 'Groupe Démo')--}}
+                                    {{--                                        Groupe Démo--}}
                                     {{--                                    @endif--}}
-                                    {{--                                    @if( $editJob['agency'] === 'Agence CMO')--}}
-                                    {{--                                        Agence CMO--}}
+                                    {{--                                    @if( $editJob['agency'] === 'Agence AMN')--}}
+                                    {{--                                        Agence AMN--}}
                                     {{--                                    @endif--}}
-                                    {{--                                    @if($editJob['agency'] === 'Agence DMO')--}}
-                                    {{--                                        Agence DMO--}}
+                                    {{--                                    @if($editJob['agency'] === 'Agence AMS')--}}
+                                    {{--                                        Agence AMS--}}
                                     {{--                                    @endif--}}
                                 </option>
-                                <option value="Groupe MO">Groupe MO</option>
-                                <option value="Agence CMO">Agence CMO</option>
-                                <option value="Agence DMO">Agence DMO</option>
+                                <option value="Groupe Démo">Groupe Démo</option>
+                                <option value="Agence AMN">Agence AMN</option>
+                                <option value="Agence AMS">Agence AMS</option>
                             </select>
                         </div>
 
@@ -63,19 +63,19 @@
                             <select style="width: 260px" name="localisation" id="localisation"
                                     class="up rounded-md shadow-md" required>
                                 <option value="{{$editJob['localisation']}}">Actuelle :
-                                    @if( $editJob['localisation'] === 'Saint-Egrève (38)')
-                                        Saint-Egrève (38)
+                                    @if( $editJob['localisation'] === 'Saint-Exemple ')
+                                        Saint-Exemple 
                                     @endif
-                                    @if( $editJob['localisation'] === 'Chambéry (73)')
-                                        Chambéry (73)
+                                    @if( $editJob['localisation'] === 'Montsud ')
+                                        Montsud 
                                     @endif
-                                    @if($editJob['localisation'] === 'Sainte-Blandine (38)')
-                                        Sainte-Blandine (38)
+                                    @if($editJob['localisation'] === 'Sainte-Exemple ')
+                                        Sainte-Exemple 
                                     @endif
                                 </option>
-                                <option value="Saint-Egrève (38)">Saint-Egrève (38)</option>
-                                <option value="Chambéry (73)">Chambéry (73)</option>
-                                <option value="Sainte-Blandine (38)">Sainte-Blandine (38)</option>
+                                <option value="Saint-Exemple ">Saint-Exemple </option>
+                                <option value="Montsud ">Montsud </option>
+                                <option value="Sainte-Exemple ">Sainte-Exemple </option>
                             </select>
                         </div>
 

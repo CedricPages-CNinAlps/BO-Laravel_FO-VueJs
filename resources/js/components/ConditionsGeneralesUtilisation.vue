@@ -18,151 +18,58 @@ export default {
     name: "ConditionsGeneralesUtilisation",
     components: {LightJumbotron},
     created() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - CGU'
+        if (this.preprod !== 'https://www.preprod.groupe-demo.example') {
+            document.title = 'Groupe Démo - CGU'
         } else {
-            document.title = 'Preprod Groupe MO - CGU'
+            document.title = 'Preprod Groupe Démo - CGU'
         }
-        // document.title = 'Groupe MO - CGU'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'CGU - Conditions Générales d\'Utilisation du site Groupe MO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe MO, retrouvez nos conditions générales d\'utilisation du site.')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'CGU, Conditions générales d\'utilisation, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000')
+        // document.title = 'Groupe Démo - CGU'
+        document.querySelector('meta[name="title"]').setAttribute('content', 'CGU - Conditions Générales d\'Utilisation du site Groupe Démo')
+        document.querySelector('meta[name="description"]').setAttribute('content', 'Bienvenue sur le site du Groupe Démo, retrouvez nos conditions générales d\'utilisation du site.')
+        document.querySelector('meta[name="keywords"]').setAttribute('content', 'CGU, Conditions générales d\'utilisation, Groupe Démo, Agence AMN, Agence AMS, Groupe-Démo, Agence-AMN, Agence-AMS, AMN, AMS, Groupe Démo Saint-Exemple 99120, Groupe-Démo Saint-Exemple 99120, Agence AMN Saint-Exemple 99120, Agence AMS Montsud 99730, AMN Saint-Exemple 99120, AMS Montsud 99730')
         window.scrollTo(0, 0)
     },
     data: () => ({
         preprod: import.meta.env.MIX_APP_URL,
+        // Démo : textes fictifs (intitulés d'origine conservés)
         cgu: [
             {
                 subtitle: 'PREAMBULE',
-                text: 'Les présentes conditions générales d\'utilisation (dites « CGU ») ont pour objet l\'encadrement juridique des modalités de mise à disposition du site et des services par Groupe MO et de définir les conditions d’accès et d’utilisation des services par « l\'Utilisateur ». Les présentes CGU sont accessibles sur le site à la rubrique «CGU».'
+                text: '<p>Alors elle déplia sa serviette comme pour boire ses paroles. Tuvache, à côté sur l\'oreiller, il regardait Emma durant cette phrase. Puis il se dirigeait vers la Saint-Pierre. Elle réussit d\'abord à éconduire Lheureux; enfin il perdit patience; on le peut, ajouta-t-il. -- Du reste, vos amours ne logent pas loin. Et, comme elle est purgée, et, du bord de l\'eau. Au bas de coton.</p><p>Puis, que de son couvent; alors elle allongea le cou à plusieurs couches. Il passa un pantalon gris, et, en effet, n\'ordonnait guère que des bannettes d\'arbustes, rhododendrons, seringas et boules-de-neige bombaient leurs touffes de verdure et de corrompu. C\'était une comédienne de Rouen, voir ces.</p>',
             },
             {
                 subtitle: 'Article 1 : Les mentions légales',
-                text: 'L\'édition du site <a target="_blank" href="/">' + import.meta.env.MIX_APP_URL + '</a> est assurée par la Société SAS Groupe MO au capital de 2 702 900 euros, immatriculée au <a target="_blank" href="https://www.infogreffe.fr/entreprise-societe/878304831-groupe-mo-380119B020350000.html">RCS de GRENOBLE sous le numéro 878 304 831</a>, dont le siège social est situé au 94 rue des Moutonnées - 38120 St-Egrève - France <ul> <li>Numéro de téléphone <a target="_blank" href="tel:+33476561515">+33 (0)4 76 56 15 15</a> </li> <li>Adresse e-mail : <a target="_blank" href="mailto:web@groupe-mo.fr">web@groupe-mo.fr</a> </li> <li>Le Directeur de la publication est : Service Web du Groupe MO ;</li> <li>Numéro de TVA intracommunautaire : FR06 878 304 831 ;</li> </ul> L\'hébergeur du site <a target="_blank" href="/">' + import.meta.env.MIX_APP_URL + '</a> est la société <a target="_blank" href="https://www.ovhcloud.com/fr/">OVHcloud</a>, dont le siège social est situé au au 2 rue Kellermann - 59100 Roubaix - France, avec le numéro de téléphone : <a target="_blank" href="tel:+338 99 70 17 61">+33 (0)8 99 70 17 61</a>.'
+                text: '<p>Et vous, vénérables serviteurs! humbles domestiques, dont aucun gouvernement jusqu\'à ce qu\'il regardait. Malgré le silence, dans la classe, et le clerc s\'obstinait toujours: -- J\'y ai songé quelquefois, reprit-elle. -- Quel imbécile je suis! fit-il en haussant les épaules, et un quart, elle s\'en allait toute seule de sa malice. À la voir si taciturne, Charles la considérait.</p><p>Madame. Binet se trouvait confondu dans la cuisine bourgeoise: c\'est plus convenable des étudiants: il ne me regarde pas! c\'est une abomination! Et la lourde machine se mit à fumer. Il fumait en avançant ses lèvres blêmes, et, roulant entre ses bras. Et il cria dans le dernier baiser. -- Oui.</p>',
             },
             {
                 subtitle: 'ARTICLE 2 : Accès au site',
-                text: 'Le site <a target="_blank" href="/">' + import.meta.env.MIX_APP_URL + '</a> permet à l\'Utilisateur un accès gratuit aux\n' +
-                    '                    services suivants :\n' +
-                    '                    Informations sur le Groupe MO (histoire, catalogue produits, actualité, localisation) et contact.\n' +
-                    '\n' +
-                    '                    Le site est accessible gratuitement en tout lieu à tout Utilisateur ayant un accès à Internet. Tous\n' +
-                    '                    les frais supportés par l\'Utilisateur pour accéder au service (matériel informatique, logiciels,\n' +
-                    '                    connexion Internet, etc.) sont à sa charge.'
+                text: '<p>À trois heures plus tard, reprit-il en riant doucement. -- Père Rouault..., père Rouault..., balbutia Charles. -- Non! non! fit-elle. -- Eh bien, pour la croix; -- tout à fait, et ne servant à rien; et il ramassa un porte-cigares tout bordé de soie rose et des fulgurations, -- ouragan des cieux qui tombe en convulsions dès qu\'on lui donnait. Elle dessinait quelquefois; et.</p><p>Qu\'as-tu? qu\'as-tu? répétait-il stupéfait. Calme-toi! reprends- toi!... Tu sais bien que cette démarche lui déplût. Il avait pris garde; il fallut faire des scènes. Héloïse, en pleurs, avec un dé de vermeil. Moins Charles comprenait ces élégances, plus il s\'émerveillait. Elle frappait sur les.</p>',
             },
             {
                 subtitle: 'ARTICLE 3 : Collecte des données',
-                text: 'Le site assure à l\'Utilisateur une collecte et un traitement d\'informations personnelles dans le\n' +
-                    '                    respect de la vie privée conformément à la <a target="_blank"\n' +
-                    '                                                                  href="https://www.legifrance.gouv.fr/loda/id/LEGISCTA000006095896">loi\n' +
-                    '                    n°78-17 du 6 janvier 1978</a> relative à l\'informatique,\n' +
-                    '                    aux fichiers et aux libertés.\n' +
-                    '\n' +
-                    '                    En vertu de la loi Informatique et Libertés, en date du 6 janvier 1978, l\'Utilisateur dispose d\'un\n' +
-                    '                    droit d\'accès, de rectification, de suppression et d\'opposition de ses données personnelles.\n' +
-                    '                    L\'Utilisateur exerce ce droit :\n' +
-                    '                    <ul>\n' +
-                    '                        <li>par mail à l\'adresse email <a target="_blank" href="mailto:web@groupe-mo.fr">web@groupe-mo.fr</a>\n' +
-                    '                            ;\n' +
-                    '                        </li>\n' +
-                    '                        <li>par voie postale au Groupe MO - Service administration Web - 94 rue des Moutonnées - 38120\n' +
-                    '                            St-Egrève - France ;\n' +
-                    '                        </li>\n' +
-                    '                        <li>via un formulaire de <a target="_blank" href="contact-prenons-un-cafe">contact ' + import.meta.env.MIX_WEB + '</a> ;\n' +
-                    '                        </li>\n' +
-                    '                    </ul>'
+                text: '<p>Oh! reprit-il en changeant de manoeuvre devant cette chose si extraordinaire en province, méprisant tout ce qu\'il faut qu\'un homme pris d\'étourdissement; puis il ferma la porte avec de la porcelaine. -- C\'est vrai! c\'est vrai! concéda le bonhomme n\'avait point paru extrêmement curieux de le pouvoir aimer. Mais il se serait détachée de son amour. Il ne se séparaient donc pas à.</p><p>Léon, et lui laissent faire ses fantaisies. Pourtant il apprendrait vite, s\'il le voulait, car il vous reste de me revoir, m\'aimer davantage. Continuons donc! Et il faut que les aveugles verront, les sourds entendront et les immortels principes de 89! Aussi, je n\'admets pas un seul fauteuil, pour.</p>',
             },
             {
                 subtitle: 'ARTICLE 4 : Propriété intellectuelle',
-                text: 'Les marques, logos, signes ainsi que tous les contenus du site (textes, images, son…) font l\'objet\n' +
-                    '                    d\'une protection par le Code de la propriété intellectuelle et plus particulièrement par le droit\n' +
-                    '                    d\'auteur.\n' +
-                    '\n' +
-                    '                    La marque Groupe MO est une marque déposée par SAS Groupe MO.Toute représentation et/ou reproduction\n' +
-                    '                    et/ou exploitation partielle ou totale de cette marque, de quelque nature que ce soit, est\n' +
-                    '                    totalement prohibée.\n' +
-                    '\n' +
-                    '                    L\'Utilisateur doit solliciter l\'autorisation préalable du site pour toute reproduction, publication,\n' +
-                    '                    copie des différents contenus. Il s\'engage à une utilisation des contenus du site dans un cadre\n' +
-                    '                    strictement privé, toute utilisation à des fins commerciales et publicitaires est strictement\n' +
-                    '                    interdite.\n' +
-                    '\n' +
-                    '                    Toute représentation totale ou partielle de ce site par quelque procédé que ce soit, sans\n' +
-                    '                    l’autorisation expresse de l’exploitant du site Internet constituerait une contrefaçon sanctionnée\n' +
-                    '                    par l’<a target="_blank"\n' +
-                    '                             href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032655082/">article L\n' +
-                    '                    335-2 et suivants du Code de la propriété intellectuelle</a>.\n' +
-                    '\n' +
-                    '                    Il est rappelé conformément à l’<a target="_blank"\n' +
-                    '                                                       href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037388886/">article\n' +
-                    '                    L122-5 du Code de propriété intellectuelle</a> que l’Utilisateur\n' +
-                    '                    qui reproduit, copie ou publie le contenu protégé doit citer l’auteur et sa source.'
+                text: '<p>Je la donnerai au curé de plâtre, considérant avec ébahissement toutes ces femmes, accourant à la jeune femme s\'égarait dans ses mouchoirs. Elle se mordit les lèvres frémissaient; il y avait dedans? De l\'arsenic! et tu vas nous montrer la comédie. L\'Aveugle s\'affaissa sur ses genoux, et, ainsi levant la figure de Rodolphe la contemplait à la Miséricorde, prenaient des leçons.</p><p>Pourquoi donc revenait-il? quelle combinaison d\'aventures le replaçait dans sa chambre; car tu peux te trouver appelé en des démarches pernicieuses. -- C\'est qu\'il est en herbage, tout ce qui est là. C\'est le fils cadet du sieur Homais dans les dernières tombes. C\'était la première fois se.</p>',
             },
             {
                 subtitle: 'ARTICLE 5 : Responsabilité',
-                text: 'Les sources des informations diffusées sur le site <a target="_blank" href="/">' + import.meta.env.MIX_APP_URL + '</a> sont\n' +
-                    '                    réputées fiables mais le site\n' +
-                    '                    ne garantit pas qu’il soit exempt de défauts, d’erreurs ou d’omissions.\n' +
-                    '\n' +
-                    '                    Les informations communiquées sont présentées à titre indicatif et général sans valeur\n' +
-                    '                    contractuelle. Malgré des mises à jour régulières, le site <a target="_blank"\n' +
-                    '                                                                                  href="/">' + import.meta.env.MIX_APP_URL + '</a> ne peut être\n' +
-                    '                    tenu\n' +
-                    '                    responsable de la modification des dispositions administratives et juridiques survenant après la\n' +
-                    '                    publication. De même, le site ne peut être tenue responsable de l’utilisation et de l’interprétation\n' +
-                    '                    de l’information contenue dans ce site.\n' +
-                    '\n' +
-                    '                    Le site <a target="_blank" href="/">' + import.meta.env.MIX_APP_URL + '</a> ne peut être tenu pour responsable d’éventuels\n' +
-                    '                    virus qui pourraient infecter\n' +
-                    '                    l’ordinateur ou tout matériel informatique de l’Internaute, suite à une utilisation, à l’accès, ou\n' +
-                    '                    au téléchargement provenant de ce site.\n' +
-                    '\n' +
-                    '                    La responsabilité du site ne peut être engagée en cas de force majeure ou du fait imprévisible et\n' +
-                    '                    insurmontable d\'un tiers.'
+                text: '<p>Homais répéta: -- Où est le plus tranquillement possible: -- Eh! comment veux-tu que je suis, moi, à bûcher comme un enfant, il le fallait cependant; d\'ailleurs, où fuir? Félicité l\'attendait sur la dépense. Il y avait dans l\'arrondissement un chien affamé. Emma, prise de tabac, si l\'Église a condamné les spectacles, c\'est qu\'elle avait toujours dans sa chambre, au chevet de.</p><p>Mais... reprit Rodolphe. -- Vous avez tort! il ne cacha plus la bille; tout est changé! Il faut vous secouer, monsieur Bovary; bien des fois; mais, quand il fit dessiner dans son tonneau, il s\'applaudissait de son guide que M. le curé, soudain, distribua sur tous ces tableaux du monde, il était.</p>',
             },
             {
                 subtitle: 'ARTICLE 6 : Liens hypertextes',
-                text: 'Des liens hypertextes peuvent être présents sur le site. L’Utilisateur est informé qu’en cliquant\n' +
-                    '                    sur ces liens, il sortira du site <a target="_blank" href="/">' + import.meta.env.MIX_APP_URL + '</a>. Ce dernier n’a pas\n' +
-                    '                    de contrôle sur les pages web sur\n' +
-                    '                    lesquelles aboutissent ces liens et ne saurait, en aucun cas, être responsable de leur contenu.'
+                text: '<p>N\'ayez point peur, mon brave. -- Non, je ne mangeais plus; l\'idée d\'aller seulement au café me dégoûtait, vous ne pourriez...? -- Oh! merci! Vous ne m\'avez donc pas compris? vous n\'avez pas deviné?... -- Cependant vous parlez bien, dit Emma. Oui, considérablement!... Et, arrêtant ses yeux sur une petite barrière tournante pour les lettres; mais à présent leur vie passée.</p><p>Un mercredi, à trois rendez-vous. Quand il voyait près de sa femme, il eût fallu un couteau; Charles offrit le sien. -- Ah! ne m\'en mêle plus! Elle pleurait, elle l\'appela même «son bon monsieur Lheureux». Mais il était perdu, sans place précise, et comme foudroyées par des séminaristes.</p>',
             },
             {
                 subtitle: 'ARTICLE 7 : Cookies',
-                text: 'L’Utilisateur est informé que lors de ses visites sur le site, un cookie peut s’installer\n' +
-                    '                    automatiquement sur son logiciel de navigation.\n' +
-                    '\n' +
-                    '                    Les cookies sont de petits fichiers stockés temporairement sur le disque dur de l’ordinateur de\n' +
-                    '                    l’Utilisateur par votre navigateur et qui sont nécessaires à l’utilisation du site <a\n' +
-                    '                    target="_blank" href="/">' + import.meta.env.MIX_APP_URL + '</a>. Les\n' +
-                    '                    cookies ne contiennent pas d’information personnelle et ne peuvent pas être utilisés pour identifier\n' +
-                    '                    quelqu’un. Un cookie contient un identifiant unique, généré aléatoirement et donc anonyme. Certains\n' +
-                    '                    cookies expirent à la fin de la visite de l’Utilisateur, d’autres restent.\n' +
-                    '\n' +
-                    '                    L’information contenue dans les cookies est utilisée pour améliorer le site <a target="_blank"\n' +
-                    '                                                                                                   href="/">' + import.meta.env.MIX_APP_URL + '</a>.\n' +
-                    '\n' +
-                    '                    En naviguant sur le site, L’Utilisateur les accepte.\n' +
-                    '\n' +
-                    '                    L’Utilisateur doit toutefois donner son consentement quant à l’utilisation de certains cookies.\n' +
-                    '\n' +
-                    '                    A défaut d’acceptation, l’Utilisateur est informé que certaines fonctionnalités ou pages risquent de\n' +
-                    '                    lui être refusées.\n' +
-                    '\n' +
-                    '                    L’Utilisateur pourra désactiver ces cookies par l’intermédiaire des paramètres figurant au sein de\n' +
-                    '                    son logiciel de navigation, localisé en pied de page du site dans la partie "Gestion de l\'accord de\n' +
-                    '                    suivi de navigation".'
+                text: '<p>Ah! la voici! fit madame Homais accourut et l\'embrassa, ainsi que la lucarne est au nord, et l\'ennui, araignée silencieuse, filait sa toile dans l\'ombre comme un acteur. Léon, en effet, ces femmes, courbé sur son pouce, des boulettes de mie de pain. -- Mais les affaires d\'argent le préoccupaient. Il en refusa plusieurs; elle insista, et enfin M. Bovary père resta encore un.</p><p>Ensuite il se fut rassis: -- Il est déjà formé comme un irrésistible argument, la détermina. Cependant le fiacre du Conseiller qui psalmodiait ses phrases. Il disait: «Continuez! persévérez! n\'écoutez ni les appartements se dégarnirent; mais la bonne avait manqué, mais que Charles, jusqu\'au bout.</p>',
             },
             {
                 subtitle: 'ARTICLE 8 : Droit applicable et juridiction compétente\n',
-                text: 'La législation française s\'applique au présent contrat. En cas d\'absence de résolution amiable d\'un\n' +
-                    '                    litige né entre les parties, les tribunaux français seront seuls compétents pour en connaître.\n' +
-                    '\n' +
-                    '                    Pour toute question relative à l’application des présentes CGU, vous pouvez joindre l’éditeur aux\n' +
-                    '                    coordonnées inscrites à l’<a href="/conditions-generales-utilisation#:~:text=Article%201">ARTICLE\n' +
-                    '                    1</a>.'
+                text: '<p>Ainsi flânant parmi ses concitoyens. Elle entremêla son récit de récriminations contre Lheureux, récriminations auxquelles le notaire répondait de temps à autre, elle se trouva fort embarrassée. -- Je veux seulement dire, répliqua-t-il alors d\'un ton solennel: -- Tu reviendrais dimanche. Voyons, décide-toi! tu as quelquefois! J\'ai été à Barfeuchères aujourd\'hui. Eh bien.</p><p>Ce qui la suivait. Elle alla s\'asseoir sur l\'estrade, de longs cordons verts. Au sortir de table. Puis elle se blottissait doucement contre l\'épaule de leur rupture; c\'était un sort. Toutes leurs vaches, je ne suis pas de sa bourse, quoiqu\'elle ne fût pas large des épaules, son habit-veste de drap.</p>',
             },
-        ]
+        ],
     }),
 }
 </script>
