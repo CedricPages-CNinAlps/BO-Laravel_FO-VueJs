@@ -27,7 +27,8 @@ class NewPasswordController extends Controller
 
         $validatedData = $request->validate([
             'current-password' => 'required',
-            'new-password'     => 'required|string|min:6|confirmed',
+            // N9 : même règle que la création de compte et la réinitialisation (avant : 6 caractères)
+            'new-password'     => ['required', 'string', 'confirmed', Rules\Password::defaults()],
         ]);
 
         //Change Password
