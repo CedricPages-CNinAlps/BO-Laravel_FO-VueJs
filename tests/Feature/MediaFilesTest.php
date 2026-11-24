@@ -69,6 +69,28 @@ class MediaFilesTest extends TestCase
         $this->assertFileExists(public_path($video->path));
     }
 
+    // N8 : les envois piégés sont refusés avant toute écriture (contenu lu, pas le nom ; dossier limité à la liste).
+    public function test_envois_pieges_refuses()
+    {
+        // vrai fichier : le faux de Laravel déduit son type du nom, la validation ne lirait pas le contenu
+        $php = function (string $name) {
+            file_put_contents($this->files[] = $tmp = tempnam(storage_path('framework/testing'), 'n8'), '<?php echo "x";');
+
+            return new UploadedFile($tmp, $name, null, null, true);
+        };
+
+        $this->post('/bo-groupe-mo/pictures', ['name' => 'n', 'detail' => 'd', 'folder' => 'brands', 'image' => $php('photo.png')])
+            ->assertSessionHasErrors('image');
+        $this->post('/bo-groupe-mo/pictures', ['name' => 'n', 'detail' => 'd', 'folder' => '../../..', 'image' => UploadedFile::fake()->image('a.png')])
+            ->assertSessionHasErrors('folder');
+        $this->post('/bo-groupe-mo/videos', ['name' => 'n', 'detail' => 'd', 'video' => $php('film.mp4'), 'image' => UploadedFile::fake()->image('a.png')])
+            ->assertSessionHasErrors('video');
+        $this->post('/bo-groupe-mo/videos', ['name' => 'n', 'detail' => 'd', 'video' => $php('film.php'), 'image' => UploadedFile::fake()->image('a.png')])
+            ->assertSessionHasErrors('video');
+
+        $this->assertSame(0, Picture::count() + Video::count());
+    }
+
     public function test_supprimer_une_image_ne_touche_ni_le_fichier_partage_ni_celui_du_meme_nom_dans_un_autre_dossier()
     {
         $shared = $this->file('images/import/brands/n2-test.png');
