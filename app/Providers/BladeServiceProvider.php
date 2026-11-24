@@ -42,11 +42,11 @@ class BladeServiceProvider extends ServiceProvider
         |---------------------------------------------------------------------
         */
         Blade::directive('mix', function ($expression) {
-            if (ends_with($expression, ".css'")) {
+            if (str_ends_with($expression, ".css'")) {
                 return '<link rel="stylesheet" href="<?php echo mix('.$expression.') ?>">';
             }
 
-            if (ends_with($expression, ".js'")) {
+            if (str_ends_with($expression, ".js'")) {
                 return '<script src="<?php echo mix('.$expression.') ?>"></script>';
             }
 
@@ -61,15 +61,15 @@ class BladeServiceProvider extends ServiceProvider
         Blade::directive('inline', function ($expression) {
             $include = "//  {$expression}\n".
                     "<?php include public_path({$expression}) ?>\n";
-            if (ends_with($expression, ".html'")) {
+            if (str_ends_with($expression, ".html'")) {
                 return $include;
             }
 
-            if (ends_with($expression, ".css'")) {
+            if (str_ends_with($expression, ".css'")) {
                 return "<style>\n".$include.'</style>';
             }
 
-            if (ends_with($expression, ".js'")) {
+            if (str_ends_with($expression, ".js'")) {
                 return "<script>\n".$include.'</script>';
             }
         });

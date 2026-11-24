@@ -50,7 +50,7 @@
                             </td>
                             <td>{{$item['item']}}</td>
                             <td>
-                                {{ str_limit(strip_tags($item['content']), 150) }}
+                                {{ Str::limit(strip_tags($item['content']), 150) }}
                                 @if (strlen(strip_tags($item['content'])) > 150)
                                     <br><a href="/bo-groupe-mo/footer/edit/{{$item['id']}}" class="btn btn-link btn-sm">Voir
                                         plus</a>

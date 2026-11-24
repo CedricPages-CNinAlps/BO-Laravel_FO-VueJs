@@ -1,4 +1,4 @@
-FROM php:7.4-fpm
+FROM php:8.3-fpm
 
 # Set working directory
 WORKDIR /var/www
@@ -13,7 +13,7 @@ RUN apt-get update \
     libmcrypt-dev \
     libpq-dev \
     libicu-dev \
-    lib1g-dev \
+    zlib1g-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libjpeg-dev \
@@ -43,7 +43,7 @@ RUN apt-get update \
     && chmod a+x php-cs-fixer \
     && mv php-cs-fixer /usr/local/bin/php-cs-fixer \
     # Node.js
-    && curl -sL https://deb.nodesource.com/setup_16.x | bash - \
+    && curl -sL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get update \
     && apt-get install -y nodejs \
     # Yarn
@@ -67,15 +67,11 @@ RUN docker-php-ext-configure gd --with-freetype=/usr/include/ --with-jpeg=/usr/i
     bcmath \
     gd \
     mysqli \
-    mbstring \
     exif \
     opcache \
     pdo_mysql \
-    json \
     pcntl \
     zip \
-    curl \
-    dom \
     xml
 
 # Set the locale

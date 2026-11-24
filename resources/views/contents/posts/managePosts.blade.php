@@ -173,7 +173,7 @@
                         <td><a href="{{config('app.url')}}/actualites/{{$post->urlSEO}}"
                                target="_blank">/{{$post['urlSEO']}}</a></td>
                         <td class="intro text-left">
-                            {{ str_limit(strip_tags($post['abstract']), 150) }}
+                            {{ Str::limit(strip_tags($post['abstract']), 150) }}
                             @if (strlen(strip_tags($post['abstract'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/posts/edit/{{$post['id']}}" class="btn btn-link btn-sm">Voir
@@ -185,7 +185,7 @@
                             @endif
                         </td>
                         <td class="intro text-left">
-                            {{ str_limit(strip_tags($post['content']), 150) }}
+                            {{ Str::limit(strip_tags($post['content']), 150) }}
                             @if (strlen(strip_tags($post['content'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/posts/edit/{{$post['id']}}" class="btn btn-link btn-sm">Voir

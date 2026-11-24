@@ -108,7 +108,7 @@ Envoi FTP : désactiver l'option « supprimer les fichiers distants absents en l
 
 ```bash
 php artisan down                      # facultatif, si migrations
-php artisan migrate --force           # seulement s'il y a de nouvelles migrations
+php artisan migrate --force           # seulement s'il y a de nouvelles migrations (Refonte-Laravel13 : colonnes activity_log)
 php artisan storage:link              # une seule fois, si public/storage absent
 php artisan optimize:clear
 php artisan config:cache              # ⚠️ voir C5 dans analyse.md : casse les env() hors config
@@ -134,10 +134,10 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 ## 7. Travailler sur le site en local
 
 ### Ce qu'il faut savoir avant
-- **Version de PHP : 8.1 ou 8.2 obligatoire.** Le `composer.lock` actuel contient des paquets qui exigent PHP ≥ 8.1, et `nette/schema` refuse PHP 8.3. Vérifié avec `composer check-platform-reqs` : ça échoue en PHP 8.3.1, la version par défaut de MAMP.
-- **Le Docker du dépôt n'est plus utilisable en l'état.** Son image PHP est en 7.4, incompatible avec le lock. Le service `app` pointe vers un service `redis` qui n'existe pas dans `docker-compose.yml`, et les images sont sur le registre GitLab `groupemo` (probablement privé). Le `Makefile` actuel (`make start`) lance de toute façon les commandes directement sur la machine, sans Docker.
+- **Version de PHP : 8.3 minimum** depuis la montée en Laravel 13 (branche `Refonte-Laravel13`). `composer.json` fixe `config.platform.php` à 8.3.0 : les dépendances restent installables sur un serveur en 8.3, même si le poste tourne en 8.5.
+- **Le Docker du dépôt n'est plus utilisable en l'état.** Son image PHP est passée en 8.3 (`.docker/php/Dockerfile`, non reconstruite : Docker Desktop était arrêté). Le service `app` pointe vers un service `redis` qui n'existe pas dans `docker-compose.yml`, et les images sont sur le registre GitLab `groupemo` (probablement privé). Le `Makefile` actuel (`make start`) lance de toute façon les commandes directement sur la machine, sans Docker.
 - **Version retenue : PHP 8.5.12**, la dernière (MAMP 5.0.7, 23/10/2026). Testé le 2026-11-23 : Laravel démarre avec le `vendor/` existant (`artisan`, `route:list` OK, aucune erreur).
-  ⚠️ **Limite** : `composer install` / `composer update` **refusent** PHP 8.5, car `nette/schema` exige PHP < 8.3. Tant que la montée de version Laravel (D1 dans analyse.md) n'est pas faite, deux contournements possibles : ne pas toucher à `vendor/`, ou lancer `composer install --ignore-platform-req=php` en connaissance de cause. Le serveur de prod doit tourner dans la même version de PHP.
+  `composer install` fonctionne en PHP 8.5 depuis Laravel 13. ⚠️ **Certificat SSL** : le PHP de MAMP n'a pas de liste d'autorités, Composer échoue alors avec « curl error 60 ». L'ancien `"disable-tls": true` de `composer.json` ne réglait rien et permettait des téléchargements non vérifiés : il est retiré. Solution : exporter les certificats racine de Windows dans un fichier PEM, puis `COMPOSER_CAFILE=<chemin du .pem> composer install` (ou `openssl.cafile=<chemin>` dans le `php.ini` de MAMP).
 - **La méthode recommandée est donc MAMP ≥ 5.0.7** (Apache + MySQL + PHP 8.5.12), avec Node et Yarn installés sur la machine. MAMP 5.0.6 ne propose pas PHP 8.5 : faire la mise à jour d'abord, après avoir sauvegardé `C:\MAMP\db\mysql`.
 
 ### Installation (une seule fois)

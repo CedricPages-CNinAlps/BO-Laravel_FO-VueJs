@@ -112,7 +112,7 @@
                         </td>
                         <td>{{$pillar['name']}}</td>
                         <td>
-                            {{ str_limit(strip_tags($pillar['description']), 150) }}
+                            {{ Str::limit(strip_tags($pillar['description']), 150) }}
                             @if (strlen(strip_tags($pillar['description'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/pillar/edit/{{$pillar['id']}}"

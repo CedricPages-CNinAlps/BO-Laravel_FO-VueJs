@@ -89,7 +89,7 @@
                             @endforeach
                             <td class="intro text-left">{{ strip_tags($jumbotron['title']) }}</td>
 {{--                            <td width="400px" class="intro text-left">--}}
-{{--                                {{ str_limit(strip_tags($jumbotron['content']), 150) }}--}}
+{{--                                {{ Str::limit(strip_tags($jumbotron['content']), 150) }}--}}
 {{--                                @if (strlen(strip_tags($jumbotron['content'])) > 150)--}}
 {{--                                    @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))--}}
 

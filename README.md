@@ -3,7 +3,7 @@
 Site public du Groupe MO (agences CMO Grenoble, DMO Chambéry, EMO Nord Isère) et son back-office de gestion des contenus.
 
 - **Site public** : application Vue 2 + Vuetify (`resources/js/front.js`, composant racine `Front.vue`), qui lit ses données dans `/data/*List`, chacune chargée à sa première lecture (`resources/js/stores/lazyList.js`). Chaque page est un fichier JS à part (`public/js/chunks/`).
-- **Back-office** : Laravel 8 + Blade + Bootstrap/Tailwind, sous `/bo-groupe-mo` (connexion obligatoire, droits par rôle).
+- **Back-office** : Laravel 13 (PHP ≥ 8.3) + Blade + Bootstrap/Tailwind, sous `/bo-groupe-mo` (connexion obligatoire, droits par rôle).
 - **Base** : MySQL.
 
 Le dossier [`Analyse/`](Analyse/) contient l'analyse du code, le plan de travail, le journal des modifications, la procédure de mise en ligne et la liste des actions manuelles.
@@ -15,7 +15,7 @@ Procédure complète (MAMP, PHP, `.env`, base, compte BO) : [Analyse/Publication
 En bref :
 
 ```bash
-composer install                # sous PHP 8.5 : --ignore-platform-req=php (voir Publication.md §7)
+composer install                # PHP 8.3 à 8.5 ; erreur de certificat SSL : voir Publication.md §7
 cp .env.example .env            # puis compléter : voir Publication.md §7
 php artisan key:generate
 yarn install --frozen-lockfile

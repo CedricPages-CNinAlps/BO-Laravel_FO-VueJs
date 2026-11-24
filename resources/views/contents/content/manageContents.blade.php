@@ -135,7 +135,7 @@
                             </td>
                             <td>{{$content['titre_h2']}}</td>
                             <td width="400px" class="intro text-left">
-                                {{ str_limit(strip_tags($content['content']), 150) }}
+                                {{ Str::limit(strip_tags($content['content']), 150) }}
                                 @if (strlen(strip_tags($content['content'])) > 150)
                                     @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                         <br><a href="/bo-groupe-mo/content/edit/{{$content['id']}}"

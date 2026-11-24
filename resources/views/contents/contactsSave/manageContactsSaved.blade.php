@@ -106,20 +106,20 @@
                                     <td>{{$contact['agences']}}</td>
                                     <td>{{$contact['service']}}</td>
                                     <td>@if($contact['affirmation'] !== null)
-                                            {{ str_limit(strip_tags($contact['affirmation']), 20) }}
+                                            {{ Str::limit(strip_tags($contact['affirmation']), 20) }}
                                             @if (strlen(strip_tags($contact['affirmation'])) > 20)
                                                 <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
                                                        class="btn btn-link btn-sm">Voir plus</a>
                                             @endif
                                         @else
-                                            {{ str_limit(strip_tags($contact['subject']), 20) }}
+                                            {{ Str::limit(strip_tags($contact['subject']), 20) }}
                                             @if (strlen(strip_tags($contact['subject'])) > 20)
                                                 <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
                                                        class="btn btn-link btn-sm">Voir plus</a>
                                             @endif
                                         @endif
                                     </td>
-                                    <td>{{ str_limit(strip_tags($contact['message']), 1) }}
+                                    <td>{{ Str::limit(strip_tags($contact['message']), 1) }}
                                         @if (strlen(strip_tags($contact['message'])) > 0)
                                             <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
                                                    class="btn btn-link btn-sm">Voir plus</a>
@@ -175,20 +175,20 @@
                                     <td>{{$contact['agences']}}</td>
                                     <td>{{$contact['service']}}</td>
                                     <td>@if($contact['affirmation'] !== null)
-                                            {{ str_limit(strip_tags($contact['affirmation']), 20) }}
+                                            {{ Str::limit(strip_tags($contact['affirmation']), 20) }}
                                             @if (strlen(strip_tags($contact['affirmation'])) > 20)
                                                 <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
                                                        class="btn btn-link btn-sm">Voir plus</a>
                                             @endif
                                         @else
-                                            {{ str_limit(strip_tags($contact['subject']), 20) }}
+                                            {{ Str::limit(strip_tags($contact['subject']), 20) }}
                                             @if (strlen(strip_tags($contact['subject'])) > 20)
                                                 <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
                                                        class="btn btn-link btn-sm">Voir plus</a>
                                             @endif
                                         @endif
                                     </td>
-                                    <td>{{ str_limit(strip_tags($contact['message']), 1) }}
+                                    <td>{{ Str::limit(strip_tags($contact['message']), 1) }}
                                         @if (strlen(strip_tags($contact['message'])) > 0)
                                             <br><a href="/bo-groupe-mo/contactsaved/show/{{$contact['id']}}"
                                                    class="btn btn-link btn-sm">Voir plus</a>

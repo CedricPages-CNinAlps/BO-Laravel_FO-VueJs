@@ -118,7 +118,7 @@
                         </td>
                         <td>{{$activity['name']}}</td>
                         <td>
-                            {{ str_limit(strip_tags($activity['description']), 150) }}
+                            {{ Str::limit(strip_tags($activity['description']), 150) }}
                             @if (strlen(strip_tags($activity['description'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/activity/edit/{{$activity['id']}}"

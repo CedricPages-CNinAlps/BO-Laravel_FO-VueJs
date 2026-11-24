@@ -28,3 +28,4 @@ database/seeders/data/users.csv
 /public/mix-manifest.json
 # Yarn est le gestionnaire du projet : yarn.lock seul fait foi
 /package-lock.json
+/.phpunit.cache

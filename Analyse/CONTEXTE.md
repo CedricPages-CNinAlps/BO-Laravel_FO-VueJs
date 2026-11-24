@@ -9,14 +9,14 @@
 ## Stack
 | Couche | Techno | Version | État |
 |---|---|---|---|
-| Back | Laravel | 8.83.27 | Fin de support (janv. 2023) |
-| Runtime | PHP (Docker) | 7.4-fpm | Fin de support (nov. 2022) |
+| Back | Laravel | 13.43 *(Refonte-Laravel13, 2026-11-24 ; avant : 8.83.27)* | Maintenu |
+| Runtime | PHP | ≥ 8.3 (prod), 8.5 en local, image Docker 8.3-fpm | Maintenu |
 | Front public | Vue 2 + Vue Router 3 + Vuex 3 + Vuetify 2 | 2.7.16 | Fin de support (déc. 2023) |
 | Back-office | Blade + Tailwind 3 + Alpine 3 (Breeze) | - | OK |
 | Build | Laravel Mix 6 / Webpack 5 | - | Maintenu a minima |
 | BDD | MySQL (Docker) | - | - |
-| Divers | Matomo (vue-matomo, siteId 3), tarteaucitron (cookies), Leaflet (carte), Intervention Image, spatie/activitylog, spatie/honeypot, page-speed | | |
-| Qualité | PHPStan 0.12 + Larastan 0.7, PHP-CS-Fixer, Prettier, PHPUnit 9 | | Tests = squelette Breeze |
+| Divers | Matomo (vue-matomo, siteId 3), tarteaucitron (cookies), Leaflet (carte), Intervention Image 3, spatie/activitylog 4, spatie/honeypot 4 | | |
+| Qualité | PHPStan 2 + Larastan 3, PHP-CS-Fixer, Prettier, PHPUnit 12 | | 75 tests |
 
 ## Architecture
 

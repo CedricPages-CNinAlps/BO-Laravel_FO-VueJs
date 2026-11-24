@@ -15,7 +15,7 @@ class ContactSubmitTest extends TestCase
         parent::setUp();
         // En local et en preprod, tout le site est derrière une connexion (en prod, /submit est public).
         $this->actingAs((new User())->forceFill(['role' => 'superAdmin']));
-        // Mail::fake() ignore les mails sans Mailable (Laravel 8) : on lit les vrais messages construits.
+        // On lit les vrais messages construits (Mail::fake() ne voit pas les mails envoyés sans Mailable).
         config(['mail.default' => 'array']);
         Schema::create('contact_saves', function ($table) {
             $table->id();
@@ -36,26 +36,33 @@ class ContactSubmitTest extends TestCase
         ], $extra);
     }
 
-    /** @return \Swift_Message[] */
+    // Mails envoyés (transport array de Symfony Mailer), adresses en clés : ['to' => ['x@y' => true], 'subject' => …, 'body' => …].
     private function sentMessages(): array
     {
-        return app('mailer')->getSwiftMailer()->getTransport()->messages()->all();
+        $emails = fn (array $addresses) => array_fill_keys(array_map(fn ($a) => $a->getAddress(), $addresses), true);
+
+        return app('mailer')->getSymfonyTransport()->messages()->map(function ($sent) use ($emails) {
+            $m = $sent->getOriginalMessage();
+
+            return ['to' => $emails($m->getTo()), 'cc' => $emails($m->getCc()), 'bcc' => $emails($m->getBcc()),
+                'replyTo' => $emails($m->getReplyTo()), 'subject' => $m->getSubject(), 'body' => (string) ($m->getHtmlBody() ?? $m->getTextBody())];
+        })->all();
     }
 
     public function test_le_visiteur_ne_recoit_qu_un_accuse_au_texte_fixe()
     {
         $this->postJson('/submit', $this->fields())->assertOk();
 
-        $toVisitor = array_values(array_filter($this->sentMessages(), fn ($m) => array_key_exists('tiers@example.com', (array) $m->getTo())));
+        $toVisitor = array_values(array_filter($this->sentMessages(), fn ($m) => array_key_exists('tiers@example.com', $m['to'])));
         $this->assertCount(1, $toVisitor);
-        $this->assertStringNotContainsString('arnaque', $toVisitor[0]->getBody());
-        $this->assertStringNotContainsString('iPhone', $toVisitor[0]->getSubject());
+        $this->assertStringNotContainsString('arnaque', $toVisitor[0]['body']);
+        $this->assertStringNotContainsString('iPhone', $toVisitor[0]['subject']);
 
         // Le mail complet part en interne, sans le visiteur en destinataire.
-        $internal = array_values(array_filter($this->sentMessages(), fn ($m) => str_contains($m->getBody(), 'arnaque')));
+        $internal = array_values(array_filter($this->sentMessages(), fn ($m) => str_contains($m['body'], 'arnaque')));
         $this->assertCount(1, $internal);
-        $this->assertArrayNotHasKey('tiers@example.com', $internal[0]->getTo() + (array) $internal[0]->getCc() + (array) $internal[0]->getBcc());
-        $this->assertArrayHasKey('tiers@example.com', $internal[0]->getReplyTo());
+        $this->assertArrayNotHasKey('tiers@example.com', $internal[0]['to'] + $internal[0]['cc'] + $internal[0]['bcc']);
+        $this->assertArrayHasKey('tiers@example.com', $internal[0]['replyTo']);
     }
 
     public function test_le_honeypot_rempli_n_envoie_rien()
@@ -78,9 +85,9 @@ class ContactSubmitTest extends TestCase
     {
         $this->postJson('/submit', $this->fields(['message' => '<a href="http://phishing.example">Cliquez</a>']))->assertOk();
 
-        $internal = array_values(array_filter($this->sentMessages(), fn ($m) => str_contains($m->getBody(), 'phishing')));
+        $internal = array_values(array_filter($this->sentMessages(), fn ($m) => str_contains($m['body'], 'phishing')));
         $this->assertCount(1, $internal);
-        $this->assertStringContainsString('&lt;a href=', $internal[0]->getBody());
-        $this->assertStringNotContainsString('<a href="http://phishing', $internal[0]->getBody());
+        $this->assertStringContainsString('&lt;a href=', $internal[0]['body']);
+        $this->assertStringNotContainsString('<a href="http://phishing', $internal[0]['body']);
     }
 }

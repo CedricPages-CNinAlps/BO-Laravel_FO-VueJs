@@ -1,0 +1,11 @@
+{
+    "open": "<form method=\"GET\" action=\"http://localhost/bo-groupe-mo/brand\" accept-charset=\"UTF-8\" id=\"formSearch\">",
+    "close": "</form>",
+    "text_null": "<input form=\"formSearch\" class=\"up rounded-md shadow-md\" style=\"margin-bottom: 20px\" placeholder=\"Nom &quot;é&quot; &lt;b&gt;\" name=\"queryName\" type=\"text\">",
+    "text_val": "<input form=\"formSearch\" class=\"up rounded-md shadow-md\" style=\"margin-bottom: 20px\" placeholder=\"Nom &quot;é&quot; &lt;b&gt;\" name=\"queryName\" type=\"text\" value=\"a &quot;b&quot; &amp; &lt;c&gt; é\">",
+    "select_null": "<select form=\"formSearch\" class=\"up rounded-md shadow-md\" style=\"margin-bottom: 20px\" name=\"queryVisibility\"><option selected=\"selected\" value=\"\">Nom &quot;é&quot; &lt;b&gt;</option><option value=\"on\">En ligne</option><option value=\"null\">Hors ligne</option><option value=\"3\">Trois &amp; &lt;x&gt;</option></select>",
+    "select_on": "<select form=\"formSearch\" class=\"up rounded-md shadow-md\" style=\"margin-bottom: 20px\" name=\"queryVisibility\"><option value=\"\">Nom &quot;é&quot; &lt;b&gt;</option><option value=\"on\" selected=\"selected\">En ligne</option><option value=\"null\">Hors ligne</option><option value=\"3\">Trois &amp; &lt;x&gt;</option></select>",
+    "select_int": "<select form=\"formSearch\" class=\"up rounded-md shadow-md\" style=\"margin-bottom: 20px\" name=\"queryVisibility\"><option value=\"\">Nom &quot;é&quot; &lt;b&gt;</option><option value=\"on\">En ligne</option><option value=\"null\">Hors ligne</option><option value=\"3\" selected=\"selected\">Trois &amp; &lt;x&gt;</option></select>",
+    "select_null_str": "<select form=\"formSearch\" class=\"up rounded-md shadow-md\" style=\"margin-bottom: 20px\" name=\"queryVisibility\"><option value=\"\">Nom &quot;é&quot; &lt;b&gt;</option><option value=\"on\">En ligne</option><option value=\"null\" selected=\"selected\">Hors ligne</option><option value=\"3\">Trois &amp; &lt;x&gt;</option></select>",
+    "button": "<button form=\"formSearch\" type=\"submit\" class=\"btn btn-outline-primary btn-sm me-1\"><span data-feather=\"search\"><svg></svg></span></button>"
+}

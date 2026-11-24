@@ -9,6 +9,7 @@ use App\Models\Picture;
 use App\Models\Post;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 
 class LimitController extends Controller
 {
@@ -31,7 +32,7 @@ class LimitController extends Controller
                 $intermed = $categories;
                 $val = explode(',', $products[$i]['category']);
                 $cat = array_merge($intermed, $val);
-                $categories = array_sort($cat);
+                $categories = Arr::sort($cat);
             }
         }
         $categories = array_unique($categories);
@@ -78,7 +79,7 @@ class LimitController extends Controller
                 $intermed = $categories;
                 $val = explode(',', $products[$i]['category']);
                 $cat = array_merge($intermed, $val);
-                $categories = array_sort($cat);
+                $categories = Arr::sort($cat);
             }
         }
         $categories = array_unique($categories);

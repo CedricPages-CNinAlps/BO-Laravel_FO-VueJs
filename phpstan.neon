@@ -1,5 +1,5 @@
 includes:
-  - ./vendor/nunomaduro/larastan/extension.neon
+  - ./vendor/larastan/larastan/extension.neon
 
 parameters:
   level: 5
@@ -11,14 +11,14 @@ parameters:
     - '#Parameter \#1 \$query of method [a-zA-Z0-9\\<>]+::union\(\)[a-zA-Z0-9\\<> \|,]+#'
     - '#Parameter \#2 \$id of method [a-zA-Z0-9\\<>]+::getModel\(\) expects int, int\|null given#'
     - '#Variable \$_return might not be defined.#'
+    - identifier: missingType.iterableValue # PHPStan 2 : remplace checkMissingIterableValueType: false
   excludePaths:
-    - ./.docs
+    - ./.docs (?)
     - ./bootstrap/cache
     - ./node_modules
     - ./public
     - ./storage
     - ./vendor
-    - ./_ide_helper.php
-    - ./.phpstorm.meta.php
-    - ./.php_cs
-  checkMissingIterableValueType: false
+    - ./_ide_helper.php (?)
+    - ./.phpstorm.meta.php (?)
+    - ./.php_cs (?)

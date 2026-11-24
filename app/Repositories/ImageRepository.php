@@ -3,7 +3,6 @@
 namespace App\Repositories;
 
 use App\Models\Image;
-use Intervention\Image\Facades\{Image as InterventionImage};
 
 class ImageRepository
 {

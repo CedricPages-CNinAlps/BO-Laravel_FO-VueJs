@@ -211,7 +211,7 @@
                             {{--                            {{$product['urlProduct']}}--}}
                         </td>
                         <td>
-                            {{ str_limit(strip_tags($product['description']), 150) }}
+                            {{ Str::limit(strip_tags($product['description']), 150) }}
                             @if (strlen(strip_tags($product['description'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/product/edit/{{$product['id']}}"
@@ -224,7 +224,7 @@
                             @endif
                         </td>
                         <td>
-                            {{ str_limit(strip_tags($product['detail']), 150) }}
+                            {{ Str::limit(strip_tags($product['detail']), 150) }}
                             @if (strlen(strip_tags($product['detail'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/product/edit/{{$product['id']}}"

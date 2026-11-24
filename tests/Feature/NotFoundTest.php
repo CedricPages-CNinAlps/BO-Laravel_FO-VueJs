@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use App\Models\User;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -10,7 +11,7 @@ class NotFoundTest extends TestCase
 {
     // Chaque test crée seulement les tables dont il a besoin (SQLite en mémoire, vidée entre deux tests).
 
-    /** @dataProvider missing */
+    #[DataProvider('missing')]
     public function test_un_identifiant_inexistant_donne_une_404(string $method, string $uri, string $table, array $data = [])
     {
         // Certains contrôleurs lisent aussi pictures ou users avant de chercher l'élément.
@@ -26,7 +27,7 @@ class NotFoundTest extends TestCase
             ->assertNotFound();
     }
 
-    public function missing(): array
+    public static function missing(): array
     {
         return [
             'suppression d\'un article (exemple de l\'analyse)' => ['DELETE', 'posts/delete/999', 'posts'],

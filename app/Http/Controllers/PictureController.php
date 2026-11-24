@@ -10,7 +10,7 @@ use App\Models\Picture;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\ImageManager;
 
 class PictureController extends Controller
 {
@@ -164,7 +164,7 @@ class PictureController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg,webp|max:8192',
+            'image' => 'required|image:allow_svg|mimes:jpeg,png,jpg,svg,webp|max:8192', // Laravel 12+ : le SVG doit être autorisé explicitement
             // Un des dossiers réels de public/images/import : empêche aussi d'écrire ailleurs (../).
             'folder' => ['required', Rule::in(ImportFolders::names())],
         ]);
@@ -183,105 +183,76 @@ class PictureController extends Controller
                 $image->move($destinationPath, $profileImage);
 
             } else {
-                $image = Image::make($image);
+                $image = (config('image.driver') === 'gd' ? ImageManager::gd() : ImageManager::imagick())->read($image);
 
                 if ($input['orientation'] === 'paysage') {
                     switch ($input['tallpaysage']) {
                         case 'xs':
-                            $image->resize(120, null, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(width: 120)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 's':
-                            $image->resize(240, null, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(width: 240)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 'm':
-                            $image->resize(480, null, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(width: 480)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 'l':
-                            $image->resize(960, null, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(width: 960)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 'xl':
-                            $image->resize(1200, null, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(width: 1200)->save($destinationPath . "/" . $profileImage);
                             break;
                         case '2xl':
-                            $image->resize(1920, null, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(width: 1920)->save($destinationPath . "/" . $profileImage);
                             break;
                         case '3xl':
-                            $image->resize(2400, null, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(width: 2400)->save($destinationPath . "/" . $profileImage);
                             break;
                     }
                 } elseif ($input['orientation'] === 'portrait') {
                     switch ($input['tallportrait']) {
                         case 'xs':
-                            $image->resize(null, 90, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(height: 90)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 's':
-                            $image->resize(null, 180, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(height: 180)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 'm':
-                            $image->resize(null, 360, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(height: 360)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 'l':
-                            $image->resize(null, 720, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(height: 720)->save($destinationPath . "/" . $profileImage);
                             break;
                         case 'xl':
-                            $image->resize(null, 900, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(height: 900)->save($destinationPath . "/" . $profileImage);
                             break;
                         case '2xl':
-                            $image->resize(null, 1440, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(height: 1440)->save($destinationPath . "/" . $profileImage);
                             break;
                         case '3xl':
-                            $image->resize(null, 1800, function ($constraint) {
-                                $constraint->aspectRatio();
-                            })->save($destinationPath . "/" . $profileImage);
+                            $image->scale(height: 1800)->save($destinationPath . "/" . $profileImage);
                             break;
                     }
                 } else {
                     if ($input['width'] !== null && $input['height'] === null) {
-                        $image->resize($input['width'], null, function ($constraint) {
-                            $constraint->aspectRatio();
-                        })->save($destinationPath . "/" . $profileImage);
+                        $image->scale(width: (int) $input['width'])->save($destinationPath . "/" . $profileImage);
                     } elseif ($input['width'] === null && $input['height'] !== null) {
-                        $image->resize(null, $input['height'], function ($constraint) {
-                            $constraint->aspectRatio();
-                        })->save($destinationPath . "/" . $profileImage);
+                        $image->scale(height: (int) $input['height'])->save($destinationPath . "/" . $profileImage);
                     } else {
-                        $image->resize(600, 600, function ($constraint) {
-                            $constraint->aspectRatio();
-                        })->save($destinationPath . "/" . $profileImage);
+                        $image->scale(600, 600)->save($destinationPath . "/" . $profileImage);
                     }
                 }
             }
 
+            // Avant que $image ne devienne le modèle Picture : on lit encore l'image redimensionnée.
+            if ($originalImage->getClientOriginalExtension() !== 'svg') {
+                $size = filesize($destinationPath . "/" . $profileImage);
+                $informations = $input['name'] . ", poids : " . $size / 1000 . " Ko soit " . $size / 1000000 . " Mo, L x H : " . $image->width() . "x" . $image->height() . " px";
+            } else {
+                $informations = "SVG ajouté";
+            }
+
             $path = "/" . "$destinationPath" . "/" . $profileImage;
-            $size = $image->filesize();
-            $width = $image->width();
-            $height = $image->height();
 
             $image = new Picture();
             $image->name = $input['name'];
@@ -289,12 +260,6 @@ class PictureController extends Controller
             $image->image = $profileImage;
             $image->path = "/" . "$destinationPath" . "/" . $profileImage;
             $image->save($input);
-
-            if ($originalImage->getClientOriginalExtension() !== 'svg') {
-                $informations = $input['name'] . ", poids : " . $size / 1000 . " Ko soit " . $size / 1000000 . " Mo, L x H : " . $width . "x" . $height . " px";
-            } else {
-                $informations = "SVG ajouté";
-            }
         }
 
         return redirect()->route('pictures.index')

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -44,13 +45,13 @@ class BackOfficeRoleTest extends TestCase
         }
     }
 
-    /** @dataProvider refusals */
+    #[DataProvider('refusals')]
     public function test_acces_refuses(string $role, string $method, string $uri)
     {
         $this->actingAs($this->user($role))->call($method, '/bo-groupe-mo/' . $uri)->assertForbidden();
     }
 
-    public function refusals(): array
+    public static function refusals(): array
     {
         return [
             'lecteur se nomme admin'        => ['reader', 'PUT', 'user/manage-update/1'],

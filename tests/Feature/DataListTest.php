@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -18,7 +19,7 @@ class DataListTest extends TestCase
         $this->actingAs((new User())->forceFill(['role' => 'superAdmin']));
     }
 
-    /** @dataProvider lists */
+    #[DataProvider('lists')]
     public function test_une_liste_publique_ne_renvoie_que_les_elements_en_ligne(string $uri, string $table)
     {
         Schema::create($table, function ($t) {
@@ -31,7 +32,7 @@ class DataListTest extends TestCase
         $this->getJson('/data/' . $uri)->assertOk()->assertJsonCount(1)->assertJsonPath('0.visibility', 'on');
     }
 
-    public function lists(): array
+    public static function lists(): array
     {
         return [
             ['ongletsList', 'header_onglets'], ['activitiesList', 'activities'], ['teamsList', 'teams'],

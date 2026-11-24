@@ -124,7 +124,7 @@
                         <td>{{$job['refoffer']}}</td>
                         <td>{{$job['title']}}</td>
                         <td>
-                            {{ str_limit(strip_tags($job['abstract']), 150) }}
+                            {{ Str::limit(strip_tags($job['abstract']), 150) }}
                             @if (strlen(strip_tags($job['abstract'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/job-offer/edit/{{$job['id']}}"
@@ -136,7 +136,7 @@
                             @endif
                         </td>
                         <td>
-                            {{ str_limit(strip_tags($job['description']), 150) }}
+                            {{ Str::limit(strip_tags($job['description']), 150) }}
                             @if (strlen(strip_tags($job['description'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/job-offer/edit/{{$job['id']}}"

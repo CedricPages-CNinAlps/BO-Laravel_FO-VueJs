@@ -206,7 +206,7 @@
                             @endif
                         </td>
                         <td class="intro text-left" style="width: 400px !important;">
-                            {{ str_limit(strip_tags($brand['description']), 150) }}
+                            {{ Str::limit(strip_tags($brand['description']), 150) }}
                             @if (strlen(strip_tags($brand['description'])) > 150)
                                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.commerce'))
                                     <br><a href="/bo-groupe-mo/brand/edit/{{$brand['id']}}"

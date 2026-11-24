@@ -138,3 +138,12 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 - [ ] Vérifier dans le `.env` de prod que toutes les adresses `VAR_MAIL_*` sont renseignées : une adresse vide fait échouer l'envoi du formulaire (erreur 500) pour le service concerné.
 - [ ] Supprimer du serveur le dossier `structure-robots/` et les copies `.env.*` à la racine, s'ils y sont (voir [Publication.md](Publication.md) §4).
 - [ ] Vérifier que `https://<domaine>/.env` et `https://<domaine>/structure-robots/.env.prod` renvoient bien une erreur 403 ou 404.
+
+
+## 10. D1 back : Laravel 13 (branche `Refonte-Laravel13`)
+
+- [ ] Sur l'hébergeur, passer PHP en **8.3 ou plus** *avant* d'envoyer ce code : Laravel 13 ne démarre pas en dessous. Extensions nécessaires : `gd` ou `imagick` (selon `IMAGE_DRIVER`), `fileinfo`, `pdo_mysql`, `mbstring`, `openssl`.
+- [ ] Envoyer le nouveau `vendor/` (ou lancer `composer install --no-dev --optimize-autoloader` sur le serveur), puis `php artisan migrate --force` : la migration `2026_11_24_000000_upgrade_activity_log_table_to_v4` ajoute les colonnes `event` et `batch_uuid`, sans lesquelles activitylog v4 ne peut rien enregistrer. Aujourd'hui, aucun code n'écrit dans le journal : les traits `Common` et `TraceActivities` ne sont utilisés nulle part, et la table est vide en local.
+- [ ] Supprimer `bootstrap/cache/packages.php` et `services.php` sur le serveur s'ils y sont (`php artisan optimize:clear` le fait) : ils citent des paquets retirés.
+- [ ] Après déploiement, envoyer une image depuis le BO (Images → Ajouter) pour contrôler le redimensionnement en `imagick`, que je n'ai pas pu tester en local.
+- [ ] Reconstruire l'image Docker (`.docker/php/Dockerfile`, PHP 8.3) si elle sert encore : elle n'a pas été construite, Docker Desktop était arrêté.

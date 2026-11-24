@@ -19,7 +19,7 @@ class ContactUploadTest extends TestCase
     {
         parent::setUp();
         // En local et en preprod, tout le site est derrière une connexion (en prod, ces routes sont publiques).
-        if (! str_contains($this->getName(), 'anonymes')) {
+        if (! str_contains($this->name(), 'anonymes')) {
             $this->actingAs((new User())->forceFill(['role' => 'superAdmin']));
         }
     }
