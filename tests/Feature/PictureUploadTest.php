@@ -36,4 +36,53 @@ class PictureUploadTest extends TestCase
             }
         }
     }
+
+    /** Envoie les images données (même réglages que ci-dessus), puis rend les lignes créées ; les fichiers sont effacés à la fin. */
+    private function upload(array $images, callable $check): void
+    {
+        config(['image.driver' => 'gd']);
+        $this->actingAs((new User())->forceFill(['id' => 1, 'role' => 'superAdmin']));
+        $cwd = getcwd();
+        chdir(public_path());
+
+        try {
+            foreach ($images as $image) {
+                $this->post('/bo-groupe-mo/pictures', [
+                    'name' => 'Test', 'detail' => 'd', 'folder' => 'brands', 'orientation' => 'paysage', 'tallpaysage' => 'xs', 'image' => $image,
+                ])->assertRedirect()->assertSessionHasNoErrors();
+            }
+            $check(Picture::all());
+        } finally {
+            chdir($cwd);
+            Picture::all()->each(fn ($p) => @unlink(public_path($p->path)));
+        }
+    }
+
+    // N3 : avant, le nom était date('YmdHis') seul : un double-clic écrasait le premier fichier et deux lignes le partageaient.
+    public function test_deux_envois_dans_la_meme_seconde_donnent_deux_fichiers()
+    {
+        $this->freezeSecond(); // les deux envois partagent la même date
+
+        $this->upload([UploadedFile::fake()->image('a.png', 300, 150), UploadedFile::fake()->image('b.png', 300, 150)], function ($pictures) {
+            $this->assertCount(2, $pictures);
+            $this->assertNotSame($pictures[0]->path, $pictures[1]->path);
+            $this->assertMatchesRegularExpression('#^/images/import/brands/\d{14}-[a-z0-9]{6}\.png$#', $pictures[0]->path);
+            $pictures->each(fn ($p) => $this->assertFileExists(public_path($p->path)));
+        });
+    }
+
+    // L'extension vient du contenu, plus du nom donné par le client (une vraie image PNG nommée .html reste un .png).
+    public function test_l_extension_vient_du_contenu_et_non_du_nom()
+    {
+        $tmp = tempnam(storage_path('framework/testing'), 'n3');
+        imagepng(imagecreatetruecolor(300, 150), $tmp);
+
+        try {
+            $this->upload([new UploadedFile($tmp, 'photo.html', null, null, true)], function ($pictures) {
+                $this->assertStringEndsWith('.png', $pictures->sole()->path);
+            });
+        } finally {
+            @unlink($tmp);
+        }
+    }
 }

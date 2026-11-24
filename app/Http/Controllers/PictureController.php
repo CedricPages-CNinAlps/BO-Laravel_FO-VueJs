@@ -11,6 +11,7 @@ use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Intervention\Image\ImageManager;
 
 class PictureController extends Controller
@@ -176,11 +177,13 @@ class PictureController extends Controller
         if ($request->has('image')) {
 
             $image = $request->file('image');
-            $originalImage = $request->file('image');
-            $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+            // N3 : partie aléatoire, sinon deux envois dans la même seconde s'écrasent (et partagent un fichier, cf. N2).
+            // Extension tirée du contenu, comme N1 (avant : celle donnée par le client).
+            $extension = $image->guessExtension();
+            $profileImage = now()->format('YmdHis') . '-' . Str::lower(Str::random(6)) . '.' . $extension;
             $destinationPath = 'images/import/' . $directory;
 
-            if ($image->getClientOriginalExtension() === 'svg') {
+            if ($extension === 'svg') {
                 $image->move($destinationPath, $profileImage);
 
             } else {
@@ -246,7 +249,7 @@ class PictureController extends Controller
             }
 
             // Avant que $image ne devienne le modèle Picture : on lit encore l'image redimensionnée.
-            if ($originalImage->getClientOriginalExtension() !== 'svg') {
+            if ($extension !== 'svg') {
                 $size = filesize($destinationPath . "/" . $profileImage);
                 $informations = $input['name'] . ", poids : " . $size / 1000 . " Ko soit " . $size / 1000000 . " Mo, L x H : " . $image->width() . "x" . $image->height() . " px";
             } else {
