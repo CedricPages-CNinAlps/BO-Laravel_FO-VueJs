@@ -64,14 +64,9 @@ class VideoController extends Controller
             $image = $request->file('image');
 
             $destinationPath = 'videos';
-            // Traitement video
-            $extensionVideo = "." . $video->getClientOriginalExtension();
-            $profileVideo = $this->Name_Rewriting($video->getClientOriginalName(), $extensionVideo);
-            $nameVideo = $profileVideo . $extensionVideo;
-            // Traitement image
-            $extensionImage = "." . $image->getClientOriginalExtension();
-            $profileImage = $this->Name_Rewriting($image->getClientOriginalName(), $extensionImage);
-            $nameImage = $profileImage.$extensionImage;
+            // N1 : nom aléatoire, extension tirée du contenu (avant : extension donnée par le client, x.php possible)
+            $nameVideo = $video->hashName();
+            $nameImage = $image->hashName();
 
             $video->move($destinationPath, $nameVideo);
             $image->move($destinationPath, $nameImage);
@@ -127,39 +122,16 @@ class VideoController extends Controller
     public function destroy(Video $video)
     {
         $video_path = public_path("videos/{$video->video}");
-        $video_pathimage = public_path($video->pathimage);
 
-        if (File::exists($video_path)) {
-            File::delete($video_path);
-            File::delete($video_pathimage);
+        File::delete($video_path);
+        // l'aperçu peut être une image de la médiathèque (/images/import/…) : on n'efface que ceux envoyés avec la vidéo
+        if (str_starts_with((string) $video->pathimage, '/videos/')) {
+            File::delete(public_path($video->pathimage));
         }
 
         $video->delete();
 
         return redirect()->route('videos.index')
             ->with('success', 'Video supprimée avec succès');
-    }
-
-    public function Name_Rewriting($name, $extension)
-    {
-        // On supprime l'extension du nom de l'image
-        $name = str_replace($extension, "", $name);
-
-        // On remplace les accents par des lettres sans
-        $deletAccents = str_replace(
-            array('Æ', 'æ', 'Œ', 'œ', 'À', 'Á', 'Â', 'Ä', 'Å', 'à', 'á', 'â', 'à', 'ä', 'å', 'Ò', 'Ó', 'Ô', 'Õ', 'Ö', 'Ø', 'ò', 'ó', 'ô', 'õ', 'ö', 'ø', 'È', 'É', 'Ê', 'Ë', 'è', 'é', 'ê', 'ë', 'Ç', 'ç', 'Ì', 'Í', 'Î', 'Ï', 'ì', 'í', 'î', 'ï', 'Ù', 'Ú', 'Û', 'Ü', 'ù', 'ú', 'û', 'ü', 'ÿ', 'Ñ', 'ñ'),
-            array('ae', 'ae', 'oe', 'oe', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'a', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'o', 'e', 'e', 'e', 'e', 'e', 'e', 'e', 'e', 'c', 'c', 'i', 'i', 'i', 'i', 'i', 'i', 'i', 'i', 'u', 'u', 'u', 'u', 'u', 'u', 'u', 'u', 'y', 'n', 'n'),
-            trim($name)
-        );
-
-        $name = preg_replace('#[^0-9a-z]+#i', '-', trim($deletAccents));
-
-        // On remplace les tirets multiples qui se suivent par un seul tiret
-        $name = preg_replace('#-{2,3}#', '-', trim($name));
-
-        // On remplace les espaces et les apostrophes par des tirets et on met tout en minuscule
-        $name = strtolower(preg_replace('#[[:space:]]+#', '-', trim($name)));
-
-        return $name;
     }
 }

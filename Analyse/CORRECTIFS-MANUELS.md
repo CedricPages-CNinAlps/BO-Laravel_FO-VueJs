@@ -165,3 +165,9 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 
 - [ ] Après déploiement, ouvrir les menus « Médias » et « Équipes » du BO, et le menu replié sur téléphone : ils passent de Bootstrap 4 (CDN) à Bootstrap 5.
 - [ ] Sur le serveur, `yarn install` puis `yarn build` (le `yarn.lock` a été régénéré).
+
+## 14. N1 et N2 (branche `Analyse-Securite-N1-N2`)
+
+- [ ] Envoyer `public/videos/.htaccess` sur le serveur, sans toucher aux vidéos du dossier.
+- [ ] Lister `public/videos/` sur le serveur et chercher des fichiers à l'extension inattendue (`.html`, `.htm`, `.svg`, `.pht`, `.shtml`, double extension) : ils ont pu être envoyés avant le correctif. Ne pas les ouvrir dans le navigateur ; les télécharger pour analyse puis les supprimer.
+- [ ] Les images supprimées avant ce correctif ont pu effacer le fichier d'une autre (N2) : parcourir la médiathèque du BO à la recherche de vignettes cassées.

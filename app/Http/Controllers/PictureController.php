@@ -7,6 +7,7 @@ use Illuminate\Validation\Rule;
 use App\Support\ImportFolders;
 use App\Models\Brand;
 use App\Models\Picture;
+use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -310,18 +311,16 @@ class PictureController extends Controller
 
     public function destroy(Picture $picture)
     {
-        $directoriesList = ImportFolders::all();
-        $directories = str_replace("public/assets/", "images/import/", $directoriesList);
+        // N2 : le fichier de cette image seulement (avant : tout fichier du même nom dans chaque dossier),
+        // et pas s'il sert encore à une autre ligne (doubles envois, cf. N3) ou d'aperçu à une vidéo.
+        $shared = Picture::where('path', $picture->path)->whereKeyNot($picture->getKey())->exists()
+            || Video::where('pathimage', $picture->path)->exists();
 
-        foreach ($directories as $directory) {
-            $image_path = public_path("{$directory}/{$picture->image}");
-
-            if (File::exists($image_path)) {
-                File::delete($image_path);
-            }
-
-            $picture->delete();
+        if (! $shared) {
+            File::delete(public_path($picture->path));
         }
+
+        $picture->delete();
 
         return redirect()->route('pictures.index')
             ->with('success', 'Image supprimée avec succès');
