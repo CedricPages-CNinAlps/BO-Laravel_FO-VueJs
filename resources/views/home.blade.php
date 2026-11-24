@@ -12,9 +12,21 @@
     @if( config('app.name') === 'Preprod Groupe MO')
         <meta name="robots" content="noindex">
     @endif
-    <meta name="title" content='Accueil Groupe MO et ses agences CMO et DMO'>
-    <meta name="description"
-          content="Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !">
+    {{-- P3 : méta de l'URL demandée (HomeController), pour les aperçus de lien et les moteurs sans JavaScript --}}
+    <title>{{ $meta['title'] }}</title>
+    <meta name="title" content="{{ $meta['title'] }}">
+    <meta name="description" content="{{ $meta['description'] }}">
+    <link rel="canonical" href="{{ $meta['url'] }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Groupe MO">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="{{ $meta['title'] }}">
+    <meta property="og:description" content="{{ $meta['description'] }}">
+    <meta property="og:url" content="{{ $meta['url'] }}">
+    @if($meta['image'])
+        <meta property="og:image" content="{{ $meta['image'] }}">
+    @endif
+    <meta name="twitter:card" content="{{ $meta['image'] ? 'summary_large_image' : 'summary' }}">
     <meta name="keywords"
           content='Accueil, Groupe MO, Agence CMO, Agence DMO, Groupe-MO, Agence-CMO, Agence-DMO, CMO, DMO, Groupe MO Saint-Egrève 38120, Groupe-MO Saint-Egrève 38120, Agence CMO Saint-Egrève 38120, Agence DMO Chambéry 73000, CMO Saint-Egrève 38120, DMO Chambéry 73000'>
 

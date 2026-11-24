@@ -171,3 +171,8 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 - [ ] Envoyer `public/videos/.htaccess` sur le serveur, sans toucher aux vidéos du dossier.
 - [ ] Lister `public/videos/` sur le serveur et chercher des fichiers à l'extension inattendue (`.html`, `.htm`, `.svg`, `.pht`, `.shtml`, double extension) : ils ont pu être envoyés avant le correctif. Ne pas les ouvrir dans le navigateur ; les télécharger pour analyse puis les supprimer.
 - [ ] Les images supprimées avant ce correctif ont pu effacer le fichier d'une autre (N2) : parcourir la médiathèque du BO à la recherche de vignettes cassées.
+
+## 15. P3 : méta par URL
+
+- [ ] Après déploiement, coller l'adresse d'un article et d'un produit dans l'inspecteur de publication de LinkedIn (https://www.linkedin.com/post-inspector/) ou le débogueur de partage de Facebook : le titre, la description et l'image doivent être ceux de la page, plus « Accueil Groupe MO ». Ces outils gardent l'ancien aperçu en cache : demander un nouveau passage.
+- [ ] Dans la Search Console de Google, inspecter une URL de produit : le titre indexé doit être le bon.
