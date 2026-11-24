@@ -52,7 +52,7 @@ const gradients = ['#dc9f2a', '#ffd51a', '#079e39']
 export default {
     name: "SectionBanner",
     data: () => ({
-        preprod: process.env.MIX_APP_URL,
+        preprod: import.meta.env.MIX_APP_URL,
         height: '1 px',
         width: 0.5,
         radius: 10,

@@ -24,6 +24,7 @@ database/seeders/data/users.csv
 /public/js/admin.js*
 /public/js/backoffice.js*
 /public/js/chunks/
+/public/build/
 /public/css/app.css*
 /public/mix-manifest.json
 # Yarn est le gestionnaire du projet : yarn.lock seul fait foi

@@ -17,7 +17,7 @@ ssh:	## Acces to the dk_grpmo_app
 	@$(INTERACTIVE_EXEC) bash
 
 design:	## Acces to the dk_sp_app
-	@$(INTERACTIVE_EXEC) bash -c "yarn watch-poll"
+	@$(INTERACTIVE_EXEC) bash -c "yarn dev"
 
 restart: start	## Execute stop and start
 

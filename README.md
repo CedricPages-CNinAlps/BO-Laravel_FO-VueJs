@@ -19,7 +19,7 @@ composer install                # PHP 8.3 à 8.5 ; erreur de certificat SSL : vo
 cp .env.example .env            # puis compléter : voir Publication.md §7
 php artisan key:generate
 yarn install --frozen-lockfile
-yarn dev                        # ou `yarn watch` pendant le développement
+yarn build                      # ou `yarn dev` (Vite, rechargement à chaud) pendant le développement
 ```
 
 Le site public est fermé (connexion obligatoire) partout sauf en production : voir `config('groupemo.site_prive')`.
@@ -28,14 +28,14 @@ Le site public est fermé (connexion obligatoire) partout sauf en production : v
 
 | Besoin | Commande |
 |---|---|
-| Compiler JS et CSS (développement) | `yarn dev` ou `yarn watch` |
-| Compiler pour la mise en ligne | `yarn prod` |
+| Développer (serveur Vite, rechargement à chaud ; le laisser tourner) | `yarn dev` |
+| Compiler (local sans serveur Vite, ou mise en ligne) | `yarn build` |
 | Lancer les tests | `php artisan test` |
 | Vider les caches | `php artisan optimize:clear` |
 
 ## À savoir
 
-- **Fichiers compilés non versionnés** : `public/js/front.js`, `public/js/chunks/`, `public/js/backoffice.js`, `public/css/app.css`, `public/mix-manifest.json` et les `*.map` sont produits par `yarn dev` / `yarn prod`. Après un `git clone`, ou après être passé par une branche ancienne qui les versionnait, il faut recompiler.
+- **Fichiers compilés non versionnés** : `public/build/` (JS, CSS et `manifest.json`, produits par `yarn build`, Vite). Pendant `yarn dev`, un fichier `public/hot` redirige les pages vers le serveur Vite : s'il reste après un arrêt brutal, le supprimer, sinon les pages chargent des fichiers introuvables. Après un `git clone`, ou après être passé par une branche ancienne qui les versionnait, il faut recompiler.
 - **`public/js/editor.js` est écrit à la main** (configuration TinyMCE du BO) : il n'est pas compilé et reste versionné. Ce n'est pas une copie de `resources/js/editor.js`.
 - **Gestionnaire JS : Yarn** (`yarn.lock`). Ne pas utiliser `npm install`, qui créerait un `package-lock.json` concurrent.
 - **Secrets hors dépôt** : `.env`, `structure-robots/.env.*` et `database/seeders/data/users.csv` ne sont pas versionnés. Les garder ailleurs que dans le dépôt.

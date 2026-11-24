@@ -1,4 +1,5 @@
 import axios from 'axios'
+import store from './app' // import circulaire sans risque : store n'est lu qu'à l'arrivée de la réponse
 
 const requests = {}
 
@@ -8,9 +9,8 @@ const requests = {}
 export function loadList(path) {
     if (!requests[path]) {
         const [namespace, name] = path.split('/')
-        requests[path] = axios.get(process.env.MIX_APP_URL + '/data/' + name).then(response =>
-            // require à l'exécution : app.js importe ce fichier (import circulaire sinon)
-            require('./app').default.commit(namespace + '/SET_LIST', {name, list: response.data})
+        requests[path] = axios.get(import.meta.env.MIX_APP_URL + '/data/' + name).then(response =>
+            store.commit(namespace + '/SET_LIST', {name, list: response.data})
         )
     }
     return requests[path]

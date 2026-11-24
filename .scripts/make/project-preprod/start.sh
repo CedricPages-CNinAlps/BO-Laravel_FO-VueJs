@@ -10,7 +10,7 @@ else
     yarn install --ignore-engines --frozen-lockfile
 fi
 npx browserslist@latest --update-db
-yarn development
+yarn build
 
 composer install --no-progress --profile --no-interaction --prefer-dist --optimize-autoloader
 composer run-script renew-app

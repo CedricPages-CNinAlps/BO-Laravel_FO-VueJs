@@ -23,4 +23,4 @@ if grep -Fxq "APP_CACHE=true" .env; then
     ${_RUN} "php artisan optimize"
 fi;
 
-${_RUN} "yarn dev"
+${_RUN} "yarn build"

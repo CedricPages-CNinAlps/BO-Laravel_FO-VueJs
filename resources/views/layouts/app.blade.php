@@ -11,11 +11,14 @@
     <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="{{ mix('css/app.css') }}">
     <!-- Scripts -->
     @guest
     @endguest
-    <script src="{{ mix('js/backoffice.js') }}"></script>
+    {{-- jQuery en script classique (bloquant) : les scripts en ligne des vues l'appellent dès le chargement, avant les modules de Vite. Même version que yarn.lock. --}}
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"
+            integrity="sha384-UG8ao2jwOWB7/oDdObZc6ItJmwUkR/PfMyt9Qs5AwX7PsnYn1CRKCTWyncPTWvaS"
+            crossorigin="anonymous"></script>
+    @vite(['resources/css/app.css', 'resources/js/backoffice.js'])
 
     <style>
         .myFont {

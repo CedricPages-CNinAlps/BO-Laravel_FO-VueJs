@@ -63,7 +63,7 @@ export default {
     data: () => ({
         limitPosts: null,
         pathname: window.location.pathname,
-        preprod: process.env.MIX_APP_URL,
+        preprod: import.meta.env.MIX_APP_URL,
         page: 1,
         numberPost: 6,
         numberOfPage: 1,

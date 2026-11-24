@@ -30,7 +30,7 @@
 export default {
     name: 'Jumbotron',
     data: () => ({
-        preprod: process.env.MIX_APP_URL
+        preprod: import.meta.env.MIX_APP_URL
     }),
     props: {
         img: String,

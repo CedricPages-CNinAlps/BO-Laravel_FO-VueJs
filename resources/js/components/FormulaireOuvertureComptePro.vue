@@ -298,14 +298,14 @@ export default {
     mixins: [FormMixin],
     data() {
         return {
-            preprod: process.env.MIX_APP_URL,
-            serviceWeb: process.env.MIX_WEB,
+            preprod: import.meta.env.MIX_APP_URL,
+            serviceWeb: import.meta.env.MIX_WEB,
             action: '/submit',
             idPage: 11,
             valid: true,
             checkbox: false,
             gender: ['Mme', 'M.'],
-            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY],
+            agences: [import.meta.env.MIX_GRENOBLE, import.meta.env.MIX_CHAMBERY],
             companyRules: [
                 v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
             ],
@@ -367,9 +367,9 @@ export default {
         autocompleteAgency() {
             if (this.$route.params.agenc != null) {
                 if (this.agenc === 'Agence CMO') {
-                    return this.fields.agences = process.env.MIX_GRENOBLE
+                    return this.fields.agences = import.meta.env.MIX_GRENOBLE
                 } else if (this.agenc === 'Agence DMO') {
-                    return this.fields.agences = process.env.MIX_CHAMBERY
+                    return this.fields.agences = import.meta.env.MIX_CHAMBERY
                 }
             } else {
                 return this.fields.agences

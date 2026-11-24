@@ -338,16 +338,16 @@ export default {
     mixins: [FormMixin],
     data() {
         return {
-            preprod: process.env.MIX_APP_URL,
-            serviceWeb: process.env.MIX_WEB,
+            preprod: import.meta.env.MIX_APP_URL,
+            serviceWeb: import.meta.env.MIX_WEB,
             action: '/submit',
             idPage: 7,
             valid: true,
             checkbox: false,
             gender: ['Mme', 'M.'],
-            agences: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_WEB],
-            agencesBis: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY, process.env.MIX_GROUPE],
-            agencesTer: [process.env.MIX_GRENOBLE, process.env.MIX_CHAMBERY],
+            agences: [import.meta.env.MIX_GRENOBLE, import.meta.env.MIX_CHAMBERY, import.meta.env.MIX_WEB],
+            agencesBis: [import.meta.env.MIX_GRENOBLE, import.meta.env.MIX_CHAMBERY, import.meta.env.MIX_GROUPE],
+            agencesTer: [import.meta.env.MIX_GRENOBLE, import.meta.env.MIX_CHAMBERY],
             companyRules: [
                 v => !!v || 'Le nom de la Société est requis, si non professionnel merci d\'écrire "Particulier" ',
             ],
@@ -425,12 +425,12 @@ export default {
         autocompleteAgency() {
             if (this.$route.params.agenc != null) {
                 if (this.agenc === 'Agence CMO') {
-                    return this.fields.agences = process.env.MIX_GRENOBLE
+                    return this.fields.agences = import.meta.env.MIX_GRENOBLE
                 } else if (this.agenc === 'Agence DMO') {
-                    return this.fields.agences = process.env.MIX_CHAMBERY
+                    return this.fields.agences = import.meta.env.MIX_CHAMBERY
                 } else if (this.agenc === 'Groupe MO') {
-                    return this.fields.agences = process.env.MIX_GROUPE
-                } else return this.fields.agences = process.env.MIX_GRENOBLE
+                    return this.fields.agences = import.meta.env.MIX_GROUPE
+                } else return this.fields.agences = import.meta.env.MIX_GRENOBLE
             } else {
                 return this.fields.agences
             }

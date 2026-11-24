@@ -13,7 +13,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 
 ## 1. Préparation en local (avant envoi)
 
-1. `yarn install --frozen-lockfile && yarn prod` : compile `public/js/front.js` (site public, ex-`admin.js`) et ses pages `public/js/chunks/*.js` (P4), `backoffice.js`, `public/css/app.css` et `mix-manifest.json`, et recopie `public/images`, `public/fonts` et `public/videos`. **Depuis D6, ces fichiers compilés ne sont plus dans git** : ce build est obligatoire avant chaque envoi. `public/js/editor.js` n'est pas compilé, il est écrit à la main et reste versionné.
+1. `yarn install --frozen-lockfile && yarn build` : compile avec Vite (Refonte-Vite) le site public, ses pages (P4), le JS du BO et `app.css` dans `public/build/`, avec son `manifest.json`. (Laravel Mix recopiait aussi `public/images` et `public/fonts`, déjà versionnés : ce n'est plus fait, c'était inutile.) **Depuis D6, ces fichiers compilés ne sont plus dans git** : ce build est obligatoire avant chaque envoi. `public/js/editor.js` n'est pas compilé, il est écrit à la main et reste versionné.
 2. Remplacer les fichiers propres à la preprod par leur variante prod. `routes/web.php` n'en fait plus partie (D5) : un seul fichier sert partout, et le site public s'ouvre automatiquement quand `APP_ENV=production`.
    | Source | Destination |
    |---|---|
@@ -49,9 +49,8 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 | `index.php` | |
 | `.htaccess` | version **prod** (`structure-robots/.htaccess`) : HTTPS, www, redirections 301 |
 | `css/app.css` | sans `app.css.map` |
-| `js/front.js`, `js/backoffice.js`, `js/editor.js`, `js/chunks/` | + leurs `*.LICENSE.txt`, sans les `*.map` ; sans `js/chunks/`, les pages du site ne s'ouvrent plus (P4) |
+| `build/` (dossier entier, avec `build/manifest.json`), `js/editor.js` | sans `build/`, ni le site ni le BO ne s'affichent ; ne jamais envoyer `public/hot` |
 | `js/tinymce/` | utilisé par l'éditeur du BO (langue `fr_FR`) |
-| `mix-manifest.json` | indispensable pour `mix()` et le versionnage |
 | `fonts/` | complet (Fira, MDI, vendor) |
 | `images/pictos/`, `images/vendor/`, `images/marker-*.png` | assets du code |
 | `assets/` | logos, icônes, réseaux |
@@ -220,8 +219,8 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
    composer install
    php artisan key:generate
    php artisan storage:link
-   yarn install --frozen-lockfile      # Node 18 ou 20 LTS conseillé (Node 25 non testé avec Laravel Mix 6)
-   yarn dev
+   yarn install --frozen-lockfile      # Node ≥ 20.19 (Vite 7) ; testé avec Node 25
+   yarn build
    ```
 6. **Base de données** : créer la base `groupe-mo-laravel-vue` (utf8mb4) dans phpMyAdmin (MAMP), puis au choix :
    - **Recommandé** : importer un **dump de la prod** (phpMyAdmin → Exporter). Les seeders datent de 2021 et ne reflètent plus le contenu réel. Après import, `php artisan migrate` pour les éventuelles nouvelles migrations.
@@ -237,12 +236,12 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 ### Au quotidien
 | Besoin | Commande |
 |---|---|
-| Recompiler à chaque modification JS/CSS | `yarn watch` |
+| Recompiler à chaque modification JS/CSS | `yarn dev` (serveur Vite à laisser tourner ; sinon `yarn build` après chaque modification) |
 | Vider les caches après un changement de `.env`, de config ou de routes | `php artisan optimize:clear` |
 | Ne **pas** lancer en local | `config:cache`, `route:cache` (voir C5 : ça masque les `env()`) |
 | Logs | `storage/logs/laravel.log` |
 | Tests / qualité | `php artisan test` · `vendor/bin/phpstan analyse` · `vendor/bin/php-cs-fixer fix --dry-run` |
-| Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, Les fichiers compilés (`public/js/front.js`, `backoffice.js`, `public/css/app.css`, `mix-manifest.json`, `*.map`) sont ignorés par git depuis D6 : plus besoin d'y penser. |
+| Avant de commiter | ne pas commiter `.env`, ni `public/.htaccess` local, Les fichiers compilés (`public/build/`, `public/hot`) sont ignorés par git depuis D6 : plus besoin d'y penser. |
 
 ### Passer une évolution en production
 1. Développer sur une branche issue de `PREPRODUCTION`, puis fusionner dans `PREPRODUCTION`.

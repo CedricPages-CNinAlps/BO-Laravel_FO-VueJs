@@ -37,7 +37,7 @@ export default {
         window.scrollTo(0, 0)
     },
     data: () => ({
-        preprod: process.env.MIX_APP_URL,
+        preprod: import.meta.env.MIX_APP_URL,
         cgu: [
             {
                 subtitle: 'PREAMBULE',

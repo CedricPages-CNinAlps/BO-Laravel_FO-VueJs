@@ -119,7 +119,7 @@ export default {
         page: 1,
         numberProduct: 9,
         numberOfPage: 1,
-        preprod: process.env.MIX_APP_URL,
+        preprod: import.meta.env.MIX_APP_URL,
         brandSelectValue: null,
         categorySelectValue: null,
         tradeSelectValue: null,

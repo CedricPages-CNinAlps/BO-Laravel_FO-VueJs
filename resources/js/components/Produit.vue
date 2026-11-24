@@ -188,7 +188,7 @@ export default {
     data() {
         return {
             urlProduct: this.$attrs.urlProduct,
-            preprod: process.env.MIX_APP_URL,
+            preprod: import.meta.env.MIX_APP_URL,
             // product: this.product,
         }
     },

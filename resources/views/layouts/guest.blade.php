@@ -10,7 +10,7 @@
         <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
 
         <!-- Styles -->
-        <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+        @vite('resources/css/app.css')
         <style>
             .myFont {
                 font-family: 'Fira Sans', sans-serif !important;

@@ -24,7 +24,7 @@ export default {
     name: "SectionJumbotron",
     components: {Jumbotron},
     // data: () => ({
-    //     preprod: process.env.MIX_APP_URL
+    //     preprod: import.meta.env.MIX_APP_URL
     // }),
     props: {
         idPage: {

@@ -25,7 +25,7 @@
 
     <link rel="manifest" href="{{ URL::asset('/manifest.json') }}">
     <!-- Fonts & Styles -->
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/front.js'])
 
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
 {{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}
@@ -121,7 +121,6 @@ https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/css/tarteaucitron.min.css
 <body>
 
 <div id="app"></div>
-<script src="{{ mix('js/front.js') }}"></script>
 
 <!-- Matomo -->
 {{--@if( config('app.name') !== 'Preprod Groupe MO')--}}

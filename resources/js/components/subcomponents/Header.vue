@@ -144,7 +144,7 @@ export default {
     name: 'Header',
     components: {SectionBanner, SearchModule},
     data: () => ({
-        preprod: process.env.MIX_APP_URL,
+        preprod: import.meta.env.MIX_APP_URL,
         shop: "https://shop.groupe-mo.fr",
         preshop: "https://preprod-shop.groupe-mo.fr",
         drawer: false,

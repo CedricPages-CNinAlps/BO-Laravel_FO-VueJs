@@ -38,23 +38,6 @@ class BladeServiceProvider extends ServiceProvider
 
         /*
         |---------------------------------------------------------------------
-        | @mix
-        |---------------------------------------------------------------------
-        */
-        Blade::directive('mix', function ($expression) {
-            if (str_ends_with($expression, ".css'")) {
-                return '<link rel="stylesheet" href="<?php echo mix('.$expression.') ?>">';
-            }
-
-            if (str_ends_with($expression, ".js'")) {
-                return '<script src="<?php echo mix('.$expression.') ?>"></script>';
-            }
-
-            return "<?php echo mix({$expression}); ?>";
-        });
-
-        /*
-        |---------------------------------------------------------------------
         | @inline
         |---------------------------------------------------------------------
         */

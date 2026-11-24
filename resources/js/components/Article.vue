@@ -29,7 +29,7 @@ export default {
     data() {
         return {
             urlSEO: this.$attrs.urlSEO,
-            preprod: process.env.MIX_APP_URL,
+            preprod: import.meta.env.MIX_APP_URL,
         }
     },
     created() {

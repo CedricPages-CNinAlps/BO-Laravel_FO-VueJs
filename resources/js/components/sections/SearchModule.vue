@@ -85,7 +85,7 @@ import '@mdi/font/css/materialdesignicons.css'
 export default {
     name: "SearchModule",
     data: () => ({
-        path: process.env.MIX_APP_URL,
+        path: import.meta.env.MIX_APP_URL,
         selectValueSearch: null,
         searchOptions: [],
         filterSearch: [],

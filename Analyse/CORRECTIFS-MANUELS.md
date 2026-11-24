@@ -147,3 +147,10 @@ Google Analytics (`gtag`) reste soumis au consentement par tarteaucitron : rien 
 - [ ] Supprimer `bootstrap/cache/packages.php` et `services.php` sur le serveur s'ils y sont (`php artisan optimize:clear` le fait) : ils citent des paquets retirés.
 - [ ] Après déploiement, envoyer une image depuis le BO (Images → Ajouter) pour contrôler le redimensionnement en `imagick`, que je n'ai pas pu tester en local.
 - [ ] Reconstruire l'image Docker (`.docker/php/Dockerfile`, PHP 8.3) si elle sert encore : elle n'a pas été construite, Docker Desktop était arrêté.
+
+## 11. D1 front : Vite (branche `Refonte-Vite`)
+
+- [ ] Au déploiement, envoyer `public/build/` en entier (produit par `yarn build`) ; ne jamais envoyer `public/hot`. Les anciens `public/js/front.js`, `public/js/backoffice.js`, `public/js/chunks/`, `public/css/app.css` et `public/mix-manifest.json` ne servent plus et peuvent être supprimés du serveur (garder `public/js/editor.js`).
+- [ ] Le BO charge jQuery 3.6.4 depuis jsDelivr (avec contrôle d'intégrité), comme Bootstrap et TinyMCE : si la prod bloque les CDN, il faudra l'héberger dans `public/js/`.
+- [ ] Vérifier dans Matomo la part de visiteurs sur des navigateurs antérieurs à 2020 (IE11, iOS 13 ou moins) : le site ne les vise plus. S'il y en a, ajouter `@vitejs/plugin-legacy`.
+- [ ] Constat sans rapport avec Vite (déjà vrai avant) : vue-matomo charge `matomo.js` depuis l'adresse du site (`MIX_APP_URL`) et non depuis le serveur Matomo. Il reçoit donc une page HTML (« Unexpected token '<' ») et ne suit pas les changements de page. À traiter avec C8 (§8).

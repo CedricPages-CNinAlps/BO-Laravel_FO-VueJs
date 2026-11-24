@@ -4,9 +4,9 @@
 //     components: {Selectable}
 // }
 
-require('./bootstrap.js')
-require('alpinejs')
+import './bootstrap.js'
+import 'alpinejs'
 
-require("./resources/popper.js")
-require("./resources/bootstrap.js")
+import './resources/popper.js'
+import './resources/bootstrap.js'
 

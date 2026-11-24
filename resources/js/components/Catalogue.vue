@@ -22,7 +22,7 @@ export default {
     data() {
         return {
             idPage: 4,
-            preprod: process.env.MIX_APP_URL,
+            preprod: import.meta.env.MIX_APP_URL,
         }
     },
     props: {

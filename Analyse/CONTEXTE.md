@@ -13,7 +13,7 @@
 | Runtime | PHP | ≥ 8.3 (prod), 8.5 en local, image Docker 8.3-fpm | Maintenu |
 | Front public | Vue 2 + Vue Router 3 + Vuex 3 + Vuetify 2 | 2.7.16 | Fin de support (déc. 2023) |
 | Back-office | Blade + Tailwind 3 + Alpine 3 (Breeze) | - | OK |
-| Build | Laravel Mix 6 / Webpack 5 | - | Maintenu a minima |
+| Build | Vite 7 + laravel-vite-plugin 2 *(Refonte-Vite ; avant : Laravel Mix 6 / Webpack 5)* | 7.3 | Maintenu |
 | BDD | MySQL (Docker) | - | - |
 | Divers | Matomo (vue-matomo, siteId 3), tarteaucitron (cookies), Leaflet (carte), Intervention Image 3, spatie/activitylog 4, spatie/honeypot 4 | | |
 | Qualité | PHPStan 2 + Larastan 3, PHP-CS-Fixer, Prettier, PHPUnit 12 | | 75 tests |
@@ -55,5 +55,5 @@ Modifications non commitées héritées de `PREPRODUCTION`, que je n'ai pas touc
 
 ## Commandes utiles
 - `make help` : liste les cibles. `make start`, `make ssh`, `make ci` (cs + phpstan + phpunit).
-- `npm run dev` / `npm run prod` : build Mix.
+- `yarn dev` (serveur Vite) / `yarn build` : build Vite dans `public/build/`.
 - Conventions de commit : `.docs/Git-commit-rules.md` (`type(scope): sujet`).

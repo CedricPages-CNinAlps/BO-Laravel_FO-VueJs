@@ -15,9 +15,9 @@ fi
 ${_RUN} "chown -R 1000:www /var/www && chmod -R 0777 /var/www/storage /var/www/bootstrap /var/www/node_modules"
 
 if [ ! -d node_modules ]; then
-    ${_RUN} "yarn install --ignore-engines && yarn development"
+    ${_RUN} "yarn install --ignore-engines && yarn build"
 else
-    ${_RUN} "yarn install --ignore-engines --frozen-lockfile && yarn development"
+    ${_RUN} "yarn install --ignore-engines --frozen-lockfile && yarn build"
 fi
 
 ${_RUN} "composer install --no-progress --profile --no-interaction --prefer-dist --optimize-autoloader && composer run-script renew-app && php artisan ide-helper:generate && php artisan ide-helper:meta && php artisan migrate:fresh --force --seed"

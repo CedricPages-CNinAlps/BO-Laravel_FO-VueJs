@@ -83,7 +83,7 @@ export default {
     },
     data: () => ({
         overlay: false,
-        base: process.env.MIX_APP_URL,
+        base: import.meta.env.MIX_APP_URL,
     }),
     methods: {
         convertToPlain(html) {

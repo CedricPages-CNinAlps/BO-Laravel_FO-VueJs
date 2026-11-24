@@ -42,7 +42,7 @@ export default {
     data() {
         return {
             idPage: 2,
-            preprod: process.env.MIX_APP_URL,
+            preprod: import.meta.env.MIX_APP_URL,
         }
     },
     created() {

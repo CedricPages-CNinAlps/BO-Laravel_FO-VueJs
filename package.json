@@ -1,19 +1,10 @@
 {
     "private": true,
     "scripts": {
-        "dev": "npm run development",
-        "development": "mix",
-        "hot": "mix watch --hot",
-        "prod": "npm run production",
-        "production": "mix --production",
-        "watch": "mix watch",
-        "watch-poll": "mix watch -- --watch-options-poll=1000"
+        "dev": "vite",
+        "build": "vite build"
     },
     "dependencies": {
-        "@babel/plugin-proposal-object-rest-spread": "^7.20.7",
-        "@babel/plugin-syntax-dynamic-import": "^7.8.3",
-        "@babel/plugin-transform-runtime": "^7.24.6",
-        "@babel/preset-env": "^7.24.6",
         "@fontsource/fira-sans": "^4.5.10",
         "@mdi/font": "^6.9.96",
         "@popperjs/core": "^2.11.8",
@@ -27,43 +18,33 @@
         "cookie": "^0.7.0",
         "cross-env": "^7.0.3",
         "cross-spawn": "7.0.5",
-        "css-loader": "^6.11.0",
         "deepmerge": "^4.3.1",
         "dompurify": "3.2.4",
         "elliptic": "^6.5.6",
         "http-proxy-middleware": "2.0.7",
         "jquery": "^3.6.4",
-        "laravel-mix": "^6.0.49",
         "leaflet": "^1.9.3",
         "lodash": "^4.17.19",
         "popper.js": "^1.16.1",
         "postcss": "^8.4.38",
-        "postcss-import": "^14.0.2",
-        "resolve-url-loader": "^5.0.0",
         "roboto-font": "^0.1.0",
         "sass": "~1.77.8",
-        "sass-loader": "^12.3.0",
         "tailwindcss": "^3.1.5",
         "tailwindcss-plugins": "^0.3.0",
         "tarteaucitronjs": "^1.14.0",
         "vue": "^2.7.16",
-        "vue-cli-plugin-vuetify": "^2.5.8",
-        "vue-loader": "^15.11.1",
         "vue-matomo": "^4.2.0",
         "vue-meta": "^2.4.0",
         "vue-router": "^3.6.5",
-        "vue-template-compiler": "^2.7.14",
         "vue-toast-notification": "^0.6.3",
         "vue2-leaflet": "^2.7.0",
         "vuetify": "^2.6.14",
-        "vuetify-loader": "^1.9.2",
-        "vuex": "^3.6.2",
-        "webpack": "^5.77.0",
-        "webpack-cli": "^4.10.0"
+        "vuex": "^3.6.2"
     },
     "devDependencies": {
-        "babel-loader": "^8.3.0",
-        "webpack-livereload-plugin": "^3.0.2"
+        "@vitejs/plugin-vue2": "^2.3",
+        "laravel-vite-plugin": "^2",
+        "vite": "^7"
     },
     "resolutions": {
         "@vue/vuetify/**/sass": "1.32.12"

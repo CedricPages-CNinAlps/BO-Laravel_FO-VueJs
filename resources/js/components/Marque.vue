@@ -177,7 +177,7 @@ export default {
             optionsTrades: [],
             defaultTrades: 'Pas de métiers disponible',
             filterProducts: [],
-            preprod: process.env.MIX_APP_URL,
+            preprod: import.meta.env.MIX_APP_URL,
         }
     },
     props: {

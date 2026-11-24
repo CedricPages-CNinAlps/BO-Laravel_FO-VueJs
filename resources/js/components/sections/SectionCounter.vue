@@ -17,7 +17,7 @@ export default {
     components: {BlocBisCounter,SectionSubTitle},
     data() {
         return {
-            preprod: process.env.MIX_APP_URL,
+            preprod: import.meta.env.MIX_APP_URL,
             compteurs: [
                 {
                     name: 'Magasins',
