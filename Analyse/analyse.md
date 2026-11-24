@@ -175,7 +175,7 @@ Points nouveaux, absents de la première analyse. Vérifiés dans le code ou sur
 
 ### À corriger ensuite
 - **N7. Modification d'image ou de vidéo** (`PictureController::update`, `VideoController::update`) : `update($request->all())` écrirait le **chemin temporaire PHP** d'un fichier envoyé. Branche inactive aujourd'hui (champ fichier commenté), mais piégée. **À faire** : `$request->only('name', 'detail')`. · ⏱ 10 min  
-  <span style="color:red">🔴 **Images : corrigé avec N4.** Reste la vidéo (`VideoController::update`).</span>
+  <span style="color:red">🔴 **Corrigé** (branche `Analyse-Audit2`). Images avec N4 ; vidéos : `update()` n'enregistre plus que `name` et `detail`, `Video::$fillable` idem. C'était pire que prévu côté vidéo : un fichier `video` remplaçait le modèle par le fichier, d'où une erreur 500 (`File::update does not exist`). Le formulaire n'envoie aucun fichier. Test : `MediaFilesTest`, en échec sur l'ancien code.</span>
 - **N8. Aucun test sur l'envoi et la suppression d'images et de vidéos** : N1 à N4 n'ont été trouvés qu'à la lecture. **À faire** : un test par cas, sur le modèle de `ContactUploadTest`. · ⏱ 1 h
 - **N9. Changement de mot de passe à 6 caractères** (`NewPasswordController::changePassword`, `min:6`) alors que la création de compte exige `Password::defaults()` (8). **À faire** : même règle partout. · ⏱ 5 min
 - **N10. 6 méthodes `…LimitUpdate` identiques** (`LimitController`), qui ne diffèrent que par la page de retour ; route `post-update` déclarée 3 fois. **À faire** : une méthode, `return back()`. · ⏱ 20 min

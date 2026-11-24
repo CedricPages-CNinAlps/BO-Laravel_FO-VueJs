@@ -101,6 +101,21 @@ class MediaFilesTest extends TestCase
             [$picture->name, $picture->detail, $picture->image, $picture->path]);
     }
 
+    // N7 : un fichier envoyé à la modification remplaçait le modèle (erreur 500) ou écrivait son chemin temporaire.
+    public function test_modifier_une_video_enregistre_nom_et_description_et_ignore_un_fichier()
+    {
+        $video = Video::forceCreate(['name' => 'avant', 'detail' => 'ancienne', 'video' => 'f.mp4', 'path' => '/videos/f.mp4', 'pathimage' => '/videos/f.png']);
+
+        $this->put("/bo-groupe-mo/videos/{$video->id}", [
+            'name' => 'après', 'detail' => 'nouvelle description',
+            'video' => UploadedFile::fake()->create('autre.mp4', 10, 'video/mp4'), 'path' => '/ailleurs.mp4',
+        ])->assertRedirect(route('videos.index'));
+
+        $video->refresh();
+        $this->assertSame(['après', 'nouvelle description', 'f.mp4', '/videos/f.mp4', '/videos/f.png'],
+            [$video->name, $video->detail, $video->video, $video->path, $video->pathimage]);
+    }
+
     public function test_supprimer_une_video_n_efface_pas_l_image_de_la_mediatheque_qui_lui_sert_d_apercu()
     {
         $poster = $this->file('images/import/post-articles/n2-apercu.png');

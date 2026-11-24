@@ -10,7 +10,8 @@ class Video extends Model
 {
     use HasFactory, HasVisibility;
 
+    // N7 : `video`, `path` et `pathimage` ne sont écrits que par store()
     protected $fillable = [
-        'name', 'detail', 'video'
+        'name', 'detail'
     ];
 }

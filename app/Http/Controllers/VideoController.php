@@ -104,16 +104,9 @@ class VideoController extends Controller
             'detail' => 'required'
         ]);
 
-        $input = $request->all();
-
-        if ($request->has('video')) {
-            $video = $request->file('video');
-            $input['video'] = "$video";
-        } else {
-            unset($input['video']);
-        }
-
-        $video->update($input);
+        // N7 : nom et description seulement (le formulaire n'envoie rien d'autre). Avant, un fichier `video` remplaçait
+        // le modèle par le fichier (erreur 500), et la colonne `video` pouvait recevoir le chemin temporaire PHP.
+        $video->update($request->only('name', 'detail'));
 
         return redirect()->route('videos.index')
             ->with('success', 'Video mise à jour avec succès');
