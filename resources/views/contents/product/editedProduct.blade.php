@@ -170,13 +170,7 @@
                     <div class="container text-center">
                         <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong>
                         </p>
-                        <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$updateProduct['id']}}"
-                              method="post">
-                            @method('DELETE')
-                            @csrf
-                            <x-button class="ml-3 btn btn-danger" type="submit"
-                                      style="color: white">{{ __('Supprimer') }}</x-button>
-                        </form>
+                        <x-bo.delete-form class="delete-product" action="/bo-groupe-mo/product/delete/{{$updateProduct['id']}}"/>
                     </div>
                 @endif
             </div>

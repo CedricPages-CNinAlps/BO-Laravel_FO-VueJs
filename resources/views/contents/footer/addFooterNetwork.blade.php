@@ -78,39 +78,16 @@
                         <div class="col-sm-12" style="display: flex; justify-content: center">
                             <div style="display: flex;flex-direction: column;align-items: center">
                                 <h5>Image chargée</h5>
-                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
-                                     style="height: auto; width: 150px !important;"/>
-                                <script>
-                                    $(document).ready(function () {
-                                        $("#imgSelect").change(function () {
-                                            var src = $(this).val();
-                                            $('#imgChoozen').attr('src', src);
-                                        });
-                                    });
-                                </script>
+                                <x-bo.image-preview width="150px"/>
                             </div>
                         </div>
                     </div>
 
-                    <hr class="my-5">
-
-                    <p class="validation"><strong>Pour confirmer le nouveau réseau, cliquez sur "Ajouter".</strong></p>
-                    <x-button class="ml-3 btn-success" style="color: white">
-                        {{ __('Ajouter') }}
-                    </x-button>
+                    <x-bo.add-button what="le nouveau réseau"/>
                 </div>
             </form>
         @else
-            <div class="row g-3">
-                <div class="col-sm-12">
-                    <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('dashboard') }}"
-                       style="margin-bottom: 40px; color: white">Retour au dashboard</a>
-                </div>
-
-            </div>
-
-            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+            <x-bo.no-access/>
         @endif
     </section>
 

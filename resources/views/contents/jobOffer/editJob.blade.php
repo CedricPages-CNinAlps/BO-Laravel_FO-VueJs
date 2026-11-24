@@ -135,28 +135,14 @@
                         </div>
                     </div>
 
-                    <hr class="my-5">
-
-                    <p class="validation"><strong>Après tous changements</strong> dans les champs
-                        d'informations,<strong>cliquez
-                            sur
-                            "Mettre à jour"</strong>.</p>
-                    <x-button class="ml-3 btn-success" style="color: white">
-                        {{ __('Mettre à jour') }}
-                    </x-button>
+                    <x-bo.update-button/>
                 </div>
             </form>
 
             @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                 <div class="container text-center">
                     <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-                    <form class="delete-Activity" action="/bo-groupe-mo/job-offer/delete/{{$editJob['id']}}"
-                          method="post">
-                        @method('DELETE')
-                        @csrf
-                        <x-button class="ml-3 btn btn-danger" type="submit"
-                                  style="color: white">{{ __('Supprimer') }}</x-button>
-                    </form>
+                    <x-bo.delete-form class="delete-Activity" action="/bo-groupe-mo/job-offer/delete/{{$editJob['id']}}"/>
                 </div>
             @endif
 

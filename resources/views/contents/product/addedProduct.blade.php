@@ -26,13 +26,7 @@
                 </div>
                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                     <div class="col-sm-4">
-                        <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}"
-                              method="post">
-                            @method('DELETE')
-                            @csrf
-                            <x-button class="btn btn-danger" type="submit"
-                                      style="color: white">{{ __('Supprimer') }}</x-button>
-                        </form>
+                        <x-bo.delete-form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}" button="btn btn-danger"/>
                     </div>
                 @endif
             </div>
@@ -196,13 +190,7 @@
                     </div>
                     @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                         <div class="col-sm-12">
-                            <form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}"
-                                  method="post">
-                                @method('DELETE')
-                                @csrf
-                                <x-button class="btn btn-danger" type="submit"
-                                          style="color: white">{{ __('Supprimer') }}</x-button>
-                            </form>
+                            <x-bo.delete-form class="delete-product" action="/bo-groupe-mo/product/delete/{{$newProduct['id']}}" button="btn btn-danger"/>
                         </div>
                     @endif
                 </div>

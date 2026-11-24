@@ -75,13 +75,7 @@
 
                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                     <div class="col-sm-12">
-                        <form class="delete-content" action="/bo-groupe-mo/content/delete/{{$newContent['id']}}"
-                              method="post">
-                            @method('DELETE')
-                            @csrf
-                            <x-button class="btn btn-danger" type="submit"
-                                      style="color: white">{{ __('Supprimer') }}</x-button>
-                        </form>
+                        <x-bo.delete-form class="delete-content" action="/bo-groupe-mo/content/delete/{{$newContent['id']}}" button="btn btn-danger"/>
                     </div>
                 @endif
             </div>

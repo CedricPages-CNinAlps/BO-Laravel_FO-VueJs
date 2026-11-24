@@ -94,30 +94,10 @@
                                       method="post"
                                       id="visibilityCheck"
                                 >
-                                    {{ method_field('PUT') }}
-                                    @csrf
-                                    @if($team['visibility'] === 'on')
-                                        <input type="hidden" name="visibility" value="null">
-                                        <button class="btn btn-lg" type="submit">
-                                            @svg('images/pictos/editWith.svg', '')
-                                        </button>
-                                    @else
-                                        <input type="hidden" name="visibility" value="on">
-                                        <button class="btn btn-lg" type="submit">
-                                            @svg('images/pictos/unpublied.svg', '')
-                                        </button>
-                                    @endif
+                                    <x-bo.visibility-fields :on="$team['visibility'] === 'on'"/>
                                 </form>
                             @else
-                                @if($team['visibility'] === 'on')
-                                    <p>
-                                        @svg('images/pictos/editWith.svg', '')
-                                    </p>
-                                @else
-                                    <p>
-                                        @svg('images/pictos/unpublied.svg', '')
-                                    </p>
-                                @endif
+                                <x-bo.visibility-icon :on="$team['visibility'] === 'on'"/>
                             @endif
                         </td>
                         <td>{{$team['name']}}</td>
@@ -175,15 +155,7 @@
                                                             @endif
                                                         </form>
                                                     @else
-                                                        @if($employee['visibility'] === 'on')
-                                                            <p>
-                                                                @svg('images/pictos/editWith.svg', '')
-                                                            </p>
-                                                        @else
-                                                            <p>
-                                                                @svg('images/pictos/unpublied.svg', '')
-                                                            </p>
-                                                        @endif
+                                                        <x-bo.visibility-icon :on="$employee['visibility'] === 'on'"/>
                                                     @endif
                                                 </td>
                                             <td>

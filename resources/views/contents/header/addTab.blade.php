@@ -44,25 +44,12 @@
 
                     </div>
 
-                    <hr class="my-5">
-                    <p class="validation"><strong>Pour confirmer le nouvel onglet, cliquez sur "Ajouter".</strong></p>
-                    <x-button class="ml-3 btn-success" style="color: white">
-                        {{ __('Ajouter') }}
-                    </x-button>
+                    <x-bo.add-button what="le nouvel onglet"/>
                     {{--                <a class="add btn btn-success" type="submit">Ajouter</a>--}}
                 </div>
             </form>
         @else
-            <div class="row g-3">
-                <div class="col-sm-12">
-                    <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('dashboard') }}"
-                       style="margin-bottom: 40px; color: white">Retour au dashboard</a>
-                </div>
-
-            </div>
-
-            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+            <x-bo.no-access/>
         @endif
     </section>
 

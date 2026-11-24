@@ -84,30 +84,10 @@
                                       method="post"
                                       id="visibilityCheck"
                                 >
-                                    {{ method_field('PUT') }}
-                                    @csrf
-                                    @if($pillar['visibility'] === 'on')
-                                        <input type="hidden" name="visibility" value="null">
-                                        <button class="btn btn-lg" type="submit">
-                                            @svg('images/pictos/editWith.svg', '')
-                                        </button>
-                                    @else
-                                        <input type="hidden" name="visibility" value="on">
-                                        <button class="btn btn-lg" type="submit">
-                                            @svg('images/pictos/unpublied.svg', '')
-                                        </button>
-                                    @endif
+                                    <x-bo.visibility-fields :on="$pillar['visibility'] === 'on'"/>
                                 </form>
                             @else
-                                @if($pillar['visibility'] === 'on')
-                                    <p>
-                                        @svg('images/pictos/editWith.svg', '')
-                                    </p>
-                                @else
-                                    <p>
-                                        @svg('images/pictos/unpublied.svg', '')
-                                    </p>
-                                @endif
+                                <x-bo.visibility-icon :on="$pillar['visibility'] === 'on'"/>
                             @endif
                         </td>
                         <td>{{$pillar['name']}}</td>

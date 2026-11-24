@@ -41,13 +41,7 @@
                    href="/bo-groupe-mo/posts/edit/{{$newPost['id']}}" style="margin-bottom: 40px"> Continuer l'édition
                     de l'article</a>
                 @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
-                    <form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$newPost['id']}}"
-                          method="post">
-                        @method('DELETE')
-                        @csrf
-                        <x-button class="btn btn-danger" type="submit"
-                                  style="color: white">{{ __('Supprimer') }}</x-button>
-                    </form>
+                    <x-bo.delete-form class="delete-posts" action="/bo-groupe-mo/posts/delete/{{$newPost['id']}}" button="btn btn-danger"/>
                 @endif
             </section>
 

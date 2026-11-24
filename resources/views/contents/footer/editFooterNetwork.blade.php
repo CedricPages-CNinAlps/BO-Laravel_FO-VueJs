@@ -83,16 +83,7 @@
                             <div class="vr" style="height: auto !important;"></div>
                             <div style="display: flex;flex-direction: column;align-items: center">
                                 <h5>Image changée</h5>
-                                <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
-                                     style="height: auto; width: 150px !important;"/>
-                                <script>
-                                    $(document).ready(function () {
-                                        $("#imgSelect").change(function () {
-                                            var src = $(this).val();
-                                            $('#imgChoozen').attr('src', src);
-                                        });
-                                    });
-                                </script>
+                                <x-bo.image-preview width="150px"/>
                             </div>
                         </div>
 
@@ -123,25 +114,10 @@
             </form>
             <div class="container text-center">
                 <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-                <form class="delete-Network" action="/bo-groupe-mo/footer/delete/{{$editFooterNetwork['id']}}"
-                      method="post">
-                    @method('DELETE')
-                    @csrf
-                    <x-button class="ml-3 btn btn-danger" type="submit"
-                              style="color: white">{{ __('Supprimer') }}</x-button>
-                </form>
+                <x-bo.delete-form class="delete-Network" action="/bo-groupe-mo/footer/delete/{{$editFooterNetwork['id']}}"/>
             </div>
         @else
-            <div class="row g-3">
-                <div class="col-sm-12">
-                    <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('dashboard') }}"
-                       style="margin-bottom: 40px; color: white">Retour au dashboard</a>
-                </div>
-
-            </div>
-
-            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+            <x-bo.no-access/>
         @endif
     </section>
 </x-app-layout>

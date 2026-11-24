@@ -89,30 +89,10 @@
                                           method="post"
                                           id="visibilityCheck"
                                     >
-                                        {{ method_field('PUT') }}
-                                        @csrf
-                                        @if($content['visibility'] === 'on')
-                                            <input type="hidden" name="visibility" value="null">
-                                            <button class="btn btn-lg" type="submit">
-                                                @svg('images/pictos/editWith.svg', '')
-                                            </button>
-                                        @else
-                                            <input type="hidden" name="visibility" value="on">
-                                            <button class="btn btn-lg" type="submit">
-                                                @svg('images/pictos/unpublied.svg', '')
-                                            </button>
-                                        @endif
+                                        <x-bo.visibility-fields :on="$content['visibility'] === 'on'"/>
                                     </form>
                                 @else
-                                    @if($content['visibility'] === 'on')
-                                        <p>
-                                            @svg('images/pictos/editWith.svg', '')
-                                        </p>
-                                    @else
-                                        <p>
-                                            @svg('images/pictos/unpublied.svg', '')
-                                        </p>
-                                    @endif
+                                    <x-bo.visibility-icon :on="$content['visibility'] === 'on'"/>
                                 @endif
                             </td>
                             @foreach($onglets as $onglet)
@@ -160,16 +140,7 @@
 
             </div>
         @else
-            <div class="row g-3">
-                <div class="col-sm-12">
-                    <a class="comeback btn btn-primary" role="button" type="button"
-                       href="{{ route('dashboard') }}"
-                       style="margin-bottom: 40px; color: white">Retour au dashboard</a>
-                </div>
-
-            </div>
-
-            <h1 class="font-bold text-gray-800 leading-tight mb-3">Vous n'avez pas les droits d'accès à cette page</h1>
+            <x-bo.no-access/>
         @endif
     </section>
 

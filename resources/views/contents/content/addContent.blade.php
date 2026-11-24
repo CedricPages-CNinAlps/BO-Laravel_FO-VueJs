@@ -65,12 +65,7 @@
 
                     </div>
 
-                    <hr class="my-5">
-
-                    <p class="validation"><strong>Pour confirmer le nouveau contenu, cliquez sur "Ajouter".</strong></p>
-                    <x-button class="ml-3 btn-success" style="color: white">
-                        {{ __('Ajouter') }}
-                    </x-button>
+                    <x-bo.add-button what="le nouveau contenu"/>
                 </div>
             </form>
         @else

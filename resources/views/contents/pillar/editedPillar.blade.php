@@ -62,12 +62,7 @@
 
             <div class="container text-center">
                 <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-                <form class="delete-Activity" action="/bo-groupe-mo/pillar/delete/{{$updatePillar['id']}}"
-                      method="post">
-                    @method('DELETE')
-                    @csrf
-                    <x-button class="ml-3 btn btn-danger" type="submit" style="color: white">{{ __('Supprimer') }}</x-button>
-                </form>
+                <x-bo.delete-form class="delete-Activity" action="/bo-groupe-mo/pillar/delete/{{$updatePillar['id']}}"/>
             </div>
             @endif
 

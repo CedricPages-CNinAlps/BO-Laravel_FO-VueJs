@@ -93,13 +93,7 @@
             <div class="container text-center">
                 <p class="caution"><strong>Si vous voulez supprimer définitivement le contact à la suite d'une requête
                         client, cliquez sur "Supprimer".</strong></p>
-                <form class="delete-content" action="/bo-groupe-mo/contactsaved/delete/{{$showArchive['id']}}"
-                      method="post">
-                    @method('DELETE')
-                    @csrf
-                    <x-button class="ml-3 btn btn-danger" type="submit"
-                              style="color: white">{{ __('Supprimer') }}</x-button>
-                </form>
+                <x-bo.delete-form class="delete-content" action="/bo-groupe-mo/contactsaved/delete/{{$showArchive['id']}}"/>
             </div>
         @else
             <div class="row g-3">

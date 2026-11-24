@@ -56,13 +56,7 @@
             @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce'))
                 <div class="container text-center">
                     <p class="caution"><strong>Si vous voulez supprimer la carte, cliquez sur "Supprimer".</strong></p>
-                    <form class="delete-user" action="/bo-groupe-mo/user/delete/{{$editUser['id']}}"
-                          method="post">
-                        @method('DELETE')
-                        @csrf
-                        <x-button class="ml-3 btn btn-danger" type="submit"
-                                  style="color: white">{{ __('Supprimer') }}</x-button>
-                    </form>
+                    <x-bo.delete-form class="delete-user" action="/bo-groupe-mo/user/delete/{{$editUser['id']}}"/>
                 </div>
             @endif
         @else

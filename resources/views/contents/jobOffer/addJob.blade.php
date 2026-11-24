@@ -98,12 +98,7 @@
 
                     </div>
 
-                    <hr class="my-5">
-
-                    <p class="validation"><strong>Pour confirmer la nouvelle offre d'emploi, cliquez sur "Ajouter".</strong></p>
-                    <x-button class="ml-3 btn-success" style="color: white">
-                        {{ __('Ajouter') }}
-                    </x-button>
+                    <x-bo.add-button what="la nouvelle offre d'emploi"/>
 
                 </div>
             </form>
