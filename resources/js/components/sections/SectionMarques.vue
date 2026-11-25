@@ -36,6 +36,7 @@
 import store from "../../stores/app"
 import BlocMarque from "../subcomponents/BlocMarque"
 import SectionSubTitle from "./SectionSubTitle"
+import {unique} from "../../design/listes"
 
 export default {
     name: "SectionMarques",
@@ -124,7 +125,7 @@ export default {
                     brands.push(brand.name)
                 }
             })
-            this.optionsBrands = brands.sort()
+            this.optionsBrands = unique(brands)
         },
         generateCategoriesOptions() {
             this.optionsCategories = []
@@ -140,7 +141,7 @@ export default {
                     return categories.push([brand.category].toString().split(','))
                 }
             })
-            this.optionsCategories = categories.flat().sort()
+            this.optionsCategories = unique(categories.flat())
         },
         generateTradesOptions() {
             this.optionsTrades = []
@@ -156,7 +157,7 @@ export default {
                     return trades.push([brand.trade].toString().split(','))
                 }
             })
-            this.optionsTrades = trades.flat().sort()
+            this.optionsTrades = unique(trades.flat())
         },
         hydrateBrandsFilter() {
             this.filterBrands = []

@@ -43,6 +43,7 @@
 <script>
 import store from "../../stores/app"
 import BlocProduit from "../subcomponents/BlocProduit";
+import {unique} from "../../design/listes";
 
 export default {
     name: "SectionProduits",
@@ -131,7 +132,7 @@ export default {
                 }
             })
             if (brands.length > 0) {
-                this.optionsBrands = brands.flat().sort()
+                this.optionsBrands = unique(brands.flat())
             } else this.optionsBrands = this.defaultBrands
         },
         generateCategoriesOptions() {
@@ -149,7 +150,7 @@ export default {
                 }
             })
             if (categories.length > 0) {
-                this.optionsCategories = categories.flat().sort()
+                this.optionsCategories = unique(categories.flat())
             } else this.optionsCategories = this.defaultCategories
         },
         generateTradesOptions() {
@@ -167,7 +168,7 @@ export default {
                 }
             })
             if (trades.length > 0) {
-                this.optionsTrades = trades.flat().sort()
+                this.optionsTrades = unique(trades.flat())
             } else this.optionsTrades = this.defaultTrades
         },
         hydrateProductsFilter() {
