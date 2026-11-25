@@ -37,5 +37,5 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **D7** ~~Faire le ménage dans les branches~~ **annulé** (choix : garder tout l'historique) ; vrai README écrit avec D6.
 
 ## Évolution demandée
-- [ ] **PROCHAINE ÉTAPE : revue du design du site, pour une belle refonte** *(demandée le 2026-11-24)*. Partir de `Analyse` (code à jour : Laravel 13, Vue 3 + Vuetify 3, Vite), sur une branche dédiée. Commencer par un état des lieux visuel (captures bureau et mobile des pages publiques et du BO), puis proposer une direction graphique avant de coder. Le logo du groupe est déjà celui de Cedevium Services (`4c5c013`).
+- [x] **Refonte du design** *(demandée le 2026-11-24, appliquée le 2026-11-25)* : branche `Refonte-Design`. Proposition `Analyse/DESIGN.md` + maquette, puis L0 à L6 appliqués au site public et au BO. **Reste** : vérification par l'utilisateur sur http://localhost, styles en ligne des vues du BO, contenu TinyMCE, fusion dans `Analyse-Refonte`.
 - [x] Démo au contenu fictif : branche `Demo-Contenu-Fictif`, à garder séparée (voir JOURNAL.md, 2026-11-24).
