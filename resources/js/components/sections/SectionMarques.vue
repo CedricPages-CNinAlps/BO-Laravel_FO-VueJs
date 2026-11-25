@@ -1,97 +1,45 @@
 <template>
-    <div class="catalogue-marques">
-        <v-container>
-            <v-row class="filter-marques" align="center" justify="center">
-                <v-col cols="4" v-if="brandSelectValue === null || tradeSelectValue === null">
-                    <label><i>Rechercher une catégorie :</i></label>
-                    <v-autocomplete
-                        id="category-our-brands"
-                        v-model="categorySelectValue"
-                        :items="optionsCategories"
-                        placeholder="Écrivez ou sélectionnez une catégorie"
-                        auto-select-first
-                        density="compact"
-                        eager
-                        color="green darken-3"
-                        clearable
-                        @update:model-value="goToFirstPage"
-                    ></v-autocomplete>
-                </v-col>
-
-                <v-col v-if="brandSelectValue === null || categorySelectValue === null" cols="4">
-<!--                       v-show="preprod === 'https://www.preprod.groupe-mo.fr'">-->
-                    <label><i>Rechercher un métier :</i></label>
-                    <v-autocomplete
-                        id="trade-our-brands"
-                        v-model="tradeSelectValue"
-                        :items="optionsTrades"
-                        placeholder="Écrivez ou sélectionnez un métier"
-                        auto-select-first
-                        density="compact"
-                        eager
-                        color="green darken-3"
-                        clearable
-                        @update:model-value="goToFirstPage"
-                    ></v-autocomplete>
-                </v-col>
-
-                <v-col cols="4">
-                    <label><i>Rechercher une marque :</i></label>
-                    <v-autocomplete
-                        id="brand-our-brands"
-                        v-model="brandSelectValue"
-                        :items="optionsBrands"
-                        placeholder="Écrivez ou sélectionnez une marque"
-                        auto-select-first
-                        density="compact"
-                        eager
-                        color="green darken-3"
-                        clearable
-                        @update:model-value="goToFirstPage"
-                    ></v-autocomplete>
-                </v-col>
-            </v-row>
-        </v-container>
-        <!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
-        <div class="text-center" v-show="numberOfPage !== 1">
-            <v-pagination
-                color="#079e39"
-                v-model="page"
-                :length="numberOfPage"
-                :total-visible=7
-                prev-icon="mdi-menu-left"
-                next-icon="mdi-menu-right"
-            />
+    <!-- Toutes les marques : filtres catégorie / métier / marque, logos paginés (36 par page) -->
+    <section class="section">
+        <div class="conteneur">
+            <SectionSubTitle :Title="activateBrandsList.length + ' marques de confiance'" sur-titre="Nos marques"/>
+            <div class="filtres" v-revele>
+                <div v-if="brandSelectValue === null || tradeSelectValue === null">
+                    <label class="champ-libelle" for="category-our-brands">Catégorie</label>
+                    <v-autocomplete id="category-our-brands" v-model="categorySelectValue" :items="optionsCategories"
+                                    placeholder="Toutes les catégories" auto-select-first eager clearable hide-details
+                                    @update:model-value="goToFirstPage"></v-autocomplete>
+                </div>
+                <div v-if="brandSelectValue === null || categorySelectValue === null">
+                    <label class="champ-libelle" for="trade-our-brands">Métier</label>
+                    <v-autocomplete id="trade-our-brands" v-model="tradeSelectValue" :items="optionsTrades"
+                                    placeholder="Tous les métiers" auto-select-first eager clearable hide-details
+                                    @update:model-value="goToFirstPage"></v-autocomplete>
+                </div>
+                <div>
+                    <label class="champ-libelle" for="brand-our-brands">Marque</label>
+                    <v-autocomplete id="brand-our-brands" v-model="brandSelectValue" :items="optionsBrands"
+                                    placeholder="Toutes les marques" auto-select-first eager clearable hide-details
+                                    @update:model-value="goToFirstPage"></v-autocomplete>
+                </div>
+            </div>
+            <v-pagination v-if="numberOfPage > 1" class="pagination" v-model="page" :length="numberOfPage" :total-visible="7"/>
+            <TransitionGroup tag="div" name="liste" class="grille grille--logos">
+                <BlocMarque v-for="brand in filterBrands" :key="brand.id" :brand="brand"/>
+            </TransitionGroup>
+            <v-pagination v-if="numberOfPage > 1" class="pagination" v-model="page" :length="numberOfPage" :total-visible="7"/>
         </div>
-        <v-container class="section-marques">
-            <BlocMarque
-                v-for="brand in filterBrands"
-                :key="brand.id"
-                :brand="brand"
-                />
-<!--                v-if="brand.src !== '/images/import/other/20220105161852.png'"/>-->
-        </v-container>
-        <!--        <div class="text-center" v-if="preprod === 'https://www.preprod.groupe-mo.fr'" v-show="numberOfPage !== 1">-->
-        <div class="text-center" v-show="numberOfPage !== 1">
-            <v-pagination
-                color="#079e39"
-                v-model="page"
-                :length="numberOfPage"
-                :total-visible=7
-                prev-icon="mdi-menu-left"
-                next-icon="mdi-menu-right"
-            />
-        </div>
-    </div>
+    </section>
 </template>
 
 <script>
 import store from "../../stores/app"
 import BlocMarque from "../subcomponents/BlocMarque"
+import SectionSubTitle from "./SectionSubTitle"
 
 export default {
     name: "SectionMarques",
-    components: {BlocMarque},
+    components: {BlocMarque, SectionSubTitle},
     data: () => ({
         page: 1,
         numberBrand: 36,
@@ -339,27 +287,9 @@ export default {
 </script>
 
 <style scoped>
-.section-marques {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-}
-
-@media (max-width: 500px) {
-    .filter-marques {
-        flex-direction: column;
-    }
-
-    .v-col {
-        max-width: 100% !important;
-    }
-}
-
-@media (max-width: 440px) {
-    .section-marques {
-        flex-direction: column;
-    }
-}
+.filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--e-5); padding: var(--e-5); margin-bottom: var(--e-6); border-radius: var(--r-moyen); background: var(--fond); }
+.pagination { margin: var(--e-5) 0; }
+.liste-enter-active, .liste-leave-active { transition: opacity var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+.liste-enter-from, .liste-leave-to { opacity: 0; transform: scale(.94); }
+.liste-leave-active { display: none; }
 </style>

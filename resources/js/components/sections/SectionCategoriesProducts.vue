@@ -1,12 +1,14 @@
 <template>
-    <v-container class="section-categories my-6" v-if="categories.length !== 0 && (categories.length === 4 || categories.length === 8)">
-        <SectionSubTitle Title="Nos principales catégories produits"/>
-        <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
-    </v-container>
-    <v-container class="section-categories my-6" v-else-if="categories.length !== 0" style="justify-content: space-around;">
-        <SectionSubTitle Title="Nos principales catégories produits"/>
-        <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
-    </v-container>
+    <!-- Catégories mises en avant (BO : Limites, nom « categorie », avec lien vers la boutique) -->
+    <section v-if="categories.length" class="section section--fond">
+        <div class="conteneur">
+            <SectionSubTitle Title="Nos principales catégories produits" sur-titre="Le MO Shop"
+                             chapeau="Retrouvez toutes nos références en ligne, ou en magasin autour d'un café."/>
+            <div class="grille grille--4" v-revele:decale>
+                <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
+            </div>
+        </div>
+    </section>
 </template>
 
 <script>
@@ -17,46 +19,14 @@ import store from "../../stores/app"
 export default {
     name: "SectionCategoriesProducts",
     components: {BlocCategoriesHome, SectionSubTitle},
-    data() {
-        return {
-            categoriesList: []
-        }
-    },
     computed: {
         limitsList() {
             return store.getters['general/limitsList']
         },
+        // (l'ancienne version ajoutait les catégories à un tableau à chaque recalcul : doublons possibles)
         categories() {
-            this.limitsList.filter(
-                elements => {
-                    elements.name === "categorie" && elements.visibility === 'on' && elements.linkshop !== null ? this.categoriesList.push(elements) : null
-                }
-            )
-            return this.categoriesList
+            return this.limitsList.filter(limite => limite.name === "categorie" && limite.visibility === 'on' && limite.linkshop !== null)
         },
     }
 }
 </script>
-
-<style scoped>
-.section-categories {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    width: 920px;
-    justify-content: space-between;
-}
-
-@media (max-width: 1264px) {
-    .section-categories {
-        justify-content: space-around
-    }
-}
-
-@media (max-width: 920px) {
-    .section-categories {
-        justify-content: space-around;
-        width: unset;
-    }
-}
-</style>

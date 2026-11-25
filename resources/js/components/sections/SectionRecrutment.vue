@@ -1,98 +1,47 @@
 <template>
-    <v-container>
-        <div class="text-center" v-show="numberOfPage !== 1">
-            <v-pagination
-                color="#079e39"
-                v-model="page"
-                :length="numberOfPage"
-                :total-visible="7"
-                prev-icon="mdi-menu-left"
-                next-icon="mdi-menu-right"
-            />
+    <!-- Offres d'emploi visibles, 6 par page -->
+    <section class="section">
+        <div class="conteneur">
+            <SectionSubTitle Title="Nos offres d'emploi" sur-titre="Recrutement"
+                             :chapeau="offres.length ? null : 'Aucune offre en ce moment : la candidature spontanée reste ouverte.'"/>
+            <v-pagination v-if="nombrePages > 1" class="pagination" v-model="page" :length="nombrePages" :total-visible="7"/>
+            <div class="grille grille--2" v-revele:decale :key="page">
+                <BlocJobOffer v-for="job in offresAffichees" :key="job.id" :job="job"/>
+            </div>
+            <v-pagination v-if="nombrePages > 1" class="pagination" v-model="page" :length="nombrePages" :total-visible="7"/>
         </div>
-        <div class="section-recrutment">
-            <BlocJobOffer
-                v-for="job in numberOfJobsOffer"
-                :key="job.id"
-                :job="job"
-            />
-        </div>
-        <div class="text-center" v-show="numberOfPage !== 1">
-            <v-pagination
-                color="#079e39"
-                v-model="page"
-                :length="numberOfPage"
-                :total-visible="7"
-                prev-icon="mdi-menu-left"
-                next-icon="mdi-menu-right"
-            />
-        </div>
-    </v-container>
+    </section>
 </template>
 
 <script>
 import BlocJobOffer from "../subcomponents/BlocJobOffer";
+import SectionSubTitle from "./SectionSubTitle";
 import store from "../../stores/app"
 
 export default {
     name: "SectionRecrutment",
-    components: {BlocJobOffer},
-    data() {
-        return {
-            page: 1,
-            numberJobsOffer: 6,
-            numberOfPage: 1,
-        }
-    },
-    watch: {
-        page: function (newVal, oldVal) {
-            if (newVal !== oldVal) {
-                this.generateNumberPage()
-            }
-        },
-    },
-    methods: {
-        generateNumberPage() {
-            this.numberOfPage = Math.ceil(this.activateJobsList.length / this.numberJobsOffer)
-        },
-    },
+    components: {BlocJobOffer, SectionSubTitle},
+    data: () => ({
+        page: 1,
+        parPage: 6,
+    }),
     computed: {
         jobsOfferList() {
             return store.getters['content/jobsOfferList']
         },
-        activateJobsList() {
-            return this.jobsOfferList.filter(jobs => {
-                if (jobs.visibility === 'on') {
-                    return jobs
-                }
-            })
+        offres() {
+            return this.jobsOfferList.filter(job => job.visibility === 'on')
         },
-        numberOfJobsOffer() {
-            let startValue = (this.numberJobsOffer * this.page) - this.numberJobsOffer
-            let finalValue = (this.numberJobsOffer * this.page)
-            let selectJobsOffer = this.activateJobsList.slice(startValue, finalValue)
-            return selectJobsOffer
+        nombrePages() {
+            return Math.ceil(this.offres.length / this.parPage)
         },
-    },
-    mounted() {
-        if (0 !== this.activateJobsList.length) {
-            this.generateNumberPage()
-        }
+        offresAffichees() {
+            return this.offres.slice((this.page - 1) * this.parPage, this.page * this.parPage)
+        },
     },
 }
 </script>
 
 <style scoped>
-.section-recrutment {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-around;
-}
-
-/*@media (max-width: 1264px) {*/
-/*    .section-recrutment {*/
-/*        justify-content: space-around*/
-/*    }*/
-/*}*/
+.pagination { margin: var(--e-5) 0; }
 </style>

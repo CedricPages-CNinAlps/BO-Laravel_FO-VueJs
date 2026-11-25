@@ -1,115 +1,48 @@
 <template>
-    <div class="catalogue-produits">
-        <v-container>
-            <v-row class="filter-produits" align="center" justify="center">
-<!--                <v-col id="productsList" cols="4" v-if="tradeSelectValue === null">-->
-                <v-col id="productsList" cols="4" v-if="(brandSelectValue === null && tradeSelectValue === null) || (brandSelectValue === null && tradeSelectValue !== null) || (brandSelectValue !== null && tradeSelectValue === null)">
-                    <label><i>Rechercher une catégorie :</i></label>
-                    <v-autocomplete
-                        id="category-our-brands"
-                        v-model="categorySelectValue"
-                        :items="optionsCategories"
-                        placeholder="Écrivez ou sélectionnez une catégorie"
-                        auto-select-first
-                        density="compact"
-                        eager
-                        color="green darken-3"
-                        clearable
-                        @update:model-value="goToFirstPage"
-                    ></v-autocomplete>
-                </v-col>
-<!--                <v-col cols="4" v-if="preprod === 'https://www.preprod.groupe-mo.fr' && categorySelectValue === null">-->
-                <v-col cols="4" v-if="(brandSelectValue === null && categorySelectValue === null) || (brandSelectValue === null && categorySelectValue !== null) || (brandSelectValue !== null && categorySelectValue === null)">
-<!--                v-show="preprod === 'https://www.preprod.groupe-mo.fr'">-->
-                    <label><i>Rechercher un métier :</i></label>
-                    <v-autocomplete
-                        id="trade-our-brands"
-                        v-model="tradeSelectValue"
-                        :items="optionsTrades"
-                        placeholder="Écrivez ou sélectionnez un métier"
-                        auto-select-first
-                        density="compact"
-                        eager
-                        color="green darken-3"
-                        clearable
-                        @update:model-value="goToFirstPage"
-                    ></v-autocomplete>
-                </v-col>
-<!--                <v-col cols="4">-->
-                <v-col cols="4" v-if="categorySelectValue === null || tradeSelectValue === null">
-                    <label><i>Rechercher une marque :</i></label>
-                    <v-autocomplete
-                        id="brand-our-brands"
-                        v-model="brandSelectValue"
-                        :items="optionsBrands"
-                        placeholder="Écrivez ou sélectionnez une marque"
-                        auto-select-first
-                        density="compact"
-                        eager
-                        color="green darken-3"
-                        clearable
-                        @update:model-value="goToFirstPage"
-                    ></v-autocomplete>
-                </v-col>
-            </v-row>
-        </v-container>
-        <div class="text-center" v-show="numberOfPage !== 1">
-            <v-pagination
-                color="#079e39"
-                v-model="page"
-                :length="numberOfPage"
-                :total-visible="7"
-                prev-icon="mdi-menu-left"
-                next-icon="mdi-menu-right"
-            />
+    <!-- Catalogue : filtres catégorie / métier / marque, produits paginés (9 par page) -->
+    <section class="section">
+        <div class="conteneur">
+            <div id="productsList" class="filtres" v-revele>
+                <div v-if="(brandSelectValue === null && tradeSelectValue === null) || (brandSelectValue === null && tradeSelectValue !== null) || (brandSelectValue !== null && tradeSelectValue === null)">
+                    <label class="champ-libelle" for="category-our-brands">Catégorie</label>
+                    <v-autocomplete id="category-our-brands" v-model="categorySelectValue" :items="optionsCategories"
+                                    placeholder="Toutes les catégories" auto-select-first eager clearable hide-details
+                                    @update:model-value="goToFirstPage"></v-autocomplete>
+                </div>
+                <div v-if="(brandSelectValue === null && categorySelectValue === null) || (brandSelectValue === null && categorySelectValue !== null) || (brandSelectValue !== null && categorySelectValue === null)">
+                    <label class="champ-libelle" for="trade-our-brands">Métier</label>
+                    <v-autocomplete id="trade-our-brands" v-model="tradeSelectValue" :items="optionsTrades"
+                                    placeholder="Tous les métiers" auto-select-first eager clearable hide-details
+                                    @update:model-value="goToFirstPage"></v-autocomplete>
+                </div>
+                <div v-if="categorySelectValue === null || tradeSelectValue === null">
+                    <label class="champ-libelle" for="brand-our-brands">Marque</label>
+                    <v-autocomplete id="brand-our-brands" v-model="brandSelectValue" :items="optionsBrands"
+                                    placeholder="Toutes les marques" auto-select-first eager clearable hide-details
+                                    @update:model-value="goToFirstPage"></v-autocomplete>
+                </div>
+            </div>
+            <div v-if="(brandParamSelectValue !== null && brandSelectValue === brandParamSelectValue && filterProducts.length === 0) || !alert"
+                 v-show="alert" class="encart encart--alerte" role="status">
+                <p>Les produits de la marque <strong>{{ brandParamSelectValue }}</strong> ne sont pas encore disponibles sur le site.</p>
+                <p><strong>Retrouvez toutes nos références dès aujourd’hui en magasin : nous serons ravis de vous conseiller autour d’un bon café.</strong></p>
+                <div class="actions">
+                    <router-link to="/agences" class="bouton bouton--petit">Nos agences</router-link>
+                    <button type="button" class="lien-fleche" @click="alert = false">Fermer</button>
+                </div>
+            </div>
+            <v-pagination v-if="numberOfPage > 1" class="pagination" v-model="page" :length="numberOfPage" :total-visible="7"/>
+            <TransitionGroup tag="div" name="liste" id="section-produits" class="grille grille--3">
+                <BlocProduit v-for="product in filterProducts" :key="product.id" :product="product"/>
+            </TransitionGroup>
+            <v-pagination v-if="numberOfPage > 1" class="pagination" v-model="page" :length="numberOfPage" :total-visible="7"/>
         </div>
-        <v-container id="section-produits" class="section-produits">
-            <v-alert
-                v-if="(brandParamSelectValue !== null && brandSelectValue === brandParamSelectValue && filterProducts.length === 0) || !alert"
-                v-model="alert"
-                align="center"
-                @click="alert = false"
-                prominent
-                type="warning">
-                Nous sommes désolé, les produits de la marque <strong
-                style="font-size: x-large; text-transform: uppercase;">"{{ brandParamSelectValue }}"</strong> ne sont
-                pas encore disponibles sur le site.
-                <br><strong style="font-size: x-large">Retrouvez toutes nos références dès aujourd’hui en magasin !<br>Nous
-                serons ravis de vous conseiller autour d’un bon café.</strong>
-                <v-card-actions style="justify-content: center">
-                    <router-link to="/agences" itemprop="targetUrl" @click="$scrollToTop" target="_blank">
-                        <v-btn style="color: #fb8c00; text-decoration: none"
-                               elevation="2"
-                               size="small"
-                               color="grey lighten-5"
-                               rounded> Nos agences
-                        </v-btn>
-                    </router-link>
-                </v-card-actions>
-            </v-alert>
-            <BlocProduit
-                v-for="product in filterProducts"
-                :key="product.id"
-                :product="product"
-            />
-        </v-container>
-        <div class="text-center" v-show="numberOfPage !== 1">
-            <v-pagination
-                color="#079e39"
-                v-model="page"
-                :length="numberOfPage"
-                :total-visible="7"
-                prev-icon="mdi-menu-left"
-                next-icon="mdi-menu-right"
-            />
-        </div>
-    </div>
+    </section>
 </template>
 
 <script>
 import store from "../../stores/app"
 import BlocProduit from "../subcomponents/BlocProduit";
-import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     name: "SectionProduits",
@@ -365,27 +298,10 @@ export default {
 </script>
 
 <style scoped>
-.section-produits {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-}
-
-@media (max-width: 960px) {
-    .section-produits {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 600px) {
-    .filter-produits {
-        flex-direction: column;
-    }
-
-    .v-col {
-        max-width: 100% !important;
-    }
-}
+.filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--e-5); padding: var(--e-5); margin-bottom: var(--e-6); border-radius: var(--r-moyen); background: var(--fond); }
+.encart { margin-bottom: var(--e-6); }
+.pagination { margin: var(--e-5) 0; }
+.liste-enter-active { transition: opacity var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+.liste-enter-from { opacity: 0; transform: translateY(16px); }
+.liste-leave-active { display: none; }
 </style>

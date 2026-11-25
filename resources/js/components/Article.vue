@@ -1,93 +1,71 @@
 <template>
-    <div class="article" itemscope itemtype="https://schema.org/Article">
-        <JumbotronArticle id="title-article" class="title-article" :article-title="selectArticle[0].name" :img="selectArticle[0].img"
-                          :alt="selectArticle[0].alt" itemprop="image"/>
-
-        <v-container class="article">
-            <router-link @click="$scrollToTop" class="detail" to="/actualites">
-                <v-btn variant="text" rounded elevation="1" color="#079e39">Retour à notre actualité</v-btn>
-            </router-link>
-
-<!--            <section class="content-article" v-safe-html="selectArticle[0].content" itemprop="text"></section>-->
-            <section class="content-article" v-safe-html="selectArticle[0].content" itemprop="text" :style="'column-count:' + selectArticle[0].columncount + '; column-gap:' + selectArticle[0].columngap + 'px'"></section>
-
-            <router-link @click="$scrollToTop" class="detail" to="/actualites">
-                <v-btn variant="text" rounded elevation="1" color="#079e39">Retour à notre actualité</v-btn>
-            </router-link>
-        </v-container>
-    </div>
+    <!-- Article : photo en en-tête, contenu saisi dans le BO (nombre de colonnes réglable dans le BO) -->
+    <article v-if="article" class="article" itemscope itemtype="https://schema.org/Article">
+        <Jumbotron :img="article.img" :alt="article.alt" :title="article.name" :sur-titre="date"
+                   :ariane="article.name" :parent="{to: '/actualites', label: 'Actualités'}"/>
+        <section class="section">
+            <div class="conteneur">
+                <div class="prose prose--large contenu" itemprop="text" v-revele v-safe-html="article.content" :style="colonnes"></div>
+                <div class="actions suite">
+                    <router-link class="bouton bouton--contour" to="/actualites">← Toutes les actualités</router-link>
+                </div>
+            </div>
+        </section>
+        <BlocAppel/>
+    </article>
 </template>
 
 <script>
-import JumbotronArticle from './subcomponents/JumbotronArticle'
+import Jumbotron from './subcomponents/Jumbotron'
+import BlocAppel from './subcomponents/BlocAppel'
 import store from "../stores/app";
-import '@mdi/font/css/materialdesignicons.css'
+
+const format = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})
 
 export default {
     name: 'Article',
-    components: {JumbotronArticle},
-    data() {
-        return {
-            urlSEO: this.$attrs.urlSEO,
-            preprod: import.meta.env.MIX_APP_URL,
-        }
+    components: {Jumbotron, BlocAppel},
+    props: {
+        urlSEO: String,
     },
-    created() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectArticle[0].name
-        } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectArticle[0].name
-        }
-        // document.title = 'Groupe MO - ' + this.selectArticle[0].name
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO, article : ' + this.selectArticle[0].name)
-        window.scrollTo(0, document.getElementById('#title-article'))
-        this.$goTop()
-
-    },
-    beforeUpdate() {
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectArticle[0].name
-        } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectArticle[0].name
-        }
-        // document.title = 'Groupe MO - ' + this.selectArticle[0].name            document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Article ' + this.selectArticle[0].name)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Article ' + this.selectArticle[0].name + ' : ' + this.selectArticle[0].abstract)
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'L\'actualité du Groupe MO et ses agences CMO DMO, article : ' + this.selectArticle[0].name)
-        window.scrollTo(0, document.getElementById('#title-article'))
-        this.$goTop()
-
-    },
+    data: () => ({
+        preprod: import.meta.env.MIX_APP_URL,
+    }),
     computed: {
         articlesList() {
             return store.getters['content/articlesList']
         },
-        selectArticle() {
-            return this.articlesList.filter(article => this.urlSEO === article.urlSEO)
-        }
+        article() {
+            return this.articlesList.find(article => article.urlSEO === this.urlSEO)
+        },
+        date() {
+            const d = new Date(this.article?.created_at)
+            return isNaN(d) ? null : format.format(d)
+        },
+        // colonnes saisies dans le BO (une seule sur mobile, voir le style)
+        colonnes() {
+            return {'--colonnes': this.article.columncount || 1, '--ecart': (this.article.columngap || 0) + 'px'}
+        },
+    },
+    methods: {
+        titre() {
+            if (!this.article) return
+            document.title = (this.preprod !== 'https://www.preprod.groupe-mo.fr' ? 'Groupe MO - ' : 'Preprod Groupe MO - ') + this.article.name
+        },
+    },
+    watch: {
+        urlSEO() {
+            this.titre()
+        },
+    },
+    created() {
+        this.titre()
     },
 }
 </script>
 
-<style lang="scss" scoped>
-.article {
-    .title-article{
-
-    }
-
-    .detail {
-        display: flex;
-        justify-content: center;
-        margin: 20px;
-    }
-
-    @media (max-width: 750px) {
-        .content-article{
-        column-count: 1 !important;
-        column-gap: 0px !important;
-        }
-    }
-}
+<style scoped>
+.contenu { column-count: var(--colonnes); column-gap: var(--ecart); }
+.suite { margin-top: var(--e-8); }
+@media (max-width: 959px) { .contenu { column-count: 1; } }
 </style>

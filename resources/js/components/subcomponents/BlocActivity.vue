@@ -1,93 +1,58 @@
 <template>
-    <!--    <div class="my-5" style="width: inherit;" itemscope itemtype="https://schema.org/Organization">-->
-    <div class="my-5" itemscope itemtype="https://schema.org/Organization">
-                        <v-card
-                            class="mx-auto card-global"
-                            elevation="8"
-                            :id="activity.name"
-                        >
-                            <v-img class="text-white align-end" max-height="200px"
-                                   :src="activity.img"
-                                   :alt="activity.alt"
-                                   itemprop="logo" cover></v-img>
-                            <v-card-title align="center" style="padding: unset !important;">
-                                <h3>
-                                    {{ activity.name }}
-                                </h3>
-                            </v-card-title>
-                            <v-card-actions>
-                                <v-btn
-                                    variant="text" rounded
-                                    v-if="reveal === false"
-                                    color="#079e39"
-                                    @click="reveal = true"
-                                    elevation="1"
-                                >
-                                    En savoir plus
-                                </v-btn>
-                                <v-btn
-                                    v-else
-                                    variant="text" rounded
-                                    color="#079e39"
-                                    @click="reveal = false"
-                                    elevation="1"
-                                >
-                                    Fermer
-                                </v-btn>
-                            </v-card-actions>
-                        </v-card>
+    <!-- Carte de service. Accueil : lien vers la page du groupe ; page du groupe : la description se déplie dans la carte. -->
+    <router-link v-if="accueil" class="carte" :to="{path: '/le-groupe', hash: '#' + ancre}" v-incline
+                 itemscope itemtype="https://schema.org/Service">
+        <div class="carte__media">
+            <span class="badge badge--sombre carte__numero">{{ String(rang).padStart(2, '0') }}</span>
+            <img :src="activity.homeImg || activity.img" :alt="activity.homeAlt || activity.alt || ''" loading="lazy" itemprop="image">
+        </div>
+        <div class="carte__corps"><h3 itemprop="name">{{ activity.homeName || activity.name }}</h3></div>
+        <div class="carte__pied"><span class="lien-fleche">En savoir plus →</span></div>
+    </router-link>
 
-                        <v-expand-transition>
-                            <v-card
-                                elevation="8"
-                                v-if="reveal"
-                                class="transition-fast-in-fast-out v-card--reveal sub-card"
-                            >
-                                <v-card-text class="pb-0" v-safe-html="activity.description"></v-card-text>
-                                <v-card-actions style="justify-content: center">
-                                    <v-btn variant="text" rounded color="#079e39" @click="reveal = false" elevation="1" >
-                                        Fermer
-                                    </v-btn>
-                                </v-card-actions>
-                            </v-card>
-                        </v-expand-transition>
-    </div>
+    <article v-else class="carte carte--survol" :id="ancre" itemscope itemtype="https://schema.org/Service">
+        <div class="carte__media">
+            <span class="badge badge--sombre carte__numero">{{ String(rang).padStart(2, '0') }}</span>
+            <img :src="activity.img" :alt="activity.alt || ''" loading="lazy" itemprop="image">
+        </div>
+        <div class="carte__corps">
+            <h3 itemprop="name">{{ activity.name }}</h3>
+            <v-expand-transition>
+                <div v-show="ouvert" class="prose" itemprop="description" v-safe-html="activity.description"></div>
+            </v-expand-transition>
+        </div>
+        <div class="carte__pied">
+            <button type="button" class="lien-fleche" :aria-expanded="String(ouvert)" @click="ouvert = !ouvert">
+                {{ ouvert ? 'Fermer' : 'En savoir plus' }} <span aria-hidden="true">{{ ouvert ? '↑' : '↓' }}</span>
+            </button>
+        </div>
+    </article>
 </template>
 
 <script>
+import {defilerVers} from "../../design/animations"
+
 export default {
     name: 'BlocActivity',
     props: {
-        activity: Object
+        activity: Object,
+        rang: {type: Number, default: 1},
+        accueil: {type: Boolean, default: false},
     },
     data: () => ({
-        reveal: false,
+        ouvert: false,
     }),
+    computed: {
+        ancre() {
+            return 'service-' + this.activity.id
+        },
+    },
+    mounted() {
+        // arrivée depuis l'accueil (/le-groupe#service-3) : la carte visée s'ouvre
+        if (!this.accueil && this.$route.hash === '#' + this.ancre) {
+            this.ouvert = true
+            this.$nextTick(() => defilerVers('#' + this.ancre))
+        }
+    },
 }
 </script>
-
-<style lang="scss" scoped>
-//.activity-row {
-//    flex-wrap: nowrap !important;
-//}
-
-.card-global{
-    max-width: 300px;
-    height: 340px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.sub-card{
-    max-width: 300px;
-    height: auto;
-}
-//
-//@media (max-width: 822px) {
-//    .activity-row {
-//        flex-direction: column !important;
-//    }
-//}
-</style>

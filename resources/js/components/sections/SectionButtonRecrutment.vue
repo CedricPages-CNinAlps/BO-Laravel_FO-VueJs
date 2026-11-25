@@ -1,7 +1,7 @@
 <template>
-    <router-link to="/nous-rejoindre" class="buttonRecrutment my-5" @click="$jump('recrutement')">
-        <v-btn color="#079e39" style="color: white !important;">Rejoindre l'équipe MO</v-btn>
-    </router-link>
+    <div class="actions actions--centre recrutement" v-revele>
+        <router-link to="/nous-rejoindre" class="bouton bouton--contour">Rejoindre l'équipe MO <span class="fleche" aria-hidden="true">→</span></router-link>
+    </div>
 </template>
 
 <script>
@@ -11,5 +11,5 @@ export default {
 </script>
 
 <style scoped>
-
+.recrutement { margin-top: var(--e-7); }
 </style>

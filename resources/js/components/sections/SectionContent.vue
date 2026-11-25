@@ -1,12 +1,10 @@
 <template>
-    <v-container class="section-content">
-        <BlocContent
-            v-for="content in activateContentsList.filter(content => content.header_onglets_id === idPage && content.position === position)"
-            :key="content.titre_h2"
-            :content="content.content"
-            :title="content.titre_h2"
-        />
-    </v-container>
+    <!-- Blocs de texte saisis dans le BO pour la page idPage, à la position donnée -->
+    <section v-if="blocs.length" class="section section--serree">
+        <div class="conteneur">
+            <BlocContent v-for="content in blocs" :key="content.id" :content="content.content" :title="content.titre_h2"/>
+        </div>
+    </section>
 </template>
 
 <script>
@@ -24,19 +22,10 @@ export default {
         contentsList() {
             return store.getters['content/contentsList']
         },
-        activateContentsList() {
-            return this.contentsList.filter(contents => {
-                if (contents.visibility === 'on') {
-                    return contents
-                }
-            })
-        }
+        blocs() {
+            return this.contentsList.filter(content =>
+                content.visibility === 'on' && content.header_onglets_id === this.idPage && content.position === this.position)
+        },
     }
 }
 </script>
-
-<style scoped>
-.section-content{
-    margin-bottom: 10px !important
-}
-</style>

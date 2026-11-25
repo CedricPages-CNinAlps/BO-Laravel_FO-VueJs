@@ -1,17 +1,16 @@
 <template>
     <div id="groupe">
-        <SectionJumbotron :idPage="idPage"/>
-        <BlocCounter/>
-<!--        <SectionCounter v-if="preprod === 'https://www.preprod.groupe-mo.fr'"/>-->
+        <SectionJumbotron :idPage="idPage" sur-titre="Qui sommes-nous"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionButtonRecrutment />
+        <BlocCounter/>
         <SectionTeam/>
         <SectionContent :idPage="idPage" position="center"/>
-        <SectionPillars style="background-color: #EEF1F1"/>
-        <SectionActivity  style="background-color: #EEF1F1"/>
+        <SectionPillars/>
+        <SectionActivity fond/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionAgency/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
+        <BlocAppel/>
     </div>
 </template>
 
@@ -23,21 +22,19 @@ import SectionAgency from "./sections/SectionAgency";
 import SectionContent from "./sections/SectionContent";
 import SectionPillars from "./sections/SectionPillars";
 import BlocCounter from "./subcomponents/BlocCounter";
-import SectionCounter from "./sections/SectionCounter";
-import SectionButtonRecrutment from "./sections/SectionButtonRecrutment";
+import BlocAppel from "./subcomponents/BlocAppel";
 
 export default {
     name: 'Groupe',
     components: {
-        SectionButtonRecrutment,
-        SectionCounter,
-        BlocCounter,
-        SectionPillars,
-        SectionContent,
-        SectionAgency,
-        SectionActivity,
-        SectionTeam,
         SectionJumbotron,
+        SectionTeam,
+        SectionActivity,
+        SectionAgency,
+        SectionContent,
+        SectionPillars,
+        BlocCounter,
+        BlocAppel,
     },
     data() {
         return {
@@ -57,6 +54,3 @@ export default {
     }
 }
 </script>
-
-<style lang="scss" scoped>
-</style>

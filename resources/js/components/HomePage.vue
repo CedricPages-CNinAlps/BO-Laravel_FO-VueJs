@@ -1,49 +1,51 @@
 <template>
     <div id="home">
-        <SectionJumbotron :idPage="idPage"/>
+        <HeroAccueil/>
+        <BandeauServices/>
+        <SectionActivity id="services"/>
         <SectionCategoriesProducts/>
-        <SectionAgency/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionSlider :limit="true" style="background-color: #EEF1F1"/>
-        <BlocCatalogue />
-        <SectionActivity/>
+        <BlocCounter compact/>
+        <SectionAgency/>
+        <SectionSlider :limit="true"/>
+        <BlocCatalogue/>
         <SectionContent :idPage="idPage" position="center"/>
-        <SectionSliderBrands :limit="true" style="background-color: #EEF1F1"/>
+        <SectionSliderBrands :limit="true"/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionArticles :limit="true"/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
-        <!--        <SectionBanner v-if="preprod === 'https://www.preprod.groupe-mo.fr'" style="background-color: #EEF1F1" />-->
+        <BlocAppel/>
     </div>
 </template>
 
 <script>
-import SectionSubTitle from "./sections/SectionSubTitle";
+import HeroAccueil from "./subcomponents/HeroAccueil";
+import BandeauServices from "./subcomponents/BandeauServices";
+import BlocCounter from "./subcomponents/BlocCounter";
+import BlocAppel from "./subcomponents/BlocAppel";
 import SectionAgency from "./sections/SectionAgency";
 import SectionArticles from "./sections/SectionArticles";
-import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionContent from "./sections/SectionContent";
 import SectionSlider from "./sections/SectionSlider";
 import SectionActivity from "./sections/SectionActivity";
 import SectionSliderBrands from "./sections/SectionSliderBrands";
-import BlocCategoriesHome from "./subcomponents/BlocCategoriesHome";
 import SectionCategoriesProducts from "./sections/SectionCategoriesProducts";
-import SectionBanner from "./sections/SectionBanner.vue";
 import BlocCatalogue from "./subcomponents/BlocCatalogue.vue";
 
 export default {
     name: 'Home',
     components: {
+        HeroAccueil,
+        BandeauServices,
+        BlocCounter,
+        BlocAppel,
         BlocCatalogue,
-        SectionBanner,
         SectionCategoriesProducts,
-        BlocCategoriesHome,
         SectionSliderBrands,
         SectionSlider,
         SectionContent,
-        SectionJumbotron,
         SectionArticles,
         SectionAgency,
-        SectionSubTitle,
         SectionActivity,
     },
     data() {
@@ -64,6 +66,3 @@ export default {
     }
 }
 </script>
-
-<style lang="scss" scoped>
-</style>

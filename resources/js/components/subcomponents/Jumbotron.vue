@@ -1,127 +1,42 @@
 <template>
-    <div class="jumbotron-style">
-        <v-row dense elevation="8">
-            <v-col>
-                <v-img :src="img" :alt="alt" class="img text-white align-end"
-                       gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.5)" cover>
-                    <v-container class="contentJumbotron">
-                        <h1 v-safe-html="title"></h1>
-                        <!--                                                <p class="content scroller" id="style" v-safe-html="content"></p>-->
-                        <!--                                                <p class="content" v-safe-html="content"></p>-->
-                    </v-container>
-                </v-img>
-<!--                        <video v-if="preprod === 'https://www.preprod.groupe-mo.fr'" autoplay="true" loop="true"-->
-<!--                               height="280px" width="1920px" muted="" style="z-index: -1;">-->
-<!--                            <source src="https://www.pfeifergroup.com/uploads/tx_bh/pfeifer_imst_drohnenflug_2022.mp4"-->
-<!--                                    type="video/mp4">-->
-<!--                            Your browser does not support the video tag.-->
-<!--                        </video>-->
-<!--                        <v-container v-if="preprod === 'https://www.preprod.groupe-mo.fr'" class="contentJumbotronBis" style="z-index: 1; position: relative; top: -250px">-->
-<!--                            <h1 v-safe-html="title"></h1>-->
-<!--                        </v-container>-->
-            </v-col>
-        </v-row>
-    </div>
+    <!-- En-tête de page unique (remplace Jumbotron, JumbotronArticle, JumbotronBrand, JumbotronProduct, LightJumbotron).
+         Avec image : photo plein cadre assombrie ; sans image (court) : fond encre et halos aux couleurs du logo. -->
+    <section class="hero-page" :class="{'hero-page--court': !img}">
+        <!-- image décorative : le titre de la page est juste dessous -->
+        <div v-if="img" class="hero-page__image"><img :src="img" alt="" fetchpriority="high"></div>
+        <div class="conteneur">
+            <ol class="fil-ariane" v-revele>
+                <li><router-link to="/">Accueil</router-link></li>
+                <li v-if="parent"><router-link :to="parent.to">{{ parent.label }}</router-link></li>
+                <li aria-current="page">{{ ariane || texte }}</li>
+            </ol>
+            <div v-if="logo" class="hero-page__logo" v-revele="1"><img :src="logo" :alt="logoAlt || ''"></div>
+            <span v-if="surTitre" class="sur-titre" v-revele="1">{{ surTitre }}</span>
+            <h1 v-titre="title"></h1>
+            <div v-if="content && content !== 'NULL'" class="hero-page__chapeau" v-revele="3" v-safe-html="content"></div>
+            <div v-if="$slots.default" class="actions hero-page__actions" v-revele="4"><slot></slot></div>
+        </div>
+    </section>
 </template>
-
-
 
 <script>
 export default {
     name: 'Jumbotron',
-    data: () => ({
-        preprod: import.meta.env.MIX_APP_URL
-    }),
     props: {
-        img: String,
+        img: {type: String, default: null},
         alt: String,
         title: String,
         content: String,
+        surTitre: {type: String, default: null},
+        logo: {type: String, default: null},
+        logoAlt: String,
+        parent: {type: Object, default: null}, // {to, label} : page parente dans le fil d'Ariane
+        ariane: {type: String, default: null}, // libellé court du fil d'Ariane (sinon le titre)
+    },
+    computed: {
+        texte() {
+            return new DOMParser().parseFromString(this.title || '', 'text/html').body.textContent.trim()
+        },
     },
 }
 </script>
-
-<style lang="scss" scoped>
-.jumbotron-style {
-    background-size: cover;
-    background-position: top;
-    padding-bottom: 40px;
-    //height: 980px;
-    height: 280px;
-
-    .img {
-        //max-height: 450px;
-        max-height: 280px;
-    }
-
-    .contentJumbotron {
-        /*background-color: rgba(255, 255, 255, 0.6);
-        border-radius: 10px;*/
-        /* display: flex;
-        justify-content: flex-end;
-        margin-right: 60px;
-        padding: 10px;*/
-        //margin-bottom: 25px;
-        color: white;
-    }
-
-    .content {
-        padding-right: 10px;
-        padding-top: 20px;
-    }
-}
-
-@media (max-width: 1699px) {
-    .jumbotron-style {
-        height: 280px !important;
-        background-size: 100%;
-    }
-
-    .img {
-        height: 280px !important;
-    }
-}
-
-@media (max-width: 960px) {
-    .jumbotron-style {
-        height: 180px !important;
-        background-size: 100%;
-    }
-
-    .img {
-        height: 180px !important;
-    }
-}
-
-/*@media (max-width: 530px) {
-    .jumbotron-style {
-        height: 0 !important;
-        padding-bottom: 0 !important
-
-    }
-}*/
-/*
-    .scroller {
-        height: 100px;
-        overflow-y: auto;
-        scroll-behavior: auto;
-    }
-
-    #style::-webkit-scrollbar-track {
-        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
-        border-radius: 10px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar {
-        width: 3px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        background-color: white;
-    }
- */
-
-</style>

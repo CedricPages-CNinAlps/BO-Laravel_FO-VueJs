@@ -1,64 +1,30 @@
 <template>
-    <v-hover v-slot="{ isHovering: hover, props: hoverProps }">
-        <v-carousel v-bind="hoverProps" class="carousel" align="center" cycle interval="2500"
-                    elevation="8"
-                    hide-delimiters
-                    hide-delimiter-background
-                    :show-arrows="false">
-            <v-carousel-item class="carousel-items" v-for="product in products" :key="product.id">
-                <v-row itemscope
-                       itemtype="https://schema.org/Product"
-                       class="slider-row"
-                       style="align-content: center; align-items: center">
-                    <h3 itemprop="name" class="active transition-swing" v-safe-html="product.name"></h3>
-                    <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope>
-                        <meta itemprop="priceCurrency" content="EUR"/>
+    <!-- Rangée défilante (défilement natif aimanté + flèches) : accessible au clavier, au doigt et à la molette -->
+    <div class="rangee-defilante">
+        <ul ref="piste" class="piste" data-lenis-prevent-horizontal>
+            <li v-for="product in products" :key="product.id">
+                <router-link class="carte produit" :to="{name: 'produit', params: {urlProduct: product.urlProduct}}" v-incline
+                             itemscope itemtype="https://schema.org/Product">
+                    <div class="carte__media carte__media--logo">
+                        <img itemprop="image" :src="product.src" :alt="product.alt || ''" loading="lazy">
                     </div>
-                    <v-rating v-show="product.rating !== null" align="center" class="rating" :model-value="product.rating"
-                              active-color="#FFD51A"
-                              color="#FFD51A" density="compact"
-                              half-increments readonly size="20"></v-rating>
-                    <v-col class="slider-image">
-                        <v-img itemprop="image" :src="product.src" :alt="product.alt"
-                               max-height="280"
-                               align="center"/>
-                    </v-col>
-                    <v-col itemprop="brand" itemscope itemtype="https://schema.org/Brand"
-                           class="slider-content" align="center">
-                        <span itemprop="name" hidden>{{ product.brand }}</span>
-                        <v-img
-                            itemprop="logo"
-                            class="slider-image"
-                            v-for="brand in brandsList.filter(brand => brand.name === product.brand)"
-                            :key="brand.id"
-                            center max-height="100" :src="brand.src"
-                            :alt="'Logo marque ' + brand.alt"></v-img>
-                    </v-col>
-                </v-row>
-                <v-fade-transition>
-                    <!--                    <router-link-->
-                    <!--                        itemprop="potentialAction"-->
-                    <!--                        @click="$scrollToTop"-->
-                    <router-link
-                        itemprop="potentialAction"
-                        class="detail"
-                        :to="{
-                                name: 'produit',
-                                params: {urlProduct: product.urlProduct}
-                            }"
-                    >
-                        <v-overlay
-                            v-if="hover"
-                            contained :model-value="true" persistent class="align-center justify-center"
-                            scrim="#036358" opacity="0.46"
-                        >
-                            <v-btn itemprop="url" color="#079e39">Voir plus</v-btn>
-                        </v-overlay>
-                    </router-link>
-                </v-fade-transition>
-            </v-carousel-item>
-        </v-carousel>
-    </v-hover>
+                    <div class="carte__corps">
+                        <img v-if="logo(product)" class="produit__marque" :src="logo(product).src" :alt="'Logo marque ' + logo(product).alt" loading="lazy">
+                        <span v-else class="badge">{{ product.brand }}</span>
+                        <span itemprop="brand" hidden>{{ product.brand }}</span>
+                        <h3 itemprop="name" v-safe-html="product.name"></h3>
+                        <v-rating v-if="product.rating !== null" :model-value="product.rating" active-color="var(--jaune)" color="var(--jaune)"
+                                  density="compact" half-increments readonly size="18" aria-hidden="true"></v-rating>
+                    </div>
+                    <div class="carte__pied"><span class="lien-fleche">Voir le produit →</span></div>
+                </router-link>
+            </li>
+        </ul>
+        <div class="fleches">
+            <button type="button" class="fleche-nav" aria-label="Produits précédents" @click="defiler(-1)">←</button>
+            <button type="button" class="fleche-nav" aria-label="Produits suivants" @click="defiler(1)">→</button>
+        </div>
+    </div>
 </template>
 
 <script>
@@ -69,104 +35,30 @@ export default {
     props: {
         products: Array,
     },
-    data: () => ({
-        overlay: false,
-    }),
     computed: {
         brandsList() {
             return store.getters['content/brandsList']
         },
-    }
+    },
+    methods: {
+        logo(product) {
+            return this.brandsList.find(brand => brand.name === product.brand && brand.src)
+        },
+        defiler(sens) {
+            const piste = this.$refs.piste
+            piste.scrollBy({left: sens * piste.clientWidth * .8, behavior: 'smooth'})
+        },
+    },
 }
 </script>
 
-<style lang="scss" scoped>
-.slider {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-content: center;
-    height: 360px !important;
-}
-
-@media (max-width: 530px) {
-    .slider {
-        height: 500px !important;
-        width: auto;
-    }
-}
-
-.carousel {
-    margin-top: 20px;
-    margin-bottom: 20px;
-    //height: 300px !important;
-    width: auto;
-
-    .carousel-items {
-        width: 1000px !important;
-    }
-
-    .slider-content,
-    .slider-image {
-        width: 50% !important;
-    }
-
-    @media (max-width: 1270px) {
-        .carousel-items {
-            width: 800px !important;
-        }
-    }
-
-    @media (max-width: 970px) {
-        .carousel-items {
-            width: 700px !important;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .display-2 {
-            font-size: 1.5rem !important;
-            line-height: 1.562rem !important;
-        }
-
-        .display-1 {
-            font-size: 1.5rem !important;
-            line-height: 1.5rem !important;
-        }
-
-        .title-slider {
-            padding-top: 20px;
-        }
-
-        .carousel-items {
-            width: 500px !important;
-        }
-
-    }
-
-    @media (max-width: 530px) {
-        .carousel-items {
-            width: 100% !important;
-
-            h3 {
-                width: 350px !important;
-            }
-        }
-
-        .slider-row {
-            flex-direction: column;
-            justify-content: center;
-            width: 400px !important;
-        }
-
-        .slider-image {
-            width: 50% !important;
-        }
-    }
-
-}
+<style scoped>
+.piste { display: grid; grid-auto-flow: column; grid-auto-columns: min(300px, 80%); gap: var(--e-5); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: var(--e-2) 2px var(--e-5); margin: 0; list-style: none; scrollbar-width: thin; }
+.piste > li { scroll-snap-align: start; }
+.produit .carte__media { aspect-ratio: 1; }
+.produit__marque { height: 36px; width: auto; max-width: 120px; object-fit: contain; }
+.produit h3 { font-size: 1.05rem; }
+.fleches { display: flex; justify-content: flex-end; gap: var(--e-2); margin-top: var(--e-3); }
+.fleche-nav { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--encre); background: transparent; color: var(--encre); font-size: 1.2rem; cursor: pointer; transition: background-color var(--d-rapide), color var(--d-rapide), transform var(--d-moyen) var(--courbe-sortie); }
+.fleche-nav:hover { background: var(--encre); color: var(--blanc); transform: scale(1.06); }
 </style>
-
-
-<!--                            <div itemprop="award" v-show="product.price !== null">A partir de {{ product.price }} €</div>-->
-<!--                            <v-rating v-show="product.rating !== null" :value="product.rating" color="#FED332" background-color="#F04923" dense half-increments readonly size="30"></v-rating>-->

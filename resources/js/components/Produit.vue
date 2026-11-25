@@ -1,332 +1,163 @@
 <template>
-    <div class="product-pages" itemscope itemtype="https://schema.org/Product">
-        <JumbotronProduct id="title-product" :productName="selectProduct[0].name"
-                          :productBrand="selectProduct[0].brand"/>
-        <v-container class="mx-auto productID" max-width="1200">
-            <span itemprop="name" hidden>{{ selectProduct[0].name }}</span>
-            <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope>
+    <!-- Fiche produit unique : /nos-produits/:urlProduct et /nos-marques/:urlBrand/:urlProduct (retour vers la marque) -->
+    <div v-if="produit" class="product-pages" itemscope itemtype="https://schema.org/Product">
+        <Jumbotron :title="produit.name" :sur-titre="produit.brand" :ariane="produit.name" :parent="parent"/>
+
+        <section class="section">
+            <span itemprop="name" hidden>{{ produit.name }}</span>
+            <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope hidden>
                 <meta itemprop="priceCurrency" content="EUR"/>
             </div>
-            <div class="text-center" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
-                <span itemprop="name" hidden>Marque : {{ selectProduct[0].brand }}</span>
-                <router-link
-                    v-for="brand in brandsList.filter(brand => brand.name === selectProduct[0].brand)"
-                    :key="brand.id"
-                    @click="$scrollToTop"
-                    class="detail btn-brand"
-                    :to="'/nos-marques/'+brand.urlBrand"
-                    itemprop="potentialAction"
-                >
-                    <span itemprop="url">
-                    <v-img
-                        itemprop="logo"
-                        v-if="brand.name === selectProduct[0].brand && brand.src !== null"
-                        center width="150" height="100" :src="brand.src"
-                        :alt="'Logo marque ' + brand.alt"></v-img>
-                        <span v-else-if="brand.name === selectProduct[0].brand"
-                              v-safe-html="'Marque '+selectProduct[0].brand"></span>
-                    </span>
-                </router-link>
-            </div>
-            <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center"
-                      :model-value="selectProduct[0].rating" active-color="#FFD51A"
-                      color="#FFD51A" density="compact"
-                      half-increments readonly size="30"></v-rating>
+            <div class="conteneur fiche">
 
-            <!--                        <v-rating v-show="selectProduct[0].rating !== null" itemprop="review" align="center" :value="selectProduct[0].rating" color="#FED332"-->
-            <!--                                  background-color="#F04923" dense-->
-            <!--                                  half-increments readonly size="30"></v-rating>-->
-            <!--            <router-link @click="$scrollToTop" class="detail" to="/nos-produits">-->
-            <!--                <v-btn class="white&#45;&#45;text" color="#079e39">Retour au catalogue</v-btn>-->
-            <!--            </router-link>-->
+                <div class="galerie" v-revele>
+                    <div class="galerie__principale">
+                        <Transition name="fondu" mode="out-in">
+                            <img :key="image.src" :src="image.src" :alt="image.alt || produit.name" itemprop="image">
+                        </Transition>
+                    </div>
+                    <div v-if="images.length > 1" class="galerie__vignettes" role="tablist" aria-label="Images du produit">
+                        <button v-for="(item, i) in images" :key="i" type="button" role="tab" :aria-selected="String(i === choisie)"
+                                :aria-label="'Image ' + (i + 1)" @click="choisie = i">
+                            <img :src="item.src" alt="" loading="lazy">
+                        </button>
+                    </div>
+                    <p class="texte-2 mention"><sup>*</sup> Images non contractuelles</p>
+                </div>
 
-            <v-row no-gutters>
-                <v-col cols="12" sm="6" class="my-4" style="width: 650px">
-                    <v-carousel
-                        class="sliderImg"
-                        cycle
-                        hide-delimiters
-                        hide-delimiter-background
-                        :show-arrows="false"
-                        interval="2000"
-                    >
-                        <div v-for="(item,i) in items"
-                             :key="i"
-                        >
-                            <v-carousel-item
-                                class="product-image-slide"
-                                itemprop="image"
-                                v-if="item.src !== null"
-                                :src="item.src"
-                                :alt="item.alt"
-                                style="display: flex !important; flex-wrap: wrap !important; align-content: center !important"
-                            ></v-carousel-item>
-                        </div>
-                    </v-carousel>
-                    <v-row align="center" class="ma-6 miniatures">
-                        <div v-for="(item,i) in items"
-                             :key="i"
-                             v-show="item.src !== null"
-                             style="width: 140px"
-                        >
-                            <v-img itemprop="image" height="110" width="90"
-                                   :src="item.src"
-                                   :alt="item.alt"></v-img>
-                        </div>
-                    </v-row>
-                    <p style="font-size: small !important; text-align: center !important;"><i><sup>*</sup> Images non
-                        contractuelles</i></p>
-                </v-col>
-
-                <v-col cols="12" sm="6">
-                    <v-card-text>
-                        <v-card-title class="separtingTitle">Informations générales</v-card-title>
-
-                        <!--                        <v-row align="center" class="my-4">-->
-                        <!--                            <p class="grey&#45;&#45;text mx-4">-->
-                        <!--                                <span itemprop="review" v-show="selectProduct[0].rating !== null">Note de notre clientèle : {{ selectProduct[0].rating }} / 5</span>-->
-                        <!--                            </p>-->
-                        <!--                        </v-row>-->
-
-                        <span itemprop="description" v-show="selectProduct[0].description !== null">
-                            <p class="my-4" v-safe-html="selectProduct[0].description"></p>
-                        </span>
-
-                        <div v-show="selectProduct[0].certification !== null">
-                            <v-card-title class="separtingTitle"> Certifications, normes et
-                                agréments
-                            </v-card-title>
-                            <p v-safe-html="selectProduct[0].certification"></p>
-                        </div>
-                        <!--                        <h4 class="my-3"><span itemprop="award" v-show="selectProduct[0].price !== null">A partir de {{ selectProduct[0].price }} €ht</span></h4>-->
-
-                        <div v-show="selectProduct[0].pdf !== null"
-                             style="display: flex;justify-content: center; margin-top: 20px">
-                            <v-btn color="#079e39" rounded variant="text" size="large">
-                            <span itemprop="potentialAction">
-                                <a :href="selectProduct[0].pdf" target="_blank"
-                                   style="color:#079e39 !important; text-decoration: none">
-<!--                                   :download="'Produit_Groupe-MO_'+selectProduct[0].brand+'_'+selectProduct[0].name+'.pdf'">-->
-                                    <v-icon
-                                        color="#079e39"
-                                        class="pr-5"
-                                        size="36"
-                                    >mdi-file-document</v-icon>
-                                    Fiche fournisseur</a>
-                            </span>
-                                <!--                                mdi-file-document-->
-                            </v-btn>
-                        </div>
-
-                    </v-card-text>
-
-                    <v-card-actions class="button-contact" style="width: auto;" itemscrope
-                                    itemtype="https://schema.org/ContactPoint">
-                        <router-link class="detail" :to="{
-                    name: 'contact',
-                    state: {
-                        serv: 'Commercial',
-                        obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
-                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click="$scrollToTop" itemprop="potentialAction">
-                            <v-btn class="btn-contact" color="#079e39"
-                                   elevation="2" size="large" variant="outlined" rounded
-                                   itemprop="url"
-                            >Demande de devis
-                            </v-btn>
-                        </router-link>
-                    </v-card-actions>
-                </v-col>
-            </v-row>
-
-            <div v-show="selectProduct[0].detail !== null">
-                <v-divider class="mx-4"></v-divider>
-
-                <v-card-text>
-                    <v-card-title class="separtingTitle">Informations complémentaires</v-card-title>
-                    <span itemprop="disambiguatingDescription"><p
-                        class="my-4" v-safe-html="selectProduct[0].detail"></p></span>
-                </v-card-text>
-
-                <v-card-actions class="button-contact" style="width: auto;" itemscrope
-                                itemtype="https://schema.org/ContactPoint">
-                    <router-link class="detail" :to="{
-                    name: 'contact',
-                    state: {
-                        serv: 'Commercial',
-                        obj: ['Demande de devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '.'],
-                        msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + selectProduct[0].name + ' de la marque ' + selectProduct[0].brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click="$scrollToTop" itemprop="potentialAction">
-                        <v-btn class="btn-contact" color="#079e39"
-                               elevation="2" size="large" variant="outlined" rounded
-                               itemprop="url"
-                        >Demande de devis
-                        </v-btn>
+                <div class="infos" v-revele="1">
+                    <router-link v-if="marque" class="infos__marque" :to="'/nos-marques/' + marque.urlBrand" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+                        <img v-if="marque.src" itemprop="logo" :src="marque.src" :alt="'Logo marque ' + marque.alt">
+                        <span v-else class="badge" itemprop="name">Marque {{ produit.brand }}</span>
                     </router-link>
-                </v-card-actions>
-            </div>
+                    <v-rating v-if="produit.rating !== null" itemprop="review" :model-value="produit.rating" active-color="var(--jaune)" color="var(--jaune)"
+                              density="compact" half-increments readonly size="24"></v-rating>
 
-            <router-link @click="$scrollToTop" class="detail" to="/nos-produits">
-                <v-btn variant="text" rounded elevation="1" color="#079e39">Retour au catalogue</v-btn>
-            </router-link>
-        </v-container>
+                    <h2>Informations générales</h2>
+                    <div v-if="produit.description !== null" class="prose" itemprop="description" v-safe-html="produit.description"></div>
+
+                    <template v-if="produit.certification !== null">
+                        <h2>Certifications, normes et agréments</h2>
+                        <div class="prose" v-safe-html="produit.certification"></div>
+                    </template>
+
+                    <div class="actions">
+                        <router-link class="bouton" v-aimant :to="devis" itemprop="potentialAction">Demande de devis <span class="fleche" aria-hidden="true">→</span></router-link>
+                        <a v-if="produit.pdf !== null" class="bouton bouton--contour" :href="produit.pdf" target="_blank" rel="noopener" itemprop="potentialAction">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="iconeDocument"/></svg> Fiche fournisseur
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section v-if="produit.detail !== null" class="section section--fond">
+            <div class="conteneur">
+                <SectionSubTitle Title="Informations complémentaires"/>
+                <div class="prose" itemprop="disambiguatingDescription" v-revele v-safe-html="produit.detail"></div>
+                <div class="actions suite"><router-link class="bouton" :to="devis">Demande de devis <span class="fleche" aria-hidden="true">→</span></router-link></div>
+            </div>
+        </section>
+
+        <div class="conteneur retour"><router-link class="lien-fleche" :to="parent.to">← {{ parent.label }}</router-link></div>
     </div>
 </template>
 
 <script>
-import LightJumbotron from './subcomponents/LightJumbotron'
-import JumbotronProduct from './subcomponents/JumbotronProduct'
+import {mdiFileDocument} from '@mdi/js'
+import Jumbotron from './subcomponents/Jumbotron'
+import SectionSubTitle from './sections/SectionSubTitle'
 import store from "../stores/app";
-import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     name: 'Produit',
-    components: {JumbotronProduct, LightJumbotron},
-    data() {
-        return {
-            urlProduct: this.$attrs.urlProduct,
-            preprod: import.meta.env.MIX_APP_URL,
-            // product: this.product,
-        }
-    },
+    components: {Jumbotron, SectionSubTitle},
     props: {
-        serv: String,
-        obj: Array,
-        msg: String,
+        urlProduct: String,
+        urlBrand: {type: String, default: null}, // présent quand on vient d'une marque
     },
-    created() {
-        this.items = [
-            {
-                src: this.selectProduct[0].src,
-                alt: this.selectProduct[0].alt,
-            },
-            {
-                src: this.selectProduct[0].src1,
-                alt: this.selectProduct[0].alt1,
-            },
-            {
-                src: this.selectProduct[0].src2,
-                alt: this.selectProduct[0].alt2,
-            },
-            {
-                src: this.selectProduct[0].src3,
-                alt: this.selectProduct[0].alt3,
-            },
-            {
-                src: this.selectProduct[0].src4,
-                alt: this.selectProduct[0].alt4,
-            },
-        ]
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
-        } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
-        }
-        // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000,  Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
-        window.scrollTo(0, document.getElementById('#title-product'))
-        this.$goTop()
-    },
-    beforeUpdate() {
-        // this.product = this.$route.params.product
-        this.items = [
-            {
-                src: this.selectProduct[0].src,
-                alt: this.selectProduct[0].alt,
-            },
-            {
-                src: this.selectProduct[0].src1,
-                alt: this.selectProduct[0].alt1,
-            },
-            {
-                src: this.selectProduct[0].src2,
-                alt: this.selectProduct[0].alt2,
-            },
-            {
-                src: this.selectProduct[0].src3,
-                alt: this.selectProduct[0].alt3,
-            },
-            {
-                src: this.selectProduct[0].src4,
-                alt: this.selectProduct[0].alt4,
-            },
-        ]
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
-        } else {
-            document.title = 'Preprod Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand
-        }
-        // document.title = 'Groupe MO - ' + this.selectProduct[0].name + 'de la marque ' + this.selectProduct[0].brand        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ' de la marque ' + this.selectProduct[0].brand + ' ,description : ' + this.selectProduct[0].description.replace(/<[^>]*>?/gm, ''))
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + this.selectProduct[0].name + ', Produit nom ' + this.selectProduct[0].name + ', marque ' + this.selectProduct[0].brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + this.selectProduct[0].name + ' commercialisée à l\'agence CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée à l\'agence DMO, Produit ' + this.selectProduct[0].name + ' commercialisée par le Groupe MO,  Produit nom ' + this.selectProduct[0].name + ' agence CMO,  Produit nom ' + this.selectProduct[0].name + ' agence DMO,  Produit ' + this.selectProduct[0].name + ' commercialisée CMO,  Produit ' + this.selectProduct[0].name + ' commercialisée DMO,  Produit ' + this.selectProduct[0].name + ' Groupe MO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' agence DMO Chambéry 73000, Produit ' + this.selectProduct[0].name + ' CMO Saint-Egrève 38120,  Produit ' + this.selectProduct[0].name + ' DMO Chambéry 73000')
-        window.scrollTo(0, document.getElementById('#title-product'))
-        this.$goTop()
-    },
+    data: () => ({
+        choisie: 0,
+        iconeDocument: mdiFileDocument,
+        preprod: import.meta.env.MIX_APP_URL,
+    }),
     computed: {
         productsList() {
             return store.getters['content/productsList']
         },
-        selectProduct() {
-            return this.productsList.filter(product => this.urlProduct === product.urlProduct)
-        },
         brandsList() {
             return store.getters['content/brandsList']
         },
-    }
+        produit() {
+            return this.productsList.find(product => product.urlProduct === this.urlProduct)
+        },
+        marque() {
+            return this.brandsList.find(brand => brand.name === this.produit?.brand)
+        },
+        images() {
+            const p = this.produit
+            return ['', '1', '2', '3', '4'].map(n => ({src: p['src' + n], alt: p['alt' + n]})).filter(item => item.src !== null && item.src !== undefined)
+        },
+        image() {
+            return this.images[this.choisie] ?? this.images[0] ?? {}
+        },
+        parent() {
+            return this.urlBrand
+                ? {to: '/nos-marques/' + this.urlBrand, label: 'Retour à la marque ' + this.produit.brand}
+                : {to: '/nos-produits', label: 'Retour au catalogue'}
+        },
+        devis() {
+            const p = this.produit
+            return {
+                name: 'contact',
+                state: {
+                    serv: 'Commercial',
+                    obj: ['Demande de devis pour le produit ' + p.name + ' de la marque ' + p.brand + '.'],
+                    msg: 'Bonjour, \n\nje souhaiterais avoir un devis pour le produit ' + p.name + ' de la marque ' + p.brand + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement',
+                },
+            }
+        },
+    },
+    methods: {
+        metas() {
+            const p = this.produit
+            if (!p) return
+            document.title = (this.preprod !== 'https://www.preprod.groupe-mo.fr' ? 'Groupe MO - ' : 'Preprod Groupe MO - ') + p.name + ' de la marque ' + p.brand
+            document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + p.name + ' de la marque ' + p.brand)
+            document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + p.name + ' de la marque ' + p.brand + ' ,description : ' + (p.description || '').replace(/<[^>]*>?/gm, ''))
+            document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + p.name + ', Produit nom ' + p.name + ', marque ' + p.brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + p.name + ' commercialisée à l\'agence CMO,  Produit ' + p.name + ' commercialisée à l\'agence DMO, Produit ' + p.name + ' commercialisée par le Groupe MO,  Produit nom ' + p.name + ' agence CMO,  Produit nom ' + p.name + ' agence DMO,  Produit ' + p.name + ' commercialisée CMO,  Produit ' + p.name + ' commercialisée DMO,  Produit ' + p.name + ' Groupe MO Saint-Egrève 38120,  Produit ' + p.name + ' agence CMO Saint-Egrève 38120,  Produit ' + p.name + ' agence DMO Chambéry 73000, Produit ' + p.name + ' CMO Saint-Egrève 38120,  Produit ' + p.name + ' DMO Chambéry 73000')
+        },
+    },
+    watch: {
+        urlProduct() {
+            this.choisie = 0
+            this.metas()
+        },
+    },
+    created() {
+        this.metas()
+    },
 }
 </script>
 
-<style lang="scss" scoped>
-.product-pages {
-    .title-product {
-        text-align: center !important;
-    }
-
-    .sliderImg {
-        display: flex;
-        justify-content: center;
-    }
-
-    .miniatures {
-        flex-wrap: nowrap;
-        justify-content: center
-    }
-
-    .button-contact {
-        justify-content: center;
-    }
-
-    .detail {
-        display: flex;
-        justify-content: center;
-        margin: 20px;
-    }
-
-    .separtingTitle {
-        justify-content: center;
-    }
-
-    .product-image-slide {
-        max-width: 500px !important;
-    }
-
-    @media (max-width: 680px) {
-        .miniatures {
-            display: none;
-        }
-    }
-
-    @media (max-width: 530px) {
-        .productID {
-            display: flex !important;
-            flex-direction: column !important;
-        }
-        .sliderImg {
-            justify-content: center;
-        }
-    }
-}
+<style scoped>
+.fiche { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-8); align-items: start; }
+.galerie { position: sticky; top: 100px; display: grid; gap: var(--e-4); }
+.galerie__principale { aspect-ratio: 1; display: grid; place-items: center; padding: var(--e-6); border-radius: var(--r-grand); background: var(--fond); }
+.galerie__principale img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.galerie__vignettes { display: flex; gap: var(--e-3); flex-wrap: wrap; }
+.galerie__vignettes button { width: 84px; height: 84px; padding: var(--e-2); border-radius: var(--r-petit); border: 2px solid transparent; background: var(--fond); cursor: pointer; transition: border-color var(--d-rapide), transform var(--d-moyen) var(--courbe-sortie); }
+.galerie__vignettes button:hover { transform: translateY(-2px); }
+.galerie__vignettes button[aria-selected="true"] { border-color: var(--vert); }
+.galerie__vignettes img { width: 100%; height: 100%; object-fit: contain; }
+.mention { font-size: var(--t-petit); }
+.infos { display: grid; gap: var(--e-5); }
+.infos__marque img { height: 64px; width: auto; max-width: 200px; object-fit: contain; }
+.v-application .infos h2 { font-size: var(--t-h3); margin-top: var(--e-3); }
+.suite { margin-top: var(--e-6); }
+.retour { padding-block: var(--e-6); }
+.fondu-enter-active, .fondu-leave-active { transition: opacity var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+.fondu-enter-from { opacity: 0; transform: scale(.96); }
+.fondu-leave-to { opacity: 0; }
+@media (max-width: 959px) { .fiche { grid-template-columns: 1fr; } .galerie { position: static; } }
 </style>

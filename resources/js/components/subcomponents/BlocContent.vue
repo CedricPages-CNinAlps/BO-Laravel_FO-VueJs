@@ -1,9 +1,8 @@
 <template>
-    <div class="BlocContent">
-        <!--        <h2 v-if="title !== null" class="content-title text-h2 active mb-1 py-2 transition-swing" v-safe-html="title"></h2>-->
-        <h2 class="pb-6" v-if="title !== null" v-safe-html="title"></h2>
-        <p class="text-justify" v-safe-html="content"></p>
-    </div>
+    <article class="bloc-contenu">
+        <div v-if="title" class="titre-section"><h2 v-titre="title"></h2></div>
+        <div class="prose prose--large" v-revele v-safe-html="content"></div>
+    </article>
 </template>
 
 <script>
@@ -16,5 +15,7 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
+.bloc-contenu + .bloc-contenu { margin-top: var(--section); }
+.bloc-contenu .titre-section { margin-bottom: var(--e-6); }
 </style>

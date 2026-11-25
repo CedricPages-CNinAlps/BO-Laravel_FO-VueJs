@@ -1,29 +1,13 @@
 <template>
-    <div class="CGV-Consommateurs">
-        <h2 style="text-align: center !important;">Conditions générales de ventes aux consommateurs non professionnels</h2>
-        <p style="text-align: center !important;">En vigueur au 1er janvier 2024</p>
-        <v-btn style="margin-top: 20px" download color="grey-lighten-4"
-            href="/cgv/CGV-consommateurs-non-professionnels.pdf">
-            <v-icon end color="#079e39">
-                mdi-download
-            </v-icon>
-            Télécharger
-        </v-btn>
-        <v-container>
-            <v-card class="my-6" v-for="(article, index) in cgu" :key="index" elevation="8">
-                <v-card-subtitle style="font-size: medium;"><strong>{{ article.subtitle }}</strong></v-card-subtitle>
-                <v-card-text v-safe-html="article.text" style="text-align: justify"/>
-            </v-card>
-        </v-container>
-    </div>
+    <PageLegale titre="Conditions générales de vente aux consommateurs non professionnels" date="1er janvier 2024" pdf="/cgv/CGV-consommateurs-non-professionnels.pdf" :articles="cgu"/>
 </template>
 
 <script>
-import LightJumbotron from "./subcomponents/LightJumbotron";
+import PageLegale from "./subcomponents/PageLegale";
 
 export default {
     name: "ConditionsGeneralesVentesAuxConsommateurs",
-    components: {LightJumbotron},
+    components: {PageLegale},
     created() {
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - CGV aux Consommateurs'
@@ -195,12 +179,3 @@ export default {
     }),
 }
 </script>
-
-<style lang="scss" scoped>
-.CGV-Consommateurs {
-    padding-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-</style>

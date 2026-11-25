@@ -1,22 +1,13 @@
 <template>
-    <div class="CGU">
-        <h2 style="text-align: center !important;">Conditions générales d'utilisation</h2>
-        <p style="text-align: center !important;">En vigueur au 01/03/2022</p>
-        <v-container>
-            <v-card class="my-6" v-for="(article, index) in cgu" :key="index" elevation="8">
-                <v-card-subtitle style="font-size: medium;"><strong>{{ article.subtitle }}</strong></v-card-subtitle>
-                <v-card-text v-safe-html="article.text" style="text-align: justify"/>
-            </v-card>
-        </v-container>
-    </div>
+    <PageLegale titre="Conditions générales d'utilisation" date="01/03/2022" :articles="cgu"/>
 </template>
 
 <script>
-import LightJumbotron from "./subcomponents/LightJumbotron";
+import PageLegale from "./subcomponents/PageLegale";
 
 export default {
     name: "ConditionsGeneralesUtilisation",
-    components: {LightJumbotron},
+    components: {PageLegale},
     created() {
         if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
             document.title = 'Groupe MO - CGU'
@@ -166,9 +157,3 @@ export default {
     }),
 }
 </script>
-
-<style lang="scss" scoped>
-.CGU {
-    padding-bottom: 40px;
-}
-</style>

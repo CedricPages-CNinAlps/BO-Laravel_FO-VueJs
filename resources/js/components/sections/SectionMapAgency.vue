@@ -1,14 +1,13 @@
 <template>
-    <div>
-        <SectionSubTitle Title="UN ANCRAGE LOCAL POUR UN SERVICE DURABLE"/>
-        <v-container class="section-map-agency">
-            <p style="text-align: center; margin-bottom: 16px !important;"><i>Nos magasins et les chantiers soutenus pas nos équipes</i></p>
-            <BlocMap
-                :agencies="agencesList"
-                :chantiers="chantiersList"
-            />
-        </v-container>
-    </div>
+    <section class="section section--fond">
+        <div class="conteneur">
+            <SectionSubTitle Title="Un ancrage local pour un service durable" sur-titre="Sur le terrain"
+                             chapeau="Nos magasins et les chantiers soutenus par nos équipes."/>
+            <div v-revele>
+                <BlocMap :agencies="agencesList" :chantiers="chantiersList"/>
+            </div>
+        </div>
+    </section>
 </template>
 
 <script>
@@ -18,7 +17,7 @@ import SectionSubTitle from "./SectionSubTitle";
 
 export default {
     name: "SectionMapAgency",
-    components: {BlocMap,SectionSubTitle},
+    components: {BlocMap, SectionSubTitle},
     computed: {
         agencesList() {
             return store.getters['content/agencesList']
@@ -29,6 +28,3 @@ export default {
     },
 }
 </script>
-
-<style scoped>
-</style>

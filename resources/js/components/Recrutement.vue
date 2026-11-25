@@ -1,19 +1,12 @@
 <template>
 <!--    <div id="recrutment" v-if="preprod === 'https://www.preprod.groupe-mo.fr'">-->
     <div id="recrutment">
-        <SectionJumbotron :idPage="idPage" id="recrutement"/>
+        <SectionJumbotron :idPage="idPage" id="recrutement" sur-titre="Nous rejoindre">
+            <router-link class="bouton" v-aimant :to="{name: 'contact', state: {serv: 'Recrutement', subj: 'Candidature spontanée'}}">
+                Candidature spontanée <span class="fleche" aria-hidden="true">→</span>
+            </router-link>
+        </SectionJumbotron>
         <SectionContent :idPage="idPage" position="top"/>
-        <router-link class="buttonRecrutment" :to="{
-                    name: 'contact',
-                    state: {
-                        serv: 'Recrutement',
-                        subj: 'Candidature spontanée',
-                    },}" @click="$scrollToTop">
-            <v-btn
-                color="#079e39" style="color: white !important;">
-                Candidature spontanée
-            </v-btn>
-        </router-link>
         <SectionRecrutment/>
     </div>
 </template>

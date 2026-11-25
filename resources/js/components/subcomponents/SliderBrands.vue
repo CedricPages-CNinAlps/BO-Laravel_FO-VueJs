@@ -1,48 +1,14 @@
 <template>
-    <v-carousel hide-delimiters cycle height="150" interval="2000" itemscope :show-arrows="false"
-                itemtype="https://schema.org/Brand">
-        <template v-for="(item, index) in brands">
-            <v-carousel-item v-if="(index + 2) % columns === 2 || columns === 2" :key="index">
-                <v-row class="flex-nowrap" style="height:100%">
-                    <template v-for="(n,i) in columns" v-if="brands[index].src !== null">
-                        <template v-if="(+index + i) < brands.length && brands[+index + i].src">
-                            <v-col :key="i" align="center" justify="center">
-                                <v-sheet v-if="(+index + i) < brands.length && brands[+index + i].src"
-                                         height="100%"
-                                         class="blocMarqueHover">
-<!--                                    <router-link-->
-<!--                                        itemprop="potentialAction"-->
-<!--                                        @click="$scrollToTop"-->
-                                    <router-link
-                                        itemprop="potentialAction"
-                                        class="detail"
-                                        :to="{name: 'marque',params: {urlBrand: brands[+index + i].urlBrand}}">
-                                        <span itemprop="url">
-                                            <v-img
-                                                itemprop="logo"
-                                                align="center"
-                                                justify="center"
-                                                height="120"
-                                                width="120"
-                                                :src="brands[+index + i].src"
-                                                :alt="brands[+index + i].alt"
-                                            >
-                                                                            <v-btn class="bouton"
-                                                                                size="small" color="#079e39" style="color: white">Voir plus</v-btn>
-                                            </v-img></span>
-                                        <v-row class="fill-height"
-                                               align="center"
-                                               justify="center">
-                                        </v-row>
-                                    </router-link>
-                                </v-sheet>
-                            </v-col>
-                        </template>
-                    </template>
-                </v-row>
-            </v-carousel-item>
-        </template>
-    </v-carousel>
+    <div class="defilant marques" :style="{'--duree': Math.max(brands.length * 2.5, 20) + 's'}" v-revele itemscope itemtype="https://schema.org/Brand">
+        <ul v-for="n in 2" :key="n" class="defilant__piste" :aria-hidden="n === 2 ? 'true' : undefined">
+            <li v-for="brand in brands" :key="brand.id">
+                <router-link :to="{name: 'marque', params: {urlBrand: brand.urlBrand}}" :tabindex="n === 2 ? -1 : undefined"
+                             :title="brand.name" itemprop="url">
+                    <img class="logo-marque" itemprop="logo" :src="brand.src" :alt="n === 2 ? '' : brand.alt">
+                </router-link>
+            </li>
+        </ul>
+    </div>
 </template>
 
 <script>
@@ -51,43 +17,12 @@ export default {
     props: {
         brands: Array,
     },
-    computed: {
-        columns() {
-            if (this.$vuetify.display.xl) {
-                return 8;
-            }
-            if (this.$vuetify.display.lg) {
-                return 6;
-            }
-            if (this.$vuetify.display.md) {
-                return 4;
-            }
-            if (this.$vuetify.display.sm) {
-                return 3;
-            }
-            return 2;
-        },
-    },
 }
 </script>
 
-<style lang="scss" scoped>
-.blocMarqueHover {
-    background-color: unset !important;
-
-    .bouton {
-        visibility : hidden;
-    }
-}
-
-.blocMarqueHover:hover {
-    background-color: #00a12c2a !important;
-    border-radius: 5%;
-    max-height: 140px;
-    max-width: 160px;
-
-    .bouton {
-        visibility : visible;
-    }
-}
+<style scoped>
+/* vitesse proportionnelle au nombre de logos : ~2,5 s par logo */
+.defilant__piste { list-style: none; margin: 0; padding-left: 0; }
+.logo-marque { height: 64px; width: 150px; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter var(--d-moyen), opacity var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+a:hover .logo-marque, a:focus-visible .logo-marque { filter: none; opacity: 1; transform: scale(1.08); }
 </style>

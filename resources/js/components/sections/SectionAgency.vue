@@ -1,19 +1,14 @@
 <template>
-    <div class="section-agencies" itemscope itemtype="https://schema.org/Organization" v-if="agencesList.length !== 0">
-        <SectionSubTitle v-if="pathname !== '/le-groupe' && agencesList.length > 1" :Title='agencesList.length + " AGENCES EN RHÔNE-ALPES"'/>
-        <SectionSubTitle v-else-if="pathname !== '/le-groupe' && agencesList.length === 1" :Title='agencesList.length + " AGENCE EN RHÔNE-ALPES"'/>
-        <v-container itemprop="branchOf" class="section-agency">
-            <BlocAgence
-                v-for="agence in agencesList"
-                :key="agence.id"
-                :agencyName="agence.name"
-                :agencyLocalisation="agence.localisation"
-                :agencyImg="agence.logo"
-                :agencyAlt="agence.alt"
-            />
-        </v-container>
-        <SectionButtonRecrutment />
-    </div>
+    <!-- Agences en résumé (accueil, page du groupe) ; le détail est sur /agences -->
+    <section v-if="agencesList.length" class="section section--fond" itemscope itemtype="https://schema.org/Organization">
+        <div class="conteneur">
+            <SectionSubTitle :Title="titre" sur-titre="Nos agences"/>
+            <div class="grille grille--3" itemprop="branchOf" v-revele:decale>
+                <BlocAgence v-for="agence in agencesList" :key="agence.id" :agence="agence"/>
+            </div>
+            <SectionButtonRecrutment/>
+        </div>
+    </section>
 </template>
 
 <script>
@@ -28,24 +23,11 @@ export default {
     computed: {
         agencesList() {
             return store.getters['content/agencesList']
-        }
+        },
+        titre() {
+            const magasins = this.agencesList.filter(agence => agence.address !== '').length
+            return magasins > 1 ? `${magasins} magasins en Rhône-Alpes, une même équipe` : 'Notre magasin en Rhône-Alpes'
+        },
     },
-    data: () => ({
-        pathname: window.location.pathname
-    }),
 }
 </script>
-
-<style scoped>
-.section-agency {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-evenly;
-}
-/*@media (max-width: 1264px) {*/
-/*    .section-agency {*/
-/*        justify-content: space-around*/
-/*    }*/
-/*}*/
-</style>

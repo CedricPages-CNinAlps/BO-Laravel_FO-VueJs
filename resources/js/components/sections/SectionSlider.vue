@@ -1,37 +1,23 @@
 <template>
-    <div class="section-slider"
-         v-if="limit === true  && sliderProductsLimit !== null" >
-        <SectionSubTitle Title="Les offres du moment"/>
-        <v-container>
-<!--            <div v-if="limit === true">-->
-                <Slider class="slider" :products="sliderProductsLimit"/>
-<!--            </div>-->
-<!--            <div v-else>-->
-<!--                <Slider class="slider" :products="productsList"/>-->
-<!--            </div>-->
-<!--&lt;!&ndash;            <SliderProducts class="slider" :products="sliderProductsLimit"/>&ndash;&gt;-->
-        </v-container>
-    </div>
+    <!-- Offres du moment : produits visibles dont la priorité est sous la limite « products » du BO -->
+    <section v-if="limit && produits.length" class="section">
+        <div class="conteneur">
+            <SectionSubTitle Title="Les offres du moment" sur-titre="Sélectionnés pour vous"/>
+            <Slider :products="produits"/>
+        </div>
+    </section>
 </template>
 
 <script>
 import Slider from '../subcomponents/Slider'
-import LightJumbotron from '../subcomponents/LightJumbotron'
 import store from "../../stores/app"
 import SectionSubTitle from "./SectionSubTitle";
 
 export default {
     name: "SectionSlider",
-    components: {SectionSubTitle, Slider,LightJumbotron,},
-    data: () => ({
-        limitSlider: null,
-        pathname: window.location.pathname
-    }),
+    components: {SectionSubTitle, Slider},
     props: {
-        limit: {
-            type: Boolean,
-            default: false
-        }
+        limit: {type: Boolean, default: false},
     },
     computed: {
         productsList() {
@@ -40,26 +26,13 @@ export default {
         limitsList() {
             return store.getters['general/limitsList']
         },
-        limits() {
-            this.limitsList.filter(
-                elements => {
-                    elements.name === "products" && this.limit === true ? this.limitSlider = elements.limitvalue : null
-                }
-            )
-            return this.limitSlider
+        limite() {
+            return this.limitsList.find(limite => limite.name === "products")?.limitvalue ?? null
         },
-        sliderProductsLimit() {
-            return this.limits !== null ? this.productsList
-                .filter(product => {
-                    if (product.visibility === 'on') {
-                        return product.priority <= this.limits
-                    }
-                }) : null
+        produits() {
+            if (this.limite === null) return []
+            return this.productsList.filter(product => product.visibility === 'on' && product.priority <= this.limite)
         },
     },
 }
 </script>
-
-<style scoped>
-
-</style>

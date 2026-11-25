@@ -1,15 +1,16 @@
 <template>
-    <div v-if="activatePillarsList.length !== 0">
-        <SectionSubTitle Title="Les piliers du Groupe MO"/>
-        <v-container class="section-pillars">
-            <h3>Nous souhaitons accompagner les professionnels de la construction selon plusieurs piliers :</h3>
-            <BlocPillars
-                v-for="pillar in activatePillarsList"
-                :key="pillar.id"
-                :pillar="pillar"
-            />
-        </v-container>
-    </div>
+    <!-- Piliers (valeurs) : titre qui reste à l'écran à gauche, liste qui défile à droite -->
+    <section v-if="piliers.length" class="section">
+        <div class="conteneur valeurs">
+            <div class="valeurs__titre">
+                <SectionSubTitle Title="La conciergerie dont rêvent les bâtisseurs" sur-titre="Nos valeurs"
+                                 chapeau="Nous souhaitons accompagner les professionnels de la construction selon plusieurs piliers."/>
+            </div>
+            <div v-revele:decale>
+                <BlocPillars v-for="pillar in piliers" :key="pillar.id" :pillar="pillar"/>
+            </div>
+        </div>
+    </section>
 </template>
 
 <script>
@@ -24,22 +25,15 @@ export default {
         pillarsList() {
             return store.getters['content/pillarsList']
         },
-        activatePillarsList() {
-            return this.pillarsList.filter(pillars => {
-                if (pillars.visibility === 'on') {
-                    return pillars
-                }
-            })
-        }
+        piliers() {
+            return this.pillarsList.filter(pillar => pillar.visibility === 'on')
+        },
     },
 }
 </script>
 
 <style scoped>
-.section-pillars {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-around;
-}
+.valeurs { display: grid; grid-template-columns: 5fr 7fr; gap: var(--e-9); align-items: start; }
+.valeurs__titre { position: sticky; top: 120px; }
+@media (max-width: 959px) { .valeurs { grid-template-columns: 1fr; gap: 0; } .valeurs__titre { position: static; } }
 </style>

@@ -1,83 +1,43 @@
 <template>
-    <div class="section-post">
-        <div v-if="activateArticlesList.length !== 0">
-            <SectionSubTitle v-if="limit === true && numberOfArticles !== null"
-                             Title="Dernières actualités"/>
-            <SectionSubTitle v-else-if="pathname !== '/actualites'" Title="Notre actualité"/>
+    <!-- Actualités : les dernières sur l'accueil (limite « posts » du BO), toutes avec pagination sur /actualites -->
+    <section v-if="articlesActifs.length" class="section" :class="{'section--fond': limit}">
+        <div class="conteneur">
+            <div v-if="limit" class="entete-actus">
+                <SectionSubTitle Title="La vie du groupe" sur-titre="Dernières actualités"/>
+                <router-link class="lien-fleche" to="/actualites" v-revele>Toutes les actualités →</router-link>
+            </div>
+            <div v-else-if="nombrePages > 1" class="pagination">
+                <v-pagination v-model="page" :length="nombrePages" :total-visible="7"/>
+            </div>
+            <div class="grille grille--3" v-revele:decale :key="page">
+                <BlocArticle v-for="article in articlesAffiches" :key="article.id" :article="article"/>
+            </div>
+            <div v-if="!limit && nombrePages > 1" class="pagination">
+                <v-pagination v-model="page" :length="nombrePages" :total-visible="7"/>
+            </div>
         </div>
-        <v-container>
-            <div v-if="limit === true && numberOfArticles !== null" class="section-articles">
-                <BlocArticle
-                    v-for="article in numberOfArticles"
-                    :key="article.id"
-                    :article="article"
-                />
-            </div>
-            <div v-else>
-                <div class="text-center" v-show="numberOfPage !== 1">
-                    <v-pagination
-                        color="#079e39"
-                        v-model="page"
-                        :length="numberOfPage"
-                        :total-visible="7"
-                        prev-icon="mdi-menu-left"
-                        next-icon="mdi-menu-right"
-                    />
-                </div>
-                <div class="section-articles">
-                    <BlocArticle
-                        v-for="article in numberOfArticles"
-                        :key="article.id"
-                        :article="article"
-                    />
-                </div>
-                <div class="text-center" v-show="numberOfPage !== 1">
-                    <v-pagination
-                        color="#079e39"
-                        v-model="page"
-                        :length="numberOfPage"
-                        :total-visible="7"
-                        prev-icon="mdi-menu-left"
-                        next-icon="mdi-menu-right"
-                    />
-                </div>
-            </div>
-        </v-container>
-    </div>
+    </section>
 </template>
 
 <script>
 import store from "../../stores/app"
 import SectionSubTitle from "./SectionSubTitle";
 import BlocArticle from "../subcomponents/BlocArticle";
+import {defilerVers} from "../../design/animations";
 
 export default {
     name: "SectionArticles",
     components: {BlocArticle, SectionSubTitle},
     props: {
-        limit: {
-            type: Boolean,
-            default: false
-        }
+        limit: {type: Boolean, default: false},
     },
     data: () => ({
-        limitPosts: null,
-        pathname: window.location.pathname,
-        preprod: import.meta.env.MIX_APP_URL,
         page: 1,
-        numberPost: 6,
-        numberOfPage: 1,
+        parPage: 6,
     }),
     watch: {
-        page: function (newVal, oldVal) {
-            if (newVal !== oldVal) {
-                this.generateNumberPage()
-            }
-        },
-    },
-    methods: {
-        generateNumberPage() {
-            this.numberOfPage = Math.ceil(this.activateArticlesList.length / this.numberPost)
+        page() {
+            defilerVers(this.$el)
         },
     },
     computed: {
@@ -87,61 +47,27 @@ export default {
         limitsList() {
             return store.getters['general/limitsList']
         },
-        limits() {
-            this.limitsList.filter(
-                elements => {
-                    elements.name === "posts" && this.limit === true ? this.limitPosts = elements.limitvalue : null
-                }
-            )
-            return this.limitPosts
+        limite() {
+            return this.limit ? this.limitsList.find(limite => limite.name === "posts")?.limitvalue ?? null : null
         },
-        activateArticlesList() {
-            return this.articlesList.filter(posts => {
-                if (posts.visibility === 'on') {
-                    return posts
-                }
-            })
+        articlesActifs() {
+            return this.articlesList
+                .filter(article => article.visibility === 'on')
+                .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
         },
-        numberOfArticles() {
-            let valueOfLimit = this.limits
-            let startValue = (this.numberPost * this.page) - this.numberPost
-            let finalValue = (this.numberPost * this.page)
-            let selectArticle = this.activateArticlesList
-                .sort(function (a, b) {
-                return Date.parse(b.created_at) - Date.parse(a.created_at)
-            })
-            return valueOfLimit !== null ? selectArticle.slice(0, valueOfLimit) : selectArticle.slice(startValue, finalValue)
+        nombrePages() {
+            return Math.ceil(this.articlesActifs.length / this.parPage)
         },
-        // articlesListLimitedInTime() {
-        //     let now = Date.now()
-        //     let limit = this.limits * 2628002880
-        //     let dateArticle = []
-        //     let dateLessMonths = []
-        //     let selectArticle = []
-        //     this.articlesList.filter(
-        //         articles => {
-        //             dateArticle = Date.parse(articles.created_at)
-        //             dateLessMonths = now - limit
-        //             dateArticle >= dateLessMonths ? selectArticle.push(articles) : null
-        //         }
-        //     )
-        //     return selectArticle
-        // },
-    },
-    mounted() {
-        if (0 !== this.activateArticlesList.length) {
-            this.generateNumberPage()
-        }
+        articlesAffiches() {
+            if (this.limit) return this.articlesActifs.slice(0, this.limite ?? 3)
+            return this.articlesActifs.slice((this.page - 1) * this.parPage, this.page * this.parPage)
+        },
     },
 }
 </script>
 
 <style scoped>
-.section-articles {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-around;
-}
-
+.entete-actus { display: flex; justify-content: space-between; align-items: end; gap: var(--e-5); flex-wrap: wrap; margin-bottom: var(--e-8); }
+.entete-actus .titre-section { margin-bottom: 0; }
+.pagination { margin: var(--e-6) 0; }
 </style>

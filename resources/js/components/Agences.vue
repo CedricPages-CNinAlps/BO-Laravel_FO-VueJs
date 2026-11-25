@@ -1,11 +1,10 @@
 <template>
     <div id="agency">
-        <SectionJumbotron :idPage="idPage"/>
+        <SectionJumbotron :idPage="idPage" sur-titre="Nos agences"/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionAgencyDetail/>
-        <SectionButtonRecrutment />
         <SectionContent :idPage="idPage" position="center"/>
-        <SectionMapAgency  style="background-color: #EEF1F1"/>
+        <SectionMapAgency/>
         <SectionContent :idPage="idPage" position="bottom"/>
         <SectionContent :idPage="idPage" position="bottom-2"/>
     </div>
@@ -16,12 +15,10 @@ import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionMapAgency from "./sections/SectionMapAgency";
 import SectionAgencyDetail from "./sections/SectionAgencyDetail";
 import SectionContent from "./sections/SectionContent";
-import SectionButtonRecrutment from "./sections/SectionButtonRecrutment";
 
 export default {
     name: 'Agences',
     components: {
-        SectionButtonRecrutment,
         SectionContent,
         SectionAgencyDetail,
         SectionMapAgency, SectionJumbotron

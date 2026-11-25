@@ -1,6 +1,6 @@
 <template>
     <div id="actualite">
-        <SectionJumbotron :idPage="idPage"/>
+        <SectionJumbotron :idPage="idPage" sur-titre="Actualités"/>
         <SectionContent :idPage="idPage" position="top"/>
         <SectionArticles/>
         <SectionContent :idPage="idPage" position="center"/>

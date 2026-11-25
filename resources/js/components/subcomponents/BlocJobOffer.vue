@@ -1,279 +1,104 @@
 <template>
-    <v-card class="my-12 agency-bloc-detail" elevation="8">
-        <v-card-title class="name-agency-detail">
-            <h3 v-safe-html="job.title" style="text-align: center !important"></h3>
-        </v-card-title>
-        <v-card-text class="text-body-1 text-grey-darken-1 agency-detail">
-            <p style="font-size: small !important; text-align: center !important;"
-               v-safe-html="'Ref. ' + job.refoffer"></p>
-            <p style="font-size: small !important; font-weight: bold; text-align: center !important;"
-               v-safe-html="job.agency + ' - ' + job.localisation"></p>
-        </v-card-text>
-        <v-card-text class="text-body-1 text-grey-darken-1 agency-detail" style="font-size: medium !important;">
-            <p style="font-size: medium !important;"
-               v-safe-html="truncate(job.abstract, 400, '  ... En savoir plus')"></p>
-        </v-card-text>
-        <v-card-text class="text-body-1 text-grey-darken-1 agency-detail">
+    <article class="carte carte--survol offre">
+        <div class="carte__corps">
+            <div class="offre__badges">
+                <span class="badge badge--sombre" v-safe-html="job.agency"></span>
+                <span v-if="contrat" class="badge badge--vert" v-safe-html="contrat"></span>
+            </div>
+            <h3 v-safe-html="job.title"></h3>
+            <p class="offre__lieu"><span v-safe-html="job.localisation"></span> · <span v-safe-html="'Réf. ' + job.refoffer"></span></p>
+            <div class="carte__texte resume" v-safe-html="job.abstract"></div>
+        </div>
+        <div class="carte__pied">
+            <button type="button" class="bouton bouton--petit" @click="dialog = true">Voir l'offre</button>
+            <router-link class="bouton bouton--contour bouton--petit" :to="candidature">Candidater</router-link>
+        </div>
 
-            <p v-if="job.contract !== null && job.jobtype !== null"
-            style="font-size: small !important; font-weight: bold; text-align: center !important;"
-               v-safe-html="job.contract + ' - ' + job.jobtype"></p>
-
-            <p v-if="job.contract !== null && job.jobtype === null"
-               style="font-size: small !important; font-weight: bold; text-align: center !important;"
-               v-safe-html="job.contract"></p>
-
-            <p v-if="job.contract === null && job.jobtype !== null"
-               style="font-size: small !important; font-weight: bold; text-align: center !important;"
-               v-safe-html="job.jobtype"></p>
-
-            <p v-else v-safe-html=""></p>
-
-            <!--            <p v-if="job.contract !== null && job.salary !== null && job.jobtype !== null && job.workperiods === null"-->
-<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-safe-html="job.contract + ' - ' + job.salary + ' - ' + job.jobtype"></p>-->
-<!--            <p v-else-if="job.contract !== null && job.salary !== null && job.jobtype === null && job.workperiods === null"-->
-<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-safe-html="job.contract + ' - ' + job.salary"></p>-->
-<!--            <p v-else-if="job.contract !== null && job.salary !== null && job.jobtype === null && job.workperiods !== null"-->
-<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-safe-html="job.contract + ' - ' + job.salary + ' - ' + job.jobtype"></p>-->
-<!--            <p v-else-if="job.contract !== null && job.salary === null && job.jobtype === null && job.workperiods === null"-->
-<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-safe-html="job.contract"></p>-->
-<!--            <p v-else-->
-<!--                style="font-size: small !important; font-weight: bold; text-align: center !important;" v-safe-html="job.contract + ' - ' + job.salary + ' - ' + job.jobtype + ' - ' + job.workperiods"></p>-->
-
-
-        </v-card-text>
-        <v-card-actions class="button-contact" itemprop="contactPoint">
-            <v-row justify="center">
-                <v-dialog
-                    v-model="dialog"
-                    fullscreen
-                    :scrim="false"
-                    transition="dialog-bottom-transition"
-                >
-                    <template v-slot:activator="{ props }">
-                        <v-btn
-                            color="#079e39"
-                            v-bind="props"
-                            width="140"
-                        >
-                            En savoir plus
-                        </v-btn>
+        <v-dialog v-model="dialog" max-width="880" scrollable transition="dialog-bottom-transition">
+            <div class="offre-detail" data-lenis-prevent>
+                <header class="offre-detail__tete">
+                    <div>
+                        <span class="sur-titre" v-safe-html="'Réf. ' + job.refoffer"></span>
+                        <h2 v-safe-html="job.title"></h2>
+                    </div>
+                    <button type="button" class="fermer" aria-label="Fermer l'offre" @click="dialog = false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="iconeFermer"/></svg>
+                    </button>
+                </header>
+                <div class="offre-detail__corps">
+                    <div class="prose" v-safe-html="job.abstract"></div>
+                    <dl class="details">
+                        <template v-if="job.agency !== null"><dt>Entreprise</dt><dd v-safe-html="job.agency"></dd></template>
+                        <template v-if="job.localisation !== null"><dt>Localisation du poste</dt><dd v-safe-html="job.localisation"></dd></template>
+                        <template v-if="job.qualifications !== null"><dt>Qualifications</dt><dd v-safe-html="job.qualifications"></dd></template>
+                        <template v-if="job.salary !== null || job.workperiods !== null">
+                            <dt>{{ job.salary !== null && job.workperiods !== null ? 'Salaire et volume horaire' : job.salary !== null ? 'Salaire' : 'Volume horaire' }}</dt>
+                            <dd v-safe-html="[job.salary, job.workperiods].filter(v => v !== null).join(' - ')"></dd>
+                        </template>
+                        <template v-if="contrat"><dt>Type de contrat</dt><dd v-safe-html="contrat"></dd></template>
+                        <template v-if="job.advantage !== null"><dt>Avantages</dt><dd v-safe-html="job.advantage"></dd></template>
+                    </dl>
+                    <template v-if="job.description !== null">
+                        <h3>Description du poste</h3>
+                        <div class="prose" v-safe-html="job.description"></div>
                     </template>
-                    <v-card style="overflow:auto !important; max-height: 600px !important;">
-                        <v-toolbar
-                            color="#079e39"
-                        >
-                            <v-btn
-                                icon
-                                @click="dialog = false"
-                            >
-                                <v-icon>mdi-close</v-icon>
-                            </v-btn>
-                            <v-toolbar-title v-safe-html="job.title"></v-toolbar-title>
-                            <v-spacer></v-spacer>
-                            <v-toolbar-items style="align-items: center !important;">
-                                <v-btn
-                                    variant="text"
-                                    @click="dialog = false"
-                                >
-                                    Fermer
-                                </v-btn>
-                                <router-link class="detail" :to="{
-                                                    name: 'contact',
-                                                    state: {
-                                                        agenc: job.agency,
-                                                        serv: 'Recrutement',
-                                                        subj: 'Candidature à l\'offre ' + job.refoffer + ' - ' + job.title,
-                                                    },}" @click="$scrollToTop" itemprop="potentialAction">
-                                    <v-btn
-                                        variant="text"
-                                        @click="dialog = false"
-                                    >
-                                        Candidater
-                                    </v-btn>
-                                </router-link>
-                            </v-toolbar-items>
-                        </v-toolbar>
-                        <v-card-text>
-                            <br>
-                            <p v-safe-html="job.abstract"></p>
-                            <v-divider></v-divider>
-                            <h4>Détails du poste</h4>
-                            <v-card-text v-safe-html="'Ref. ' + job.refoffer"></v-card-text>
-                            <v-row no-gutters>
-                                <v-col
-                                    cols="12"
-                                    sm="6"
-                                >
-                                    <ul>
-                                        <span v-if="job.agency !== null">
-                                        <li><h5 style="margin-top: 20px">
-                                            Entreprise</h5>
-                                        </li>
-                                        <p v-if="job.agency !== 'Groupe MO'"
-                                           v-safe-html="job.agency"></p>
-                                        <p v-else v-safe-html="job.agency"></p>
-                                            </span>
-
-                                        <span v-if="job.localisation !== null">
-                                        <li><h5 style="margin-top: 20px">
-                                            Localisation
-                                            du
-                                            poste</h5></li>
-                                        <p v-safe-html="job.localisation"></p>
-                                        </span>
-
-                                        <span v-if="job.qualifications !== null">
-                                        <li><h5 style="margin-top: 20px">
-                                            Qualifications</h5></li>
-                                        <p v-safe-html="job.qualifications"></p>
-                                        </span>
-
-                                    </ul>
-                                </v-col>
-                                <v-col
-                                    cols="12"
-                                    sm="6"
-                                >
-                                    <ul>
-                                        <span v-if="job.salary !== null && job.workperiods !== null">
-                                            <li><h5 style="margin-top: 20px">
-                                            Salaire et volume horaire</h5>
-                                            </li>
-                                            <p v-safe-html="job.salary + ' - ' + job.workperiods"></p>
-                                        </span>
-                                        <span v-if="job.salary !== null && job.workperiods === null">
-                                            <li><h5 style="margin-top: 20px">
-                                            Salaire</h5>
-                                            </li>
-                                            <p v-safe-html="job.salary"></p>
-                                        </span>
-                                        <span v-if="job.salary === null && job.workperiods !== null">
-                                            <li><h5 style="margin-top: 20px">
-                                            Volume horaire</h5>
-                                            </li>
-                                            <p v-safe-html="job.workperiods"></p>
-                                        </span>
-
-                                        <span v-if="job.contract !== null">
-                                            <li><h5 style="margin-top: 20px">
-                                            Type de contrat</h5></li>
-                                            <p v-if="job.jobtype !== null" v-safe-html="job.contract + ' - ' + job.jobtype"></p>
-                                            <p v-else v-safe-html="job.contract"></p>
-                                        </span>
-
-                                        <span v-if="job.advantage !== null">
-                                            <li><h5 style="margin-top: 20px">
-                                            Avantages</h5>
-                                            </li>
-                                            <p v-safe-html="job.advantage"></p>
-                                        </span>
-                                    </ul>
-                                </v-col>
-                            </v-row>
-                            <v-divider></v-divider>
-                            <br><h4 v-if="job.description !== null">Description du poste</h4>
-                            <p
-                                v-safe-html="job.description"></p>
-                        </v-card-text>
-                        <v-card-actions>
-                            <v-spacer></v-spacer>
-                            <v-btn
-                                color="#079e39"
-                                variant="text"
-                                @click="dialog = false"
-                            >
-                                Fermer
-                            </v-btn>
-                            <router-link class="detail" :to="{
-                                                            name: 'contact',
-                                                            state: {
-                                                                agenc: job.agency,
-                                                                serv: 'Recrutement',
-                                                                subj: 'Candidature à l\'offre ' + job.refoffer + ' - ' + job.title,
-                                                            },}" @click="$scrollToTop"
-                                         itemprop="potentialAction">
-                                <v-btn
-                                    color="#079e39"
-                                    variant="text"
-                                    @click="dialog = false"
-                                >
-                                    Candidater
-                                </v-btn>
-                            </router-link>
-                        </v-card-actions>
-                    </v-card>
-                </v-dialog>
-            </v-row>
-        </v-card-actions>
-    </v-card>
+                </div>
+                <footer class="offre-detail__pied">
+                    <button type="button" class="bouton bouton--contour bouton--petit" @click="dialog = false">Fermer</button>
+                    <router-link class="bouton bouton--petit" :to="candidature" @click="dialog = false">Candidater <span class="fleche" aria-hidden="true">→</span></router-link>
+                </footer>
+            </div>
+        </v-dialog>
+    </article>
 </template>
 
 <script>
+import {mdiClose} from '@mdi/js'
+
 export default {
     name: "BlocJobOffer",
     props: {
         job: Object,
     },
-    data() {
-        return {
-            dialog: false,
-        }
-    },
-    methods: {
-        truncate: function (text, length, suffix) {
-            if (text.length > length) {
-                return text.substring(0, length) + suffix;
-            } else {
-                return text;
+    data: () => ({
+        dialog: false,
+        iconeFermer: mdiClose,
+    }),
+    computed: {
+        contrat() {
+            return [this.job.contract, this.job.jobtype].filter(v => v !== null).join(' - ')
+        },
+        candidature() {
+            return {
+                name: 'contact',
+                state: {
+                    agenc: this.job.agency,
+                    serv: 'Recrutement',
+                    subj: 'Candidature à l\'offre ' + this.job.refoffer + ' - ' + this.job.title,
+                },
             }
         },
-    }
-    // data: () => ({
-    //     dialog: false,
-    // }),
+    },
 }
 </script>
 
-<style lang="scss" scoped>
-.jobDialog {
-    overflow: auto !important;
-    max-height: 600px !important;
-}
+<style scoped>
+.offre__badges { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.offre__lieu { font-size: var(--t-petit); font-weight: 600; color: var(--texte-2); }
+.resume { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.resume :deep(*) { font-size: inherit !important; margin: 0; }
 
-.agency-bloc-detail {
-    width: 360px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-
-    .name-agency-detail {
-        display: flex;
-        justify-content: center;
-        padding-bottom: 10px;
-        padding-top: 10px;
-    }
-
-    .agency-detail {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center !important;
-    }
-
-    .button-contact {
-        display: flex;
-        justify-content: center;
-        padding-top: 20px;
-        padding-bottom: 25px;
-    }
-
-    @media only screen and (min-width: 800px) {
-        .agency-bloc-detail {
-            max-width: 450px !important;
-        }
-    }
-}
+.offre-detail { display: flex; flex-direction: column; max-height: 90vh; background: var(--blanc); border-radius: var(--r-grand); overflow: hidden; font-family: var(--police); }
+.offre-detail__tete { display: flex; justify-content: space-between; gap: var(--e-5); align-items: start; padding: var(--e-6); background: var(--encre); color: var(--blanc); }
+.offre-detail__tete .sur-titre { color: var(--vert-vif); }
+.v-application .offre-detail__tete h2 { font-size: var(--t-h3); margin-top: var(--e-2); }
+.fermer { width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: var(--blanc); cursor: pointer; display: grid; place-items: center; transition: background-color var(--d-rapide), transform var(--d-moyen) var(--courbe-sortie); }
+.fermer:hover { background: rgba(255,255,255,.2); transform: rotate(90deg); }
+.fermer svg { width: 22px; height: 22px; fill: currentColor; }
+.offre-detail__corps { padding: var(--e-6); overflow-y: auto; display: grid; gap: var(--e-6); }
+.v-application .offre-detail__corps h3 { font-size: 1.1rem; }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--e-4) var(--e-6); margin: 0; padding: var(--e-5); border-radius: var(--r-moyen); background: var(--fond); }
+.details dt { font-size: var(--t-sur); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--vert); }
+.details dd { margin: var(--e-1) 0 0; }
+.offre-detail__pied { display: flex; justify-content: flex-end; gap: var(--e-3); padding: var(--e-4) var(--e-6); border-top: 1px solid var(--trait); }
 </style>

@@ -1,11 +1,14 @@
 <template>
-    <div>
-        <SectionSubTitle Title="Nos marques partenaires"/>
-        <v-container class="section-slider-brands">
-            <SliderBrands v-if="limit === true && sliderBrandsLimit !== null" :brands="sliderBrandsLimit"/>
-            <SliderBrands v-else :brands="shuffleBrandsList"/>
-        </v-container>
-    </div>
+    <!-- Marques partenaires : logos qui défilent en continu (pause au survol) -->
+    <section v-if="marques.length" class="section">
+        <div class="conteneur">
+            <SectionSubTitle Title="Des fabricants de confiance" sur-titre="Nos marques partenaires" centre/>
+        </div>
+        <SliderBrands :brands="marques"/>
+        <div class="conteneur actions actions--centre suite">
+            <router-link class="bouton bouton--contour" to="/nos-marques" v-revele>Toutes nos marques <span class="fleche" aria-hidden="true">→</span></router-link>
+        </div>
+    </section>
 </template>
 
 <script>
@@ -16,15 +19,8 @@ import SectionSubTitle from "./SectionSubTitle";
 export default {
     name: "SectionSliderBrands",
     components: {SectionSubTitle, SliderBrands},
-    data: () => ({
-        limitBrands: null,
-        pathname: window.location.pathname
-    }),
     props: {
-        limit: {
-            type: Boolean,
-            default: false
-        }
+        limit: {type: Boolean, default: false},
     },
     computed: {
         brandsList() {
@@ -33,42 +29,19 @@ export default {
         limitsList() {
             return store.getters['general/limitsList']
         },
-        limits() {
-            this.limitsList.filter(
-                elements => {
-                    elements.name === "brands" && this.limit === true ? this.limitBrands = elements.limitvalue : null
-                }
-            )
-            return this.limitBrands
+        limite() {
+            return this.limit ? this.limitsList.find(limite => limite.name === "brands")?.limitvalue ?? null : null
         },
-        // sliderBrandsLimit() {
-        //     return this.limits !== null ? this.brandsList.filter(brands => (brands.priority <= this.limits)).sort((a, b) => {
-        //         return a.priority - b.priority
-        //     }) : null
-        // },
-        sliderBrandsLimit() {
-            return this.limits !== null ? this.brandsList
-                .filter(brands => {
-                    if (brands.visibility === 'on' && brands.src !== null) {
-                        return brands.priority <= this.limits
-                    }
-                }).sort((a, b) => {
-                return a.priority - b.priority
-            }) : null
-        },
-        shuffleBrandsList() {
-            return this.brandsList
-                .filter(brands => {
-                if (brands.visibility === 'on' && brands.src !== null) {
-                    return brands
-                }
-            }).sort((a, b) => {
-                return Math.random() - 0.5
-            })
+        marques() {
+            const visibles = this.brandsList.filter(brand => brand.visibility === 'on' && brand.src !== null)
+            return this.limite !== null
+                ? visibles.filter(brand => brand.priority <= this.limite).sort((a, b) => a.priority - b.priority)
+                : visibles.sort(() => Math.random() - 0.5)
         },
     },
 }
 </script>
 
 <style scoped>
+.suite { margin-top: var(--e-7); }
 </style>

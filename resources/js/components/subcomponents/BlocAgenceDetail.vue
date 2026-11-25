@@ -1,209 +1,94 @@
 <template>
-    <v-card itemscope itemtype="https://schema.org/LocalBusiness" class="agency-bloc-detail" elevation="8"
-            :id="agencyName">
-        <span v-if="agencyAddress !== ''">
-        <router-link class="detail" :to="{name: 'contact',state: {agenc: agencyName}}" itemprop="contactPoint">
-            <v-img class="text-white align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
-                   itemprop="logo" cover></v-img>
-        </router-link>
-            </span>
-        <span v-else>
-        <a class="detail" itemprop="contactPoint" href="https://shop.groupe-mo.fr" target="_blank">
-            <v-img class="text-white align-end" max-height="190px" :src="agencyImg" :alt="agencyAlt"
-                   itemprop="logo" cover></v-img>
-        </a>
-            </span>
+    <article class="carte carte--survol agence" :id="'agence-' + agence.id" itemscope itemtype="https://schema.org/LocalBusiness">
+        <component :is="enLigne ? 'a' : 'router-link'" class="carte__media carte__media--logo" v-bind="lienPrincipal" itemprop="contactPoint">
+            <img v-if="!enLigne" :src="agence.logo" :alt="agence.alt || ''" loading="lazy" itemprop="logo">
+            <img v-else class="capture-shop" src="/images/import/Screenshot-MO-Shop.jpg" alt="Le MO Shop, boutique en ligne du Groupe MO" loading="lazy">
+        </component>
+        <div class="carte__corps">
+            <div class="agence__tete">
+                <h3><span itemprop="name">{{ enLigne ? agence.name : 'Agence ' + agence.name }}</span></h3>
+                <span v-if="enLigne" class="badge badge--vert"><span class="point-vivant"></span> 24 h/24</span>
+                <OuvertMaintenant v-else :agence="agence"/>
+            </div>
 
-        <v-card-title class="name-agency-detail">
-            <h3><span itemprop="name">Agence {{ agencyName }}</span></h3>
-        </v-card-title>
-        <!--        <v-card-text class="body-1 grey&#45;&#45;text text&#45;&#45;darken-1 agency-detail" itemprop="address" itemscope-->
-        <!--                     itemtype="https://schema.org/PostalAddress" v-show="agencyAddress !== ''">-->
-        <!--            <span itemprop="streetAddress">{{ agencyAddress }}</span>-->
-        <!--            <span itemprop="postalCode">{{ agencyZip }}</span>-->
-        <!--            <span itemprop="addressLocality">{{ agencyCity }}</span>-->
-        <!--            <span>{{ agencyCountry }}</span>-->
-        <!--            <br/>-->
-        <!--            <address>-->
-        <!--                Tél. <a :href="'tel:' + agencyTel"><span itemprop="telephone">{{ agencyTel }}</span></a>-->
-        <!--            </address>-->
-        <!--        </v-card-text>-->
-
-        <!--        <v-divider></v-divider>-->
-
-        <div class="hors-shop" v-if="agencyAddress !== ''">
-            <v-card-text class="text-body-1 text-grey-darken-1 agency-detail" itemprop="address" itemscope
-                         itemtype="https://schema.org/PostalAddress">
-                <span itemprop="streetAddress">{{ agencyAddress }}</span>
-                <span itemprop="postalCode">{{ agencyZip }}</span>
-                <span itemprop="addressLocality">{{ agencyCity }}</span>
-                <span>{{ agencyCountry }}</span>
-                <br/>
-                <address>
-                    Tél. <a :href="'tel:' + agencyTel"><span itemprop="telephone">{{ agencyTel }}</span></a>
+            <template v-if="!enLigne">
+                <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                    <span itemprop="streetAddress">{{ agence.address }}</span><br>
+                    <span itemprop="postalCode">{{ agence.postal_code }}</span> <span itemprop="addressLocality">{{ agence.city }}</span>
+                    <span v-if="agence.country">, {{ agence.country }}</span>
                 </address>
-            </v-card-text>
-
-            <v-divider></v-divider>
-
-            <v-card-text class="text-body-1 text-grey-darken-1">
-                <h4 class="agency-hours">Horaires d'ouverture :</h4>
-                <time itemprop="openingHours" :datetime="'Mo-Th '+agencyHoursWeek">Lundi au jeudi : {{
-                        agencyHoursWeek
-                    }}
-                </time>
-                <br>
-                <time itemprop="openingHours" :datetime="'Fr '+agencyHourEndWeek">Vendredi : {{
-                        agencyHourEndWeek
-                    }}
-                </time>
-                <br>
-                <time itemprop="openingHours" :datetime="'Sa '+agencyHourWeekEnd">Samedi : {{
-                        agencyHourWeekEnd
-                    }}
-                </time>
-                <br>
-                <time itemprop="openingHours" datetime="Su close">Dimanche : Fermé</time>
-            </v-card-text>
-
-            <v-card-actions class="button-contact" itemprop="contactPoint">
-                <router-link class="detail" :to="{name: 'contact',state: {agenc: agencyName}}"
-                             @click="$scrollToTop">
-                    <v-btn class="btn-contact" color="#079e39"
-                           variant="text" rounded elevation="1"
-                    >Nous contacter
-                    </v-btn>
-                </router-link>
-            </v-card-actions>
-
-            <div class="likeSocialsMedias">
-                <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-mo" target="_blank">
-                    <v-img height="50" width="50" src="/images/import/networks/20220309080136.svg"
-                           :alt="'Aimez '+ agencyName +' sur LinkedIn'" cover></v-img>
-                </a>
-                <a class="likeInstagram" href="https://www.instagram.com/groupe_mo" target="_blank">
-                    <v-img height="50" width="50" src="/images/import/networks/20220309112252.svg"
-                           :alt="'Aimez '+ agencyName +' sur Instagram'" cover></v-img>
-                </a>
-
-                <div v-if="agencyName === 'CMO'">
-                    <a class="likeFaceBook" href="https://www.facebook.com/cmo38" target="_blank">
-                        <v-img height="50" width="50" src="/images/import/networks/20220620153256.svg"
-                               :alt="'Aimez '+ agencyName +' sur Facebook'" cover></v-img>
-                    </a>
-                </div>
-
-                <div v-if="agencyName === 'DMO'">
-                    <a class="likeFaceBook" href="https://www.facebook.com/DistributionMaterielOutillage73"
-                       target="_blank">
-                        <v-img height="50" width="50" src="/images/import/networks/20220620153318.svg"
-                               :alt="'Aimez '+ agencyName +' sur Facebook'" cover></v-img>
-                    </a>
-                </div>
-            </div>
+                <dl class="horaires">
+                    <dt>Lundi – jeudi</dt><dd><time itemprop="openingHours" :datetime="'Mo-Th ' + agence.hours_week">{{ agence.hours_week }}</time></dd>
+                    <dt>Vendredi</dt><dd><time itemprop="openingHours" :datetime="'Fr ' + agence.hours_end_week">{{ agence.hours_end_week }}</time></dd>
+                    <dt>Samedi</dt><dd><time itemprop="openingHours" :datetime="'Sa ' + agence.hours_weekend">{{ agence.hours_weekend }}</time></dd>
+                    <dt>Dimanche</dt><dd><time itemprop="openingHours" datetime="Su close">Fermé</time></dd>
+                </dl>
+            </template>
+            <dl v-else class="horaires">
+                <dt>Tous les jours</dt><dd><time itemprop="openingHours" datetime="Mo-Su">24 h/24, 7 j/7</time></dd>
+            </dl>
         </div>
-
-        <div class="shop" v-else>
-            <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr" target="_blank">
-                <div title="Vue et lien vers le e-commerce MO-Shop propulsé par le Groupe MO"
-                     style="height:265px; background-image: url('/images/import/Screenshot-MO-Shop.jpg'); background-size: cover; background-position: top;">
-                </div>
-            </a>
-
-            <v-divider></v-divider>
-
-            <v-card-text class="text-body-1 text-grey-darken-1">
-                <h4 class="agency-hours">Horaires d'ouverture :</h4>
-                <time itemprop="openingHours" datetime="Mo-Su">Lundi au dimanche : 24H/24, 7J/7</time>
-            </v-card-text>
-
-            <v-card-actions class="button-contact button-shop">
-                <a class="mo-shop e-commerce groupe-mo" href="https://shop.groupe-mo.fr">
-                    <v-btn class="btn-contact" color="#079e39"
-                           variant="text" rounded elevation="1" target="_blank"
-                    >Commander sur le MO Shop
-                    </v-btn>
-                </a>
-            </v-card-actions>
-
-            <div class="likeSocialsMedias">
-                <a class="likeLinkedIn" href="https://www.linkedin.com/company/groupe-mo" target="_blank">
-                    <v-img height="50" width="50" src="/images/import/networks/20220309080136.svg"
-                           :alt="'Aimez '+ agencyName +' sur LinkedIn'" cover></v-img>
-                </a>
-                <a class="likeInstagram" href="https://www.instagram.com/groupe_mo" target="_blank">
-                    <v-img height="50" width="50" src="/images/import/networks/20220309112252.svg"
-                           :alt="'Aimez '+ agencyName +' sur Instagram'" cover></v-img>
-                </a>
-            </div>
+        <div class="carte__pied">
+            <template v-if="!enLigne">
+                <a class="bouton bouton--petit" :href="'tel:' + agence.phone.replace(/\s/g, '')" itemprop="telephone">{{ agence.phone }}</a>
+                <router-link class="bouton bouton--contour bouton--petit" :to="{name: 'contact', state: {agenc: agence.name}}">Nous écrire</router-link>
+            </template>
+            <a v-else class="bouton bouton--petit" href="https://shop.groupe-mo.fr" target="_blank" rel="noopener">Commander sur le MO Shop ↗</a>
         </div>
-    </v-card>
+        <div class="reseaux">
+            <a href="https://www.linkedin.com/company/groupe-mo" target="_blank" rel="noopener" :aria-label="agence.name + ' sur LinkedIn'">
+                <img src="/images/import/networks/20220309080136.svg" alt=""></a>
+            <a href="https://www.instagram.com/groupe_mo" target="_blank" rel="noopener" :aria-label="agence.name + ' sur Instagram'">
+                <img src="/images/import/networks/20220309112252.svg" alt=""></a>
+            <a v-if="facebook" :href="facebook.url" target="_blank" rel="noopener" :aria-label="agence.name + ' sur Facebook'">
+                <img :src="facebook.icone" alt=""></a>
+        </div>
+    </article>
 </template>
 
 <script>
+import OuvertMaintenant from "./OuvertMaintenant.vue";
+
+const FACEBOOK = {
+    CMO: {url: 'https://www.facebook.com/cmo38', icone: '/images/import/networks/20220620153256.svg'},
+    DMO: {url: 'https://www.facebook.com/DistributionMaterielOutillage73', icone: '/images/import/networks/20220620153318.svg'},
+}
+
 export default {
     name: 'BlocAgenceDetail',
+    components: {OuvertMaintenant},
     props: {
-        agencyName: String,
-        agencyAlt: String,
-        agencyImg: String,
-        agencyAddress: String,
-        agencyZip: Number,
-        agencyCity: String,
-        agencyCountry: String,
-        agencyHoursWeek: String,
-        agencyHourEndWeek: String,
-        agencyHourWeekEnd: String,
-        agencyTel: String,
-        agencyMail: String,
-        agenc: String,
+        agence: Object,
+    },
+    computed: {
+        enLigne() {
+            return this.agence.address === ''
+        },
+        lienPrincipal() {
+            return this.enLigne
+                ? {href: 'https://shop.groupe-mo.fr', target: '_blank', rel: 'noopener'}
+                : {to: {name: 'contact', state: {agenc: this.agence.name}}}
+        },
+        facebook() {
+            return FACEBOOK[this.agence.name]
+        },
+    },
+    mounted() {
+        // arrivée depuis une carte d'agence (/agences#agence-1) : la fiche est mise en vue
+        if (this.$route.hash === '#agence-' + this.agence.id) this.$el.scrollIntoView({block: 'center'})
     },
 }
 </script>
 
-<style lang="scss" scoped>
-.agency-bloc-detail {
-    width: 360px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-
-    .name-agency-detail {
-        display: flex;
-        justify-content: center;
-        padding-bottom: 10px;
-        padding-top: 10px;
-    }
-
-    .agency-detail {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .agency-hours {
-        padding-bottom: 10px;
-    }
-
-    .button-contact {
-        display: flex;
-        justify-content: center;
-        padding-top: 20px;
-        padding-bottom: 20px;
-    }
-
-    .likeSocialsMedias {
-        text-decoration: none;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-evenly;
-        padding-bottom: 20px;
-    }
-
-    @media only screen and (min-width: 800px) {
-        .agency-bloc-detail {
-            max-width: 450px !important;
-        }
-    }
-}
+<style scoped>
+.agence__tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+.capture-shop { object-fit: cover; object-position: top; }
+address { font-style: normal; color: var(--texte-2); }
+.horaires { display: grid; grid-template-columns: auto 1fr; gap: var(--e-1) var(--e-4); margin: 0; font-size: .9375rem; }
+.horaires dt { color: var(--texte-2); }
+.horaires dd { margin: 0; font-weight: 600; }
+.reseaux { display: flex; gap: var(--e-2); padding: 0 var(--e-5) var(--e-5); }
+.reseaux a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--fond); transition: transform var(--d-moyen) var(--courbe-sortie), background-color var(--d-rapide); }
+.reseaux a:hover { transform: translateY(-3px); background: var(--vert-pale); }
+.reseaux img { width: 22px; height: 22px; }
 </style>

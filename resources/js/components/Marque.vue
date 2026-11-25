@@ -1,171 +1,39 @@
 <template>
+    <!-- Fiche marque : logo, description saisie dans le BO, demande d'information, lien vers la boutique -->
     <div class="brand-pages" v-if="selectBrand[0]" itemscope itemtype="https://schema.org/Brand">
-        <JumbotronBrand id="title-brand" class="title-article"
-                        :brandSrc="selectBrand[0].src"
-                        :brandAlt="selectBrand[0].alt"
-                        :brandName="selectBrand[0].name"
-        />
+        <Jumbotron :title="'Marque ' + selectBrand[0].name" :logo="selectBrand[0].src" :logo-alt="selectBrand[0].alt"
+                   :ariane="selectBrand[0].name" :parent="{to: '/nos-marques', label: 'Nos marques'}">
+            <router-link class="bouton" v-aimant :to="demandeInfo">Demande d'information <span class="fleche" aria-hidden="true">→</span></router-link>
+            <a v-if="selectBrand[0].linkshop !== null" class="bouton bouton--fantome" :href="selectBrand[0].linkshop" target="_blank" rel="noopener">Voir les produits ↗</a>
+        </Jumbotron>
 
-        <v-container class="mx-auto brandID" max-width="1200">
-            <span itemprop="name" v-safe-html="selectBrand[0].name" hidden></span>
-
-            <v-card-text>
-                <!--                <router-link @click="$scrollToTop" class="detail" to="/nos-marques">-->
-                <!--                    <v-btn class="white&#45;&#45;text" color="#079e39">Retour aux marques</v-btn>-->
-                <!--                </router-link>-->
-
-                <!--                <h2 class="text-center">-->
-                <!--                    <span itemprop="brand">Présentation de la marque {{ selectBrand[0].name }}</span>-->
-                <!--                </h2>-->
-
-                <span itemprop="description" v-show="selectBrand[0].description !== null">
-                    <p class="my-4" v-safe-html="selectBrand[0].description"></p>
-                </span>
-
-                <!--                <v-row v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">-->
-                <!--                    <v-col cols="4">-->
-                <!--                        <p><u>Catégorie de produits :</u>-->
-                <!--                            {{ selectBrand[0].category }}</p>-->
-                <!--                    </v-col>-->
-                <!--                    <v-col cols="4">-->
-                <!--                        <p><u>Métiers l'utilisant beaucoup :</u>-->
-                <!--                            {{ selectBrand[0].trade }}</p>-->
-                <!--                    </v-col>-->
-                <!--                </v-row>-->
-                <!--                <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">-->
-                <!--                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>-->
-                <!--                        {{ brandCategories }}</p>-->
-                <!--                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>-->
-                <!--                        {{ brandTrades }}</p>-->
-                <!--                </div>-->
-                <!--                <div v-else>-->
-                <!--                    <p v-show="selectBrand[0].category !== null"><u>Catégorie de produits :</u>-->
-                <!--                        {{ brandCategories }}</p>-->
-                <!--                    <p v-show="selectBrand[0].trade !== null"><u>Métiers l'utilisant beaucoup :</u>-->
-                <!--                        {{ brandTrades }}</p>-->
-                <!--                </div>-->
-            </v-card-text>
-        </v-container>
-
-        <div class="demandeInformation">
-            <v-card-actions class="button-contact" style="max-width: 600px !important;">
-                <v-row align="center" justify="center" class="mobil-btn">
-                    <v-col cols="6" align="center">
-                        <router-link class="detail" :to="{
-                    name: 'contact',
-                    state: {
-                        serv: 'Commercial',
-                        obj: ['Demande d\'information pour la marque ' + selectBrand[0].name + '.'],
-                        msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + selectBrand[0].name + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement'
-                    },}" @click="$scrollToTop">
-                            <v-btn class="btn-contact" color="#079e39" elevation="2" size="large" variant="outlined" rounded>
-                                Demande d'information
-                            </v-btn>
-                        </router-link>
-                    </v-col>
-                    <v-col cols="6" align="center" v-show="selectBrand[0].linkshop !== null">
-<!--                        <router-link class="detail"-->
-<!--                                     :to="{name: 'catalogue', state: {brandParamSelectValue: selectBrand[0].name}}"-->
-<!--                                     @click="$scrollToTop">-->
-                        <a :href="selectBrand[0].linkshop" target="_blank">
-                            <v-btn class="btn-contact" color="#079e39" elevation="2" size="large" variant="outlined" rounded>
-                                Voir les produits
-                            </v-btn>
-                        </a>
-<!--                        </router-link>-->
-                    </v-col>
-<!--                    <v-col cols="12" align="center" v-if="selectBrand[0].src !== null">-->
-<!--                        <v-img itemscope itemtype="https://schema.org/URL" itemprop="logo" contain-->
-<!--                               :src="selectBrand[0].src" :alt="selectBrand[0].alt"-->
-<!--                               style="width: 250px !important;"></v-img>-->
-<!--                    </v-col>-->
-                </v-row>
-            </v-card-actions>
-        </div>
-
-        <v-container>
-            <router-link @click="$scrollToTop" class="detail" to="/nos-marques">
-<!--                class="white&#45;&#45;text"-->
-                <v-btn variant="text" rounded elevation="1"
-                       color="#079e39">Retour aux marques</v-btn>
-            </router-link>
-
-
-        <v-card-text>
-            <div v-if="selectBrand[0].category !== null && selectBrand[0].trade !== null">
-                <p v-show="selectBrand[0].category !== null" style="font-size: small !important;"><u>Catégorie de produits :</u>
-                    {{ brandCategories }}</p>
-                <p v-show="selectBrand[0].trade !== null" style="font-size: small !important;"><u>Métiers l'utilisant beaucoup :</u>
-                    {{ brandTrades }}</p>
+        <section class="section">
+            <div class="conteneur fiche">
+                <span itemprop="name" v-safe-html="selectBrand[0].name" hidden></span>
+                <div v-if="selectBrand[0].description !== null" class="prose" itemprop="description" v-revele v-safe-html="selectBrand[0].description"></div>
+                <aside class="fiche__infos" v-revele="1">
+                    <div v-if="selectBrand[0].category !== null">
+                        <h2>Catégories de produits</h2>
+                        <ul class="etiquettes"><li v-for="c in liste(selectBrand[0].category)" :key="c" class="badge">{{ c }}</li></ul>
+                    </div>
+                    <div v-if="selectBrand[0].trade !== null">
+                        <h2>Métiers qui l'utilisent beaucoup</h2>
+                        <ul class="etiquettes"><li v-for="t in liste(selectBrand[0].trade)" :key="t" class="badge badge--vert">{{ t }}</li></ul>
+                    </div>
+                    <router-link class="lien-fleche" to="/nos-marques">← Retour aux marques</router-link>
+                </aside>
             </div>
-            <div v-else>
-                <p v-show="selectBrand[0].category !== null" style="font-size: small !important;"><u>Catégorie de produits :</u>
-                    {{ brandCategories }}</p>
-                <p v-show="selectBrand[0].trade !== null" style="font-size: small !important;"><u>Métiers l'utilisant beaucoup :</u>
-                    {{ brandTrades }}</p>
-            </div>
-        </v-card-text>
-        </v-container>
-        <!--            <LightJumbotron :sub-title="'Nos produits '+ selectBrand[0].name"/>-->
-
-        <!--            <v-row align="center" justify="center">-->
-        <!--                <v-col cols="4">-->
-        <!--                    <label><i>Filtrer par catégories :</i></label>-->
-        <!--                    <v-autocomplete-->
-        <!--                        v-model="categorySelectValue"-->
-        <!--                        :items="optionsCategories"-->
-        <!--                        placeholder="Écrivez ou sélectionnez une catégorie"-->
-        <!--                        auto-select-first-->
-        <!--                        dense-->
-        <!--                        eager-->
-        <!--                        color="green darken-3"-->
-        <!--                        clearable-->
-        <!--                    ></v-autocomplete>-->
-        <!--                </v-col>-->
-
-        <!--                <v-col cols="4">-->
-        <!--                    <label><i>Filtrer par métiers :</i></label>-->
-        <!--                    <v-autocomplete-->
-        <!--                        v-model="tradeSelectValue"-->
-        <!--                        :items="optionsTrades"-->
-        <!--                        placeholder="Écrivez ou sélectionnez un métier"-->
-        <!--                        auto-select-first-->
-        <!--                        dense-->
-        <!--                        eager-->
-        <!--                        color="green darken-3"-->
-        <!--                        clearable-->
-        <!--                    ></v-autocomplete>-->
-        <!--                </v-col>-->
-        <!--            </v-row>-->
-
-        <!--            <v-container class="section-produits">-->
-        <!--                <BlocProduitFromMarque class="products"-->
-        <!--                                       v-for="product in filterProducts"-->
-        <!--                                       :key="product.id"-->
-        <!--                                       v-show="product.brand === selectBrand[0].name"-->
-        <!--                                       :urlBrand=selectBrand[0].urlBrand-->
-        <!--                                       :product="product"/>-->
-        <!--            </v-container>-->
-
-        <!--            <v-container>-->
-        <!--                <router-link @click="$scrollToTop" class="detail" to="/nos-marques">-->
-        <!--                    <v-btn class="btn-brand" type="button" color="#079e39" text> Retour aux marques</v-btn>-->
-        <!--                </router-link>-->
-        <!--            </v-container>-->
-
+        </section>
     </div>
 </template>
 
 <script>
-import LightJumbotron from './subcomponents/LightJumbotron'
-import JumbotronBrand from './subcomponents/JumbotronBrand'
-import BlocProduitFromMarque from './subcomponents/BlocProduitFromMarque'
+import Jumbotron from './subcomponents/Jumbotron'
 import store from "../stores/app";
-import '@mdi/font/css/materialdesignicons.css'
 
 export default {
     name: 'Marque',
-    components: {JumbotronBrand, LightJumbotron, BlocProduitFromMarque},
+    components: {Jumbotron},
     data() {
         return {
             brandUrl: this.$attrs.urlBrand,
@@ -205,6 +73,9 @@ export default {
         }
     },
     methods: {
+        liste(texte) {
+            return texte.split(',').map(t => t.trim()).filter(Boolean)
+        },
         generateCategoriesOptions() {
             this.optionsCategories = []
             let categories = []
@@ -283,6 +154,17 @@ export default {
         brandsList() {
             return store.getters['content/brandsList']
         },
+        demandeInfo() {
+            const nom = this.selectBrand[0].name
+            return {
+                name: 'contact',
+                state: {
+                    serv: 'Commercial',
+                    obj: ['Demande d\'information pour la marque ' + nom + '.'],
+                    msg: 'Bonjour, \n\nje souhaiterais avoir des informations sur les produits de la marque ' + nom + '. \n\nEn vous remerciant par avance de votre retour dans les meilleurs délais. \nCordialement',
+                },
+            }
+        },
         selectBrand() {
             return this.brandsList.filter(brand => this.brandUrl === brand.urlBrand)
         },
@@ -342,63 +224,10 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
-.brand-pages {
-    .detail {
-        display: flex;
-        justify-content: center;
-        margin: 20px;
-    }
-
-    .btn-brand {
-        margin-top: 20px;
-        margin-bottom: 20px;
-    }
-
-    .btn-brand:hover {
-        border-radius: 30% 40% 50% 70%;
-        border: solid 0.5px;
-        color: #11a84b;
-        background-color: #00a12c2a;
-    }
-
-    .button-contact {
-        display: flex;
-        justify-content: center;
-        padding-bottom: 20px;
-    }
-
-    .demandeInformation {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .section-produits {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: space-evenly;
-        align-items: flex-end;
-    }
-
-    .brand-image-slide {
-        max-width: 500px !important;
-    }
-
-    @media (max-width: 530px) {
-        .brand-image-slide {
-            max-width: 400px !important;
-        }
-
-        .mobil-btn {
-            flex-direction: column;
-        }
-
-        .detail {
-            display: flex;
-            justify-content: center;
-        }
-    }
-}
+<style scoped>
+.fiche { display: grid; grid-template-columns: 1fr 340px; gap: var(--e-8); align-items: start; }
+.fiche__infos { display: grid; gap: var(--e-6); padding: var(--e-6); border-radius: var(--r-moyen); background: var(--fond); position: sticky; top: 100px; }
+.v-application .fiche__infos h2 { font-size: 1rem; margin-bottom: var(--e-3); }
+.etiquettes { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+@media (max-width: 959px) { .fiche { grid-template-columns: 1fr; } .fiche__infos { position: static; } }
 </style>
