@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<html>
 <head>
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,8 +35,10 @@
     <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
 
     <link rel="manifest" href="{{ URL::asset('/manifest.json') }}">
-    <!-- Fonts & Styles -->
-    @vite(['resources/css/app.css', 'resources/js/front.js'])
+    <meta name="theme-color" content="#15132e">
+    <!-- Refonte-Design : le site public a sa propre feuille de style (resources/css/front.css, importée par front.js),
+         sans Tailwind ni Bootstrap (réservés au back-office, resources/css/app.css). -->
+    @vite(['resources/js/front.js'])
 
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
 {{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}
