@@ -1,6 +1,6 @@
-<div x-data="{ open: false }" class="bg-white border-b border-gray-100">
+<div x-data="{ open: false }" class="bo-entete">
     <!-- Primary Navigation Menu -->
-    <div class="flex mx-auto px-2 sm:px-4 lg:px-6 bg-white" style="max-width: fit-content !important;">
+    <div class="flex mx-auto px-2 sm:px-4 lg:px-6" style="max-width: fit-content !important;">
         <!-- Logo -->
         <div class="flex items-center headlogo">
             <a href="{{ route('dashboard') }}">
@@ -18,109 +18,109 @@
             @switch(Auth::user()->role)
                 @case(config('groupemo.roles.super'))
                 Super administrateur
-                <div style="color: #079e39; font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits sans restriction
+                <div style="color: var(--vert); font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits sans restriction
                 </div>
                     @if( config('app.name') === 'Preprod Groupe MO')
                 <a href="https://preprod-shop.groupe-mo.fr/fr/" title="Site preprod MO-Shop du Groupe MO" target="_blank"
-                   style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                   style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                 >MO-SHOP Preprod</a>
                 <a href="https://www.preprod-shop.groupe-mo.fr/wuhkymuyuu023cye" title="Backoffice preprod MO-Shop du Groupe MO" target="_blank"
-                   style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                   style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                 >MO-SHOP BO Preprod</a>
                     @else
                         <a href="https://shop.groupe-mo.fr/" title="Site MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP</a>
                         <a href="https://shop.groupe-mo.fr/ruuhaimyzvyjg7iz/index.php" title="Backoffice MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP BO</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP BO</a>
                     @endif
                 @break
                 @case(config('groupemo.roles.admin'))
                 Administrateur
-                <div style="color: #FFD51A; font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits, unique restriction
+                <div style="color: var(--jaune); font-size: smaller; font-weight: bold; padding-bottom: 10px">Tous les droits, unique restriction
                     sur la gestion des administrateurs existants
                 </div>
                     @if( config('app.name') === 'Preprod Groupe MO')
                         <a href="https://preprod-shop.groupe-mo.fr/fr/" title="Site preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP Preprod</a>
                         <a href="https://www.preprod-shop.groupe-mo.fr/wuhkymuyuu023cye" title="Backoffice preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP BO Preprod</a>
                     @else
                         <a href="https://shop.groupe-mo.fr/" title="Site MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP</a>
                         <a href="https://shop.groupe-mo.fr/ruuhaimyzvyjg7iz/index.php" title="Backoffice MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP BO</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP BO</a>
                     @endif
                 @break
                 @case(config('groupemo.roles.editor'))
                 Editeur
-                <div style="color: #DC9F2A; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement d'écriture</div>
+                <div style="color: var(--orange); font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement d'écriture</div>
                     @if( config('app.name') === 'Preprod Groupe MO')
                         <a href="https://preprod-shop.groupe-mo.fr/fr/" title="Site preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP Preprod</a>
                         <a href="https://www.preprod-shop.groupe-mo.fr/wuhkymuyuu023cye" title="Backoffice preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP BO Preprod</a>
                     @else
                         <a href="https://shop.groupe-mo.fr/" title="Site MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP</a>
                         <a href="https://shop.groupe-mo.fr/ruuhaimyzvyjg7iz/index.php" title="Backoffice MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP BO</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP BO</a>
                     @endif
                 @break
                 @case(config('groupemo.roles.rh'))
                 RH
-                <div style="color: #DC9F2A; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement d'écriture</div>
+                <div style="color: var(--orange); font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement d'écriture</div>
                     @if( config('app.name') === 'Preprod Groupe MO')
                         <a href="https://preprod-shop.groupe-mo.fr/fr/" title="Site preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP Preprod</a>
                     @else
                         <a href="https://shop.groupe-mo.fr/" title="Site MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP</a>
                     @endif
                 @break
                 @case(config('groupemo.roles.reader'))
                 Lecteur
-                <div style="color: #E63B11; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement de consultation
+                <div style="color: var(--orange-texte); font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement de consultation
                 </div>
                     @if( config('app.name') === 'Preprod Groupe MO')
                         <a href="https://preprod-shop.groupe-mo.fr/fr/" title="Site preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP Preprod</a>
                     @else
                         <a href="https://shop.groupe-mo.fr/" title="Site MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP</a>
                     @endif
                 @break
                 @case(config('groupemo.roles.commerce'))
                 Commercial
-                <div style="color: #E63B11; font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement de consultation
+                <div style="color: var(--orange-texte); font-size: smaller; font-weight: bold; padding-bottom: 10px">Droit uniquement de consultation
                 </div>
                     @if( config('app.name') === 'Preprod Groupe MO')
                         <a href="https://preprod-shop.groupe-mo.fr/fr/" title="Site preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP Preprod</a>
                         <a href="https://www.preprod-shop.groupe-mo.fr/wuhkymuyuu023cye" title="Backoffice preprod MO-Shop du Groupe MO" target="_blank"
-                           style="color: #E63B11; font-weight: bold;  border: dashed #E63B11;
-                   padding: 5px 20px 5px 20px; background-color: #FFD51A"
+                           style="color: var(--orange-texte); font-weight: bold;  border: dashed var(--orange-texte);
+                   padding: 5px 20px 5px 20px; background-color: var(--jaune)"
                         >MO-SHOP BO Preprod</a>
                     @else
                         <a href="https://shop.groupe-mo.fr/" title="Site MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP</a>
                         <a href="https://shop.groupe-mo.fr/ruuhaimyzvyjg7iz/index.php" title="Backoffice MO-Shop du Groupe MO" target="_blank"
-                           style="color: #079e39; font-weight: bold">MO-SHOP BO</a>
+                           style="color: var(--vert); font-weight: bold">MO-SHOP BO</a>
                     @endif
                 @break
             @endswitch

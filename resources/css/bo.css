@@ -1,0 +1,91 @@
+/*
+ * Back-office : couche de thème commune (Refonte-Design, étape L6). Mêmes jetons et même police que le site public.
+ * Bootstrap 5 et Tailwind restent (les 132 vues s'en servent) : on règle leurs variables et on habille leurs classes.
+ * Les !important ne servent qu'à passer devant les styles en ligne des vues et de Bootstrap.
+ */
+
+:root {
+    --bs-font-sans-serif: var(--police);
+    --bs-body-font-family: var(--police);
+    --bs-body-color: var(--texte);
+    --bs-body-bg: var(--fond);
+    --bs-primary: var(--vert);
+    --bs-primary-rgb: 0, 135, 90;
+    --bs-success: var(--vert);
+    --bs-success-rgb: 0, 135, 90;
+    --bs-danger: var(--erreur);
+    --bs-warning: var(--jaune);
+    --bs-link-color: var(--vert);
+    --bs-link-color-rgb: 0, 135, 90;
+    --bs-link-hover-color: var(--vert-fonce);
+    --bs-link-hover-color-rgb: 0, 107, 71;
+    --bs-border-color: var(--trait);
+    --bs-border-radius: var(--r-petit);
+    --bs-border-radius-lg: var(--r-moyen);
+    --bs-border-radius-sm: 6px;
+    --bs-focus-ring-color: rgba(0, 135, 90, .25);
+}
+
+body { font-family: var(--police); background: var(--fond); color: var(--texte); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 { font-family: var(--police); font-weight: 800; letter-spacing: -.02em; color: var(--encre); }
+
+/* ---------- En-tête et barre de navigation ---------- */
+.bo-entete { background: var(--encre) !important; color: var(--texte-inverse-2); border: 0 !important; position: relative; }
+.bo-entete::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--degrade); }
+.bo-entete h1 { color: var(--blanc); font-size: 1.75rem; }
+.bo-entete a { color: var(--vert-vif) !important; }
+.bo-entete .headlogo a { display: grid; place-items: center; background: var(--blanc); border-radius: 14px; padding: 6px 10px; }
+.bo-entete .deconnexion { color: var(--texte-inverse-2); }
+.bo-entete .deconnexion img, .bo-entete .deconnexion svg { filter: invert(1) brightness(1.6); }
+.bo-barre { background: var(--blanc) !important; box-shadow: var(--o-1) !important; border-bottom: 1px solid var(--trait); }
+.bo-barre .nav-link, .bo-barre .btn-none { color: var(--texte-2) !important; font-weight: 600; font-size: .875rem; }
+.Account, .Account2 { border-radius: var(--r-petit) !important; padding: 6px 8px !important; transition: background-color var(--d-rapide), color var(--d-rapide); }
+.Account:hover, .Account2:hover { background: var(--vert-pale) !important; color: var(--vert-fonce) !important; }
+.vr { border-left: 1px solid var(--trait) !important; height: 64px; }
+.deconnexion:hover { background: var(--orange-pale) !important; color: var(--orange-texte) !important; border-radius: var(--r-petit) !important; }
+
+/* ---------- Boutons : mêmes formes que le site ---------- */
+.btn { font-family: var(--police); font-weight: 700; border-radius: var(--r-pilule); transition: background-color var(--d-rapide), border-color var(--d-rapide), color var(--d-rapide), box-shadow var(--d-moyen) var(--courbe-sortie), transform var(--d-rapide); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: none; }
+.btn-primary, .btn-success {
+    --bs-btn-bg: var(--vert); --bs-btn-border-color: var(--vert); --bs-btn-color: var(--blanc);
+    --bs-btn-hover-bg: var(--vert-fonce); --bs-btn-hover-border-color: var(--vert-fonce); --bs-btn-hover-color: var(--blanc);
+    --bs-btn-active-bg: var(--vert-fonce); --bs-btn-active-border-color: var(--vert-fonce);
+    --bs-btn-disabled-bg: var(--vert); --bs-btn-disabled-border-color: var(--vert);
+    --bs-btn-focus-shadow-rgb: 0, 135, 90;
+}
+.btn-primary:hover, .btn-success:hover { box-shadow: var(--o-2); }
+.btn-danger { --bs-btn-bg: var(--erreur); --bs-btn-border-color: var(--erreur); --bs-btn-hover-bg: #a52121; --bs-btn-hover-border-color: #a52121; }
+.btn-warning { --bs-btn-bg: var(--jaune); --bs-btn-border-color: var(--jaune); --bs-btn-color: var(--encre); }
+.btn-outline-secondary { --bs-btn-color: var(--texte-2); --bs-btn-border-color: var(--trait); --bs-btn-hover-bg: var(--encre); --bs-btn-hover-border-color: var(--encre); --bs-btn-hover-color: var(--blanc); }
+.btn-link { --bs-btn-color: var(--vert); --bs-btn-hover-color: var(--vert-fonce); text-decoration: none; }
+.add, .comeback { border-radius: var(--r-pilule) !important; letter-spacing: .02em; }
+
+/* ---------- Champs ---------- */
+.form-control, .form-select { border-color: var(--trait); border-radius: var(--r-petit); min-height: 44px; font-family: var(--police); }
+.form-control:focus, .form-select:focus { border-color: var(--vert); box-shadow: 0 0 0 4px rgba(0, 135, 90, .15); }
+.form-check-input:checked { background-color: var(--vert); border-color: var(--vert); }
+.form-check-input:focus { border-color: var(--vert); box-shadow: 0 0 0 4px rgba(0, 135, 90, .15); }
+label, .form-label { font-weight: 600; }
+
+/* ---------- Tableaux ---------- */
+.table { --bs-table-bg: var(--blanc); --bs-table-striped-bg: var(--fond); --bs-table-hover-bg: var(--vert-pale); border-color: var(--trait); }
+.table > thead th, table th { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texte-2); background: var(--blanc); border-bottom: 2px solid var(--trait); }
+.table-manage { background: var(--blanc); border-radius: var(--r-moyen); box-shadow: var(--o-1); padding: var(--e-2); }
+
+/* ---------- Cartes, alertes, menus, pagination ---------- */
+.card { border-color: var(--trait); border-radius: var(--r-moyen); box-shadow: var(--o-1); }
+.alert { border-radius: var(--r-moyen); border: 0; border-left: 4px solid currentColor; }
+.alert-success { background: var(--vert-pale); color: var(--vert-fonce); }
+.alert-danger { background: var(--orange-pale); color: var(--erreur); }
+.dropdown-menu { border: 1px solid var(--trait); border-radius: var(--r-moyen); box-shadow: var(--o-2); padding: var(--e-2); }
+.dropdown-item { border-radius: var(--r-petit); }
+.dropdown-item:hover, .dropdown-item:focus { background: var(--vert-pale); color: var(--vert-fonce) !important; }
+.page-link { color: var(--vert); border-color: var(--trait); }
+.active > .page-link, .page-link.active { background: var(--vert); border-color: var(--vert); }
+.validation { color: var(--succes) !important; }
+.caution { color: var(--erreur) !important; }
+a { color: var(--vert); }
+a:hover { color: var(--vert-fonce); }
+:focus-visible { outline: none; box-shadow: var(--focus); }

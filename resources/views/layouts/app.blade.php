@@ -22,7 +22,7 @@
 
     <style>
         .myFont {
-            font-family: 'Fira Sans', sans-serif !important;
+            font-family: var(--police) !important;
         }
 
         .headlogo {
@@ -89,13 +89,7 @@
             margin-bottom: 10px;
         }
 
-        .btn {
-            color: grey;
-        }
 
-        .btn:hover {
-            color: #079e39;
-        }
 
         .add {
             margin: 30px;
@@ -141,20 +135,10 @@
         }
 
         //#navbarSupportedContent > ul > li:hover > a > svg:hover {
-        //   fill: #079e39 !important;
+        //   fill: var(--vert) !important;
         //}
 
-        .Account:hover {
-            background-color: #079e39;
-            border-radius: 50% 20% / 10% 40%;
-            color: white !important;
-        }
 
-        .Account2:hover {
-            background-color: #FFD51A;
-            border-radius: 50% 20% / 10% 40%;
-            color: #079e39 !important;
-        }
 
         .menuPosition2 {
             display: flex;
@@ -179,11 +163,6 @@
             margin-bottom: unset !important;
         }
 
-        .deconnexion:hover {
-            background-color: #E63B11;
-            border-radius: 50% 20% / 10% 40%;
-            color: white !important;
-        }
 
         @media (max-width: 1800px) {
             .boGroupe {
@@ -284,7 +263,7 @@
     @include('layouts.navigation')
 
     <!-- Page Heading -->
-    <header class="bg-gray-100 shadow py-3">
+    <header class="bo-barre bg-gray-100 shadow py-3">
         <div style="display: unset">
             <!-- Navigation Links -->
             <nav class="navbar navbar-expand-lg navbar-light">

@@ -1,9 +1,10 @@
-/*@import 'roboto-font/css/fonts.css';*/
-/*@import '@fontsource/fira-sans/latin.css';*/
-@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* Back-office (et pages de connexion) : Tailwind + Bootstrap, habillés par les jetons du site (Refonte-Design, L6). */
+@import './tokens.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
 
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
 @import 'bootstrap/dist/css/bootstrap.css';
+@import './bo.css';

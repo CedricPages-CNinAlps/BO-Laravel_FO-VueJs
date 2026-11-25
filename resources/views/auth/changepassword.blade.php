@@ -10,12 +10,12 @@
 
         <div class="panel-body mt-4">
             @if (session('error'))
-                <div style="color: red; font-weight: bold; background-color: #f5dada">
+                <div style="color: red; font-weight: bold; background-color: var(--orange-pale)">
                     {{ session('error') }}
                 </div>
             @endif
             @if (session('success'))
-                <div style="color: green; font-weight: bold; background-color: #e2ffde">
+                <div style="color: green; font-weight: bold; background-color: var(--vert-pale)">
                     {{ session('success') }}
                 </div>
             @endif
