@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Système de design — Groupe MO (proposition Refonte-Design)</title>
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="composants.css">
+    <style>
+        .barre-maquette { position: fixed; left: 50%; bottom: var(--e-4); z-index: 70; translate: -50% 0; display: flex; gap: var(--e-2); padding: var(--e-2); border-radius: var(--r-pilule); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); box-shadow: var(--o-3); }
+        .barre-maquette a, .barre-maquette button { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 36px; padding: 0 var(--e-4); border: 0; border-radius: var(--r-pilule); background: transparent; font: 600 var(--t-petit) var(--police); color: var(--encre); text-decoration: none; cursor: pointer; }
+        .barre-maquette a:hover, .barre-maquette button:hover { background: var(--fond); }
+        .barre-maquette [aria-pressed="true"] { background: var(--encre); color: #fff; }
+
+        body { background: var(--fond); }
+        .tete { background: var(--encre); color: #fff; padding: var(--e-9) 0 var(--e-8); position: relative; }
+        .tete::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--degrade); }
+        .tete h1 { font-size: var(--t-h1); }
+        .tete p { color: var(--texte-inverse-2); font-size: var(--t-lead); margin-top: var(--e-4); max-width: 60ch; }
+        .sommaire { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-6); }
+        .sommaire a { padding: var(--e-2) var(--e-4); border-radius: var(--r-pilule); background: rgba(255,255,255,.08); text-decoration: none; font-weight: 600; font-size: var(--t-petit); }
+        .sommaire a:hover { background: rgba(255,255,255,.16); }
+
+        .bloc { background: #fff; border-radius: var(--r-grand); padding: clamp(1.5rem, 1rem + 2vw, 3rem); margin-bottom: var(--e-6); }
+        .bloc > h2 { font-size: var(--t-h2); margin-bottom: var(--e-2); }
+        .bloc > .regle { color: var(--texte-2); margin-bottom: var(--e-6); max-width: 70ch; }
+        .regle strong { color: var(--texte); }
+        .etiquette { font: 600 .75rem/1.4 ui-monospace, 'Cascadia Code', Consolas, monospace; color: var(--texte-2); }
+
+        .nuancier { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--e-4); }
+        .nuance { border: 1px solid var(--trait); border-radius: var(--r-moyen); overflow: hidden; }
+        .nuance__echantillon { height: 96px; display: flex; align-items: flex-end; justify-content: space-between; padding: var(--e-3); font-weight: 800; font-size: 1.25rem; }
+        .nuance__info { padding: var(--e-3); display: grid; gap: 2px; font-size: var(--t-petit); }
+        .nuance__info b { font-size: .9375rem; }
+        .ok { color: var(--vert); font-weight: 700; } .ko { color: var(--erreur); font-weight: 700; }
+
+        .echelle { display: grid; gap: var(--e-5); }
+        .echelle > div { display: grid; grid-template-columns: 170px 1fr; gap: var(--e-5); align-items: baseline; padding-bottom: var(--e-5); border-bottom: 1px solid var(--trait); }
+        @media (max-width: 599px) { .echelle > div { grid-template-columns: 1fr; gap: var(--e-2); } }
+
+        .rangee { display: flex; flex-wrap: wrap; gap: var(--e-4); align-items: center; }
+        .grille-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--e-5); }
+        .espace { display: flex; align-items: end; gap: var(--e-3); flex-wrap: wrap; }
+        .espace div { background: var(--vert-vif); border-radius: 3px; }
+        .forme { width: 120px; height: 90px; background: var(--fond); border: 1px solid var(--trait); display: grid; place-items: center; }
+        .ombre { width: 160px; height: 100px; background: #fff; border-radius: var(--r-moyen); display: grid; place-items: center; }
+
+        .piste-mouvement { position: relative; height: 56px; border-radius: var(--r-pilule); background: var(--fond); }
+        .piste-mouvement span { position: absolute; top: 8px; left: 8px; width: 40px; height: 40px; border-radius: 50%; background: var(--encre); }
+        .demo-mouvement:hover .piste-mouvement span, .demo-mouvement:focus-within .piste-mouvement span { left: calc(100% - 48px); }
+
+        .regles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--e-4); }
+        .regles > div { padding: var(--e-5); border-radius: var(--r-moyen); border: 1px solid var(--trait); }
+        .regles h3 { font-size: 1rem; margin-bottom: var(--e-2); display: flex; gap: var(--e-2); align-items: center; }
+        .regles p { font-size: .9375rem; color: var(--texte-2); }
+
+        /* Aperçu back-office : mêmes jetons, densité plus forte */
+        .bo { display: grid; grid-template-columns: 220px 1fr; border-radius: var(--r-moyen); overflow: hidden; border: 1px solid var(--trait); min-height: 460px; font-size: .9375rem; }
+        .bo__menu { background: var(--encre); color: var(--texte-inverse-2); padding: var(--e-5) var(--e-3); display: grid; align-content: start; gap: 2px; }
+        .bo__menu b { color: #fff; padding: 0 var(--e-3) var(--e-5); font-size: 1rem; }
+        .bo__menu a { padding: var(--e-2) var(--e-3); border-radius: var(--r-petit); text-decoration: none; transition: background-color var(--d-rapide), color var(--d-rapide); }
+        .bo__menu a:hover { background: rgba(255,255,255,.06); color: #fff; }
+        .bo__menu a[aria-current] { background: rgba(0,179,108,.16); color: #fff; box-shadow: inset 3px 0 0 var(--vert-vif); }
+        .bo__contenu { padding: var(--e-6); background: var(--fond); display: grid; gap: var(--e-5); align-content: start; }
+        .bo__haut { display: flex; justify-content: space-between; align-items: center; gap: var(--e-4); flex-wrap: wrap; }
+        .bo__haut h3 { font-size: 1.35rem; }
+        .tableau { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: var(--r-moyen); overflow: hidden; box-shadow: var(--o-1); }
+        .tableau th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texte-2); background: #fff; padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--trait); }
+        .tableau td { padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--trait); vertical-align: middle; }
+        .tableau tr:last-child td { border-bottom: 0; }
+        .tableau tbody tr { transition: background-color var(--d-rapide); }
+        .tableau tbody tr:hover { background: #fafafc; }
+        .vignette { width: 44px; height: 44px; border-radius: var(--r-petit); object-fit: contain; background: var(--fond); }
+        .icone-bouton { width: 36px; height: 36px; border: 1px solid var(--trait); border-radius: var(--r-petit); background: #fff; display: inline-grid; place-items: center; cursor: pointer; color: var(--texte-2); transition: color var(--d-rapide), border-color var(--d-rapide); }
+        .icone-bouton:hover { color: var(--vert); border-color: var(--vert); }
+        .icone-bouton--danger:hover { color: var(--erreur); border-color: var(--erreur); }
+        .interrupteur { position: relative; width: 44px; height: 24px; border-radius: 12px; background: #d4d3e0; border: 0; cursor: pointer; transition: background-color var(--d-moyen); }
+        .interrupteur::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: var(--o-1); transition: translate var(--d-moyen) var(--courbe-sortie); }
+        .interrupteur[aria-checked="true"] { background: var(--vert); }
+        .interrupteur[aria-checked="true"]::after { translate: 20px 0; }
+        .toast { position: fixed; right: var(--e-5); top: var(--e-5); z-index: 80; display: flex; gap: var(--e-3); align-items: center; padding: var(--e-3) var(--e-5); border-radius: var(--r-moyen); background: var(--encre); color: #fff; box-shadow: var(--o-3); translate: 0 -150%; transition: translate var(--d-moyen) var(--courbe-sortie); }
+        .toast.visible { translate: 0 0; }
+        @media (max-width: 959px) { .bo { grid-template-columns: 1fr; } .bo__menu { display: none; } .tableau .masque-mobile { display: none; } }
+    </style>
+</head>
+<body>
+<header class="tete">
+    <div class="conteneur">
+        <span class="sur-titre" style="color:var(--vert-vif)">Refonte-Design · proposition du 25/11/2026</span>
+        <h1 style="margin-top:var(--e-4)">Système de design Groupe MO</h1>
+        <p>Une seule source pour le site public et le back-office : les jetons de <code>tokens.css</code> alimentent le thème Vuetify, la configuration Tailwind et chaque composant. Rien d'autre ne fixe une couleur, une taille ou une durée.</p>
+        <nav class="sommaire" aria-label="Sommaire">
+            <a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#espaces">Espaces et formes</a><a href="#boutons">Boutons</a>
+            <a href="#cartes">Cartes et badges</a><a href="#champs">Formulaires</a><a href="#mouvement">Mouvement</a><a href="#bo">Back-office</a><a href="#regles">Règles</a>
+        </nav>
+    </div>
+</header>
+
+<main class="conteneur" style="padding-block:var(--e-7) var(--e-10)">
+
+    <section class="bloc" id="couleurs">
+        <h2>Couleurs</h2>
+        <p class="regle">Tirées du logo. <strong>Encre</strong> pour les fonds sombres et les titres, <strong>vert</strong> pour toute action, <strong>orange</strong> en accent. Le dégradé signature reste rare : un trait, un mot, un fond animé. Les contrastes sont calculés selon WCAG 2.2, niveau AA (4,5:1 pour le texte courant, 3:1 pour le texte de grande taille).</p>
+        <div class="nuancier">
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--encre);color:#fff">Aa<span class="etiquette" style="color:#fff">18:1</span></div><div class="nuance__info"><b>Encre</b><span class="etiquette">--encre #15132E</span><span class="ok">Texte sur blanc ✓</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--vert);color:#fff">Aa<span class="etiquette" style="color:#fff">4,55:1</span></div><div class="nuance__info"><b>Vert action</b><span class="etiquette">--vert #00875A</span><span class="ok">Bouton, texte blanc ✓</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--vert-fonce);color:#fff">Aa</div><div class="nuance__info"><b>Vert foncé</b><span class="etiquette">--vert-fonce #006B47</span><span>Survol, appui</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--vert-vif);color:var(--encre)">Aa<span class="etiquette" style="color:var(--encre)">6,6:1 / encre</span></div><div class="nuance__info"><b>Vert logo</b><span class="etiquette">--vert-vif #00B36C</span><span>Sur fond sombre, décor</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--orange);color:var(--encre)">Aa<span class="etiquette" style="color:var(--encre)">4,7:1 / encre</span></div><div class="nuance__info"><b>Orange logo</b><span class="etiquette">--orange #DC5829</span><span>Accent, décor</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--orange-texte);color:#fff">Aa<span class="etiquette" style="color:#fff">5,3:1</span></div><div class="nuance__info"><b>Orange texte</b><span class="etiquette">--orange-texte #B9461C</span><span class="ok">Texte sur blanc ✓</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--jaune);color:var(--encre)">Aa<span class="etiquette" style="color:var(--encre)">11:1 / encre</span></div><div class="nuance__info"><b>Jaune</b><span class="etiquette">--jaune #F0C83B</span><span>Surlignage sur sombre</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:var(--fond);color:var(--texte-2)">Aa</div><div class="nuance__info"><b>Fond</b><span class="etiquette">--fond #F6F6F9</span><span>Sections alternées</span></div></div>
+            <div class="nuance"><div class="nuance__echantillon" style="background:#fff;color:var(--texte-2)">Aa<span class="etiquette">6,7:1</span></div><div class="nuance__info"><b>Texte secondaire</b><span class="etiquette">--texte-2 #5B5A72</span><span class="ok">Sur blanc ✓</span></div></div>
+            <div class="nuance" style="border-color:var(--erreur)"><div class="nuance__echantillon" style="background:#079e39;color:#fff">Aa<span class="etiquette" style="color:#fff">3,52:1</span></div><div class="nuance__info"><b>Vert actuel (retiré)</b><span class="etiquette">#079E39 · 97 usages</span><span class="ko">Texte sur blanc ✗</span></div></div>
+        </div>
+        <div style="height:56px;border-radius:var(--r-moyen);background:var(--degrade);margin-top:var(--e-5)"></div>
+        <p class="etiquette" style="margin-top:var(--e-2)">--degrade · #EF483B → #F0C83B → #00B36C → #00B3C1 → #6E489D (dégradé du logo)</p>
+    </section>
+
+    <section class="bloc" id="typo">
+        <h2>Typographie</h2>
+        <p class="regle">Une seule famille, <strong>Plus Jakarta Sans</strong> (variable, 200 à 800, licence OFL, ~49 Ko en latin), <strong>hébergée sur le site</strong> : aujourd'hui Fira Sans est chargée depuis fonts.gstatic.com, ce qui transmet l'adresse IP des visiteurs à Google (problème RGPD). Tailles fluides avec <code>clamp()</code> : plus besoin des 30 points de rupture actuels pour les titres.</p>
+        <div class="echelle">
+            <div><span class="etiquette">--t-display · 42→88 px · 800</span><span style="font-size:var(--t-display);font-weight:800;letter-spacing:-.04em;line-height:1">Bâtisseurs</span></div>
+            <div><span class="etiquette">--t-h1 · 35→64 px · 800</span><span style="font-size:var(--t-h1);font-weight:800;letter-spacing:-.03em;line-height:1.08">Titre de page</span></div>
+            <div><span class="etiquette">--t-h2 · 29→44 px · 800</span><span style="font-size:var(--t-h2);font-weight:800;letter-spacing:-.025em">Titre de section</span></div>
+            <div><span class="etiquette">--t-h3 · 19→24 px · 800</span><span style="font-size:var(--t-h3);font-weight:800">Titre de carte</span></div>
+            <div><span class="etiquette">--t-lead · 18→21 px</span><span style="font-size:var(--t-lead);color:var(--texte-2)">Chapeau qui introduit une section en une ou deux phrases.</span></div>
+            <div><span class="etiquette">--t-corps · 17 px · 1,65</span><span>Texte courant, aligné à gauche (fini le texte justifié, qui crée des trous difficiles à lire), 72 caractères par ligne au maximum.</span></div>
+            <div><span class="etiquette">--t-sur · 13 px · 700</span><span class="sur-titre">Sur-titre de section</span></div>
+        </div>
+    </section>
+
+    <section class="bloc" id="espaces">
+        <h2>Espaces, formes et ombres</h2>
+        <p class="regle">Espacements sur une base de 4 px, une marge de section fluide (<code>--section</code>, 64→128 px) et une largeur de contenu unique (1 280 px). Trois rayons, trois ombres teintées encre.</p>
+        <div class="espace">
+            <div style="width:4px;height:4px"></div><div style="width:8px;height:8px"></div><div style="width:12px;height:12px"></div><div style="width:16px;height:16px"></div><div style="width:24px;height:24px"></div><div style="width:32px;height:32px"></div><div style="width:48px;height:48px"></div><div style="width:64px;height:64px"></div><div style="width:96px;height:96px"></div><div style="width:128px;height:128px"></div>
+        </div>
+        <p class="etiquette" style="margin:var(--e-2) 0 var(--e-6)">--e-1 … --e-10 : 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px</p>
+        <div class="rangee">
+            <div class="forme" style="border-radius:var(--r-petit)"><span class="etiquette">--r-petit 8</span></div>
+            <div class="forme" style="border-radius:var(--r-moyen)"><span class="etiquette">--r-moyen 16</span></div>
+            <div class="forme" style="border-radius:var(--r-grand)"><span class="etiquette">--r-grand 28</span></div>
+            <div class="forme" style="border-radius:var(--r-pilule);width:160px"><span class="etiquette">--r-pilule</span></div>
+        </div>
+        <div class="rangee" style="margin-top:var(--e-6);padding:var(--e-5);background:var(--fond);border-radius:var(--r-moyen)">
+            <div class="ombre" style="box-shadow:var(--o-1)"><span class="etiquette">--o-1 repos</span></div>
+            <div class="ombre" style="box-shadow:var(--o-2)"><span class="etiquette">--o-2 survol</span></div>
+            <div class="ombre" style="box-shadow:var(--o-3)"><span class="etiquette">--o-3 flottant</span></div>
+        </div>
+    </section>
+
+    <section class="bloc" id="boutons">
+        <h2>Boutons et liens</h2>
+        <p class="regle">Un seul composant, quatre variantes et une taille réduite. Forme en pilule, 48 px de haut (cible tactile confortable), remplissage qui glisse au survol, flèche qui avance. Remplace les <code>v-btn</code> gris « elevated » et leurs styles en ligne.</p>
+        <div class="rangee">
+            <a class="bouton" href="#boutons" data-aimant>Principal <span class="fleche" aria-hidden="true">→</span></a>
+            <a class="bouton bouton--contour" href="#boutons">Contour</a>
+            <a class="bouton bouton--petit" href="#boutons">Petit</a>
+            <button class="bouton" disabled>Désactivé</button>
+            <a class="lien-fleche" href="#boutons">Lien fléché →</a>
+        </div>
+        <div class="rangee" style="margin-top:var(--e-5);padding:var(--e-6);background:var(--encre);border-radius:var(--r-moyen)">
+            <a class="bouton bouton--clair" href="#boutons">Clair</a>
+            <a class="bouton bouton--fantome" href="#boutons">Fantôme</a>
+            <a class="bouton" href="#boutons">Principal</a>
+            <a class="lien-fleche" href="#boutons" style="color:var(--vert-vif)">Lien fléché →</a>
+        </div>
+    </section>
+
+    <section class="bloc" id="cartes">
+        <h2>Cartes et badges</h2>
+        <p class="regle">Une carte unique (<code>BaseCarte</code>) remplace les 12 composants <code>Bloc*.vue</code> qui affichent une carte (sur 17) : média, corps, pied. Au survol, l'image s'agrandit lentement, l'ombre monte et un trait au dégradé se dessine. L'inclinaison 3D est réservée aux grilles de produits, marques et équipe, et seulement sur ordinateur.</p>
+        <div class="grille-demo" data-decale>
+            <a class="carte incline" href="#cartes"><div class="carte__media"><img src="../../public/images/import/activities/20220616070328.jpg" alt=""></div><div class="carte__corps"><span class="badge badge--vert" style="justify-self:start">Service</span><h3>Carte avec inclinaison</h3><p>Survolez-la : inclinaison, reflet, zoom et trait au dégradé.</p></div><div class="carte__pied"><span class="lien-fleche">En savoir plus →</span></div></a>
+            <a class="carte" href="#cartes"><div class="carte__media"><img src="../../public/images/import/post-articles/20220712081405.jpg" alt=""></div><div class="carte__corps"><span class="badge badge--orange" style="justify-self:start">Événement</span><h3>Carte simple</h3><p>Pour les listes longues (actualités, offres d'emploi).</p></div></a>
+            <div class="carte carte--sombre"><div class="carte__corps"><span class="badge badge--sombre" style="justify-self:start;background:rgba(255,255,255,.1)"><span class="point-vivant"></span> Nouveau</span><h3>Carte sombre</h3><p>Sur les sections encre : chiffres, mises en avant.</p></div></div>
+        </div>
+        <div class="rangee" style="margin-top:var(--e-5)">
+            <span class="badge">Neutre</span><span class="badge badge--vert">Vert</span><span class="badge badge--orange">Orange</span><span class="badge badge--sombre">Sombre</span><span class="badge badge--vert"><span class="point-vivant"></span> Ouvert</span>
+        </div>
+    </section>
+
+    <section class="bloc" id="champs">
+        <h2>Formulaires</h2>
+        <p class="regle">Champs de 48 px, libellé toujours visible au-dessus (jamais seulement un texte indicatif), anneau vert au focus, message d'erreur relié au champ. Mêmes champs pour le contact, l'ouverture de compte pro, la candidature et le back-office.</p>
+        <div class="grille-demo">
+            <div class="champ"><label for="d1">Champ</label><input id="d1" placeholder="Votre nom"><span class="aide">Texte d'aide facultatif.</span></div>
+            <div class="champ champ--erreur"><label for="d2">En erreur</label><input id="d2" value="contact@" aria-invalid="true" aria-describedby="d2a"><span class="aide" id="d2a">Adresse incomplète.</span></div>
+            <div class="champ"><label for="d3">Liste</label><select id="d3"><option>CMO Saint-Égrève</option><option>DMO Chambéry</option></select></div>
+        </div>
+    </section>
+
+    <section class="bloc" id="mouvement">
+        <h2>Mouvement</h2>
+        <p class="regle">Trois durées et deux courbes, pas une de plus. <strong>Rapide</strong> pour les retours immédiats (survol, focus), <strong>moyen</strong> pour ce qui s'ouvre, <strong>lent</strong> pour ce qui apparaît au défilement. Courbe de sortie « expo » pour les entrées : rapide au début, douce à l'arrivée. Survolez chaque piste.</p>
+        <div class="grille-demo">
+            <div class="demo-mouvement" tabindex="0"><p class="etiquette">--d-rapide 160 ms · standard</p><div class="piste-mouvement"><span style="transition:left var(--d-rapide) var(--courbe-standard)"></span></div></div>
+            <div class="demo-mouvement" tabindex="0"><p class="etiquette">--d-moyen 320 ms · sortie</p><div class="piste-mouvement"><span style="transition:left var(--d-moyen) var(--courbe-sortie)"></span></div></div>
+            <div class="demo-mouvement" tabindex="0"><p class="etiquette">--d-lent 700 ms · sortie</p><div class="piste-mouvement"><span style="transition:left var(--d-lent) var(--courbe-sortie)"></span></div></div>
+        </div>
+        <p class="regle" style="margin:var(--e-5) 0 0">Si le visiteur demande moins d'animations (réglage du système, <code>prefers-reduced-motion</code>), toutes les durées passent à 0. Le bouton ◐ en bas de page simule ce réglage.</p>
+    </section>
+
+    <section class="bloc" id="bo">
+        <h2>Back-office</h2>
+        <p class="regle">Le back-office (Blade + Tailwind + Bootstrap 5 + jQuery, police Nunito, accents indigo de Breeze) adopte les mêmes jetons. Tailwind lit <code>tokens.css</code> ; Bootstrap est retiré. Les animations y sont limitées aux retours d'action : survol, notification, interrupteur.</p>
+        <div class="bo">
+            <nav class="bo__menu" aria-label="Menu du back-office (aperçu)">
+                <b>Groupe MO · BO</b>
+                <a href="#bo">Tableau de bord</a><a href="#bo" aria-current="page">Marques</a><a href="#bo">Produits</a><a href="#bo">Actualités</a><a href="#bo">Agences</a><a href="#bo">Équipe</a><a href="#bo">Offres d'emploi</a><a href="#bo">Contenus</a>
+            </nav>
+            <div class="bo__contenu">
+                <div class="bo__haut"><h3>Marques <span class="badge" style="vertical-align:middle">156</span></h3><button class="bouton bouton--petit" type="button" data-toast>+ Ajouter une marque</button></div>
+                <div class="champ" style="max-width:340px"><label for="bo-r" class="visuellement-cache">Rechercher</label><input id="bo-r" placeholder="Rechercher une marque…"></div>
+                <table class="tableau">
+                    <thead><tr><th>Logo</th><th>Nom</th><th class="masque-mobile">Catégorie</th><th>Visible</th><th><span class="visuellement-cache">Actions</span></th></tr></thead>
+                    <tbody>
+                        <tr><td><img class="vignette" src="../../public/images/import/brands/20220427154302.svg" alt=""></td><td><b>Sika</b></td><td class="masque-mobile">Chimie du bâtiment</td><td><button class="interrupteur" role="switch" aria-checked="true" aria-label="Visible"></button></td><td><span class="icone-bouton" title="Modifier">✎</span> <span class="icone-bouton icone-bouton--danger" title="Supprimer">🗑</span></td></tr>
+                        <tr><td><img class="vignette" src="../../public/images/import/brands/20220419153800.svg" alt=""></td><td><b>Makita</b></td><td class="masque-mobile">Électroportatif</td><td><button class="interrupteur" role="switch" aria-checked="true" aria-label="Visible"></button></td><td><span class="icone-bouton" title="Modifier">✎</span> <span class="icone-bouton icone-bouton--danger" title="Supprimer">🗑</span></td></tr>
+                        <tr><td><img class="vignette" src="../../public/images/import/brands/20220330144539.svg" alt=""></td><td><b>Cosmos Coffrage</b></td><td class="masque-mobile">Coffrage</td><td><button class="interrupteur" role="switch" aria-checked="false" aria-label="Visible"></button></td><td><span class="icone-bouton" title="Modifier">✎</span> <span class="icone-bouton icone-bouton--danger" title="Supprimer">🗑</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="bloc" id="regles">
+        <h2>Règles d'uniformité</h2>
+        <p class="regle">Elles s'appliquent à tout le code de la refonte et seront vérifiées à chaque revue.</p>
+        <div class="regles">
+            <div><h3>🎨 Aucune valeur en dur</h3><p>Pas de couleur hexadécimale, de taille en px ou de durée dans un composant : uniquement des jetons (<code>var(--…)</code> ou couleurs du thème Vuetify).</p></div>
+            <div><h3>🚫 Zéro !important</h3><p>Le code actuel en compte 251. Les styles sont limités au composant (scoped) et la typographie vient de la base, pas de surcharges globales.</p></div>
+            <div><h3>📐 4 points de rupture</h3><p>Ceux de Vuetify : 600, 960, 1 280, 1 920 px. Aujourd'hui on en compte une trentaine (344, 374, 530, 822…).</p></div>
+            <div><h3>🧩 Un composant par besoin</h3><p>1 en-tête de page (au lieu de 5 Jumbotron), 1 carte (au lieu de 12 Bloc), 1 titre de section, 1 bouton.</p></div>
+            <div><h3>♿ Accessible par défaut</h3><p>Contraste AA, focus visible, cibles de 44 px, lien d'évitement, texte sélectionnable (le site interdit aujourd'hui toute sélection de texte).</p></div>
+            <div><h3>🌀 Animer avec sobriété</h3><p>Seulement <code>transform</code> et <code>opacity</code>, un seul canvas WebGL par page, pause hors écran, tout coupé si le visiteur le demande.</p></div>
+        </div>
+    </section>
+</main>
+
+<div class="toast" role="status" aria-live="polite"><span class="point-vivant"></span> Marque enregistrée</div>
+
+<div class="barre-maquette" role="toolbar" aria-label="Outils de la maquette">
+    <a href="index.html">Accueil</a>
+    <a href="page.html">Page intérieure</a>
+    <a href="systeme.html" aria-current="page"><b>Système de design</b></a>
+    <button type="button" data-calme aria-pressed="false">◐ <span>Animations actives</span></button>
+</div>
+
+<script src="animations.js"></script>
+<script>
+    document.querySelectorAll('.interrupteur').forEach(i => i.addEventListener('click', () => i.setAttribute('aria-checked', String(i.getAttribute('aria-checked') !== 'true'))))
+    const toast = document.querySelector('.toast')
+    document.querySelector('[data-toast]').addEventListener('click', () => { toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 2400) })
+</script>
+</body>
+</html>

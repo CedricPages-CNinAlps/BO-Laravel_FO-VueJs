@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquette — Accueil Groupe MO (proposition Refonte-Design)</title>
+    <meta name="description" content="Maquette de travail : nouvelle direction graphique et animations du site Groupe MO.">
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="composants.css">
+    <style>
+        /* ---------- Barre de la maquette (n'existera pas sur le site) ---------- */
+        .barre-maquette { position: fixed; left: 50%; bottom: var(--e-4); z-index: 70; translate: -50% 0; display: flex; gap: var(--e-2); padding: var(--e-2); border-radius: var(--r-pilule); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); box-shadow: var(--o-3); font-size: var(--t-petit); }
+        .barre-maquette a, .barre-maquette button { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 36px; padding: 0 var(--e-4); border: 0; border-radius: var(--r-pilule); background: transparent; font: 600 var(--t-petit) var(--police); color: var(--encre); text-decoration: none; cursor: pointer; }
+        .barre-maquette a:hover, .barre-maquette button:hover { background: var(--fond); }
+        .barre-maquette [aria-pressed="true"] { background: var(--encre); color: #fff; }
+        @media (max-width: 599px) { .barre-maquette { bottom: auto; top: 96px; } .barre-maquette .masque-mobile { display: none; } }
+
+        /* ---------- Héros ---------- */
+        .heros { position: relative; min-height: min(100svh, 980px); display: grid; align-items: center; padding: 140px 0 var(--e-9); color: #fff; overflow: hidden; isolation: isolate;
+            background: radial-gradient(60% 70% at 15% 85%, rgba(0,179,108,.35), transparent 60%), radial-gradient(50% 60% at 85% 10%, rgba(220,88,41,.35), transparent 60%), var(--encre); }
+        .heros canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+        .heros::after { /* grain très léger pour un rendu « matière » */
+            content: ""; position: absolute; inset: 0; z-index: -1; opacity: .07; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+        .heros__grille { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--e-8); align-items: center; }
+        .heros h1 { font-size: var(--t-display); letter-spacing: -.04em; margin: var(--e-5) 0; }
+        .heros__chapeau { font-size: var(--t-lead); color: rgba(255,255,255,.78); max-width: 36rem; }
+        .heros__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-7); }
+        .heros__media { position: relative; }
+        .heros__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-grand); overflow: hidden; box-shadow: var(--o-3); }
+        .heros__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+        .heros__flottant { position: absolute; display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); border-radius: var(--r-moyen); background: rgba(255,255,255,.95); color: var(--encre); box-shadow: var(--o-3); font-size: var(--t-petit); font-weight: 600; animation: flotte 6s ease-in-out infinite; }
+        .heros__flottant strong { display: block; font-size: 1.25rem; font-weight: 800; }
+        .heros__flottant--1 { left: -12%; bottom: 14%; }
+        .heros__flottant--2 { right: -6%; top: 10%; animation-delay: -3s; }
+        .icone-rond { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #e3f4ec; color: var(--vert); flex-shrink: 0; }
+        @keyframes flotte { 50% { transform: translateY(-12px); } }
+        .defiler { position: absolute; left: 50%; bottom: var(--e-6); translate: -50% 0; display: grid; justify-items: center; gap: var(--e-2); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); text-decoration: none; }
+        .defiler span { width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.4); border-radius: 14px; position: relative; }
+        .defiler span::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: molette 1.8s var(--courbe-sortie) infinite; }
+        @keyframes molette { 0% { opacity: 0; transform: translateY(-4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+        @media (max-width: 959px) {
+            .heros__grille { grid-template-columns: 1fr; }
+            .heros__media { max-width: 420px; }
+            .heros__flottant--1 { left: -4%; } .heros__flottant--2 { right: -4%; }
+            .defiler { display: none; }
+        }
+
+        /* ---------- Bandeau de mots-clés ---------- */
+        .bandeau { background: var(--vert); color: #fff; padding: var(--e-5) 0; transform: rotate(-1.5deg) scale(1.02); margin-top: -28px; position: relative; z-index: 2; box-shadow: var(--o-2); }
+        .bandeau .defilant__piste { gap: var(--e-6); padding-right: var(--e-6); }
+        .bandeau span { font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem); font-weight: 800; letter-spacing: -.02em; white-space: nowrap; display: inline-flex; align-items: center; gap: var(--e-6); }
+        .bandeau span::after { content: "✦"; color: var(--jaune); font-size: .8em; }
+
+        /* ---------- Métiers ---------- */
+        .metiers { display: grid; gap: var(--e-5); grid-template-columns: repeat(6, 1fr); }
+        .metiers > :nth-child(-n+2) { grid-column: span 3; }
+        .metiers > :nth-child(n+3) { grid-column: span 2; }
+        .metiers > :nth-child(-n+2) .carte__media { aspect-ratio: 16 / 9; }
+        .carte__numero { position: absolute; top: var(--e-4); left: var(--e-4); z-index: 1; }
+        @media (max-width: 959px) { .metiers { grid-template-columns: 1fr 1fr; } .metiers > * { grid-column: auto !important; } }
+        @media (max-width: 599px) { .metiers { grid-template-columns: 1fr; } }
+
+        /* ---------- Chiffres clés ---------- */
+        .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.1); }
+        .chiffre { padding: var(--e-7) var(--e-5) 0; border-right: 1px solid rgba(255,255,255,.1); }
+        .chiffre:last-child { border-right: 0; }
+        .chiffre__valeur { white-space: nowrap; font-size: clamp(2.6rem, 1.6rem + 3.4vw, 5rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+        .chiffre__valeur small { font-size: .45em; letter-spacing: -.02em; color: var(--vert-vif); }
+        .chiffre p { margin-top: var(--e-3); color: var(--texte-inverse-2); }
+        @media (max-width: 959px) { .chiffres { grid-template-columns: 1fr 1fr; } .chiffre:nth-child(2) { border-right: 0; } }
+
+        /* ---------- Valeurs : titre collant + liste ---------- */
+        .valeurs { display: grid; grid-template-columns: 5fr 7fr; gap: var(--e-9); align-items: start; }
+        .valeurs__titre { position: sticky; top: 120px; }
+        .valeur { display: grid; grid-template-columns: auto 1fr; gap: var(--e-5); padding: var(--e-6) 0; border-top: 1px solid var(--trait); }
+        .valeur:last-child { border-bottom: 1px solid var(--trait); }
+        .valeur__icone { width: 72px; height: 72px; border-radius: var(--r-moyen); background: var(--fond); display: grid; place-items: center; transition: background-color var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+        .valeur__icone img { width: 44px; height: 44px; object-fit: contain; }
+        .valeur:hover .valeur__icone { background: #e3f4ec; transform: rotate(-6deg) scale(1.05); }
+        .valeur h3 { font-size: var(--t-h3); margin-bottom: var(--e-2); }
+        @media (max-width: 959px) { .valeurs { grid-template-columns: 1fr; gap: var(--e-6); } .valeurs__titre { position: static; } }
+
+        /* ---------- Agences ---------- */
+        .agences { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: var(--e-5); align-items: stretch; }
+        .agence .carte__corps { gap: var(--e-4); }
+        .agence dl { display: grid; grid-template-columns: auto 1fr; gap: var(--e-2) var(--e-4); margin: 0; font-size: .9375rem; }
+        .agence dt { color: var(--texte-2); }
+        .agence dd { margin: 0; font-weight: 600; }
+        .carte-region { position: relative; border-radius: var(--r-moyen); background: var(--encre); overflow: hidden; min-height: 360px; }
+        .carte-region svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .repere { cursor: pointer; }
+        .repere .halo { transform-origin: center; transform-box: fill-box; animation: halo 2.4s var(--courbe-sortie) infinite; }
+        @keyframes halo { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3); opacity: 0; } }
+        .trace { stroke-dasharray: 6 8; animation: trace 1.2s linear infinite; }
+        @keyframes trace { to { stroke-dashoffset: -28; } }
+        @media (max-width: 959px) { .agences { grid-template-columns: 1fr 1fr; } .carte-region { grid-column: 1 / -1; } }
+        @media (max-width: 599px) { .agences { grid-template-columns: 1fr; } }
+
+        /* ---------- Marques ---------- */
+        .logo-marque { height: 64px; width: 150px; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter var(--d-moyen), opacity var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+        .logo-marque:hover { filter: none; opacity: 1; transform: scale(1.08); }
+
+        /* ---------- Actualités ---------- */
+        .actu .carte__media { aspect-ratio: 16 / 10; }
+        .actu time { font-size: var(--t-petit); color: var(--texte-2); font-weight: 600; }
+
+        /* ---------- Appel « prenons un café » ---------- */
+        .appel { position: relative; overflow: hidden; border-radius: var(--r-grand); padding: clamp(2.5rem, 1rem + 6vw, 6rem); background: var(--encre); color: #fff; isolation: isolate; }
+        .appel::before { content: ""; position: absolute; inset: -50%; z-index: -1; background: conic-gradient(from 0deg, #ef483b, #f0c83b, #00b36c, #00b3c1, #6e489d, #ef483b); filter: blur(80px); opacity: .45; animation: tourne 18s linear infinite; }
+        .appel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 30% 50%, transparent, rgba(21,19,46,.75) 70%); }
+        @keyframes tourne { to { transform: rotate(1turn); } }
+        .appel h2 { font-size: var(--t-h1); max-width: 14ch; }
+        .appel__grille { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--e-7); align-items: end; }
+        .tasse { font-size: 4rem; line-height: 1; display: inline-block; animation: vapeur 3s ease-in-out infinite; }
+        @keyframes vapeur { 50% { transform: translateY(-6px) rotate(-4deg); } }
+        @media (max-width: 959px) { .appel__grille { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<div class="progression" aria-hidden="true"></div>
+
+<!-- =================== EN-TÊTE =================== -->
+<header class="entete">
+    <div class="conteneur entete__barre">
+        <a class="entete__logo" href="#" aria-label="Groupe MO, accueil">
+            <span style="display:grid;place-items:center;background:#fff;border-radius:14px;padding:4px 8px;">
+                <img src="../../public/assets/logos/Groupe_MO.svg" alt="" width="74" height="52">
+            </span>
+            Groupe MO
+        </a>
+        <nav class="entete__nav" aria-label="Navigation principale">
+            <a href="#" aria-current="page">Accueil</a>
+            <a href="#">Le groupe</a>
+            <a href="#">Nos marques</a>
+            <a href="#agences">Agences</a>
+            <a href="#actualites">Actualités</a>
+            <a href="#">Nous rejoindre</a>
+        </nav>
+        <div class="entete__actions">
+            <a class="bouton bouton--fantome bouton--petit" href="#">MO Shop <span aria-hidden="true">↗</span></a>
+            <a class="bouton bouton--petit" href="#cafe" data-aimant>Prenons un café</a>
+        </div>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
+    </div>
+</header>
+
+<div class="menu-mobile" id="menu-mobile">
+    <nav aria-label="Navigation mobile">
+        <a href="#" style="--i:0">Accueil</a>
+        <a href="#" style="--i:1">Le groupe</a>
+        <a href="#" style="--i:2">Nos marques</a>
+        <a href="#agences" style="--i:3">Agences</a>
+        <a href="#actualites" style="--i:4">Actualités</a>
+        <a href="#" style="--i:5">Nous rejoindre</a>
+        <a href="#" style="--i:6">MO Shop ↗</a>
+    </nav>
+    <a class="bouton" href="#cafe">Prenons un café</a>
+    <p class="texte-2" style="color:var(--texte-inverse-2)">CMO Saint-Égrève · 04 76 56 15 15<br>DMO Chambéry · 04 79 25 50 20</p>
+</div>
+
+<main id="contenu">
+    <!-- =================== HÉROS =================== -->
+    <section class="heros" aria-labelledby="titre-heros">
+        <canvas data-shader aria-hidden="true"></canvas>
+        <div class="conteneur heros__grille">
+            <div>
+                <span class="badge badge--sombre revele" style="background:rgba(255,255,255,.1)"><span class="point-vivant"></span> 2 magasins en Isère et Savoie</span>
+                <h1 id="titre-heros" class="titre-anime">Bâtisseurs, <span class="mot-degrade">bienvenue</span> chez vous</h1>
+                <p class="heros__chapeau revele" style="--i:3">Outillage, matériel et conseils pour les professionnels du BTP en Auvergne-Rhône-Alpes. Depuis près de 30 ans, on fait avancer vos chantiers.</p>
+                <div class="heros__actions revele" style="--i:4">
+                    <a class="bouton" href="#metiers" data-aimant>Découvrir nos services <span class="fleche" aria-hidden="true">→</span></a>
+                    <a class="bouton bouton--fantome" href="#agences">Trouver une agence</a>
+                </div>
+            </div>
+            <div class="heros__media revele" style="--i:2">
+                <div class="heros__photo revele-image">
+                    <img src="../../public/images/import/other/20220615150542.jpg" alt="Un compagnon règle une banche de coffrage sur un chantier" data-parallaxe="40">
+                </div>
+                <div class="heros__flottant heros__flottant--1">
+                    <span class="icone-rond" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                    </span>
+                    <span><strong>Livraison</strong>sur vos chantiers</span>
+                </div>
+                <div class="heros__flottant heros__flottant--2">
+                    <span class="icone-rond" style="background:#fbe9e1;color:var(--orange-texte)" aria-hidden="true">☕</span>
+                    <span><strong>+30 000</strong>cafés partagés</span>
+                </div>
+            </div>
+        </div>
+        <a class="defiler" href="#metiers" aria-label="Faire défiler vers nos services"><span></span>Défiler</a>
+    </section>
+
+    <!-- =================== BANDEAU =================== -->
+    <div class="bandeau" aria-hidden="true">
+        <div class="defilant" style="--duree:30s">
+            <div class="defilant__piste"><span>Conseil en magasin</span><span>SAV &amp; atelier</span><span>Livraison chantier</span><span>Location de matériel</span><span>Commande en ligne</span></div>
+            <div class="defilant__piste"><span>Conseil en magasin</span><span>SAV &amp; atelier</span><span>Livraison chantier</span><span>Location de matériel</span><span>Commande en ligne</span></div>
+        </div>
+    </div>
+
+    <!-- =================== MÉTIERS =================== -->
+    <section class="section" id="metiers" aria-labelledby="titre-metiers">
+        <div class="conteneur">
+            <div class="titre-section">
+                <span class="sur-titre revele">Nos métiers</span>
+                <h2 id="titre-metiers" class="titre-anime">Tout ce qu'il faut pour que le chantier avance</h2>
+                <p class="revele" style="--i:2">Cinq services pensés pour les contraintes des professionnels du bâtiment, du conseil au comptoir jusqu'à la livraison sur site.</p>
+            </div>
+            <div class="metiers" data-decale>
+                <a class="carte incline" href="#">
+                    <div class="carte__media"><span class="badge badge--sombre carte__numero">01</span><img src="../../public/images/import/activities/20220616065835.jpg" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><h3>Conseil en magasin</h3><p>Des équipes passionnées qui connaissent vos métiers et vous orientent vers le bon outil, du premier coup.</p></div>
+                    <div class="carte__pied"><span class="lien-fleche">En savoir plus →</span></div>
+                </a>
+                <a class="carte incline" href="#">
+                    <div class="carte__media"><span class="badge badge--sombre carte__numero">02</span><img src="../../public/images/import/activities/20220616070019.jpg" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><h3>SAV &amp; atelier de réparation</h3><p>Diagnostic, entretien et réparation de votre matériel pour limiter les arrêts de chantier.</p></div>
+                    <div class="carte__pied"><span class="lien-fleche">En savoir plus →</span></div>
+                </a>
+                <a class="carte incline" href="#">
+                    <div class="carte__media"><span class="badge badge--sombre carte__numero">03</span><img src="../../public/images/import/activities/20220616070328.jpg" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><h3>Livraison &amp; logistique</h3><p>Vos commandes livrées sur chantier pour gagner du temps.</p></div>
+                </a>
+                <a class="carte incline" href="#">
+                    <div class="carte__media"><span class="badge badge--sombre carte__numero">04</span><img src="../../public/images/import/activities/20220616070554.jpg" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><h3>Location de matériel BTP</h3><p>Coffrage, étaiement, outillage : un parc disponible pour vos besoins ponctuels.</p></div>
+                </a>
+                <a class="carte incline" href="#">
+                    <div class="carte__media"><span class="badge badge--sombre carte__numero">05</span><img src="../../public/images/import/activities/20220524130654.jpg" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><h3>Commandes en ligne</h3><p>Le MO Shop, la boutique dédiée aux pros du BTP, ouverte 24 h/24.</p></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== CHIFFRES CLÉS =================== -->
+    <section class="section section--sombre" aria-labelledby="titre-chiffres">
+        <div class="conteneur">
+            <div class="titre-section">
+                <span class="sur-titre revele">Nos chiffres clés</span>
+                <h2 id="titre-chiffres" class="titre-anime">Une maison de bâtisseurs, à taille humaine</h2>
+            </div>
+            <div class="chiffres" data-decale>
+                <div class="chiffre"><div class="chiffre__valeur"><span data-compteur="30">30</span><small> ans</small></div><p>aux côtés des pros du bâtiment</p></div>
+                <div class="chiffre"><div class="chiffre__valeur"><span data-compteur="2">2</span><small> agences</small></div><p>Saint-Égrève et Chambéry</p></div>
+                <div class="chiffre"><div class="chiffre__valeur"><span data-compteur="25">25</span><small> équipiers</small></div><p>à votre écoute</p></div>
+                <div class="chiffre"><div class="chiffre__valeur">+<span data-compteur="30000">30 000</span></div><p>cafés partagés avec nos clients</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== VALEURS =================== -->
+    <section class="section" aria-labelledby="titre-valeurs">
+        <div class="conteneur valeurs">
+            <div class="valeurs__titre titre-section" style="margin-bottom:0">
+                <span class="sur-titre revele">Nos valeurs</span>
+                <h2 id="titre-valeurs" class="titre-anime">La conciergerie dont rêvent les bâtisseurs</h2>
+                <p class="revele" style="--i:2">Quatre engagements qui guident chacun de nos équipiers, au comptoir comme sur vos chantiers.</p>
+                <div class="revele" style="--i:3"><a class="bouton bouton--contour" href="#">Découvrir le groupe <span class="fleche" aria-hidden="true">→</span></a></div>
+            </div>
+            <div data-decale>
+                <div class="valeur"><div class="valeur__icone"><img src="../../public/images/import/pillars/20220523114049.png" alt=""></div><div><h3>Service +++</h3><p class="texte-2">Anticiper vos besoins et trouver une solution à chaque demande, même la plus urgente.</p></div></div>
+                <div class="valeur"><div class="valeur__icone"><img src="../../public/images/import/pillars/20220523114126.png" alt=""></div><div><h3>Hospitalité</h3><p class="texte-2">Clients, fournisseurs, partenaires : chez nous, on prend le temps d'un café et d'une vraie relation.</p></div></div>
+                <div class="valeur"><div class="valeur__icone"><img src="../../public/images/import/pillars/20220523114200.png" alt=""></div><div><h3>Engagement</h3><p class="texte-2">Une co-construction durable et éthique avec tout notre écosystème.</p></div></div>
+                <div class="valeur"><div class="valeur__icone"><img src="../../public/images/import/pillars/20220523114249.png" alt=""></div><div><h3>Proximité</h3><p class="texte-2">Toujours plus proches de vous pour mieux vous servir, en magasin comme en ligne.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== AGENCES =================== -->
+    <section class="section section--fond" id="agences" aria-labelledby="titre-agences">
+        <div class="conteneur">
+            <div class="titre-section">
+                <span class="sur-titre revele">Nos agences</span>
+                <h2 id="titre-agences" class="titre-anime">Deux magasins, une même équipe</h2>
+            </div>
+            <div class="agences" data-decale>
+                <article class="carte agence">
+                    <div class="carte__media"><img src="../../public/images/import/agencies/20220616074009.jpg" alt="Le magasin CMO à Saint-Égrève" loading="lazy"></div>
+                    <div class="carte__corps">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--e-3)"><h3>CMO</h3><span class="badge badge--vert"><span class="point-vivant"></span> Ouvert</span></div>
+                        <p>Saint-Égrève, Sud Isère</p>
+                        <dl><dt>Adresse</dt><dd>94 rue des Moutonnées, 38120</dd><dt>Semaine</dt><dd>7 h–12 h · 13 h 30–18 h 30</dd><dt>Samedi</dt><dd>8 h–12 h</dd></dl>
+                    </div>
+                    <div class="carte__pied" style="display:flex;gap:var(--e-2);flex-wrap:wrap"><a class="bouton bouton--petit" href="tel:+33476561515">04 76 56 15 15</a><a class="bouton bouton--contour bouton--petit" href="#">Itinéraire</a></div>
+                </article>
+                <article class="carte agence">
+                    <div class="carte__media"><img src="../../public/images/import/agencies/20220616074112.jpg" alt="Le magasin DMO à Chambéry" loading="lazy"></div>
+                    <div class="carte__corps">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--e-3)"><h3>DMO</h3><span class="badge badge--vert"><span class="point-vivant"></span> Ouvert</span></div>
+                        <p>Chambéry, les Savoies</p>
+                        <dl><dt>Adresse</dt><dd>130 rue François Pollet, 73000</dd><dt>Semaine</dt><dd>7 h–12 h · 13 h 30–18 h 30</dd><dt>Samedi</dt><dd>8 h–11 h</dd></dl>
+                    </div>
+                    <div class="carte__pied" style="display:flex;gap:var(--e-2);flex-wrap:wrap"><a class="bouton bouton--petit" href="tel:+33479255020">04 79 25 50 20</a><a class="bouton bouton--contour bouton--petit" href="#">Itinéraire</a></div>
+                </article>
+                <!-- Carte stylisée : sur le site, la carte Leaflet existante reçoit le même habillage (tuiles sombres, repères animés) -->
+                <div class="carte-region" role="img" aria-label="Carte : CMO à Saint-Égrève et DMO à Chambéry, environ 50 km">
+                    <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <defs>
+                            <pattern id="quad" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)"/></pattern>
+                            <linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#00b36c"/><stop offset="1" stop-color="#f0c83b"/></linearGradient>
+                        </defs>
+                        <rect width="400" height="420" fill="url(#quad)"/>
+                        <path d="M40 330 C 90 280, 60 200, 130 170 S 250 120, 280 60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M0 250 C 80 260, 160 220, 230 240 S 360 200, 400 210" fill="none" stroke="rgba(0,179,193,.25)" stroke-width="3"/>
+                        <path class="trace" d="M120 300 C 170 240, 230 190, 290 130" fill="none" stroke="url(#dg)" stroke-width="3"/>
+                        <g class="repere" transform="translate(120 300)"><circle class="halo" r="10" fill="#00b36c"/><circle r="9" fill="#00b36c" stroke="#fff" stroke-width="3"/></g>
+                        <g class="repere" transform="translate(290 130)"><circle class="halo" r="10" fill="#f0c83b" style="animation-delay:-1.2s"/><circle r="9" fill="#f0c83b" stroke="#fff" stroke-width="3"/></g>
+                        <text x="138" y="318" fill="#fff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16">CMO</text>
+                        <text x="138" y="336" fill="#a5a3c2" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Saint-Égrève</text>
+                        <text x="226" y="106" fill="#fff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16">DMO</text>
+                        <text x="226" y="122" fill="#a5a3c2" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Chambéry</text>
+                        <text x="24" y="400" fill="rgba(255,255,255,.4)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" letter-spacing="2">ISÈRE · SAVOIE</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== MARQUES =================== -->
+    <section class="section" aria-labelledby="titre-marques">
+        <div class="conteneur">
+            <div class="titre-section titre-section--centre">
+                <span class="sur-titre revele">Nos marques</span>
+                <h2 id="titre-marques" class="titre-anime">Des fabricants de confiance</h2>
+                <p class="revele" style="--i:2">Plus de 150 marques sélectionnées pour leur fiabilité sur chantier.</p>
+            </div>
+        </div>
+        <div class="defilant revele" style="--duree:45s">
+            <div class="defilant__piste">
+                <img class="logo-marque" src="../../public/images/import/brands/20220330144539.svg" alt="Cosmos Coffrage">
+                <img class="logo-marque" src="../../public/images/import/brands/20220427154302.svg" alt="Sika">
+                <img class="logo-marque" src="../../public/images/import/brands/20220419153800.svg" alt="Makita">
+                <img class="logo-marque" src="../../public/images/import/brands/20220419153628.png" alt="Heras">
+                <img class="logo-marque" src="../../public/images/import/brands/20220517131756.svg" alt="Altrad Saint Denis">
+                <img class="logo-marque" src="../../public/images/import/brands/20220401123343.png" alt="Secatol">
+                <img class="logo-marque" src="../../public/images/import/brands/20220629065021.png" alt="Vibra-France">
+                <img class="logo-marque" src="../../public/images/import/brands/20220603091752.png" alt="Imer France">
+                <img class="logo-marque" src="../../public/images/import/brands/20220311152412.png" alt="Husqvarna">
+                <img class="logo-marque" src="../../public/images/import/brands/20220311154743.jpg" alt="Lancy">
+            </div>
+            <div class="defilant__piste" aria-hidden="true">
+                <img class="logo-marque" src="../../public/images/import/brands/20220330144539.svg" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220427154302.svg" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220419153800.svg" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220419153628.png" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220517131756.svg" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220401123343.png" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220629065021.png" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220603091752.png" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220311152412.png" alt="">
+                <img class="logo-marque" src="../../public/images/import/brands/20220311154743.jpg" alt="">
+            </div>
+        </div>
+        <div class="conteneur" style="text-align:center;margin-top:var(--e-7)">
+            <a class="bouton bouton--contour revele" href="#">Toutes nos marques <span class="fleche" aria-hidden="true">→</span></a>
+        </div>
+    </section>
+
+    <!-- =================== ACTUALITÉS =================== -->
+    <section class="section section--fond" id="actualites" aria-labelledby="titre-actus">
+        <div class="conteneur">
+            <div style="display:flex;justify-content:space-between;align-items:end;gap:var(--e-5);flex-wrap:wrap;margin-bottom:var(--e-8)">
+                <div class="titre-section" style="margin:0">
+                    <span class="sur-titre revele">Actualités</span>
+                    <h2 id="titre-actus" class="titre-anime">La vie du groupe</h2>
+                </div>
+                <a class="lien-fleche revele" href="#">Toutes les actualités →</a>
+            </div>
+            <div class="grille grille--3" data-decale>
+                <a class="carte actu" href="#">
+                    <div class="carte__media"><img src="../../public/images/import/post-articles/20220712081405.jpg" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><span class="badge badge--orange" style="justify-self:start">Événement</span><h3>Les JiMO 2022</h3><p>Retour sur les Journées de l'Innovation des 23 et 30 juin.</p><time datetime="2022-07-12">12 juillet 2022</time></div>
+                </a>
+                <a class="carte actu" href="#">
+                    <div class="carte__media"><img src="../../public/images/import/post-articles/20220616135959.png" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><span class="badge badge--vert" style="justify-self:start">Équipe</span><h3>MOlympiades 2022</h3><p>Deuxième édition de nos olympiades internes, le lundi 6 juin.</p><time datetime="2022-06-16">16 juin 2022</time></div>
+                </a>
+                <a class="carte actu" href="#">
+                    <div class="carte__media"><img src="../../public/images/import/jumbotrons/20220616134144.jpg" alt="" loading="lazy"></div>
+                    <div class="carte__corps"><span class="badge" style="justify-self:start">Innovation</span><h3>Innovation chantier durable</h3><p>La clôture Combiwood par Heras Clôtures Mobile &amp; Sécurité.</p><time datetime="2023-03-31">31 mars 2023</time></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== APPEL =================== -->
+    <section class="section" id="cafe" aria-labelledby="titre-cafe">
+        <div class="conteneur">
+            <div class="appel revele">
+                <div class="appel__grille">
+                    <div>
+                        <span class="tasse" aria-hidden="true">☕</span>
+                        <h2 id="titre-cafe" class="titre-anime" style="margin-top:var(--e-4)">Un projet ? Prenons un café.</h2>
+                    </div>
+                    <div style="display:grid;gap:var(--e-5)">
+                        <p style="color:rgba(255,255,255,.8);font-size:var(--t-lead)">Une question sur un produit, un devis, une ouverture de compte pro : nos équipes vous répondent sous 24 h.</p>
+                        <div style="display:flex;gap:var(--e-3);flex-wrap:wrap">
+                            <a class="bouton bouton--clair" href="#" data-aimant>Nous contacter <span class="fleche" aria-hidden="true">→</span></a>
+                            <a class="bouton bouton--fantome" href="#">Ouvrir un compte pro</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- =================== PIED DE PAGE =================== -->
+<footer class="pied">
+    <div class="conteneur">
+        <div class="pied__grille">
+            <div>
+                <a class="entete__logo" href="#" style="margin-bottom:var(--e-4)">
+                    <span style="display:grid;place-items:center;background:#fff;border-radius:14px;padding:4px 8px;"><img src="../../public/assets/logos/Groupe_MO.svg" alt="" width="74" height="52" style="height:52px"></span>
+                    Groupe MO
+                </a>
+                <p>Outillage, matériel et services pour les professionnels du BTP en Isère et en Savoie.</p>
+                <div class="reseaux">
+                    <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.9.6-1 1-1h2V2h-3c-3.3 0-4 2.5-4 4v3H7v4h3v9h4v-9h3l.5-4z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5s-.2-1.7-1-2.4c-.9-1-2-1-2.5-1C16.2 4 12 4 12 4s-4.2 0-7.5.1c-.5.1-1.6.1-2.5 1-.8.7-1 2.4-1 2.4S.8 9.4.8 11.3v1.4c0 1.9.2 3.8.2 3.8s.2 1.7 1 2.4c.9 1 2.2.9 2.7 1 2 .2 7.3.2 7.3.2s4.2 0 7.5-.2c.5-.1 1.6-.1 2.5-1 .8-.7 1-2.4 1-2.4s.2-1.9.2-3.8v-1.4C23.2 9.4 23 7.5 23 7.5zM9.7 15.1V8.4l6.3 3.4z"/></svg></a>
+                </div>
+            </div>
+            <div><h3>Le groupe</h3><ul><li><a href="#">Qui sommes-nous</a></li><li><a href="#">Nos marques</a></li><li><a href="#">Actualités</a></li><li><a href="#">Nous rejoindre</a></li></ul></div>
+            <div><h3>Agences</h3><ul><li><a href="#">CMO Saint-Égrève</a></li><li><a href="#">DMO Chambéry</a></li><li><a href="#">MO Shop ↗</a></li></ul></div>
+            <div><h3>Contact</h3><ul><li><a href="tel:+33476561515">04 76 56 15 15</a></li><li><a href="mailto:magasin@cmo38.fr">magasin@cmo38.fr</a></li><li><a href="#">Prenons un café</a></li><li><a href="#">Compte professionnel</a></li></ul></div>
+        </div>
+        <div class="pied__bas">
+            <span>© 2026 Groupe MO</span>
+            <span><a href="#">CGU</a> · <a href="#">CGV pros</a> · <a href="#">CGV particuliers</a> · <a href="#">Cookies</a></span>
+        </div>
+    </div>
+</footer>
+
+<button class="haut" type="button" aria-label="Revenir en haut de la page">
+    <svg class="anneau" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="barre-maquette" role="toolbar" aria-label="Outils de la maquette">
+    <a href="index.html" aria-current="page"><b>Accueil</b></a>
+    <a href="page.html">Page intérieure</a>
+    <a href="systeme.html" class="masque-mobile">Système de design</a>
+    <button type="button" data-calme aria-pressed="false">◐ <span>Animations actives</span></button>
+</div>
+
+<script src="animations.js"></script>
+</body>
+</html>

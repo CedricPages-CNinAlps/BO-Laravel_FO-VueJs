@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maquette — Page intérieure « Le groupe » (proposition Refonte-Design)</title>
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="composants.css">
+    <style>
+        .barre-maquette { position: fixed; left: 50%; bottom: var(--e-4); z-index: 70; translate: -50% 0; display: flex; gap: var(--e-2); padding: var(--e-2); border-radius: var(--r-pilule); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); box-shadow: var(--o-3); }
+        .barre-maquette a, .barre-maquette button { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 36px; padding: 0 var(--e-4); border: 0; border-radius: var(--r-pilule); background: transparent; font: 600 var(--t-petit) var(--police); color: var(--encre); text-decoration: none; cursor: pointer; }
+        .barre-maquette a:hover, .barre-maquette button:hover { background: var(--fond); }
+        .barre-maquette [aria-pressed="true"] { background: var(--encre); color: #fff; }
+        @media (max-width: 599px) { .barre-maquette { bottom: auto; top: 96px; } .barre-maquette .masque-mobile { display: none; } }
+
+        .intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-9); align-items: center; }
+        .intro__image { border-radius: var(--r-grand); overflow: hidden; aspect-ratio: 5 / 4; }
+        .intro__image img { width: 100%; height: 100%; object-fit: cover; }
+        @media (max-width: 959px) { .intro { grid-template-columns: 1fr; gap: var(--e-7); } }
+
+        /* Onglets d'équipe : indicateur qui glisse */
+        .onglets { position: relative; display: inline-flex; flex-wrap: wrap; gap: var(--e-1); padding: var(--e-1); border-radius: var(--r-pilule); background: var(--fond); margin-bottom: var(--e-7); }
+        .onglets button { position: relative; z-index: 1; min-height: 40px; padding: 0 var(--e-5); border: 0; border-radius: var(--r-pilule); background: transparent; font: 700 var(--t-petit) var(--police); color: var(--texte-2); cursor: pointer; transition: color var(--d-moyen); }
+        .onglets button[aria-selected="true"] { color: #fff; }
+        .onglets__indicateur { position: absolute; top: var(--e-1); bottom: var(--e-1); left: 0; border-radius: var(--r-pilule); background: var(--encre); transition: translate var(--d-moyen) var(--courbe-sortie), width var(--d-moyen) var(--courbe-sortie); }
+
+        .equipier { text-align: left; }
+        .equipier .carte__media { aspect-ratio: 1; }
+        .equipier .carte__media img { filter: saturate(.9); }
+        .equipier .carte__corps { gap: var(--e-1); }
+        .equipier p { font-size: var(--t-petit); }
+
+        .formulaire { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--e-8); background: #fff; border-radius: var(--r-grand); padding: clamp(1.5rem, .5rem + 4vw, 4rem); box-shadow: var(--o-2); }
+        .formulaire form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-5); }
+        .formulaire .plein { grid-column: 1 / -1; }
+        .case { display: flex; gap: var(--e-3); align-items: flex-start; font-size: var(--t-petit); color: var(--texte-2); }
+        .case input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--vert); flex-shrink: 0; }
+        @media (max-width: 959px) { .formulaire, .formulaire form { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<div class="progression" aria-hidden="true"></div>
+
+<header class="entete">
+    <div class="conteneur entete__barre">
+        <a class="entete__logo" href="index.html" aria-label="Groupe MO, accueil">
+            <span style="display:grid;place-items:center;background:#fff;border-radius:14px;padding:4px 8px;"><img src="../../public/assets/logos/Groupe_MO.svg" alt="" width="74" height="52"></span>
+            Groupe MO
+        </a>
+        <nav class="entete__nav" aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="page.html" aria-current="page">Le groupe</a>
+            <a href="#">Nos marques</a>
+            <a href="index.html#agences">Agences</a>
+            <a href="index.html#actualites">Actualités</a>
+            <a href="#">Nous rejoindre</a>
+        </nav>
+        <div class="entete__actions">
+            <a class="bouton bouton--fantome bouton--petit" href="#">MO Shop <span aria-hidden="true">↗</span></a>
+            <a class="bouton bouton--petit" href="#contact" data-aimant>Prenons un café</a>
+        </div>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
+    </div>
+</header>
+<div class="menu-mobile" id="menu-mobile">
+    <nav aria-label="Navigation mobile">
+        <a href="index.html" style="--i:0">Accueil</a><a href="page.html" style="--i:1">Le groupe</a><a href="#" style="--i:2">Nos marques</a>
+        <a href="index.html#agences" style="--i:3">Agences</a><a href="index.html#actualites" style="--i:4">Actualités</a><a href="#" style="--i:5">Nous rejoindre</a>
+    </nav>
+    <a class="bouton" href="#contact">Prenons un café</a>
+</div>
+
+<main id="contenu">
+    <!-- En-tête de page : LE modèle unique pour toutes les pages intérieures (marque, produit, article, agences…) -->
+    <section class="hero-page" aria-labelledby="titre-page">
+        <div class="hero-page__image"><img src="../../public/images/import/jumbotrons/20220520070615.jpg" alt="" data-parallaxe="60"></div>
+        <div class="conteneur">
+            <ol class="fil-ariane revele"><li><a href="index.html">Accueil</a></li><li aria-current="page">Le groupe</li></ol>
+            <h1 id="titre-page" class="titre-anime">Le groupe MO, une histoire de bâtisseurs</h1>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="conteneur intro">
+            <div>
+                <span class="sur-titre revele">Qui sommes-nous</span>
+                <!-- Bloc de contenu saisi dans le BO : habillé par .prose, sans style en ligne -->
+                <div class="prose revele" style="--i:1;margin-top:var(--e-5)">
+                    <h2>Près de 30 ans aux côtés des professionnels du bâtiment</h2>
+                    <p>Le Groupe MO réunit deux magasins, <strong>CMO</strong> à Saint-Égrève et <strong>DMO</strong> à Chambéry, et une boutique en ligne, le <a href="#">MO Shop</a>. Nous équipons les entreprises du BTP en outillage, matériel de chantier, coffrage et équipements de protection.</p>
+                    <blockquote>« Être la conciergerie dont rêvent les bâtisseurs. »</blockquote>
+                    <ul>
+                        <li>Conseil et vente au comptoir</li>
+                        <li>Atelier de réparation et SAV</li>
+                        <li>Location et livraison sur chantier</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="intro__image revele-image"><img src="../../public/images/import/teams/20220310133525.jpg" alt="L'équipe du Groupe MO" data-parallaxe="30"></div>
+        </div>
+    </section>
+
+    <section class="section section--fond" aria-labelledby="titre-equipe">
+        <div class="conteneur">
+            <div class="titre-section">
+                <span class="sur-titre revele">Notre équipe</span>
+                <h2 id="titre-equipe" class="titre-anime">Des visages derrière le comptoir</h2>
+            </div>
+            <div class="onglets revele" role="tablist" aria-label="Filtrer l'équipe">
+                <span class="onglets__indicateur" aria-hidden="true"></span>
+                <button role="tab" aria-selected="true" data-equipe="tous">Tous</button>
+                <button role="tab" aria-selected="false" data-equipe="direction">Direction</button>
+                <button role="tab" aria-selected="false" data-equipe="cmo">CMO</button>
+                <button role="tab" aria-selected="false" data-equipe="support">Support</button>
+            </div>
+            <div class="grille grille--4" data-decale id="equipe">
+                <article class="carte equipier incline" data-equipe="direction"><div class="carte__media"><img src="../../public/images/import/employees/20220420082150.jpg" alt="" loading="lazy"></div><div class="carte__corps"><h3>Camille P.</h3><p>Directrice générale</p></div></article>
+                <article class="carte equipier incline" data-equipe="direction"><div class="carte__media"><img src="../../public/images/import/employees/20220602143310.jpg" alt="" loading="lazy"></div><div class="carte__corps"><h3>Thibault P.</h3><p>Président</p></div></article>
+                <article class="carte equipier incline" data-equipe="cmo"><div class="carte__media"><img src="../../public/images/import/employees/20220414150024.jpg" alt="" loading="lazy"></div><div class="carte__corps"><h3>Kelly G.</h3><p>Dénicheuse de solutions CMO</p></div></article>
+                <article class="carte equipier incline" data-equipe="cmo"><div class="carte__media"><img src="../../public/images/import/employees/20220420082853.png" alt="" loading="lazy"></div><div class="carte__corps"><h3>Grégory A.</h3><p>Dénicheur de solutions CMO</p></div></article>
+                <article class="carte equipier incline" data-equipe="support"><div class="carte__media"><img src="../../public/images/import/employees/20220414145857.jpg" alt="" loading="lazy"></div><div class="carte__corps"><h3>Laurie I.</h3><p>Comptable</p></div></article>
+                <article class="carte equipier incline" data-equipe="cmo"><div class="carte__media"><img src="../../public/images/import/employees/20220414150335.jpg" alt="" loading="lazy"></div><div class="carte__corps"><h3>Sylvain M.</h3><p>Livreur CMO</p></div></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="formulaire revele">
+                <div class="titre-section" style="margin:0">
+                    <span class="sur-titre">Contact</span>
+                    <h2 id="titre-contact">Prenons un café</h2>
+                    <p>Un devis, une question sur un produit ? Écrivez-nous, on vous rappelle.</p>
+                    <p style="font-size:1rem">CMO · <a class="lien-fleche" href="tel:+33476561515">04 76 56 15 15</a><br>DMO · <a class="lien-fleche" href="tel:+33479255020">04 79 25 50 20</a></p>
+                </div>
+                <form onsubmit="event.preventDefault()">
+                    <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="name"></div>
+                    <div class="champ"><label for="societe">Société</label><input id="societe" autocomplete="organization"></div>
+                    <div class="champ"><label for="courriel">Courriel</label><input id="courriel" type="email" autocomplete="email"></div>
+                    <div class="champ champ--erreur"><label for="tel">Téléphone</label><input id="tel" type="tel" value="04 76" aria-describedby="tel-aide" aria-invalid="true"><span class="aide" id="tel-aide">Numéro incomplet : 10 chiffres attendus.</span></div>
+                    <div class="champ plein"><label for="message">Message</label><textarea id="message"></textarea></div>
+                    <label class="case plein"><input type="checkbox"> J'accepte que mes données soient utilisées pour répondre à ma demande.</label>
+                    <div class="plein"><button class="bouton" type="submit" data-aimant>Envoyer <span class="fleche" aria-hidden="true">→</span></button></div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <div class="pied__bas" style="margin-top:0">
+            <span>© 2026 Groupe MO — pied de page identique à l'accueil</span>
+            <span><a href="#">CGU</a> · <a href="#">CGV pros</a> · <a href="#">CGV particuliers</a></span>
+        </div>
+    </div>
+</footer>
+
+<button class="haut" type="button" aria-label="Revenir en haut de la page">
+    <svg class="anneau" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="barre-maquette" role="toolbar" aria-label="Outils de la maquette">
+    <a href="index.html">Accueil</a>
+    <a href="page.html" aria-current="page"><b>Page intérieure</b></a>
+    <a href="systeme.html" class="masque-mobile">Système de design</a>
+    <button type="button" data-calme aria-pressed="false">◐ <span>Animations actives</span></button>
+</div>
+
+<script src="animations.js"></script>
+<script>
+    // Filtre d'équipe : indicateur qui glisse + cartes qui se réordonnent (futur : <TransitionGroup> de Vue)
+    const onglets = document.querySelector('.onglets')
+    const indicateur = onglets.querySelector('.onglets__indicateur')
+    const placer = b => { indicateur.style.width = b.offsetWidth + 'px'; indicateur.style.translate = b.offsetLeft + 'px 0' }
+    const cartes = [...document.querySelectorAll('#equipe > .carte')]
+    onglets.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return
+        onglets.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', String(x === b)))
+        placer(b)
+        const filtre = b.dataset.equipe
+        const avant = new Map(cartes.map(c => [c, c.getBoundingClientRect()]))
+        cartes.forEach(c => { c.hidden = filtre !== 'tous' && c.dataset.equipe !== filtre })
+        if (document.documentElement.classList.contains('calme') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        cartes.filter(c => !c.hidden).forEach((c, i) => {   // technique FLIP : on anime de l'ancienne à la nouvelle position
+            const a = avant.get(c), n = c.getBoundingClientRect()
+            const depuis = a.width ? `translate(${a.left - n.left}px, ${a.top - n.top}px)` : 'scale(.85)'
+            c.animate([{transform: depuis, opacity: a.width ? 1 : 0}, {transform: 'none', opacity: 1}], {duration: 500, delay: i * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'})
+        })
+    })
+    addEventListener('load', () => placer(onglets.querySelector('[aria-selected="true"]')))
+    addEventListener('resize', () => placer(onglets.querySelector('[aria-selected="true"]')))
+</script>
+</body>
+</html>

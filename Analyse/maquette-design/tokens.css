@@ -1,0 +1,107 @@
+/*
+ * Jetons de design — proposition Refonte-Design (2026-11-25)
+ * Source unique des couleurs, typographies, espacements, rayons, ombres et mouvements.
+ * Dans la refonte : copié dans resources/css/tokens.css, lu par le thème Vuetify (front)
+ * et par tailwind.config.js (back-office), pour que les deux parlent la même langue.
+ */
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url(fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    /* ---- Couleurs de marque (tirées du logo) ---- */
+    --encre: #15132e;          /* fond sombre, titres — 18:1 sur blanc */
+    --encre-2: #1f1c40;        /* surfaces sur fond sombre */
+    --encre-3: #2c2955;
+    --vert: #00875a;           /* couleur d'action : boutons, liens — 4.55:1 avec du blanc */
+    --vert-fonce: #006b47;     /* survol / appui */
+    --vert-vif: #00b36c;       /* vert du logo, sur fond sombre ou en décor (6.6:1 sur encre) */
+    --orange: #dc5829;         /* accent du logo, décor et grands titres sur encre */
+    --orange-texte: #b9461c;   /* orange lisible sur blanc — 5.3:1 */
+    --jaune: #f0c83b;          /* surlignage, badges sur encre */
+    --cyan: #00b3c1;
+    --violet: #6e489d;
+
+    --vert-pale: #e3f4ec;      /* fond de badge, survol */
+    --orange-pale: #fbe9e1;
+
+    /* Dégradé signature du logo — à doser : un trait, un mot, un fond animé */
+    --degrade: linear-gradient(100deg, #ef483b 0%, #f0c83b 25%, #00b36c 50%, #00b3c1 75%, #6e489d 100%);
+    --degrade-vertical: linear-gradient(180deg, #ef483b, #f0c83b, #00b36c, #00b3c1, #6e489d);
+    --degrade-conique: conic-gradient(from 0deg, #ef483b, #f0c83b, #00b36c, #00b3c1, #6e489d, #ef483b);
+
+    /* ---- Neutres ---- */
+    --blanc: #ffffff;
+    --fond: #f6f6f9;           /* sections alternées (remplace #eef1f1 et #f5f5f5) */
+    --trait: #e4e4ee;          /* bordures, séparateurs */
+    --texte: #15132e;
+    --texte-2: #5b5a72;        /* texte secondaire — 6.7:1 sur blanc */
+    --texte-inverse: #ffffff;
+    --texte-inverse-2: #a5a3c2;
+
+    /* ---- États ---- */
+    --succes: #00875a;
+    --erreur: #c62828;
+    --alerte: #b9461c;
+    --focus: 0 0 0 3px var(--blanc), 0 0 0 6px var(--vert);
+
+    /* ---- Typographie : une seule famille, échelle fluide ---- */
+    --police: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --t-display: clamp(2.6rem, 1.6rem + 5vw, 5.5rem);   /* titre de l'accueil */
+    --t-h1: clamp(2.2rem, 1.5rem + 3.2vw, 4rem);        /* titre de page */
+    --t-h2: clamp(1.8rem, 1.3rem + 2vw, 2.75rem);       /* titre de section */
+    --t-h3: clamp(1.2rem, 1.05rem + .6vw, 1.5rem);      /* titre de carte */
+    --t-lead: clamp(1.1rem, 1rem + .4vw, 1.3rem);       /* chapeau */
+    --t-corps: 1.0625rem;                               /* 17 px */
+    --t-petit: .875rem;
+    --t-sur: .8125rem;                                  /* sur-titre en capitales */
+    --interligne: 1.65;
+    --interligne-titre: 1.08;
+
+    /* ---- Espacements (base 4 px) ---- */
+    --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem;
+    --e-6: 2rem; --e-7: 3rem; --e-8: 4rem; --e-9: 6rem; --e-10: 8rem;
+    --section: clamp(4rem, 2.5rem + 6vw, 8rem);        /* marge haute/basse d'une section */
+    --largeur: 1280px;                                  /* largeur max du contenu */
+    --gouttiere: clamp(1.25rem, .5rem + 3vw, 2.5rem);
+
+    /* ---- Formes ---- */
+    --r-petit: 8px;     /* champs, badges */
+    --r-moyen: 16px;    /* cartes */
+    --r-grand: 28px;    /* blocs média, sections arrondies */
+    --r-pilule: 999px;  /* boutons */
+
+    /* ---- Ombres (teintées encre, jamais noires) ---- */
+    --o-1: 0 1px 2px rgba(21, 19, 46, .06), 0 2px 8px rgba(21, 19, 46, .06);
+    --o-2: 0 8px 24px rgba(21, 19, 46, .10);
+    --o-3: 0 24px 60px rgba(21, 19, 46, .18);
+
+    /* ---- Mouvement ---- */
+    --d-rapide: 160ms;   /* survol, focus */
+    --d-moyen: 320ms;    /* ouverture, apparition d'un élément */
+    --d-lent: 700ms;     /* révélation au défilement */
+    --courbe-sortie: cubic-bezier(.16, 1, .3, 1);        /* entrées (expo out) */
+    --courbe-standard: cubic-bezier(.4, 0, .2, 1);
+    --decalage: 80ms;    /* décalage entre éléments d'une même liste */
+
+    /* ---- Points de rupture (ceux de Vuetify 3, et seulement eux) ----
+       sm 600px · md 960px · lg 1280px · xl 1920px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root { --d-rapide: 0ms; --d-moyen: 0ms; --d-lent: 0ms; --decalage: 0ms; }
+}
