@@ -1,147 +1,49 @@
 <template>
-    <div class="section-footer">
-        <!--        <v-footer class="footer" color="#11A84B" padless>-->
-        <!--            <v-row justify="center" no-gutters v-for="item in footerItemsList" :key="item.item"-->
-        <!--                   style="background-color: #11a84b; width: 300px !important;">-->
-        <!--                <v-expansion-panels flat>-->
-        <!--                    &lt;!&ndash;                    v-for="item in footerItemsList" :key="item.item"&ndash;&gt;-->
-        <!--                    <v-expansion-panel-->
-        <!--                        style="background-color: #11a84b; color: white; flex: unset !important; display: contents">-->
-        <!--                        &lt;!&ndash;                        margin-top: unset; border-radius: unset; border: unset;&ndash;&gt;-->
-        <!--                        <v-btn color="#079e39" rounded width="200" class="my-3" style="color: white">-->
-        <!--                            <v-expansion-panel-header>-->
-        <!--                                {{ item.item }}-->
-        <!--                            </v-expansion-panel-header>-->
-        <!--                        </v-btn>-->
-        <!--                        <v-expansion-panel-content color="#079e39"-->
-        <!--                                                   style="max-width: 350px;-->
-        <!--                                                   border-radius: 25px;-->
-        <!--                                                   box-shadow: 0 3px 1px -2px rgba(0,0,0,.2),0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12);-->
-        <!--                                                   justify-content: center;">-->
-        <!--                            <div class="showBlock">-->
-        <!--                                <v-col v-if="item.content !== null">-->
-        <!--                                    <div v-safe-html="item.content"></div>-->
-        <!--                                    <div v-if="item.champs_1 !== null" v-safe-html="item.champs_1"></div>-->
-        <!--                                    <div v-if="item.champs_2 !== null" v-safe-html="item.champs_2"></div>-->
-        <!--                                    <div v-if="item.champs_3 !== null" v-safe-html="item.champs_3"></div>-->
-        <!--                                    <div v-if="item.champs_4 !== null" v-safe-html="item.champs_4"></div>-->
-        <!--                                    <div v-if="item.champs_5 !== null" v-safe-html="item.champs_5"></div>-->
-        <!--                                    <div v-if="item.champs_6 !== null" v-safe-html="item.champs_6"></div>-->
-        <!--                                    <div v-if="item.champs_7 !== null" v-safe-html="item.champs_7"></div>-->
-        <!--                                    <div v-if="item.champs_8 !== null" v-safe-html="item.champs_8"></div>-->
-        <!--                                    <div v-if="item.champs_9 !== null" v-safe-html="item.champs_9"></div>-->
-        <!--                                    <div v-if="item.champs_10 !== null" v-safe-html="item.champs_10"></div>-->
-        <!--                                    <div v-if="item.champs_11 !== null" v-safe-html="item.champs_11"></div>-->
-        <!--                                    <div v-if="item.champs_12 !== null" v-safe-html="item.champs_12"></div>-->
-        <!--                                </v-col>-->
-        <!--                                <div class="logos-line2">-->
-        <!--                                    <div align="center" v-for="logo in footerLogosList" :key="logo.id">-->
-        <!--                                        <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
-        <!--                                                     class="logos"-->
-        <!--                                                     style="text-decoration: none" @click="$jump(logo.agence)">-->
-        <!--                                            <v-img-->
-        <!--                                                contain-->
-        <!--                                                class="img-footer"-->
-        <!--                                                v-if="logo.footers_id === item.id"-->
-        <!--                                                :src="logo.srcLogo"-->
-        <!--                                                :height="logo.heightLogo == null ? '150' : logo.heightLogo"-->
-        <!--                                                :width="logo.widthLogo == null ? '200' : logo.widthLogo"-->
-        <!--                                                :alt="logo.altLogo"-->
-        <!--                                            />-->
-        <!--                                            <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"-->
-        <!--                                               v-safe-html="logo.nameLogo"></p>-->
-        <!--                                        </router-link>-->
-        <!--                                    </div>-->
-        <!--                                </div>-->
-        <!--                                <div class="networks-line">-->
-        <!--                                    <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">-->
-        <!--                                        <a :href="reseau.urlNetwork" target="_blank" class="network">-->
-        <!--                                            <v-img contain class="icon-footer" v-if="reseau.footers_id === item.id"-->
-        <!--                                                   :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>-->
-        <!--                                        </a>-->
-        <!--                                    </div>-->
-        <!--                                </div>-->
-        <!--                            </div>-->
-        <!--                        </v-expansion-panel-content>-->
-        <!--                    </v-expansion-panel>-->
-        <!--                </v-expansion-panels>-->
-        <!--            </v-row>-->
-        <!--        </v-footer>-->
+    <footer class="pied">
+        <div class="conteneur">
+            <div class="pied__grille">
+                <section v-for="item in footerItemsList" :key="item.id" class="pied__bloc"
+                         :class="{'pied__bloc--large': item.id === premier}" :aria-label="item.item">
+                    <router-link v-if="item.id === premier" to="/" class="pied__logo" aria-label="Groupe MO, accueil">
+                        <span class="pied__pastille"><img src="/assets/logos/Groupe_MO.svg" alt="" width="74" height="52"></span>
+                        Groupe MO
+                    </router-link>
+                    <h3 v-else>{{ item.item }}</h3>
 
-        <v-footer
-            color="#11A84B"
-            class="pa-0 footer"
-            style="color: white"
-        >
-            <v-card
-                class="mx-auto footer-card"
-                width="307"
-                color="#11A84B"
-                style="color: white; box-shadow: none !important;"
-                v-for="item in footerItemsList" :key="item.item" center
-            >
-<!--                <v-card-title-->
-<!--                    style="color: white; font-weight: bold; flex: unset !important; display: flex; justify-content: center"-->
-                <v-card-title style="color: white; flex: unset !important; display: flex; justify-content: center; font-size: 1rem !important; font-weight: normal !important;"
-                >{{ item.item }}
-                </v-card-title>
-                <v-card-text style="color: white">
-                    <v-col v-if="item.content !== null">
-                        <div v-safe-html="item.content" style="font-size: 10px !important;"></div>
-                        <div v-if="item.champs_1 !== null" v-safe-html="item.champs_1"></div>
-                        <div v-if="item.champs_2 !== null" v-safe-html="item.champs_2"></div>
-                        <div v-if="item.champs_3 !== null" v-safe-html="item.champs_3"></div>
-                        <div v-if="item.champs_4 !== null" v-safe-html="item.champs_4"></div>
-                        <div v-if="item.champs_5 !== null" v-safe-html="item.champs_5"></div>
-                        <div v-if="item.champs_6 !== null" v-safe-html="item.champs_6"></div>
-                        <div v-if="item.champs_7 !== null" v-safe-html="item.champs_7"></div>
-                        <div v-if="item.champs_8 !== null" v-safe-html="item.champs_8"></div>
-                        <div v-if="item.champs_9 !== null" v-safe-html="item.champs_9"></div>
-                        <div v-if="item.champs_10 !== null" v-safe-html="item.champs_10"></div>
-                        <div v-if="item.champs_11 !== null" v-safe-html="item.champs_11"></div>
-                        <div v-if="item.champs_12 !== null" v-safe-html="item.champs_12"></div>
-                    </v-col>
-                    <div class="logos-line2">
-                        <div align="center" v-for="logo in footerLogosList" :key="logo.id">
-<!--                            <router-link v-if="logo.urlLogo !== null" :to="logo.urlLogo"-->
-<!--                                         class="logos"-->
-<!--                                         style="text-decoration: none" @click="$jump(logo.agence)">-->
-                            <a :title="logo.altLogo + ' ' + logo.nameLogo" :href="logo.urlLogo" class="logos" style="text-decoration: none" @click="$jump(logo.agence)">
-                            <v-img
-                                    class="img-footer"
-                                    v-if="logo.footers_id === item.id"
-                                    :src="logo.srcLogo"
-                                    :height="logo.heightLogo == null ? '150' : logo.heightLogo"
-                                    :width="logo.widthLogo == null ? '200' : logo.widthLogo"
-                                    :alt="logo.altLogo"
-                                />
-                                <p v-if="logo.footers_id === item.id && item.item !== 'Récompense'"
-                                   style="font-size: 14px !important;">{{ logo.nameLogo }}</p>
-<!--                            </router-link>-->
-                            </a>
-                        </div>
-                    </div>
-                    <div class="networks-line">
-                        <div align="center" v-for="reseau in footerNetworksList" :key="reseau.nameNetwork">
-                            <a :title="reseau.nameNetwork" :href="reseau.urlNetwork" target="_blank" class="network">
-                                <v-img class="icon-footer" v-if="reseau.footers_id === item.id"
-                                       :src="reseau.srcNetwork" :alt="reseau.altNetwork"/>
-                            </a>
-                        </div>
-                    </div>
-                </v-card-text>
-            </v-card>
-        </v-footer>
+                    <!-- Textes saisis dans le BO : habillés par .pied__contenu (styles en ligne neutralisés) -->
+                    <div v-if="item.content !== null" class="pied__contenu" v-safe-html="item.content"></div>
+                    <template v-for="n in 12" :key="n">
+                        <div v-if="item['champs_' + n]" class="pied__contenu" v-safe-html="item['champs_' + n]"></div>
+                    </template>
 
-        <div>
-            <v-col class="py-4 text-center text-white basFooter" style="font-size: 10pt !important; letter-spacing: .0125em !important;">
-                <router-link to="/" @click="$scrollToTop">
-                    <v-img class="pb-4" alt="Groupe MO Logo" src="/assets/logos/Groupe_MO.svg" width="100"/>
-                </router-link>
-                ©Copyright Groupe MO {{ new Date().getFullYear() }}. Tous droits réservés <br/>
-            </v-col>
+                    <ul v-if="logosDe(item.id).length" class="pied__logos">
+                        <li v-for="logo in logosDe(item.id)" :key="logo.id">
+                            <a :href="logo.urlLogo" :title="logo.altLogo + ' ' + logo.nameLogo">
+                                <span class="pied__logo-img"><img :src="logo.srcLogo" :alt="logo.altLogo" loading="lazy"></span>
+                                <span v-if="item.item !== 'Récompense'">{{ logo.nameLogo }}</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div v-if="reseauxDe(item.id).length" class="pied__reseaux">
+                        <a v-for="reseau in reseauxDe(item.id)" :key="reseau.nameNetwork" :href="reseau.urlNetwork"
+                           :title="reseau.nameNetwork" target="_blank" rel="noopener">
+                            <img :src="reseau.srcNetwork" :alt="reseau.altNetwork">
+                        </a>
+                    </div>
+                </section>
+            </div>
+            <div class="pied__bas">
+                <span>© {{ new Date().getFullYear() }} Groupe MO. Tous droits réservés.</span>
+                <span>
+                    <router-link to="/conditions-generales-utilisation">Mentions légales</router-link> ·
+                    <router-link to="/conditions-generales-ventes-professionnels">CGV pros</router-link> ·
+                    <router-link to="/conditions-generales-ventes-consommateurs">CGV particuliers</router-link> ·
+                    <a href="#tarteaucitron">Cookies</a>
+                </span>
+            </div>
         </div>
-    </div>
+    </footer>
 </template>
 
 <script>
@@ -149,10 +51,6 @@ import store from "../../stores/app";
 
 export default {
     name: 'FooterNew',
-    data: () => ({
-        show: false,
-        reveal: false,
-    }),
     computed: {
         footerItemsList() {
             return store.getters['general/footerItemsList']
@@ -163,119 +61,47 @@ export default {
         footerNetworksList() {
             return store.getters['general/footerNetworksList']
         },
+        premier() {
+            return this.footerItemsList[0]?.id
+        },
+    },
+    methods: {
+        logosDe(id) {
+            return this.footerLogosList.filter(logo => logo.footers_id === id)
+        },
+        reseauxDe(id) {
+            return this.footerNetworksList.filter(reseau => reseau.footers_id === id)
+        },
     },
 }
 </script>
 
-<style lang="scss" scoped>
-.v-footer {
-    display: flex;
-    flex-wrap: wrap; // implicite en Vuetify 2 : sans lui, les colonnes s'écrasent en mobile
-    align-items: flex-start;
-    justify-content: space-evenly !important;
-
-    .v-card-text{
-        //padding: unset !important;
-        //padding-top: 10px;
-        padding-left: 10px !important;
-        padding-right: 10px !important;
-        padding-bottom: unset !important;
-    }
-
-    .details {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .showBlock {
-        //background-color: #11a84b;
-        width: auto;
-        font-size: 10pt !important;
-        //height: 300px;
-    }
-
-    .img-footer {
-        //max-height: 250px;
-        //max-width: 250px;
-        margin-top: 10px;
-        margin-bottom: 10px;
-        margin-right: 40px !important;
-        margin-left: 40px !important;
-        justify-content: center !important;
-        align-items: flex-start !important;
-    }
-
-    .icon-footer {
-        max-height: 40px;
-        max-width: 40px;
-        margin: 10px;
-        justify-content: center !important;
-        align-items: flex-start !important;
-        color: white;
-    }
-
-    :deep(.v-expansion-panel-text__wrapper) {
-        display: flex;
-    }
-
-    .logos-line {
-        display: flex;
-        justify-content: center;
-
-        p {
-            text-align: center !important;
-        }
-    }
-
-    .logos-line2 {
-        display: flex;
-        flex-direction: column;
-
-        p {
-            text-align: center !important;
-        }
-    }
-
-    .networks-line {
-        display: flex;
-        justify-content: center;
-    }
-
-    .matomoConsent {
-        height: 200px;
-        width: 1200px
-    }
-
-    @media (max-width: 768px) {
-        .logos-line {
-            display: grid;
-        }
-
-        .matomoConsent {
-            width: 350px !important
-        }
-
-        .consentTall {
-            font-size: x-small;
-        }
-    }
-
-    @media (max-width: 1200px) {
-        .matomoConsent {
-            width: 600px
-        }
-    }
-
-    .consentTracking {
-        display: flex;
-        justify-content: center;
-    }
-}
-
-.basFooter {
-    background-color: #11a84b;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+<style scoped>
+.pied { position: relative; background: var(--encre); color: var(--texte-inverse-2); padding: var(--e-9) 0 var(--e-6); font-size: .9375rem; }
+.pied::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--degrade); }
+.pied__grille { display: grid; gap: var(--e-7) var(--e-6); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.pied__bloc--large { grid-column: span 2; }
+.pied h3 { color: var(--blanc); font-size: 1rem; margin-bottom: var(--e-4); }
+.pied a { text-decoration: none; transition: color var(--d-rapide); }
+.pied a:hover { color: var(--blanc); }
+.pied__logo { display: inline-flex; align-items: center; gap: var(--e-3); color: var(--blanc); font-weight: 800; font-size: 1.15rem; margin-bottom: var(--e-4); }
+.pied__pastille { display: grid; place-items: center; background: var(--blanc); border-radius: 14px; padding: 4px 8px; }
+.pied__pastille img { height: 52px; width: auto; }
+/* Textes du BO : tailles, alignements et polices en ligne de l'éditeur neutralisés */
+.pied__contenu :deep(*) { font-size: inherit !important; font-family: inherit !important; text-align: left !important; color: inherit; line-height: 1.7; }
+.pied__contenu :deep(p) { margin: 0 0 var(--e-2); }
+.pied__contenu :deep(table) { width: auto !important; margin: 0 !important; border: 0 !important; }
+.pied__contenu :deep(td) { padding: 0 var(--e-2) 0 0; border: 0 !important; }
+.pied__contenu :deep(img) { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.9); padding: 6px; transition: transform var(--d-moyen) var(--courbe-sortie); }
+.pied__contenu :deep(a:hover img) { transform: translateY(-3px); }
+.pied__logos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); }
+.pied__logos a { display: flex; align-items: center; gap: var(--e-3); }
+.pied__logo-img { display: grid; place-items: center; width: 64px; height: 44px; border-radius: var(--r-petit); background: var(--blanc); padding: 4px; flex-shrink: 0; }
+.pied__logo-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pied__reseaux { display: flex; gap: var(--e-2); margin-top: var(--e-4); }
+.pied__reseaux a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.9); transition: transform var(--d-moyen) var(--courbe-sortie), background-color var(--d-rapide); }
+.pied__reseaux a:hover { transform: translateY(-3px); background: var(--blanc); }
+.pied__reseaux img { width: 26px; height: 26px; }
+.pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-4); margin-top: var(--e-8); padding-top: var(--e-5); border-top: 1px solid rgba(255,255,255,.1); font-size: var(--t-petit); }
+@media (max-width: 599px) { .pied__bloc--large { grid-column: auto; } }
 </style>

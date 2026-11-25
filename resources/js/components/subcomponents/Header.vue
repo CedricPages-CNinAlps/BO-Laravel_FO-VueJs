@@ -1,263 +1,172 @@
 <template>
-    <div class="header" itemscope itemtype="https://schema.org/Organization">
+    <header class="entete" :class="{'est-defile': defile, 'est-cache': cache && !ouvert, 'menu-ouvert': ouvert}"
+            itemscope itemtype="https://schema.org/Organization">
         <span itemprop="name" hidden>Groupe MO</span>
-        <h2 v-if="preprod === 'https://www.preprod.groupe-mo.fr'"
-            style="color: red; border: dashed red;margin: 20px 50px 20px 50px;padding-bottom: 20px; padding-top: 20px !important">
-            PREPRODUCTION --> <a href="/bo-groupe-mo" target="_blank">Backoffice Preprod</a></h2>
-        <v-container
-            style="display: flex !important; flex-direction: column !important; align-items: center !important; margin-top: 20px; padding-bottom: unset">
-            <v-row itemprop="brand" no-gutters itemscope itemtype="https://schema.org/Brand">
-                <router-link to="/" @click="$scrollToTop">
-                    <span itemprop="name" hidden>Groupe MO logo</span>
-                    <v-img itemprop="logo" alt="Groupe MO Logo" class="shrink logo-groupe"
-                           src="/assets/logos/Groupe_MO.svg"/>
-                    <!--                    transition="scale-transition"-->
-                </router-link>
-            </v-row>
-            <v-row>
-                <!--                    <v-btn large color="#ffd51A" style="margin-top: 20px"-->
-                <!--                           href="https://my.weezevent.com/jimo-2022-cmo-saint-egreve" target="_blank"-->
-                <!--                           title="1ères journées de l'innovation du Groupe MO à St-Egrève">-->
-                <!--                        <v-icon-->
-                <!--                            color="black"-->
-                <!--                            class="pr-5"-->
-                <!--                            large-->
-                <!--                        >mdi-calendar-->
-                <!--                        </v-icon>-->
-                <!--                        30 juin 2022 - CMO St-Egrève-->
-                <!--                        <br>-->
-                <!--                        Inscrivez-vous aux JIMO-->
-                <!--                    </v-btn>-->
-<!--                <SearchModule/>-->
-            </v-row>
-        </v-container>
-        <!--        <SectionBanner />-->
-        <v-toolbar flat color="white" class="nav-toolbar" height="auto">
-            <!--MENU DESKTOP-->
-            <v-app-bar-nav-icon @click=" drawer = !drawer " size="x-large"
-                                class="text-green burger-icon">
-            </v-app-bar-nav-icon>
-            <div class="movingButton">
-                <div v-for="tab in activateOngletsList"
-                     :key="tab.id">
-                    <v-btn color="grey-lighten-4" variant="elevated"
-                           class="navigation"
-                           :to="tab.route"
-                           v-if="tab.route !== '/shop'"
-                    >
-                        <v-icon
-                            color="#079e39"
-                            class="pr-5"
-                            size="36"
-                        >
-                            {{ tab.icon }}
-                        </v-icon>
-                        {{ tab.onglet }}
-                    </v-btn>
-                    <v-btn v-else color="grey-lighten-4" variant="elevated"
-                           class="navigation"
-                           :href="witchShop"
-                           target="_blank"
-                    >
-                        <v-icon
-                            color="#079e39"
-                            class="pr-5"
-                            size="36"
-                        >
-                            {{ tab.icon }}
-                        </v-icon>
-                        {{ tab.onglet }}
-                    </v-btn>
-                </div>
+        <p v-if="preprod === 'https://www.preprod.groupe-mo.fr'" class="bandeau-preprod">
+            PRÉPRODUCTION — <a href="/bo-groupe-mo" target="_blank">Back-office préprod</a>
+        </p>
+        <div class="conteneur entete__barre">
+            <router-link to="/" class="entete__logo" aria-label="Groupe MO, accueil" itemprop="brand" itemscope
+                         itemtype="https://schema.org/Brand" @click="fermer">
+                <span class="entete__pastille"><img itemprop="logo" src="/assets/logos/Groupe_MO.svg" alt="" width="74" height="52"></span>
+                <span itemprop="name">Groupe MO</span>
+            </router-link>
+
+            <nav class="entete__nav" aria-label="Navigation principale">
+                <router-link v-for="tab in liens" :key="tab.id" :to="tab.route">{{ tab.onglet }}</router-link>
+            </nav>
+
+            <div class="entete__actions">
+                <a v-if="boutique" class="bouton bouton--fantome bouton--petit" :href="witchShop" target="_blank"
+                   rel="noopener">{{ boutique.onglet }} <span aria-hidden="true">↗</span></a>
+                <router-link v-if="cafe" class="bouton bouton--petit" :to="cafe.route" v-aimant>{{ cafe.onglet }}</router-link>
             </div>
-        </v-toolbar>
 
-        <!--            MENU MOBILE-->
-        <!--        transition="dialog-bottom-transition center"-->
-        <v-dialog class="dialMenu" v-model="drawer" style="width: 260px !important;"
-                  transition="dialog-bottom-transition center">
-            <v-card style="width: 260px !important;">
-                <v-row class="pa-6">
-                    <v-spacer></v-spacer>
-                    <router-link to="/" class="logo-mobile">
-                        <v-img
-                            @click="drawer = !drawer"
-                            alt="Groupe MO Logo" class="shrink" src="/images/import/logos/20220323094635.svg"
-                            width="100"></v-img>
-                    </router-link>
-                </v-row>
+            <button ref="burger" class="burger" type="button" :aria-expanded="String(ouvert)" aria-controls="menu-mobile"
+                    :aria-label="ouvert ? 'Fermer le menu' : 'Ouvrir le menu'" @click="basculer"><span></span></button>
+        </div>
+    </header>
 
-                <v-list style="display: grid; justify-content: center">
-                    <v-list-item-title style="width: 220px !important">
-                        <div>
-                            <div v-for="tab in activateOngletsList"
-                                 :key="tab.id">
-                            <v-btn style="margin-bottom: 20px"
-                                   color="grey-lighten-4" variant="elevated"
-                                   @click="drawer = !drawer"
-                                   v-if="tab.route !== '/shop'"
-                                   :to="tab.route">
-                                <v-icon
-                                    end
-                                    color="#079e39"
-                                    class="pr-5"
-                                >
-                                    {{ tab.icon }}
-                                </v-icon>
-                                {{ tab.onglet }}
-                            </v-btn>
-                            <v-btn style="margin-bottom: 20px"
-                                   v-else
-                                   color="grey-lighten-4" variant="elevated"
-                                   @click="drawer = !drawer"
-                                   :href="witchShop"
-                                   target="_blank"
-                                   >
-                                <v-icon
-                                    end
-                                    color="#079e39"
-                                    class="pr-5"
-                                >
-                                    {{ tab.icon }}
-                                </v-icon>
-                                {{ tab.onglet }}
-                            </v-btn>
-                            </div>
-                        </div>
-                    </v-list-item-title>
-                </v-list>
-            </v-card>
-        </v-dialog>
-        <!--                </v-toolbar>-->
-
+    <!-- hors de l'en-tête : son flou d'arrière-plan et sa translation confineraient un enfant en position fixe -->
+    <div ref="menu" class="menu-mobile" :class="{ouvert}" id="menu-mobile" :inert="!ouvert || undefined" data-lenis-prevent>
+            <nav aria-label="Navigation mobile">
+                <router-link v-for="(tab, i) in liens" :key="tab.id" :to="tab.route" :style="{'--i': i}" @click="fermer">
+                    {{ tab.onglet }}
+                </router-link>
+                <a v-if="boutique" :href="witchShop" target="_blank" rel="noopener" :style="{'--i': liens.length}">
+                    {{ boutique.onglet }} ↗
+                </a>
+            </nav>
+        <router-link v-if="cafe" class="bouton" :to="cafe.route" @click="fermer">{{ cafe.onglet }}</router-link>
     </div>
 </template>
 
 <script>
-import '@mdi/font/css/materialdesignicons.css'
 import store from "../../stores/app";
-import SearchModule from "../sections/SearchModule";
-import SectionBanner from "../sections/SectionBanner";
+
+const SHOP = '/shop'
+const CAFE = '/contact-prenons-un-cafe'
 
 export default {
     name: 'Header',
-    components: {SectionBanner, SearchModule},
     data: () => ({
         preprod: import.meta.env.MIX_APP_URL,
         shop: "https://shop.groupe-mo.fr",
         preshop: "https://preprod-shop.groupe-mo.fr",
-        drawer: false,
-        scope: '',
-        icons: {
-            iconfont: 'mdi', // default - only for display purposes
-        },
+        ouvert: false,
+        defile: false,
+        cache: false,
     }),
     computed: {
         ongletsList() {
             return store.getters['general/ongletsList']
         },
         activateOngletsList() {
-            return this.ongletsList.filter(onglets => {
-                if (onglets.visibility === 'on') {
-                    return onglets
-                }
-            })
+            return this.ongletsList.filter(onglet => onglet.visibility === 'on')
+        },
+        // Onglets saisis dans le BO : la boutique et le contact deviennent des boutons, les autres des liens
+        liens() {
+            return this.activateOngletsList.filter(tab => tab.route !== SHOP && tab.route !== CAFE)
+        },
+        boutique() {
+            return this.activateOngletsList.find(tab => tab.route === SHOP)
+        },
+        cafe() {
+            return this.activateOngletsList.find(tab => tab.route === CAFE)
         },
         witchShop() {
             return this.preprod === 'https://www.preprod.groupe-mo.fr' ? this.preshop : this.shop
-        }
+        },
     },
-    // filters: {
-    //     ongletRoute: function (route, numberOfProduct) {
-    //         return route === '/nos-produits' && numberOfProduct === null ? null : route
-    //     },
-    //     ongletProduct: function (onglet, numberOfProduct) {
-    //         return onglet === 'Nos produits' && numberOfProduct === null ? null : onglet
-    //     },
-    //     ongletIcon: function (icon, numberOfProduct) {
-    //         return icon === 'mdi-barcode-scan' && numberOfProduct === null ? null : icon
-    //     }
-    // }
+    watch: {
+        ouvert(valeur) {
+            document.documentElement.classList.toggle('lenis-stopped', valeur) // bloque le défilement derrière le menu
+            document.body.style.overflow = valeur ? 'hidden' : ''
+            if (valeur) this.$nextTick(() => this.$refs.menu.querySelector('a')?.focus({preventScroll: true}))
+        },
+        $route() {
+            this.ouvert = false
+        },
+    },
+    methods: {
+        basculer() {
+            this.ouvert = !this.ouvert
+        },
+        fermer() {
+            this.ouvert = false
+        },
+    },
+    mounted() {
+        let dernierY = scrollY, attente = false
+        this.auDefilement = () => {
+            if (attente) return
+            attente = true
+            requestAnimationFrame(() => {
+                const y = scrollY
+                this.defile = y > 40
+                // se cache en descendant, revient dès qu'on remonte
+                if (y > 400 && y > dernierY + 4) this.cache = true
+                else if (y < dernierY - 4 || y <= 400) this.cache = false
+                dernierY = y
+                attente = false
+            })
+        }
+        this.echap = e => {
+            if (e.key === 'Escape' && this.ouvert) {
+                this.ouvert = false
+                this.$refs.burger.focus()
+            }
+        }
+        addEventListener('scroll', this.auDefilement, {passive: true})
+        addEventListener('keydown', this.echap)
+    },
+    beforeUnmount() {
+        removeEventListener('scroll', this.auDefilement)
+        removeEventListener('keydown', this.echap)
+    },
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
+.entete { position: fixed; inset: 0 0 auto; z-index: 1000; color: var(--blanc); transition: background-color var(--d-moyen), box-shadow var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+.entete__barre { display: flex; align-items: center; gap: var(--e-5); height: 88px; transition: height var(--d-moyen) var(--courbe-sortie); }
+.entete__logo { display: flex; align-items: center; gap: var(--e-3); text-decoration: none; font-weight: 800; letter-spacing: -.02em; font-size: 1.15rem; flex-shrink: 0; position: relative; z-index: 2; }
+.entete__pastille { display: grid; place-items: center; background: var(--blanc); border-radius: 14px; padding: 4px 8px; }
+.entete__pastille img { height: 52px; width: auto; transition: height var(--d-moyen) var(--courbe-sortie); }
+.entete__nav { display: flex; gap: var(--e-1); margin-left: auto; }
+.entete__nav a { position: relative; padding: var(--e-2) var(--e-3); border-radius: var(--r-pilule); text-decoration: none; font-weight: 600; font-size: .9375rem; color: rgba(255,255,255,.85); transition: color var(--d-rapide), background-color var(--d-rapide); white-space: nowrap; }
+.entete__nav a:hover { color: var(--blanc); background: rgba(255,255,255,.1); }
+.entete__nav a.router-link-exact-active::after { content: ""; position: absolute; left: var(--e-3); right: var(--e-3); bottom: 2px; height: 2px; border-radius: 2px; background: var(--degrade); }
+.entete__actions { display: flex; align-items: center; gap: var(--e-3); }
+.est-defile { background: rgba(21,19,46,.82); backdrop-filter: saturate(160%) blur(14px); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+.est-defile .entete__barre { height: 68px; }
+.est-defile .entete__pastille img { height: 40px; }
+.est-cache { transform: translateY(-100%); }
+.bandeau-preprod { margin: 0; padding: var(--e-2); text-align: center; background: var(--erreur); font-weight: 700; font-size: var(--t-petit); }
 
-.navigation {
-    margin: 10px 30px 10px 30px;
-    /*margin-right: 30px;
-    margin-left: 30px;
-    margin-bottom: 10px;
-    margin-top: 10px;*/
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    align-content: center;
-    font-weight: bold;
-    text-decoration: none;
-    background-color: transparent;
+.burger { display: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: var(--blanc); cursor: pointer; place-items: center; position: relative; z-index: 2; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; position: relative; transition: transform var(--d-moyen) var(--courbe-sortie), background-color var(--d-rapide); }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -6px; }
+.burger span::after { top: 6px; }
+.menu-ouvert .burger span { background: transparent; }
+.menu-ouvert .burger span::before { transform: translateY(6px) rotate(45deg); }
+.menu-ouvert .burger span::after { transform: translateY(-6px) rotate(-45deg); }
 
-    /*:hover {
-        border-radius: 30% 40% 50% 70%;
-        border: solid 0.5px;
-        color: #11a84b !important;
-        background-color: #00a12c2a;
-        padding: 10px;
-    }*/
+.menu-mobile { position: fixed; inset: 0; z-index: 999; background: var(--encre); color: var(--blanc); padding: 110px var(--gouttiere) var(--e-7); display: flex; flex-direction: column; gap: var(--e-6); overflow-y: auto; clip-path: circle(0% at calc(100% - 44px) 44px); visibility: hidden; transition: clip-path var(--d-lent) var(--courbe-sortie), visibility 0s var(--d-lent); }
+.menu-mobile.ouvert { clip-path: circle(150% at calc(100% - 44px) 44px); visibility: visible; transition: clip-path var(--d-lent) var(--courbe-sortie); }
+.menu-mobile nav { display: grid; gap: var(--e-1); }
+.menu-mobile nav a { font-size: clamp(1.75rem, 7vw, 2.5rem); font-weight: 800; text-decoration: none; letter-spacing: -.03em; opacity: 0; transform: translateY(24px); transition: opacity var(--d-moyen), transform var(--d-lent) var(--courbe-sortie); }
+.menu-mobile.ouvert nav a { opacity: 1; transform: none; transition-delay: calc(150ms + var(--i) * 60ms); }
+.menu-mobile nav a:hover, .menu-mobile nav a.router-link-exact-active { color: var(--vert-vif); }
+.menu-mobile .bouton { align-self: flex-start; }
 
-    .btn-navigation {
-        background-color: transparent;
-    }
+@media (max-width: 1279px) {
+    .entete__nav, .entete__actions .bouton--fantome { display: none; }
+    .burger { display: grid; margin-left: auto; }
 }
-
-.logo-groupe {
-    width: 200px;
+@media (max-width: 599px) {
+    .entete__actions { display: none; }
+    .entete__logo > span:last-child { display: none; }
 }
-
-.nav-toolbar {
-    margin-top: 20px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    align-content: center;
-}
-
-.movingButton {
-    height: auto !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    padding-bottom: 10px;
-}
-
-.burger-icon {
-    display: none;
-}
-
-
-.logo-mobile {
-    display: flex;
-    justify-content: center;
-}
-
-@media (max-width: 950px) {
-
-    .logo-mobile {
-        display: flex;
-        justify-content: center;
-    }
-
-    .burger-icon {
-        display: block;
-    }
-
-    .navigation {
-        display: none;
-    }
-
-    .logo-groupe {
-        width: 150px;
-    }
-}
-
 </style>

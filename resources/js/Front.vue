@@ -1,416 +1,61 @@
 <template>
     <v-app>
+        <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+        <div class="progression" aria-hidden="true"></div>
         <menu-header></menu-header>
-        <router-view></router-view>
-        <v-btn
-            class="top-button"
-            v-scroll="onScroll"
-            v-show="fab"
-            icon
-            position="fixed"
-            location="bottom right"
-            style="margin: 16px; z-index: 5"
-            color="#079e39"
-            @click="toTop"
-        >
-            <v-icon size="40">mdi-chevron-up</v-icon>
-        </v-btn>
+        <main id="contenu" tabindex="-1">
+            <router-view v-slot="{ Component, route }">
+                <transition name="page" mode="out-in">
+                    <component :is="Component" :key="route.path"/>
+                </transition>
+            </router-view>
+        </main>
         <footer-new></footer-new>
+        <button class="haut" :class="{visible: haut}" type="button" aria-label="Revenir en haut de la page" @click="$goTop()">
+            <svg class="anneau" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
     </v-app>
 </template>
 
 <script>
 import MenuHeader from "./components/subcomponents/Header";
 import FooterNew from "./components/subcomponents/FooterNew";
-import '@mdi/font/css/materialdesignicons.css';
+import {demarrerDefilement} from "./design/animations";
 
 export default {
+    components: {MenuHeader, FooterNew},
     data: () => ({
-        fab: false,
+        haut: false,
     }),
-    components: {
-        MenuHeader,
-        FooterNew,
-    },
     // P1 : plus de chargement global au démarrage, chaque liste est chargée à sa première lecture (stores/lazyList.js).
-    methods: {
-        onScroll(e) {
-            if (typeof window === 'undefined') return
-            const top = window.pageYOffset || e.target.scrollTop || 0
-            this.fab = top > 20
-        },
-        toTop() {
-            this.$goTop()
-        },
+    mounted() {
+        demarrerDefilement()
+        let attente = false
+        this.auDefilement = () => {
+            if (attente) return
+            attente = true
+            requestAnimationFrame(() => {
+                const max = document.documentElement.scrollHeight - innerHeight
+                // --progression : barre de lecture en haut de page et anneau du bouton « haut »
+                document.documentElement.style.setProperty('--progression', max > 0 ? (scrollY / max).toFixed(4) : 0)
+                this.haut = scrollY > innerHeight * .8
+                attente = false
+            })
+        }
+        addEventListener('scroll', this.auDefilement, {passive: true})
+    },
+    beforeUnmount() {
+        removeEventListener('scroll', this.auDefilement)
     },
 }
 </script>
 
-<style lang="scss">
-.v-application {
-    font-family: 'Fira Sans', sans-serif !important;
-    word-break: break-word !important;
-
-    .body-1 {
-        font-family: 'Fira Sans', sans-serif !important;
-        word-break: break-word !important;
-    }
-
-    .title-team {
-        font-family: 'Fira Sans', sans-serif !important;
-        word-break: break-word !important;
-    }
-}
-
-* {
-    -webkit-user-select: none; /* Safari */
-    -moz-user-select: none; /* Firefox */
-    -ms-user-select: none; /* Internet Explorer/Edge */
-    user-select: none; /* Standard */
- }
-
-#app > div.v-application__wrap > div.header > iframe > body > div > div.shelves-inner {
-    display: flex !important;
-    justify-content: center !important;
-}
-
-#app > div.v-application__wrap > div.header > iframe > body > div > div.branding {
-    display: none;
-}
-
-// Gestion du bouton voir plus du Slider Marque en hover
-#home .section-slider-brands a .v-responsive__content { // Vuetify 3 : le chemin exact du DOM a changé
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-}
-
-#recrutment > div > div.section-recrutment > div > div > p > p {
-    font-size: medium !important;
-}
-
-.vue2leaflet-map, .leaflet-container, .leaflet-touch, .leaflet-retina, .leaflet-fade-anim, .leaflet-grab, .leaflet-touch-drag, .leaflet-touch-zoom, .leaflet-popup-content {
-    font-family: 'Fira Sans', sans-serif !important;
-    word-break: break-word !important;
-}
-
-.v-container {
-    max-width: 1320px !important;
-}
-
-// Vuetify 3 : .v-dialog est la couche plein écran, la boîte est son .v-overlay__content
-.v-dialog:not(.v-dialog--fullscreen) > .v-overlay__content {
-    max-width: 260px;
-}
-
-// Vuetify 3 : un titre de carte est coupé par « … » ; Vuetify 2 le passait à la ligne
-.v-card-title {
-    white-space: normal;
-    word-break: break-word;
-}
-
-// Vuetify 2 donnait toute la largeur à .v-card__text (ex. libellés en bas des cartes catégories)
-.v-card-text {
-    width: 100%;
-}
-
-// Vuetify 3 coupe ce qui dépasse d'une carte ; Vuetify 2 le laissait visible (ex. chiffres clés)
-.v-card {
-    overflow: visible;
-}
-
-ul {
-    list-style-type: circle;
-    margin-left: 30px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
-
-video {
-    /*display: flex;
-    justify-content: center;
-    padding: 20px;*/
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.image {
-    display: flex;
-    justify-content: center;
-    padding: 20px;
-    pointer-events: none
-}
-
-table > tbody > tr > td > p {
-    text-align: unset !important;
-}
-
-table > tbody > tr > td > img {
-    display: initial !important;
-    //padding: 20px;
-    pointer-events: none
-}
-
-.calameoCalatolgue {
-    width: 1000px;
-    height: 550px;
-}
-
-@media (max-width: 820px) {
-    table > tbody > tr > td > img {
-        margin-top: 10px;
-        margin-bottom: 10px;
-    }
-}
-
-
-table > tbody > tr > td > a > img {
-    box-shadow: 0px 0px 10px currentColor;
-    margin-right: auto;
-    margin-left: auto;
-    max-width: 100%;
-    pointer-events: none
-}
-
-/*.ResponsiveTableCenter, .ResponsiveTableLeft, .ResponsiveTableRight {
-    border-style: hidden !important;
-    border-width: 0px !important;
-}*/
-
-.top-button {
-    border: solid 0.2rem;
-    border-color: white !important;
-    /*margin-bottom: 50px;*/
-}
-
-a {
-    color: inherit !important;
-}
-
-p {
-    font-size: large !important;
-    margin: unset !important;
-    letter-spacing: 0.02rem !important;
-    line-height: 150% !important;
-    text-align: justify;
-    word-break: break-word !important;
-}
-
-.BlocContent > p {
-    text-align: justify !important;
-}
-
-.detail {
-    text-decoration: none;
-}
-
-.scroller {
-    overflow: hidden;
-    height: 90px
-}
-
-h1 {
-    font-weight: bolder !important;
-    font-size: 6rem !important;
-    line-height: 6rem !important;
-    letter-spacing: -.015625em !important;
-    display: flex !important;
-    justify-content: flex-end !important;
-    word-break: break-word !important;
-}
-
-h2 {
-    text-transform: uppercase !important;
-    text-align: center !important;
-    font-weight: bold !important;
-    font-size: 2.5rem !important;
-    line-height: 2.5rem !important;
-    letter-spacing: -.008333em !important;
-    padding-top: 50px !important;
-    word-break: break-word !important;
-}
-
-h3 {
-    line-height: 2rem !important;
-    font-size: 1.5rem !important;
-    font-weight: 500 !important;
-    letter-spacing: normal !important;
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-    word-break: break-word !important;
-}
-
-.buttonRecrutment {
-    display: flex;
-    justify-content: center;
-    text-decoration: none;
-}
-
-#contact .v-file-input .v-chip, #contact form .v-chip { // Vuetify 3 : le chemin exact du DOM a changé
-    color: white !important;
-    background-color: #079e39 !important;
-}
-
-//div.section-footer > footer > div.row > div.v-item-group > div.v-expansion-panel > button.v-btn > span.v-btn__content > button.v-expansion-panel-header > div.v-expansion-panel-header__icon > i.v-icon{
-//    color: white;
-//}
-
-@media (max-width: 1268px) {
-    h1 {
-        font-size: 5.5rem !important;
-        line-height: 5.5rem !important;
-    }
-}
-
-@media (max-width: 960px) {
-    h1 {
-        padding-bottom: 20px !important;
-        font-size: 4.5rem !important;
-        line-height: 4.5rem !important;
-    }
-
-    .calameoCalatolgue {
-        width: 560px;
-        height: 350px;
-    }
-}
-
-@media (max-width: 820px) {
-    .ResponsiveTableCenter {
-        tbody {
-            display: table-row-group !important;
-        }
-
-        tr {
-            text-align: center !important;
-        }
-
-        td {
-            display: contents !important;
-
-            p {
-                text-align: center !important;
-            }
-        }
-    }
-
-    .ResponsiveTableLeft {
-        tbody {
-            display: table-row-group !important;
-        }
-
-        tr {
-            text-align: center !important;
-        }
-
-        td {
-            display: contents !important;
-
-            p {
-                text-align: left !important;
-            }
-        }
-    }
-
-    .ResponsiveTableRight {
-        tbody {
-            display: table-row-group !important;
-        }
-
-        tr {
-            text-align: center !important;
-        }
-
-        td {
-            display: contents !important;
-
-            p {
-                text-align: right !important;
-            }
-        }
-    }
-}
-
-@media (max-width: 768px) {
-    h1 {
-        font-size: 3.5rem !important;
-        line-height: 3.5rem !important;
-    }
-
-    h2 {
-        font-size: 2rem !important;
-        line-height: 2rem !important;
-    }
-
-    p {
-        text-align: left !important;
-    }
-
-    .section-footer > footer > div > div.v-card-text > div.v-col > div > p {
-        text-align: center !important;
-    }
-}
-
-@media (max-width: 530px) {
-    h1 {
-        font-size: 2.5rem !important;
-        line-height: 2.5rem !important;
-    }
-
-    h2 {
-        font-size: 1.75rem !important;
-        line-height: 1.75rem !important;
-    }
-
-    h3 {
-        line-height: 1.5rem !important;
-        font-size: 1rem !important;
-    }
-
-    p {
-        text-align: left;
-        padding-right: 10px !important;
-        padding-left: 10px !important;
-    }
-
-    .scroller {
-        height: 100px;
-        overflow-y: auto;
-        scroll-behavior: auto;
-    }
-
-    #style::-webkit-scrollbar-track {
-        -webkit-box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
-        border-radius: 10px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar {
-        width: 3px;
-        background-color: #f5f5f5;
-    }
-
-    #style::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        background-color: white;
-    }
-
-    .calameoCalatolgue {
-        width: 300px;
-        height: 194px;
-    }
-}
-
-@media (max-width: 400px) {
-    h1 {
-        font-size: 2.5rem !important;
-        line-height: 2.5rem !important;
-    }
-
-    h2 {
-        font-size: 1.5rem !important;
-        line-height: 1.5rem !important;
-    }
-}
+<style>
+.haut { position: fixed; right: var(--e-5); bottom: var(--e-5); z-index: 1005; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--encre); color: var(--blanc); cursor: pointer; display: grid; place-items: center; box-shadow: var(--o-2); opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none; transition: opacity var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
+.haut.visible { opacity: 1; transform: none; pointer-events: auto; }
+.haut > * { grid-area: 1 / 1; }
+.haut .anneau { width: 52px; height: 52px; transform: rotate(-90deg); }
+.haut .anneau circle { fill: none; stroke: var(--vert-vif); stroke-width: 3; stroke-dasharray: 145; stroke-dashoffset: calc(145 - 145 * var(--progression, 0)); }
+#contenu:focus { outline: none; box-shadow: none; }
 </style>
