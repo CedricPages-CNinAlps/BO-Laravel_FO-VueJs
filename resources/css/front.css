@@ -24,6 +24,7 @@ body, .v-application {
 a { color: inherit; }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-petit); }
 .visuellement-cache { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+main { overflow-x: clip; } /* le bandeau incliné de l'accueil dépasse de l'écran : pas de défilement horizontal en mobile */
 .lien-evitement { position: fixed; left: var(--e-4); top: -100px; z-index: 2000; background: var(--encre); color: var(--blanc); padding: var(--e-3) var(--e-4); border-radius: var(--r-petit); text-decoration: none; }
 .lien-evitement:focus { top: var(--e-4); }
 main { overflow-x: clip; } /* bandeaux inclinés ; « clip » et non « hidden » pour garder position: sticky */
@@ -213,6 +214,8 @@ a.carte:hover::after, .carte--survol:hover::after { transform: scaleX(1); }
 .prose li::marker { color: var(--vert); }
 .prose blockquote { margin: var(--e-6) 0; padding: var(--e-4) var(--e-5); border-left: 4px solid transparent; border-radius: 0 var(--r-petit) var(--r-petit) 0; background: linear-gradient(var(--fond), var(--fond)) padding-box, var(--degrade-vertical) border-box; font-size: var(--t-lead); font-weight: 600; }
 .prose img { border-radius: var(--r-moyen); height: auto; max-width: 100%; }
+/* hauteurs figées par l'éditeur : en mobile les cellules s'empilent et se chevaucheraient */
+.prose table, .prose tr, .prose td, .prose th { height: auto !important; }
 .prose table { width: 100% !important; border-collapse: collapse; border: 0 !important; }
 .prose td, .prose th { border: 0 !important; padding: var(--e-2); vertical-align: top; } /* tableaux de mise en page de l'éditeur */
 .prose table img { display: inline-block !important; }

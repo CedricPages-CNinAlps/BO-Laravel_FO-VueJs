@@ -8,7 +8,7 @@
         <div class="conteneur entete__barre">
             <router-link to="/" class="entete__logo" aria-label="Groupe MO, accueil" itemprop="brand" itemscope
                          itemtype="https://schema.org/Brand" @click="fermer">
-                <span class="entete__pastille"><img itemprop="logo" src="/assets/logos/Groupe_MO.svg" alt="" width="74" height="52"></span>
+                <span class="entete__pastille"><img itemprop="logo" src="/assets/logos/Groupe_MO-fond-sombre.svg" alt="" width="74" height="52"></span>
                 <span itemprop="name">Groupe MO</span>
             </router-link>
 
@@ -131,7 +131,7 @@ export default {
 .entete { position: fixed; inset: 0 0 auto; z-index: 1000; color: var(--blanc); transition: background-color var(--d-moyen), box-shadow var(--d-moyen), transform var(--d-moyen) var(--courbe-sortie); }
 .entete__barre { display: flex; align-items: center; gap: var(--e-5); height: 88px; transition: height var(--d-moyen) var(--courbe-sortie); }
 .entete__logo { display: flex; align-items: center; gap: var(--e-3); text-decoration: none; font-weight: 800; letter-spacing: -.02em; font-size: 1.15rem; flex-shrink: 0; position: relative; z-index: 2; }
-.entete__pastille { display: grid; place-items: center; background: var(--blanc); border-radius: 14px; padding: 4px 8px; }
+.entete__pastille { display: grid; place-items: center; } /* logo posé sur le fond sombre, version claire du fichier */
 .entete__pastille img { height: 52px; width: auto; transition: height var(--d-moyen) var(--courbe-sortie); }
 .entete__nav { display: flex; gap: var(--e-1); margin-left: auto; }
 .entete__nav a { position: relative; padding: var(--e-2) var(--e-3); border-radius: var(--r-pilule); text-decoration: none; font-weight: 600; font-size: .9375rem; color: rgba(255,255,255,.85); transition: color var(--d-rapide), background-color var(--d-rapide); white-space: nowrap; }

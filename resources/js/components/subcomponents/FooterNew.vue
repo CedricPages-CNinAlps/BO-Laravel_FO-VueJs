@@ -5,7 +5,7 @@
                 <section v-for="item in footerItemsList" :key="item.id" class="pied__bloc"
                          :class="{'pied__bloc--large': item.id === premier}" :aria-label="item.item">
                     <router-link v-if="item.id === premier" to="/" class="pied__logo" aria-label="Groupe MO, accueil">
-                        <span class="pied__pastille"><img src="/assets/logos/Groupe_MO.svg" alt="" width="74" height="52"></span>
+                        <span class="pied__pastille"><img src="/assets/logos/Groupe_MO-fond-sombre.svg" alt="" width="74" height="52"></span>
                         Groupe MO
                     </router-link>
                     <h3 v-else>{{ item.item }}</h3>
@@ -85,7 +85,7 @@ export default {
 .pied a { text-decoration: none; transition: color var(--d-rapide); }
 .pied a:hover { color: var(--blanc); }
 .pied__logo { display: inline-flex; align-items: center; gap: var(--e-3); color: var(--blanc); font-weight: 800; font-size: 1.15rem; margin-bottom: var(--e-4); }
-.pied__pastille { display: grid; place-items: center; background: var(--blanc); border-radius: 14px; padding: 4px 8px; }
+.pied__pastille { display: grid; place-items: center; }
 .pied__pastille img { height: 52px; width: auto; }
 /* Textes du BO : tailles, alignements et polices en ligne de l'éditeur neutralisés */
 .pied__contenu :deep(*) { font-size: inherit !important; font-family: inherit !important; text-align: left !important; color: inherit; line-height: 1.7; }
@@ -96,7 +96,7 @@ export default {
 .pied__contenu :deep(a:hover img) { transform: translateY(-3px); }
 .pied__logos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); }
 .pied__logos a { display: flex; align-items: center; gap: var(--e-3); }
-.pied__logo-img { display: grid; place-items: center; width: 64px; height: 44px; border-radius: var(--r-petit); background: var(--blanc); padding: 4px; flex-shrink: 0; }
+.pied__logo-img { display: grid; place-items: center; width: 64px; height: 44px; border-radius: var(--r-petit); background: var(--blanc); padding: 4px; flex-shrink: 0; overflow: hidden; font-size: 0; } /* image absente : son texte de remplacement ne déborde pas */
 .pied__logo-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .pied__reseaux { display: flex; gap: var(--e-2); margin-top: var(--e-4); }
 .pied__reseaux a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.9); transition: transform var(--d-moyen) var(--courbe-sortie), background-color var(--d-rapide); }
