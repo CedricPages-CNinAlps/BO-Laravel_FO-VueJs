@@ -127,8 +127,10 @@ a.carte:hover::after, .carte--survol:hover::after { transform: scaleX(1); }
 /* ============ En-tête de page intérieure ============ */
 .hero-page { position: relative; min-height: min(56vh, 600px); display: flex; align-items: flex-end; padding: 150px 0 var(--e-8); color: var(--blanc); background: var(--encre); overflow: hidden; isolation: isolate; }
 .hero-page--court { min-height: 0; padding-top: 160px; }
-.hero-page__image { position: absolute; inset: 0; z-index: -2; }
-.hero-page__image img { width: 100%; height: 100%; object-fit: contain; } /* image entière dans le cadre, sans rognage */
+/* même format sur toutes les pages : fond encre en haut, puis l'image jusqu'au bas de l'en-tête (contre le bloc suivant).
+   Haut de l'image : là où commencerait un bandeau 1920 × 380 centré (demi-hauteur = 9,9vw), avec au moins --e-7 de fond au-dessus. */
+.hero-page__image { position: absolute; left: 0; right: 0; bottom: 0; top: calc(50% - min(9.9vw, 50% - var(--e-7))); z-index: -2; }
+.hero-page__image img { display: block; width: 100%; height: 100%; object-fit: cover; } /* les photos plus hautes sont recadrées sur leur milieu */
 .hero-page::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(21,19,46,.35) 0%, rgba(21,19,46,.92) 100%); }
 .hero-page--court::before { background: radial-gradient(60% 90% at 10% 100%, rgba(0,179,108,.28), transparent 60%), radial-gradient(50% 80% at 95% 0%, rgba(220,88,41,.25), transparent 60%); }
 .v-application .hero-page h1 { font-size: var(--t-h1); max-width: 22ch; letter-spacing: -.035em; }
