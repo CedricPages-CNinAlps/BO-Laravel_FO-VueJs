@@ -17,7 +17,9 @@
             </div>
             <div v-if="jumbotron" class="heros__media" v-revele="2">
                 <div class="heros__photo" v-revele:image>
-                    <img :src="jumbotron.img" :alt="jumbotron.alt" fetchpriority="high" :style="{translate: `0 ${decalage}px`}">
+                    <!-- copie floutée en fond : remplit le cadre autour de la photo affichée en entier -->
+                    <img class="heros__fond" :src="jumbotron.img" alt="" aria-hidden="true">
+                    <img :src="jumbotron.img" :alt="jumbotron.alt" fetchpriority="high">
                 </div>
                 <div class="heros__flottant heros__flottant--1">
                     <span class="heros__icone" aria-hidden="true">
@@ -38,12 +40,10 @@
 <script>
 import store from "../../stores/app"
 import HeroAurore from "../../design/HeroAurore.vue"
-import {estCalme} from "../../design/animations"
 
 export default {
     name: 'HeroAccueil',
     components: {HeroAurore},
-    data: () => ({decalage: 0}),
     computed: {
         jumbotronsList() {
             return store.getters['general/jumbotronsList']
@@ -58,22 +58,6 @@ export default {
             return this.agencesList.filter(agence => agence.address !== '').length
         },
     },
-    mounted() {
-        // parallaxe légère de la photo au défilement
-        let attente = false
-        this.parallaxe = () => {
-            if (attente || estCalme()) return
-            attente = true
-            requestAnimationFrame(() => {
-                this.decalage = Math.min(scrollY, innerHeight) * .12
-                attente = false
-            })
-        }
-        addEventListener('scroll', this.parallaxe, {passive: true})
-    },
-    beforeUnmount() {
-        removeEventListener('scroll', this.parallaxe)
-    },
 }
 </script>
 
@@ -87,8 +71,9 @@ export default {
 .heros__chapeau { font-size: var(--t-lead); color: rgba(255,255,255,.78); max-width: 36rem; }
 .heros__actions { margin-top: var(--e-7); }
 .heros__media { position: relative; }
-.heros__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-grand); overflow: hidden; box-shadow: var(--o-3); }
-.heros__photo img { width: 100%; height: 112%; object-fit: cover; object-position: 30% 50%; margin-top: -6%; }
+.heros__photo { position: relative; aspect-ratio: 4 / 5; background: var(--encre-2); border-radius: var(--r-grand); overflow: hidden; box-shadow: var(--o-3); }
+.heros__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* photo entière, sans rognage */
+.heros__photo .heros__fond { object-fit: cover; filter: blur(24px) brightness(.75); transform: scale(1.15); }
 .heros__flottant { position: absolute; display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); border-radius: var(--r-moyen); background: rgba(255,255,255,.95); color: var(--encre); box-shadow: var(--o-3); font-size: var(--t-petit); font-weight: 600; animation: flotte 6s ease-in-out infinite; }
 .heros__flottant strong { display: block; font-size: 1.25rem; font-weight: 800; }
 .heros__flottant--1 { left: -12%; bottom: 14%; }

@@ -275,6 +275,7 @@ import {mdiFileDocument} from '@mdi/js'
 import FormMixin from '../FormMixin'
 import BlocContent from './subcomponents/BlocContent'
 import store from "../stores/app";
+import {unique} from "../design/listes";
 import SectionJumbotron from "./sections/SectionJumbotron";
 import SectionContent from "./sections/SectionContent";
 
@@ -354,9 +355,9 @@ export default {
                 let serviceList = this.servicesContactsList.filter(service =>
                     service.name === 'Recrutement'
                 )
-                return serviceList.map(element => element.name)
+                return unique(serviceList.map(element => element.name))
             } else {
-                return this.servicesContactsList.map(service => service.name)
+                return unique(this.servicesContactsList.map(service => service.name))
             }
 
         },
@@ -367,7 +368,7 @@ export default {
                 let affirmationsList = this.servicesContactsList.filter(affirm =>
                     affirm.name === this.fields.service
                 )
-                return affirmationsList.map(element => element.affirmation)
+                return unique(affirmationsList.map(element => element.affirmation))
             }
         },
         autocompleteAgency() {

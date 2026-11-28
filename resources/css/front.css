@@ -108,10 +108,11 @@ a.carte:hover, .carte--survol:hover { box-shadow: var(--o-3); border-color: tran
 .carte__media--logo { display: grid; place-items: center; padding: var(--e-5); background: var(--blanc); }
 .carte__media--logo > img { object-fit: contain; }
 a.carte:hover .carte__media > img, .carte--survol:hover .carte__media > img { transform: scale(1.06); }
-.carte__corps { display: grid; gap: var(--e-3); padding: var(--e-5); flex: 1; align-content: start; }
+.carte__corps { display: grid; gap: var(--e-3); padding: var(--e-5); flex: 1; align-content: start; justify-items: center; text-align: center; } /* textes centrés sous l'image */
 .v-application .carte__corps h3 { font-size: var(--t-h3); }
 .carte__corps p, .carte__texte { color: var(--texte-2); font-size: .975rem; }
-.carte__pied { padding: 0 var(--e-5) var(--e-5); display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }
+.carte__corps .badge { justify-self: center; }
+.carte__pied { padding: 0 var(--e-5) var(--e-5); display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; justify-content: center; }
 .carte--sombre { background: var(--encre-2); border-color: rgba(255,255,255,.08); color: var(--blanc); }
 .carte--sombre .carte__corps p { color: var(--texte-inverse-2); }
 .carte--plate { border: 0; background: transparent; }
@@ -127,7 +128,7 @@ a.carte:hover::after, .carte--survol:hover::after { transform: scaleX(1); }
 .hero-page { position: relative; min-height: min(56vh, 600px); display: flex; align-items: flex-end; padding: 150px 0 var(--e-8); color: var(--blanc); background: var(--encre); overflow: hidden; isolation: isolate; }
 .hero-page--court { min-height: 0; padding-top: 160px; }
 .hero-page__image { position: absolute; inset: 0; z-index: -2; }
-.hero-page__image img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.hero-page__image img { width: 100%; height: 100%; object-fit: contain; } /* image entière dans le cadre, sans rognage */
 .hero-page::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(21,19,46,.35) 0%, rgba(21,19,46,.92) 100%); }
 .hero-page--court::before { background: radial-gradient(60% 90% at 10% 100%, rgba(0,179,108,.28), transparent 60%), radial-gradient(50% 80% at 95% 0%, rgba(220,88,41,.25), transparent 60%); }
 .v-application .hero-page h1 { font-size: var(--t-h1); max-width: 22ch; letter-spacing: -.035em; }
@@ -200,7 +201,7 @@ a.carte:hover::after, .carte--survol:hover::after { transform: scaleX(1); }
 .prose > * + * { margin-top: var(--e-4) !important; }
 .prose * { font-family: var(--police) !important; }
 .prose p, .prose span, .prose li, .prose td { font-size: inherit !important; line-height: inherit; }
-.prose p { text-align: left !important; }
+/* alignement : celui choisi dans l'éditeur du BO est respecté (légendes centrées sous les photos) */
 .v-application .prose h2 { font-size: var(--t-h3) !important; margin-top: var(--e-7) !important; }
 .v-application .prose h3 { font-size: 1.15rem !important; margin-top: var(--e-6) !important; }
 .v-application .prose h2:first-child, .v-application .prose h3:first-child { margin-top: 0 !important; }

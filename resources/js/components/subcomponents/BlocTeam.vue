@@ -22,6 +22,6 @@ export default {
 <style scoped>
 .equipier .carte__media { aspect-ratio: 1; }
 .equipier .carte__media img { object-position: top; }
-.equipier .carte__corps { gap: var(--e-2); }
+.equipier .carte__corps { gap: var(--e-2); text-align: center; justify-items: center; }
 .equipier p { font-size: var(--t-petit); }
 </style>

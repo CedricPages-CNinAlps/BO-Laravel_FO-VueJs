@@ -38,5 +38,7 @@ export default {
 </script>
 
 <style scoped>
-.agence__tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+.carte__corps { text-align: center; }
+.carte__pied { justify-content: center; }
+.agence__tete { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
 </style>

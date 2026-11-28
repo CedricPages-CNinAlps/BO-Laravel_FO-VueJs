@@ -81,13 +81,15 @@ export default {
 </script>
 
 <style scoped>
-.agence__tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+.carte__corps { text-align: center; }
+.agence__tete { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
 .capture-shop { object-fit: cover; object-position: top; }
 address { font-style: normal; color: var(--texte-2); }
-.horaires { display: grid; grid-template-columns: auto 1fr; gap: var(--e-1) var(--e-4); margin: 0; font-size: .9375rem; }
+.horaires { display: grid; grid-template-columns: auto auto; justify-content: center; text-align: left; gap: var(--e-1) var(--e-4); margin: 0; font-size: .9375rem; }
 .horaires dt { color: var(--texte-2); }
 .horaires dd { margin: 0; font-weight: 600; }
-.reseaux { display: flex; gap: var(--e-2); padding: 0 var(--e-5) var(--e-5); }
+.carte__pied { justify-content: center; }
+.reseaux { display: flex; justify-content: center; gap: var(--e-2); padding: 0 var(--e-5) var(--e-5); }
 .reseaux a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--fond); transition: transform var(--d-moyen) var(--courbe-sortie), background-color var(--d-rapide); }
 .reseaux a:hover { transform: translateY(-3px); background: var(--vert-pale); }
 .reseaux img { width: 22px; height: 22px; }
