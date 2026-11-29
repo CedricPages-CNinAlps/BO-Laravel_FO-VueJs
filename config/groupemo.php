@@ -86,6 +86,7 @@ return [
         'footer'         => ['read' => $sa, 'write' => $sa, 'delete' => $sa],
         'footer-logo'    => ['read' => $sa, 'write' => $sa, 'delete' => $sa],
         'footer-network' => ['read' => $sa, 'write' => $sa, 'delete' => $sa],
+        'design'         => ['read' => $sa, 'write' => $sa, 'delete' => $sa], // charte graphique (delete = retour à la charte)
 
         // Contacts
         'servicescontacts' => ['read' => ['super', 'admin', 'commerce'], 'write' => $sa, 'delete' => $sa],

@@ -19,6 +19,7 @@
             integrity="sha384-UG8ao2jwOWB7/oDdObZc6ItJmwUkR/PfMyt9Qs5AwX7PsnYn1CRKCTWyncPTWvaS"
             crossorigin="anonymous"></script>
     @vite(['resources/css/app.css', 'resources/js/backoffice.js'])
+    <style id="reglages-design">{!! \App\Support\Design::css() !!}</style>
 
     <style>
         .myFont {
@@ -558,6 +559,15 @@
                                        href="{{ route('footer-manage') }}">
                                         @svg('images/pictos/footer-manage.svg', '')
                                         <div class="Account" style="padding: 4px">{{ __('Footer') }}</div>
+                                    </a>
+                                </li>
+
+                                <!-- Nav Charte graphique -->
+                                <li class="nav-item bg-lg PositionNav">
+                                    <a class="nav-link menuPosition" aria-current="page"
+                                       href="{{ route('design-edit') }}">
+                                        @svg('images/pictos/front.svg', '')
+                                        <div class="Account" style="padding: 4px">{{ __('Charte graphique') }}</div>
                                     </a>
                                 </li>
                             @endif

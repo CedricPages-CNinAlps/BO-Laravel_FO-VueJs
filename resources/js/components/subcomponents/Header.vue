@@ -138,7 +138,7 @@ export default {
 .entete__nav a:hover { color: var(--blanc); background: rgba(255,255,255,.1); }
 .entete__nav a.router-link-exact-active::after { content: ""; position: absolute; left: var(--e-3); right: var(--e-3); bottom: 2px; height: 2px; border-radius: 2px; background: var(--degrade); }
 .entete__actions { display: flex; align-items: center; gap: var(--e-3); }
-.est-defile { background: rgba(21,19,46,.82); backdrop-filter: saturate(160%) blur(14px); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+.est-defile { background: rgba(var(--encre-rgb),.82); backdrop-filter: saturate(160%) blur(14px); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
 .est-defile .entete__barre { height: 68px; }
 .est-defile .entete__pastille img { height: 40px; }
 .est-cache { transform: translateY(-100%); }

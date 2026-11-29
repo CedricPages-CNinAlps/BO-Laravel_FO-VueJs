@@ -33,7 +33,7 @@ export default {
 <style scoped>
 .appel { position: relative; overflow: hidden; border-radius: var(--r-grand); padding: clamp(2.5rem, 1rem + 6vw, 6rem); background: var(--encre); color: var(--blanc); isolation: isolate; }
 .appel::before { content: ""; position: absolute; inset: -50%; z-index: -1; background: var(--degrade-conique); filter: blur(80px); opacity: .45; animation: tourne 18s linear infinite; }
-.appel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 30% 50%, transparent, rgba(21,19,46,.75) 70%); }
+.appel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 30% 50%, transparent, rgba(var(--encre-rgb),.75) 70%); }
 @keyframes tourne { to { transform: rotate(1turn); } }
 .v-application .appel h2 { font-size: var(--t-h1); max-width: 14ch; margin-top: var(--e-4); }
 .appel__grille { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--e-7); align-items: end; }

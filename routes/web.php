@@ -8,6 +8,7 @@ use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactSaveController;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\DesignController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\FooterController;
 use App\Http\Controllers\FooterLogoController;
@@ -402,6 +403,11 @@ Route::prefix('bo-groupe-mo')
                 Route::put('brand-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'homepage-manage');
                 Route::put('post-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'homepage-manage');
             });
+
+        /* Charte graphique : polices, tailles, couleurs, boutons du site (super admin et admin) */
+        Route::get('design', [DesignController::class, 'edit'])->name('design-edit');
+        Route::put('design', [DesignController::class, 'update'])->name('design-update');
+        Route::delete('design', [DesignController::class, 'destroy'])->name('design-reset');
 
         Route::prefix('job-offer')
             ->group(function () {

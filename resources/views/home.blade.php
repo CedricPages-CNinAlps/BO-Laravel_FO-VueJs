@@ -39,6 +39,8 @@
     <!-- Refonte-Design : le site public a sa propre feuille de style (resources/css/front.css, importée par front.js),
          sans Tailwind ni Bootstrap (réservés au back-office, resources/css/app.css). -->
     @vite(['resources/js/front.js'])
+    {{-- Réglages de l'onglet « Charte graphique » du BO (App\Support\Design) : valeurs validées, aucune saisie libre. --}}
+    <style id="reglages-design">{!! \App\Support\Design::css() !!}</style>
 
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
 {{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}

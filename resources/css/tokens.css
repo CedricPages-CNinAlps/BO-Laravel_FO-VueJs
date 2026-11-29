@@ -2,6 +2,7 @@
  * Jetons de design (Refonte-Design, voir Analyse/DESIGN.md) : source unique des couleurs, tailles, espaces,
  * formes, ombres et durées. Lus par le site public (front.css, thème Vuetify) et par le back-office (app.css, Tailwind).
  * Police : Plus Jakarta Sans, auto-hébergée via @fontsource-variable (importée par front.js et backoffice.js).
+ * Valeurs surchargées par l'onglet « Charte graphique » du BO (App\Support\Design, <style id="reglages-design">).
  */
 
 :root {
@@ -9,6 +10,7 @@
     --encre: #15132e;          /* fond sombre, titres — 18:1 sur blanc */
     --encre-2: #1f1c40;        /* surfaces sur fond sombre */
     --encre-3: #2c2955;
+    --encre-rgb: 21, 19, 46;   /* --encre en r, v, b : voiles et ombres en rgba() */
     --vert: #00875a;           /* couleur d'action : boutons, liens — 4.55:1 avec du blanc */
     --vert-fonce: #006b47;     /* survol / appui */
     --vert-vif: #00b36c;       /* vert du logo, sur fond sombre ou en décor (6.6:1 sur encre) */
@@ -34,6 +36,7 @@
     --texte-2: #5b5a72;        /* texte secondaire — 6.7:1 sur blanc */
     --texte-inverse: #ffffff;
     --texte-inverse-2: #a5a3c2;
+    --titre: inherit;          /* couleur des titres de section et de carte (charte : vert) */
 
     /* ---- États ---- */
     --succes: #00875a;
@@ -53,6 +56,9 @@
     --t-sur: .8125rem;                                  /* sur-titre en capitales */
     --interligne: 1.65;
     --interligne-titre: 1.08;
+    --police-titres: var(--police);
+    --graisse-titres: 800;
+    --casse-h2: none;
 
     /* ---- Espacements (base 4 px) ---- */
     --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem;
@@ -65,12 +71,19 @@
     --r-petit: 8px;     /* champs, badges */
     --r-moyen: 16px;    /* cartes */
     --r-grand: 28px;    /* blocs média, sections arrondies */
-    --r-pilule: 999px;  /* boutons */
+    --r-pilule: 999px;  /* badges */
+
+    /* ---- Boutons (réglables dans le BO, onglet « Charte graphique ») ---- */
+    --bouton-fond: var(--vert);
+    --bouton-survol: var(--vert-fonce);
+    --bouton-texte: var(--blanc);
+    --r-bouton: var(--r-pilule);
+    --casse-bouton: none;
 
     /* ---- Ombres (teintées encre, jamais noires) ---- */
-    --o-1: 0 1px 2px rgba(21, 19, 46, .06), 0 2px 8px rgba(21, 19, 46, .06);
-    --o-2: 0 8px 24px rgba(21, 19, 46, .10);
-    --o-3: 0 24px 60px rgba(21, 19, 46, .18);
+    --o-1: 0 1px 2px rgba(var(--encre-rgb), .06), 0 2px 8px rgba(var(--encre-rgb), .06);
+    --o-2: 0 8px 24px rgba(var(--encre-rgb), .10);
+    --o-3: 0 24px 60px rgba(var(--encre-rgb), .18);
 
     /* ---- Mouvement ---- */
     --d-rapide: 160ms;   /* survol, focus */

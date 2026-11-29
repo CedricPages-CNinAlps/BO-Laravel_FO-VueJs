@@ -79,7 +79,9 @@ app.config.globalProperties.$jump = () => defilerVers(0, {immediat: true})
 app.config.globalProperties.$goTop = () => defilerVers(0)
 
 // Refonte-Design : thème et réglages par défaut des composants Vuetify, alignés sur resources/css/tokens.css
-// (Vuetify exige des couleurs hexadécimales : valeurs recopiées de tokens.css, à garder identiques).
+// Vuetify exige des couleurs hexadécimales : lues dans les réglages du BO (<style id="reglages-design">), sinon celles de tokens.css.
+const jeton = (nom, defaut) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim() || defaut
+const [action, encre, bouton] = [jeton('--vert', '#00875a'), jeton('--encre', '#15132e'), jeton('--bouton-fond', '#00875a')]
 const champ = {variant: 'outlined', color: 'primary', density: 'comfortable', rounded: 'lg'}
 const vuetify = createVuetify({
     theme: {
@@ -88,8 +90,8 @@ const vuetify = createVuetify({
             groupeMo: {
                 dark: false,
                 colors: {
-                    primary: '#00875a', secondary: '#15132e', background: '#ffffff', surface: '#ffffff',
-                    error: '#c62828', success: '#00875a', warning: '#b9461c', info: '#15132e',
+                    primary: bouton, secondary: encre, background: '#ffffff', surface: '#ffffff',
+                    error: '#c62828', success: action, warning: '#b9461c', info: encre,
                 },
             },
         },

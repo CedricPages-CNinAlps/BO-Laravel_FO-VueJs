@@ -39,3 +39,17 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 ## Évolution demandée
 - [x] **Refonte du design** *(demandée le 2026-11-24, appliquée le 2026-11-25)* : branche `Refonte-Design`. Proposition `Analyse/DESIGN.md` + maquette, puis L0 à L6 appliqués au site public et au BO. **Reste** : vérification par l'utilisateur sur http://localhost, styles en ligne des vues du BO, contenu TinyMCE, fusion dans `Analyse-Refonte`.
 - [x] Démo au contenu fictif : branche `Demo-Contenu-Fictif`, à garder séparée (voir JOURNAL.md, 2026-11-24).
+- [ ] **Onglet « Charte graphique » du BO** *(demandé le 2026-11-29, branche `Refonte-Design`)* : polices, tailles des titres et textes, couleurs, boutons, réglables par le super admin et l'admin ; valeurs de départ = `CharteGraphique.pdf`. **Reste** : `php artisan migrate` (MySQL arrêté), vérification à l'écran.
+
+## Phase 3 : Renforcer formulaires et BO (troisième audit, analyse.md §7)
+- [ ] **S6** `password.confirm` sur le changement d'email (« mes informations », `user/*`).
+- [ ] **S8** *(manuel, serveur)* Préprod : `APP_DEBUG=false`, debugbar coupée.
+- [ ] **S5** Validation des fiches utilisateur (email requis, unique).
+- [ ] **S1** Longueurs maximales et listes fermées sur le formulaire de contact.
+- [ ] **S3** Ménage planifié des fichiers reçus orphelins.
+- [ ] **S7** En-têtes de sécurité globaux (HSTS, X-Frame-Options, nosniff, Referrer-Policy, CSP Report-Only).
+- [ ] **S9** Archives filtrées par service selon le rôle (commercial / RH).
+- [ ] **S2** Limite d'accusés de réception par adresse email, délai minimal de remplissage.
+- [ ] **S4** *(durée à décider)* Purge RGPD des messages archivés.
+- [ ] **S10** Limite de connexion par email seul, TOTP pour les admins, session chiffrée.
+- [ ] **S11** Supprimer `routes/admin-bo.php`, parenthèses du filtre « Objet ».
