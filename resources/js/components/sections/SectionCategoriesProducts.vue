@@ -2,8 +2,8 @@
     <!-- Catégories mises en avant (BO : Limites, nom « categorie », avec lien vers la boutique) -->
     <section v-if="categories.length" class="section section--fond">
         <div class="conteneur">
-            <SectionSubTitle Title="Nos principales catégories produits" sur-titre="Le MO Shop"
-                             chapeau="Retrouvez toutes nos références en ligne, ou en magasin autour d'un café."/>
+            <SectionSubTitle :Title="$texte('accueil.categories.titre')" :sur-titre="$texte('accueil.categories.sur')"
+                             :chapeau="$texte('accueil.categories.chapeau')"/>
             <div class="grille grille--4" v-revele:decale>
                 <BlocCategoriesHome v-for="category in categories" :key="category.id" :category="category"/>
             </div>

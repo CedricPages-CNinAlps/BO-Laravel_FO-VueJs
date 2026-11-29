@@ -1,159 +1,80 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Interface récapitulative des données des utilisateurs') }}
-        </h2>
+        <h2>{{ __('Utilisateurs') }}</h2>
     </x-slot>
 
-    <section class="text-center boGroupe">
-        @if(Auth::user()->role !== config('groupemo.roles.reader') && Auth::user()->role !== config('groupemo.roles.editor') && Auth::user()->role !== config('groupemo.roles.commerce') && Auth::user()->role !== config('groupemo.roles.rh'))
+    @php
+        $roles = config('groupemo.roles');
+        $noms = [$roles['super'] => 'Super administrateur', $roles['admin'] => 'Administrateur', $roles['editor'] => 'Éditeur',
+                 $roles['commerce'] => 'Commercial', $roles['reader'] => 'Lecture seule', $roles['rh'] => 'Ressources humaines'];
+        $moi = Auth::user();
+        // même règle que UserController::authorizeManage : un super admin gère tout sauf les super admins, un admin gère tout sauf les admins
+        $gerable = fn ($u) => $u->id !== $moi->id && ($moi->role === $roles['super'] ? $u->role !== $roles['super'] : ! in_array($u->role, [$roles['super'], $roles['admin']], true));
+    @endphp
 
-            <p class="intro text-justify">Interface permettant la gestion des contenue de la table, ajouter, éditer ou
-                supprimer des informations.</p>
-
-            @if(Auth::user()->role === config('groupemo.roles.super') || Auth::user()->role === config('groupemo.roles.admin'))
-                <a class="btn btn-success add" role="button" type="button"
-                   href="{{ route('user-register', Auth::user()->role) }}">Ajout d'utilisateur</a>
-            @endif
-
-            <div class="table-manage">
-                <table class="table table-light table-striped table-bordered table-hover table-sm align-middle">
-                    <tr class="align-middle table-secondary text-center">
-                        <th>ID</th>
-                        @if(Auth::user()->role === config('groupemo.roles.admin') || Auth::user()->role === config('groupemo.roles.super'))
-                            <th>EDITER</th>
-                        @endif
-                        <th>DELETE</th>
-                        <th>NOM</th>
-                        <th>email</th>
-                        <th>rôle</th>
-                        <th>mail confirmé</th>
-                        <th>date de création</th>
-                        <th>mise à jour</th>
-                    </tr>
-
-                    @foreach ($users as $user)
-                        <tr>
-                            <td class="text-center" style="width: 60px">{{$user['id']}}</td>
-                            <td style="width: 60px">
-                                @if(Auth::user()->role === config('groupemo.roles.super') && $user['role'] !== config('groupemo.roles.super'))
-                                    <a class="btn edit-header" role="button" type="button"
-                                       href="/bo-groupe-mo/user/edit/{{$user['id']}}">
-                                        @svg('images/pictos/edit.svg', '')
-                                    </a>
-                                @elseif( Auth::user()->role === config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.super'))
-                                    <a class="btn edit-header" role="button" type="button"
-                                       href="/bo-groupe-mo/user/edit/{{$user['id']}}">
-                                        @svg('images/pictos/edit.svg', '')
-                                    </a>
-                                @endif
-                            </td>
-                            <td style="width: 60px">
-                                @if($user['role'] !== config('groupemo.roles.super'))
-                                    <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
-                                          method="post">
-                                        @method('DELETE')
-                                        @csrf
-                                        <button class="btn btn-lg" type="submit">
-                                            @svg('images/pictos/delete.svg', '')
-                                        </button>
-                                    </form>
-                                @elseif( Auth::user()->role === config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.super') && $user['role'] !== config('groupemo.roles.admin'))
-                                    <form class="delete-activity" action="/bo-groupe-mo/user/delete/{{$user['id']}}"
-                                          method="post">
-                                        @method('DELETE')
-                                        @csrf
-                                        <button class="btn btn-lg" type="submit">
-                                            @svg('images/pictos/delete.svg', '')
-                                        </button>
-                                    </form>
-                                @endif
-                            </td>
-                            <td>{{$user['name']}}</td>
-                            <td>{{$user['email']}}</td>
-                            <td>
-                                @if((Auth::user()->role === config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.admin') && $user['role'] !== config('groupemo.roles.super')) || (Auth::user()->role === config('groupemo.roles.super') && $user['role'] !== config('groupemo.roles.super')))
-                                    <form class="manage-user" action="/bo-groupe-mo/user/manage-update/{{$user['id']}}"
-                                          method="post">
-                                        {{ method_field('PUT') }}
-                                        @csrf
-                                        <div  class="row" style="align-items: center">
-                                            <div class="col-sm-8">
-                                                <select name="role" id="role" class="up rounded-md shadow-md"
-                                                        style="width: 190px !important; height: 42px !important;">
-                                                    <option value="{{$user['role']}}">
-                                                        @switch($user['role'])
-                                                            @case(config('groupemo.roles.admin'))
-                                                            Act : Administrateur
-                                                            @break
-                                                            @case(config('groupemo.roles.editor'))
-                                                            Act : Editeur
-                                                            @break
-                                                            @case(config('groupemo.roles.commerce'))
-                                                            Act : Commercial
-                                                            @break
-                                                            @case(config('groupemo.roles.reader'))
-                                                            Act : Lecteur
-                                                            @break
-                                                            @case(config('groupemo.roles.rh'))
-                                                            Act : RH
-                                                            @break
-                                                        @endswitch
-                                                    </option>
-                                                    @foreach($userRoles as $role)
-                                                        <option value="{{$role}}" style="width: 230px !important;">
-                                                            @switch($role)
-                                                                @case(config('groupemo.roles.admin'))
-                                                                Administrateur
-                                                                @break
-                                                                @case(config('groupemo.roles.editor'))
-                                                                Editeur
-                                                                @break
-                                                                @case(config('groupemo.roles.commerce'))
-                                                                Commercial
-                                                                @break
-                                                                @case(config('groupemo.roles.reader'))
-                                                                Lecteur
-                                                                @break
-                                                                @case(config('groupemo.roles.rh'))
-                                                                RH
-                                                                @break
-                                                            @endswitch
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="col-sm-4">
-                                                <button class="btn btn-lg" type="submit" style="display: flex;flex-direction: column;align-items: center;">
-                                                    @svg('images/pictos/editWith.svg', '')<i
-                                                        style="font-size: x-small; color: darkgray">Validation</i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </form>
-                                @else
-                                    @switch($user['role'])
-                                        @case(config('groupemo.roles.super'))
-                                        Super administrateur
-                                        @break
-                                        @case(config('groupemo.roles.admin'))
-                                        Administrateur
-                                        @break
-                                    @endswitch
-                                @endif
-                            </td>
-                            <td>{{$user['email_verified_at']}}</td>
-                            <td>{{$user['created_at']}}</td>
-                            <td>{{$user['updated_at']}}</td>
-                        </tr>
-
-                    @endforeach
-
-                </table>
+    <div class="text-start">
+        <form action="{{ route('user-add') }}" method="post" class="bo-carte mb-3">
+            @csrf
+            <h3>Inviter un utilisateur</h3>
+            <p class="form-text mt-0">La personne reçoit un email avec un lien pour choisir elle-même son mot de passe.</p>
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3"><label class="form-label" for="name">Nom</label>
+                    <input class="form-control" id="name" name="name" required maxlength="255" value="{{ old('name') }}"></div>
+                <div class="col-md-4"><label class="form-label" for="email">Email</label>
+                    <input class="form-control" id="email" name="email" type="email" required maxlength="255" value="{{ old('email') }}"></div>
+                <div class="col-md-3"><label class="form-label" for="role">Rôle</label>
+                    <select class="form-select" id="role" name="role" required>
+                        @foreach ($userRoles as $role)
+                            <option value="{{ $role }}" @selected(old('role', $roles['editor']) === $role)>{{ $noms[$role] ?? $role }}</option>
+                        @endforeach
+                    </select></div>
+                <div class="col-md-2"><button class="btn btn-success w-100" type="submit">Inviter</button></div>
             </div>
-        @else
-            <x-bo.no-access/>
-        @endif
-    </section>
+        </form>
 
+        <table class="table bo-tableau align-middle">
+            <thead><tr><th>Nom</th><th>Rôle</th><th>État</th><th>Double auth.</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            @foreach ($users as $user)
+                <tr @class(['text-secondary' => $user->actif === false])>
+                    <td><strong>{{ $user->name }}</strong>@if ($user->id === $moi->id) <span class="badge text-bg-light">vous</span>@endif<br><span class="small">{{ $user->email }}</span></td>
+                    <td>
+                        @if ($gerable($user))
+                            <form action="/bo-groupe-mo/user/manage-update/{{ $user->id }}" method="post" class="d-flex gap-1">
+                                @method('PUT') @csrf
+                                <select class="form-select form-select-sm" name="role" aria-label="Rôle de {{ $user->name }}" onchange="this.form.submit()">
+                                    @foreach ($userRoles as $role)
+                                        <option value="{{ $role }}" @selected($user->role === $role)>{{ $noms[$role] ?? $role }}</option>
+                                    @endforeach
+                                </select>
+                            </form>
+                        @else
+                            {{ $noms[$user->role] ?? $user->role }}
+                        @endif
+                    </td>
+                    <td>@if ($user->actif === false)<span class="badge text-bg-secondary">Désactivé</span>@else<span class="badge text-bg-success">Actif</span>@endif</td>
+                    <td>@if ($user->totp_active_le)<span class="badge text-bg-success">Activée</span>@elseif ($user->doitAvoirDeuxFacteurs() && config('groupemo.deux_facteurs_obligatoire'))<span class="badge text-bg-warning">À activer</span>@else — @endif</td>
+                    <td class="text-end">
+                        <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
+                            @if ($gerable($user))
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('edit-user', $user->id) }}">Modifier</a>
+                                <form action="{{ route('user-lien', $user->id) }}" method="post">@csrf
+                                    <button class="btn btn-sm btn-outline-secondary" type="submit" title="Envoie un email pour choisir un nouveau mot de passe">Lien mot de passe</button></form>
+                                <form action="{{ route('user-actif', $user->id) }}" method="post">@csrf
+                                    <button class="btn btn-sm btn-outline-secondary" type="submit">{{ $user->actif === false ? 'Réactiver' : 'Désactiver' }}</button></form>
+                                @if ($moi->role === $roles['super'] && $user->totp_active_le)
+                                    <form action="{{ route('user-deux-facteurs', $user->id) }}" method="post" onsubmit="return confirm(@js('Réinitialiser la double authentification de ' . $user->name . ' ? À utiliser si son téléphone est perdu.'))">@csrf
+                                        <button class="btn btn-sm btn-outline-warning" type="submit">Réinit. double auth.</button></form>
+                                @endif
+                                <form action="/bo-groupe-mo/user/delete/{{ $user->id }}" method="post" onsubmit="return confirm(@js('Supprimer définitivement le compte de ' . $user->name . ' ? « Désactiver » garde son historique.'))">
+                                    @method('DELETE') @csrf
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button></form>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
 </x-app-layout>

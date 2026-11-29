@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\Auth\DeuxFacteursController;
 use App\Http\Controllers\AgenceController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\BrandController;
@@ -8,30 +9,36 @@ use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactSaveController;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DesignController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\FooterController;
 use App\Http\Controllers\FooterLogoController;
 use App\Http\Controllers\FooterNetworkController;
 use App\Http\Controllers\HeaderOngletController;
+use App\Http\Controllers\HistoriqueController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IconsController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\JumbotronController;
 use App\Http\Controllers\LimitController;
+use App\Http\Controllers\PageLegaleController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\PillarController;
+use App\Http\Controllers\RedirectionController;
+use App\Http\Controllers\ReglageController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SitemapsController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServicesContactsController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TexteController;
 use App\Http\Controllers\TransController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
-use Spatie\Honeypot\ProtectAgainstSpam;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +51,15 @@ if (App::environment('production') || App::environment('staging')) {
 
 require __DIR__ . '/auth.php';
 
+/* S10 (Refonte-BO, B7) : double authentification, hors du préfixe du BO (le middleware « compte » y renvoie) */
+Route::middleware('auth')->group(function () {
+    Route::get('deux-facteurs', [DeuxFacteursController::class, 'demander'])->name('deux-facteurs');
+    Route::post('deux-facteurs', [DeuxFacteursController::class, 'verifier'])->middleware('throttle:10,1');
+    Route::get('deux-facteurs/activer', [DeuxFacteursController::class, 'activer'])->name('deux-facteurs-activer');
+    Route::post('deux-facteurs/activer', [DeuxFacteursController::class, 'confirmer'])->middleware('throttle:10,1');
+    Route::post('deux-facteurs/desactiver', [DeuxFacteursController::class, 'desactiver'])->middleware('throttle:10,1')->name('deux-facteurs-desactiver');
+});
+
 Route::get('/trans', TransController::class);
 
 Route::get('/icons', IconsController::class);
@@ -54,14 +70,10 @@ Route::get('/icons', IconsController::class);
 |--------------------------------------------------------------------------
 */
 Route::prefix('bo-groupe-mo')
-    ->middleware(['auth', 'bo.role'])
+    ->middleware(['auth', 'compte', 'bo.role'])
     ->group(function () {
-        Route::get('/', function () {
-            return view('welcome');
-        });
-        Route::get('dashboard', function () {
-            return view('dashboard');
-        })->name('dashboard');
+        Route::redirect('/', '/bo-groupe-mo/dashboard');
+        Route::get('dashboard', DashboardController::class)->name('dashboard'); // Refonte-BO (B1)
 
         // B6 : envoi d'images de TinyMCE, une seule route pour tous les modules (elle était déclarée 4 à 6 fois).
         Route::post('attachments', [AttachmentController::class, 'store'])
@@ -335,20 +347,23 @@ Route::prefix('bo-groupe-mo')
                 Route::get('manage', [UserController::class, 'manageUsers'])
                     ->name('users-manage');
 
+                // S6 : mot de passe redemandé (3 h) avant de modifier un compte, pour qu'une session volée ne suffise pas
                 Route::get('edit/{id}', [UserController::class, 'edit'])
-                    ->name('edit-user');
-                Route::put('update/{id}', [UserController::class, 'update']);
+                    ->middleware('password.confirm')->name('edit-user');
+                Route::put('update/{id}', [UserController::class, 'update'])->middleware('password.confirm');
 
                 Route::put('manage-update/{id}', [UserController::class, 'manageUpdate']);
 
-                Route::get('{user}/register', [UserController::class, 'create'])
-                    ->name('user-register');
-                Route::post('{user}/register', [UserController::class, 'store'])
-                    ->middleware(['auth', ProtectAgainstSpam::class]);
+                // Refonte-BO (B7) : invitation par email (la personne choisit son mot de passe), lien de réinitialisation,
+                // désactivation, réinitialisation de la double authentification
+                Route::post('add', [UserController::class, 'store'])->name('user-add');
+                Route::post('lien/{id}', [UserController::class, 'envoyerLien'])->name('user-lien');
+                Route::post('actif/{id}', [UserController::class, 'basculerActif'])->name('user-actif');
+                Route::post('deux-facteurs/{id}', [UserController::class, 'reinitialiserDeuxFacteurs'])->name('user-deux-facteurs');
 
                 Route::get('edit-my-information/{id}', [UserController::class, 'editPersonnal'])
-                    ->name('edit-my-information');
-                Route::put('update-my-information/{id}', [UserController::class, 'updatePersonnal']);
+                    ->middleware('password.confirm')->name('edit-my-information');
+                Route::put('update-my-information/{id}', [UserController::class, 'updatePersonnal'])->middleware('password.confirm');
 
                 Route::delete('delete/{id}', [UserController::class, 'destroy'])
                     ->name('delete-user');
@@ -386,6 +401,8 @@ Route::prefix('bo-groupe-mo')
                     ->name('show-archive');
                 Route::get('file/{id}', [ContactSaveController::class, 'file'])
                     ->name('file-archive');
+                Route::get('export', [ContactSaveController::class, 'export'])
+                    ->name('archives-export'); // Refonte-BO (B6) : CSV des messages visibles par le rôle
                 Route::delete('delete/{id}', [ContactSaveController::class, 'destroy'])
                     ->name('delete-archive');
             });
@@ -403,6 +420,37 @@ Route::prefix('bo-groupe-mo')
                 Route::put('brand-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'homepage-manage');
                 Route::put('post-update/{id}', [LimitController::class, 'limitValueUpdate'])->defaults('back', 'homepage-manage');
             });
+
+        /* Historique des modifications (Refonte-BO, B8) */
+        Route::get('historique', [HistoriqueController::class, 'index'])->name('historique');
+        Route::post('historique/restaurer/{id}', [HistoriqueController::class, 'restaurer'])->name('historique-restaurer');
+
+        /* Formulaires et destinataires (Refonte-BO, B6) ; réglages généraux, maintenance, cache (B9) */
+        Route::get('destinataires', [ReglageController::class, 'destinataires'])->name('destinataires-edit');
+        Route::put('destinataires', [ReglageController::class, 'updateDestinataires'])->name('destinataires-update');
+        Route::get('reglages', [ReglageController::class, 'generaux'])->name('reglages-edit');
+        Route::put('reglages', [ReglageController::class, 'updateGeneraux'])->name('reglages-update');
+        Route::post('reglages/maintenance', [ReglageController::class, 'maintenance'])->name('reglages-maintenance');
+        Route::post('reglages/cache', [ReglageController::class, 'viderCache'])->name('reglages-cache');
+
+        /* Redirections 301 (Refonte-BO, B5) */
+        Route::get('redirections/manage', [RedirectionController::class, 'index'])->name('redirections-manage');
+        Route::post('redirections/add', [RedirectionController::class, 'store'])->name('redirections-store');
+        Route::put('redirections/update/{id}', [RedirectionController::class, 'update'])->name('redirections-update');
+        Route::delete('redirections/delete/{id}', [RedirectionController::class, 'destroy'])->name('redirections-destroy');
+
+        /* Référencement des pages fixes (Refonte-BO, B4) */
+        Route::get('seo', [SeoController::class, 'edit'])->name('seo-edit');
+        Route::put('seo', [SeoController::class, 'update'])->name('seo-update');
+
+        /* Pages légales (Refonte-BO, B3) */
+        Route::get('legales/manage', [PageLegaleController::class, 'index'])->name('legales-manage');
+        Route::get('legales/edit/{id}', [PageLegaleController::class, 'edit'])->name('legales-edit');
+        Route::put('legales/update/{id}', [PageLegaleController::class, 'update'])->name('legales-update');
+
+        /* Textes des pages (Refonte-BO, B2) */
+        Route::get('textes', [TexteController::class, 'edit'])->name('textes-edit');
+        Route::put('textes', [TexteController::class, 'update'])->name('textes-update');
 
         /* Charte graphique : polices, tailles, couleurs, boutons du site (super admin et admin) */
         Route::get('design', [DesignController::class, 'edit'])->name('design-edit');
@@ -464,6 +512,7 @@ Route::prefix('/')
                 Route::get('pillarsList', [PillarController::class, 'index']);
                 Route::get('jobsOfferList', [JobController::class, 'index']);
                 Route::get('searchList', [SearchController::class, 'index']);
+                Route::get('pageLegale/{slug}', [PageLegaleController::class, 'show'])->where('slug', '[a-z0-9-]+');
             });
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */

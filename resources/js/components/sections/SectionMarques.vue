@@ -2,7 +2,7 @@
     <!-- Toutes les marques : filtres catégorie / métier / marque, logos paginés (36 par page) -->
     <section class="section">
         <div class="conteneur">
-            <SectionSubTitle :Title="activateBrandsList.length + ' marques de confiance'" sur-titre="Nos marques"/>
+            <SectionSubTitle :Title="$texte('marques.liste.titre', activateBrandsList.length)" :sur-titre="$texte('marques.liste.sur')"/>
             <div class="filtres" v-revele>
                 <div v-if="brandSelectValue === null || tradeSelectValue === null">
                     <label class="champ-libelle" for="category-our-brands">Catégorie</label>

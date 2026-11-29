@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\HomeController;
+use App\Support\Seo;
 use App\Models\Brand;
 use App\Models\Post;
 use App\Models\Product;
@@ -21,6 +22,8 @@ class SeoMetaTest extends TestCase
         parent::setUp();
         $this->actingAs((new User())->forceFill(['id' => 1, 'role' => 'superAdmin'])); // site privé hors production
         config(['app.name' => 'Groupe MO']);
+        // B5 : les redirections importées envoient /nos-produits vers la boutique ; ici on teste les balises des fiches
+        \App\Models\Redirection::query()->delete();
     }
 
     public function test_un_article_a_son_titre_sa_description_et_son_image()
@@ -53,7 +56,7 @@ class SeoMetaTest extends TestCase
 
         $this->get('/nous-rejoindre')->assertSee('<title>Groupe MO - Recrutement</title>', false);
         $this->get('/')->assertSee('<title>Groupe MO - Accueil</title>', false)
-            ->assertSee('content="' . e(HomeController::DESCRIPTION) . '"', false);
+            ->assertSee('content="' . e(Seo::descriptionParDefaut()) . '"', false);
         $this->get('/actualites/brouillon')->assertSee('<title>Groupe MO - Accueil</title>', false)->assertDontSee('Brouillon secret');
 
         config(['app.name' => 'Preprod Groupe MO']);

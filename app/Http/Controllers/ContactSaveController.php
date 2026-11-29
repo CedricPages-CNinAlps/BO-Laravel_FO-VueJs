@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\ContactSave;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\JsonResponse;
 
@@ -19,72 +21,59 @@ class ContactSaveController extends Controller
     public function manageContactsSaved(Request $request)
     {
         $query = $request->all();
-
         $users = User::all();
-        $archives = ContactSave::orderBy('id','desc')
-            ->when($request->queryCompany, function ($query, $queryCompany) {
-                return $query->where('company', 'like', '%'.$queryCompany.'%');
-            })
-            ->when($request->queryName, function ($query, $queryName) {
-                return $query->where('firstname', 'like', '%'.$queryName.'%')
-                    ->orWhere('lastname', 'like', '%'.$queryName.'%');
-            })
-            ->when($request->queryMail, function ($query, $queryMail) {
-                return $query->where('email', 'like', '%'.$queryMail.'%');
-            })
-            ->when($request->queryDestinataire, function ($query, $queryDestinataire) {
-                return $query->where('agences', 'like', '%'.$queryDestinataire.'%');
-            })
-            ->when($request->queryMessage, function ($query, $queryMessage) {
-                return $query->where('message', 'like', '%'.$queryMessage.'%');
-            })
-            ->when($request->queryObjet, function ($query, $queryObjet) {
-                return $query
-                    ->where('affirmation','like', '%'.$queryObjet.'%')
-                    ->orWhere('subject','like', '%'.$queryObjet.'%');
-            })->paginate(10);
+        $archives = $this->filtrer($request, ContactSave::visiblePour(Auth::user()))->paginate(10);
+        $RHArchives = $this->filtrer($request, ContactSave::visiblePour(Auth::user())->where('service', 'Recrutement'))->paginate(10);
 
-        $RHArchives = ContactSave::orderBy('id','desc')
-            ->where('service', 'like', 'Recrutement')
-            ->when($request->queryCompany, function ($query, $queryCompany) {
-                return $query->where('company', 'like', '%'.$queryCompany.'%');
-            })
-            ->when($request->queryName, function ($query, $queryName) {
-                return $query->where('firstname', 'like', '%'.$queryName.'%')
-                    ->orWhere('lastname', 'like', '%'.$queryName.'%');
-            })
-            ->when($request->queryMail, function ($query, $queryMail) {
-                return $query->where('email', 'like', '%'.$queryMail.'%');
-            })
-            ->when($request->queryDestinataire, function ($query, $queryDestinataire) {
-                return $query->where('agences', 'like', '%'.$queryDestinataire.'%');
-            })
-            ->when($request->queryMessage, function ($query, $queryMessage) {
-                return $query->where('message', 'like', '%'.$queryMessage.'%');
-            })
-            ->when($request->queryObjet, function ($query, $queryObjet) {
-                return $query
-                    ->where('affirmation','like', '%'.$queryObjet.'%')
-                    ->orWhere('subject','like', '%'.$queryObjet.'%');
-            })->paginate(10);
-
-        $countArchive = ContactSave::count();
-        $countRHArchive = ContactSave::where('service', 'like', 'Recrutement')->count();
+        $countArchive = ContactSave::visiblePour(Auth::user())->count();
+        $countRHArchive = ContactSave::visiblePour(Auth::user())->where('service', 'Recrutement')->count();
 
         return view('contents.contactsSave.manageContactsSaved', compact('archives', 'RHArchives', 'countArchive', 'countRHArchive', 'users', 'query'))
             ->with('i', (request()->input('page', 1) - 1) * 10);
     }
 
+    /** Filtres de la liste ; les « ou » sont entre parenthèses pour ne pas annuler les autres filtres (S11). */
+    private function filtrer(Request $request, Builder $requete): Builder
+    {
+        return $requete->orderBy('id', 'desc')
+            ->when($request->queryCompany, fn ($q, $v) => $q->where('company', 'like', '%' . $v . '%'))
+            ->when($request->queryName, fn ($q, $v) => $q->where(fn ($q) => $q->where('firstname', 'like', '%' . $v . '%')->orWhere('lastname', 'like', '%' . $v . '%')))
+            ->when($request->queryMail, fn ($q, $v) => $q->where('email', 'like', '%' . $v . '%'))
+            ->when($request->queryDestinataire, fn ($q, $v) => $q->where('agences', 'like', '%' . $v . '%'))
+            ->when($request->queryMessage, fn ($q, $v) => $q->where('message', 'like', '%' . $v . '%'))
+            ->when($request->queryObjet, fn ($q, $v) => $q->where(fn ($q) => $q->where('affirmation', 'like', '%' . $v . '%')->orWhere('subject', 'like', '%' . $v . '%')));
+    }
+
+    /** Refonte-BO (B6) : export CSV (Excel) des messages visibles, avec les filtres de la liste. */
+    public function export(Request $request)
+    {
+        $colonnes = ['created_at' => 'Reçu le', 'company' => 'Société', 'gender' => 'Civilité', 'firstname' => 'Prénom', 'lastname' => 'Nom',
+            'email' => 'Email', 'mobilePhone' => 'Téléphone', 'agences' => 'Agence', 'service' => 'Service', 'affirmation' => 'Motif',
+            'subject' => 'Objet', 'message' => 'Message'];
+        $messages = $this->filtrer($request, ContactSave::visiblePour(Auth::user()))->get(array_keys($colonnes));
+
+        return response()->streamDownload(function () use ($messages, $colonnes) {
+            $sortie = fopen('php://output', 'w');
+            fwrite($sortie, "\xEF\xBB\xBF"); // BOM : accents lus correctement par Excel
+            fputcsv($sortie, array_values($colonnes), ';');
+            foreach ($messages as $m) {
+                // « = + - @ » en tête de cellule : Excel l'exécuterait comme une formule (injection CSV)
+                fputcsv($sortie, array_map(fn ($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : $v, array_values($m->only(array_keys($colonnes)))), ';');
+            }
+            fclose($sortie);
+        }, 'messages-recus-' . now()->format('Y-m-d') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
     public function show($id)
     {
         $users = User::all();
-        $showArchive = ContactSave::findOrFail($id);
+        $showArchive = ContactSave::visiblePour(Auth::user())->findOrFail($id);
         return view('contents.contactsSave.showContactSave', compact('showArchive','users'));
     }
 
     public function file($id)
     {
-        $contact = ContactSave::findOrFail($id);
+        $contact = ContactSave::visiblePour(Auth::user())->findOrFail($id);
         abort_if($contact->filename === null, 404);
 
         $name = basename($contact->filename);

@@ -2,7 +2,7 @@
     <!-- Catalogues Calaméo (chargés par tarteaucitron après consentement) -->
     <section id="catalogue" class="section">
         <div class="conteneur">
-            <SectionSubTitle Title="Les cahiers du Groupe MO" sur-titre="À feuilleter" chapeau="Cliquez sur un cahier pour le lire en entier."/>
+            <SectionSubTitle :Title="$texte('catalogue.cahiers.titre')" :sur-titre="$texte('catalogue.cahiers.sur')" :chapeau="$texte('catalogue.cahiers.chapeau')"/>
             <div class="cahiers" v-revele:decale>
                 <div v-for="id in cahiers" :key="id" class="cahier">
                     <div class="calameo-canvas" :data-id="id" width="auto" height="250"></div>

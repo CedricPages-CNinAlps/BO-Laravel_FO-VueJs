@@ -3,8 +3,8 @@
     <section v-if="piliers.length" class="section">
         <div class="conteneur valeurs">
             <div class="valeurs__titre">
-                <SectionSubTitle Title="La conciergerie dont rêvent les bâtisseurs" sur-titre="Nos valeurs"
-                                 chapeau="Nous souhaitons accompagner les professionnels de la construction selon plusieurs piliers."/>
+                <SectionSubTitle :Title="$texte('accueil.valeurs.titre')" :sur-titre="$texte('accueil.valeurs.sur')"
+                                 :chapeau="$texte('accueil.valeurs.chapeau')"/>
             </div>
             <div v-revele:decale>
                 <BlocPillars v-for="pillar in piliers" :key="pillar.id" :pillar="pillar"/>

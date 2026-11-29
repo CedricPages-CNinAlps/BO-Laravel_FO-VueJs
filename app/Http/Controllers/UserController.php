@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 
 
 class UserController extends Controller
@@ -82,9 +82,7 @@ class UserController extends Controller
     {
         $updateUser = User::findOrFail($id);
         $this->authorizeManage($updateUser);
-        $updateUser->name = $request->get('name');
-        $updateUser->email = $request->get('email');
-        $updateUser->save();
+        $updateUser->fill($this->validerFiche($request, $updateUser))->save();
 
         return redirect()->route('users-manage');
     }
@@ -93,9 +91,7 @@ class UserController extends Controller
     {
         $this->authorizeSelf($id);
         $updateMyInfoUser = User::findOrFail($id);
-        $updateMyInfoUser->name = $request->get('name');
-        $updateMyInfoUser->email = $request->get('email');
-        $updateMyInfoUser->save();
+        $updateMyInfoUser->fill($this->validerFiche($request, $updateMyInfoUser))->save();
 
         // users-manage est réservé aux admins : on revient sur la fiche.
         return redirect()->route('edit-my-information', $id);
@@ -113,27 +109,60 @@ class UserController extends Controller
         return redirect()->route('users-manage');
     }
 
-    public function create()
+    /** S5 : nom et email obligatoires, email valide et unique (un doublon provoquait une erreur 500). */
+    private function validerFiche(Request $request, User $user): array
     {
-        return view('contents.user.registerUser');
+        return $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'string', 'email:rfc', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+        ]);
     }
 
+    /**
+     * Refonte-BO (B7) : invitation. L'admin choisit le nom, l'email et le rôle ; la personne reçoit un lien pour choisir
+     * elle-même son mot de passe (l'admin ne le connaît jamais).
+     */
     public function store(Request $request)
     {
-        $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|string|email|max:255|unique:users',
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        $donnees = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email:rfc|max:255|unique:users',
+            'role' => ['required', Rule::in($this->assignableRoles())],
         ]);
+        $user = new User();
+        $user->forceFill($donnees + ['password' => Hash::make(Str::random(64))])->save();
+        Password::sendResetLink(['email' => $user->email]);
 
-        $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        return redirect()->route('users-manage')->with('success', 'Compte créé : ' . $user->email . ' a reçu un lien pour choisir son mot de passe.');
+    }
 
-        event(new Registered($user));
+    public function envoyerLien($id)
+    {
+        $user = User::findOrFail($id);
+        $this->authorizeManage($user);
+        Password::sendResetLink(['email' => $user->email]);
 
-        return redirect()->route('users-manage');
+        return back()->with('success', 'Lien de réinitialisation envoyé à ' . $user->email . '.');
+    }
+
+    /** Désactiver garde le compte et son historique, mais bloque la connexion (et coupe la session en cours). */
+    public function basculerActif($id)
+    {
+        $user = User::findOrFail($id);
+        $this->authorizeManage($user);
+        abort_if($user->id === Auth::id(), 403);
+        $user->forceFill(['actif' => ! ($user->actif ?? true)])->save();
+
+        return back()->with('success', $user->name . ($user->actif ? ' peut de nouveau se connecter.' : ' ne peut plus se connecter.'));
+    }
+
+    /** Téléphone perdu : la personne réactivera la double authentification à sa prochaine connexion. Super admin seulement. */
+    public function reinitialiserDeuxFacteurs($id)
+    {
+        abort_unless(Auth::user()->role === config('groupemo.roles.super'), 403);
+        $user = User::findOrFail($id);
+        $user->forceFill(['totp_secret' => null, 'totp_active_le' => null])->save();
+
+        return back()->with('success', 'Double authentification de ' . $user->name . ' réinitialisée.');
     }
 }

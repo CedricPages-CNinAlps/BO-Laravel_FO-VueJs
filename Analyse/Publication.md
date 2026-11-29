@@ -119,6 +119,15 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 
 **Note C5** : les `env()` ont été remplacés par `config()` (C5), `config:cache` est donc sans danger. Le relancer après chaque modification du `.env`.
 
+### Refonte du BO (branche `Refonte-BO`, lots B0 à B9)
+- [ ] `php artisan migrate --force` : 6 tables et colonnes (textes, pages_legales, seo_pages, redirections, reglages, users.actif/totp). Les pages légales et les 241 redirections sont **pré-remplies** par la migration.
+- [ ] **`.htaccess` de production : retirer les 243 lignes `RedirectPermanent`** (elles sont maintenant en base, Site > Redirections). Tant qu'elles restent, Apache les applique avant Laravel et une modification faite dans le BO sur ces adresses n'aurait aucun effet. Garder le reste du fichier (HTTPS, www, `index.php`).
+- [ ] Envoyer `public/cgv/` si les PDF des CGV n'y sont pas déjà (les pages légales pointent toujours sur `/cgv/…pdf`).
+- [ ] Double authentification : au choix de chacun (menu du compte → « Double authentification », QR code à scanner avec Google ou Microsoft Authenticator). `DEUX_FACTEURS_OBLIGATOIRE=true` dans le `.env` l'impose aux super admins et admins.
+- [ ] Super admin qui a perdu son téléphone : `php artisan bo:reinitialiser-deux-facteurs <email>` sur le serveur.
+- [ ] Le serveur doit pouvoir envoyer des emails : invitations, liens de mot de passe, alerte de changement des destinataires.
+- [ ] Après déploiement : vérifier dans Site > Formulaires et destinataires que les adresses affichées (« Valeur du serveur ») sont les bonnes.
+
 ## 6. Vérifications après mise en ligne
 - [ ] Page d'accueil publique sans connexion (preuve que `APP_ENV=production` et qu'aucun `SITE_PRIVE=true` ne traîne dans le `.env`)
 - [ ] `/trans` et `/icons` renvoient du JSON (pas d'erreur 500)

@@ -2,7 +2,7 @@
     <!-- Marques partenaires : logos qui défilent en continu (pause au survol) -->
     <section v-if="marques.length" class="section">
         <div class="conteneur">
-            <SectionSubTitle Title="Des fabricants de confiance" sur-titre="Nos marques partenaires" centre/>
+            <SectionSubTitle :Title="$texte('accueil.marques.titre')" :sur-titre="$texte('accueil.marques.sur')" centre/>
         </div>
         <SliderBrands :brands="marques"/>
         <div class="conteneur actions actions--centre suite">

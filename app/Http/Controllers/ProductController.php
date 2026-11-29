@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\DeletedUrl;
+use App\Support\Redirections;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Product;
@@ -31,6 +32,7 @@ class ProductController extends Controller
         $newDeletedURL->urlDeleted = '/nos-produits/' . $deleteProduct['urlProduct'];
         $newDeletedURL->urlRedirect = '/nos-produits';
         $newDeletedURL->save();
+        Redirections::ajouter($newDeletedURL->urlDeleted, $newDeletedURL->urlRedirect); // Refonte-BO (B5) : l'ancienne adresse redirige vraiment
 
         $deleteProduct->delete();
 

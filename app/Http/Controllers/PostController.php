@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Support\Visibility;
 use App\Support\ImportFolders;
 use App\Models\DeletedUrl;
+use App\Support\Redirections;
 use App\Models\Limit;
 use App\Models\Picture;
 use App\Models\Post;
@@ -33,6 +34,7 @@ class PostController extends Controller
         $newDeletedURL->urlDeleted = '/actualites/' . $deletePost['urlSEO'];
         $newDeletedURL->urlRedirect = '/actualites';
         $newDeletedURL->save();
+        Redirections::ajouter($newDeletedURL->urlDeleted, $newDeletedURL->urlRedirect); // Refonte-BO (B5) : l'ancienne adresse redirige vraiment
 
         $deletePost->delete();
 

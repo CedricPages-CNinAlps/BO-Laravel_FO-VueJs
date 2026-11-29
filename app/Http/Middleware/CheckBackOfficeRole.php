@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use App\Support\Droits;
 use Illuminate\Http\Request;
 
 /**
@@ -17,16 +18,9 @@ class CheckBackOfficeRole
     {
         $segments = array_slice($request->segments(), 1); // sans « bo-groupe-mo »
         $module = $segments[0] ?? '';
-        $rules = config('groupemo.permissions.' . $module);
 
         // Module inconnu = refus : une nouvelle route doit être ajoutée explicitement à la matrice.
-        abort_unless(is_array($rules), 403);
-
-        $allowed = $rules[$this->action($request, array_slice($segments, 1))] ?? [];
-        if ($allowed !== '*') {
-            $roles = array_map(fn ($key) => config('groupemo.roles.' . $key), $allowed);
-            abort_unless(in_array(optional($request->user())->role, $roles, true), 403);
-        }
+        abort_unless(Droits::peut($request->user(), $module, $this->action($request, array_slice($segments, 1))), 403);
 
         return $next($request);
     }

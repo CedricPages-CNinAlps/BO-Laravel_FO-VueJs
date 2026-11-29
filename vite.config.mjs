@@ -7,7 +7,7 @@ import vuetify from 'vite-plugin-vuetify'
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/front.js', 'resources/js/backoffice.js'],
+            input: ['resources/css/app.css', 'resources/js/front.js', 'resources/js/backoffice.js', 'resources/js/qr-totp.js'],
             refresh: true,
         }),
         // Les chemins absolus (/assets/…, /images/…) sont servis par public/ : ne pas les transformer en imports.

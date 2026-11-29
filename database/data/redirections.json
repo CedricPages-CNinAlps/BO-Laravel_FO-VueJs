@@ -1,0 +1,966 @@
+[
+ {
+  "source": "/nos-marques/mandelli",
+  "cible": "/nos-marques"
+ },
+ {
+  "source": "/nos-produits/produit/jelt-degrip-lub-bio+",
+  "cible": "/nos-produits/produit/jelt-degrip-lub-bio-plus"
+ },
+ {
+  "source": "/nos-produits/produit/jelt-graisse-bio+",
+  "cible": "/nos-produits/produit/jelt-graisse-bio-plus"
+ },
+ {
+  "source": "/nos-produits/produit/jelt-nettoyant-bio+",
+  "cible": "/nos-produits/produit/jelt-nettoyant-bio-plus"
+ },
+ {
+  "source": "/nos-produits/sans-marque-offre-speciale-jimo",
+  "cible": "/nos-produits"
+ },
+ {
+  "source": "/actualite",
+  "cible": "/actualites"
+ },
+ {
+  "source": "/nos-produits/produit/singer-safety-gants-nitrile-mousse-enduit-3-4",
+  "cible": "/nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4"
+ },
+ {
+  "source": "/nos-produits/produit/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior",
+  "cible": "/nos-produits/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-monotop-311fr",
+  "cible": "/nos-produits/sika-sika-monotop-311fr"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikaflex-high-tack",
+  "cible": "/nos-produits/sika-sikaflex-high-tack"
+ },
+ {
+  "source": "/nos-produits/produit/vibra-france-aiguille-vibrante-tne",
+  "cible": "/nos-produits/vibra-france-aiguille-vibrante-tne"
+ },
+ {
+  "source": "/nos-produits/produit/vibra-france-convertisseur-ct30t-triphase-2-sorties",
+  "cible": "/nos-produits/vibra-france-convertisseur-ct30t-triphase-2-sorties"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-monotop-410-r",
+  "cible": "/nos-produits/sika-sika-monotop-410-r"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikaflex-pro-11-fc-purform",
+  "cible": "/nos-produits/sika-sikaflex-pro-11-fc-purform"
+ },
+ {
+  "source": "/nos-produits/produit/altrad-saint-denis-betonniere-rbt-350",
+  "cible": "/nos-produits/altrad-saint-denis-betonniere-rbt-350"
+ },
+ {
+  "source": "/nos-produits/produit/spit-paslode-marteau-piqueur-490-sds-max",
+  "cible": "/nos-produits/spit-paslode-marteau-piqueur-490-sds-max"
+ },
+ {
+  "source": "/nos-produits/produit/spit-paslode-cartouche-viper-xtrem",
+  "cible": "/nos-produits/spit-paslode-cartouche-viper-xtrem"
+ },
+ {
+  "source": "/nos-produits/produit/secatol-benne-terre-autovid-pa-1500l",
+  "cible": "/nos-produits/secatol-benne-terre-autovid-pa-1500l"
+ },
+ {
+  "source": "/nos-produits/produit/cosmos-coffrage-panneau-coffrage-alu-maxima",
+  "cible": "/nos-produits/cosmos-coffrage-panneau-coffrage-alu-maxima"
+ },
+ {
+  "source": "/nos-produits/produit/pfeifer-poutrelles-de-coffrage",
+  "cible": "/nos-produits/pfeifer-poutrelles-de-coffrage"
+ },
+ {
+  "source": "/nos-produits/produit/vynex-rocket-vis-bois-agglo",
+  "cible": "/nos-produits/vynex-rocket-vis-bois-agglo"
+ },
+ {
+  "source": "/nos-produits/produit/topcon-niveau-laser-serie-rl-h5a",
+  "cible": "/nos-produits/topcon-niveau-laser-serie-rl-h5a"
+ },
+ {
+  "source": "/nos-produits/produit/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm",
+  "cible": "/nos-produits/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm"
+ },
+ {
+  "source": "/nos-produits/produit/u-power-pantalon-de-travail-modele-atom",
+  "cible": "/nos-produits/u-power-pantalon-de-travail-modele-atom"
+ },
+ {
+  "source": "/nos-produits/produit/u-power-chaussures-de-securit-modele-l-atitude-uk",
+  "cible": "/nos-produits/u-power-chaussures-de-securit-modele-l-atitude-uk"
+ },
+ {
+  "source": "/nos-produits/produit/makita-marteau-piqueur-burineur-hm1203c",
+  "cible": "/nos-produits/makita-marteau-piqueur-burineur-hm1203c"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm",
+  "cible": "/nos-produits/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i",
+  "cible": "/nos-produits/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm",
+  "cible": "/nos-produits/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i",
+  "cible": "/nos-produits/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-tronconneuse-k7000-chain",
+  "cible": "/nos-produits/husqvarna-tronconneuse-k7000-chain"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-moteurs-de-forage-dm700",
+  "cible": "/nos-produits/husqvarna-moteurs-de-forage-dm700"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-decoupeuse-k7000",
+  "cible": "/nos-produits/husqvarna-decoupeuse-k7000"
+ },
+ {
+  "source": "/nos-produits/produit/husqvarna-groupe-alimentation-pp70",
+  "cible": "/nos-produits/husqvarna-groupe-alimentation-pp70"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro",
+  "cible": "/nos-produits/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib",
+  "cible": "/nos-produits/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-pelle-ergonomique-nanovib",
+  "cible": "/nos-produits/leborgne-pelle-ergonomique-nanovib"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-tenailles-cisailles-nanovib",
+  "cible": "/nos-produits/leborgne-tenailles-cisailles-nanovib"
+ },
+ {
+  "source": "/nos-produits/produit/cepovett-safety-blouson-fluo-advanced",
+  "cible": "/nos-produits/cepovett-safety-blouson-fluo-advanced"
+ },
+ {
+  "source": "/nos-produits/produit/cepovett-safety-pantalon-fluo-advanced",
+  "cible": "/nos-produits/cepovett-safety-pantalon-fluo-advanced"
+ },
+ {
+  "source": "/nos-produits/produit/u-power-chaussure-de-securite-canyon",
+  "cible": "/nos-produits/u-power-chaussure-de-securite-canyon"
+ },
+ {
+  "source": "/nos-produits/produit/u-power-chaussure-de-securite-island",
+  "cible": "/nos-produits/u-power-chaussure-de-securite-island"
+ },
+ {
+  "source": "/nos-produits/produit/u-power-chaussure-de-securite-niagara",
+  "cible": "/nos-produits/u-power-chaussure-de-securite-niagara"
+ },
+ {
+  "source": "/nos-produits/produit/u-power-chaussure-de-securite-natural",
+  "cible": "/nos-produits/u-power-chaussure-de-securite-natural"
+ },
+ {
+  "source": "/nos-produits/produit/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced",
+  "cible": "/nos-produits/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced"
+ },
+ {
+  "source": "/nos-produits/produit/mascot-polo-coupe-moderne-mascot-crossover",
+  "cible": "/nos-produits/mascot-polo-coupe-moderne-mascot-crossover"
+ },
+ {
+  "source": "/nos-produits/produit/mascot-sweatshirt-coupe-moderne-mascot-crossover",
+  "cible": "/nos-produits/mascot-sweatshirt-coupe-moderne-mascot-crossover"
+ },
+ {
+  "source": "/nos-produits/produit/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate",
+  "cible": "/nos-produits/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate"
+ },
+ {
+  "source": "/nos-produits/produit/fast-orange-savon",
+  "cible": "/nos-produits/fast-orange-savon"
+ },
+ {
+  "source": "/nos-produits/produit/bulle-verte-savon-main-biolive",
+  "cible": "/nos-produits/bulle-verte-savon-main-biolive"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-poubelle-de-tri",
+  "cible": "/nos-produits/sans-marque-poubelle-de-tri"
+ },
+ {
+  "source": "/nos-produits/produit/lucart-bobines-d-essuyage",
+  "cible": "/nos-produits/lucart-bobines-d-essuyage"
+ },
+ {
+  "source": "/nos-produits/produit/lucart-distributeur-de-savon",
+  "cible": "/nos-produits/lucart-distributeur-de-savon"
+ },
+ {
+  "source": "/nos-produits/produit/lucart-papier-toilette-eco-natural",
+  "cible": "/nos-produits/lucart-papier-toilette-eco-natural"
+ },
+ {
+  "source": "/nos-produits/produit/lucart-distributeur-de-papier-toilette",
+  "cible": "/nos-produits/lucart-distributeur-de-papier-toilette"
+ },
+ {
+  "source": "/nos-produits/produit/bulle-verte-desinfectant-sans-rincage",
+  "cible": "/nos-produits/bulle-verte-desinfectant-sans-rincage"
+ },
+ {
+  "source": "/nos-produits/produit/bulle-verte-nettoyant-sol-serveine",
+  "cible": "/nos-produits/bulle-verte-nettoyant-sol-serveine"
+ },
+ {
+  "source": "/nos-produits/produit/bulle-verte-gel-wc",
+  "cible": "/nos-produits/bulle-verte-gel-wc"
+ },
+ {
+  "source": "/nos-produits/produit/bulle-verte-degraissant-alcanet",
+  "cible": "/nos-produits/bulle-verte-degraissant-alcanet"
+ },
+ {
+  "source": "/nos-produits/produit/jelt-bombe-de-peinture-top-h2o",
+  "cible": "/nos-produits/jelt-bombe-de-peinture-top-h2o"
+ },
+ {
+  "source": "/nos-produits/produit/talia-plast-cone-de-signalisation",
+  "cible": "/nos-produits/talia-plast-cone-de-signalisation"
+ },
+ {
+  "source": "/nos-produits/produit/talia-plast-rubans-rubaplast",
+  "cible": "/nos-produits/talia-plast-rubans-rubaplast"
+ },
+ {
+  "source": "/nos-produits/produit/talia-plast-panneau-signalisation-bk",
+  "cible": "/nos-produits/talia-plast-panneau-signalisation-bk"
+ },
+ {
+  "source": "/nos-produits/produit/talia-plast-panneau-signalisation-kc1",
+  "cible": "/nos-produits/talia-plast-panneau-signalisation-kc1"
+ },
+ {
+  "source": "/nos-produits/produit/talia-plast-panneau-signalisation-kd",
+  "cible": "/nos-produits/talia-plast-panneau-signalisation-kd"
+ },
+ {
+  "source": "/nos-produits/produit/talia-plast-panneau-signalisation-c",
+  "cible": "/nos-produits/talia-plast-panneau-signalisation-c"
+ },
+ {
+  "source": "/nos-produits/produit/talia-plast-panneau-signalisation-ak",
+  "cible": "/nos-produits/talia-plast-panneau-signalisation-ak"
+ },
+ {
+  "source": "/nos-produits/produit/le-ciment-europeen-cem-I-52.5-rR",
+  "cible": "/nos-produits/le-ciment-europeen-cem-I-52.5-rR"
+ },
+ {
+  "source": "/nos-produits/produit/le-ciment-europeen-cem-II-b-ll-32.5-r",
+  "cible": "/nos-produits/le-ciment-europeen-cem-II-b-ll-32.5-r"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-monotop-4012-f",
+  "cible": "/nos-produits/sika-sika-monotop-4012-f"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-monotop-1010",
+  "cible": "/nos-produits/sika-sika-monotop-1010"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-monotop-3020",
+  "cible": "/nos-produits/sika-sika-monotop-3020"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikagrout-234",
+  "cible": "/nos-produits/sika-sikagrout-234"
+ },
+ {
+  "source": "/nos-produits/produit/jelt-degrip-lub-bio-plus",
+  "cible": "/nos-produits/jelt-degrip-lub-bio-plus"
+ },
+ {
+  "source": "/nos-produits/produit/jelt-graisse-bio-plus",
+  "cible": "/nos-produits/jelt-graisse-bio-plus"
+ },
+ {
+  "source": "/nos-produits/produit/jelt-nettoyant-bio-plus",
+  "cible": "/nos-produits/jelt-nettoyant-bio-plus"
+ },
+ {
+  "source": "/nos-produits/produit/soppec-l-aerosole-rechargeable-dityspray",
+  "cible": "/nos-produits/soppec-l-aerosole-rechargeable-dityspray"
+ },
+ {
+  "source": "/nos-produits/produit/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray",
+  "cible": "/nos-produits/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray"
+ },
+ {
+  "source": "/nos-produits/produit/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray",
+  "cible": "/nos-produits/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray"
+ },
+ {
+  "source": "/nos-produits/produit/soppec-degraissant-bio-universel-ditybag-pour-dityspray",
+  "cible": "/nos-produits/soppec-degraissant-bio-universel-ditybag-pour-dityspray"
+ },
+ {
+  "source": "/nos-produits/produit/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray",
+  "cible": "/nos-produits/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray"
+ },
+ {
+  "source": "/nos-produits/produit/heras-combi-wood",
+  "cible": "/nos-produits/heras-combi-wood"
+ },
+ {
+  "source": "/nos-produits/produit/groupe-electrogene-hybride-energen-dual-7500",
+  "cible": "/nos-produits/groupe-electrogene-hybride-energen-dual-7500"
+ },
+ {
+  "source": "/nos-produits/produit/qwetch-groude-inox",
+  "cible": "/nos-produits/qwetch-groude-inox"
+ },
+ {
+  "source": "/nos-produits/qwetch-groude-inox",
+  "cible": "/nos-produits/qwetch-gourde-inox"
+ },
+ {
+  "source": "/nos-produits/produit/vibra-france-convertisseur-ct18m-monophase-1-sortie",
+  "cible": "/nos-produits/vibra-france-convertisseur-ct18m-monophase-1-sortie"
+ },
+ {
+  "source": "/nos-produits/produit/vibra-france-groupes-flexibles-de-vibration-serie-rabbit",
+  "cible": "/nos-produits/vibra-france-groupes-flexibles-de-vibration-serie-rabbit"
+ },
+ {
+  "source": "/nos-produits/produit/altrad-saint-denis-potelets-a-reservation-a-bloqueurs",
+  "cible": "/nos-produits/altrad-saint-denis-potelets-a-reservation-a-bloqueurs"
+ },
+ {
+  "source": "/nos-produits/produit/altrad-saint-denis-pince-dalles-unimag",
+  "cible": "/nos-produits/altrad-saint-denis-pince-dalles-unimag"
+ },
+ {
+  "source": "/nos-produits/produit/altrad-saint-denis-tube-galvanise-pour-bloqueurs",
+  "cible": "/nos-produits/altrad-saint-denis-tube-galvanise-pour-bloqueurs"
+ },
+ {
+  "source": "/nos-produits/produit/cosmos-coffrage-panneau-de-coffrage-alu-renforce",
+  "cible": "/nos-produits/cosmos-coffrage-panneau-de-coffrage-alu-renforce"
+ },
+ {
+  "source": "/nos-produits/produit/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2",
+  "cible": "/nos-produits/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-marteau-de-coffreur-nanovib",
+  "cible": "/nos-produits/leborgne-marteau-de-coffreur-nanovib"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-marteau-de-coffreur-batipro",
+  "cible": "/nos-produits/leborgne-marteau-de-coffreur-batipro"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-massette-batipro",
+  "cible": "/nos-produits/leborgne-massette-batipro"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-ceinture-avec-porte-marteau-et-accessoires",
+  "cible": "/nos-produits/leborgne-ceinture-avec-porte-marteau-et-accessoires"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires",
+  "cible": "/nos-produits/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-pelle-batipro",
+  "cible": "/nos-produits/leborgne-pelle-batipro"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-grattoir-manche-telescopique-nanovib",
+  "cible": "/nos-produits/leborgne-grattoir-manche-telescopique-nanovib"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro",
+  "cible": "/nos-produits/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-pince-a-talon-et-flamme-nanovib",
+  "cible": "/nos-produits/leborgne-pince-a-talon-et-flamme-nanovib"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-decoffreur-longue-portee-nanovib",
+  "cible": "/nos-produits/leborgne-decoffreur-longue-portee-nanovib"
+ },
+ {
+  "source": "/nos-produits/produit/leborgne-fil-a-plomb-magnetique-batipro",
+  "cible": "/nos-produits/leborgne-fil-a-plomb-magnetique-batipro"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-vestiaire-demontable-industrie-propre-et-salissante",
+  "cible": "/nos-produits/sans-marque-vestiaire-demontable-industrie-propre-et-salissante"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-banc-pliant-bois",
+  "cible": "/nos-produits/sans-marque-banc-pliant-bois"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-chaise-coque-en-polypropylene",
+  "cible": "/nos-produits/sans-marque-chaise-coque-en-polypropylene"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-table-brasserie-pliante-en-bois",
+  "cible": "/nos-produits/sans-marque-table-brasserie-pliante-en-bois"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-cafetiere-a-dosette-2-tasses-senseo",
+  "cible": "/nos-produits/sans-marque-cafetiere-a-dosette-2-tasses-senseo"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-micro-ondes-800-w-20-l",
+  "cible": "/nos-produits/sans-marque-micro-ondes-800-w-20-l"
+ },
+ {
+  "source": "/nos-produits/produit/sans-marque-refrigerateur-110-l-avec-freezer",
+  "cible": "/nos-produits/sans-marque-refrigerateur-110-l-avec-freezer"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikascreed-chape-50",
+  "cible": "/nos-produits/sika-sikascreed-chape-50"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-protection-fondation",
+  "cible": "/nos-produits/sika-sika-protection-fondation"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikalatex-360",
+  "cible": "/nos-produits/sika-sikalatex-360"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-carbodur-s",
+  "cible": "/nos-produits/sika-sika-carbodur-s"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikadur-30",
+  "cible": "/nos-produits/sika-sikadur-30"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-separol-540-vegetale",
+  "cible": "/nos-produits/sika-sika-separol-540-vegetale"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-separol-300-minerale-neuve",
+  "cible": "/nos-produits/sika-sika-separol-300-minerale-neuve"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sika-mortier-rapide",
+  "cible": "/nos-produits/sika-sika-mortier-rapide"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikatop-121-surfacage",
+  "cible": "/nos-produits/sika-sikatop-121-surfacage"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikatop-122-fr",
+  "cible": "/nos-produits/sika-sikatop-122-fr"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikatop-145-cuvelage",
+  "cible": "/nos-produits/sika-sikatop-145-cuvelage"
+ },
+ {
+  "source": "/nos-produits/produit/sika-sikaseal-145",
+  "cible": "/nos-produits/sika-sikaseal-145"
+ },
+ {
+  "source": "/nos-produits/singer-safety-gants-nitrile-mousse-enduit-3-4",
+  "cible": "https://shop.groupe-mo.fr/protection-main/1649-1875-gant-polyamide-nitrile-gris.html"
+ },
+ {
+  "source": "/nos-produits/altrad-saint-denis-echafaudages-roulants-aluminium-aluxis-junior",
+  "cible": "https://shop.groupe-mo.fr/echelle-echafaudage/2113-echafaudage-roulant-aluxis-junior-80-065x160m-hp-080m-3520290057531.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-monotop-311fr",
+  "cible": "https://shop.groupe-mo.fr/mortier/1381-sika-monotop-311fr-gris-sac-de-25-kg-7612894278385.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikaflex-high-tack",
+  "cible": "https://shop.groupe-mo.fr/mastic-mousse-colle/1408-sikaflex-high-tack-blanc-cartouche-de-300-ml-385-g-7612895086842.html"
+ },
+ {
+  "source": "/nos-produits/vibra-france-aiguille-vibrante-tne",
+  "cible": "https://shop.groupe-mo.fr/compactage-vibration/2096-aiguille-electrique-d52-13a-gaine-5m-pth-vib.html"
+ },
+ {
+  "source": "/nos-produits/vibra-france-convertisseur-ct30t-triphase-2-sorties",
+  "cible": "https://shop.groupe-mo.fr/compactage-vibration/2125-convertisseur-ct30t-tri-2-sorties-cadre-avec-roulettes.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-monotop-410-r",
+  "cible": "https://shop.groupe-mo.fr/mortier/1402-sika-monotop-410r-gris-clair-sac-de-25-kg-7612895063669.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikaflex-pro-11-fc-purform",
+  "cible": "https://shop.groupe-mo.fr/mastic-mousse-colle/1419-sikaflex-pro-11-fc-purform-marron-cartouche-de-300-ml-u-3240240014758.html"
+ },
+ {
+  "source": "/nos-produits/altrad-saint-denis-betonniere-rbt-350",
+  "cible": "https://shop.groupe-mo.fr/malaxage/2109-betonniere-350l-richier-rbt350-moteur-mono-220v.html"
+ },
+ {
+  "source": "/nos-produits/spit-paslode-marteau-piqueur-490-sds-max",
+  "cible": "https://shop.groupe-mo.fr/machine/2163-marteau-piqueur-spit-490-10kg-17j-1500w-sds-max-pack-pic-et-burin-avec-coffret-3439510102459.html"
+ },
+ {
+  "source": "/nos-produits/spit-paslode-cartouche-viper-xtrem",
+  "cible": "https://shop.groupe-mo.fr/scellement/1362-cartouche-scellement-410ml-resine-viper-xtrem-spit-a-l-unite-3439510601884.html"
+ },
+ {
+  "source": "/nos-produits/secatol-benne-terre-autovid-pa-1500l",
+  "cible": "https://shop.groupe-mo.fr/benne/2100-benne-a-terre-auto-vid-pa-1000l-palonnier-automatique.html"
+ },
+ {
+  "source": "/nos-produits/cosmos-coffrage-panneau-coffrage-alu-maxima",
+  "cible": "https://shop.groupe-mo.fr/62-coffrage"
+ },
+ {
+  "source": "/nos-produits/pfeifer-poutrelles-de-coffrage",
+  "cible": "https://shop.groupe-mo.fr/coffrage/1078-poutre-bois-pfeiffer-h20x490m-embout-arrondi-pvc.html"
+ },
+ {
+  "source": "/nos-produits/vynex-rocket-vis-bois-agglo",
+  "cible": "https://shop.groupe-mo.fr/2-tous-nos-produits"
+ },
+ {
+  "source": "/nos-produits/topcon-niveau-laser-serie-rl-h5a",
+  "cible": "https://shop.groupe-mo.fr/topographie/2098-niveau-laser-topcon-rlh5a-auto-pack-accus-seul-avec-chargeur-recepteur-et-support-recepteur.html"
+ },
+ {
+  "source": "/nos-produits/stanley-mesure-blade-armor-fatmax-pro-xtreme-8m-x-32mm",
+  "cible": "https://shop.groupe-mo.fr/mesure/1257-huit-metre-stanley-32mm-fatmax-xl-3253560338923.html"
+ },
+ {
+  "source": "/nos-produits/u-power-pantalon-de-travail-modele-atom",
+  "cible": "https://shop.groupe-mo.fr/vetement/310-242-pantalon-u-power-atom-gris-vert.html"
+ },
+ {
+  "source": "/nos-produits/u-power-chaussures-de-securit-modele-l-atitude-uk",
+  "cible": "https://shop.groupe-mo.fr/protection-pied/1625-1829-chaussure-u-power-latitude-s3.html"
+ },
+ {
+  "source": "/nos-produits/makita-glaciere-rechaud-a-compresseur-18-v-li-ion",
+  "cible": "https://shop.groupe-mo.fr/machine/218-glaciere-rechaud-18-v-li-ion-20-l-produit-seul-cw001gz-makita-0088381726412.html"
+ },
+ {
+  "source": "/nos-produits/makita-marteau-piqueur-burineur-hm1203c",
+  "cible": "https://shop.groupe-mo.fr/machine/658-marteau-piqueur-makita-97kg-191j-1510w-hm1203c-0088381601986.html"
+ },
+ {
+  "source": "/nos-produits/husqvarna-decoupeuse-a-batterie-94v-8ah-k1-pace-350mm",
+  "cible": "https://shop.groupe-mo.fr/machine/686-decoupeuse-husqvarna-k1-pace-sur-batterie-14-carter-de-disque-350mm-al-254-vendue-nue-livree-avec-1-disque-7333377028760.html"
+ },
+ {
+  "source": "/nos-produits/husqvarna-pulverisateur-a-batterie-36v-2.6-ah-autonome-wt15i",
+  "cible": "https://shop.groupe-mo.fr/decoupe/2149-pulverisateur-wt15i-husqvarna-15l-water-tank-qc-801-batterie-wt15-220v1-chargeur-7392930986947.html"
+ },
+ {
+  "source": "/nos-produits/husqvarna-carotteuse-a-batterie-36v-9.4ah-dm-540i-100mm",
+  "cible": "https://shop.groupe-mo.fr/accessoire-electroportatif/2148-foreuse-batterie-dm540i-forage-maxi-100mm-avec-bati-ds150-et-75mm-sans-bati-970493701-husqvarna-7392930963825.html"
+ },
+ {
+  "source": "/nos-produits/husqvarna-decoupeuse-a-batterie-36v-5.2ah-230mm-k535i",
+  "cible": "https://shop.groupe-mo.fr/decoupe/1006-decoupeuse-husqvarna-k535i-230mm2-batteries1-chargeur2-disques-diam-7391736436779.html"
+ },
+ {
+  "source": "/nos-produits/husqvarna-tronconneuse-k7000-chain",
+  "cible": "https://shop.groupe-mo.fr/marque/20-husqvarna"
+ },
+ {
+  "source": "/nos-produits/husqvarna-moteurs-de-forage-dm700",
+  "cible": "https://shop.groupe-mo.fr/marque/20-husqvarna"
+ },
+ {
+  "source": "/nos-produits/husqvarna-decoupeuse-k7000",
+  "cible": "https://shop.groupe-mo.fr/marque/20-husqvarna"
+ },
+ {
+  "source": "/nos-produits/husqvarna-groupe-alimentation-pp70",
+  "cible": "https://shop.groupe-mo.fr/marque/20-husqvarna"
+ },
+ {
+  "source": "/nos-produits/leborgne-pince-a-decoffrer-plate-avec-ergot-metsapro",
+  "cible": "https://shop.groupe-mo.fr/marque/7-leborgne"
+ },
+ {
+  "source": "/nos-produits/leborgne-leve-grilles-et-plaques-d-egout-toucan-nanovib",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/683-leve-plaque-et-grille-leborgne-toucan-nanovib-3157331444090.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-pelle-ergonomique-nanovib",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/682-pelle-leborgne-ergonomique-27cm-nanovib-3157330054092.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-tenailles-cisailles-nanovib",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/2152-tenaille-cisaille-30cm-nanovib-50-effort-en-moins-3157331583096.html"
+ },
+ {
+  "source": "/nos-produits/cepovett-safety-blouson-fluo-advanced",
+  "cible": "https://shop.groupe-mo.fr/vetement/1597-1699-blouson-cepovet-advanced-fluo-rouge-charcoal.html"
+ },
+ {
+  "source": "/nos-produits/cepovett-safety-pantalon-fluo-advanced",
+  "cible": "https://shop.groupe-mo.fr/vetement/11-pant-escorial-atex-hv-300-coloris-404-orange-f-marine.html"
+ },
+ {
+  "source": "/nos-produits/u-power-chaussure-de-securite-canyon",
+  "cible": "https://shop.groupe-mo.fr/protection-pied/2133-chaussure-canyon-uk-esd-s1p-src-u-power-taille.html"
+ },
+ {
+  "source": "/nos-produits/u-power-chaussure-de-securite-niagara",
+  "cible": "https://shop.groupe-mo.fr/protection-pied/2136-2595-chaussure-niagara-red-industry-green-s3-src-ci-esd.html"
+ },
+ {
+  "source": "/nos-produits/u-power-chaussure-de-securite-natural",
+  "cible": "https://shop.groupe-mo.fr/protection-pied/2135-2581-chaussure-natural-uk-esd-s3-ci-src.html"
+ },
+ {
+  "source": "/nos-produits/u-power-chaussures-de-securite-modele-latitude-uk",
+  "cible": "https://shop.groupe-mo.fr/protection-pied/1625-1829-chaussure-u-power-latitude-s3.html"
+ },
+ {
+  "source": "/nos-produits/mascot-veste-doublure-climascot-hydrofuge-mascot-advanced",
+  "cible": "https://shop.groupe-mo.fr/vetement/1588-1662-veste-thermique-climascot-mascot-advanced-marine-f.html"
+ },
+ {
+  "source": "/nos-produits/mascot-polo-coupe-moderne-mascot-crossover",
+  "cible": "https://shop.groupe-mo.fr/vetement/1897-2290-polo-coupe-moderne-mascot-crossover-anthracite-fon.html"
+ },
+ {
+  "source": "/nos-produits/mascot-sweatshirt-coupe-moderne-mascot-crossover",
+  "cible": "https://shop.groupe-mo.fr/vetement/783-453-sweatshirt-nantes-mascot-crossover-noir.html"
+ },
+ {
+  "source": "/nos-produits/mascot-gilet-doublure-climascot-hydrofuge-mascot-accelerate",
+  "cible": "https://shop.groupe-mo.fr/vetement/1936-2418-gilet-thermique-climascot-mascot-advanced-anthraci.html"
+ },
+ {
+  "source": "/nos-produits/fast-orange-savon",
+  "cible": "https://shop.groupe-mo.fr/produit-entretien/2150-savon-38l-fast-orange-entierement-naturel-et-biodegradable.html"
+ },
+ {
+  "source": "/nos-produits/bulle-verte-savon-main-biolive",
+  "cible": "https://shop.groupe-mo.fr/31-base-vie"
+ },
+ {
+  "source": "/nos-produits/sans-marque-poubelle-de-tri",
+  "cible": "https://shop.groupe-mo.fr/31-base-vie"
+ },
+ {
+  "source": "/nos-produits/lucart-bobines-d-essuyage",
+  "cible": "https://shop.groupe-mo.fr/base-vie/2140-ouate-recycle-econatural-700-formats-lot-de-2-3661679523329.html"
+ },
+ {
+  "source": "/nos-produits/lucart-distributeur-de-savon",
+  "cible": "https://shop.groupe-mo.fr/base-vie/2139-distributeur-de-savon-recycle-econatural-216x90x102mm-8005892349116.html"
+ },
+ {
+  "source": "/nos-produits/lucart-papier-toilette-eco-natural",
+  "cible": "https://shop.groupe-mo.fr/base-vie/2141-papier-toilette-recycle-econatural-pm-pqt-12-1000000000593.html"
+ },
+ {
+  "source": "/nos-produits/lucart-distributeur-de-papier-toilette",
+  "cible": "https://shop.groupe-mo.fr/31-base-vie"
+ },
+ {
+  "source": "/nos-produits/bulle-verte-desinfectant-sans-rincage",
+  "cible": "https://shop.groupe-mo.fr/31-base-vie"
+ },
+ {
+  "source": "/nos-produits/bulle-verte-nettoyant-sol-serveine",
+  "cible": "https://shop.groupe-mo.fr/31-base-vie"
+ },
+ {
+  "source": "/nos-produits/bulle-verte-gel-wc",
+  "cible": "https://shop.groupe-mo.fr/31-base-vie"
+ },
+ {
+  "source": "/nos-produits/bulle-verte-degraissant-alcanet",
+  "cible": "https://shop.groupe-mo.fr/31-base-vie"
+ },
+ {
+  "source": "/nos-produits/jelt-bombe-de-peinture-top-h2o",
+  "cible": "https://shop.groupe-mo.fr/produit-entretien/2119-bombe-peinture-top-h20-base-acqueuse-jaune.html"
+ },
+ {
+  "source": "/nos-produits/talia-plast-cone-de-signalisation",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2099-cone-50cm-signalisation-11kg-materiaux-recycl.html"
+ },
+ {
+  "source": "/nos-produits/talia-plast-rubans-rubaplast",
+  "cible": "https://shop.groupe-mo.fr/signalisation/906-ruban-sign-rubaplast-rouge-blanc-100mx50mm-biosource-3375555403246.html"
+ },
+ {
+  "source": "/nos-produits/talia-plast-panneau-signalisation-bk",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2160-panneau-sign-bk-6-defense-stationner-d65cm-as-cl1-3375555244078.html"
+ },
+ {
+  "source": "/nos-produits/talia-plast-panneau-signalisation-kc1",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2159-kc1-c2-route-barree-3375555257115.html"
+ },
+ {
+  "source": "/nos-produits/talia-plast-panneau-signalisation-kd",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2041-panneau-sign-kd22-deviation-fleche-amovible-100x030m-as-cl1-1000000001119.html"
+ },
+ {
+  "source": "/nos-produits/talia-plast-panneau-signalisation-c",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2162-panneau-sign-ck18-sens-prioritaire-70x70cm-sur-pied-cl1-3375555238015.html"
+ },
+ {
+  "source": "/nos-produits/talia-plast-panneau-signalisation-ak",
+  "cible": "https://shop.groupe-mo.fr/22-signalisation"
+ },
+ {
+  "source": "/nos-produits/le-ciment-europeen-cem-I-52.5-rR",
+  "cible": "https://shop.groupe-mo.fr/mortier/2137-ciment-cem-i-b-ll-525r-sac-etanche-sac-25kgs.html"
+ },
+ {
+  "source": "/nos-produits/le-ciment-europeen-cem-II-b-ll-32.5-r",
+  "cible": "https://shop.groupe-mo.fr/mortier/2138-ciment-cem-ii-b-ll-325r-sac-etanche-sac-35kgs.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-monotop-4012-f",
+  "cible": "https://shop.groupe-mo.fr/mortier/438-sika-monotop-4012f-gris-clair-sac-de-25-kg-7612895664668.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-monotop-1010",
+  "cible": "https://shop.groupe-mo.fr/mastic-mousse-colle/429-sika-monotop-1010-gris-seau-de-4-doses-de-08-kg-32kg-7612895670294.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-monotop-3020",
+  "cible": "https://shop.groupe-mo.fr/marque/4-sika"
+ },
+ {
+  "source": "/nos-produits/sika-sikagrout-234",
+  "cible": "https://shop.groupe-mo.fr/recherche?controller=search&s=SIKAGROUT"
+ },
+ {
+  "source": "/nos-produits/jelt-degrip-lub-bio-plus",
+  "cible": "https://shop.groupe-mo.fr/marque/66-jelt"
+ },
+ {
+  "source": "/nos-produits/jelt-graisse-bio-plus",
+  "cible": "https://shop.groupe-mo.fr/marque/66-jelt"
+ },
+ {
+  "source": "/nos-produits/jelt-nettoyant-bio-plus",
+  "cible": "https://shop.groupe-mo.fr/marque/66-jelt"
+ },
+ {
+  "source": "/nos-produits/soppec-l-aerosole-rechargeable-dityspray",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2143-kit-ditypump-compresseur-portable-1-ditybox-chargeur-3598300020172.html"
+ },
+ {
+  "source": "/nos-produits/soppec-nettoyant-a-base-d-eau-ditybag-pour-dityspray",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2147-recharge-ditybag-250ml-nettoyant-a-base-d-eau-bio-3598300020158.html"
+ },
+ {
+  "source": "/nos-produits/soppec-degrippant-lubrifiant-bio-ditybag-pour-dityspray",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2145-recharge-ditybag-250ml-degrippant-lubrifiant-bio-carton-de-8-3598300020127.html"
+ },
+ {
+  "source": "/nos-produits/soppec-degraissant-bio-universel-ditybag-pour-dityspray",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2144-recharge-ditybag-250ml-degraissant-universel-bio-carton-de-8-3598300020134.html"
+ },
+ {
+  "source": "/nos-produits/soppec-graisse-blanche-nsf-h1-ditybag-pour-dityspray",
+  "cible": "https://shop.groupe-mo.fr/signalisation/2146-recharge-ditybag-250ml-graisse-blanche-bio-carton-de-8-3598300020141.html"
+ },
+ {
+  "source": "/nos-produits/heras-combi-wood",
+  "cible": "https://shop.groupe-mo.fr/barrierage/799-barriere-semi-bardee-bois-metal-m825-2160x2000mm-sans-plot-7863175543832.html"
+ },
+ {
+  "source": "/nos-produits/groupe-electrogene-hybride-energen-dual-7500",
+  "cible": "https://shop.groupe-mo.fr/groupe-electrogene/2164-groupe-electrogene-ayerbe-energen-dual-7500-35-kva-kiotsu-hybrid-essence-gaz.html"
+ },
+ {
+  "source": "/nos-produits/vibra-france-convertisseur-ct18m-monophase-1-sortie",
+  "cible": "https://shop.groupe-mo.fr/compactage-vibration/2127-convertisseur-ct18m-metal-18a-mono-1-sortie.html"
+ },
+ {
+  "source": "/nos-produits/vibra-france-groupes-flexibles-de-vibration-serie-rabbit",
+  "cible": "https://shop.groupe-mo.fr/compactage-vibration/2124-groupe-vibration-electrique-rabbit-48-2800w-seul.html"
+ },
+ {
+  "source": "/nos-produits/altrad-saint-denis-potelets-a-reservation-a-bloqueurs",
+  "cible": "https://shop.groupe-mo.fr/securite/2107-potelet-diam40-a-bloqueurs-zingue-3700018171675.html"
+ },
+ {
+  "source": "/nos-produits/altrad-saint-denis-pince-dalles-unimag",
+  "cible": "https://shop.groupe-mo.fr/securite/2106-potelet-diam25-a-planches-zingue-3700018171682.html"
+ },
+ {
+  "source": "/nos-produits/altrad-saint-denis-tube-galvanise-pour-bloqueurs",
+  "cible": "https://shop.groupe-mo.fr/echelle-echafaudage/2103-tube-echafaudage-49-lg-2-m-galva-3520296900992.html"
+ },
+ {
+  "source": "/nos-produits/cosmos-coffrage-panneau-de-coffrage-alu-renforce",
+  "cible": "https://shop.groupe-mo.fr/62-coffrage"
+ },
+ {
+  "source": "/nos-produits/cosmos-coffrage-panneau-de-coffrage-cob2020-evo2",
+  "cible": "https://shop.groupe-mo.fr/62-coffrage"
+ },
+ {
+  "source": "/nos-produits/leborgne-marteau-de-coffreur-nanovib",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/1039-marteau-coffreur-leborgne-nanovib-3157331002108.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-marteau-de-coffreur-batipro",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/1037-marteau-coffreur-leborgne-batipro-novamax-aimante-37cm-3157331000166.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-massette-batipro",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/1038-massette-leborgne-1200kg-em-novamax-3157331233083.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-ceinture-avec-porte-marteau-et-accessoires",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/304-ceinture-polyet-leborgne-porte-marteau-rigide-3157334940001.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-ceinture-confort-avec-porte-marteau-tenaille-nanovib-et-accessoires",
+  "cible": "https://shop.groupe-mo.fr/coffre/1463-ceinture-porte-marteau-confort-batipro-3157334940209.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-pelle-batipro",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/1854-pelle-leborgne-batipro-28cm-emm-bois-3157330054023.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-grattoir-manche-telescopique-nanovib",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/1060-raclette-tole-30cm-batipro-leborgne-avec-manche-3157331423026.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-bipoche-de-macon-avec-porte-tenaille-batipro",
+  "cible": "https://shop.groupe-mo.fr/marque/7-leborgne"
+ },
+ {
+  "source": "/nos-produits/leborgne-pince-a-talon-et-flamme-nanovib",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/2097-pince-a-talon-1m50-batipro-3157331465002.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-decoffreur-longue-portee-nanovib",
+  "cible": "https://shop.groupe-mo.fr/outillage-chantier/1088-decoffreur-leborgne-nanovib-3157330553090.html"
+ },
+ {
+  "source": "/nos-produits/leborgne-fil-a-plomb-magnetique-batipro",
+  "cible": "https://shop.groupe-mo.fr/mesure/1838-fil-a-plomb-magnetique-batipro-09kg-8m-3157331447725.html"
+ },
+ {
+  "source": "/nos-produits/sans-marque-vestiaire-demontable-industrie-propre-et-salissante",
+  "cible": "https://shop.groupe-mo.fr/base-vie/2131-vestiaire-multiple-4-casiers-gris-bleu.html"
+ },
+ {
+  "source": "/nos-produits/sans-marque-banc-pliant-bois",
+  "cible": "https://shop.groupe-mo.fr/base-vie/1631-banc-pliable-bois-160m.html"
+ },
+ {
+  "source": "/nos-produits/sans-marque-chaise-coque-en-polypropylene",
+  "cible": "https://shop.groupe-mo.fr/base-vie/2130-chaise-empilable-anthracite-noire-brune.html"
+ },
+ {
+  "source": "/nos-produits/sans-marque-table-brasserie-pliante-en-bois",
+  "cible": "https://shop.groupe-mo.fr/base-vie/1619-table-2000x700-bois-pliante-type-brasserie.html"
+ },
+ {
+  "source": "/nos-produits/sans-marque-cafetiere-a-dosette-2-tasses-senseo",
+  "cible": "https://shop.groupe-mo.fr/base-vie/2132-cafetiere-a-dosette-senseo-2t-philips.html"
+ },
+ {
+  "source": "/nos-produits/sans-marque-micro-ondes-800-w-20-l",
+  "cible": "https://shop.groupe-mo.fr/base-vie/322-four-micro-ondes-20l-blanc.html"
+ },
+ {
+  "source": "/nos-produits/sans-marque-refrigerateur-110-l-avec-freezer",
+  "cible": "https://shop.groupe-mo.fr/base-vie/243-frigo-chantier-freezer-110l-blanc.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikascreed-chape-50",
+  "cible": "https://shop.groupe-mo.fr/mortier/1438-sikascreed-chape-50-gris-sac-de-25-kg-7612895307015.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-protection-fondation",
+  "cible": "https://shop.groupe-mo.fr/emballage-protection/1058-sika-protection-fondation-rouleau-de-30-m-x-3-m-larg-7612895186634.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikalatex-360",
+  "cible": "https://shop.groupe-mo.fr/mastic-mousse-colle/1404-sikalatex-360-blanc-bidon-de-5-l-7612895498850.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-carbodur-s",
+  "cible": "https://shop.groupe-mo.fr/marque/4-sika"
+ },
+ {
+  "source": "/nos-produits/sika-sikadur-30",
+  "cible": "https://shop.groupe-mo.fr/mastic-mousse-colle/1435-sikadur-30-normal-kit-de-6-kg-7612894275995.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-separol-540-vegetale",
+  "cible": "https://shop.groupe-mo.fr/carburant-lubrifiant/2077-sika-separol-540-vegetale-fut-210l-7612895394305.html"
+ },
+ {
+  "source": "/nos-produits/sika-sika-separol-300-minerale-neuve",
+  "cible": "https://shop.groupe-mo.fr/marque/4-sika"
+ },
+ {
+  "source": "/nos-produits/sika-sika-mortier-rapide",
+  "cible": "https://shop.groupe-mo.fr/mortier/1393-sika-mortier-rapide-gris-seau-de-5-kg-3240240009815.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikatop-121-surfacage",
+  "cible": "https://shop.groupe-mo.fr/mortier/1186-sikatop-121-blanc-kit-de-2675-kg-3240240001857.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikatop-122-fr",
+  "cible": "https://shop.groupe-mo.fr/mortier/1191-sikatop-122-fr-gris-kit-de-35-kg-7612895084930.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikatop-145-cuvelage",
+  "cible": "https://shop.groupe-mo.fr/mortier/1182-sikatop-145-cuvelage-gris-kit-de-25-kg-3240240015182.html"
+ },
+ {
+  "source": "/nos-produits/sika-sikaseal-145",
+  "cible": "https://shop.groupe-mo.fr/mortier/2158-sikaseal-145-gris-sac-de-25-kg-7612895112602.html"
+ },
+ {
+  "source": "/nos-produits",
+  "cible": "https://shop.groupe-mo.fr/2-tous-nos-produits"
+ },
+ {
+  "source": "/videos/post-le-saviez-vous-1-groupe-mo-mp4",
+  "cible": "/videos/post-le-saviez-vous-1-groupe-mo-mp4.mp4"
+ },
+ {
+  "source": "/videos/post-groupe-mo-combiwood-mp4",
+  "cible": "/videos/post-groupe-mo-combiwood-mp4.mp4"
+ },
+ {
+  "source": "/videos/VIDEO-MAGASIN-DMO-AVRIL-23.mov",
+  "cible": "/videos/VIDEO-MAGASIN-DMO-AVRIL-23.webm"
+ }
+]

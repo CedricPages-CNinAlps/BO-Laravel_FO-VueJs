@@ -11,7 +11,8 @@ class PreventRequestsDuringMaintenance extends Middleware
      *
      * @var array
      */
+    // Refonte-BO (B9) : le mode maintenance ferme le site public, jamais le BO ni la connexion (pour pouvoir le rouvrir).
     protected $except = [
-
+        'bo-groupe-mo', 'bo-groupe-mo/*', 'login', 'logout', 'build/*', 'assets/*', 'fonts/*',
     ];
 }

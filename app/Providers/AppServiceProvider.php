@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Support\Reglages;
 use Schema;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,6 +16,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
+        Reglages::appliquer(); // Refonte-BO (B6, B9) : destinataires, durée de conservation, statistiques saisis dans le BO
     }
 
     /**

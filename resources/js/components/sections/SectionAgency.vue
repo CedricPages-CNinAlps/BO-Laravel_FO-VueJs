@@ -2,7 +2,7 @@
     <!-- Agences en résumé (accueil, page du groupe) ; le détail est sur /agences -->
     <section v-if="agencesList.length" class="section section--fond" itemscope itemtype="https://schema.org/Organization">
         <div class="conteneur">
-            <SectionSubTitle :Title="titre" sur-titre="Nos agences"/>
+            <SectionSubTitle :Title="titre" :sur-titre="$texte('agences.liste.sur')"/>
             <div class="grille grille--3" itemprop="branchOf" v-revele:decale>
                 <BlocAgence v-for="agence in agencesList" :key="agence.id" :agence="agence"/>
             </div>
@@ -26,7 +26,7 @@ export default {
         },
         titre() {
             const magasins = this.agencesList.filter(agence => agence.address !== '').length
-            return magasins > 1 ? `${magasins} magasins en Rhône-Alpes, une même équipe` : 'Notre magasin en Rhône-Alpes'
+            return magasins > 1 ? this.$texte('agences.liste.titre', magasins) : this.$texte('agences.liste.titre_un')
         },
     },
 }

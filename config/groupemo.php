@@ -49,6 +49,12 @@ return [
         'administratif_nord_isere'   => env('VAR_MAIL_ADMINISTRATIF_NORD_ISERE'),
     ],
 
+    // Refonte-BO (B6, B9) : valeurs par défaut, modifiables dans le BO (App\Support\Reglages, config/reglages.php).
+    'deux_facteurs_obligatoire' => (bool) env('DEUX_FACTEURS_OBLIGATOIRE', false), // S10 : au choix de chacun ; true l'impose au super admin et à l'admin
+    'conservation_mois' => 24, // messages reçus et pièces jointes supprimés après ce délai (S4, RGPD)
+    'matomo' => ['id' => 3, 'id_preprod' => 5],
+    'google_analytics' => 'G-DVYWJZ1TY5',
+
     /*
      * C4 : droits du back-office, appliqués par le middleware CheckBackOfficeRole.
      * Clé = 1er segment après /bo-groupe-mo/. Une route dont le module est absent ici est refusée (403).
@@ -66,6 +72,7 @@ return [
         'chantier'   => $contenu,
         'content'    => $contenu,
         'home-page'  => $contenu,
+        'textes'     => $contenu, // textes des pages (Refonte-BO, B2)
         'jumbotron'  => $contenu,
         'limits'     => $contenu,
         'pillar'     => $contenu,
@@ -86,6 +93,12 @@ return [
         'footer'         => ['read' => $sa, 'write' => $sa, 'delete' => $sa],
         'footer-logo'    => ['read' => $sa, 'write' => $sa, 'delete' => $sa],
         'footer-network' => ['read' => $sa, 'write' => $sa, 'delete' => $sa],
+        'historique'     => ['read' => $sa, 'write' => $sa],                    // historique et restauration (B8)
+        'destinataires'  => ['read' => $sa, 'write' => $sa],                    // destinataires des formulaires (B6)
+        'reglages'       => ['read' => $sa, 'write' => $sa],                    // réglages généraux (B9)
+        'redirections'   => ['read' => $sa, 'write' => $sa, 'delete' => $sa],  // redirections 301 (Refonte-BO, B5)
+        'seo'            => ['read' => $sa, 'write' => $sa],                    // référencement (Refonte-BO, B4)
+        'legales'        => ['read' => $sa, 'write' => $sa],                    // pages légales (Refonte-BO, B3)
         'design'         => ['read' => $sa, 'write' => $sa, 'delete' => $sa], // charte graphique (delete = retour à la charte)
 
         // Contacts

@@ -80,6 +80,7 @@ class Design
             '--texte' => $v['couleur_texte'],
             '--texte-2' => $v['couleur_texte_2'],
             '--vert' => $v['couleur_liens'],
+            '--vert-rgb' => implode(', ', self::rvb($v['couleur_liens'])),
             '--vert-fonce' => self::melange($v['couleur_liens'], '#000000', .22),
             '--vert-pale' => self::melange($v['couleur_liens'], '#ffffff', .88),
             '--succes' => $v['couleur_liens'],

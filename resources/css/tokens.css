@@ -12,6 +12,7 @@
     --encre-3: #2c2955;
     --encre-rgb: 21, 19, 46;   /* --encre en r, v, b : voiles et ombres en rgba() */
     --vert: #00875a;           /* couleur d'action : boutons, liens — 4.55:1 avec du blanc */
+    --vert-rgb: 0, 135, 90;    /* --vert en r, v, b (Bootstrap) */
     --vert-fonce: #006b47;     /* survol / appui */
     --vert-vif: #00b36c;       /* vert du logo, sur fond sombre ou en décor (6.6:1 sur encre) */
     --orange: #dc5829;         /* accent du logo, décor et grands titres sur encre */

@@ -18,6 +18,10 @@
     <server name="QUEUE_CONNECTION" value="sync"/>
     <server name="SESSION_DRIVER" value="array"/>
     <server name="TELESCOPE_ENABLED" value="false"/>
+    <!-- Refonte-BO (B7) : les tests des autres écrans se connectent sans code ; ComptesTest la réactive -->
+    <server name="DEUX_FACTEURS_OBLIGATOIRE" value="false"/>
+    <!-- B8 : beaucoup de tests ne créent que leurs tables ; HistoriqueTest et ActivityLogTest rallument le journal -->
+    <server name="ACTIVITY_LOGGER_ENABLED" value="false"/>
   </php>
   <source>
     <include>

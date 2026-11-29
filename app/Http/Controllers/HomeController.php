@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Brand;
 use App\Models\Post;
 use App\Models\Product;
+use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -14,24 +15,7 @@ use Illuminate\Support\Str;
  */
 class HomeController extends Controller
 {
-    // Mêmes titres que ceux posés par les composants Vue (document.title)
-    private const PAGES = [
-        '' => 'Accueil',
-        'le-groupe' => 'Le Groupe MO',
-        'actualites' => 'Notre actualité',
-        'agences' => 'Nos agences',
-        'contact-prenons-un-cafe' => 'Nous contacter',
-        'ouverture-compte-professionnel' => 'Ouverture de compte professionnel',
-        'conditions-generales-utilisation' => 'CGU',
-        'conditions-generales-ventes-professionnels' => 'CGV aux Professionnels',
-        'conditions-generales-ventes-consommateurs' => 'CGV aux Consommateurs',
-        'nos-produits' => 'Catalogue',
-        'nos-marques' => 'Nos marques',
-        'nous-rejoindre' => 'Recrutement',
-    ];
-
-    public const DESCRIPTION = "Bienvenue sur le site du Groupe MO, retrouvez nos produits d'outillage et matériel pour les professionnels du BTP, nos agences CMO DMO sur la région Auvergne-Rhône-Alpes, notre actualité, notre histoire,  et comment nous contacter pour venir prendre un café !";
-
+    // Refonte-BO (B4) : titres et descriptions des pages fixes dans config/seo.php, modifiables dans le BO (App\Support\Seo).
     public function __invoke(Request $request)
     {
         return view('home', ['meta' => $this->meta(trim($request->path(), '/'))]);
@@ -49,7 +33,7 @@ class HomeController extends Controller
                 fn (Product $p) => ["{$p->name} de la marque {$p->brand}", $p->description, $p->src]),
             $section === 'nos-marques' && $slug !== null => $this->item(Brand::visible()->firstWhere('urlBrand', $slug),
                 fn (Brand $b) => ["Marque {$b->name}", $b->description, $b->src]),
-            default => [self::PAGES[$path] ?? 'Accueil', null, null],
+            default => [Seo::pages()[$path]['titre'] ?? Seo::pages()['']['titre'], null, null],
         };
 
         // balises de bloc → espace, sinon deux paragraphes se collent (« protectionOEKO-TEX »)
@@ -58,7 +42,8 @@ class HomeController extends Controller
 
         return [
             'title' => (config('app.name') === 'Preprod Groupe MO' ? 'Preprod ' : '') . 'Groupe MO - ' . $title,
-            'description' => $description !== '' ? $description : self::DESCRIPTION,
+            // page fixe : sa description saisie (entière, 300 car. au plus) ; sinon celle de l'accueil
+            'description' => $description !== '' ? $description : (Seo::pages()[$path]['description'] ?? Seo::descriptionParDefaut()),
             // Facebook, LinkedIn et les messageries n'affichent pas les SVG (logos des marques)
             'image' => $image && ! str_ends_with(strtolower($image), '.svg') ? url($image) : null,
             'url' => url($path),
@@ -68,6 +53,6 @@ class HomeController extends Controller
     // Élément absent ou hors ligne : métadonnées de l'accueil (le site Vue redirige lui-même)
     private function item(?object $model, callable $fields): array
     {
-        return $model ? $fields($model) : ['Accueil', null, null];
+        return $model ? $fields($model) : [Seo::pages()['']['titre'], null, null];
     }
 }

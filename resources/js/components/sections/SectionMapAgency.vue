@@ -1,8 +1,8 @@
 <template>
     <section class="section section--fond">
         <div class="conteneur">
-            <SectionSubTitle Title="Un ancrage local pour un service durable" sur-titre="Sur le terrain"
-                             chapeau="Nos magasins et les chantiers soutenus par nos équipes."/>
+            <SectionSubTitle :Title="$texte('accueil.carte.titre')" :sur-titre="$texte('accueil.carte.sur')"
+                             :chapeau="$texte('accueil.carte.chapeau')"/>
             <div v-revele>
                 <BlocMap :agencies="agencesList" :chantiers="chantiersList"/>
             </div>

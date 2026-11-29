@@ -22,13 +22,27 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
+        // S10 : en plus de la limite par email + IP, 20 essais par heure pour un même compte, quelle que soit l'IP
+        $cleCompte = 'login-compte:' . Str::lower($this->input('email'));
+        if (RateLimiter::tooManyAttempts($cleCompte, 20)) {
+            throw ValidationException::withMessages(['email' => trans('auth.throttle', ['seconds' => RateLimiter::availableIn($cleCompte), 'minutes' => ceil(RateLimiter::availableIn($cleCompte) / 60)])]);
+        }
+
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
+            RateLimiter::hit($cleCompte, 3600);
 
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
 
+        // Refonte-BO (B7) : compte désactivé dans le BO
+        if (Auth::user()->actif === false) {
+            Auth::guard('web')->logout();
+            throw ValidationException::withMessages(['email' => 'Ce compte est désactivé. Contactez un administrateur.']);
+        }
+
         RateLimiter::clear($this->throttleKey());
+        RateLimiter::clear($cleCompte);
     }
 
     /**

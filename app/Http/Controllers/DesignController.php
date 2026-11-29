@@ -44,7 +44,7 @@ class DesignController extends Controller
     /** Retour à la charte graphique : on efface tout, les valeurs par défaut reprennent. */
     public function destroy()
     {
-        DesignSetting::query()->delete();
+        DesignSetting::all()->each->delete(); // un par un : chaque suppression va dans l'historique (B8)
         Cache::forget(Design::CACHE);
 
         return redirect()->route('design-edit')->with('success', 'Charte graphique rétablie.');

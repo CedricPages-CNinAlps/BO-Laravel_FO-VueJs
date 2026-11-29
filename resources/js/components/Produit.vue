@@ -53,7 +53,7 @@
 
         <section v-if="produit.detail !== null" class="section section--fond">
             <div class="conteneur">
-                <SectionSubTitle Title="Informations complémentaires"/>
+                <SectionSubTitle :Title="$texte('produit.complement')"/>
                 <div class="prose" itemprop="disambiguatingDescription" v-revele v-safe-html="produit.detail"></div>
                 <div class="actions suite"><router-link class="bouton" :to="devis">Demande de devis <span class="fleche" aria-hidden="true">→</span></router-link></div>
             </div>

@@ -7,6 +7,7 @@ use App\Support\ImportFolders;
 use App\Models\Brand;
 use App\Support\Slug;
 use App\Models\DeletedUrl;
+use App\Support\Redirections;
 use App\Models\Limit;
 use App\Models\Picture;
 use Illuminate\Http\Request;
@@ -32,6 +33,7 @@ class BrandController extends Controller
         $newDeletedURL->urlDeleted = '/nos-marques/'.$deleteBrand['urlBrand'];
         $newDeletedURL->urlRedirect = '/nos-marques';
         $newDeletedURL->save();
+        Redirections::ajouter($newDeletedURL->urlDeleted, $newDeletedURL->urlRedirect); // Refonte-BO (B5) : l'ancienne adresse redirige vraiment
 
         $deleteBrand->delete();
 

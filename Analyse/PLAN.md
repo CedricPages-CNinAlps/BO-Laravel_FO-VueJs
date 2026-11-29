@@ -42,15 +42,15 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **Onglet « Charte graphique » du BO** *(demandé le 2026-11-29, branche `Refonte-Design`)* : polices, tailles des titres et textes, couleurs, boutons, réglables par le super admin et l'admin ; valeurs de départ = `CharteGraphique.pdf`. **Reste** : `php artisan migrate` (MySQL arrêté), vérification à l'écran.
 
 ## Phase 3 : Renforcer formulaires et BO (troisième audit, analyse.md §7)
-- [ ] **S6** `password.confirm` sur le changement d'email (« mes informations », `user/*`).
+- [x] **S6** *(Refonte-BO, B7)* `password.confirm` sur le changement d'email (« mes informations », `user/*`).
 - [ ] **S8** *(manuel, serveur)* Préprod : `APP_DEBUG=false`, debugbar coupée.
-- [ ] **S5** Validation des fiches utilisateur (email requis, unique).
-- [ ] **S1** Longueurs maximales et listes fermées sur le formulaire de contact.
-- [ ] **S3** Ménage planifié des fichiers reçus orphelins.
+- [x] **S5** *(Refonte-BO, B7)* Validation des fiches utilisateur (email requis, unique).
+- [x] **S1** *(Refonte-BO, B6)* Longueurs maximales et listes fermées sur le formulaire de contact.
+- [x] **S3** *(Refonte-BO, B6 (purge quotidienne))* Ménage planifié des fichiers reçus orphelins.
 - [ ] **S7** En-têtes de sécurité globaux (HSTS, X-Frame-Options, nosniff, Referrer-Policy, CSP Report-Only).
-- [ ] **S9** Archives filtrées par service selon le rôle (commercial / RH).
-- [ ] **S2** Limite d'accusés de réception par adresse email, délai minimal de remplissage.
-- [ ] **S4** *(durée à décider)* Purge RGPD des messages archivés.
-- [ ] **S10** Limite de connexion par email seul, TOTP pour les admins, session chiffrée.
-- [ ] **S11** Supprimer `routes/admin-bo.php`, parenthèses du filtre « Objet ».
-- [ ] **Refonte du back-office** *(demandée le 2026-11-29, branche `Refonte-BO`)* : « tout faire depuis le BO ». Proposition [REFONTE-BO.md](REFONTE-BO.md) + maquette `maquette-bo/`, 10 lots B0 à B9 (≈ 6 j). **En attente** : validation de la proposition et des 4 décisions (§5).
+- [x] **S9** *(Refonte-BO, B6)* Archives filtrées par service selon le rôle (commercial / RH).
+- [x] **S2** *(Refonte-BO, B6 (sans délai de remplissage))* Limite d'accusés de réception par adresse email, délai minimal de remplissage.
+- [x] **S4** *(Refonte-BO, B6 (24 mois par défaut, réglable))* *(durée à décider)* Purge RGPD des messages archivés.
+- [x] **S10** *(Refonte-BO, B7 (sans chiffrement de session))* Limite de connexion par email seul, TOTP pour les admins, session chiffrée.
+- [x] **S11** *(Refonte-BO, B6 (filtre) ; routes/admin-bo.php pas encore supprimé)* Supprimer `routes/admin-bo.php`, parenthèses du filtre « Objet ».
+- [x] **Refonte du back-office** *(demandée le 2026-11-29, mise en place le 2026-11-29, branche `Refonte-BO`, non commitée : à valider à l'écran)* : « tout faire depuis le BO ». Proposition [REFONTE-BO.md](REFONTE-BO.md) + maquette `maquette-bo/`, 10 lots B0 à B9 (≈ 6 j). **En attente** : validation de la proposition et des 4 décisions (§5).

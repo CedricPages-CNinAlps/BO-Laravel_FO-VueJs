@@ -74,6 +74,13 @@ class BackOfficeRoleTest extends TestCase
         $reader = $this->user('reader');
         $other = $this->user('editor');
 
+        // S6 : sans mot de passe confirmé récemment, renvoi vers sa confirmation (une session volée ne suffit pas)
+        $this->actingAs($reader)
+            ->put('/bo-groupe-mo/user/update-my-information/' . $reader->id, ['name' => 'Moi', 'email' => $reader->email])
+            ->assertRedirect(route('password.confirm'));
+        $this->assertSame('reader', $reader->fresh()->name);
+
+        $this->withSession(['auth.password_confirmed_at' => time()]);
         $this->actingAs($reader)
             ->put('/bo-groupe-mo/user/update-my-information/' . $other->id, ['name' => 'pirate', 'email' => 'pirate@example.com'])
             ->assertForbidden();

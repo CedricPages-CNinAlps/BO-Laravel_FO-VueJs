@@ -2,7 +2,7 @@
     <!-- Équipe : onglets par équipe (saisies dans le BO) et cartes des équipiers qui se réordonnent en glissant -->
     <section v-if="equipes.length" class="section section--fond" itemscope itemtype="https://schema.org/Organization">
         <div class="conteneur">
-            <SectionSubTitle Title="Des visages derrière le comptoir" sur-titre="Notre équipe"/>
+            <SectionSubTitle :Title="$texte('groupe.equipe.titre')" :sur-titre="$texte('groupe.equipe.sur')"/>
             <div class="onglets" role="tablist" aria-label="Filtrer l'équipe" v-revele>
                 <button v-for="onglet in onglets" :key="onglet.id" ref="onglets" type="button" role="tab"
                         :aria-selected="String(filtre === onglet.id)" @click="choisir(onglet.id)">{{ onglet.name }}</button>

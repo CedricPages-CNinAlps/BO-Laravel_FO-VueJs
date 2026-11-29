@@ -3,6 +3,8 @@
 Branche `Refonte-BO` (depuis `Refonte-Design`, 2026-11-29). Objectif : **tout ce qui se voit sur le site se modifie depuis le BO**, sans développeur, dans une interface claire et sûre.
 Maquette : [maquette-bo/index.html](maquette-bo/index.html) (ouvrir dans un navigateur, aucune installation).
 
+**État au 2026-11-29 : lots B0 à B9 mis en place** sur `Refonte-BO`, avec les options recommandées pour les 4 décisions (§5). Tests : `RefonteBoTest` (14). Mise en production : Analyse/Publication.md, § 5 « Refonte du BO ». Restes : voir § 6.
+
 ## 1. Ce que le BO ne permet pas aujourd'hui
 
 Relevé dans le code le 2026-11-29.
@@ -71,3 +73,13 @@ Ordre conseillé : B0 (tout repose dessus), puis B2 et B3 (le plus visible pour 
 2. **Textes** : formulaire par page (recommandé, B2) ou édition directement sur le site (clic sur un titre) : plus intuitif, mais ≈ 2 j de plus et une surface d'attaque en plus sur le site public.
 3. **Historique** : durée de conservation (proposé : 12 mois).
 4. **Destinataires** : qui peut les modifier (proposé : admin seulement, chaque changement envoie un email au super admin).
+
+## 6. Ce qui reste après la mise en place
+
+- **Styles en ligne des anciens écrans** (548) : les 20 modules d'avant gardent leur mise en page dans le nouveau cadre ; ils passeront aux composants communs module par module.
+- **Tailwind** reste chargé dans le BO (les anciennes vues s'en servent encore).
+- **Double authentification** : facultative, activée par chacun depuis le menu de son compte (QR code dessiné dans le navigateur par la librairie npm `qrcode`, clé en secours) ; `DEUX_FACTEURS_OBLIGATOIRE=true` l'impose aux super admins et admins.
+- **Noms des agences** : toujours dans le `.env` (ce sont des identifiants comparés au formulaire).
+- **Recherche globale** (maquette) : non faite, elle n'était dans aucun lot.
+- **Statistiques Matomo** sur le tableau de bord : non faites (demandent un jeton d'API Matomo).
+- `routes/admin-bo.php` (S11) : toujours présent, non chargé.

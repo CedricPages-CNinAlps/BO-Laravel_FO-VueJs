@@ -1,7 +1,7 @@
 <template>
     <section v-if="agencesList.length" class="section" itemscope itemtype="https://schema.org/Organization">
         <div class="conteneur">
-            <SectionSubTitle Title="Venez nous voir, ou commandez en ligne" sur-titre="Horaires et contact"/>
+            <SectionSubTitle :Title="$texte('agences.horaires.titre')" :sur-titre="$texte('agences.horaires.sur')"/>
             <div class="grille grille--3" itemprop="branchOf" v-revele:decale>
                 <BlocAgenceDetail v-for="agence in agencesList" :key="agence.id" :agence="agence"/>
             </div>

@@ -2,7 +2,7 @@
     <!-- Offres du moment : produits visibles dont la priorité est sous la limite « products » du BO -->
     <section v-if="limit && produits.length" class="section">
         <div class="conteneur">
-            <SectionSubTitle Title="Les offres du moment" sur-titre="Sélectionnés pour vous"/>
+            <SectionSubTitle :Title="$texte('accueil.offres.titre')" :sur-titre="$texte('accueil.offres.sur')"/>
             <Slider :products="produits"/>
         </div>
     </section>

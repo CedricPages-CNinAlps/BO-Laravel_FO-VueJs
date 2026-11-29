@@ -35,9 +35,9 @@ const router = createRouter({
         {path: '/agences', component: () => import('./components/Agences.vue'), name: 'agences'},
         {path: '/contact-prenons-un-cafe', component: () => import('./components/FormulaireContact.vue'), name: 'contact', props: true},
         {path: '/ouverture-compte-professionnel', component: () => import('./components/FormulaireOuvertureComptePro.vue'), name: 'ouverture-compte', props: true},
-        {path: '/conditions-generales-utilisation', component: () => import('./components/ConditionsGeneralesUtilisation.vue'), name: 'cgu'},
-        {path: '/conditions-generales-ventes-professionnels', component: () => import('./components/ConditionsGeneralesVentesProfessionnels.vue'), name: 'cgv-professionnels'},
-        {path: '/conditions-generales-ventes-consommateurs', component: () => import('./components/ConditionsGeneralesVentesConsommateurs.vue'), name: 'cgv-consommateurs'},
+        {path: '/conditions-generales-utilisation', component: () => import('./components/PageLegaleSite.vue'), name: 'cgu', props: {slug: 'conditions-generales-utilisation'}},
+        {path: '/conditions-generales-ventes-professionnels', component: () => import('./components/PageLegaleSite.vue'), name: 'cgv-professionnels', props: {slug: 'conditions-generales-ventes-professionnels'}},
+        {path: '/conditions-generales-ventes-consommateurs', component: () => import('./components/PageLegaleSite.vue'), name: 'cgv-consommateurs', props: {slug: 'conditions-generales-ventes-consommateurs'}},
         {path: '/actualites/:urlSEO', component: () => import('./components/Article.vue'), name: 'article', props: true, meta: {lists: ['content/articlesList']}},
         {path: '/nos-produits', component: () => import('./components/Catalogue.vue'), name: 'catalogue', props: fromState('brandParamSelectValue', 'categoryParamSelectValue')},
         {path: '/nos-produits/:urlProduct', component: () => import('./components/Produit.vue'), name: 'produit', props: true, meta: {lists: products}},
@@ -54,6 +54,16 @@ router.beforeEach((to, from, next) => {
     Promise.all((to.meta.lists || []).map(loadList)).finally(() => next())
 })
 // Chaque nouvelle page s'ouvre en haut (défilement fluide Lenis ou natif)
+// Refonte-BO (B4) : titre et description des pages fixes, saisis dans le BO (window.seoSite, posé par home.blade.php).
+// Articles, marques et produits posent les leurs dans leur composant.
+router.afterEach(to => {
+    const seo = (window.seoSite || {})[to.path.replace(/^\/|\/$/g, '')]
+    if (!seo) return
+    const prefixe = import.meta.env.MIX_APP_URL === 'https://www.preprod.groupe-mo.fr' ? 'Preprod Groupe MO - ' : 'Groupe MO - '
+    document.title = prefixe + seo.titre
+    for (const selecteur of ['meta[name="title"]', 'meta[property="og:title"]']) document.querySelector(selecteur)?.setAttribute('content', prefixe + seo.titre)
+    for (const selecteur of ['meta[name="description"]', 'meta[property="og:description"]']) document.querySelector(selecteur)?.setAttribute('content', seo.description)
+})
 router.afterEach((to, from) => {
     if (to.path !== from.path) defilerVers(0, {immediat: true})
 })
@@ -72,6 +82,8 @@ const setSafeHtml = (el, binding) => {
     el.innerHTML = DOMPurify.sanitize(binding.value == null ? '' : String(binding.value), {ADD_ATTR: ['target']})
 }
 app.directive('safe-html', {mounted: setSafeHtml, updated: setSafeHtml})
+// Refonte-BO (B2) : textes des pages saisis dans le BO (window.textesSite, posé par home.blade.php). {n} = nombre calculé.
+app.config.globalProperties.$texte = (cle, n) => String((window.textesSite || {})[cle] ?? '').replace('{n}', n ?? '')
 app.config.globalProperties.$scrollToTop = () => defilerVers(0, {immediat: true})
 // Reproduit l'ancien comportement : un élément passé comme ordonnée revient à remonter en haut de page.
 app.config.globalProperties.$jump = () => defilerVers(0, {immediat: true})

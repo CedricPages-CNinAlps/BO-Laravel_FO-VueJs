@@ -1,6 +1,6 @@
 <template>
     <div id="contact">
-        <SectionJumbotron :idPage="idPage" sur-titre="Contact"/>
+        <SectionJumbotron :idPage="idPage" :sur-titre="$texte('contact.sur')"/>
         <SectionContent :idPage="idPage" position="top"/>
         <section class="section">
         <div class="conteneur">
@@ -222,30 +222,8 @@
                     ></v-checkbox>
                     <!--                    <div>-->
                     <p class="mention-rgpd">
-                        <sup>*</sup><a href='/conditions-generales-utilisation'>CGU</a> (Conditions Générales
-                        d'Utilisation) :
-                        Les informations recueillies sur ce formulaire sont transmisses et enregistrées dans un
-                        fichier mail informatisé par Microsoft Mail pour contacter le Groupe MO.
-
-                        La base légale du
-                        traitement est pour objectif commercial, service-aprés-vente ou administratif.
-                        Les données collectées seront communiquées aux seuls destinataires suivants : <u>
-                        {{ fields.agences }} {{ fields.service }}.</u>
-
-                        Les données sont conservées pendant une durée indéterminée de conservation des données
-                        prévue par les
-                        CGU. Vous pouvez accéder aux données vous concernant, les rectifier, demander leur
-                        effacement ou
-                        exercer votre droit à la limitation du traitement de vos données.
-
-                        Consultez le site cnil.fr pour plus d’informations sur vos droits.
-
-                        Pour exercer ces droits ou pour toute question sur le traitement de vos données dans ce
-                        dispositif, vous pouvez contacter le service chargé de l’exercice de ces droits dans les
-                        CGU.
-
-                        Si vous estimez, après nous avoir contactés, que vos droits « Informatique et Libertés » ne
-                        sont pas respectés, vous pouvez adresser une réclamation à la CNIL.
+                        <sup>*</sup><a href='/conditions-generales-utilisation'>CGU</a> (Conditions Générales d'Utilisation) :
+                        {{ $texte('formulaires.rgpd').replace('{destinataires}', [fields.agences, fields.service].filter(Boolean).join(' ')) }}
                     </p>
                     <!--                    </div>-->
                 </div>
@@ -403,15 +381,6 @@ export default {
         this.obj = this.routeParams.obj
         this.subj = this.routeParams.subj
         this.msg = this.routeParams.msg
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Nous contacter'
-        } else {
-            document.title = 'Preprod Groupe MO - Nous contacter'
-        }
-        // document.title = 'Groupe MO - Nous contacter'
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Venez prendre un café avec le Groupe MO dans l\'une des agences CMO DMO')
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Contacter nous pour venir prendre un café dans l\'une de nos agences CMO DMO et nous vous aiderons à répondre à vos besoins avec la force du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Contacter Groupe MO, Contacter Groupe-MO, Contacter agence CMO, Contacter agence DMO, Contacter CMO, Contacter DMO, Contacter Groupe MO Saint-Egrève 38120, Contacter Groupe-MO Saint-Egrève 38120, Contacter agence CMO Saint-Egrève 38120, Contacter agence DMO Chambéry 73000, Contacter CMO Saint-Egrève 38120, Contacter DMO Chambéry 73000')
         window.scrollTo(0, document.getElementById('#contact'))
         // Pré-remplissage depuis le lien d'origine, une seule fois (avant Vue 3 : :value="autocomplete…()" à chaque rendu)
         this.autocompleteAgency()

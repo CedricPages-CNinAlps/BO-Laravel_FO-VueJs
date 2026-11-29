@@ -2,7 +2,7 @@
     <!-- Chiffres clés : compteurs qui défilent à l'arrivée à l'écran (accueil : les 4 premiers ; page du groupe : tous) -->
     <section class="section section--sombre">
         <div class="conteneur">
-            <SectionSubTitle Title="Une maison de bâtisseurs, à taille humaine" sur-titre="Nos chiffres clés"/>
+            <SectionSubTitle :Title="$texte('accueil.chiffres.titre')" :sur-titre="$texte('accueil.chiffres.sur')"/>
             <dl class="chiffres" v-revele:decale>
                 <div v-for="chiffre in affiches" :key="chiffre.libelle" class="chiffre">
                     <dt class="visuellement-cache">{{ chiffre.libelle }}</dt>
@@ -31,16 +31,11 @@ export default {
             return store.getters['content/agencesList']
         },
         chiffres() {
-            return [
-                {valeur: this.agencesList.length, libelle: 'agences, dont une en ligne'},
-                {valeur: 25, libelle: 'équipiers à votre écoute'},
-                {valeur: 30000, libelle: 'cafés partagés avec nos clients', plus: true},
-                {valeur: 18000, libelle: 'références en magasin', plus: true},
-                {valeur: 2500, libelle: 'clients ravis', plus: true},
-                {valeur: 126, libelle: 'métiers accompagnés', plus: true},
-                {valeur: 330, libelle: 'fabricants partenaires'},
-                {valeur: 2000, libelle: 'réparations par an', plus: true},
-            ]
+            // Refonte-BO (B2) : saisis dans le BO (Textes des pages) ; un libellé vide masque le chiffre. « + » fixé par position.
+            const plus = [false, true, true, true, true, false, true]
+            return [{valeur: this.agencesList.length, libelle: this.$texte('accueil.chiffres.agences')}]
+                .concat(plus.map((p, i) => ({valeur: Number(this.$texte(`accueil.chiffres.${i + 1}.valeur`)), libelle: this.$texte(`accueil.chiffres.${i + 1}.libelle`), plus: p})))
+                .filter(chiffre => chiffre.libelle)
         },
         affiches() {
             return this.compact ? this.chiffres.slice(0, 4) : this.chiffres

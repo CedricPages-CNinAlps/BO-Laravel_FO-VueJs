@@ -2,8 +2,8 @@
     <!-- Offres d'emploi visibles, 6 par page -->
     <section class="section">
         <div class="conteneur">
-            <SectionSubTitle Title="Nos offres d'emploi" sur-titre="Recrutement"
-                             :chapeau="offres.length ? null : 'Aucune offre en ce moment : la candidature spontanée reste ouverte.'"/>
+            <SectionSubTitle :Title="$texte('recrutement.offres.titre')" :sur-titre="$texte('recrutement.offres.sur')"
+                             :chapeau="offres.length ? null : $texte('recrutement.offres.aucune')"/>
             <v-pagination v-if="nombrePages > 1" class="pagination" v-model="page" :length="nombrePages" :total-visible="7"/>
             <div class="grille grille--2" v-revele:decale :key="page">
                 <BlocJobOffer v-for="job in offresAffichees" :key="job.id" :job="job"/>

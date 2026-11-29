@@ -8,7 +8,7 @@
                 <h1 id="titre-heros" v-titre:degrade="jumbotron ? jumbotron.title : ''"></h1>
                 <div class="heros__chapeau" v-revele="3">
                     <span v-if="jumbotron && jumbotron.content && jumbotron.content !== 'NULL'" v-safe-html="jumbotron.content"></span>
-                    <template v-else>Outillage, matériel et conseils pour les professionnels du BTP en Auvergne-Rhône-Alpes. Depuis près de 30 ans, on fait avancer vos chantiers.</template>
+                    <template v-else>{{ $texte('accueil.heros.chapeau') }}</template>
                 </div>
                 <div class="actions heros__actions" v-revele="4">
                     <a class="bouton" href="#services" v-aimant>Découvrir nos services <span class="fleche" aria-hidden="true">→</span></a>
@@ -23,11 +23,11 @@
                     <span class="heros__icone" aria-hidden="true">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
                     </span>
-                    <span><strong>Livraison</strong>sur vos chantiers</span>
+                    <span><strong>{{ $texte('accueil.heros.pastille1_fort') }}</strong>{{ $texte('accueil.heros.pastille1') }}</span>
                 </div>
                 <div class="heros__flottant heros__flottant--2">
                     <span class="heros__icone heros__icone--orange" aria-hidden="true">☕</span>
-                    <span><strong>+30 000</strong>cafés partagés</span>
+                    <span><strong>{{ $texte('accueil.heros.pastille2_fort') }}</strong>{{ $texte('accueil.heros.pastille2') }}</span>
                 </div>
             </div>
         </div>

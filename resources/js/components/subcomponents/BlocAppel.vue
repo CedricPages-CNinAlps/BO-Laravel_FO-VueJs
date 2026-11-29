@@ -6,13 +6,13 @@
                 <div class="appel__grille">
                     <div>
                         <span class="tasse" aria-hidden="true">☕</span>
-                        <h2 id="titre-appel" v-titre="titre"></h2>
+                        <h2 id="titre-appel" v-titre="titre || $texte('appel.titre')"></h2>
                     </div>
                     <div class="appel__texte">
-                        <p>Une question sur un produit, un devis, une ouverture de compte pro : nos équipes vous répondent rapidement.</p>
+                        <p>{{ $texte('appel.texte') }}</p>
                         <div class="actions">
-                            <router-link class="bouton bouton--clair" to="/contact-prenons-un-cafe" v-aimant>Nous contacter <span class="fleche" aria-hidden="true">→</span></router-link>
-                            <router-link class="bouton bouton--fantome" to="/ouverture-compte-professionnel">Ouvrir un compte pro</router-link>
+                            <router-link class="bouton bouton--clair" to="/contact-prenons-un-cafe" v-aimant>{{ $texte('appel.bouton1') }} <span class="fleche" aria-hidden="true">→</span></router-link>
+                            <router-link class="bouton bouton--fantome" to="/ouverture-compte-professionnel">{{ $texte('appel.bouton2') }}</router-link>
                         </div>
                     </div>
                 </div>
@@ -25,7 +25,7 @@
 export default {
     name: 'BlocAppel',
     props: {
-        titre: {type: String, default: 'Un projet ? Prenons un café.'},
+        titre: {type: String, default: null},
     },
 }
 </script>

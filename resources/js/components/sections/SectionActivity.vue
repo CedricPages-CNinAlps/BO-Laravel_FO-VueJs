@@ -1,8 +1,8 @@
 <template>
     <section v-if="activites.length" class="section" :class="{'section--fond': fond}">
         <div class="conteneur">
-            <SectionSubTitle Title="Tout ce qu'il faut pour que le chantier avance" sur-titre="Nos services"
-                             chapeau="Des services pensés pour les contraintes des professionnels du bâtiment, du conseil au comptoir jusqu'à la livraison sur site."/>
+            <SectionSubTitle :Title="$texte('accueil.services.titre')" :sur-titre="$texte('accueil.services.sur')"
+                             :chapeau="$texte('accueil.services.chapeau')"/>
             <div class="services" v-revele:decale>
                 <BlocActivity v-for="(activity, i) in activites" :key="activity.id" :activity="activity" :rang="i + 1"
                               :accueil="!surPageGroupe"/>

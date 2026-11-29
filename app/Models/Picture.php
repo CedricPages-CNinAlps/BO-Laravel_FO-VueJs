@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Historise;
 use App\Models\Concerns\HasVisibility;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Picture extends Model
 {
-    use HasFactory, HasVisibility;
+    use HasFactory, HasVisibility, Historise;
 
     // N4 : `detail` (le formulaire d'édition l'envoie) ; `image` et `path` ne sont écrits que par store()
     protected $fillable = [

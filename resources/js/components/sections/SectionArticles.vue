@@ -3,8 +3,8 @@
     <section v-if="articlesActifs.length" class="section" :class="{'section--fond': limit}">
         <div class="conteneur">
             <div v-if="limit" class="entete-actus">
-                <SectionSubTitle Title="La vie du groupe" sur-titre="Dernières actualités"/>
-                <router-link class="lien-fleche" to="/actualites" v-revele>Toutes les actualités →</router-link>
+                <SectionSubTitle :Title="$texte('accueil.actualites.titre')" :sur-titre="$texte('accueil.actualites.sur')"/>
+                <router-link class="lien-fleche" to="/actualites" v-revele>{{ $texte('accueil.actualites.lien') }}</router-link>
             </div>
             <div v-else-if="nombrePages > 1" class="pagination">
                 <v-pagination v-model="page" :length="nombrePages" :total-visible="7"/>

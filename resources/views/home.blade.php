@@ -40,6 +40,9 @@
          sans Tailwind ni Bootstrap (réservés au back-office, resources/css/app.css). -->
     @vite(['resources/js/front.js'])
     {{-- Réglages de l'onglet « Charte graphique » du BO (App\Support\Design) : valeurs validées, aucune saisie libre. --}}
+    {{-- Textes des pages saisis dans le BO (Refonte-BO, B2) ; @json échappe < > & ' " : rien ne sort de la balise. --}}
+    <script>window.seoSite = @json(\App\Support\Seo::pages());</script>
+    <script>window.textesSite = @json(\App\Support\Textes::tous());</script>
     <style id="reglages-design">{!! \App\Support\Design::css() !!}</style>
 
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
@@ -110,15 +113,15 @@ https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/css/tarteaucitron.min.css
         @if( config('app.name') === 'Preprod Groupe MO')
         (tarteaucitron.job = tarteaucitron.job || []).push('facebook');
         <!-- Matomo -->
-        tarteaucitron.user.matomoId = 5;
+        tarteaucitron.user.matomoId = {{ (int) config('groupemo.matomo.id_preprod') }}; {{-- Réglages généraux du BO (B9) --}}
         (tarteaucitron.job = tarteaucitron.job || []).push('matomo');
         @endif
         @if( config('app.name') !== 'Preprod Groupe MO')
         <!-- Matomo -->
-        tarteaucitron.user.matomoId = 3;
+        tarteaucitron.user.matomoId = {{ (int) config('groupemo.matomo.id') }};
         (tarteaucitron.job = tarteaucitron.job || []).push('matomo');
         <!-- GOOGLE ANALYTICS -->
-        tarteaucitron.user.gtagUa = 'G-DVYWJZ1TY5';
+        tarteaucitron.user.gtagUa = '{{ config('groupemo.google_analytics') }}'; {{-- lettres, chiffres, tirets seulement (Reglages) --}}
         <!-- tarteaucitron.user.gtagCrossdomain = ['example.com', 'example2.com']; -->
         tarteaucitron.user.gtagMore = function () {
             dataLayer.push(arguments);

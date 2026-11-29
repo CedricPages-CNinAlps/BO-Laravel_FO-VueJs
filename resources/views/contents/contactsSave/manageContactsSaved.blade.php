@@ -28,6 +28,8 @@
                 <a href="{{ route('archives-manage') }}" class="btn btn-outline-secondary btn-sm">
                     <span data-feather="x">@svg('images/pictos/cancel.svg', '')</span>
                 </a>
+                {{-- Refonte-BO (B6) : export des messages visibles, avec les filtres en cours --}}
+                <a href="{{ route('archives-export', request()->query()) }}" class="btn btn-outline-success btn-sm ms-2">Exporter (CSV)</a>
 
                 @if(Auth::user()->role !== config('groupemo.roles.rh'))
                     <h4 class="py-3">Nombre total de contenus de page : {{ $countArchive }}</h4>

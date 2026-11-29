@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Historise;
 use App\Support\Visibility;
 use App\Models\Concerns\HasVisibility;
 use App\Concerns\AttachableConcern;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Content extends Model
 {
-    use HasFactory, HasVisibility;
+    use HasFactory, HasVisibility, Historise;
     use AttachableConcern;
 
     public $fillable = ['header_onglets_id','visibility', 'titre_h2', 'content', 'position'];
