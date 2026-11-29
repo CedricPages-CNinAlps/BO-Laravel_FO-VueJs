@@ -17,7 +17,8 @@ Ces temps ne comprennent pas : la recette client, le déploiement, l'attente de 
 | Phase 2 : moderniser le back | D1 back, D2, D3, D5, D6, D7 | **≈ 7 j** |
 | Phase 2 : moderniser le front | D1 front, P1 à P4 | **≈ 13 à 18 j** |
 | Deuxième audit (§6) | N1 à N14 | **≈ 3 h 30** |
-| **Total** | | **≈ 25 à 30 j** |
+| Troisième audit (§7) | S1 à S11 | **≈ 9 h** |
+| **Total** | | **≈ 26 à 31 j** |
 
 ## 1. Sécurité
 
@@ -194,3 +195,26 @@ Points nouveaux, absents de la première analyse. Vérifiés dans le code ou sur
   <span style="color:red">🔴 **Fait** : `HeaderOnglet::all()` retiré avec P3, `Name_Rewriting` avec N1.</span>
 
 ⏱ Total du deuxième audit : **≈ 3 h 30**. Non vérifiés : composants Vue en détail, `public/js/editor.js`, vues Blade une par une, configuration réelle du serveur de prod.
+
+## 7. Troisième audit : formulaires et back-office (2026-11-29, branche `Refonte-Design`)
+
+Revue ciblée sur le formulaire de contact, l'envoi de fichier public, le BO (comptes, archives) et la configuration HTTP. Lu dans le code ; rien n'est encore corrigé. Déjà solides : C2, C3, C4, C6, C8, N1, N6 (honeypot, throttle, fichiers hors `public/`, rôles par route, DOMPurify, liste blanche des pièces jointes).
+
+### Formulaires du site public
+- **S1. MOYENNE : aucune longueur maximale sur le contact** (`ContactController::submit`). Un message de plusieurs Mo part par mail et en base ; `agences` et `service` acceptent n'importe quel texte. **À faire** : `max:` sur chaque champ (`message` 5000, autres 255), `Rule::in` pour `agences`/`service`, `email:rfc,dns`. · ⏱ 20 min
+- **S2. MOYENNE : l'accusé de réception peut viser un tiers** (`ContactController::submit`). Texte fixe (C3), mais envoyé à l'adresse saisie : 5 mails / 10 min / IP, sans limite par adresse. **À faire** : `RateLimiter` par email (ex. 3 / jour), et délai minimal de remplissage (`spatie/laravel-honeypot` est installé mais pas branché sur `/submit`). · ⏱ 45 min
+- **S3. MOYENNE : `store_file` sans formulaire et sans ménage** (`ContactController::fileStore`). 5 × 2 Mo par minute, jamais envoyés ni supprimés : le disque se remplit. **À faire** : commande planifiée qui efface les fichiers de `filereceived/` de plus de 24 h sans ligne `ContactSave`, ou envoi du fichier avec le formulaire (une requête). · ⏱ 45 min
+- **S4. MOYENNE (RGPD) : messages et CV conservés sans limite** (`contact_saves`). **À faire** : purge planifiée (12 ou 24 mois, à décider), mention de la durée sur le formulaire. · ⏱ 1 h
+
+### Back-office
+- **S5. MOYENNE : fiches utilisateur non validées** (`UserController::update`, `updatePersonnal`). Email vide ou invalide accepté ; doublon = erreur 500. **À faire** : `required|email|max:255|unique:users,email,{id}`, `name` `required|max:255`. · ⏱ 15 min
+- **S6. HAUTE : changement d'email sans mot de passe** (`update-my-information`, `user/*`). Session volée → nouvel email → « mot de passe oublié » → compte perdu. **À faire** : middleware `password.confirm` (déjà déclaré) sur ces routes. · ⏱ 20 min
+- **S7. MOYENNE : aucun en-tête de sécurité global**. Seuls `images/import/` et `videos/` en ont (SVG). **À faire** : `Strict-Transport-Security`, `X-Frame-Options: DENY` (BO et `/login`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, CSP en `Report-Only` d'abord. Dans `structure-robots/.htaccess` ou un middleware. Vérifier aussi pourquoi `public/.htaccess` n'est plus suivi par git (B1). · ⏱ 1 h
+- **S8. HAUTE : préprod en `APP_DEBUG=true` + debugbar** (`structure-robots/.env.preprod`). Si elle est joignable d'Internet, une erreur affiche la configuration et la debugbar les requêtes SQL et la session. **À faire** (manuel, serveur) : `APP_DEBUG=false`, `DEBUGBAR_ENABLED=false`, `config:cache`. · ⏱ 5 min
+- **S9. MOYENNE (RGPD) : commercial et RH voient toutes les archives** (`ContactSaveController::show`, `file`). Les commerciaux lisent les CV, les RH les demandes commerciales. **À faire** : filtrer par `service` selon le rôle (RH ↔ Recrutement), comme la liste le fait déjà à l'affichage. · ⏱ 1 h
+- **S10. MOYENNE : connexion du BO**. Blocage par email + IP (`LoginRequest`), contournable en changeant d'IP ; pas de double authentification. **À faire** : limite par email seul (ex. 20 / h) ; TOTP pour super admin et admin ; `SESSION_ENCRYPT=true`. · ⏱ 3 h (dont 2 h 30 pour le TOTP)
+- **S11. BASSE : restes**. `routes/admin-bo.php` : anciennes routes sans contrôle de rôle, non chargées mais réactivables par erreur → supprimer (l'historique git le garde). `ContactSaveController` (filtre « Objet ») : `orWhere` sans parenthèses, qui annule les autres filtres. · ⏱ 15 min
+
+**Ordre conseillé** : S6, S8, S5, S1 (petits, risque réel), puis S3, S7, S9, puis S2, S4, S10, S11.
+
+⏱ Total du troisième audit : **≈ 9 h**. Non vérifiés : configuration réelle du serveur de prod (en-têtes déjà posés par Apache ?), accès public à la préprod, validation des contenus dans chaque contrôleur du BO (seuls `UserController` et les envois de fichiers lus en détail).
