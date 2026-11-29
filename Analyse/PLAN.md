@@ -39,7 +39,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 ## Évolution demandée
 - [x] **Refonte du design** *(demandée le 2026-11-24, appliquée le 2026-11-25)* : branche `Refonte-Design`. Proposition `Analyse/DESIGN.md` + maquette, puis L0 à L6 appliqués au site public et au BO. **Reste** : vérification par l'utilisateur sur http://localhost, styles en ligne des vues du BO, contenu TinyMCE, fusion dans `Analyse-Refonte`.
 - [x] Démo au contenu fictif : branche `Demo-Contenu-Fictif`, à garder séparée (voir JOURNAL.md, 2026-11-24).
-- [ ] **Onglet « Charte graphique » du BO** *(demandé le 2026-11-29, branche `Refonte-Design`)* : polices, tailles des titres et textes, couleurs, boutons, réglables par le super admin et l'admin ; valeurs de départ = `CharteGraphique.pdf`. **Reste** : `php artisan migrate` (MySQL arrêté), vérification à l'écran.
+- [x] **Onglet « Charte graphique » du BO** *(demandé le 2026-11-29, commit `2cf1698`)* : polices, tailles des titres et textes, couleurs, boutons, réglables par le super admin et l'admin ; valeurs de départ = `CharteGraphique.pdf`. Migration lancée.
 
 ## Phase 3 : Renforcer formulaires et BO (troisième audit, analyse.md §7)
 - [x] **S6** *(Refonte-BO, B7)* `password.confirm` sur le changement d'email (« mes informations », `user/*`).
@@ -53,4 +53,17 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **S4** *(Refonte-BO, B6 (24 mois par défaut, réglable))* *(durée à décider)* Purge RGPD des messages archivés.
 - [x] **S10** *(Refonte-BO, B7 (sans chiffrement de session))* Limite de connexion par email seul, TOTP pour les admins, session chiffrée.
 - [x] **S11** *(Refonte-BO, B6 (filtre) ; routes/admin-bo.php pas encore supprimé)* Supprimer `routes/admin-bo.php`, parenthèses du filtre « Objet ».
-- [x] **Refonte du back-office** *(demandée le 2026-11-29, mise en place le 2026-11-29, branche `Refonte-BO`, non commitée : à valider à l'écran)* : « tout faire depuis le BO ». Proposition [REFONTE-BO.md](REFONTE-BO.md) + maquette `maquette-bo/`, 10 lots B0 à B9 (≈ 6 j). **En attente** : validation de la proposition et des 4 décisions (§5).
+- [x] **Refonte du back-office** *(demandée le 2026-11-29, branche `Refonte-BO`, commit `f5f807f`)* : « tout faire depuis le BO ». Proposition [REFONTE-BO.md](REFONTE-BO.md) + maquette `maquette-bo/`, 10 lots B0 à B9. 2FA facultative par QR code ; `/nos-produits` n'est plus redirigé vers la boutique (`7bcdc52`).
+
+## Phase 4 : Référencement, moteurs génératifs et microdonnées (quatrième audit, analyse.md §8)
+- [ ] **R1** `robots.txt` servi par Laravel selon l'environnement (chemins relatifs, bon domaine du sitemap) ; `X-Robots-Tag: noindex` en préprod.
+- [ ] **R2** Vrai 404 pour les adresses inconnues.
+- [ ] **R10** Retirer les microdonnées fausses des composants Vue.
+- [ ] **R11** JSON-LD écrit par Laravel : Organization, WebSite, BreadcrumbList, Article, Product, Brand, JobPosting.
+- [ ] **R12** Une fiche `LocalBusiness` par agence (adresse, GPS, téléphone, horaires).
+- [ ] **R6** Contenu texte de chaque page écrit dans le HTML servi, lisible par les robots des IA.
+- [ ] **R3** Écran « Contrôle SEO » dans le BO, aperçu Google dans les fiches article, produit et marque.
+- [ ] **R7** *(décision à prendre)* Règles pour les robots des IA (recherche autorisée ; entraînement à trancher).
+- [ ] **R8** `/llms.txt` généré depuis la base.
+- [ ] **R4** Nettoyage des balises : `keywords`, `og:type` des articles, image de partage par défaut, `theme-color`, favicon à confirmer.
+- [ ] **R5, R9, R13** *(manuel)* Search Console et Bing, adresse unique en 301, informations des agences identiques partout, validation des résultats enrichis.
