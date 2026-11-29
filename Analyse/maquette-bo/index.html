@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : nouveau back-office Groupe MO</title>
+<style>
+/* Maquette statique (Analyse/REFONTE-BO.md). Couleurs et police : charte graphique (onglet « Charte graphique »). */
+@font-face { font-family: 'Fira Sans'; font-weight: 400; src: url('../../public/fonts/Fira/fira-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 500; src: url('../../public/fonts/Fira/fira-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 700; src: url('../../public/fonts/Fira/fira-sans-latin-700-normal.woff2') format('woff2'); }
+:root {
+    --vert: #079e39; --vert-fonce: #057b2c; --vert-pale: #e1f3e7; --encre: #093551; --encre-2: #1d455f;
+    --fond: #eef1f1; --trait: #dfe4e4; --texte: #373838; --texte-2: #757575; --jaune: #ffd51a; --rouge: #e63b11;
+    --r: 12px; --o: 0 1px 2px rgba(9,53,81,.06), 0 4px 14px rgba(9,53,81,.06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 'Fira Sans', system-ui, sans-serif; color: var(--texte); background: var(--fond); }
+a { color: inherit; text-decoration: none; }
+.app { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+
+/* Barre latérale */
+.lateral { background: var(--encre); color: #fff; padding: 20px 14px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+.logo { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; font-weight: 700; }
+.logo span { width: 34px; height: 34px; border-radius: 50%; background: var(--vert); display: grid; place-items: center; font-size: 12px; letter-spacing: -.5px; }
+.groupe { margin: 14px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9fb4c3; }
+.lateral a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: #dbe5ec; font-size: 14px; }
+.lateral a:hover { background: var(--encre-2); color: #fff; }
+.lateral a.actif { background: var(--vert); color: #fff; font-weight: 500; }
+.lateral a .nb { margin-left: auto; background: var(--jaune); color: var(--encre); font-size: 11px; font-weight: 700; border-radius: 99px; padding: 0 7px; }
+.lateral a .neuf { margin-left: auto; font-size: 10px; font-weight: 700; color: var(--jaune); }
+.ico { width: 18px; height: 18px; flex-shrink: 0; opacity: .85; }
+
+/* Haut de page */
+.haut { display: flex; align-items: center; gap: 16px; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--trait); position: sticky; top: 0; z-index: 2; }
+.recherche { flex: 1; max-width: 520px; display: flex; align-items: center; gap: 8px; background: var(--fond); border-radius: 99px; padding: 8px 16px; color: var(--texte-2); }
+.recherche kbd { margin-left: auto; font: 12px 'Fira Sans'; border: 1px solid var(--trait); border-radius: 4px; padding: 0 5px; background: #fff; }
+.voir { margin-left: auto; color: var(--vert); font-weight: 500; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--vert-pale); color: var(--vert-fonce); display: grid; place-items: center; font-weight: 700; }
+
+main { padding: 28px 32px 60px; }
+.ecran { display: none; }
+.ecran.visible { display: block; }
+.ariane { font-size: 13px; color: var(--texte-2); }
+h1 { font-size: 28px; color: var(--vert); margin: 4px 0 4px; }
+.sous { color: var(--texte-2); margin: 0 0 22px; }
+.entete { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.entete .actions { margin-left: auto; display: flex; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 99px; border: 2px solid var(--vert); background: var(--vert); color: #fff; font: 500 14px 'Fira Sans'; cursor: pointer; }
+.btn--contour { background: #fff; color: var(--vert); }
+.btn--petit { padding: 5px 12px; font-size: 13px; }
+
+.carte { background: #fff; border-radius: var(--r); box-shadow: var(--o); padding: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.kpi b { display: block; font-size: 30px; color: var(--encre); line-height: 1.1; }
+.kpi span { color: var(--texte-2); font-size: 13px; }
+.kpi .tendance { color: var(--vert); font-size: 12px; font-weight: 500; }
+.kpi--alerte b { color: var(--rouge); }
+.deux { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--encre); margin: 0 0 12px; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--trait); font-size: 14px; }
+.liste li:first-child { border-top: 0; }
+.liste .quand { margin-left: auto; color: var(--texte-2); font-size: 12px; white-space: nowrap; }
+.pastille { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.p-vert { background: var(--vert-pale); color: var(--vert-fonce); } .p-jaune { background: #fff6cc; color: #7a5c00; } .p-bleu { background: #e2ebf1; color: var(--encre); }
+.raccourcis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.raccourcis a { border: 1px solid var(--trait); border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 500; }
+.raccourcis a:hover { border-color: var(--vert); color: var(--vert); }
+.raccourcis small { display: block; color: var(--texte-2); font-weight: 400; }
+
+/* Textes des pages */
+.onglets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.onglets span { padding: 6px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--trait); font-size: 13px; }
+.onglets span.actif { background: var(--encre); color: #fff; border-color: var(--encre); }
+.bloc { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+.section-texte { border: 1px solid var(--trait); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.section-texte header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 700; color: var(--encre); }
+.section-texte header .etat { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--vert); }
+label { display: block; font-size: 12px; font-weight: 500; color: var(--texte-2); margin: 8px 0 4px; }
+input, textarea { width: 100%; border: 1px solid var(--trait); border-radius: 8px; padding: 8px 10px; font: 14px 'Fira Sans'; color: var(--texte); }
+input:focus, textarea:focus { outline: 2px solid var(--vert); border-color: transparent; }
+.chiffres { display: grid; grid-template-columns: 90px 1fr 70px; gap: 8px; align-items: center; }
+.apercu { position: sticky; top: 90px; }
+.apercu .site { border-radius: 10px; overflow: hidden; border: 1px solid var(--trait); }
+.apercu .site .bandeau { background: var(--encre); color: #fff; padding: 22px 18px; }
+.apercu .site .sur { font-size: 10px; letter-spacing: .14em; font-weight: 700; color: #6fd18f; text-transform: uppercase; }
+.apercu .site .t { font-size: 20px; font-weight: 700; text-transform: uppercase; margin: 4px 0; }
+.apercu .site .corps { padding: 16px 18px; background: #fff; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.apercu .site .corps b { display: block; color: var(--vert); font-size: 20px; }
+.apercu .site .corps span { font-size: 11px; color: var(--texte-2); }
+.note { font-size: 12px; color: var(--texte-2); margin-top: 8px; }
+
+/* Historique */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; color: var(--texte-2); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--trait); }
+td { padding: 10px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 500; }
+.b-modif { background: #e2ebf1; color: var(--encre); } .b-ajout { background: var(--vert-pale); color: var(--vert-fonce); } .b-suppr { background: #fde4dd; color: #a8290b; }
+.diff del { background: #fde4dd; color: #a8290b; text-decoration: line-through; padding: 0 3px; border-radius: 3px; }
+.diff ins { background: var(--vert-pale); color: var(--vert-fonce); text-decoration: none; padding: 0 3px; border-radius: 3px; }
+.filtres { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.filtres span { border: 1px solid var(--trait); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+@media (max-width: 1000px) { .app { grid-template-columns: 1fr; } .lateral { position: static; height: auto; } .kpis, .deux, .bloc { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="i-maison" viewBox="0 0 24 24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+    <symbol id="i-texte" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4v3h5.5v12h3V7H19V4z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9z"/></symbol>
+    <symbol id="i-boite" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></symbol>
+    <symbol id="i-reglage" viewBox="0 0 24 24"><path fill="currentColor" d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></symbol>
+    <symbol id="i-horloge" viewBox="0 0 24 24"><path fill="currentColor" d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2 4.9l-1.4 1.4A9 9 0 1 0 13 3m-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2M8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z"/></symbol>
+    <symbol id="i-gens" viewBox="0 0 24 24"><path fill="currentColor" d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6m0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13m8 0h-1c1.2.8 2 2 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5"/></symbol>
+</svg>
+
+<div class="app">
+    <nav class="lateral" aria-label="Menu du back-office">
+        <div class="logo"><span>MO</span>Back-office Groupe MO</div>
+        <a href="#accueil" class="actif"><svg class="ico"><use href="#i-maison"/></svg>Tableau de bord</a>
+
+        <div class="groupe">Contenus</div>
+        <a href="#accueil"><svg class="ico"><use href="#i-maison"/></svg>Accueil du site</a>
+        <a href="#textes"><svg class="ico"><use href="#i-texte"/></svg>Textes des pages<span class="neuf">NOUVEAU</span></a>
+        <a href="#accueil"><svg class="ico"><use href="#i-doc"/></svg>Actualités</a>
+        <a href="#accueil"><svg class="ico"><use href="#i-doc"/></svg>Activités, piliers, bandeaux</a>
+
+        <div class="groupe">Catalogue et agences</div>
+        <a href="#accueil"><svg class="ico"><use href="#i-doc"/></svg>Marques et produits</a>
+        <a href="#accueil"><svg class="ico"><use href="#i-maison"/></svg>Agences et chantiers</a>
+        <a href="#accueil"><svg class="ico"><use href="#i-image"/></svg>Médiathèque</a>
+
+        <div class="groupe">Recrutement</div>
+        <a href="#accueil"><svg class="ico"><use href="#i-gens"/></svg>Offres, équipes</a>
+
+        <div class="groupe">Messages</div>
+        <a href="#accueil"><svg class="ico"><use href="#i-boite"/></svg>Messages reçus<span class="nb">12</span></a>
+
+        <div class="groupe">Site</div>
+        <a href="#accueil"><svg class="ico"><use href="#i-doc"/></svg>Pages légales<span class="neuf">NOUVEAU</span></a>
+        <a href="#accueil"><svg class="ico"><use href="#i-reglage"/></svg>Référencement, redirections<span class="neuf">NOUVEAU</span></a>
+        <a href="#accueil"><svg class="ico"><use href="#i-boite"/></svg>Formulaires et destinataires<span class="neuf">NOUVEAU</span></a>
+        <a href="#accueil"><svg class="ico"><use href="#i-reglage"/></svg>Menu, pied de page, charte</a>
+
+        <div class="groupe">Comptes</div>
+        <a href="#accueil"><svg class="ico"><use href="#i-gens"/></svg>Utilisateurs</a>
+        <a href="#historique"><svg class="ico"><use href="#i-horloge"/></svg>Historique<span class="neuf">NOUVEAU</span></a>
+    </nav>
+
+    <div>
+        <header class="haut">
+            <div class="recherche">Rechercher un article, une marque, un message… <kbd>Ctrl K</kbd></div>
+            <a class="voir" href="#accueil">Voir le site ↗</a>
+            <div class="avatar" title="Admin">AD</div>
+        </header>
+
+        <main>
+            <!-- ========== Textes des pages ========== -->
+            <section class="ecran" id="ecran-textes">
+                <div class="ariane">Contenus / Textes des pages</div>
+                <div class="entete">
+                    <div><h1>Textes des pages</h1><p class="sous">Titres, sur-titres et chapeaux de chaque section du site. Un champ vide reprend le texte d'origine.</p></div>
+                    <div class="actions"><span class="btn btn--contour">Annuler</span><span class="btn">Enregistrer et mettre en ligne</span></div>
+                </div>
+                <div class="onglets"><span class="actif">Accueil</span><span>Le groupe</span><span>Agences</span><span>Catalogue</span><span>Recrutement</span><span>Contact</span><span>Pied de page</span></div>
+                <div class="bloc">
+                    <div class="carte">
+                        <div class="section-texte">
+                            <header>Chiffres clés <span class="etat">● En ligne</span></header>
+                            <label>Sur-titre</label><input value="Nos chiffres clés">
+                            <label>Titre</label><input value="Une maison de bâtisseurs, à taille humaine">
+                            <label>Chiffres (valeur, libellé, « + » devant)</label>
+                            <div class="chiffres"><input value="25"><input value="équipiers à votre écoute"><input value="non"></div>
+                            <div class="chiffres" style="margin-top:6px"><input value="30000"><input value="cafés partagés avec nos clients"><input value="oui"></div>
+                            <div class="chiffres" style="margin-top:6px"><input value="18000"><input value="références en magasin"><input value="oui"></div>
+                            <p class="note">Le nombre d'agences est calculé : il suit la liste des agences.</p>
+                        </div>
+                        <div class="section-texte">
+                            <header>Nos services <span class="etat">● En ligne</span></header>
+                            <label>Sur-titre</label><input value="Nos services">
+                            <label>Titre</label><input value="Tout ce qu'il faut pour que le chantier avance">
+                        </div>
+                        <div class="section-texte">
+                            <header>Nos valeurs <span class="etat">● En ligne</span></header>
+                            <label>Sur-titre</label><input value="Nos valeurs">
+                            <label>Titre</label><input value="La conciergerie dont rêvent les bâtisseurs">
+                            <label>Chapeau</label><textarea rows="2">Un seul interlocuteur pour l'outillage, le matériel et le service après-vente.</textarea>
+                        </div>
+                    </div>
+                    <aside class="apercu">
+                        <h2>Aperçu</h2>
+                        <div class="site">
+                            <div class="bandeau"><div class="sur">Nos chiffres clés</div><div class="t">Une maison de bâtisseurs, à taille humaine</div></div>
+                            <div class="corps"><div><b>25</b><span>équipiers à votre écoute</span></div><div><b>+30 000</b><span>cafés partagés</span></div><div><b>+18 000</b><span>références</span></div></div>
+                        </div>
+                        <p class="note">Chaque enregistrement est gardé dans l'historique : on peut revenir à la version précédente.</p>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ========== Historique ========== -->
+            <section class="ecran" id="ecran-historique">
+                <div class="ariane">Comptes / Historique</div>
+                <div class="entete">
+                    <div><h1>Historique des modifications</h1><p class="sous">Qui a modifié quoi, et quand. Toute modification peut être annulée pendant 12 mois.</p></div>
+                </div>
+                <div class="filtres"><span>Tous les utilisateurs ▾</span><span>Tous les modules ▾</span><span>30 derniers jours ▾</span></div>
+                <div class="carte">
+                    <table>
+                        <tr><th>Quand</th><th>Qui</th><th>Quoi</th><th>Modification</th><th></th></tr>
+                        <tr><td>Aujourd'hui 10:42</td><td>Camille (éditrice)</td><td><span class="badge b-modif">Modifié</span><br>Texte · Accueil · Chiffres clés</td>
+                            <td class="diff">« <del>25</del> <ins>27</ins> équipiers à votre écoute »</td><td><span class="btn btn--contour btn--petit">Restaurer</span></td></tr>
+                        <tr><td>Aujourd'hui 09:15</td><td>Léa (RH)</td><td><span class="badge b-ajout">Ajouté</span><br>Offre d'emploi · Vendeur comptoir H/F</td>
+                            <td>Mise en ligne, agence de Chambéry</td><td><span class="btn btn--contour btn--petit">Voir</span></td></tr>
+                        <tr><td>Hier 17:03</td><td>Camille (éditrice)</td><td><span class="badge b-suppr">Supprimé</span><br>Actualité · Salon Batimat 2025</td>
+                            <td>Placée dans la corbeille</td><td><span class="btn btn--contour btn--petit">Restaurer</span></td></tr>
+                        <tr><td>Hier 11:20</td><td>Admin</td><td><span class="badge b-modif">Modifié</span><br>Destinataires · SAV Grenoble</td>
+                            <td class="diff"><del>sav@…</del> <ins>sav-grenoble@…</ins> · email envoyé au super admin</td><td><span class="btn btn--contour btn--petit">Restaurer</span></td></tr>
+                        <tr><td>27 nov. 14:48</td><td>Admin</td><td><span class="badge b-modif">Modifié</span><br>Marque · Makita (adresse)</td>
+                            <td class="diff">/nos-marques/<del>makita-1</del><ins>makita</ins> · redirection 301 créée</td><td><span class="btn btn--contour btn--petit">Restaurer</span></td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========== Tableau de bord (écran par défaut) ========== -->
+            <section class="ecran" id="ecran-accueil">
+                <div class="ariane">Tableau de bord</div>
+                <div class="entete"><div><h1>Bonjour</h1><p class="sous">Voici ce qui s'est passé sur le site cette semaine.</p></div></div>
+                <div class="kpis">
+                    <div class="carte kpi"><b>12</b><span>messages reçus en 7 jours</span><div class="tendance">dont 3 candidatures</div></div>
+                    <div class="carte kpi"><b>4</b><span>offres d'emploi en ligne</span><div class="tendance">1 expire dans 5 jours</div></div>
+                    <div class="carte kpi kpi--alerte"><b>7</b><span>contenus hors ligne</span><div class="tendance" style="color:var(--rouge)">brouillons à publier ?</div></div>
+                    <div class="carte kpi"><b>1 284</b><span>visites en 7 jours (Matomo)</span><div class="tendance">+8 % sur la semaine</div></div>
+                </div>
+                <div class="deux">
+                    <div class="carte">
+                        <h2>Dernières modifications</h2>
+                        <ul class="liste">
+                            <li><span class="pastille p-vert">CA</span>Camille a modifié les chiffres clés de l'accueil<span class="quand">il y a 2 h</span></li>
+                            <li><span class="pastille p-jaune">LÉ</span>Léa a mis en ligne « Vendeur comptoir H/F »<span class="quand">il y a 3 h</span></li>
+                            <li><span class="pastille p-vert">CA</span>Camille a supprimé « Salon Batimat 2025 »<span class="quand">hier</span></li>
+                            <li><span class="pastille p-bleu">AD</span>Admin a changé le destinataire SAV Grenoble<span class="quand">hier</span></li>
+                        </ul>
+                        <p class="note"><a href="#historique" style="color:var(--vert);font-weight:500">Tout l'historique →</a></p>
+                    </div>
+                    <div class="carte">
+                        <h2>Raccourcis</h2>
+                        <div class="raccourcis">
+                            <a href="#accueil">+ Nouvelle actualité<small>Contenus</small></a>
+                            <a href="#accueil">+ Nouvelle offre<small>Recrutement</small></a>
+                            <a href="#accueil">+ Ajouter des images<small>Médiathèque</small></a>
+                            <a href="#textes">Modifier un texte<small>Textes des pages</small></a>
+                            <a href="#accueil">Lire les messages<small>12 non lus</small></a>
+                            <a href="#accueil">Horaires d'une agence<small>Agences</small></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script>
+    // Navigation de la maquette : un écran par ancre (#accueil, #textes, #historique), sans saut de défilement.
+    const afficher = () => {
+        const id = ['accueil', 'textes', 'historique'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'accueil'
+        document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('visible', e.id === 'ecran-' + id))
+        document.querySelectorAll('.lateral a').forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + id && a === document.querySelector(`.lateral a[href="#${id}"]`)))
+        scrollTo(0, 0)
+    }
+    addEventListener('hashchange', afficher)
+    afficher()
+</script>
+</body>
+</html>

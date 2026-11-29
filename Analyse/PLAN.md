@@ -53,3 +53,4 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **S4** *(durée à décider)* Purge RGPD des messages archivés.
 - [ ] **S10** Limite de connexion par email seul, TOTP pour les admins, session chiffrée.
 - [ ] **S11** Supprimer `routes/admin-bo.php`, parenthèses du filtre « Objet ».
+- [ ] **Refonte du back-office** *(demandée le 2026-11-29, branche `Refonte-BO`)* : « tout faire depuis le BO ». Proposition [REFONTE-BO.md](REFONTE-BO.md) + maquette `maquette-bo/`, 10 lots B0 à B9 (≈ 6 j). **En attente** : validation de la proposition et des 4 décisions (§5).
