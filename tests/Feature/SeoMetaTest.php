@@ -22,7 +22,7 @@ class SeoMetaTest extends TestCase
         parent::setUp();
         $this->actingAs((new User())->forceFill(['id' => 1, 'role' => 'superAdmin'])); // site privé hors production
         config(['app.name' => 'Groupe MO']);
-        // B5 : les redirections importées envoient /nos-produits vers la boutique ; ici on teste les balises des fiches
+        // B5 : certaines fiches produit importées redirigent vers la boutique ; ici on teste les balises des fiches
         \App\Models\Redirection::query()->delete();
     }
 

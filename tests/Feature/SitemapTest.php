@@ -31,7 +31,9 @@ class SitemapTest extends TestCase
         Picture::forceCreate($on + ['name' => 'p', 'image' => 'p.png', 'path' => '/images/import/agencies/p.png']);
         Picture::forceCreate($on + ['name' => 'p bis', 'image' => 'p.png', 'path' => '/images/import/agencies/p.png']); // même fichier
         Picture::forceCreate($off + ['name' => 'q', 'image' => 'q.png', 'path' => '/images/import/agencies/q.png']);
-        Picture::forceCreate($on + ['name' => 'r', 'image' => 'r.png', 'path' => '/images/import/products/r.png']); // page redirigée
+        Picture::forceCreate($on + ['name' => 'r', 'image' => 'r.png', 'path' => '/images/import/products/r.png']);
+        Product::forceCreate($on + ['name' => 'Gemme', 'brand' => 'Bosch', 'urlProduct' => 'gemme', 'description' => 'd', 'src' => '', 'alt' => 'a']);
+        \App\Models\Redirection::forceCreate(['source' => '/nos-produits/gemme', 'cible' => 'https://shop.groupe-mo.fr/gemme']);
         Product::forceCreate($on + ['name' => 'Gants', 'brand' => 'Bosch', 'urlProduct' => 'gants', 'description' => 'd', 'src' => '', 'alt' => 'a']);
         \App\Models\HeaderOnglet::forceCreate(['onglet' => 'Nos produits', 'route' => '/nos-produits', 'icon' => '']);
         \App\Models\HeaderOnglet::forceCreate(['onglet' => 'Agences', 'route' => '/agences', 'icon' => '']);
@@ -55,8 +57,10 @@ class SitemapTest extends TestCase
         $this->assertSame(['https://site.test/videos/film.mp4'], $urls['https://site.test/actualites/article']['videos']);
 
         $xmlText = $response->getContent();
-        // /nos-produits et ses fiches redirigent vers la boutique (.htaccess de prod) : ni la page, ni les fiches, ni leurs images
-        foreach (['brouillon', 'cachee', 'q.png', 'bo-groupe-mo', '/nos-produits', 'r.png'] as $absent) {
+        $this->assertSame(['https://site.test/images/import/products/r.png'], $urls['https://site.test/nos-produits']['images']);
+        $this->assertArrayHasKey('https://site.test/nos-produits/gants', $urls);
+        // une adresse qui redirige (Site → Redirections) n'est pas listée
+        foreach (['brouillon', 'cachee', 'q.png', 'bo-groupe-mo', 'gemme'] as $absent) {
             $this->assertStringNotContainsString($absent, $xmlText);
         }
         foreach (array_keys($urls) as $loc) {

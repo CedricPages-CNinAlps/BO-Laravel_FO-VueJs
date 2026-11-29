@@ -124,10 +124,11 @@ class RefonteBoTest extends TestCase
 
     public function test_les_redirections_reprennent_le_htaccess_et_fonctionnent_par_prefixe()
     {
-        $this->assertSame(241, Redirection::count());
+        $this->assertSame(240, Redirection::count());
         $this->en('editor'); // site privé hors production
 
-        $this->get('/nos-produits/un-produit-quelconque')->assertStatus(301)->assertRedirect('https://shop.groupe-mo.fr/2-tous-nos-produits/un-produit-quelconque');
+        $this->get('/nos-produits')->assertOk(); // le catalogue n'est plus envoyé vers la boutique
+        $this->get('/nos-produits/produit/jelt-graisse-bio+/x')->assertStatus(301)->assertRedirect('http://localhost/nos-produits/produit/jelt-graisse-bio-plus/x'); // par préfixe
         $this->get('/nos-produits/sika-sikaseal-145')->assertRedirect('https://shop.groupe-mo.fr/mortier/2158-sikaseal-145-gris-sac-de-25-kg-7612895112602.html');
         $this->get('/nos-marques/mandelli?x=1')->assertRedirect('http://localhost/nos-marques?x=1');
         $this->assertSame(1, Redirection::where('source', '/nos-marques/mandelli')->value('utilisations'));
