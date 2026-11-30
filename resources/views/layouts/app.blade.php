@@ -109,8 +109,9 @@
 </div>
 {{-- Nom de l'auteur des commentaires TinyMCE : lu par public/js/editor.js (#user), qui plante sans lui. --}}
 <p id="user" hidden>{{ Auth::user()->name }}</p>
-<script src="https://cdn.jsdelivr.net/npm/tinymce@7.3.0/tinymce.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tinymce@7.3.0/skins/ui/oxide/content.min.css">
+{{-- F2 : TinyMCE servi par le site (copié par vite.config.mjs depuis node_modules), plus par un CDN --}}
+<script src="{{ asset('build/vendor/tinymce/tinymce.min.js') }}"></script>
+<link rel="stylesheet" href="{{ asset('build/vendor/tinymce/skins/ui/oxide/content.min.css') }}">
 <script src="/js/editor.js"></script>
 </body>
 </html>

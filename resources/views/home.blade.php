@@ -57,12 +57,9 @@
 {{--    @if( config('app.name') !== 'Preprod Groupe MO')--}}
 {{--    <script type="text/javascript"--}}
 {{--            src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.19.0/tarteaucitron.js"></script>--}}
-    <script src="
-https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/tarteaucitron.min.js
-"></script>
-    <link href="
-https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.19.0/css/tarteaucitron.min.css
-" rel="stylesheet">
+    {{-- F2 : tarteaucitron servi par le site (copié par vite.config.mjs depuis node_modules), plus par un CDN --}}
+    <script src="{{ asset('build/vendor/tarteaucitron/tarteaucitron.min.js') }}"></script>
+    <link href="{{ asset('build/vendor/tarteaucitron/css/tarteaucitron.min.css') }}" rel="stylesheet">
     <script type="text/javascript">
         tarteaucitron.init({
             "privacyUrl": "/conditions-generales-utilisation", /* Privacy policy url */

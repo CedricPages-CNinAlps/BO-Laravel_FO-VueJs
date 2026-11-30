@@ -6,6 +6,9 @@ if (window.tinyMCE) {
     let toggleText = 0;
     let toggleImg = 0;
 
+    // F2 : TinyMCE auto-hébergé (licence GPL, comme la version du CDN) ; sans clé, il signale l'absence de licence.
+    tinymce.overrideDefaults({...tinymce.defaultOptions, license_key: 'gpl', promotion: false}); // promotion : bouton « Get all features »
+
     // let scriptLoader = new tinyMCE.dom.ScriptLoader();
     // scriptLoader.load('https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.9.6/tarteaucitron.js');
 

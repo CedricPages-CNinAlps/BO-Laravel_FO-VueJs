@@ -73,7 +73,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **C1** *(manuel, urgent)* Secrets exposés, puis dépôt privé ou historique purgé.
 - [ ] **Mise en préprod** : fusionner `Analyse-Refonte` dans `PREPRODUCTION` (77 commits, 9 migrations), déployer, recette complète.
 - [x] **F5** *(Refonte-Finitions ; + casse des vues sous Linux)* GitHub Action : tests, build, `yarn audit`, `composer audit` à chaque push.
-- [ ] **F2** TinyMCE et tarteaucitron servis par Vite (ou `integrity`), TinyMCE à jour.
+- [x] **F2** *(Refonte-Finitions ; TinyMCE 7.9.3)* TinyMCE et tarteaucitron servis par Vite (ou `integrity`), TinyMCE à jour.
 - [ ] **S8**, `LOG_LEVEL=warning`, Matomo *(manuel, décision)*.
 - [ ] **F4** Code mort (3 traits, `spatie/laravel-honeypot`, `welcome.blade.php`), PHPStan à 0.
 - [ ] **F3** Styles et scripts en ligne du BO retirés, CSP bloquante.

@@ -10,6 +10,7 @@
   </testsuites>
   <php>
     <server name="APP_ENV" value="testing"/>
+    <server name="APP_URL" value="http://localhost"/> <!-- F5 : les tests ne dépendent pas du .env (en CI, .env.example a :8888) -->
     <server name="BCRYPT_ROUNDS" value="4"/>
     <server name="CACHE_DRIVER" value="array"/>
     <server name="DB_CONNECTION" value="sqlite"/>
