@@ -1,0 +1,19 @@
+/*
+ * F7 : Vuetify 4 a retiré sa remise à zéro globale ; les listes et paragraphes saisis dans le BO (TinyMCE) reprenaient
+ * les marges du navigateur. On remet celle de Vuetify 3, telle que la propose le guide de migration, dans la couche
+ * de Vuetify : les règles de front.css (hors couche) restent prioritaires.
+ */
+@layer vuetify-core.reset {
+    * { padding: 0; margin: 0; }
+    a:active, a:hover { outline-width: 0; }
+    code, kbd, pre, samp { font-family: monospace; }
+    pre { font-size: 1em; }
+    small { font-size: 80%; }
+    sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.25em; }
+    sup { top: -0.5em; }
+    textarea { resize: vertical; }
+    button, input, select, textarea { background-color: transparent; border-style: none; }
+    select { -moz-appearance: none; -webkit-appearance: none; }
+    legend { display: table; max-width: 100%; white-space: normal; }
+}

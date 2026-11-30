@@ -79,8 +79,8 @@ Le code maison remplace deux paquets abandonnés : `App\Support\Form` (ex-`larav
 | Paquet | Version | Usage |
 |---|---|---|
 | `vue` | ^3.5 | site public |
-| `vuetify` | ^3.13 (+ `vite-plugin-vuetify`) | composants graphiques, importés à la demande |
-| `vue-router` | ^4 | pages du site public |
+| `vuetify` | ^4.3 (+ `vite-plugin-vuetify`) | composants graphiques, importés à la demande ; réglages dans `resources/css/vuetify-settings.scss` |
+| `vue-router` | ^5 | pages du site public |
 | `vuex` | ^4 | données partagées (listes chargées à la demande) |
 | `axios` | ^1.7 | requêtes `/data`, `/submit` (site public et BO) |
 | `dompurify` | ^3.2 | nettoyage du HTML des contenus avant affichage (directive `v-safe-html`) |
@@ -88,7 +88,6 @@ Le code maison remplace deux paquets abandonnés : `App\Support\Form` (ex-`larav
 | `vue-matomo` | ^4.2 | mesure d'audience du site public |
 | `@mdi/font` | ^6.9 | icônes Material Design |
 | `bootstrap` + `@popperjs/core` | ^5.3 / ^2.11 | BO : menus déroulants, menu replié, styles |
-| `tailwindcss` + `@tailwindcss/forms` | ^3.1 | BO : styles utilitaires (Breeze) |
 | `sass`, `postcss`, `autoprefixer` | | styles `<style lang="scss">` des composants, CSS du BO |
 | *dev* : `vite` ^8, `laravel-vite-plugin` ^3, `@vitejs/plugin-vue` ^6 | | compilation |
 
@@ -150,7 +149,7 @@ Le code maison remplace deux paquets abandonnés : `App\Support\Form` (ex-`larav
 
 ### Démarrage (`resources/js/front.js`)
 
-`createApp(Front)` + Vue Router 4 (historique HTML5) + store Vuex + Vuetify 3 + vue-matomo, monté sur `#app`. Utilitaires globaux : `$scrollToTop`, `$jump`, `$goTop`, directive `v-safe-html` (DOMPurify).
+`createApp(Front)` + Vue Router 5 (historique HTML5) + store Vuex + Vuetify 4 + vue-matomo, monté sur `#app`. Utilitaires globaux : `$scrollToTop`, `$jump`, `$goTop`, directive `v-safe-html` (DOMPurify).
 
 ### Pages (Vue Router)
 
@@ -182,7 +181,7 @@ Les composants de page assemblent des **sections** (`components/sections/`) fait
 ## 5. Back-office
 
 - **Accès** : `/login`, puis `/bo-groupe-mo/dashboard`. Comptes créés par un administrateur (module Utilisateurs) ; mot de passe de 8 caractères au moins.
-- **Interface** : Blade + layout `layouts/app.blade.php`, Bootstrap 5 (menus) et Tailwind 3 (Breeze), jQuery pour les scripts en ligne des vues, TinyMCE pour les contenus riches.
+- **Interface** : Blade + layout `layouts/app.blade.php`, Bootstrap 5 (menus, mise en page) ; l'ancienne sortie de Tailwind 3 (pages Breeze) est figée dans `resources/css/bo-tailwind-fige.css`, jQuery pour les scripts en ligne des vues, TinyMCE pour les contenus riches.
 - **Composants Blade communs** (`resources/views/components/bo/`) : `no-access`, `delete-form`, `image-preview`, `visibility-fields`, `visibility-icon`, `update-button`, `add-button`. Formulaires : `App\Support\Form` (`Form::open`, `Form::text`…).
 - **Modules** (un contrôleur et 5 à 7 vues chacun) : agences, activités, marques, produits, articles, contenus, jumbotrons, piliers, chantiers, équipes, employés, offres d'emploi, onglets du menu, pied de page (liens, logos, réseaux), page d'accueil et limites d'affichage, images, vidéos, services du formulaire de contact, archives des contacts, utilisateurs.
 - **Visibilité** : chaque élément est « en ligne » (`on`) ou « hors ligne » (`null`) ; seuls les éléments en ligne sortent dans `/data/*List` et le sitemap.

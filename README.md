@@ -4,8 +4,8 @@ Site public du Groupe MO (agences CMO Grenoble, DMO Chambéry, EMO Nord Isère) 
 
 | Partie | Technologie | Où |
 |---|---|---|
-| Site public | Vue 3 + Vuetify 3, compilé par Vite | `resources/js/front.js`, `resources/js/Front.vue`, `resources/js/components/` |
-| Back-office (BO) | Laravel 13 + Blade + Bootstrap 5 / Tailwind 3 | `/bo-groupe-mo`, `app/`, `resources/views/` |
+| Site public | Vue 3 + Vuetify 4, compilé par Vite | `resources/js/front.js`, `resources/js/Front.vue`, `resources/js/components/` |
+| Back-office (BO) | Laravel 13 + Blade + Bootstrap 5 | `/bo-groupe-mo`, `app/`, `resources/views/` |
 | Base de données | MySQL | `database/migrations/` |
 
 La stack complète (versions, architecture, données, sécurité, services externes) est décrite dans [documentation.md](documentation.md). Le dossier [`Analyse/`](Analyse/) contient l'audit du code, le plan de travail, le journal des modifications, la procédure de mise en ligne et les actions manuelles restantes.
@@ -184,7 +184,7 @@ resources/
   js/components/        pages Vue, sections/, subcomponents/
   js/stores/            Vuex : listes chargées à la demande (lazyList.js)
   js/backoffice.js      entrée JS du BO (Bootstrap 5, axios)
-  css/app.css           Tailwind + Bootstrap (BO)
+  css/app.css           Bootstrap + bo.css (BO) ; bo-tailwind-fige.css = ancienne sortie Tailwind, figée
   views/                Blade du BO ; components/bo/ (composants communs) ; home.blade.php (page du site Vue)
 public/
   build/                fichiers compilés par Vite (non versionné)

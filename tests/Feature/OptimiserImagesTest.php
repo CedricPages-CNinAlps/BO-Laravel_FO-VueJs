@@ -10,19 +10,21 @@ class OptimiserImagesTest extends TestCase
 {
     public function test_simulation_puis_recompression_avec_sauvegarde()
     {
+        if (PHP_OS_FAMILY === 'Windows') {
+            // l'antivirus du poste bloque ou interrompt PHP quand il écrit un .jpg dans public/ ; le test tourne sur GitHub (Linux)
+            $this->markTestSkipped("écriture d'images bloquée par l'antivirus Windows ; testé sur GitHub.");
+        }
         $dossier = public_path('images/import/test-f6');
         $chemin = "$dossier/lourde.jpg";
         File::ensureDirectoryExists($dossier);
-        $gd = imagecreatetruecolor(3600, 2400); // bruit : une photo très lourde, plus large que la limite (2400 px)
-        for ($y = 0; $y < 2400; $y += 8) {
-            for ($x = 0; $x < 3600; $x += 8) {
-                imagefilledrectangle($gd, $x, $y, $x + 7, $y + 7, mt_rand(0, 0xFFFFFF));
+        // bruit en carrés de 3 px, non alignés sur les blocs JPEG de 8 px : se comprime comme une vraie photo
+        $gd = imagecreatetruecolor(2600, 1000); // plus large que la limite (2400 px)
+        for ($y = 0; $y < 1000; $y += 3) {
+            for ($x = 0; $x < 2600; $x += 3) {
+                imagefilledrectangle($gd, $x, $y, $x + 2, $y + 2, mt_rand(0, 0xFFFFFF));
             }
         }
-        if (! @imagejpeg($gd, $chemin, 100)) {
-            File::deleteDirectory($dossier);
-            $this->markTestSkipped('écriture d\'un .jpg refusée sur ce poste (antivirus Windows) ; le test tourne sur GitHub.');
-        }
+        imagejpeg($gd, $chemin, 100);
         $avant = filesize($chemin);
         $seuil = (int) floor($avant / 1024) - 1; // seule cette image dépasse le seuil
 
@@ -34,7 +36,7 @@ class OptimiserImagesTest extends TestCase
             $this->artisan('images:optimiser', ['--seuil' => $seuil, '--appliquer' => true])->assertSuccessful();
             clearstatcache();
             $this->assertLessThan($avant * 0.9, filesize($chemin));
-            $this->assertSame([2400, 1600, 'image/jpeg'], [getimagesize($chemin)[0], getimagesize($chemin)[1], getimagesize($chemin)['mime']]);
+            $this->assertSame([2400, 923, 'image/jpeg'], [getimagesize($chemin)[0], getimagesize($chemin)[1], getimagesize($chemin)['mime']]);
             $sauvegardes = glob(storage_path('app/images-originales/*/test-f6/lourde.jpg'));
             $this->assertCount(1, $sauvegardes);
             $this->assertSame($avant, filesize($sauvegardes[0]));

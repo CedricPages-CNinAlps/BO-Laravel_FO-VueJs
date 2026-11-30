@@ -3,6 +3,7 @@ import {createRouter, createWebHistory} from 'vue-router'
 import {createVuetify} from 'vuetify'
 import {aliases, mdi} from 'vuetify/iconsets/mdi-svg'
 import 'vuetify/styles'
+import '../css/vuetify-reset-v3.css' // F7 : remise à zéro de Vuetify 3
 import '@fontsource-variable/plus-jakarta-sans/wght.css'
 import 'leaflet/dist/leaflet.css'
 import '../css/front.css'
@@ -109,6 +110,8 @@ const vuetify = createVuetify({
         },
     },
     icons: {defaultSet: 'mdi', aliases, sets: {mdi}},
+    // F7 : points de rupture de Vuetify 3, gardés (voir resources/css/vuetify-settings.scss)
+    display: {thresholds: {md: 960, lg: 1280, xl: 1920, xxl: 2560}},
     defaults: {
         VTextField: champ, VTextarea: champ, VAutocomplete: champ, VSelect: champ,
         VCheckbox: {color: 'primary', density: 'comfortable'},

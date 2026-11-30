@@ -1,7 +1,6 @@
-// Plugins PostCSS de resources/css/app.css (déclarés avant dans webpack.mix.js).
+// Plugins PostCSS (Vite). Tailwind retiré en F7 : il ne reste que les préfixes navigateurs.
 module.exports = {
     plugins: {
-        tailwindcss: {},
         autoprefixer: {},
     },
 }

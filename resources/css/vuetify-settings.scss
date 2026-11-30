@@ -1,7 +1,10 @@
 // F6 : le site n'utilise ni les classes utilitaires de Vuetify (d-flex, mt-3…, mises en page dans front.css)
 // ni la palette Material (bg-green-darken-2…) : ses couleurs passent par les variables de la charte.
 // Seuls restent le socle et les styles des composants réellement importés.
+// F7 : Vuetify 4 a réduit ses points de rupture (md 960 → 840 px…) ; on garde ceux de la v3 pour que les grilles des
+// formulaires (v-col md="…") se replient aux mêmes largeurs qu'avant. Même réglage côté JS (display.thresholds, front.js).
 @use 'vuetify/settings' with (
     $utilities: false,
     $color-pack: false,
+    $grid-breakpoints: ('xs': 0, 'sm': 600px, 'md': 960px, 'lg': 1280px, 'xl': 1920px, 'xxl': 2560px),
 );

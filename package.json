@@ -8,7 +8,6 @@
         "@fontsource-variable/plus-jakarta-sans": "5.3.0",
         "@mdi/js": "7.4.47",
         "@popperjs/core": "^2.11.8",
-        "@tailwindcss/forms": "^0.5.7",
         "@vue-leaflet/vue-leaflet": "^0.10",
         "autoprefixer": "^10.4.20",
         "axios": "^1.7.5",
@@ -19,13 +18,12 @@
         "postcss": "^8.4.38",
         "qrcode": "^1.5.4",
         "sass": "^1.77.8",
-        "tailwindcss": "^3.1.5",
         "tarteaucitronjs": "1.38.0",
         "tinymce": "8.11.0",
         "vue": "^3.5",
         "vue-matomo": "^4.2.0",
-        "vue-router": "^4",
-        "vuetify": "^3.13",
+        "vue-router": "^5.6.0",
+        "vuetify": "^4.3.5",
         "vuex": "^4"
     },
     "devDependencies": {

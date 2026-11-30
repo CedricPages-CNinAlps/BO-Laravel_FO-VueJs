@@ -1,10 +1,8 @@
-/* Back-office (et pages de connexion) : Tailwind + Bootstrap, habillés par les jetons du site (Refonte-Design, L6). */
+/* Back-office (et pages de connexion) : Bootstrap (et la sortie figée de Tailwind), habillés par les jetons du site (Refonte-Design, L6). */
 @import './tokens.css';
 @import '@fontsource-variable/plus-jakarta-sans/wght.css';
 
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@import './bo-tailwind-fige.css'; /* F7 : Tailwind retiré, sa sortie est figée dans ce fichier */
 
 @import 'bootstrap/dist/css/bootstrap.css';
 @import './bo.css';
