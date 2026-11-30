@@ -56,14 +56,14 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **Refonte du back-office** *(demandée le 2026-11-29, branche `Refonte-BO`, commit `f5f807f`)* : « tout faire depuis le BO ». Proposition [REFONTE-BO.md](REFONTE-BO.md) + maquette `maquette-bo/`, 10 lots B0 à B9. 2FA facultative par QR code ; `/nos-produits` n'est plus redirigé vers la boutique (`7bcdc52`).
 
 ## Phase 4 : Référencement, moteurs génératifs et microdonnées (quatrième audit, analyse.md §8)
-- [ ] **R1** `robots.txt` servi par Laravel selon l'environnement (chemins relatifs, bon domaine du sitemap) ; `X-Robots-Tag: noindex` en préprod.
-- [ ] **R2** Vrai 404 pour les adresses inconnues.
-- [ ] **R10** Retirer les microdonnées fausses des composants Vue.
-- [ ] **R11** JSON-LD écrit par Laravel : Organization, WebSite, BreadcrumbList, Article, Product, Brand, JobPosting.
-- [ ] **R12** Une fiche `LocalBusiness` par agence (adresse, GPS, téléphone, horaires).
-- [ ] **R6** Contenu texte de chaque page écrit dans le HTML servi, lisible par les robots des IA.
-- [ ] **R3** Écran « Contrôle SEO » dans le BO, aperçu Google dans les fiches article, produit et marque.
-- [ ] **R7** *(décision à prendre)* Règles pour les robots des IA (recherche autorisée ; entraînement à trancher).
-- [ ] **R8** `/llms.txt` généré depuis la base.
-- [ ] **R4** Nettoyage des balises : `keywords`, `og:type` des articles, image de partage par défaut, `theme-color`, favicon à confirmer.
+- [x] **R1** *(Refonte-SEO)* `robots.txt` servi par Laravel selon l'environnement (chemins relatifs, bon domaine du sitemap) ; `X-Robots-Tag: noindex` en préprod.
+- [x] **R2** *(Refonte-SEO)* Vrai 404 pour les adresses inconnues.
+- [x] **R10** *(Refonte-SEO)* Retirer les microdonnées fausses des composants Vue.
+- [x] **R11** *(Refonte-SEO)* JSON-LD écrit par Laravel : Organization, WebSite, BreadcrumbList, Article, Product, Brand, JobPosting.
+- [x] **R12** *(Refonte-SEO)* Une fiche `LocalBusiness` par agence (adresse, GPS, téléphone, horaires).
+- [x] **R6** *(Refonte-SEO)* Contenu texte de chaque page écrit dans le HTML servi, lisible par les robots des IA.
+- [ ] **R3** *(Refonte-SEO : écran et compteur faits ; reste l'aperçu dans les fiches)* Écran « Contrôle SEO » dans le BO, aperçu Google dans les fiches article, produit et marque.
+- [x] **R7** *(Refonte-SEO ; autorisés par défaut, `ROBOTS_IA_ENTRAINEMENT_BLOQUES=true` pour bloquer l'entraînement)* Règles pour les robots des IA (recherche autorisée ; entraînement à trancher).
+- [x] **R8** *(Refonte-SEO)* `/llms.txt` généré depuis la base.
+- [ ] **R4** *(Refonte-SEO : fait sauf le favicon, à confirmer)* Nettoyage des balises : `keywords`, `og:type` des articles, image de partage par défaut, `theme-color`, favicon à confirmer.
 - [ ] **R5, R9, R13** *(manuel)* Search Console et Bing, adresse unique en 301, informations des agences identiques partout, validation des résultats enrichis.

@@ -1,9 +1,9 @@
 <template>
-    <article class="carte carte--survol equipier" v-incline itemprop="employee" itemscope itemtype="https://schema.org/Person">
-        <div class="carte__media"><img :src="employee.img" :alt="employee.alt || ''" loading="lazy" itemprop="image"></div>
+    <article class="carte carte--survol equipier" v-incline>
+        <div class="carte__media"><img :src="employee.img" :alt="employee.alt || ''" loading="lazy"></div>
         <div class="carte__corps">
-            <h3 itemprop="name">{{ employee.first_name }} {{ employee.last_name }}</h3>
-            <p itemprop="jobTitle">{{ employee.function }}</p>
+            <h3>{{ employee.first_name }} {{ employee.last_name }}</h3>
+            <p>{{ employee.function }}</p>
             <span v-if="equipe" class="badge">{{ equipe }}</span>
         </div>
     </article>

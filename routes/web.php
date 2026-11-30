@@ -442,6 +442,7 @@ Route::prefix('bo-groupe-mo')
         /* Référencement des pages fixes (Refonte-BO, B4) */
         Route::get('seo', [SeoController::class, 'edit'])->name('seo-edit');
         Route::put('seo', [SeoController::class, 'update'])->name('seo-update');
+        Route::get('seo/controle', [SeoController::class, 'controle'])->name('seo-controle'); // R3
 
         /* Pages légales (Refonte-BO, B3) */
         Route::get('legales/manage', [PageLegaleController::class, 'index'])->name('legales-manage');
@@ -483,6 +484,9 @@ Route::prefix('bo-groupe-mo')
 */
 //Route::post('/submit', [ContactController::class, 'submit']);
 
+// R1 : robots.txt hors du site privé, pour que la préprod réponde « Disallow: / » aux robots au lieu d'une connexion
+Route::get('robots.txt', [\App\Http\Controllers\ReferencementController::class, 'robots']);
+
 // D5 : un seul fichier de routes pour tous les environnements (avant : webProd.php / webPreprod.php copiés par script).
 // Le site public n'est fermé que si config('groupemo.site_prive') : preprod et local, jamais en production.
 Route::prefix('/')
@@ -517,6 +521,7 @@ Route::prefix('/')
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::get('sitemap.xml', [SitemapsController::class, 'index']);
+        Route::get('llms.txt', [\App\Http\Controllers\ReferencementController::class, 'llms']); // R8
 
         /* ROUTE POUR L'ENVOI DE MAIL DEPUIS LE FRONT */
         Route::post('submit', [ContactController::class, 'submit'])

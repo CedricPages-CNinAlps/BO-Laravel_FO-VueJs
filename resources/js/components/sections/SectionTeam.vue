@@ -1,6 +1,6 @@
 <template>
     <!-- Équipe : onglets par équipe (saisies dans le BO) et cartes des équipiers qui se réordonnent en glissant -->
-    <section v-if="equipes.length" class="section section--fond" itemscope itemtype="https://schema.org/Organization">
+    <section v-if="equipes.length" class="section section--fond">
         <div class="conteneur">
             <SectionSubTitle :Title="$texte('groupe.equipe.titre')" :sur-titre="$texte('groupe.equipe.sur')"/>
             <div class="onglets" role="tablist" aria-label="Filtrer l'équipe" v-revele>

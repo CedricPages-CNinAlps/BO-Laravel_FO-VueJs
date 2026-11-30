@@ -47,7 +47,8 @@ class SeoMetaTest extends TestCase
         $this->get('/nos-marques/bosch/singer-gants')->assertSee('<title>Groupe MO - Gants de la marque Singer</title>', false);
         $this->get('/nos-marques/bosch')->assertSee('<title>Groupe MO - Marque Bosch</title>', false)
             ->assertSee('content="Outillage"', false)
-            ->assertDontSee('og:image', false);
+            ->assertDontSee('content="http://localhost/images/import/brands/b.svg">', false) // les réseaux n'affichent pas les SVG : logo du groupe à la place (R4)
+            ->assertSee('<meta property="og:image" content="http://localhost/assets/logos/Groupe_MO.png">', false);
     }
 
     public function test_pages_fixes_element_hors_ligne_et_preprod()

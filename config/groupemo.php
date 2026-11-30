@@ -27,6 +27,10 @@ return [
     // pour qu'une preprod mal configurée ne s'ouvre pas aux moteurs de recherche. SITE_PRIVE force l'un ou l'autre.
     'site_prive' => (bool) env('SITE_PRIVE', env('APP_ENV') !== 'production'),
 
+    // R7 : true ajoute « Disallow: / » pour les robots d'entraînement des IA (GPTBot, ClaudeBot, Google-Extended…) ;
+    // les robots de recherche (OAI-SearchBot, Claude-SearchBot, PerplexityBot) et Google Search ne sont pas concernés.
+    'robots_ia_entrainement_bloques' => (bool) env('ROBOTS_IA_ENTRAINEMENT_BLOQUES', false),
+
     // C5 : lus ici et non par env() dans le code, sinon ils valent null dès que la prod lance config:cache.
     'agences' => [
         'groupe'     => env('VAR_GLOB_GROUPE'),

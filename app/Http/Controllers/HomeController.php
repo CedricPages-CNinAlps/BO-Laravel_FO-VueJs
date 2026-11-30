@@ -2,57 +2,41 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Brand;
-use App\Models\Post;
-use App\Models\Product;
-use App\Support\Seo;
+use App\Support\DonneesStructurees;
+use App\Support\PagePublique;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 /**
  * Sert la page unique du site Vue. P3 : le titre, la description et les balises og:* sont ceux de l'URL demandée
  * (article, produit, marque, page fixe), pour les aperçus de lien et les moteurs qui n'exécutent pas le JavaScript.
+ * Phase 4 : adresse inconnue = vrai 404 (R2) ; données structurées (R11, R12) ; texte de la page dans le HTML (R6).
  */
 class HomeController extends Controller
 {
-    // Refonte-BO (B4) : titres et descriptions des pages fixes dans config/seo.php, modifiables dans le BO (App\Support\Seo).
     public function __invoke(Request $request)
     {
-        return view('home', ['meta' => $this->meta(trim($request->path(), '/'))]);
+        $page = PagePublique::trouver($request->path());
+        if (! $page) {
+            // le site Vue affiche toujours l'accueil ; le statut et noindex disent aux moteurs que l'adresse n'existe pas
+            return response()->view('home', ['meta' => ['noindex' => true] + $this->meta(PagePublique::trouver('')), 'page' => null], 404);
+        }
+
+        return view('home', ['meta' => $this->meta($page), 'page' => $page, 'donnees' => DonneesStructurees::pour($page)]);
     }
 
-    private function meta(string $path): array
+    private function meta(PagePublique $page): array
     {
-        [$section, $slug, $sub] = array_pad(explode('/', $path, 3), 3, null);
-
-        // [titre, description (HTML accepté), image]
-        [$title, $description, $image] = match (true) {
-            $section === 'actualites' && $slug !== null => $this->item(Post::visible()->firstWhere('urlSEO', $slug),
-                fn (Post $p) => [$p->name, $p->abstract ?: $p->content, $p->img]),
-            $section === 'nos-produits' && $slug !== null, $section === 'nos-marques' && $sub !== null => $this->item(Product::visible()->firstWhere('urlProduct', $sub ?? $slug),
-                fn (Product $p) => ["{$p->name} de la marque {$p->brand}", $p->description, $p->src]),
-            $section === 'nos-marques' && $slug !== null => $this->item(Brand::visible()->firstWhere('urlBrand', $slug),
-                fn (Brand $b) => ["Marque {$b->name}", $b->description, $b->src]),
-            default => [Seo::pages()[$path]['titre'] ?? Seo::pages()['']['titre'], null, null],
-        };
-
-        // balises de bloc → espace, sinon deux paragraphes se collent (« protectionOEKO-TEX »)
-        $text = strip_tags(preg_replace('#<(/?(p|div|li|ul|ol|h[1-6]|tr|td|th|table)\b[^>]*|br\s*/?)>#i', ' ', (string) $description));
-        $description = Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode($text, ENT_QUOTES | ENT_HTML5))), 200);
+        $image = $page->image ?: 'assets/logos/Groupe_MO.png'; // image de partage par défaut (R4)
 
         return [
-            'title' => (config('app.name') === 'Preprod Groupe MO' ? 'Preprod ' : '') . 'Groupe MO - ' . $title,
-            // page fixe : sa description saisie (entière, 300 car. au plus) ; sinon celle de l'accueil
-            'description' => $description !== '' ? $description : (Seo::pages()[$path]['description'] ?? Seo::descriptionParDefaut()),
+            'title' => (config('app.name') === 'Preprod Groupe MO' ? 'Preprod ' : '') . 'Groupe MO - ' . $page->titre,
+            'description' => $page->resume(),
             // Facebook, LinkedIn et les messageries n'affichent pas les SVG (logos des marques)
-            'image' => $image && ! str_ends_with(strtolower($image), '.svg') ? url($image) : null,
-            'url' => url($path),
+            'image' => str_ends_with(strtolower($image), '.svg') ? url('assets/logos/Groupe_MO.png') : url($image),
+            'url' => url($page->canonique),
+            'type' => $page->type === 'article' ? 'article' : 'website',
+            'publie' => $page->type === 'article' ? $page->element->created_at?->toIso8601String() : null,
+            'noindex' => config('groupemo.site_prive'),
         ];
-    }
-
-    // Élément absent ou hors ligne : métadonnées de l'accueil (le site Vue redirige lui-même)
-    private function item(?object $model, callable $fields): array
-    {
-        return $model ? $fields($model) : [Seo::pages()['']['titre'], null, null];
     }
 }

@@ -1,15 +1,12 @@
 <template>
-    <header class="entete" :class="{'est-defile': defile, 'est-cache': cache && !ouvert, 'menu-ouvert': ouvert}"
-            itemscope itemtype="https://schema.org/Organization">
-        <span itemprop="name" hidden>Groupe MO</span>
+    <header class="entete" :class="{'est-defile': defile, 'est-cache': cache && !ouvert, 'menu-ouvert': ouvert}">
         <p v-if="preprod === 'https://www.preprod.groupe-mo.fr'" class="bandeau-preprod">
             PRÉPRODUCTION — <a href="/bo-groupe-mo" target="_blank">Back-office préprod</a>
         </p>
         <div class="conteneur entete__barre">
-            <router-link to="/" class="entete__logo" aria-label="Groupe MO, accueil" itemprop="brand" itemscope
-                         itemtype="https://schema.org/Brand" @click="fermer">
-                <span class="entete__pastille"><img itemprop="logo" src="/assets/logos/Groupe_MO-fond-sombre.svg" alt="" width="74" height="52"></span>
-                <span itemprop="name">Groupe MO</span>
+            <router-link to="/" class="entete__logo" aria-label="Groupe MO, accueil" @click="fermer">
+                <span class="entete__pastille"><img src="/assets/logos/Groupe_MO-fond-sombre.svg" alt="" width="74" height="52"></span>
+                <span>Groupe MO</span>
             </router-link>
 
             <nav class="entete__nav" aria-label="Navigation principale">

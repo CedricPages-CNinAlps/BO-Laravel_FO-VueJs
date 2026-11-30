@@ -1,10 +1,10 @@
 <template>
-    <router-link class="carte" :to="{name: 'article', params: {urlSEO: article.urlSEO}}" itemscope itemtype="https://schema.org/Article">
-        <div class="carte__media"><img :src="article.img" :alt="article.alt || ''" loading="lazy" itemprop="image"></div>
+    <router-link class="carte" :to="{name: 'article', params: {urlSEO: article.urlSEO}}">
+        <div class="carte__media"><img :src="article.img" :alt="article.alt || ''" loading="lazy"></div>
         <div class="carte__corps">
-            <time :datetime="article.created_at" itemprop="datePublished">{{ date }}</time>
-            <h3 itemprop="name">{{ article.name }}</h3>
-            <div class="carte__texte resume" itemprop="abstract" v-safe-html="article.abstract"></div>
+            <time :datetime="article.created_at">{{ date }}</time>
+            <h3>{{ article.name }}</h3>
+            <div class="carte__texte resume" v-safe-html="article.abstract"></div>
         </div>
         <div class="carte__pied"><span class="lien-fleche">Lire l'article →</span></div>
     </router-link>

@@ -1,11 +1,11 @@
 <template>
     <!-- Article : photo en en-tête, contenu saisi dans le BO (nombre de colonnes réglable dans le BO) -->
-    <article v-if="article" class="article" itemscope itemtype="https://schema.org/Article">
+    <article v-if="article" class="article">
         <Jumbotron :img="article.img" :alt="article.alt" :title="article.name" :sur-titre="date"
                    :ariane="article.name" :parent="{to: '/actualites', label: 'Actualités'}"/>
         <section class="section">
             <div class="conteneur">
-                <div class="prose prose--large contenu" itemprop="text" v-revele v-safe-html="article.content" :style="colonnes"></div>
+                <div class="prose prose--large contenu" v-revele v-safe-html="article.content" :style="colonnes"></div>
                 <div class="actions suite">
                     <router-link class="bouton bouton--contour" to="/actualites">← Toutes les actualités</router-link>
                 </div>

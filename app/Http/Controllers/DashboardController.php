@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ControleSeo;
 use App\Models\Brand;
 use App\Models\ContactSave;
 use App\Models\Job;
@@ -33,6 +34,11 @@ class DashboardController extends Controller
             $horsLigne = Post::count() - Post::visible()->count();
             $indicateurs[] = ['valeur' => $horsLigne, 'libelle' => 'actualités hors ligne', 'detail' => $horsLigne ? 'brouillons à publier ?' : null, 'route' => 'posts-manage', 'alerte' => $horsLigne > 0];
             $indicateurs[] = ['valeur' => Product::visible()->count(), 'libelle' => 'produits en ligne', 'detail' => Brand::visible()->count() . ' marques', 'route' => 'products-manage'];
+        }
+
+        if ($peut('seo')) {
+            $seo = collect(ControleSeo::defauts());
+            $indicateurs[] = ['valeur' => $seo->pluck('url')->unique()->count(), 'libelle' => 'pages à revoir pour Google', 'detail' => $seo->count() ? $seo->count() . ' points (Contrôle SEO)' : null, 'route' => 'seo-controle', 'alerte' => $seo->isNotEmpty()];
         }
 
         $modifications = $peut('historique')

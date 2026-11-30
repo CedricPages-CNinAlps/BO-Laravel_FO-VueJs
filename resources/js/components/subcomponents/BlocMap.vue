@@ -1,5 +1,5 @@
 <template>
-    <div class="carte-agences" itemscope itemtype="https://schema.org/LocalBusiness">
+    <div class="carte-agences">
         <LMap :zoom="zoom" :center="center" :options="{scrollWheelZoom: false}" :use-global-leaflet="false">
             <l-control-scale position="topright" :imperial="false" :metric="true"></l-control-scale>
             <LTileLayer :url="url" :attribution="attribution"></LTileLayer>
@@ -15,18 +15,17 @@
             >
                 <LTooltip>Chantiers fournis par {{ chantier.agence }}</LTooltip>
             </LCircleMarker>
-            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]" :icon="repere(agency.name)"
-                     itemscope itemtype="https://schema.org/LocalBusiness">
-                <LTooltip itemprop="name">{{ agency.name }}</LTooltip>
+            <LMarker v-for="agency in agencies" :key="agency.name" :lat-lng="[agency.latitude, agency.longitude]" :icon="repere(agency.name)">
+                <LTooltip>{{ agency.name }}</LTooltip>
                 <LPopup>
                     <div class="bulle">
-                        <img class="bulle__logo" :src="agency.logo" :alt="agency.alt || ''" itemprop="logo">
-                        <h3><span itemprop="name">{{ agency.address !== '' ? 'Agence ' : '' }}{{ agency.name }}</span></h3>
-                        <address v-if="agency.address !== ''" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-                            <span itemprop="streetAddress">{{ agency.address }}</span>,
-                            <span itemprop="postalCode">{{ agency.postal_code }}</span>
-                            <span itemprop="addressLocality">{{ agency.city }}</span><br>
-                            <a :href="'tel:' + agency.phone.replace(/\s/g, '')"><span itemprop="telephone">{{ agency.phone }}</span></a>
+                        <img class="bulle__logo" :src="agency.logo" :alt="agency.alt || ''">
+                        <h3><span>{{ agency.address !== '' ? 'Agence ' : '' }}{{ agency.name }}</span></h3>
+                        <address v-if="agency.address !== ''">
+                            <span>{{ agency.address }}</span>,
+                            <span>{{ agency.postal_code }}</span>
+                            <span>{{ agency.city }}</span><br>
+                            <a :href="'tel:' + agency.phone.replace(/\s/g, '')"><span>{{ agency.phone }}</span></a>
                         </address>
                         <router-link v-if="agency.address !== ''" class="bouton bouton--petit" :to="{name: 'contact', state: {agenc: agency.name}}">Nous contacter</router-link>
                         <a v-else class="bouton bouton--petit" href="https://shop.groupe-mo.fr" target="_blank" rel="noopener">Commander sur le MO Shop ↗</a>

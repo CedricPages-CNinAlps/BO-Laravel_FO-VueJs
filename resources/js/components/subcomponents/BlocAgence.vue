@@ -1,15 +1,14 @@
 <template>
     <!-- Agence en résumé : magasin → page des agences ; MO Shop → boutique en ligne -->
-    <component :is="enLigne ? 'a' : 'router-link'" class="carte" v-bind="lien" v-incline
-               itemscope itemtype="https://schema.org/LocalBusiness" :id="agence.name">
-        <div class="carte__media carte__media--logo"><img :src="agence.logo" :alt="agence.alt || ''" loading="lazy" itemprop="logo"></div>
+    <component :is="enLigne ? 'a' : 'router-link'" class="carte" v-bind="lien" v-incline :id="agence.name">
+        <div class="carte__media carte__media--logo"><img :src="agence.logo" :alt="agence.alt || ''" loading="lazy"></div>
         <div class="carte__corps">
             <div class="agence__tete">
-                <h3><span itemprop="name">{{ enLigne ? agence.name : 'Agence ' + agence.name }}</span></h3>
+                <h3><span>{{ enLigne ? agence.name : 'Agence ' + agence.name }}</span></h3>
                 <span v-if="enLigne" class="badge badge--vert"><span class="point-vivant"></span> 24 h/24</span>
                 <OuvertMaintenant v-else :agence="agence"/>
             </div>
-            <p itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">{{ agence.localisation }}</span></p>
+            <p><span>{{ agence.localisation }}</span></p>
         </div>
         <div class="carte__pied"><span class="lien-fleche">{{ enLigne ? 'Commander en ligne ↗' : 'Horaires et contact →' }}</span></div>
     </component>

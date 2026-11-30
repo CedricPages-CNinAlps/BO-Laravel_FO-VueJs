@@ -1,36 +1,36 @@
 <template>
-    <article class="carte carte--survol agence" :id="'agence-' + agence.id" itemscope itemtype="https://schema.org/LocalBusiness">
-        <component :is="enLigne ? 'a' : 'router-link'" class="carte__media carte__media--logo" v-bind="lienPrincipal" itemprop="contactPoint">
-            <img v-if="!enLigne" :src="agence.logo" :alt="agence.alt || ''" loading="lazy" itemprop="logo">
+    <article class="carte carte--survol agence" :id="'agence-' + agence.id">
+        <component :is="enLigne ? 'a' : 'router-link'" class="carte__media carte__media--logo" v-bind="lienPrincipal">
+            <img v-if="!enLigne" :src="agence.logo" :alt="agence.alt || ''" loading="lazy">
             <img v-else class="capture-shop" src="/images/import/Screenshot-MO-Shop.jpg" alt="Le MO Shop, boutique en ligne du Groupe MO" loading="lazy">
         </component>
         <div class="carte__corps">
             <div class="agence__tete">
-                <h3><span itemprop="name">{{ enLigne ? agence.name : 'Agence ' + agence.name }}</span></h3>
+                <h3><span>{{ enLigne ? agence.name : 'Agence ' + agence.name }}</span></h3>
                 <span v-if="enLigne" class="badge badge--vert"><span class="point-vivant"></span> 24 h/24</span>
                 <OuvertMaintenant v-else :agence="agence"/>
             </div>
 
             <template v-if="!enLigne">
-                <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-                    <span itemprop="streetAddress">{{ agence.address }}</span><br>
-                    <span itemprop="postalCode">{{ agence.postal_code }}</span> <span itemprop="addressLocality">{{ agence.city }}</span>
+                <address>
+                    <span>{{ agence.address }}</span><br>
+                    <span>{{ agence.postal_code }}</span> <span>{{ agence.city }}</span>
                     <span v-if="agence.country">, {{ agence.country }}</span>
                 </address>
                 <dl class="horaires">
-                    <dt>Lundi – jeudi</dt><dd><time itemprop="openingHours" :datetime="'Mo-Th ' + agence.hours_week">{{ agence.hours_week }}</time></dd>
-                    <dt>Vendredi</dt><dd><time itemprop="openingHours" :datetime="'Fr ' + agence.hours_end_week">{{ agence.hours_end_week }}</time></dd>
-                    <dt>Samedi</dt><dd><time itemprop="openingHours" :datetime="'Sa ' + agence.hours_weekend">{{ agence.hours_weekend }}</time></dd>
-                    <dt>Dimanche</dt><dd><time itemprop="openingHours" datetime="Su close">Fermé</time></dd>
+                    <dt>Lundi – jeudi</dt><dd><time :datetime="'Mo-Th ' + agence.hours_week">{{ agence.hours_week }}</time></dd>
+                    <dt>Vendredi</dt><dd><time :datetime="'Fr ' + agence.hours_end_week">{{ agence.hours_end_week }}</time></dd>
+                    <dt>Samedi</dt><dd><time :datetime="'Sa ' + agence.hours_weekend">{{ agence.hours_weekend }}</time></dd>
+                    <dt>Dimanche</dt><dd><time datetime="Su close">Fermé</time></dd>
                 </dl>
             </template>
             <dl v-else class="horaires">
-                <dt>Tous les jours</dt><dd><time itemprop="openingHours" datetime="Mo-Su">24 h/24, 7 j/7</time></dd>
+                <dt>Tous les jours</dt><dd><time datetime="Mo-Su">24 h/24, 7 j/7</time></dd>
             </dl>
         </div>
         <div class="carte__pied">
             <template v-if="!enLigne">
-                <a class="bouton bouton--petit" :href="'tel:' + agence.phone.replace(/\s/g, '')" itemprop="telephone">{{ agence.phone }}</a>
+                <a class="bouton bouton--petit" :href="'tel:' + agence.phone.replace(/\s/g, '')">{{ agence.phone }}</a>
                 <router-link class="bouton bouton--contour bouton--petit" :to="{name: 'contact', state: {agenc: agence.name}}">Nous écrire</router-link>
             </template>
             <a v-else class="bouton bouton--petit" href="https://shop.groupe-mo.fr" target="_blank" rel="noopener">Commander sur le MO Shop ↗</a>

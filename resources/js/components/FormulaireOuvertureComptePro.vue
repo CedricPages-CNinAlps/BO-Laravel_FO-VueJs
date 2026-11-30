@@ -13,7 +13,7 @@
 
                 <h2 class="formulaire__titre">Complétez vos informations</h2>
 
-                <div class="form-group" itemprop="name">
+                <div class="form-group">
                     <label class="champ-libelle" for="company">Société</label>
                     <v-text-field
                         type="text"

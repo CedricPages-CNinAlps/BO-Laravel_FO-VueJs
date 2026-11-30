@@ -48,6 +48,7 @@ return [
             $e('Pied de page', 'footer-manage', 'footer', 'liste'),
             $e('Pages légales', 'legales-manage', 'legales', 'doc'),
             $e('Référencement', 'seo-edit', 'seo', 'loupe'),
+            $e('Contrôle SEO', 'seo-controle', 'seo', 'loupe'),
             $e('Redirections', 'redirections-manage', 'redirections', 'fleche'),
             $e('Formulaires et destinataires', 'destinataires-edit', 'destinataires', 'courrier'),
             $e('Charte graphique', 'design-edit', 'design', 'palette'),

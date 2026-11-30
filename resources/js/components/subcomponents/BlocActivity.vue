@@ -1,24 +1,23 @@
 <template>
     <!-- Carte de service. Accueil : lien vers la page du groupe ; page du groupe : la description se déplie dans la carte. -->
-    <router-link v-if="accueil" class="carte" :to="{path: '/le-groupe', hash: '#' + ancre}" v-incline
-                 itemscope itemtype="https://schema.org/Service">
+    <router-link v-if="accueil" class="carte" :to="{path: '/le-groupe', hash: '#' + ancre}" v-incline>
         <div class="carte__media">
             <span class="badge badge--sombre carte__numero">{{ String(rang).padStart(2, '0') }}</span>
-            <img :src="activity.homeImg || activity.img" :alt="activity.homeAlt || activity.alt || ''" loading="lazy" itemprop="image">
+            <img :src="activity.homeImg || activity.img" :alt="activity.homeAlt || activity.alt || ''" loading="lazy">
         </div>
-        <div class="carte__corps"><h3 itemprop="name">{{ activity.homeName || activity.name }}</h3></div>
+        <div class="carte__corps"><h3>{{ activity.homeName || activity.name }}</h3></div>
         <div class="carte__pied"><span class="lien-fleche">En savoir plus →</span></div>
     </router-link>
 
-    <article v-else class="carte carte--survol" :id="ancre" itemscope itemtype="https://schema.org/Service">
+    <article v-else class="carte carte--survol" :id="ancre">
         <div class="carte__media">
             <span class="badge badge--sombre carte__numero">{{ String(rang).padStart(2, '0') }}</span>
-            <img :src="activity.img" :alt="activity.alt || ''" loading="lazy" itemprop="image">
+            <img :src="activity.img" :alt="activity.alt || ''" loading="lazy">
         </div>
         <div class="carte__corps">
-            <h3 itemprop="name">{{ activity.name }}</h3>
+            <h3>{{ activity.name }}</h3>
             <v-expand-transition>
-                <div v-show="ouvert" class="prose" itemprop="description" v-safe-html="activity.description"></div>
+                <div v-show="ouvert" class="prose" v-safe-html="activity.description"></div>
             </v-expand-transition>
         </div>
         <div class="carte__pied">

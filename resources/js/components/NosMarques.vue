@@ -1,8 +1,8 @@
 <template>
-    <div id="nos-marques" itemscope itemtype="https://schema.org/Organization">
+    <div id="nos-marques">
         <SectionJumbotron :idPage="idPage" :sur-titre="$texte('marques.sur')"/>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionMarques itemprop="brand"/>
+        <SectionMarques/>
         <SectionContent :idPage="idPage" position="center"/>
         <SectionContent :idPage="idPage" position="bottom"/>
     </div>

@@ -1,19 +1,15 @@
 <template>
     <!-- Fiche produit unique : /nos-produits/:urlProduct et /nos-marques/:urlBrand/:urlProduct (retour vers la marque) -->
-    <div v-if="produit" class="product-pages" itemscope itemtype="https://schema.org/Product">
+    <div v-if="produit" class="product-pages">
         <Jumbotron :title="produit.name" :sur-titre="produit.brand" :ariane="produit.name" :parent="parent"/>
 
         <section class="section">
-            <span itemprop="name" hidden>{{ produit.name }}</span>
-            <div itemprop="offers" itemtype="https://schema.org/AggregateOffer" itemscope hidden>
-                <meta itemprop="priceCurrency" content="EUR"/>
-            </div>
             <div class="conteneur fiche">
 
                 <div class="galerie" v-revele>
                     <div class="galerie__principale">
                         <Transition name="fondu" mode="out-in">
-                            <img :key="image.src" :src="image.src" :alt="image.alt || produit.name" itemprop="image">
+                            <img :key="image.src" :src="image.src" :alt="image.alt || produit.name">
                         </Transition>
                     </div>
                     <div v-if="images.length > 1" class="galerie__vignettes" role="tablist" aria-label="Images du produit">
@@ -26,15 +22,15 @@
                 </div>
 
                 <div class="infos" v-revele="1">
-                    <router-link v-if="marque" class="infos__marque" :to="'/nos-marques/' + marque.urlBrand" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
-                        <img v-if="marque.src" itemprop="logo" :src="marque.src" :alt="'Logo marque ' + marque.alt">
-                        <span v-else class="badge" itemprop="name">Marque {{ produit.brand }}</span>
+                    <router-link v-if="marque" class="infos__marque" :to="'/nos-marques/' + marque.urlBrand">
+                        <img v-if="marque.src" :src="marque.src" :alt="'Logo marque ' + marque.alt">
+                        <span v-else class="badge">Marque {{ produit.brand }}</span>
                     </router-link>
-                    <v-rating v-if="produit.rating !== null" itemprop="review" :model-value="produit.rating" active-color="var(--jaune)" color="var(--jaune)"
+                    <v-rating v-if="produit.rating !== null" :model-value="produit.rating" active-color="var(--jaune)" color="var(--jaune)"
                               density="compact" half-increments readonly size="24"></v-rating>
 
                     <h2>Informations générales</h2>
-                    <div v-if="produit.description !== null" class="prose" itemprop="description" v-safe-html="produit.description"></div>
+                    <div v-if="produit.description !== null" class="prose" v-safe-html="produit.description"></div>
 
                     <template v-if="produit.certification !== null">
                         <h2>Certifications, normes et agréments</h2>
@@ -42,8 +38,8 @@
                     </template>
 
                     <div class="actions">
-                        <router-link class="bouton" v-aimant :to="devis" itemprop="potentialAction">Demande de devis <span class="fleche" aria-hidden="true">→</span></router-link>
-                        <a v-if="produit.pdf !== null" class="bouton bouton--contour" :href="produit.pdf" target="_blank" rel="noopener" itemprop="potentialAction">
+                        <router-link class="bouton" v-aimant :to="devis">Demande de devis <span class="fleche" aria-hidden="true">→</span></router-link>
+                        <a v-if="produit.pdf !== null" class="bouton bouton--contour" :href="produit.pdf" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="iconeDocument"/></svg> Fiche fournisseur
                         </a>
                     </div>
@@ -54,7 +50,7 @@
         <section v-if="produit.detail !== null" class="section section--fond">
             <div class="conteneur">
                 <SectionSubTitle :Title="$texte('produit.complement')"/>
-                <div class="prose" itemprop="disambiguatingDescription" v-revele v-safe-html="produit.detail"></div>
+                <div class="prose" v-revele v-safe-html="produit.detail"></div>
                 <div class="actions suite"><router-link class="bouton" :to="devis">Demande de devis <span class="fleche" aria-hidden="true">→</span></router-link></div>
             </div>
         </section>

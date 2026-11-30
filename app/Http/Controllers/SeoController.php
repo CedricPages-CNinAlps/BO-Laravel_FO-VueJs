@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\SeoPage;
+use App\Support\ControleSeo;
 use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -13,6 +14,12 @@ class SeoController extends Controller
     public function edit()
     {
         return view('contents.seo.editSeo', ['defauts' => config('seo.pages'), 'valeurs' => Seo::pages()]);
+    }
+
+    /** R3 : défauts de référencement des pages en ligne. */
+    public function controle()
+    {
+        return view('contents.seo.controleSeo', ['defauts' => ControleSeo::defauts()]);
     }
 
     public function update(Request $request)

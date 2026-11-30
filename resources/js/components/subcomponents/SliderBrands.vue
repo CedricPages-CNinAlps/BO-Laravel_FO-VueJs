@@ -1,10 +1,10 @@
 <template>
-    <div class="defilant marques" :style="{'--duree': Math.max(brands.length * 2.5, 20) + 's'}" v-revele itemscope itemtype="https://schema.org/Brand">
+    <div class="defilant marques" :style="{'--duree': Math.max(brands.length * 2.5, 20) + 's'}" v-revele>
         <ul v-for="n in 2" :key="n" class="defilant__piste" :aria-hidden="n === 2 ? 'true' : undefined">
             <li v-for="brand in brands" :key="brand.id">
                 <router-link :to="{name: 'marque', params: {urlBrand: brand.urlBrand}}" :tabindex="n === 2 ? -1 : undefined"
-                             :title="brand.name" itemprop="url">
-                    <img class="logo-marque" itemprop="logo" :src="brand.src" :alt="n === 2 ? '' : brand.alt">
+                             :title="brand.name">
+                    <img class="logo-marque" :src="brand.src" :alt="n === 2 ? '' : brand.alt">
                 </router-link>
             </li>
         </ul>

@@ -17,9 +17,9 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 2. Remplacer les fichiers propres à la preprod par leur variante prod. `routes/web.php` n'en fait plus partie (D5) : un seul fichier sert partout, et le site public s'ouvre automatiquement quand `APP_ENV=production`.
    | Source | Destination |
    |---|---|
-   | `structure-robots/robotsProd.txt` | `public/robots.txt` |
    | `structure-robots/.htaccess` | `public/.htaccess` |
-   | `structure-robots/sitemapProd.xml` | `public/sitemap.xml` *(si un sitemap statique est encore utilisé : la route `/sitemap.xml` le génère déjà)* |
+
+   `robots.txt`, `sitemap.xml` et `llms.txt` ne se copient plus : Laravel les génère selon l'environnement (phase 4, R1). **Supprimer `public/robots.txt` et `public/sitemap.xml` du serveur s'ils y sont**, sinon Apache les sert à la place.
 3. `composer install --no-dev --optimize-autoloader` si `vendor/` est envoyé depuis le poste.
    ⚠️ **Prérequis** : `app/Support/Helpers.php` est déclaré dans `autoload-dev` (`composer.json`). Avec `--no-dev`, la fonction `recursive_array_replace()` disparaît et **`/trans` renvoie une erreur 500**. Il faut déplacer cette entrée dans `autoload.files` avant (correction de 2 min), ou installer sans `--no-dev`.
 
@@ -56,7 +56,6 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 | `assets/` | logos, icônes, réseaux |
 | `favicon.ico`, `Cedevium_CS_Logotype.ico` | |
 | `manifest.json` | référencé par `home.blade.php` |
-| `robots.txt` | version **prod** |
 | `.well-known/security.txt` | |
 
 ---

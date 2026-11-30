@@ -1,9 +1,9 @@
 <template>
     <!-- Agences en résumé (accueil, page du groupe) ; le détail est sur /agences -->
-    <section v-if="agencesList.length" class="section section--fond" itemscope itemtype="https://schema.org/Organization">
+    <section v-if="agencesList.length" class="section section--fond">
         <div class="conteneur">
             <SectionSubTitle :Title="titre" :sur-titre="$texte('agences.liste.sur')"/>
-            <div class="grille grille--3" itemprop="branchOf" v-revele:decale>
+            <div class="grille grille--3" v-revele:decale>
                 <BlocAgence v-for="agence in agencesList" :key="agence.id" :agence="agence"/>
             </div>
             <SectionButtonRecrutment/>

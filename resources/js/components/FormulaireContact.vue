@@ -12,7 +12,7 @@
                        aria-hidden="true" class="piege">
                 <h2 class="formulaire__titre">Informations générales</h2>
 
-                <div class="form-group" itemprop="name">
+                <div class="form-group">
                     <label class="champ-libelle" for="company">Société</label>
                     <v-text-field
                         type="text"

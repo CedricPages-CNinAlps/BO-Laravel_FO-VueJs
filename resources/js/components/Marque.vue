@@ -1,6 +1,6 @@
 <template>
     <!-- Fiche marque : logo, description saisie dans le BO, demande d'information, lien vers la boutique -->
-    <div class="brand-pages" v-if="selectBrand[0]" itemscope itemtype="https://schema.org/Brand">
+    <div class="brand-pages" v-if="selectBrand[0]">
         <Jumbotron :title="'Marque ' + selectBrand[0].name" :logo="selectBrand[0].src" :logo-alt="selectBrand[0].alt"
                    :ariane="selectBrand[0].name" :parent="{to: '/nos-marques', label: 'Nos marques'}">
             <router-link class="bouton" v-aimant :to="demandeInfo">Demande d'information <span class="fleche" aria-hidden="true">→</span></router-link>
@@ -9,8 +9,7 @@
 
         <section class="section">
             <div class="conteneur fiche">
-                <span itemprop="name" v-safe-html="selectBrand[0].name" hidden></span>
-                <div v-if="selectBrand[0].description !== null" class="prose" itemprop="description" v-revele v-safe-html="selectBrand[0].description"></div>
+                <div v-if="selectBrand[0].description !== null" class="prose" v-revele v-safe-html="selectBrand[0].description"></div>
                 <aside class="fiche__infos" v-revele="1">
                     <div v-if="selectBrand[0].category !== null">
                         <h2>Catégories de produits</h2>
