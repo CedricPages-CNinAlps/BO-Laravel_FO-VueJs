@@ -48,6 +48,8 @@ const router = createRouter({
         // Refonte-Design : une seule fiche produit (le lien retour mène à la marque quand on vient d'elle)
         {path: '/nos-marques/:urlBrand/:urlProduct', component: () => import('./components/Produit.vue'), name: 'produitMarque', props: true, meta: {lists: products}},
         {path: '/nous-rejoindre', component: () => import('./components/Recrutement.vue'), name: 'recrutement', props: true},
+        // R11 : une adresse par offre d'emploi, qui ouvre sa fenêtre sur la page Recrutement
+        {path: '/nous-rejoindre/:adresseOffre', component: () => import('./components/Recrutement.vue'), name: 'offre', props: true},
         {path: '/shop', component: {render: () => null}}, // lien vers la boutique externe : la route n'affiche rien, comme avant
         {path: '/:pathMatch(.*)*', redirect: '/'},
     ],
@@ -63,7 +65,9 @@ router.afterEach(to => {
     if (seo) poserMeta(seo.titre, seo.description)
 })
 router.afterEach((to, from) => {
-    if (to.path !== from.path) defilerVers(0, {immediat: true})
+    // ouvrir ou fermer une offre change l'adresse sans changer de page : on garde la position
+    const offre = [to.name, from.name].every(n => n === 'recrutement' || n === 'offre')
+    if (to.path !== from.path && !offre) defilerVers(0, {immediat: true})
 })
 
 const app = createApp(Front)

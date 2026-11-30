@@ -54,16 +54,40 @@
 
 <script>
 import {mdiClose} from '@mdi/js'
+import {couper, poserMeta, texteBrut} from '../../seo.js'
 
 export default {
     name: "BlocJobOffer",
     props: {
         job: Object,
+        ouverte: Boolean, // R11 : l'adresse de la page est celle de cette offre
     },
-    data: () => ({
-        dialog: false,
-        iconeFermer: mdiClose,
-    }),
+    data() {
+        return {dialog: this.ouverte, iconeFermer: mdiClose}
+    },
+    watch: {
+        ouverte(valeur) {
+            this.dialog = valeur
+        },
+        // R11 : l'offre ouverte a sa propre adresse (partageable, indexée par Google pour l'emploi)
+        dialog(ouvert) {
+            const adresse = '/' + this.job.adresse
+            if (ouvert) {
+                this.metas()
+                if (this.$route.path !== adresse) this.$router.replace(adresse)
+            } else if (this.$route.path === adresse) {
+                this.$router.replace('/nous-rejoindre')
+            }
+        },
+    },
+    created() {
+        if (this.dialog) this.metas()
+    },
+    methods: {
+        metas() {
+            poserMeta(texteBrut(this.job.title), couper(texteBrut(this.job.abstract), 200))
+        },
+    },
     computed: {
         contrat() {
             return [this.job.contract, this.job.jobtype].filter(v => v !== null).join(' - ')

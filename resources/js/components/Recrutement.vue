@@ -7,7 +7,7 @@
             </router-link>
         </SectionJumbotron>
         <SectionContent :idPage="idPage" position="top"/>
-        <SectionRecrutment/>
+        <SectionRecrutment :adresse-offre="adresseOffre"/>
     </div>
 </template>
 
@@ -19,6 +19,7 @@ import SectionRecrutment from "./sections/SectionRecrutment";
 export default {
     name: "Recrutement",
     components: {SectionRecrutment, SectionContent, SectionJumbotron},
+    props: {adresseOffre: String},
     data() {
         return {
             idPage: 8,

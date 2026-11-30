@@ -5,13 +5,14 @@ namespace App\Support;
 use App\Models\Agence;
 use App\Models\Brand;
 use App\Models\FooterNetwork;
+use App\Models\Job;
 use App\Models\Post;
 use App\Models\Product;
 
 /**
  * R11, R12 : données structurées schema.org en JSON-LD, écrites par Laravel dans la page servie (home.blade.php),
  * donc lues par tous les robots, même sans JavaScript. Remplacent les microdonnées des composants Vue (R10).
- * Pas de JobPosting : Google l'exige sur une page par offre, et les offres sont toutes sur /nous-rejoindre.
+ * JobPosting sur la page de chaque offre (nous-rejoindre/<référence>), comme Google l'exige.
  */
 class DonneesStructurees
 {
@@ -51,6 +52,7 @@ class DonneesStructurees
                 '@type' => 'Product', 'name' => $element->name, 'brand' => ['@type' => 'Brand', 'name' => $element->brand],
                 'description' => $page->resume(), 'image' => $image, 'category' => $element->category ?: null, 'url' => url($page->canonique),
             ]),
+            $element instanceof Job => self::offre($element, $page),
             $element instanceof Brand => array_filter(['@type' => 'Brand', 'name' => $element->name, 'description' => $page->resume(), 'logo' => $image, 'url' => url($page->canonique)]),
             default => ['@type' => 'WebPage', 'name' => $page->titre, 'url' => url($page->canonique), 'isPartOf' => ['@id' => url('/') . '#site']],
         };
@@ -63,6 +65,37 @@ class DonneesStructurees
         }
 
         return ['@context' => 'https://schema.org', '@graph' => $graphe];
+    }
+
+    /** Offre d'emploi pour Google pour l'emploi. Sans date limite ni salaire chiffré en base : champs recommandés omis. */
+    private static function offre(Job $offre, PagePublique $page): array
+    {
+        $paragraphes = collect([$offre->abstract, $offre->description, $offre->qualifications, $offre->advantage])
+            ->flatMap(fn ($html) => PagePublique::paragraphes($html));
+        $agence = PagePublique::agences()->first(fn ($a) => str_contains(mb_strtolower((string) $offre->agency), mb_strtolower($a->name)));
+        $contrat = mb_strtolower("{$offre->contract} {$offre->jobtype}");
+        $types = array_keys(array_filter([
+            'FULL_TIME' => preg_match('/plein|complet/u', $contrat),
+            'PART_TIME' => str_contains($contrat, 'partiel'),
+            'TEMPORARY' => preg_match('/\bcdd\b|int[ée]rim|saisonn/u', $contrat),
+            'INTERN' => str_contains($contrat, 'stage'),
+        ]));
+
+        return array_filter([
+            '@type' => 'JobPosting',
+            'title' => $offre->title,
+            'description' => $paragraphes->map(fn ($p) => '<p>' . e($p) . '</p>')->join(''), // HTML attendu ; texte échappé
+            'identifier' => ['@type' => 'PropertyValue', 'name' => 'Groupe MO', 'value' => $offre->refoffer],
+            'datePosted' => $offre->created_at?->toDateString(),
+            'employmentType' => $types ?: null,
+            'hiringOrganization' => ['@type' => 'Organization', 'name' => 'Groupe MO', 'sameAs' => url('/'), 'logo' => url('assets/logos/Groupe_MO.png')],
+            'jobLocation' => ['@type' => 'Place', 'address' => $agence ? [
+                '@type' => 'PostalAddress', 'streetAddress' => $agence->address, 'postalCode' => str_pad((string) $agence->postal_code, 5, '0', STR_PAD_LEFT),
+                'addressLocality' => $agence->city, 'addressCountry' => 'FR',
+            ] : ['@type' => 'PostalAddress', 'addressLocality' => trim((string) preg_replace('/\(.*\)/', '', (string) $offre->localisation)), 'addressCountry' => 'FR']],
+            'directApply' => false, // candidature par le formulaire de contact
+            'url' => url($page->canonique),
+        ]);
     }
 
     private static function agence(Agence $agence, string $organisation): array

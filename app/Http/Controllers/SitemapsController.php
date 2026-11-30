@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\HeaderOnglet;
+use App\Models\Job;
 use App\Models\Picture;
 use App\Models\Post;
 use App\Models\Product;
@@ -50,6 +51,9 @@ class SitemapsController extends Controller
         }
         foreach (Product::visible()->get() as $product) {
             $page("/nos-produits/{$product->urlProduct}", $product);
+        }
+        foreach (Job::visible()->get() as $offre) {
+            $page('/' . $offre->adresse, $offre); // R11
         }
 
         foreach (Picture::visible()->get() as $picture) {

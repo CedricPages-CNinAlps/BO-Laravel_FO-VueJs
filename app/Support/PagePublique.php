@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Agence;
 use App\Models\Brand;
+use App\Models\Job;
 use App\Models\Post;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Model;
@@ -26,7 +27,7 @@ class PagePublique
     ];
 
     /**
-     * @param  string  $type  fixe | article | produit | marque
+     * @param  string  $type  fixe | article | produit | marque | offre
      * @param  array<int, array{0: string, 1: string}>  $ariane  [libellé, chemin] des pages parentes, accueil compris
      */
     private function __construct(
@@ -53,6 +54,14 @@ class PagePublique
 
             return $post ? new self($chemin, 'article', $post, $post->name, $post->abstract ?: $post->content, $post->img,
                 $chemin, [$accueil, $libelle('actualites')]) : null;
+        }
+
+        // R11 : une page par offre d'emploi (la fenêtre de l'offre, ouverte sur /nous-rejoindre)
+        if ($section === 'nous-rejoindre' && $slug !== null && $sous === null) {
+            $offre = Job::visible()->get()->firstWhere('adresse', $chemin); // quelques offres : filtrées ici plutôt qu'en SQL
+
+            return $offre ? new self($chemin, 'offre', $offre, $offre->title, $offre->abstract, null, $offre->adresse,
+                [$accueil, $libelle('nous-rejoindre')]) : null;
         }
 
         if (($section === 'nos-produits' && $slug !== null && $sous === null) || ($section === 'nos-marques' && $sous !== null)) {

@@ -79,4 +79,4 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **F3** *(Refonte-Finitions ; CSP appliquée sur les scripts par nonce, styles en ligne gardés ; TinyMCE 8, tarteaucitron 1.38)* Styles et scripts en ligne du BO retirés, CSP bloquante.
 - [x] **F6** *(Refonte-Finitions ; CSS 289 → 55 Ko, WebP à l'envoi, commande images:optimiser à lancer sur le serveur)* Images en WebP, Vuetify importé à la demande.
 - [x] **F7** *(Refonte-Finitions ; Vuetify 4, vue-router 5, Tailwind retiré : sortie figée)* Vuetify 4, vue-router 5, Tailwind 4.
-- [ ] **Restes SEO** : une page par offre d'emploi + `JobPosting` *(aperçu Google, titres des produits, favicon et R7 faits sur Refonte-Finitions)*.
+- [x] **Restes SEO** *(Refonte-Finitions : aperçu Google, titres des produits, favicon, R7, une page par offre d'emploi + `JobPosting`)*.

@@ -113,6 +113,27 @@ Disallow: /", $this->get('/robots.txt')->getContent());
         $this->get('/actualites/salon')->assertSee('<meta property="og:type" content="article">', false);
     }
 
+    // R11 : chaque offre en ligne a sa page, avec un JobPosting ; une offre hors ligne n'en a pas
+    public function test_page_et_jobposting_d_une_offre_d_emploi()
+    {
+        $offre = ['refoffer' => 'MO-280720233803', 'title' => 'Magasinier', 'agency' => 'Agence CMO', 'localisation' => 'Saint-Egrève (38)',
+            'contract' => 'CDI', 'jobtype' => 'Temps plein', 'abstract' => '<p>Préparer les commandes</p>', 'description' => '<p>Cariste <b>CACES</b></p>'];
+        \App\Models\Job::forceCreate($offre + ['visibility' => Visibility::ON]);
+        \App\Models\Job::forceCreate(['refoffer' => 'MO-1', 'visibility' => 'off'] + $offre);
+
+        $this->get('/nous-rejoindre/mo-1')->assertNotFound();
+        $this->get('/nous-rejoindre/mo-280720233803')->assertOk()
+            ->assertSee('<title>Groupe MO - Magasinier</title>', false)
+            ->assertSee('Cariste CACES'); // texte lisible sans JavaScript
+        $poste = collect($this->donnees('/nous-rejoindre/mo-280720233803'))->firstWhere('@type', 'JobPosting');
+        $this->assertSame(['Magasinier', ['FULL_TIME'], '38120', 'MO-280720233803', 'http://localhost/nous-rejoindre/mo-280720233803'],
+            [$poste['title'], $poste['employmentType'], $poste['jobLocation']['address']['postalCode'], $poste['identifier']['value'], $poste['url']]);
+        $this->assertSame('<p>Préparer les commandes</p><p>Cariste CACES</p>', $poste['description']);
+
+        $this->assertStringContainsString('/nous-rejoindre/mo-280720233803', $this->get('/sitemap.xml')->getContent());
+        $this->assertSame(['nous-rejoindre/mo-280720233803'], $this->getJson('/data/jobsOfferList')->json('*.adresse'));
+    }
+
     public function test_le_texte_de_la_page_est_dans_le_html_servi()
     {
         Post::forceCreate(['visibility' => Visibility::ON, 'name' => 'Salon du BTP', 'urlSEO' => 'salon', 'abstract' => '<p>Résumé</p>', 'content' => '<h2>Programme</h2><p>Venez <b>nombreux</b></p>', 'img' => '', 'alt' => '']);

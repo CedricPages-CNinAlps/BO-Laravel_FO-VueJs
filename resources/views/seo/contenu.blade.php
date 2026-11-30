@@ -47,6 +47,15 @@
                     <p><a href="{{ url('contact-prenons-un-cafe') }}">Demander un devis en agence</a></p>
                     @break
 
+                @case ('offre')
+                    @php($offre = $page->element)
+                    <p>Réf. {{ $offre->refoffer }} · {{ collect([$offre->contract, $offre->jobtype, $offre->workperiods, $offre->salary, $offre->agency, $offre->localisation])->filter()->join(' · ') }}</p>
+                    @foreach ([...$texte($offre->abstract), ...$texte($offre->description)] as $p)<p>{{ $p }}</p>@endforeach
+                    @if ($offre->qualifications)<h2>Qualifications</h2><p>{{ implode(' ', $texte($offre->qualifications)) }}</p>@endif
+                    @if ($offre->advantage)<h2>Avantages</h2><p>{{ implode(' ', $texte($offre->advantage)) }}</p>@endif
+                    <p><a href="{{ url('contact-prenons-un-cafe') }}">Candidater à cette offre</a></p>
+                    @break
+
                 @case ('marque')
                     @foreach ($texte($page->element->description) as $p)<p>{{ $p }}</p>@endforeach
                     @php($produits = \App\Models\Product::visible()->where('brand', $page->element->name)->orderBy('name')->get(['name', 'urlProduct']))
@@ -78,7 +87,7 @@
                             @break
                         @case ('nous-rejoindre')
                             @forelse (\App\Models\Job::visible()->latest()->get() as $offre)
-                                <article><h2>{{ $offre->title }}</h2>
+                                <article><h2><a href="{{ url($offre->adresse) }}">{{ $offre->title }}</a></h2>
                                     <p>{{ collect([$offre->contract, $offre->jobtype, $offre->agency, $offre->localisation])->filter()->join(' · ') }}</p>
                                     @foreach ($texte($offre->abstract) as $p)<p>{{ $p }}</p>@endforeach</article>
                             @empty
