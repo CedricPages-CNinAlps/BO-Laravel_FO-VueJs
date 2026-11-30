@@ -26,11 +26,11 @@ class ControleSeo
         }
         foreach (Post::visible()->get(['id', 'name', 'urlSEO', 'abstract', 'content', 'img', 'alt']) as $a) {
             $pages[] = ['page' => 'Actualité « ' . $a->name . ' »', 'url' => 'actualites/' . $a->urlSEO, 'edition' => route('edit-post', $a->id),
-                'titre' => $a->name, 'description' => $a->abstract, 'image' => $a->img, 'alt' => $a->alt];
+                'titre' => $a->name, 'description' => $a->abstract ?: $a->content, 'image' => $a->img, 'alt' => $a->alt];
         }
         foreach (Product::visible()->get(['id', 'name', 'brand', 'urlProduct', 'description', 'src', 'alt']) as $p) {
             $pages[] = ['page' => 'Produit « ' . $p->name . ' »', 'url' => 'nos-produits/' . $p->urlProduct, 'edition' => route('edit-product', $p->id),
-                'titre' => "{$p->name} de la marque {$p->brand}", 'description' => $p->description, 'image' => $p->src, 'alt' => $p->alt];
+                'titre' => PagePublique::titreProduit($p->name, (string) $p->brand), 'description' => $p->description, 'image' => $p->src, 'alt' => $p->alt];
         }
         foreach (Brand::visible()->get(['id', 'name', 'urlBrand', 'description', 'src', 'alt']) as $b) {
             $pages[] = ['page' => 'Marque « ' . $b->name . ' »', 'url' => 'nos-marques/' . $b->urlBrand, 'edition' => route('edit-brand', $b->id),

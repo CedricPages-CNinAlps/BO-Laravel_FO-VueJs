@@ -107,7 +107,7 @@ class ReferencementTest extends TestCase
 
     public function test_llms_txt_et_controle_seo()
     {
-        Post::forceCreate(['visibility' => Visibility::ON, 'name' => str_repeat('Très long titre ', 6), 'urlSEO' => 'long', 'abstract' => '', 'content' => 'x', 'img' => '', 'alt' => '']);
+        Post::forceCreate(['visibility' => Visibility::ON, 'name' => str_repeat('Très long titre ', 6), 'urlSEO' => 'long', 'abstract' => '', 'content' => '', 'img' => '', 'alt' => '']);
 
         $llms = $this->get('/llms.txt')->assertOk()->assertHeader('Content-Type', 'text/plain; charset=UTF-8')->getContent();
         $this->assertStringStartsWith("# Groupe MO\n", $llms);

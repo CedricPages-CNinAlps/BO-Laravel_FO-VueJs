@@ -83,6 +83,10 @@
                             >
                         </textarea>
                         </div>
+
+                        <div class="col-sm-12">
+                            <x-bo.apercu-google type="marque"/>
+                        </div>
                     </div>
 
                     <hr class="my-5">

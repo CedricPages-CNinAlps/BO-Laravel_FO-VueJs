@@ -19,6 +19,7 @@
 import Jumbotron from './subcomponents/Jumbotron'
 import BlocAppel from './subcomponents/BlocAppel'
 import store from "../stores/app";
+import {couper, poserMeta, texteBrut} from '../seo.js'
 
 const format = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})
 
@@ -50,7 +51,7 @@ export default {
     methods: {
         titre() {
             if (!this.article) return
-            document.title = (this.preprod !== 'https://www.preprod.groupe-mo.fr' ? 'Groupe MO - ' : 'Preprod Groupe MO - ') + this.article.name
+            poserMeta(this.article.name, couper(texteBrut(this.article.abstract || this.article.content), 200))
         },
     },
     watch: {

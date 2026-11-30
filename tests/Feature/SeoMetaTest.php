@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\HomeController;
+use App\Support\PagePublique;
 use App\Support\Seo;
 use App\Models\Brand;
 use App\Models\Post;
@@ -36,6 +37,16 @@ class SeoMetaTest extends TestCase
             ->assertSee('<meta name="description" content="Le lundi 6 juin ont eu lieu les « MOlympiades ».">', false)
             ->assertSee('<meta property="og:image" content="' . url('/images/import/post-articles/a.png') . '">', false)
             ->assertSee('<link rel="canonical" href="' . url('/actualites/molympiades') . '">', false);
+    }
+
+    // R3 : la marque reste dans le titre tant qu'il tient dans les 60 caractères affichés par Google
+    public function test_titre_produit_raccourci_selon_la_place()
+    {
+        $this->assertSame('Gants de la marque Singer', PagePublique::titreProduit('Gants', 'Singer'));
+        $this->assertSame('Sika Sikagard-850 Primer', PagePublique::titreProduit('Sika Sikagard-850 Primer', 'Sika'));
+        $long = 'Gilet doublure hydrofuge isolant chaud'; // 38 caractères + 12 de préfixe
+        $this->assertSame("$long - Mascot", PagePublique::titreProduit($long, 'Mascot'));
+        $this->assertSame("$long et capuche", PagePublique::titreProduit("$long et capuche", 'Mascot'));
     }
 
     public function test_produit_par_les_deux_urls_et_marque_sans_image_svg()

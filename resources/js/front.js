@@ -14,6 +14,7 @@ import Front from './Front.vue'
 import store from './stores/app.js'
 import {loadList} from './stores/lazyList'
 import animations, {defilerVers} from './design/animations'
+import {poserMeta} from './seo.js'
 
 window.axios = axios
 window.axios.defaults.headers.common = {
@@ -59,11 +60,7 @@ router.beforeEach((to, from, next) => {
 // Articles, marques et produits posent les leurs dans leur composant.
 router.afterEach(to => {
     const seo = (window.seoSite || {})[to.path.replace(/^\/|\/$/g, '')]
-    if (!seo) return
-    const prefixe = import.meta.env.MIX_APP_URL === 'https://www.preprod.groupe-mo.fr' ? 'Preprod Groupe MO - ' : 'Groupe MO - '
-    document.title = prefixe + seo.titre
-    for (const selecteur of ['meta[name="title"]', 'meta[property="og:title"]']) document.querySelector(selecteur)?.setAttribute('content', prefixe + seo.titre)
-    for (const selecteur of ['meta[name="description"]', 'meta[property="og:description"]']) document.querySelector(selecteur)?.setAttribute('content', seo.description)
+    if (seo) poserMeta(seo.titre, seo.description)
 })
 router.afterEach((to, from) => {
     if (to.path !== from.path) defilerVers(0, {immediat: true})

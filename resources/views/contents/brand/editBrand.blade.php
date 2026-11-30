@@ -109,6 +109,10 @@
                                       style="height: 350px; max-width: 1300px">{{$editBrand['description']}}</textarea>
                         </div>
 
+                        <div class="col-sm-12">
+                            <x-bo.apercu-google type="marque" :slug="$editBrand['urlBrand']"/>
+                        </div>
+
                     </div>
 
                     <hr class="my-5">

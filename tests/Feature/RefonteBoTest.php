@@ -310,7 +310,7 @@ class RefonteBoTest extends TestCase
         $this->en('admin');
         $this->post('/bo-groupe-mo/reglages/maintenance', ['activer' => 1])->assertRedirect();
         try {
-            $this->get('/agences')->assertStatus(503);
+            $this->get('/agences')->assertStatus(503)->assertSee('nous serons bientôt de retour', false);
             $this->get('/bo-groupe-mo/reglages')->assertOk()->assertSee('Rouvrir le site');
         } finally {
             $this->post('/bo-groupe-mo/reglages/maintenance', ['activer' => 0]);

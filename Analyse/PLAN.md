@@ -62,7 +62,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **R11** *(Refonte-SEO)* JSON-LD écrit par Laravel : Organization, WebSite, BreadcrumbList, Article, Product, Brand, JobPosting.
 - [x] **R12** *(Refonte-SEO)* Une fiche `LocalBusiness` par agence (adresse, GPS, téléphone, horaires).
 - [x] **R6** *(Refonte-SEO)* Contenu texte de chaque page écrit dans le HTML servi, lisible par les robots des IA.
-- [ ] **R3** *(Refonte-SEO : écran et compteur faits ; reste l'aperçu dans les fiches)* Écran « Contrôle SEO » dans le BO, aperçu Google dans les fiches article, produit et marque.
+- [x] **R3** *(Refonte-SEO : écran et compteur ; Refonte-Finitions : aperçu dans les fiches, titres produits raccourcis)* Écran « Contrôle SEO » dans le BO, aperçu Google dans les fiches article, produit et marque.
 - [x] **R7** *(Refonte-SEO ; autorisés par défaut, `ROBOTS_IA_ENTRAINEMENT_BLOQUES=true` pour bloquer l'entraînement)* Règles pour les robots des IA (recherche autorisée ; entraînement à trancher).
 - [x] **R8** *(Refonte-SEO)* `/llms.txt` généré depuis la base.
 - [ ] **R4** *(Refonte-SEO : fait sauf le favicon, à confirmer)* Nettoyage des balises : `keywords`, `og:type` des articles, image de partage par défaut, `theme-color`, favicon à confirmer.

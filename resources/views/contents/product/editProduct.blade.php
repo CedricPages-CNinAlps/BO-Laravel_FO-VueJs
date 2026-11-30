@@ -128,6 +128,10 @@
                                       style="height: 350px; max-width: 1300px">{{$editProduct['description']}}</textarea>
                         </div>
 
+                        <div class="col-sm-12">
+                            <x-bo.apercu-google type="produit" :slug="$editProduct['urlProduct']"/>
+                        </div>
+
                     </div>
 
                     <hr class="my-5">

@@ -64,7 +64,7 @@ class PagePublique
                 : [$accueil, $libelle('nos-marques'), ['Marque ' . $produit->brand, "nos-marques/$slug"]];
 
             // une fiche vue depuis sa marque est la même page : l'adresse de référence est celle du catalogue
-            return new self($chemin, 'produit', $produit, "{$produit->name} de la marque {$produit->brand}", $produit->description,
+            return new self($chemin, 'produit', $produit, self::titreProduit($produit->name, (string) $produit->brand), $produit->description,
                 $produit->src, 'nos-produits/' . $produit->urlProduct, $ariane);
         }
 
@@ -82,6 +82,24 @@ class PagePublique
         }
 
         return null;
+    }
+
+    /**
+     * R3 : titre d'une fiche produit. La marque est gardée tant que le titre tient dans ce que Google affiche.
+     * Même règle côté Vue : resources/js/seo.js (titreProduit).
+     */
+    public static function titreProduit(string $nom, string $marque): string
+    {
+        if ($marque === '' || mb_stripos($nom, $marque) !== false) {
+            return $nom;
+        }
+        foreach (["$nom de la marque $marque", "$nom - $marque"] as $titre) {
+            if (mb_strlen('Groupe MO - ' . $titre) <= ControleSeo::TITRE_MAX) {
+                return $titre;
+            }
+        }
+
+        return $nom;
     }
 
     /** Description en texte brut, 200 caractères ; à défaut, celle de la page fixe ou de l'accueil. */

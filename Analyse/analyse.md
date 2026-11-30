@@ -384,6 +384,12 @@ Bilan après les quatre audits et les refontes, sur `Analyse-Refonte` (`46d9190`
 
 ### Restes des audits précédents (dans le code)
 - **R3** : aperçu Google dans les fiches article, produit et marque. **80 titres de produits** dépassent 60 caractères : format « <produit> de la marque <marque> » à revoir (décision).
+  <span style="color:red">🔴 **Fait** (branche `Refonte-Finitions`) :
+  - **Aperçu Google** (composant `x-bo.apercu-google`) sous la description des fiches article, produit et marque, en ajout comme en édition. Il suit la saisie, TinyMCE compris, et signale un titre que Google coupera ou une description vide.
+  - **Titre produit** : « <produit> de la marque <marque> » quand il tient dans les 60 caractères, sinon « <produit> - <marque> », sinon le nom seul (déjà le cas quand le nom contient la marque). **77 → 9** titres trop longs ; les 9 restants ont un nom de plus de 48 caractères, à raccourcir dans le BO.
+  - **Une seule règle** pour le serveur (`PagePublique::titreProduit`), le contrôle SEO, le site Vue et l'aperçu (`resources/js/seo.js`).
+  - **Bug corrigé au passage** : les pages produit et marque du site plantaient en JavaScript depuis le retrait de la balise `keywords`, et la page marque remettait le titre « Le Groupe MO » à chaque filtre. Elles posent désormais le même titre et la même description que le serveur.
+  - Le contrôle SEO lit le contenu d'un article quand son résumé est vide, comme la page publique.</span>
 - **R4** : favicon Cedevium (décision).
 - **R11** : offres d'emploi pour Google (`JobPosting`), qui demandent d'abord **une page par offre**. · ⏱ 3 h
 - **R7** : robots d'entraînement des IA, autorisés par défaut (décision).

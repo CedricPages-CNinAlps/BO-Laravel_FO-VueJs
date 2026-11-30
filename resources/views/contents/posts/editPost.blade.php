@@ -71,6 +71,10 @@
                                   style="height: 350px; max-width: 1300px">{{ $editPost->abstract }}</textarea>
                     </div>
 
+                    <div class="col-sm-12">
+                        <x-bo.apercu-google type="article" :slug="$editPost->urlSEO" :titre="$editPost->name"/>
+                    </div>
+
                 </div>
                 <hr class="my-5">
 

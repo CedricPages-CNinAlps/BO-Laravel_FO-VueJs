@@ -134,3 +134,9 @@ label, .form-label { font-weight: 600; }
 a { color: var(--vert); }
 a:hover { color: var(--vert-fonce); }
 :focus-visible { outline: none; box-shadow: var(--focus); }
+
+/* Aperçu d'un résultat Google (Référencement, fiches article, produit et marque) */
+.apercu-google { font-family: Arial, sans-serif; text-align: left; background: #fff; border: 1px solid var(--trait); border-radius: 12px; padding: 14px 16px; max-width: 650px; }
+.apercu-google__url { font-size: 12px; color: #4d5156; overflow-wrap: anywhere; }
+.apercu-google__titre { font-size: 19px; color: #1a0dab; margin: 2px 0; line-height: 1.3; }
+.apercu-google__desc { font-size: 14px; color: #4d5156; line-height: 1.45; }

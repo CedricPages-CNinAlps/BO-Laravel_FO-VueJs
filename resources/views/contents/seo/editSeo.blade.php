@@ -37,12 +37,6 @@
         @endforeach
     </form>
 
-    <style>
-        .apercu-google { font-family: Arial, sans-serif; background: #fff; border: 1px solid var(--trait); border-radius: 12px; padding: 14px 16px; }
-        .apercu-google__url { font-size: 12px; color: #4d5156; }
-        .apercu-google__titre { font-size: 19px; color: #1a0dab; margin: 2px 0; line-height: 1.3; }
-        .apercu-google__desc { font-size: 14px; color: #4d5156; line-height: 1.45; }
-    </style>
     <script @nonce>
         // Aperçu du résultat Google, coupé comme Google le ferait (≈ 60 caractères de titre, 155 de description).
         document.querySelectorAll('#form-seo [data-apercu]').forEach(champ => {

@@ -64,6 +64,7 @@ import {mdiFileDocument} from '@mdi/js'
 import Jumbotron from './subcomponents/Jumbotron'
 import SectionSubTitle from './sections/SectionSubTitle'
 import store from "../stores/app";
+import {couper, poserMeta, texteBrut, titreProduit} from '../seo.js'
 
 export default {
     name: 'Produit',
@@ -118,10 +119,7 @@ export default {
         metas() {
             const p = this.produit
             if (!p) return
-            document.title = (this.preprod !== 'https://www.preprod.groupe-mo.fr' ? 'Groupe MO - ' : 'Preprod Groupe MO - ') + p.name + ' de la marque ' + p.brand
-            document.querySelector('meta[name="title"]').setAttribute('content', 'Produit ' + p.name + ' de la marque ' + p.brand)
-            document.querySelector('meta[name="description"]').setAttribute('content', 'Produit ' + p.name + ' de la marque ' + p.brand + ' ,description : ' + (p.description || '').replace(/<[^>]*>?/gm, ''))
-            document.querySelector('meta[name="keywords"]').setAttribute('content', 'Produit ' + p.name + ', Produit nom ' + p.name + ', marque ' + p.brand + ', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO, ' + p.name + ' commercialisée à l\'agence CMO,  Produit ' + p.name + ' commercialisée à l\'agence DMO, Produit ' + p.name + ' commercialisée par le Groupe MO,  Produit nom ' + p.name + ' agence CMO,  Produit nom ' + p.name + ' agence DMO,  Produit ' + p.name + ' commercialisée CMO,  Produit ' + p.name + ' commercialisée DMO,  Produit ' + p.name + ' Groupe MO Saint-Egrève 38120,  Produit ' + p.name + ' agence CMO Saint-Egrève 38120,  Produit ' + p.name + ' agence DMO Chambéry 73000, Produit ' + p.name + ' CMO Saint-Egrève 38120,  Produit ' + p.name + ' DMO Chambéry 73000')
+            poserMeta(titreProduit(p.name, p.brand || ''), couper(texteBrut(p.description), 200))
         },
     },
     watch: {

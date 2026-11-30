@@ -38,6 +38,10 @@
                                       style="height: 400px; max-width: 1300px"></textarea>
                         </div>
 
+                        <div class="col-sm-12">
+                            <x-bo.apercu-google type="article"/>
+                        </div>
+
                         <div class="col-sm-6">
                             <x-label for="alt" class="form-label">Description de l'image</x-label>
                             <x-input type="text" class="form-control" name="alt"

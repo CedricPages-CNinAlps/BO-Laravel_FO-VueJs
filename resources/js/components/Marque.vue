@@ -29,6 +29,7 @@
 <script>
 import Jumbotron from './subcomponents/Jumbotron'
 import store from "../stores/app";
+import {couper, poserMeta, texteBrut} from '../seo.js'
 
 export default {
     name: 'Marque',
@@ -72,6 +73,10 @@ export default {
         }
     },
     methods: {
+        metas() {
+            const m = this.selectBrand[0]
+            if (m) poserMeta('Marque ' + m.name, couper(texteBrut(m.description), 200))
+        },
         liste(texte) {
             return texte.split(',').map(t => t.trim()).filter(Boolean)
         },
@@ -121,28 +126,12 @@ export default {
         },
     },
     created() {
-        // document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
-        } else {
-            document.title = 'Preprod Groupe MO - Marque ' + this.selectBrand[0].name;
-        }
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences CMO DMO du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence CMO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence DMO, '+ this.selectBrand[0].name+' commercialisée par le Groupe MO, Marque '+ this.selectBrand[0].name+' agence CMO, Marque '+ this.selectBrand[0].name+' agence DMO, Marque '+ this.selectBrand[0].name+' commercialisée CMO, Marque '+ this.selectBrand[0].name+' commercialisée DMO, Marque '+ this.selectBrand[0].name+' Groupe MO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence DMO Chambéry 73000, Marque '+ this.selectBrand[0].name+' CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' DMO Chambéry 73000')
+        this.metas()
         window.scrollTo(0, document.getElementById('#title-brand'))
         this.$goTop()
     },
     beforeUpdate() {
-        // document.title = 'Groupe MO - Marque ' + this.selectBrand[0].name;
-        if (this.preprod !== 'https://www.preprod.groupe-mo.fr') {
-            document.title = 'Groupe MO - Le Groupe MO'
-        } else {
-            document.title = 'Preprod Groupe MO - Le Groupe MO'
-        }
-        document.querySelector('meta[name="title"]').setAttribute('content', 'Marque ' + this.selectBrand[0].name)
-        document.querySelector('meta[name="description"]').setAttribute('content', 'Présentation de la marque '+ this.selectBrand[0].name+' commercialisée dans les agences CMO DMO du Groupe MO')
-        document.querySelector('meta[name="keywords"]').setAttribute('content', 'Marque '+ this.selectBrand[0].name+', '+ this.selectBrand[0].name+', Commercialisée à l\'agence CMO, Commercialisée à l\'agence DMO, Commercialisée par le Groupe MO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence CMO,  '+ this.selectBrand[0].name+' commercialisée à l\'agence DMO, '+ this.selectBrand[0].name+' commercialisée par le Groupe MO, Marque '+ this.selectBrand[0].name+' agence CMO, Marque '+ this.selectBrand[0].name+' agence DMO, Marque '+ this.selectBrand[0].name+' commercialisée CMO, Marque '+ this.selectBrand[0].name+' commercialisée DMO, Marque '+ this.selectBrand[0].name+' Groupe MO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' agence DMO Chambéry 73000, Marque '+ this.selectBrand[0].name+' CMO Saint-Egrève 38120, Marque '+ this.selectBrand[0].name+' DMO Chambéry 73000')
+        this.metas()
         window.scrollTo(0, document.getElementById('#title-brand'))
         this.$goTop()
     },
