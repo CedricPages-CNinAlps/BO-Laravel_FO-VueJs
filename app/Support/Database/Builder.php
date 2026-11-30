@@ -14,7 +14,6 @@ class Builder extends QueryBuilder
      */
     protected function getCacheKey()
     {
-        /* @phpstan-ignore-next-line */
         return json_encode([
             $this->toSql() => $this->getBindings(),
         ]);

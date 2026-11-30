@@ -51,6 +51,9 @@ jobs:
         shell: bash
         run: sed 's/\x1b\[[0-9;]*m//g' tests.log | grep -E 'FAILED|⨯|Failed asserting' | head -10 | sed 's/^/::error::/'
 
+      - name: Analyse statique (PHPStan, niveau 5)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
       - name: Audit PHP
         run: composer audit --abandoned=report
 

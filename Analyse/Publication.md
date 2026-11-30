@@ -21,7 +21,7 @@ Si la racine web pointe sur le dossier du projet (et non sur `public/`), tout le
 
    `robots.txt`, `sitemap.xml` et `llms.txt` ne se copient plus : Laravel les génère selon l'environnement (phase 4, R1). **Supprimer `public/robots.txt` et `public/sitemap.xml` du serveur s'ils y sont**, sinon Apache les sert à la place.
 3. `composer install --no-dev --optimize-autoloader` si `vendor/` est envoyé depuis le poste.
-   ⚠️ **Prérequis** : `app/Support/Helpers.php` est déclaré dans `autoload-dev` (`composer.json`). Avec `--no-dev`, la fonction `recursive_array_replace()` disparaît et **`/trans` renvoie une erreur 500**. Il faut déplacer cette entrée dans `autoload.files` avant (correction de 2 min), ou installer sans `--no-dev`.
+   `app/Support/Helpers.php` est chargé dans `autoload` depuis F4 : `--no-dev` ne casse plus `/trans`.
 
 ---
 

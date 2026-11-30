@@ -91,7 +91,6 @@ export default {
             // this.sortAlphabeticBrandList()
         },
         page: function (newVal, oldVal) {
-            // console.log('page : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
@@ -163,7 +162,6 @@ export default {
             this.filterBrands = []
             let startValue = (this.numberBrand * this.page) - this.numberBrand
             let finalValue = (this.numberBrand * this.page)
-            // console.log('startValue --> ' + startValue, 'finalValue --> ' + finalValue)
             if ((this.brandSelectValue === this.defaultBrands || this.brandSelectValue === null)) {
                 if (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) {
                     if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {

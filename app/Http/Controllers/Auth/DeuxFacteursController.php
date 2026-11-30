@@ -26,7 +26,7 @@ class DeuxFacteursController extends Controller
     public function verifier(Request $request)
     {
         $user = Auth::user();
-        abort_unless($user->totp_active_le, 404);
+        abort_unless($user->totp_active_le !== null, 404);
         $this->controler($request, $user->totp_secret, 'code');
         $request->session()->put('deux_facteurs_ok', $user->id);
 

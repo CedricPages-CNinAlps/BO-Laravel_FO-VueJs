@@ -63,6 +63,7 @@ class Reglages
             'email' => ['nullable', 'email:rfc', 'max:255'],
             'nombre' => ['nullable', 'integer', 'min:' . $def['min'], 'max:' . $def['max']],
             'id' => ['nullable', 'regex:/^[A-Za-z0-9-]{1,40}$/'],
+            default => ['nullable', 'string', 'max:255'],
         };
     }
 }

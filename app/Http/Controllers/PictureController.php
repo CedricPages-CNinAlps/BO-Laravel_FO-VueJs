@@ -174,6 +174,7 @@ class PictureController extends Controller
         $input = $request->all();
         $directory = str_replace("public/assets/", "", $input['folder']);
 
+        $informations = $path = null;
         if ($request->has('image')) {
 
             $image = $request->file('image');

@@ -75,7 +75,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **F5** *(Refonte-Finitions ; + casse des vues sous Linux)* GitHub Action : tests, build, `yarn audit`, `composer audit` à chaque push.
 - [x] **F2** *(Refonte-Finitions ; TinyMCE 7.9.3)* TinyMCE et tarteaucitron servis par Vite (ou `integrity`), TinyMCE à jour.
 - [ ] **S8**, `LOG_LEVEL=warning`, Matomo *(manuel, décision)*.
-- [ ] **F4** Code mort (3 traits, `spatie/laravel-honeypot`, `welcome.blade.php`), PHPStan à 0.
+- [x] **F4** *(Refonte-Finitions ; + db:seed réparé, Helpers en autoload, 5 failles Symfony corrigées)* Code mort (3 traits, `spatie/laravel-honeypot`, `welcome.blade.php`), PHPStan à 0.
 - [ ] **F3** Styles et scripts en ligne du BO retirés, CSP bloquante.
 - [ ] **F6** Images en WebP, Vuetify importé à la demande.
 - [ ] **F7** Vuetify 4, vue-router 5, Tailwind 4.

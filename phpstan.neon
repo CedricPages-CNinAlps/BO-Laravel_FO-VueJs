@@ -7,11 +7,6 @@ parameters:
     maximumNumberOfProcesses: 1
   paths:
     - app
-  ignoreErrors:
-    - '#Parameter \#1 \$query of method [a-zA-Z0-9\\<>]+::union\(\)[a-zA-Z0-9\\<> \|,]+#'
-    - '#Parameter \#2 \$id of method [a-zA-Z0-9\\<>]+::getModel\(\) expects int, int\|null given#'
-    - '#Variable \$_return might not be defined.#'
-    - identifier: missingType.iterableValue # PHPStan 2 : remplace checkMissingIterableValueType: false
   excludePaths:
     - ./.docs (?)
     - ./bootstrap/cache

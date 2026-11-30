@@ -50,7 +50,7 @@ class ControleSeo
                 $longueur > 0 && $longueur < self::DESCRIPTION_MIN ? "description courte ($longueur caractères)" : null,
                 // les fiches gardent tout leur texte sur la page ; seules les pages fixes ont une description dédiée
                 $p['image'] === 'fixe' && $longueur > self::DESCRIPTION_MAX ? "description longue ($longueur caractères), Google la coupera" : null,
-                $p['image'] === null || $p['image'] === '' ? 'aucune image : pas d\'aperçu dans les partages' : null,
+                blank($p['image']) ? 'aucune image : pas d\'aperçu dans les partages' : null,
                 $p['image'] !== 'fixe' && $p['image'] && trim((string) $p['alt']) === '' ? 'image sans texte alternatif' : null,
             ]);
             foreach ($constats as $constat) {

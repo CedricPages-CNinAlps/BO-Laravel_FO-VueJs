@@ -71,7 +71,6 @@ export default {
     },
     watch: {
         brandSelectValue: function (newVal, oldVal) {
-            // console.log('brandSelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateCategoriesOptions()
                 this.generateTradesOptions()
@@ -80,7 +79,6 @@ export default {
             }
         },
         categorySelectValue: function (newVal, oldVal) {
-            // console.log('categorySelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
@@ -89,7 +87,6 @@ export default {
             }
         },
         tradeSelectValue: function (newVal, oldVal) {
-            // console.log('tradeSelectValue : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateCategoriesOptions()
@@ -98,7 +95,6 @@ export default {
             }
         },
         page: function (newVal, oldVal) {
-            // console.log('page : ', oldVal, ' --> ', newVal)
             if (newVal !== oldVal) {
                 this.generateBrandsOptions()
                 this.generateTradesOptions()
@@ -108,7 +104,6 @@ export default {
             }
         },
         productsList: function (newVal, oldVal) {
-            // console.log('productsList : ', oldVal, ' --> ', newVal)
             this.generateBrandsOptions()
             this.generateCategoriesOptions()
             this.generateTradesOptions()
@@ -175,7 +170,6 @@ export default {
             this.filterProducts = []
             let startValue = (this.numberProduct * this.page) - this.numberProduct
             let finalValue = (this.numberProduct * this.page)
-            // console.log('startValue --> '+ startValue, 'finalValue --> '+ finalValue)
             if ((this.brandSelectValue === this.defaultBrands || this.brandSelectValue === null)) {
                 if (this.categorySelectValue === this.defaultCategories || this.categorySelectValue === null) {
                     if (this.tradeSelectValue === this.defaultTrades || this.tradeSelectValue === null) {

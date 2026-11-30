@@ -35,7 +35,7 @@ class HomeController extends Controller
             'image' => str_ends_with(strtolower($image), '.svg') ? url('assets/logos/Groupe_MO.png') : url($image),
             'url' => url($page->canonique),
             'type' => $page->type === 'article' ? 'article' : 'website',
-            'publie' => $page->type === 'article' ? $page->element->created_at?->toIso8601String() : null,
+            'publie' => $page->element instanceof \App\Models\Post ? $page->element->created_at?->toIso8601String() : null,
             'noindex' => config('groupemo.site_prive'),
         ];
     }

@@ -9,15 +9,14 @@ class TransController extends Controller
     /**
      * Auto-invoke and return a listing of the surroundings model.
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return array<string, mixed> renvoyé en JSON par Laravel
      */
     public function __invoke()
     {
         $strings = Cache::remember('lang.js', (in_array(config('app.env'), ['production', 'staging'])) ? 300 : 0, function () {
             $lang = config('app.locale');
 
-            /** @var array $files */
-            $files = glob(resource_path('lang/'.$lang.'/*.php'));
+            $files = glob(resource_path('lang/'.$lang.'/*.php')) ?: [];
             $strings = [];
 
             foreach ($files as $file) {

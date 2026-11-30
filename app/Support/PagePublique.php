@@ -98,7 +98,7 @@ class PagePublique
         $texte = preg_replace('#<(/?(p|div|li|ul|ol|h[1-6]|tr|table|section|article|blockquote)\b[^>]*|br\s*/?)>#i', "\n", (string) $html);
         $texte = html_entity_decode(strip_tags($texte), ENT_QUOTES | ENT_HTML5);
 
-        return array_values(array_filter(array_map(fn ($l) => trim(preg_replace('/\s+/u', ' ', $l)), explode("\n", $texte)), 'strlen'));
+        return array_values(array_filter(array_map(fn ($l) => trim(preg_replace('/\s+/u', ' ', $l)), explode("\n", $texte)), fn ($l) => $l !== ''));
     }
 
     /** Agences physiques (le MO Shop n'a pas d'adresse). */

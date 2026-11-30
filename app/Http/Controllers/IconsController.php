@@ -10,13 +10,12 @@ class IconsController extends Controller
     /**
      * Auto-invoke and return a listing of the surroundings model.
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return array<string, mixed> renvoyé en JSON par Laravel
      */
     public function __invoke()
     {
         $strings = Cache::remember('icons.js', (in_array(config('app.env'), ['production', 'staging'])) ? 300 : 0, function () {
-            /** @var array $files */
-            $files = glob(public_path('images/pictos/*.svg'));
+            $files = glob(public_path('images/pictos/*.svg')) ?: [];
             $strings = [];
 
             foreach ($files as $file) {

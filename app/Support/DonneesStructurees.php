@@ -3,7 +3,10 @@
 namespace App\Support;
 
 use App\Models\Agence;
+use App\Models\Brand;
 use App\Models\FooterNetwork;
+use App\Models\Post;
+use App\Models\Product;
 
 /**
  * R11, R12 : données structurées schema.org en JSON-LD, écrites par Laravel dans la page servie (home.blade.php),
@@ -37,18 +40,18 @@ class DonneesStructurees
 
         $element = $page->element;
         $image = $page->image ? url($page->image) : null;
-        $graphe[] = match ($page->type) {
-            'article' => array_filter([
+        $graphe[] = match (true) {
+            $element instanceof Post => array_filter([
                 '@type' => 'Article', 'headline' => $element->name, 'description' => $page->resume(), 'image' => $image,
                 'datePublished' => $element->created_at?->toIso8601String(), 'dateModified' => $element->updated_at?->toIso8601String(),
                 'author' => ['@id' => $organisation], 'publisher' => ['@id' => $organisation], 'mainEntityOfPage' => url($page->canonique),
             ]),
             // Sans prix en base : pas d'offre (une offre sans prix est une erreur pour Google)
-            'produit' => array_filter([
+            $element instanceof Product => array_filter([
                 '@type' => 'Product', 'name' => $element->name, 'brand' => ['@type' => 'Brand', 'name' => $element->brand],
                 'description' => $page->resume(), 'image' => $image, 'category' => $element->category ?: null, 'url' => url($page->canonique),
             ]),
-            'marque' => array_filter(['@type' => 'Brand', 'name' => $element->name, 'description' => $page->resume(), 'logo' => $image, 'url' => url($page->canonique)]),
+            $element instanceof Brand => array_filter(['@type' => 'Brand', 'name' => $element->name, 'description' => $page->resume(), 'logo' => $image, 'url' => url($page->canonique)]),
             default => ['@type' => 'WebPage', 'name' => $page->titre, 'url' => url($page->canonique), 'isPartOf' => ['@id' => url('/') . '#site']],
         };
 
