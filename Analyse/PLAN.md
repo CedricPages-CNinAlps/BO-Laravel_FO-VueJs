@@ -69,7 +69,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **R5, R9, R13** *(manuel)* Search Console et Bing, adresse unique en 301, informations des agences identiques partout, validation des résultats enrichis.
 
 ## Phase 5 : Ce qui reste (cinquième analyse, analyse.md §9)
-- [ ] **F1** Enregistrer le message de contact avant les mails ; erreur d'envoi notée au journal et signalée au visiteur.
+- [x] **F1** *(Refonte-Finitions)* Enregistrer le message de contact avant les mails ; erreur d'envoi notée au journal et signalée au visiteur.
 - [ ] **C1** *(manuel, urgent)* Secrets exposés, puis dépôt privé ou historique purgé.
 - [ ] **Mise en préprod** : fusionner `Analyse-Refonte` dans `PREPRODUCTION` (77 commits, 9 migrations), déployer, recette complète.
 - [ ] **F5** GitHub Action : tests, build, `yarn audit`, `composer audit` à chaque push.

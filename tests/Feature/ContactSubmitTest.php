@@ -99,4 +99,16 @@ class ContactSubmitTest extends TestCase
 
         $this->assertNotSame(200, $this->post('/bo-groupe-mo/contactsaved/save-form', $this->fields())->status());
     }
+
+    // F1 : serveur de mail en panne → le message est quand même archivé, l'erreur est notée au journal.
+    public function test_une_panne_du_serveur_de_mail_ne_perd_pas_le_message()
+    {
+        $panne = new \Symfony\Component\Mailer\Exception\TransportException('Connexion SMTP impossible');
+        \Illuminate\Support\Facades\Mail::shouldReceive('send')->once()->andThrow($panne);
+        \Illuminate\Support\Facades\Mail::shouldReceive('raw')->once()->andThrow($panne);
+        \Illuminate\Support\Facades\Log::shouldReceive('error')->twice();
+
+        $this->postJson('/submit', $this->fields())->assertOk();
+        $this->assertSame('SPAM http://arnaque.example', \App\Models\ContactSave::sole()->message);
+    }
 }

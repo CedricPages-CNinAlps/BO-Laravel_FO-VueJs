@@ -61,10 +61,14 @@ export default {
                 })
                 .catch(error => {
                     this.loaded = true
-                    if (error.response.status === 422) {
+                    const statut = error.response?.status
+                    if (statut === 422) {
                         this.errors = error.response.data.errors || {}
-                    } else if (error.response.status === 429) {
+                    } else if (statut === 429) {
                         this.errors = {message: ["Trop d'envois en peu de temps, réessayez dans quelques minutes."]}
+                    } else {
+                        // F1 : plus d'échec silencieux (erreur serveur, coupure réseau)
+                        this.errors = {message: ["L'envoi n'a pas abouti. Réessayez dans quelques minutes ou appelez directement votre agence."]}
                     }
                 })
             // N11 : plus d'appel à « save-form » (il n'enregistrait rien) ; /submit archive le contact.
