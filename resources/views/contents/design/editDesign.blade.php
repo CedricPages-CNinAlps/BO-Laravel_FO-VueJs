@@ -92,7 +92,7 @@
                                 <div class="apercu__h2">Titre de section</div>
                                 <p class="apercu__lead apercu__texte-2">Chapeau de la section, en texte secondaire.</p>
                                 <div class="apercu__h3">Titre de bloc H3</div>
-                                <p class="apercu__texte">Texte courant du site, avec <a href="#" onclick="return false">un lien</a> au milieu de la phrase.</p>
+                                <p class="apercu__texte">Texte courant du site, avec <a href="#" data-inerte>un lien</a> au milieu de la phrase.</p>
                                 <span class="apercu__bouton">Nous contacter</span>
                             </div>
                             <div class="apercu__fond">
@@ -113,7 +113,7 @@
         </form>
 
         <form action="{{ route('design-reset') }}" method="post" class="mt-2 mb-5"
-              onsubmit="return confirm('Remettre toutes les valeurs de la charte graphique ? Les réglages actuels seront perdus.')">
+              data-confirmer="Remettre toutes les valeurs de la charte graphique ? Les réglages actuels seront perdus.">
             @method('DELETE')
             @csrf
             <button type="submit" class="btn btn-outline-danger">Revenir à la charte graphique</button>
@@ -145,7 +145,7 @@
         .apercu__badge--rouge { background: var(--a-rouge); color: #fff; }
     </style>
 
-    <script>
+    <script @nonce>
         // Aperçu en direct et contrôle du contraste (WCAG AA : 4,5:1 pour le texte courant, 3:1 pour les grands titres).
         (() => {
             const form = document.getElementById('form-design');

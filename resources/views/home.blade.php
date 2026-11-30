@@ -34,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image">
     {{-- R11, R12 : données structurées ; JSON_HEX_TAG empêche un « </script> » saisi dans le BO de fermer la balise --}}
     @isset($donnees)
-        <script type="application/ld+json">{!! json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+        <script @nonce type="application/ld+json">{!! json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
     @endisset
 
     <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
@@ -49,8 +49,8 @@
     @vite(['resources/js/front.js'])
     {{-- Réglages de l'onglet « Charte graphique » du BO (App\Support\Design) : valeurs validées, aucune saisie libre. --}}
     {{-- Textes des pages saisis dans le BO (Refonte-BO, B2) ; @json échappe < > & ' " : rien ne sort de la balise. --}}
-    <script>window.seoSite = @json(\App\Support\Seo::pages());</script>
-    <script>window.textesSite = @json(\App\Support\Textes::tous());</script>
+    <script @nonce>window.seoSite = @json(\App\Support\Seo::pages());</script>
+    <script @nonce>window.textesSite = @json(\App\Support\Textes::tous());</script>
     <style id="reglages-design">{!! \App\Support\Design::css() !!}</style>
 
     {{--        <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.3/tarteaucitron.js"></script>--}}
@@ -58,9 +58,9 @@
 {{--    <script type="text/javascript"--}}
 {{--            src="https://cdn.jsdelivr.net/gh/AmauriC/tarteaucitron.js@1.19.0/tarteaucitron.js"></script>--}}
     {{-- F2 : tarteaucitron servi par le site (copié par vite.config.mjs depuis node_modules), plus par un CDN --}}
-    <script src="{{ asset('build/vendor/tarteaucitron/tarteaucitron.min.js') }}"></script>
+    <script @nonce src="{{ asset('build/vendor/tarteaucitron/tarteaucitron.min.js') }}"></script>
     <link href="{{ asset('build/vendor/tarteaucitron/css/tarteaucitron.min.css') }}" rel="stylesheet">
-    <script type="text/javascript">
+    <script @nonce type="text/javascript">
         tarteaucitron.init({
             "privacyUrl": "/conditions-generales-utilisation", /* Privacy policy url */
             "bodyPosition": "bottom", /* or top to bring it as first element for accessibility */
@@ -145,7 +145,7 @@
 
 <!-- Matomo -->
 {{--@if( config('app.name') !== 'Preprod Groupe MO')--}}
-<script>tarteaucitron.user.matomoHost = '//matomo.groupe-mo.fr/';</script>
+<script @nonce>tarteaucitron.user.matomoHost = '//matomo.groupe-mo.fr/';</script>
 {{--@endif--}}
 
 </body>

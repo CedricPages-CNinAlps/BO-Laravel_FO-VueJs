@@ -110,7 +110,7 @@
                                 <h5>Image chargée</h5>
                                 <img id="imgChoozen1" alt="Choisissez votre nouvelle image" src=""
                                      style="height: auto; width: 300px !important;"/>
-                                <script>
+                                <script @nonce>
                                     $(document).ready(function () {
                                         $("#imgSelect1").change(function () {
                                             var src = $(this).val();

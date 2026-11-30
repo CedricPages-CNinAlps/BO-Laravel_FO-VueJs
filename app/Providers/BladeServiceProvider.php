@@ -20,6 +20,9 @@ class BladeServiceProvider extends ServiceProvider
         | @isnull / @isnotnull
         |---------------------------------------------------------------------
         */
+        // F3 : <script @nonce> ; seules les balises qui portent le nonce de la requête s'exécutent (CSP, EnTetesSecurite)
+        Blade::directive('nonce', fn () => '<?php echo \'nonce="\' . e(\\Illuminate\\Support\\Facades\\Vite::cspNonce()) . \'"\'; ?>');
+
         Blade::directive('isnull', function ($expression) {
             return "<?php if (is_null({$expression})) : ?>";
         });

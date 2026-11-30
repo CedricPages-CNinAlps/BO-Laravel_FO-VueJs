@@ -43,7 +43,7 @@
                     </td>
                     <td class="text-end small text-secondary">{{ $r->utilisations }} fois<br>{{ $r->derniere_utilisation?->format('d/m/Y') }}</td>
                     <td class="text-end">
-                        <form action="{{ route('redirections-destroy', $r->id) }}" method="post" onsubmit="return confirm(@js('Supprimer la redirection de ' . $r->source . ' ?'))">
+                        <form action="{{ route('redirections-destroy', $r->id) }}" method="post" data-confirmer="{{ 'Supprimer la redirection de ' . $r->source . ' ?' }}">
                             @method('DELETE') @csrf
                             <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
                         </form>

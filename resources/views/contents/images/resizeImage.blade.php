@@ -187,7 +187,7 @@
 
         </form>
 
-        <script>
+        <script @nonce>
             $(() => {
                 $('input[type="file"]').on('change', (e) => {
                     let that = e.currentTarget

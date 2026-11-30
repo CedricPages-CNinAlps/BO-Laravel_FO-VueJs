@@ -56,7 +56,7 @@
                     </td>
                     <td class="text-end">
                         @if (in_array($a->event, ['updated', 'deleted'], true) && $a->subject_type !== \App\Models\User::class)
-                            <form action="{{ route('historique-restaurer', $a->id) }}" method="post" onsubmit="return confirm(@js($a->event === 'deleted' ? 'Remettre cet élément en place ?' : 'Revenir aux valeurs d’avant cette modification ?'))">
+                            <form action="{{ route('historique-restaurer', $a->id) }}" method="post" data-confirmer="{{ $a->event === 'deleted' ? 'Remettre cet élément en place ?' : 'Revenir aux valeurs d’avant cette modification ?' }}">
                                 @csrf
                                 <button class="btn btn-sm btn-outline-success" type="submit">Restaurer</button>
                             </form>

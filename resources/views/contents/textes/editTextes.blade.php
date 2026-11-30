@@ -43,7 +43,7 @@
                                         @endif
                                         @if ($modifie)
                                             <div class="form-text">D'origine : « {{ $def['defaut'] }} »
-                                                <button type="button" class="btn btn-link btn-sm p-0 align-baseline" onclick="this.closest('div.col-12, div[class^=col-]').querySelector('input, textarea').value = ''">Rétablir</button>
+                                                <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-vider-champ>Rétablir</button>
                                             </div>
                                         @endif
                                     </div>

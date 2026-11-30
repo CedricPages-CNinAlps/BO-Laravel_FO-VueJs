@@ -32,7 +32,7 @@ class ReferencementTest extends TestCase
 
     private function donnees(string $url): array
     {
-        preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $this->get($url)->getContent(), $m);
+        preg_match('#<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>#s', $this->get($url)->getContent(), $m);
         $this->assertNotEmpty($m, "JSON-LD présent sur $url");
 
         return json_decode($m[1], true, flags: JSON_THROW_ON_ERROR)['@graph'];

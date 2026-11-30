@@ -239,7 +239,7 @@
                                     <h5>Image n°{{ $i }} changée</h5>
                                     <img id="imgChoozen{{ $i }}" alt="Choisissez votre nouvelle image" src=""
                                          style="height: auto; width: 300px !important;"/>
-                                    <script>
+                                    <script @nonce>
                                         $(document).ready(function () {
                                             $('#imgSelect{{ $i }}').change(function () {
                                                 var src = $(this).val();

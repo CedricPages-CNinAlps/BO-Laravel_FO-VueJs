@@ -76,7 +76,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **F2** *(Refonte-Finitions ; TinyMCE 7.9.3)* TinyMCE et tarteaucitron servis par Vite (ou `integrity`), TinyMCE à jour.
 - [ ] **S8**, `LOG_LEVEL=warning`, Matomo *(manuel, décision)*.
 - [x] **F4** *(Refonte-Finitions ; + db:seed réparé, Helpers en autoload, 5 failles Symfony corrigées)* Code mort (3 traits, `spatie/laravel-honeypot`, `welcome.blade.php`), PHPStan à 0.
-- [ ] **F3** Styles et scripts en ligne du BO retirés, CSP bloquante.
+- [x] **F3** *(Refonte-Finitions ; CSP appliquée sur les scripts par nonce, styles en ligne gardés ; TinyMCE 8, tarteaucitron 1.38)* Styles et scripts en ligne du BO retirés, CSP bloquante.
 - [ ] **F6** Images en WebP, Vuetify importé à la demande.
 - [ ] **F7** Vuetify 4, vue-router 5, Tailwind 4.
 - [ ] **Restes SEO** : aperçu Google dans les fiches, titres des produits, une page par offre d'emploi + `JobPosting`, favicon, R7 *(décisions)*.

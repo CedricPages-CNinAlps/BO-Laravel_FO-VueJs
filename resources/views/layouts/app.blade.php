@@ -10,7 +10,7 @@
     <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
 
     {{-- jQuery en script classique (bloquant) : les scripts en ligne des vues l'appellent dès le chargement, avant les modules de Vite. Même version que yarn.lock. --}}
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"
+    <script @nonce src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"
             integrity="sha384-UG8ao2jwOWB7/oDdObZc6ItJmwUkR/PfMyt9Qs5AwX7PsnYn1CRKCTWyncPTWvaS"
             crossorigin="anonymous"></script>
     @vite(['resources/css/app.css', 'resources/js/backoffice.js'])
@@ -52,7 +52,7 @@
     <div class="bo-principal">
         <header class="bo-haut">
             <button class="bo-burger" type="button" aria-controls="bo-lateral" aria-expanded="false"
-                    onclick="const n = document.body.classList.toggle('bo-menu-ouvert'); this.setAttribute('aria-expanded', n)">
+                    data-bascule-menu>
                 <svg class="bo-ico" aria-hidden="true"><use href="#i-liste"/></svg><span class="visually-hidden">Menu</span>
             </button>
             <a class="bo-voir" href="{{ url('/') }}" target="_blank" rel="noopener">Voir le site ↗</a>
@@ -110,8 +110,8 @@
 {{-- Nom de l'auteur des commentaires TinyMCE : lu par public/js/editor.js (#user), qui plante sans lui. --}}
 <p id="user" hidden>{{ Auth::user()->name }}</p>
 {{-- F2 : TinyMCE servi par le site (copié par vite.config.mjs depuis node_modules), plus par un CDN --}}
-<script src="{{ asset('build/vendor/tinymce/tinymce.min.js') }}"></script>
+<script @nonce src="{{ asset('build/vendor/tinymce/tinymce.min.js') }}"></script>
 <link rel="stylesheet" href="{{ asset('build/vendor/tinymce/skins/ui/oxide/content.min.css') }}">
-<script src="/js/editor.js"></script>
+<script @nonce src="/js/editor.js"></script>
 </body>
 </html>

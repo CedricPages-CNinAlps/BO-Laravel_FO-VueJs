@@ -47,7 +47,7 @@
                         <button class="btn btn-success" type="submit">Rouvrir le site</button></form>
                 @else
                     <p class="text-secondary">Ferme le site public le temps d'une intervention (le back-office reste ouvert).</p>
-                    <form action="{{ route('reglages-maintenance') }}" method="post" onsubmit="return confirm('Fermer le site public pour tous les visiteurs ?')">@csrf<input type="hidden" name="activer" value="1">
+                    <form action="{{ route('reglages-maintenance') }}" method="post" data-confirmer="Fermer le site public pour tous les visiteurs ?">@csrf<input type="hidden" name="activer" value="1">
                         <button class="btn btn-outline-danger" type="submit">Fermer le site public</button></form>
                 @endif
             </div>

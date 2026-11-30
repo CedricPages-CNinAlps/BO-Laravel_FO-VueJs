@@ -82,7 +82,7 @@
                                 <h5>Image principale chargée</h5>
                                 <img id="imgChoozenPrincipal" alt="Choisissez votre nouvelle image" src=""
                                      style="height: auto; width: 300px !important;"/>
-                                <script>
+                                <script @nonce>
                                     $(document).ready(function () {
                                         $("#imgSelectPrincipal").change(function () {
                                             var src = $(this).val();
@@ -194,7 +194,7 @@
                                 <h5>Image {{$i}} chargée</h5>
                                 <img id="imgChoozen{{$i}}" alt="Choisissez votre nouvelle image" src=""
                                      style="height: auto; width: 300px !important;"/>
-                                <script>
+                                <script @nonce>
                                     $(document).ready(function () {
                                         $("#imgSelect{{$i}}").change(function () {
                                             var src = $(this).val();

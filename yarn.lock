@@ -1377,10 +1377,10 @@ tailwindcss@^3.1.5:
     resolve "^1.22.8"
     sucrase "^3.35.0"
 
-tarteaucitronjs@1.19.0:
-  version "1.19.0"
-  resolved "https://registry.yarnpkg.com/tarteaucitronjs/-/tarteaucitronjs-1.19.0.tgz#e6068afa9df2aacae884ea20ecb84721d7bd8c28"
-  integrity sha512-UGk0EY1//N/cEcs1hhxE627/7i2uLnbuzJNVmwh097d1u376Qbmz41Qwb3Of3JI97QTRsH5+K2BNU39WjsuSOQ==
+tarteaucitronjs@1.38.0:
+  version "1.38.0"
+  resolved "https://registry.yarnpkg.com/tarteaucitronjs/-/tarteaucitronjs-1.38.0.tgz#4596ed8aa55dedf1ac3107c343d9078b37b44b9a"
+  integrity sha512-Uiv1v1fZ0JlYldwskZGVOYtb1s7DADjWgVCerkYKlubX8Aqk3rPJ3dqViZuzym+O7vbp48hfD49kfqhXvM6A2A==
 
 thenify-all@^1.0.0:
   version "1.6.0"
@@ -1404,10 +1404,10 @@ tinyglobby@^0.2.11, tinyglobby@^0.2.12, tinyglobby@^0.2.17:
     fdir "^6.5.0"
     picomatch "^4.0.4"
 
-tinymce@7.9.3:
-  version "7.9.3"
-  resolved "https://registry.yarnpkg.com/tinymce/-/tinymce-7.9.3.tgz#74f0a04bdf662f90910512d3fe792f0d5f1111e3"
-  integrity sha512-Mtm54U5YJ6Pyo/GaAx+JSHXTGEuxrg2AowVWCD9zy1eBolp5Ub7S1rTtsyQdxhPegfhLuR3VLiTKGw1tacv09g==
+tinymce@8.11.0:
+  version "8.11.0"
+  resolved "https://registry.yarnpkg.com/tinymce/-/tinymce-8.11.0.tgz#d9f4fa273d3e5c18dddbe9b9589614ed416633f8"
+  integrity sha512-HcLyNdkHf5xkYQ8aXNoazZceX6/QrTu8yBhiVw6T9cDRg6ixXWZzj7+2pbRmCwaMQId71aqzmzNoHYEQipWLFg==
 
 to-regex-range@^5.0.1:
   version "5.0.1"

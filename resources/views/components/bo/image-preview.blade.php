@@ -2,7 +2,7 @@
 @props(['width' => '300px'])
 <img id="imgChoozen" alt="Choisissez votre nouvelle image" src=""
      style="height: auto; width: {{ $width }} !important;"/>
-<script>
+<script @nonce>
     $(document).ready(function () {
         $("#imgSelect").change(function () {
             var src = $(this).val();

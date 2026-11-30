@@ -42,7 +42,7 @@
                         @if ($gerable($user))
                             <form action="/bo-groupe-mo/user/manage-update/{{ $user->id }}" method="post" class="d-flex gap-1">
                                 @method('PUT') @csrf
-                                <select class="form-select form-select-sm" name="role" aria-label="Rôle de {{ $user->name }}" onchange="this.form.submit()">
+                                <select class="form-select form-select-sm" name="role" aria-label="Rôle de {{ $user->name }}" data-envoi-auto>
                                     @foreach ($userRoles as $role)
                                         <option value="{{ $role }}" @selected($user->role === $role)>{{ $noms[$role] ?? $role }}</option>
                                     @endforeach
@@ -63,10 +63,10 @@
                                 <form action="{{ route('user-actif', $user->id) }}" method="post">@csrf
                                     <button class="btn btn-sm btn-outline-secondary" type="submit">{{ $user->actif === false ? 'Réactiver' : 'Désactiver' }}</button></form>
                                 @if ($moi->role === $roles['super'] && $user->totp_active_le)
-                                    <form action="{{ route('user-deux-facteurs', $user->id) }}" method="post" onsubmit="return confirm(@js('Réinitialiser la double authentification de ' . $user->name . ' ? À utiliser si son téléphone est perdu.'))">@csrf
+                                    <form action="{{ route('user-deux-facteurs', $user->id) }}" method="post" data-confirmer="{{ 'Réinitialiser la double authentification de ' . $user->name . ' ? À utiliser si son téléphone est perdu.' }}">@csrf
                                         <button class="btn btn-sm btn-outline-warning" type="submit">Réinit. double auth.</button></form>
                                 @endif
-                                <form action="/bo-groupe-mo/user/delete/{{ $user->id }}" method="post" onsubmit="return confirm(@js('Supprimer définitivement le compte de ' . $user->name . ' ? « Désactiver » garde son historique.'))">
+                                <form action="/bo-groupe-mo/user/delete/{{ $user->id }}" method="post" data-confirmer="{{ 'Supprimer définitivement le compte de ' . $user->name . ' ? « Désactiver » garde son historique.' }}">
                                     @method('DELETE') @csrf
                                     <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button></form>
                             @endif

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -12,20 +13,28 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnTetesSecurite
 {
-    // Report-Only : rien n'est bloqué, les écarts s'affichent dans la console du navigateur. À durcir puis passer en
-    // Content-Security-Policy une fois la console propre sur toutes les pages (TinyMCE, Matomo, tarteaucitron, Looker Studio).
-    private const CSP = "default-src 'self'; "
-        . "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; "
-        . "style-src 'self' 'unsafe-inline' https:; "
-        . "img-src 'self' data: blob: https:; "
-        . "font-src 'self' data: https:; "
-        . "connect-src 'self' https:; "
-        . "frame-src 'self' https:; "
-        . "media-src 'self' blob: https:; "
-        . "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+    // F3 : CSP appliquée. Scripts : seuls ceux qui portent le nonce de la requête (balises des vues, @vite) et ceux
+    // qu'ils chargent eux-mêmes ('strict-dynamic' : tarteaucitron → Matomo, Google…). Aucun script en ligne ni
+    // attribut onclick ne s'exécute, même injecté dans un contenu. 'unsafe-inline' et https: ne servent qu'aux
+    // navigateurs trop anciens pour les nonces ; les autres les ignorent.
+    // Styles : 'unsafe-inline' gardé (attributs style="" du BO, Vuetify, TinyMCE) ; le risque d'un style injecté est faible.
+    private static function csp(string $nonce): string
+    {
+        return "default-src 'self'; "
+            . "script-src 'nonce-$nonce' 'strict-dynamic' 'unsafe-inline' https:; "
+            . "style-src 'self' 'unsafe-inline' https:; "
+            . "img-src 'self' data: blob: https:; "
+            . "font-src 'self' data: https:; "
+            . "connect-src 'self' https:; "
+            . "frame-src 'self' https:; "
+            . "media-src 'self' blob: https:; "
+            . "worker-src 'self' blob:; "
+            . "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+    }
 
     public function handle(Request $request, Closure $next): Response
     {
+        Vite::useCspNonce(); // nonce aléatoire de la requête, ajouté aussi aux balises de @vite
         $response = $next($request);
 
         $entetes = [
@@ -33,7 +42,7 @@ class EnTetesSecurite
             'X-Content-Type-Options' => 'nosniff',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
             'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
-            'Content-Security-Policy-Report-Only' => self::CSP,
+            'Content-Security-Policy' => self::csp(Vite::cspNonce()),
         ];
         // HSTS seulement en HTTPS (prod, préprod) : en local (http), le navigateur l'ignorerait de toute façon.
         if ($request->isSecure()) {

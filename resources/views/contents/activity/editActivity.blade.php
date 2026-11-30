@@ -148,7 +148,7 @@
                                 <h5>Image changée</h5>
                                 <img id="imgChoozen2" alt="Choisissez votre nouvelle image" src=""
                                      style="height: auto; width: 300px !important;"/>
-                                <script>
+                                <script @nonce>
                                     $(document).ready(function () {
                                         $("#imgSelect2").change(function () {
                                             var src = $(this).val();

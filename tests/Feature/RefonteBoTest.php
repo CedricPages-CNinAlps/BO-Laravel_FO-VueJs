@@ -342,7 +342,21 @@ class RefonteBoTest extends TestCase
         foreach (['X-Frame-Options' => 'SAMEORIGIN', 'X-Content-Type-Options' => 'nosniff', 'Referrer-Policy' => 'strict-origin-when-cross-origin'] as $nom => $valeur) {
             $reponse->assertHeader($nom, $valeur);
         }
-        $this->assertStringContainsString("object-src 'none'", $reponse->headers->get('Content-Security-Policy-Report-Only'));
+        // F3 : CSP appliquée ; chaque <script> de la page porte le nonce de l'en-tête, aucun attribut on…= ne reste
+        $csp = $reponse->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString("object-src 'none'", $csp);
+        $this->assertMatchesRegularExpression("/script-src 'nonce-([A-Za-z0-9]+)' 'strict-dynamic'/", $csp);
+        preg_match("/'nonce-([A-Za-z0-9]+)'/", $csp, $nonce);
+        $this->en('editor'); // site privé hors production
+        $page = $this->get('/agences')->getContent();
+        preg_match("/'nonce-([A-Za-z0-9]+)'/", $this->get('/agences')->headers->get('Content-Security-Policy'), $autre);
+        $this->assertNotSame($nonce[1], $autre[1]); // un nonce par requête
+        preg_match_all('/<script\b[^>]*>/', $page, $balises);
+        $this->assertNotEmpty($balises[0]);
+        foreach ($balises[0] as $balise) {
+            $this->assertMatchesRegularExpression('/\bnonce="[A-Za-z0-9]+"/', $balise);
+        }
+        $this->assertDoesNotMatchRegularExpression('/\son(click|submit|change|load|error)="/', $page);
         $reponse->assertHeaderMissing('Strict-Transport-Security'); // http en test
         $this->get('https://localhost/login')->assertHeader('Strict-Transport-Security', 'max-age=31536000');
 
