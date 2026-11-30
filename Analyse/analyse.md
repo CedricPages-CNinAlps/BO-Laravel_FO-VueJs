@@ -308,3 +308,68 @@ Déjà en place : titre, description, `canonical` et `og:*` posés par Laravel p
 **Ordre conseillé** : R1, R2, R10 + R11 + R12 (une seule passe sur `home.blade.php`), puis R6, R3, et pour finir R7, R8, R4. En manuel : R5 dès maintenant, puis R9 et R13.
 
 ⏱ Total du quatrième audit : **≈ 5 j** dans le code (dont 1,5 j pour R6), plus ≈ 2 h 30 de manuel. Non vérifiés : configuration réelle d'Apache en prod (adresses `.com` et sans `www`), fiches Google Business Profile existantes, ce que Search Console signale déjà.
+
+## 9. Cinquième analyse : ce qui reste (2026-11-30, branche `Refonte-SEO`)
+
+Bilan après les quatre audits et les refontes, sur `Analyse-Refonte` (`46d9190`). Méthode :
+- relecture des points encore ouverts dans ce fichier, `PLAN.md` et `CORRECTIFS-MANUELS.md` ;
+- nouvelle passe sur le code : dépendances (`yarn audit`, `npm outdated`), PHPStan niveau 5, scripts chargés depuis un CDN, code mort, poids des fichiers ;
+- 120 tests au vert.
+
+**Rien n'est encore corrigé.**
+
+### Constat général
+- **Rien n'est en ligne.** `Analyse-Refonte` a **77 commits et 9 migrations** d'avance sur `PREPRODUCTION`, dont le dernier commit date du 2026-07-17 ; `main` date du 2024-09-20. Toutes les refontes (Laravel 13, Vue 3, design, BO, sécurité, SEO) partiront en une seule fois : c'est le premier risque du projet.
+- `yarn audit` : **0 faille** sur 234 paquets.
+- `composer audit` ne tourne pas sur ce poste (certificat SSL), donc non vérifié côté PHP.
+
+### Code
+- **F1. HAUTE : un message de contact est perdu si l'envoi du mail échoue** (`ContactController::submit`). Le message n'est enregistré en base (`ContactSave`) **qu'après** les deux mails. Si le serveur SMTP ne répond pas, l'exception donne une erreur 500 : rien n'est archivé, et le formulaire ne montre aucune erreur (`FormMixin.js` ne traite que 422 et 429), donc le visiteur croit avoir envoyé. **À faire** : enregistrer d'abord, entourer les mails d'un `try/catch` qui note l'erreur dans le journal, et afficher un message générique pour toute autre erreur côté formulaire. · ⏱ 30 min
+- **F2. MOYENNE : scripts chargés depuis un CDN sans contrôle d'intégrité**. tarteaucitron (site public) et **TinyMCE (BO)** viennent de `cdn.jsdelivr.net` sans attribut `integrity` ; seul jQuery en a un. Si le CDN ou le paquet était compromis, le script s'exécuterait dans le BO avec la session d'un admin. TinyMCE est en plus figé en **7.3.0** (2024). **À faire** : installer TinyMCE et tarteaucitron par npm et les servir avec Vite, ou ajouter `integrity` et `crossorigin`. Profiter de l'occasion pour mettre TinyMCE à jour. · ⏱ 1 h 30
+- **F3. MOYENNE : la CSP n'est qu'en observation** (S7). Pour la rendre bloquante, il faut retirer `'unsafe-inline'`, ce qui suppose de déplacer les **757 attributs `style=""`** des vues du BO (reste de la refonte du design) et les scripts en ligne des vues vers des fichiers. **À faire** : relever les écarts dans la console, nettoyer les vues module par module, puis passer en `Content-Security-Policy`. · ⏱ 1,5 j
+- **F4. BASSE : code mort et typage**.
+  - Trois traits jamais utilisés : `App\Support\Common`, `App\Support\Database\CacheQueryBuilder`, `App\Traits\TraceActivities`.
+  - `spatie/laravel-honeypot` est installé, mais son seul usage est commenté (`routes/auth.php`).
+  - `welcome.blade.php` n'est jamais affichée.
+  - `config/sitemap.php` contient un `// TODO`.
+  - Des `console.log` sont commentés dans `SectionProduits.vue` et `SectionMarques.vue`.
+  - PHPStan relève **47 erreurs**, surtout des annotations de type ; deux sont réelles mais sans effet aujourd'hui (`PictureController` ligne 271, `Helpers.php` lignes 83 et 103).
+
+  **À faire** : supprimer le code mort et le paquet, puis ramener PHPStan à 0. · ⏱ 1 h 30
+- **F5. MOYENNE : aucun test automatique à l'envoi**. Les 120 tests et le build ne tournent que sur le poste. **À faire** : une GitHub Action qui lance `php artisan test`, `yarn build`, `yarn audit` et `composer audit` sur chaque push ; elle couvre aussi le `composer audit` impossible ici. · ⏱ 1 h
+
+### Performance
+- **F6. BASSE : poids des images et du CSS**. `public/images` pèse **122 Mo**, dont 24 fichiers de plus de 800 Ko. Le CSS du site public fait 284 Ko, car Vuetify est chargé en entier. **À faire** : conversion en WebP à l'envoi (Intervention Image est installé) et recompression des 24 fichiers lourds ; n'importer que les composants Vuetify utilisés. · ⏱ 1 j
+
+### Dette à planifier
+- **F7. Versions majeures disponibles** : Vuetify 4, vue-router 5 et Tailwind 4 (BO). Rien d'urgent, mais Vuetify 3 et Tailwind 3 ne recevront plus que des correctifs. À faire après la mise en ligne, avec F6. · ⏱ 2 j
+
+### Restes des audits précédents (dans le code)
+- **R3** : aperçu Google dans les fiches article, produit et marque. **80 titres de produits** dépassent 60 caractères : format « <produit> de la marque <marque> » à revoir (décision).
+- **R4** : favicon Cedevium (décision).
+- **R11** : offres d'emploi pour Google (`JobPosting`), qui demandent d'abord **une page par offre**. · ⏱ 3 h
+- **R7** : robots d'entraînement des IA, autorisés par défaut (décision).
+- **P3 (d)** : rendu complet par le serveur, devenu peu utile depuis R6.
+
+### Restes manuels (serveur, comptes, décisions)
+- **C1 (urgent, depuis le premier audit)** : changer les secrets exposés (BDD, SMTP, `APP_KEY`, comptes de `users.csv`), puis passer le dépôt en privé ou purger l'historique.
+- **S8** : `APP_DEBUG=false` et debugbar coupée sur la préprod.
+- **Matomo** : décision RGPD (A, B ou C, `CORRECTIFS-MANUELS.md` §8).
+- **Prod** : `LOG_LEVEL=debug` dans `.env.prod`, qui écrit beaucoup et peut noter des données de requêtes ; passer à `warning`.
+- **R5, R9, R13** : Search Console et Bing, adresse unique en 301, fiches Google Business Profile, test des résultats enrichis.
+- **Déploiement** : les **72 cases** de `CORRECTIFS-MANUELS.md`, dont les migrations, `yarn build`, l'envoi de `public/build/`, la suppression de `public/robots.txt` et `public/sitemap.xml` du serveur, et la vérification de `APP_ENV`.
+
+**Ordre conseillé** :
+1. **F1** (perte de messages).
+2. **C1** (secrets, manuel).
+3. **Mise en préprod** : fusion de `Analyse-Refonte` dans `PREPRODUCTION`, déploiement, recette complète, avec **F5** pour garder les tests à chaque envoi.
+4. F2 et S8, puis la mise en prod.
+5. F4, F3, F6, F7 et les restes SEO.
+
+⏱ Total code : **≈ 6 j** (F1 à F7 et restes SEO), plus la recette en préprod et les actions manuelles.
+
+Non vérifiés :
+- configuration réelle des serveurs ;
+- accessibilité (contrastes, navigation au clavier page par page) ;
+- performances mesurées (Lighthouse) ;
+- dépendances PHP (`composer audit`).
