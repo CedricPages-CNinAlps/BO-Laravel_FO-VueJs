@@ -32,7 +32,7 @@ class ContactSubmitTest extends TestCase
         return array_merge([
             'company' => 'Test', 'firstname' => 'A', 'lastname' => 'B', 'gender' => 'M',
             'email' => 'tiers@example.com', 'mobilePhone' => '0600000000', 'agences' => 'Service Web',
-            'subject' => 'Gagnez un iPhone', 'message' => 'SPAM http://arnaque.example',
+            'subject' => 'Gagnez un iPhone', 'message' => 'SPAM http://arnaque.example', 'debut' => encrypt(now()->subMinute()->timestamp),
         ], $extra);
     }
 

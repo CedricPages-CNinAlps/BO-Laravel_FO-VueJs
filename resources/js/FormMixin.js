@@ -53,7 +53,7 @@ export default {
 
         sendForm() {
             axios
-                .post(this.action, this.fields)
+                .post(this.action, {...this.fields, debut: document.querySelector('meta[name="jeton-formulaire"]')?.content})
                 .then(response => {
                     this.fields = {} //Clear input fields.
                     this.loaded = true

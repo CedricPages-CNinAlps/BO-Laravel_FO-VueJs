@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactSave;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use App\Support\Purge;
 use Illuminate\Support\Facades\Mail;
@@ -12,11 +13,24 @@ use Illuminate\Http\JsonResponse;
 
 class ContactController extends Controller
 {
+    // S2 : un humain met plus de 3 s à remplir le formulaire ; un robot poste aussitôt la page chargée.
+    private const DELAI_MINIMAL = 3;
+
     public function submit(Request $request): JsonResponse
     {
         // Honeypot : champ caché, rempli seulement par les robots. On répond OK sans rien envoyer.
         if ($request->filled('website')) {
             return response()->json(null, 200);
+        }
+
+        // S2 : « debut » = heure de chargement de la page, chiffrée par le serveur (home.blade.php), donc infalsifiable.
+        try {
+            $debut = (int) decrypt((string) $request->input('debut'));
+        } catch (DecryptException) {
+            return response()->json(['errors' => ['message' => ['Le formulaire a expiré : rechargez la page puis renvoyez votre message.']]], 422);
+        }
+        if (now()->timestamp - $debut < self::DELAI_MINIMAL) {
+            return response()->json(null, 200); // trop rapide : traité comme le honeypot, sans rien envoyer
         }
 
         $request->validate([

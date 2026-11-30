@@ -46,7 +46,8 @@ return [
     |
     */
 
-    'encrypt' => false,
+    // S10 : session chiffrée (fichiers ou base lisibles sur le serveur). L'activer déconnecte tout le monde une fois.
+    'encrypt' => (bool) env('SESSION_ENCRYPT', true),
 
     /*
     |--------------------------------------------------------------------------

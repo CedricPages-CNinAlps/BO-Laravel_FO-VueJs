@@ -8,6 +8,8 @@
 
     {{--    <meta name="viewport" content="width=device-width, initial-scale=1">--}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- S2 : heure de chargement chiffrée, renvoyée par les formulaires de contact (délai minimal de remplissage) --}}
+    <meta name="jeton-formulaire" content="{{ encrypt(now()->timestamp) }}">
     @if( config('app.name') === 'Preprod Groupe MO')
         <meta name="robots" content="noindex">
     @endif

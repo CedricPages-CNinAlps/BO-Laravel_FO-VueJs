@@ -196,7 +196,7 @@ class RefonteBoTest extends TestCase
         config(['mail.default' => 'array']);
         $this->en('editor');
         $champs = ['company' => 'T', 'firstname' => 'A', 'lastname' => 'B', 'gender' => 'M', 'email' => 'cible@example.com',
-            'mobilePhone' => '06', 'agences' => 'Service Web', 'subject' => 'x', 'message' => 'y'];
+            'mobilePhone' => '06', 'agences' => 'Service Web', 'subject' => 'x', 'message' => 'y', 'debut' => encrypt(now()->subMinute()->timestamp)];
         foreach (range(1, 4) as $i) {
             $this->withServerVariables(['REMOTE_ADDR' => "10.0.0.$i"])->postJson('/submit', $champs)->assertOk();
         }
@@ -316,5 +316,37 @@ class RefonteBoTest extends TestCase
             $this->post('/bo-groupe-mo/reglages/maintenance', ['activer' => 0]);
         }
         $this->get('/agences')->assertOk();
+    }
+
+    // ---------- Troisième audit : derniers points (S2, S7, S10, S11) ----------
+
+    public function test_le_formulaire_exige_le_jeton_de_la_page_et_un_delai_minimal()
+    {
+        config(['mail.default' => 'array']);
+        $this->en('editor');
+        $champs = ['company' => 'T', 'firstname' => 'A', 'lastname' => 'B', 'gender' => 'M', 'email' => 'v@example.com',
+            'mobilePhone' => '06', 'agences' => 'Service Web', 'subject' => 'x', 'message' => 'y'];
+
+        $this->assertStringContainsString('name="jeton-formulaire"', $this->get('/agences')->getContent());
+        $this->postJson('/submit', $champs)->assertStatus(422);                                         // sans jeton
+        $this->postJson('/submit', ['debut' => 'falsifie'] + $champs)->assertStatus(422);               // jeton forgé
+        $this->postJson('/submit', ['debut' => encrypt(now()->timestamp)] + $champs)->assertOk();      // aussitôt : ignoré
+        $this->assertSame(0, ContactSave::count());
+        $this->postJson('/submit', ['debut' => encrypt(now()->subSeconds(5)->timestamp)] + $champs)->assertOk();
+        $this->assertSame(1, ContactSave::count());
+    }
+
+    public function test_en_tetes_de_securite_session_chiffree_et_anciennes_routes_retirees()
+    {
+        $reponse = $this->get('/login');
+        foreach (['X-Frame-Options' => 'SAMEORIGIN', 'X-Content-Type-Options' => 'nosniff', 'Referrer-Policy' => 'strict-origin-when-cross-origin'] as $nom => $valeur) {
+            $reponse->assertHeader($nom, $valeur);
+        }
+        $this->assertStringContainsString("object-src 'none'", $reponse->headers->get('Content-Security-Policy-Report-Only'));
+        $reponse->assertHeaderMissing('Strict-Transport-Security'); // http en test
+        $this->get('https://localhost/login')->assertHeader('Strict-Transport-Security', 'max-age=31536000');
+
+        $this->assertTrue(config('session.encrypt'));
+        $this->assertFileDoesNotExist(base_path('routes/admin-bo.php'));
     }
 }

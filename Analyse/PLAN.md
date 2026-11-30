@@ -43,16 +43,16 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 
 ## Phase 3 : Renforcer formulaires et BO (troisième audit, analyse.md §7)
 - [x] **S6** *(Refonte-BO, B7)* `password.confirm` sur le changement d'email (« mes informations », `user/*`).
-- [ ] **S8** *(manuel, serveur)* Préprod : `APP_DEBUG=false`, debugbar coupée.
+- [ ] **S8** *(manuel, serveur ; copie locale `structure-robots/.env.preprod` corrigée)* Préprod : `APP_DEBUG=false`, debugbar coupée.
 - [x] **S5** *(Refonte-BO, B7)* Validation des fiches utilisateur (email requis, unique).
 - [x] **S1** *(Refonte-BO, B6)* Longueurs maximales et listes fermées sur le formulaire de contact.
 - [x] **S3** *(Refonte-BO, B6 (purge quotidienne))* Ménage planifié des fichiers reçus orphelins.
-- [ ] **S7** En-têtes de sécurité globaux (HSTS, X-Frame-Options, nosniff, Referrer-Policy, CSP Report-Only).
+- [x] **S7** *(Refonte-BO, middleware `EnTetesSecurite`)* En-têtes de sécurité globaux (HSTS, X-Frame-Options, nosniff, Referrer-Policy, CSP Report-Only).
 - [x] **S9** *(Refonte-BO, B6)* Archives filtrées par service selon le rôle (commercial / RH).
-- [x] **S2** *(Refonte-BO, B6 (sans délai de remplissage))* Limite d'accusés de réception par adresse email, délai minimal de remplissage.
+- [x] **S2** *(Refonte-BO, B6 ; délai minimal de 3 s par jeton chiffré)* Limite d'accusés de réception par adresse email, délai minimal de remplissage.
 - [x] **S4** *(Refonte-BO, B6 (24 mois par défaut, réglable))* *(durée à décider)* Purge RGPD des messages archivés.
-- [x] **S10** *(Refonte-BO, B7 (sans chiffrement de session))* Limite de connexion par email seul, TOTP pour les admins, session chiffrée.
-- [x] **S11** *(Refonte-BO, B6 (filtre) ; routes/admin-bo.php pas encore supprimé)* Supprimer `routes/admin-bo.php`, parenthèses du filtre « Objet ».
+- [x] **S10** *(Refonte-BO, B7 ; session chiffrée par défaut)* Limite de connexion par email seul, TOTP pour les admins, session chiffrée.
+- [x] **S11** *(Refonte-BO, B6 ; `routes/admin-bo.php` supprimé)* Supprimer `routes/admin-bo.php`, parenthèses du filtre « Objet ».
 - [x] **Refonte du back-office** *(demandée le 2026-11-29, branche `Refonte-BO`, commit `f5f807f`)* : « tout faire depuis le BO ». Proposition [REFONTE-BO.md](REFONTE-BO.md) + maquette `maquette-bo/`, 10 lots B0 à B9. 2FA facultative par QR code ; `/nos-produits` n'est plus redirigé vers la boutique (`7bcdc52`).
 
 ## Phase 4 : Référencement, moteurs génératifs et microdonnées (quatrième audit, analyse.md §8)

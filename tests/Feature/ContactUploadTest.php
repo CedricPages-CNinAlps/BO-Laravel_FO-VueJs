@@ -29,7 +29,7 @@ class ContactUploadTest extends TestCase
         return array_merge([
             'company' => 'Test', 'firstname' => 'A', 'lastname' => 'B', 'gender' => 'M',
             'email' => 'visiteur@example.com', 'mobilePhone' => '0600000000',
-            'agences' => 'Service Web', 'message' => 'Bonjour',
+            'agences' => 'Service Web', 'message' => 'Bonjour', 'debut' => encrypt(now()->subMinute()->timestamp),
         ], $extra);
     }
 
