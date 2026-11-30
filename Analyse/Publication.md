@@ -127,6 +127,11 @@ Droits : `storage/` et `bootstrap/cache/` en écriture pour l'utilisateur web.
 - [ ] Le serveur doit pouvoir envoyer des emails : invitations, liens de mot de passe, alerte de changement des destinataires.
 - [ ] Après déploiement : vérifier dans Site > Formulaires et destinataires que les adresses affichées (« Valeur du serveur ») sont les bonnes.
 
+### Images (F6)
+- [ ] `php artisan images:optimiser` : **simulation**, elle liste les images lourdes de `public/images/import` et le gain attendu, sans rien écrire.
+- [ ] Si la liste convient : `php artisan images:optimiser --appliquer`. Les images gardent leur nom et leur format, donc aucune adresse ne change. Les originaux sont copiés dans `storage/app/images-originales/<date>/`, à supprimer une fois le site vérifié. Options : `--seuil=500` (Ko), `--largeur=2400` (px).
+- Les nouvelles images envoyées par le BO sont désormais enregistrées en WebP (sauf les SVG).
+
 ## 6. Vérifications après mise en ligne
 - [ ] Page d'accueil publique sans connexion (preuve que `APP_ENV=production` et qu'aucun `SITE_PRIVE=true` ne traîne dans le `.env`)
 - [ ] `/trans` et `/icons` renvoient du JSON (pas d'erreur 500)

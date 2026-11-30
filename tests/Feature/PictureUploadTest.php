@@ -29,6 +29,7 @@ class PictureUploadTest extends TestCase
             $picture = Picture::sole();
             $this->assertFileExists(public_path($picture->path));
             $this->assertSame([120, 60], array_slice(getimagesize(public_path($picture->path)), 0, 2));
+            $this->assertSame('image/webp', getimagesize(public_path($picture->path))['mime']); // F6 : PNG envoyé, WebP enregistré
         } finally {
             chdir($cwd);
             if (isset($picture)) {
@@ -66,12 +67,12 @@ class PictureUploadTest extends TestCase
         $this->upload([UploadedFile::fake()->image('a.png', 300, 150), UploadedFile::fake()->image('b.png', 300, 150)], function ($pictures) {
             $this->assertCount(2, $pictures);
             $this->assertNotSame($pictures[0]->path, $pictures[1]->path);
-            $this->assertMatchesRegularExpression('#^/images/import/brands/\d{14}-[a-z0-9]{6}\.png$#', $pictures[0]->path);
+            $this->assertMatchesRegularExpression('#^/images/import/brands/\d{14}-[a-z0-9]{6}\.webp$#', $pictures[0]->path);
             $pictures->each(fn ($p) => $this->assertFileExists(public_path($p->path)));
         });
     }
 
-    // L'extension vient du contenu, plus du nom donné par le client (une vraie image PNG nommée .html reste un .png).
+    // L'extension ne vient plus du nom donné par le client : une vraie image PNG nommée .html est enregistrée en .webp (F6).
     public function test_l_extension_vient_du_contenu_et_non_du_nom()
     {
         $tmp = tempnam(storage_path('framework/testing'), 'n3');
@@ -79,7 +80,7 @@ class PictureUploadTest extends TestCase
 
         try {
             $this->upload([new UploadedFile($tmp, 'photo.html', null, null, true)], function ($pictures) {
-                $this->assertStringEndsWith('.png', $pictures->sole()->path);
+                $this->assertStringEndsWith('.webp', $pictures->sole()->path);
             });
         } finally {
             @unlink($tmp);

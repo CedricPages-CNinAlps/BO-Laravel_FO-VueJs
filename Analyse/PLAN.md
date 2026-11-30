@@ -77,6 +77,6 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [ ] **S8**, `LOG_LEVEL=warning`, Matomo *(manuel, décision)*.
 - [x] **F4** *(Refonte-Finitions ; + db:seed réparé, Helpers en autoload, 5 failles Symfony corrigées)* Code mort (3 traits, `spatie/laravel-honeypot`, `welcome.blade.php`), PHPStan à 0.
 - [x] **F3** *(Refonte-Finitions ; CSP appliquée sur les scripts par nonce, styles en ligne gardés ; TinyMCE 8, tarteaucitron 1.38)* Styles et scripts en ligne du BO retirés, CSP bloquante.
-- [ ] **F6** Images en WebP, Vuetify importé à la demande.
+- [x] **F6** *(Refonte-Finitions ; CSS 289 → 55 Ko, WebP à l'envoi, commande images:optimiser à lancer sur le serveur)* Images en WebP, Vuetify importé à la demande.
 - [ ] **F7** Vuetify 4, vue-router 5, Tailwind 4.
 - [ ] **Restes SEO** : aperçu Google dans les fiches, titres des produits, une page par offre d'emploi + `JobPosting`, favicon, R7 *(décisions)*.

@@ -25,7 +25,7 @@ export default defineConfig({
         }),
         // Les chemins absolus (/assets/…, /images/…) sont servis par public/ : ne pas les transformer en imports.
         vue({template: {transformAssetUrls: {base: null, includeAbsolute: false}}}),
-        vuetify({autoImport: true}), // composants Vuetify importés à la demande
+        vuetify({autoImport: true, styles: {configFile: 'resources/css/vuetify-settings.scss'}}), // composants à la demande, styles réduits (F6)
         {name: 'copier-vendor', configureServer: copierVendor, closeBundle: copierVendor},
     ],
     // Les variables MIX_* du .env restent lues telles quelles (import.meta.env.MIX_…) : rien à renommer sur les serveurs.

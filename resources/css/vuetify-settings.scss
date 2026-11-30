@@ -1,0 +1,7 @@
+// F6 : le site n'utilise ni les classes utilitaires de Vuetify (d-flex, mt-3…, mises en page dans front.css)
+// ni la palette Material (bg-green-darken-2…) : ses couleurs passent par les variables de la charte.
+// Seuls restent le socle et les styles des composants réellement importés.
+@use 'vuetify/settings' with (
+    $utilities: false,
+    $color-pack: false,
+);

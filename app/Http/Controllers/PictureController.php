@@ -181,7 +181,9 @@ class PictureController extends Controller
             // N3 : partie aléatoire, sinon deux envois dans la même seconde s'écrasent (et partagent un fichier, cf. N2).
             // Extension tirée du contenu, comme N1 (avant : celle donnée par le client).
             $extension = $image->guessExtension();
-            $profileImage = now()->format('YmdHis') . '-' . Str::lower(Str::random(6)) . '.' . $extension;
+            // F6 : JPEG et PNG enregistrés en WebP (Intervention choisit le format d'après l'extension) : 25 à 35 % plus
+            // légers à qualité égale, transparence gardée. Les SVG restent tels quels.
+            $profileImage = now()->format('YmdHis') . '-' . Str::lower(Str::random(6)) . '.' . ($extension === 'svg' ? 'svg' : 'webp');
             $destinationPath = 'images/import/' . $directory;
 
             if ($extension === 'svg') {
