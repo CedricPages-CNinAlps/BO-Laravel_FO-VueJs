@@ -1,0 +1,51 @@
+# F5 (analyse.md §9) : tests, build et audits des dépendances à chaque envoi sur GitHub.
+# Les tests tournent sur SQLite en mémoire (phpunit.xml) : aucune base ni aucun secret n'est nécessaire.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3' # version minimale du projet (composer.json), celle du serveur
+          extensions: gd, exif, fileinfo, pdo_sqlite, zip
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Dépendances PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Dépendances JS
+        run: yarn install --frozen-lockfile
+
+      - name: Build (Vite)
+        run: yarn build
+
+      - name: Configuration de test
+        run: cp .env.example .env && php artisan key:generate
+
+      - name: Tests
+        run: php artisan test
+
+      - name: Audit PHP
+        run: composer audit --abandoned=report
+
+      - name: Audit JS (failles hautes et critiques)
+        run: yarn audit --level high

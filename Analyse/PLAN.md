@@ -72,7 +72,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **F1** *(Refonte-Finitions)* Enregistrer le message de contact avant les mails ; erreur d'envoi notée au journal et signalée au visiteur.
 - [ ] **C1** *(manuel, urgent)* Secrets exposés, puis dépôt privé ou historique purgé.
 - [ ] **Mise en préprod** : fusionner `Analyse-Refonte` dans `PREPRODUCTION` (77 commits, 9 migrations), déployer, recette complète.
-- [ ] **F5** GitHub Action : tests, build, `yarn audit`, `composer audit` à chaque push.
+- [x] **F5** *(Refonte-Finitions ; + casse des vues sous Linux)* GitHub Action : tests, build, `yarn audit`, `composer audit` à chaque push.
 - [ ] **F2** TinyMCE et tarteaucitron servis par Vite (ou `integrity`), TinyMCE à jour.
 - [ ] **S8**, `LOG_LEVEL=warning`, Matomo *(manuel, décision)*.
 - [ ] **F4** Code mort (3 traits, `spatie/laravel-honeypot`, `welcome.blade.php`), PHPStan à 0.

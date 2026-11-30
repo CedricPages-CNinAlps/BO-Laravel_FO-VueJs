@@ -25,7 +25,7 @@ class PillarController extends Controller
         $deletePillar = Pillar::findOrFail($id);
         $deletePillar->delete();
 
-        return view('contents.pillar.PillarDelete', compact('id'));
+        return view('contents.pillar.pillarDelete', compact('id'));
     }
 
     // Méthode pour appeler la page d'édition
