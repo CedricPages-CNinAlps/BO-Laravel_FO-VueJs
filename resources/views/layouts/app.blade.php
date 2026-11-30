@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Backoffice Groupe MO') }}</title>
-    <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
 
     {{-- jQuery en script classique (bloquant) : les scripts en ligne des vues l'appellent dès le chargement, avant les modules de Vite. Même version que yarn.lock. --}}
     <script @nonce src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"

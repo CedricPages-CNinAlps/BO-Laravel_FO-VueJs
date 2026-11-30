@@ -37,10 +37,9 @@
         <script @nonce type="application/ld+json">{!! json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
     @endisset
 
-    <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
-    <link rel="shortcut icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
-    <link rel="apple-touch-icon" type="image/x-icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
-    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}"/>
+    {{-- R4 : favicon du Groupe MO (celui d'origine, remplacé par le logo Cedevium dans e5a9278) --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
     <link rel="manifest" href="{{ URL::asset('/manifest.json') }}">
     <meta name="theme-color" content="#093551">

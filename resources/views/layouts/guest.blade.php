@@ -7,7 +7,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'Backoffice Groupe MO') }}</title>
-        <link rel="icon" href="{{ URL::asset('Cedevium_CS_Logotype.ico') }}" type="image/x-icon"/>
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
 
         <!-- Styles -->
         @vite('resources/css/app.css')

@@ -264,7 +264,7 @@ Déjà en place : titre, description, `canonical` et `og:*` posés par Laravel p
 
   ⏱ 30 min
   <span style="color:red">🔴 **Corrigé en partie** : `meta keywords` retiré ; `og:type` vaut `article` sur les articles, avec leur date de publication ; le logo du groupe sert d'image de partage par défaut et remplace les logos SVG ; `theme-color` à `#093551` (charte) ; `<meta charset="utf-8">` ajouté (il manquait). Adresse canonique d'un produit vu depuis sa marque = sa fiche du catalogue (avant : deux adresses pour la même page).</span>
-  <span style="color:green">🟢 **Reste** : le favicon Cedevium, à confirmer par l'utilisateur.</span>
+  <span style="color:red">🔴 **Favicon fait** (branche `Refonte-Finitions`) : le favicon d'origine du Groupe MO (logo vert « MO GROUPE », retiré par `e5a9278`) est rétabli sur le site, le BO, la page de connexion et la page de maintenance. Il est servi en `/favicon.ico` (l'adresse que lisent Google et les navigateurs, jusque-là un fichier vide), avec une icône `apple-touch-icon.png` pour les téléphones. Les fichiers Cedevium, devenus inutilisés, sont retirés (la branche `Demo-Contenu-Fictif` garde les siens).</span>
 - **R5. Manuel** : déclarer `www.groupe-mo.fr` dans Google Search Console et Bing Webmaster Tools, y envoyer le sitemap, puis relire les rapports « Pages » et « Améliorations ». Vérifier aussi qu'il n'existe qu'une seule adresse : `groupe-mo.fr`, `groupe-mo.com` et les adresses sans `www` doivent répondre en 301 vers `https://www.groupe-mo.fr`. · ⏱ 30 min
   <span style="color:green">🟢 **Reste à faire, en manuel.**</span>
 
@@ -390,7 +390,7 @@ Bilan après les quatre audits et les refontes, sur `Analyse-Refonte` (`46d9190`
   - **Une seule règle** pour le serveur (`PagePublique::titreProduit`), le contrôle SEO, le site Vue et l'aperçu (`resources/js/seo.js`).
   - **Bug corrigé au passage** : les pages produit et marque du site plantaient en JavaScript depuis le retrait de la balise `keywords`, et la page marque remettait le titre « Le Groupe MO » à chaque filtre. Elles posent désormais le même titre et la même description que le serveur.
   - Le contrôle SEO lit le contenu d'un article quand son résumé est vide, comme la page publique.</span>
-- **R4** : favicon Cedevium (décision).
+- **R4** : favicon Cedevium (décision). <span style="color:red">🔴 **Fait** : favicon du Groupe MO rétabli.</span>
 - **R11** : offres d'emploi pour Google (`JobPosting`), qui demandent d'abord **une page par offre**. · ⏱ 3 h
 - **R7** : robots d'entraînement des IA, autorisés par défaut (décision).
 - **P3 (d)** : rendu complet par le serveur, devenu peu utile depuis R6.
