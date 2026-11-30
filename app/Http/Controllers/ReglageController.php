@@ -97,7 +97,8 @@ class ReglageController extends Controller
         $changes = [];
         foreach ($defs as $cle => $def) {
             $avant = Reglage::where('cle', $cle)->value('valeur');
-            $apres = trim((string) $request->input($champ($cle))) ?: null;
+            $apres = trim((string) $request->input($champ($cle)));
+            $apres = $apres === '' ? null : $apres; // « 0 » (non) est une valeur, pas un champ vide
             if ($avant === $apres) {
                 continue;
             }

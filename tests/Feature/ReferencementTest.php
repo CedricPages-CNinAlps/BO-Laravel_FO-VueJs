@@ -8,6 +8,7 @@ use App\Models\Post;
 use App\Models\Product;
 use App\Models\User;
 use App\Support\ControleSeo;
+use App\Support\Reglages;
 use App\Support\Visibility;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -53,6 +54,25 @@ class ReferencementTest extends TestCase
 
         config(['groupemo.robots_ia_entrainement_bloques' => true]);
         $this->assertStringContainsString("User-agent: GPTBot\nDisallow: /", $this->get('/robots.txt')->getContent());
+    }
+
+    // R7 : le blocage de l'entraînement se règle dans le BO ; « Non » saisi l'emporte sur un .env qui bloque
+    public function test_robots_ia_regles_dans_le_bo()
+    {
+        config(['groupemo.site_prive' => false]);
+        $this->actingAs(User::forceCreate(['name' => 'admin', 'email' => 'admin-r7@example.com', 'password' => bcrypt('secret-123'), 'role' => config('groupemo.roles.admin')]));
+        $this->put('/bo-groupe-mo/reglages', ['groupemo__robots_ia_entrainement_bloques' => 'peut-etre'])->assertSessionHasErrors();
+
+        $this->put('/bo-groupe-mo/reglages', ['groupemo__robots_ia_entrainement_bloques' => '1'])->assertRedirect();
+        Reglages::appliquer(); // fait à chaque requête par AppServiceProvider
+        $this->assertStringContainsString("User-agent: GPTBot
+Disallow: /", $this->get('/robots.txt')->getContent());
+
+        $this->put('/bo-groupe-mo/reglages', ['groupemo__robots_ia_entrainement_bloques' => '0'])->assertRedirect();
+        config(['groupemo.robots_ia_entrainement_bloques' => true]);
+        Reglages::appliquer();
+        $this->assertStringNotContainsString('GPTBot', $this->get('/robots.txt')->getContent());
+        $this->get('/bo-groupe-mo/reglages')->assertOk()->assertSee('<option value="0" selected>Non</option>', false);
     }
 
     public function test_adresse_inconnue_en_404_et_preprod_en_noindex()

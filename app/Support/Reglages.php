@@ -41,7 +41,7 @@ class Reglages
         $connues = self::definitions();
         foreach ($valeurs as $cle => $valeur) {
             if (isset($connues[$cle]) && self::valide($connues[$cle], $valeur)) {
-                config([$cle => $connues[$cle]['type'] === 'nombre' ? (int) $valeur : $valeur]);
+                config([$cle => match ($connues[$cle]['type']) { 'nombre' => (int) $valeur, 'oui_non' => $valeur === '1', default => $valeur }]);
             }
         }
     }
@@ -52,6 +52,7 @@ class Reglages
             'email' => filter_var($valeur, FILTER_VALIDATE_EMAIL) !== false,
             'nombre' => filter_var($valeur, FILTER_VALIDATE_INT, ['options' => ['min_range' => $def['min'], 'max_range' => $def['max']]]) !== false,
             'id' => is_string($valeur) && preg_match('/^[A-Za-z0-9-]{1,40}$/', $valeur) === 1,
+            'oui_non' => in_array($valeur, ['0', '1'], true),
             default => false,
         };
     }
@@ -63,6 +64,7 @@ class Reglages
             'email' => ['nullable', 'email:rfc', 'max:255'],
             'nombre' => ['nullable', 'integer', 'min:' . $def['min'], 'max:' . $def['max']],
             'id' => ['nullable', 'regex:/^[A-Za-z0-9-]{1,40}$/'],
+            'oui_non' => ['nullable', 'in:0,1'],
             default => ['nullable', 'string', 'max:255'],
         };
     }

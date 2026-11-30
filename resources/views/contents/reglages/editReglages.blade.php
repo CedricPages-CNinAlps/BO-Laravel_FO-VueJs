@@ -20,12 +20,21 @@
                             @php($nom = str_replace('.', '__', $cle))
                             <div class="col-md-6">
                                 <label class="form-label" for="{{ $nom }}">{{ $def['libelle'] }}</label>
-                                <input class="form-control" id="{{ $nom }}" name="{{ $nom }}"
-                                       @if ($def['type'] === 'email') type="email" maxlength="255" @elseif ($def['type'] === 'nombre') type="number" min="{{ $def['min'] }}" max="{{ $def['max'] }}" @else type="text" maxlength="40" pattern="[A-Za-z0-9-]+" @endif
-                                       value="{{ old($nom, $valeurs[$cle]['saisi']) }}" placeholder="{{ $valeurs[$cle]['en_vigueur'] }}">
+                                @if ($def['type'] === 'oui_non')
+                                    @php($choix = (string) old($nom, $valeurs[$cle]['saisi']))
+                                    <select class="form-select" id="{{ $nom }}" name="{{ $nom }}">
+                                        <option value="">Valeur du serveur</option>
+                                        <option value="1" @selected($choix === '1')>Oui</option>
+                                        <option value="0" @selected($choix === '0')>Non</option>
+                                    </select>
+                                @else
+                                    <input class="form-control" id="{{ $nom }}" name="{{ $nom }}"
+                                           @if ($def['type'] === 'email') type="email" maxlength="255" @elseif ($def['type'] === 'nombre') type="number" min="{{ $def['min'] }}" max="{{ $def['max'] }}" @else type="text" maxlength="40" pattern="[A-Za-z0-9-]+" @endif
+                                           value="{{ old($nom, $valeurs[$cle]['saisi']) }}" placeholder="{{ $valeurs[$cle]['en_vigueur'] }}">
+                                @endif
                                 <div class="form-text">
                                     @if ($valeurs[$cle]['saisi'] === null)
-                                        Valeur du serveur : {{ $valeurs[$cle]['en_vigueur'] ?: 'aucune' }}.
+                                        Valeur du serveur : {{ is_bool($valeurs[$cle]['en_vigueur']) ? ($valeurs[$cle]['en_vigueur'] ? 'oui' : 'non') : ($valeurs[$cle]['en_vigueur'] ?: 'aucune') }}.
                                     @else
                                         Saisi ici (remplace la valeur du serveur).
                                     @endif

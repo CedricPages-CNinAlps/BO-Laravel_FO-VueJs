@@ -63,7 +63,7 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **R12** *(Refonte-SEO)* Une fiche `LocalBusiness` par agence (adresse, GPS, téléphone, horaires).
 - [x] **R6** *(Refonte-SEO)* Contenu texte de chaque page écrit dans le HTML servi, lisible par les robots des IA.
 - [x] **R3** *(Refonte-SEO : écran et compteur ; Refonte-Finitions : aperçu dans les fiches, titres produits raccourcis)* Écran « Contrôle SEO » dans le BO, aperçu Google dans les fiches article, produit et marque.
-- [x] **R7** *(Refonte-SEO ; autorisés par défaut, `ROBOTS_IA_ENTRAINEMENT_BLOQUES=true` pour bloquer l'entraînement)* Règles pour les robots des IA (recherche autorisée ; entraînement à trancher).
+- [x] **R7** *(Refonte-SEO ; Refonte-Finitions : décision « autorisés », blocage réglable dans le BO, Réglages généraux)* Règles pour les robots des IA (recherche autorisée ; entraînement à trancher).
 - [x] **R8** *(Refonte-SEO)* `/llms.txt` généré depuis la base.
 - [x] **R4** *(Refonte-SEO ; Refonte-Finitions : favicon du Groupe MO rétabli)* Nettoyage des balises : `keywords`, `og:type` des articles, image de partage par défaut, `theme-color`, favicon à confirmer.
 - [ ] **R5, R9, R13** *(manuel)* Search Console et Bing, adresse unique en 301, informations des agences identiques partout, validation des résultats enrichis.
@@ -79,4 +79,4 @@ Les références (C1, B2…) renvoient à [analyse.md](analyse.md). Les phases s
 - [x] **F3** *(Refonte-Finitions ; CSP appliquée sur les scripts par nonce, styles en ligne gardés ; TinyMCE 8, tarteaucitron 1.38)* Styles et scripts en ligne du BO retirés, CSP bloquante.
 - [x] **F6** *(Refonte-Finitions ; CSS 289 → 55 Ko, WebP à l'envoi, commande images:optimiser à lancer sur le serveur)* Images en WebP, Vuetify importé à la demande.
 - [x] **F7** *(Refonte-Finitions ; Vuetify 4, vue-router 5, Tailwind retiré : sortie figée)* Vuetify 4, vue-router 5, Tailwind 4.
-- [ ] **Restes SEO** : aperçu Google dans les fiches, titres des produits, une page par offre d'emploi + `JobPosting`, favicon, R7 *(décisions)*.
+- [ ] **Restes SEO** : une page par offre d'emploi + `JobPosting` *(aperçu Google, titres des produits, favicon et R7 faits sur Refonte-Finitions)*.
