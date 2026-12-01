@@ -44,6 +44,12 @@
             <div class="col-sm-2">
                 <h5>Salaire</h5>
                 <p>{{$showJob['salary']}}</p>
+                @if ($showJob->salaire_chiffre)<p class="small text-secondary">Pour Google : {{ $showJob->salaire_chiffre }}</p>@endif
+            </div>
+
+            <div class="col-sm-2">
+                <h5>Date limite</h5>
+                <p>{{ $showJob->date_limite?->translatedFormat('j F Y') ?? 'Aucune' }}</p>
             </div>
 
             <div class="col-sm-2">

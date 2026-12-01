@@ -11,7 +11,7 @@ class JobController extends Controller
 
     public function index()
     {
-        $jobs = Job::visible()->get(); // C7 : seuls les éléments en ligne sont publics
+        $jobs = Job::visible()->enCours()->get(); // C7 : seuls les éléments en ligne sont publics ; R11 : et pas expirés
         return response()->json($jobs);
     }
 
@@ -71,7 +71,12 @@ class JobController extends Controller
             'description'    => 'required|string',
             'qualifications' => 'nullable|string',
             'advantage'      => 'nullable|string',
-        ]);
+            // R11 : pour Google pour l'emploi
+            'date_limite'     => 'nullable|date',
+            'salaire_min'     => 'nullable|integer|min:1|max:1000000',
+            'salaire_max'     => 'nullable|integer|max:1000000|gte:salaire_min',
+            'salaire_periode' => 'nullable|required_with:salaire_min|in:' . implode(',', array_keys(Job::PERIODES)),
+        ], ['salaire_max.gte' => 'Le salaire maximum doit être supérieur ou égal au minimum.']);
 
         $newJob = new Job();
         $newJob->visibility = Visibility::OFF;
@@ -87,6 +92,10 @@ class JobController extends Controller
         $newJob->description = $request->input('description');
         $newJob->qualifications = $request->input('qualifications');
         $newJob->advantage = $request->input('advantage');
+        $newJob->date_limite = $request->input('date_limite') ?: null;
+        $newJob->salaire_min = $request->input('salaire_min') ?: null;
+        $newJob->salaire_max = $request->filled('salaire_min') ? ($request->input('salaire_max') ?: null) : null;
+        $newJob->salaire_periode = $request->filled('salaire_min') ? $request->input('salaire_periode') : null;
         $newJob->save();
 
         return redirect()->route('jobs-manage');
@@ -120,7 +129,12 @@ class JobController extends Controller
             'description'    => 'required|string',
             'qualifications' => 'nullable|string',
             'advantage'      => 'nullable|string',
-        ]);
+            // R11 : pour Google pour l'emploi
+            'date_limite'     => 'nullable|date',
+            'salaire_min'     => 'nullable|integer|min:1|max:1000000',
+            'salaire_max'     => 'nullable|integer|max:1000000|gte:salaire_min',
+            'salaire_periode' => 'nullable|required_with:salaire_min|in:' . implode(',', array_keys(Job::PERIODES)),
+        ], ['salaire_max.gte' => 'Le salaire maximum doit être supérieur ou égal au minimum.']);
 
         $updateJob = Job::findOrFail($id);
         $updateJob->refoffer = $updateJob->refoffer;
@@ -135,6 +149,10 @@ class JobController extends Controller
         $updateJob->description = $request->input('description');
         $updateJob->qualifications = $request->input('qualifications');
         $updateJob->advantage = $request->input('advantage');
+        $updateJob->date_limite = $request->input('date_limite') ?: null;
+        $updateJob->salaire_min = $request->input('salaire_min') ?: null;
+        $updateJob->salaire_max = $request->filled('salaire_min') ? ($request->input('salaire_max') ?: null) : null;
+        $updateJob->salaire_periode = $request->filled('salaire_min') ? $request->input('salaire_periode') : null;
         $updateJob->save();
 
         return redirect()->route('jobs-manage');

@@ -115,6 +115,8 @@
                                      placeholder="Avantages"></x-input>
                         </div>
 
+                        <x-bo.champs-offre-google :offre="$editJob"/>
+
                         <div class="col-sm-12">
                             <h5>Résumé du poste</h5>
                             <p style="margin-bottom: unset !important;"><i style="font-size: small;color: red; font-weight: bold">Limité à 400 caractères soit ~65 mots</i></p>

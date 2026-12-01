@@ -142,7 +142,9 @@
                         <td>{{$job['localisation']}}</td>
                         <td>{{$job['contract']}}</td>
                         <td>{{$job['jobtype']}}</td>
-                        <td>{{$job['salary']}}</td>
+                        <td>{{ $job->salary ?: $job->salaire_chiffre }}
+                            @if ($job->date_limite?->isBefore(today()))<br><span class="badge text-bg-secondary">Expirée le {{ $job->date_limite->format('d/m/Y') }}</span>@endif
+                        </td>
                         <td>{{$job['workperiods']}}</td>
                         <td>{{$job['qualifications']}}</td>
                         <td>{{$job['advantage']}}</td>

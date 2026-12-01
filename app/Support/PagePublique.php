@@ -58,7 +58,7 @@ class PagePublique
 
         // R11 : une page par offre d'emploi (la fenêtre de l'offre, ouverte sur /nous-rejoindre)
         if ($section === 'nous-rejoindre' && $slug !== null && $sous === null) {
-            $offre = Job::visible()->get()->firstWhere('adresse', $chemin); // quelques offres : filtrées ici plutôt qu'en SQL
+            $offre = Job::visible()->enCours()->get()->firstWhere('adresse', $chemin); // quelques offres : filtrées ici plutôt qu'en SQL
 
             return $offre ? new self($chemin, 'offre', $offre, $offre->title, $offre->abstract, null, $offre->adresse,
                 [$accueil, $libelle('nous-rejoindre')]) : null;

@@ -79,6 +79,8 @@
                             <x-input type="text" class="form-control" name="advantage" placeholder="Avantages"></x-input>
                         </div>
 
+                        <x-bo.champs-offre-google/>
+
                         <div class="col-sm-12">
                             <x-label for="abstract" class="form-label">Résumé du poste</x-label>
                             <p style="margin-bottom: unset !important;"><i style="font-size: small;color: red; font-weight: bold">Limité à 400 caractères soit ~65 mots</i></p>

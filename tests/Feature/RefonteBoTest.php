@@ -305,6 +305,24 @@ class RefonteBoTest extends TestCase
 
     // ---------- B9 : réglages généraux ----------
 
+    // R11 : date limite et salaire chiffré d'une offre, saisis dans le BO
+    public function test_offre_date_limite_et_salaire_chiffre()
+    {
+        $this->en('admin');
+        $champs = ['title' => 'Magasinier', 'agency' => 'Agence CMO', 'localisation' => 'Saint-Egrève (38)', 'abstract' => 'r', 'description' => 'd'];
+        $this->post('/bo-groupe-mo/job-offer/add', $champs + ['salaire_min' => 2400, 'salaire_max' => 2100, 'salaire_periode' => 'MONTH'])
+            ->assertSessionHasErrors('salaire_max');
+        $this->post('/bo-groupe-mo/job-offer/add', $champs + ['date_limite' => '2027-01-31', 'salaire_min' => 2100, 'salaire_max' => '', 'salaire_periode' => 'MONTH'])
+            ->assertRedirect();
+
+        $offre = \App\Models\Job::firstOrFail();
+        $this->assertSame(['2027-01-31', 2100, null, '2 100 € brut / mois'], [$offre->date_limite->toDateString(), $offre->salaire_min, $offre->salaire_max, $offre->salaire_chiffre]);
+        $this->get("/bo-groupe-mo/job-offer/edit/{$offre->id}")->assertOk()->assertSee('value="2027-01-31"', false);
+        $this->get("/bo-groupe-mo/job-offer/show/{$offre->id}")->assertOk()->assertSee('31 janvier 2027');
+        $this->get('/bo-groupe-mo/job-offer/add')->assertOk()->assertSee('Date limite de candidature');
+        $this->get('/bo-groupe-mo/job-offer/manage')->assertOk()->assertSee('2 100 € brut / mois');
+    }
+
     public function test_maintenance_ferme_le_site_mais_pas_le_bo()
     {
         $this->en('admin');

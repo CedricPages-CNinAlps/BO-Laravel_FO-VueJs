@@ -31,10 +31,11 @@
                         <template v-if="job.agency !== null"><dt>Entreprise</dt><dd v-safe-html="job.agency"></dd></template>
                         <template v-if="job.localisation !== null"><dt>Localisation du poste</dt><dd v-safe-html="job.localisation"></dd></template>
                         <template v-if="job.qualifications !== null"><dt>Qualifications</dt><dd v-safe-html="job.qualifications"></dd></template>
-                        <template v-if="job.salary !== null || job.workperiods !== null">
-                            <dt>{{ job.salary !== null && job.workperiods !== null ? 'Salaire et volume horaire' : job.salary !== null ? 'Salaire' : 'Volume horaire' }}</dt>
-                            <dd v-safe-html="[job.salary, job.workperiods].filter(v => v !== null).join(' - ')"></dd>
+                        <template v-if="salaire || job.workperiods">
+                            <dt>{{ salaire && job.workperiods ? 'Salaire et volume horaire' : salaire ? 'Salaire' : 'Volume horaire' }}</dt>
+                            <dd v-safe-html="[salaire, job.workperiods].filter(Boolean).join(' - ')"></dd>
                         </template>
+                        <template v-if="dateLimite"><dt>Candidature jusqu'au</dt><dd>{{ dateLimite }}</dd></template>
                         <template v-if="contrat"><dt>Type de contrat</dt><dd v-safe-html="contrat"></dd></template>
                         <template v-if="job.advantage !== null"><dt>Avantages</dt><dd v-safe-html="job.advantage"></dd></template>
                     </dl>
@@ -89,6 +90,13 @@ export default {
         },
     },
     computed: {
+        // texte saisi, sinon salaire chiffré (R11)
+        salaire() {
+            return this.job.salary || this.job.salaire_chiffre
+        },
+        dateLimite() {
+            return this.job.date_limite ? new Date(this.job.date_limite + 'T12:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : null
+        },
         contrat() {
             return [this.job.contract, this.job.jobtype].filter(v => v !== null).join(' - ')
         },

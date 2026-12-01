@@ -49,7 +49,8 @@
 
                 @case ('offre')
                     @php($offre = $page->element)
-                    <p>Réf. {{ $offre->refoffer }} · {{ collect([$offre->contract, $offre->jobtype, $offre->workperiods, $offre->salary, $offre->agency, $offre->localisation])->filter()->join(' · ') }}</p>
+                    <p>Réf. {{ $offre->refoffer }} · {{ collect([$offre->contract, $offre->jobtype, $offre->workperiods, $offre->salary ?: $offre->salaire_chiffre, $offre->agency, $offre->localisation])->filter()->join(' · ') }}</p>
+                    @if ($offre->date_limite)<p>Candidature jusqu'au {{ $offre->date_limite->translatedFormat('j F Y') }}</p>@endif
                     @foreach ([...$texte($offre->abstract), ...$texte($offre->description)] as $p)<p>{{ $p }}</p>@endforeach
                     @if ($offre->qualifications)<h2>Qualifications</h2><p>{{ implode(' ', $texte($offre->qualifications)) }}</p>@endif
                     @if ($offre->advantage)<h2>Avantages</h2><p>{{ implode(' ', $texte($offre->advantage)) }}</p>@endif
@@ -86,7 +87,7 @@
                                 <li><a href="{{ url('nos-marques/' . $b->urlBrand) }}">{{ $b->name }}</a></li>@endforeach</ul>
                             @break
                         @case ('nous-rejoindre')
-                            @forelse (\App\Models\Job::visible()->latest()->get() as $offre)
+                            @forelse (\App\Models\Job::visible()->enCours()->latest()->get() as $offre)
                                 <article><h2><a href="{{ url($offre->adresse) }}">{{ $offre->title }}</a></h2>
                                     <p>{{ collect([$offre->contract, $offre->jobtype, $offre->agency, $offre->localisation])->filter()->join(' · ') }}</p>
                                     @foreach ($texte($offre->abstract) as $p)<p>{{ $p }}</p>@endforeach</article>

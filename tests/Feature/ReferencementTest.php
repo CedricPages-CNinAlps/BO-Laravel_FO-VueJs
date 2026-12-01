@@ -118,10 +118,12 @@ Disallow: /", $this->get('/robots.txt')->getContent());
     {
         $offre = ['refoffer' => 'MO-280720233803', 'title' => 'Magasinier', 'agency' => 'Agence CMO', 'localisation' => 'Saint-Egrève (38)',
             'contract' => 'CDI', 'jobtype' => 'Temps plein', 'abstract' => '<p>Préparer les commandes</p>', 'description' => '<p>Cariste <b>CACES</b></p>'];
-        \App\Models\Job::forceCreate($offre + ['visibility' => Visibility::ON]);
+        \App\Models\Job::forceCreate($offre + ['visibility' => Visibility::ON, 'date_limite' => today()->addMonth(), 'salaire_min' => 2100, 'salaire_max' => 2400, 'salaire_periode' => 'MONTH']);
+        \App\Models\Job::forceCreate(['refoffer' => 'MO-2', 'visibility' => Visibility::ON, 'date_limite' => today()->subDay()] + $offre); // expirée
         \App\Models\Job::forceCreate(['refoffer' => 'MO-1', 'visibility' => 'off'] + $offre);
 
         $this->get('/nous-rejoindre/mo-1')->assertNotFound();
+        $this->get('/nous-rejoindre/mo-2')->assertNotFound();
         $this->get('/nous-rejoindre/mo-280720233803')->assertOk()
             ->assertSee('<title>Groupe MO - Magasinier</title>', false)
             ->assertSee('Cariste CACES'); // texte lisible sans JavaScript
@@ -129,9 +131,12 @@ Disallow: /", $this->get('/robots.txt')->getContent());
         $this->assertSame(['Magasinier', ['FULL_TIME'], '38120', 'MO-280720233803', 'http://localhost/nous-rejoindre/mo-280720233803'],
             [$poste['title'], $poste['employmentType'], $poste['jobLocation']['address']['postalCode'], $poste['identifier']['value'], $poste['url']]);
         $this->assertSame('<p>Préparer les commandes</p><p>Cariste CACES</p>', $poste['description']);
+        $this->assertStringStartsWith(today()->addMonth()->toDateString() . 'T23:59:59', $poste['validThrough']);
+        $this->assertSame(['@type' => 'QuantitativeValue', 'unitText' => 'MONTH', 'minValue' => 2100, 'maxValue' => 2400], $poste['baseSalary']['value']);
 
         $this->assertStringContainsString('/nous-rejoindre/mo-280720233803', $this->get('/sitemap.xml')->getContent());
-        $this->assertSame(['nous-rejoindre/mo-280720233803'], $this->getJson('/data/jobsOfferList')->json('*.adresse'));
+        $this->assertSame(['nous-rejoindre/mo-280720233803'], $this->getJson('/data/jobsOfferList')->json('*.adresse')); // ni hors ligne ni expirée
+        $this->assertSame('2 100 – 2 400 € brut / mois', $this->getJson('/data/jobsOfferList')->json('0.salaire_chiffre'));
     }
 
     public function test_le_texte_de_la_page_est_dans_le_html_servi()

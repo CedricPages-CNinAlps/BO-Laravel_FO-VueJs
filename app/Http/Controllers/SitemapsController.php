@@ -52,7 +52,7 @@ class SitemapsController extends Controller
         foreach (Product::visible()->get() as $product) {
             $page("/nos-produits/{$product->urlProduct}", $product);
         }
-        foreach (Job::visible()->get() as $offre) {
+        foreach (Job::visible()->enCours()->get() as $offre) {
             $page('/' . $offre->adresse, $offre); // R11
         }
 

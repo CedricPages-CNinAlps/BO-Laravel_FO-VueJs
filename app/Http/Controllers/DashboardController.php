@@ -27,7 +27,7 @@ class DashboardController extends Controller
             $indicateurs[] = ['valeur' => $semaine->count(), 'libelle' => 'messages reçus en 7 jours', 'detail' => $candidatures ? "dont $candidatures candidature" . ($candidatures > 1 ? 's' : '') : null, 'route' => 'archives-manage'];
         }
         if ($peut('job-offer', 'write')) {
-            $indicateurs[] = ['valeur' => Job::visible()->count(), 'libelle' => "offres d'emploi en ligne", 'detail' => null, 'route' => 'jobs-manage'];
+            $indicateurs[] = ['valeur' => Job::visible()->enCours()->count(), 'libelle' => "offres d'emploi en ligne", 'detail' => null, 'route' => 'jobs-manage'];
         }
         if ($peut('posts', 'write')) {
             // brouillons : ajoutés mais jamais mis en ligne (actualités, marques, produits)

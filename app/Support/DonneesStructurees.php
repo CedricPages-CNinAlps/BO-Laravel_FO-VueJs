@@ -67,7 +67,7 @@ class DonneesStructurees
         return ['@context' => 'https://schema.org', '@graph' => $graphe];
     }
 
-    /** Offre d'emploi pour Google pour l'emploi. Sans date limite ni salaire chiffré en base : champs recommandés omis. */
+    /** Offre d'emploi pour Google pour l'emploi ; date limite et salaire chiffré quand ils sont saisis dans le BO. */
     private static function offre(Job $offre, PagePublique $page): array
     {
         $paragraphes = collect([$offre->abstract, $offre->description, $offre->qualifications, $offre->advantage])
@@ -87,6 +87,11 @@ class DonneesStructurees
             'description' => $paragraphes->map(fn ($p) => '<p>' . e($p) . '</p>')->join(''), // HTML attendu ; texte échappé
             'identifier' => ['@type' => 'PropertyValue', 'name' => 'Groupe MO', 'value' => $offre->refoffer],
             'datePosted' => $offre->created_at?->toDateString(),
+            'validThrough' => $offre->date_limite?->setTimezone('Europe/Paris')->endOfDay()->toIso8601String(),
+            'baseSalary' => $offre->salaire_min ? ['@type' => 'MonetaryAmount', 'currency' => 'EUR', 'value' => array_filter([
+                '@type' => 'QuantitativeValue', 'unitText' => $offre->salaire_periode ?: 'MONTH', 'minValue' => $offre->salaire_min,
+                'maxValue' => $offre->salaire_max && $offre->salaire_max !== $offre->salaire_min ? $offre->salaire_max : null,
+            ])] : null,
             'employmentType' => $types ?: null,
             'hiringOrganization' => ['@type' => 'Organization', 'name' => 'Groupe MO', 'sameAs' => url('/'), 'logo' => url('assets/logos/Groupe_MO.png')],
             'jobLocation' => ['@type' => 'Place', 'address' => $agence ? [

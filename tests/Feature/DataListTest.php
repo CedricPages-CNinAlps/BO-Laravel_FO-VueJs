@@ -25,6 +25,7 @@ class DataListTest extends TestCase
         Schema::create($table, function ($t) {
             $t->id();
             $t->string('visibility')->nullable();
+            $t->date('date_limite')->nullable(); // offres d'emploi : celles qui ont expiré ne sont pas publiques (R11)
             $t->timestamps();
         });
         DB::table($table)->insert([['visibility' => 'on'], ['visibility' => 'null'], ['visibility' => null]]);
